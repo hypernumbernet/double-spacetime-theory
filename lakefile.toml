@@ -1,0 +1,10 @@
+name = "double-spacetime-theory"
+version = "0.1.0"
+defaultTargets = ["double-spacetime-theory"]
+
+[[lean_lib]]
+name = "DoubleSpacetimeTheory"
+
+[[lean_exe]]
+name = "double-spacetime-theory"
+root = "Main"
