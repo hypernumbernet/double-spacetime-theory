@@ -14,8 +14,7 @@ open Real
 
 namespace DoubleSpacetimeTheory
 
-lemma moving_clock_ratio {Ω c v : ℝ} (hΩ : 0 < Ω) (hc : 0 < c)
-    (hrad : 0 ≤ 1 - v ^ 2 / (c ^ 2 * Ω ^ 4)) :
+lemma moving_clock_ratio {Ω c v : ℝ} (hΩ : 0 < Ω) (hc : 0 < c) :
     (Ω * √(1 - v ^ 2 / (c ^ 2 * Ω ^ 4))) / Ω =
       √(1 - (v / Ω ^ 2) ^ 2 / c ^ 2) := by
   have harg : 1 - v ^ 2 / (c ^ 2 * Ω ^ 4) = 1 - (v / Ω ^ 2) ^ 2 / c ^ 2 := by

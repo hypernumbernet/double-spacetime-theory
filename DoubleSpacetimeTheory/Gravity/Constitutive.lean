@@ -60,7 +60,7 @@ lemma sqrt_slope : deriv (fun ε : ℝ => √(ε + 1)) 0 = 1 / 2 := by
     (hasDerivAt_id (0 : ℝ)).add_const 1
   have hsqrt := hasDerivAt_sqrt (by norm_num : (0 : ℝ) + 1 ≠ 0)
   have h := hsqrt.comp (0 : ℝ) hlin
-  simpa [Function.comp, sqrt_one, mul_one] using h.deriv
+  simp [Function.comp, sqrt_one, mul_one, h.deriv]
 
 /-- The cosine of a sum is not the product of the cosines. -/
 lemma angles_do_not_add (β₁ β₂ : ℝ) :

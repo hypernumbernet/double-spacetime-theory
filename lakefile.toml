@@ -7,6 +7,9 @@ allowNonModules = true
 pp.unicode.fun = true
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
+# Mathlib's header linter requires an Apache copyright block and a LICENSE file.
+# This repository does not use that header.
+linter.style.header = false
 maxSynthPendingDepth = 3
 
 [[require]]

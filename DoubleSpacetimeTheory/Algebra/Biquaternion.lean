@@ -102,6 +102,27 @@ lemma qK_mul_qJ : qK * qJ = -qI := by
 lemma qI_mul_qK : qI * qK = -qJ := by
   apply Quaternion.ext <;> simp [qI, qK, qJ]
 
+lemma qI_anticomm_qJ : qI * qJ + qJ * qI = 0 := by
+  rw [qI_mul_qJ, qJ_mul_qI, add_neg_cancel]
+
+lemma qI_anticomm_qK : qI * qK + qK * qI = 0 := by
+  rw [qI_mul_qK, qK_mul_qI, neg_add_cancel]
+
+lemma qJ_anticomm_qK : qJ * qK + qK * qJ = 0 := by
+  rw [qJ_mul_qK, qK_mul_qJ, add_neg_cancel]
+
+/-- Distinct right-hand factors on `k` anticommute, because `k² = -1` on both sides. -/
+lemma pure_qK_anticomm (a b : Quat) (h : a * b + b * a = 0) :
+    pure qK a * pure qK b + pure qK b * pure qK a = 0 := by
+  simp only [pure, Algebra.TensorProduct.tmul_mul_tmul, qK_sq, ← neg_tmul, ← neg_add,
+    ← TensorProduct.tmul_add, h, TensorProduct.tmul_zero, neg_zero]
+
+/-- The time generator anticommutes with every `k ⊗ a`. -/
+lemma e0_anticomm_pure_qK (a : Quat) : e0 * pure qK a + pure qK a * e0 = 0 := by
+  simp only [e0, pure, Algebra.TensorProduct.tmul_mul_tmul, qJ_mul_qK, qK_mul_qJ, qOne_eq_one,
+    one_mul, mul_one]
+  rw [← TensorProduct.add_tmul, add_neg_cancel, TensorProduct.zero_tmul]
+
 lemma qJ_mul_qOne : qJ * qOne = qJ := by simp [qJ]
 lemma qK_mul_qOne : qK * qOne = qK := by simp [qK]
 lemma qOne_mul_qI : qOne * qI = qI := by simp [qI]

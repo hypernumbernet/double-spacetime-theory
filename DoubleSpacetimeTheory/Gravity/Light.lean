@@ -30,7 +30,7 @@ lemma index_linear (U : ℝ) : deriv (fun t => exp (2 * t)) U = 2 * exp (2 * U) 
   have hchain : HasDerivAt (fun t => 2 * t) 2 U := by
     simpa using (hasDerivAt_id U).const_mul 2
   have h := (hasDerivAt_exp (2 * U)).comp U hchain
-  simpa [mul_comm] using h.deriv
+  simp [mul_comm, h.deriv, Function.comp]
 
 lemma index_at_zero : deriv (fun t => exp (2 * t)) 0 = 2 := by
   simpa using index_linear 0
@@ -61,7 +61,7 @@ lemma omega_channels (U : ℝ) :
     ring
 
 /-- The index is a function of `log|cos β|`. -/
-lemma index_uses_log_cos {β : ℝ} (h : 0 < |cos β|) :
+lemma index_uses_log_cos (β : ℝ) :
     log ((|cos β|)⁻¹ ^ 2) = -2 * log |cos β| := by
   rw [log_pow (|cos β|⁻¹) 2, log_inv (|cos β|)]
   ring

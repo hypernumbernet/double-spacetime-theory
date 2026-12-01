@@ -49,7 +49,7 @@ lemma genVec_isOrtho {i j : Fin 4} (h : i ≠ j) : Q31.IsOrtho (genVec i) (genVe
   rw [QuadraticMap.isOrtho_def]
   fin_cases i <;> fin_cases j <;>
     simp_all [Q31, genVec, QuadraticMap.weightedSumSquares_apply, Pi.single_apply, Pi.add_apply,
-      Fin.sum_univ_four] <;> norm_num
+      Fin.sum_univ_four]
 
 lemma clGen_sq (i : Fin 4) :
     clGen i * clGen i = algebraMap ℝ Cl31 (if i = 0 then -1 else 1) := by
@@ -63,22 +63,34 @@ noncomputable def frameMap : (Fin 4 → ℝ) →ₗ[ℝ] Bi :=
   (Pi.basisFun ℝ (Fin 4)).constr ℝ biGen
 
 lemma frameMap_genVec (i : Fin 4) : frameMap (genVec i) = biGen i := by
-  simpa [frameMap, genVec, Pi.basisFun_apply] using
-    (Pi.basisFun ℝ (Fin 4)).constr_basis ℝ biGen i
+  simp [frameMap, genVec]
 
 lemma biGen_sq (i : Fin 4) : biGen i * biGen i = algebraMap ℝ Bi (if i = 0 then -1 else 1) := by
   fin_cases i <;> simp [biGen, e0_sq, e1_sq, e2_sq, e3_sq, Algebra.algebraMap_eq_smul_one]
 
 lemma biGen_anticomm {i j : Fin 4} (h : i ≠ j) : biGen i * biGen j + biGen j * biGen i = 0 := by
-  fin_cases i <;> fin_cases j <;>
-    simp_all [biGen, e0, e1, e2, e3, pure, Algebra.TensorProduct.tmul_mul_tmul,
-      qJ_sq, qK_sq, qI_sq, qI_mul_qJ, qJ_mul_qI, qI_mul_qK, qK_mul_qI, qJ_mul_qK, qK_mul_qJ,
-      neg_add_cancel, tmul_neg, neg_tmul, neg_neg]
+  fin_cases i <;> fin_cases j
+  · exact (h rfl).elim
+  · exact e0_anticomm_pure_qK qI
+  · exact e0_anticomm_pure_qK qJ
+  · exact e0_anticomm_pure_qK qK
+  · rw [add_comm]; exact e0_anticomm_pure_qK qI
+  · exact (h rfl).elim
+  · exact pure_qK_anticomm qI qJ qI_anticomm_qJ
+  · exact pure_qK_anticomm qI qK qI_anticomm_qK
+  · rw [add_comm]; exact e0_anticomm_pure_qK qJ
+  · rw [add_comm]; exact pure_qK_anticomm qI qJ qI_anticomm_qJ
+  · exact (h rfl).elim
+  · exact pure_qK_anticomm qJ qK qJ_anticomm_qK
+  · rw [add_comm]; exact e0_anticomm_pure_qK qK
+  · rw [add_comm]; exact pure_qK_anticomm qI qK qI_anticomm_qK
+  · rw [add_comm]; exact pure_qK_anticomm qJ qK qJ_anticomm_qK
+  · exact (h rfl).elim
 
 /-- The frame map squares to the Minkowski form, so it lifts through `Cl(3,1)`. -/
 lemma smul_gen_sq (i : Fin 4) (p : ℝ) :
     (p • biGen i) * (p • biGen i) = (p * p) • (biGen i * biGen i) := by
-  simp [smul_mul_assoc, mul_smul_comm, smul_smul]
+  rw [smul_mul_assoc, mul_smul_comm, smul_smul]
 
 lemma smul_anticomm {i j : Fin 4} (h : i ≠ j) (p q : ℝ) :
     (p • biGen i) * (q • biGen j) + (q • biGen j) * (p • biGen i) = 0 := by
@@ -127,8 +139,7 @@ lemma frameMap_sq (v : Fin 4 → ℝ) :
       abel
     rw [hperm, had, hbd, hcd, zero_add, zero_add]
   rw [add_sq_of_anticomm habc2, add_sq_of_anticomm hab2, add_sq_of_anticomm hab]
-  simp only [a, b, c, d, smul_gen_sq, biGen_sq, smul_smul, Algebra.algebraMap_eq_smul_one,
-    mul_neg, neg_mul, mul_one, one_mul]
+  simp only [a, b, c, d, smul_gen_sq, biGen_sq, smul_smul, Algebra.algebraMap_eq_smul_one]
   rw [← add_smul, ← add_smul, ← add_smul]
   simp
 
@@ -149,8 +160,7 @@ def insertGen (i : Fin 4) : List (Fin 4) → ℝ × List (Fin 4)
       if i < j then (1, i :: j :: js)
       else if i = j then (genWeight i, js)
       else
-        let r := insertGen i js
-        (-r.1, j :: r.2)
+        (-(insertGen i js).1, j :: (insertGen i js).2)
 
 def blade (s : Finset (Fin 4)) : Cl31 :=
   ((s.sort (· ≤ ·)).map clGen).prod
@@ -165,12 +175,11 @@ lemma clGen_mul_prod (i : Fin 4) (l : List (Fin 4)) (hl : l.Pairwise (· < ·)) 
       · simp [insertGen, hlt, List.map_cons, List.prod_cons]
       · by_cases heq : i = j
         · subst heq
-          simp only [insertGen, hlt, List.map_cons, List.prod_cons, genWeight]
-          rw [← mul_assoc, clGen_sq, ← Algebra.smul_def]
-          simp [if_true, if_false]
+          rw [insertGen.eq_2, ite_eq_right hlt, ite_eq_left rfl, List.map_cons, List.prod_cons,
+            ← mul_assoc, clGen_sq, genWeight, Algebra.smul_def]
         · have hgt : j < i := lt_of_le_of_ne (le_of_not_gt hlt) (Ne.symm heq)
           have hih := ih hjs
-          simp only [insertGen, hlt, heq, if_false, List.map_cons, List.prod_cons]
+          simp only [insertGen, hlt, heq, ite_false, List.map_cons, List.prod_cons]
           rw [← mul_assoc, clGen_anticomm (Ne.symm (ne_of_lt hgt)), neg_mul, mul_assoc, hih,
             mul_smul_comm, ← neg_smul]
 
@@ -184,16 +193,16 @@ lemma insertGen_mem (i k : Fin 4) (l : List (Fin 4)) :
   | cons j js ih =>
       intro hk
       by_cases hlt : i < j
-      · rw [insertGen, if_pos hlt, List.mem_cons, List.mem_cons] at hk
+      · rw [insertGen.eq_2, ite_eq_left hlt, List.mem_cons, List.mem_cons] at hk
         rcases hk with rfl | rfl | hk
         · exact Or.inl rfl
         · exact Or.inr (List.mem_cons.mpr (Or.inl rfl))
         · exact Or.inr (List.mem_cons.mpr (Or.inr hk))
       · by_cases heq : i = j
         · subst heq
-          rw [insertGen, if_neg hlt, if_pos rfl] at hk
+          rw [insertGen.eq_2, ite_eq_right hlt, ite_eq_left rfl] at hk
           exact Or.inr (List.mem_cons.mpr (Or.inr hk))
-        · rw [insertGen, if_neg hlt, if_neg heq, List.mem_cons] at hk
+        · rw [insertGen.eq_2, ite_eq_right hlt, ite_eq_right heq, List.mem_cons] at hk
           rcases hk with rfl | hk
           · exact Or.inr (List.mem_cons.mpr (Or.inl rfl))
           · rcases ih hk with rfl | hk
@@ -208,18 +217,24 @@ lemma insertGen_pairwise (i : Fin 4) (l : List (Fin 4)) (hl : l.Pairwise (· < �
       have hhead : ∀ k ∈ js, j < k := (List.pairwise_cons.mp hl).1
       have hjs : js.Pairwise (· < ·) := (List.pairwise_cons.mp hl).2
       by_cases hlt : i < j
-      · simp [insertGen, hlt, List.pairwise_cons, hhead, hl]
+      · rw [insertGen.eq_2, ite_eq_left hlt]
+        refine List.pairwise_cons.mpr ⟨?_, hl⟩
         intro k hk
-        exact lt_trans hlt (hhead k hk)
+        rw [List.mem_cons] at hk
+        rcases hk with rfl | hk
+        · exact hlt
+        · exact lt_trans hlt (hhead k hk)
       · by_cases heq : i = j
-        · simp [insertGen, hlt, heq, hjs]
+        · subst heq
+          rw [insertGen.eq_2, ite_eq_right (lt_irrefl i), ite_eq_left rfl]
+          exact hjs
         · have hgt : j < i := lt_of_le_of_ne (le_of_not_gt hlt) (Ne.symm heq)
           have hmem : ∀ k ∈ (insertGen i js).2, j < k := by
             intro k hk
             rcases insertGen_mem i k js hk with rfl | hk
             · exact hgt
             · exact hhead k hk
-          rw [insertGen, if_neg hlt, if_neg heq]
+          rw [insertGen.eq_2, ite_eq_right hlt, ite_eq_right heq]
           exact List.pairwise_cons.mpr ⟨hmem, ih hjs⟩
 
 lemma clGen_mul_blade (i : Fin 4) (s : Finset (Fin 4)) :

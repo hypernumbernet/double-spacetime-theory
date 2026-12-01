@@ -17,7 +17,7 @@ namespace DoubleSpacetimeTheory
 
 noncomputable def pointOmega (rₛ r : ℝ) : ℝ := exp (-rₛ / (2 * r))
 
-lemma point_omega_pos {rₛ r : ℝ} (hr : r ≠ 0) : 0 < pointOmega rₛ r := exp_pos _
+lemma point_omega_pos (rₛ r : ℝ) : 0 < pointOmega rₛ r := exp_pos _
 
 lemma point_fourth {rₛ r : ℝ} (hr : r ≠ 0) :
     (pointOmega rₛ r) ^ 4 = exp (-(2 * rₛ) / r) := by
@@ -27,7 +27,7 @@ lemma point_fourth {rₛ r : ℝ} (hr : r ≠ 0) :
   field_simp [hr]
   ring
 
-lemma coordinate_light_positive {c rₛ r : ℝ} (hc : 0 < c) (hr : 0 < r) :
+lemma coordinate_light_positive {c rₛ r : ℝ} (hc : 0 < c) :
     0 < c * exp (-rₛ / r) := by
   exact mul_pos hc (exp_pos _)
 
@@ -41,9 +41,13 @@ lemma truncation_square (U : ℝ) :
   ring
 
 /-- `√(2U) = π/2` with `U = r_s/(2r)` is the radius `r = 4 r_s/π²`. -/
-lemma truncation_radius {rₛ r : ℝ} (hr : r ≠ 0) (hrₛ : rₛ ≠ 0)
-    (h : √(rₛ / r) = π / 2) : r = 4 * rₛ / π ^ 2 := by
+lemma truncation_radius {rₛ r : ℝ} (hr : r ≠ 0) (h : √(rₛ / r) = π / 2) :
+    r = 4 * rₛ / π ^ 2 := by
   have hπ : (π : ℝ) ≠ 0 := pi_ne_zero
+  have hrₛ : rₛ ≠ 0 := by
+    intro hrs
+    have h0 : (0 : ℝ) = π / 2 := by simpa [hrs, Real.sqrt_zero] using h
+    linarith [pi_pos, h0]
   have hnn : 0 ≤ rₛ / r := by
     by_contra hlt
     have hneg : rₛ / r < 0 := lt_of_not_ge hlt
