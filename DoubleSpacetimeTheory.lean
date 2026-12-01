@@ -1,3 +1,19 @@
--- This module serves as the root of the `DoubleSpacetimeTheory` library.
--- Import modules here that should be built as part of the library.
-import DoubleSpacetimeTheory.Basic
+import DoubleSpacetimeTheory.Algebra.Biquaternion
+import DoubleSpacetimeTheory.Algebra.Twisted
+import DoubleSpacetimeTheory.Algebra.Cl31
+import DoubleSpacetimeTheory.Algebra.DualMap
+import DoubleSpacetimeTheory.Algebra.MulTable
+import DoubleSpacetimeTheory.Kinematics.Rotors
+import DoubleSpacetimeTheory.Kinematics.Sandwich
+import DoubleSpacetimeTheory.Kinematics.Effective
+import DoubleSpacetimeTheory.Gravity.RestFrame
+import DoubleSpacetimeTheory.Gravity.Conformal
+import DoubleSpacetimeTheory.Gravity.FourMomentum
+import DoubleSpacetimeTheory.Gravity.Light
+import DoubleSpacetimeTheory.Gravity.Clock
+import DoubleSpacetimeTheory.Gravity.Constitutive
+import DoubleSpacetimeTheory.Gravity.Continuation
+import DoubleSpacetimeTheory.Gravity.Ledger
+import DoubleSpacetimeTheory.Discrete.Dirichlet
+import DoubleSpacetimeTheory.Discrete.Fourier
+import DoubleSpacetimeTheory.Discrete.Lattice

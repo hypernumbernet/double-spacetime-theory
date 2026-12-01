@@ -155,7 +155,7 @@ R_\text{usual} = \cosh \frac{\phi}{2} + iI \sinh \frac{\phi}{2}.
 \begin{align*}
 ct' \, j + x' \, kI &= R_\text{usual} \, X \, R_\text{usual}^\dagger \\
 &= \left[ \cosh\frac{\phi}{2} + iI \sinh\frac{\phi}{2} \right] (ct \, j + x \, kI) \left[ \cosh\frac{\phi}{2} - iI \sinh\frac{\phi}{2} \right] \\
-&= (\gamma ct + \gamma v x) \, j + (\gamma x + \gamma v ct) \, kI,
+&= \bigl(\gamma ct + \gamma (v/c)\, x\bigr) \, j + \bigl(\gamma x + \gamma (v/c)\, ct\bigr) \, kI,
 \end{align*}
 ここで \(\gamma = \cosh \phi\), \(v/c = \tanh \phi\)。通常ミンコフスキーベクトルの空間回転は、双対セクターの楕円ローターを生成するのと同じ \(\Gamma_a\in\{I,J,K\}\) によって生成され、余分なローレンツコピーではない。
 
@@ -277,7 +277,7 @@ ct\bigl[(s^{2}+b^{2})\,j+2sb\,\hat{p}j\bigr]
 \]
 へ送る。\(j\) の係数が時間成分 \(\gamma_{\mathrm{eff}}\) である。像のミンコフスキー平方は \(-(ct\cos\theta)^{2}\) であり、運動学的間隔の長さは \(ct\,|\cos\theta|\) である。負の余弦はローターの共役ノルムを反転し、その長さは変えない。この反転は重力の加速度ではない。像が再び時間軸に乗るのは \(sb=0\)、すなわち \(s=0\) または \(b=0\) のときに限り、そのとき二つの読みは一つの絶対値を共有する。それ以外では空間方向の脚が時間軸から出て、時間成分から読んだ数は間隔の長さではない。第\ref{sec:kinematics}節の単位ローターはミンコフスキーノルムを保つ。有効ベルソルがそれを保つのは、共役ノルムが \(1\) に等しい軌跡の上であり、ここでは \(\cos\theta=1\) である。
 
-時間成分は常に \(e^{-|\alpha|}\) 以上であり、したがって消えない。運動学的な時計として読めば遅れも進みもするが、止まらない。ブーストが零でなければ、この下限に達するのは \(\sin\theta\) が \(\alpha\) の符号に等しいときに限り、そこでは \(\cos\theta=0\) である。像はヌルである。止まるのは運動学的間隔であり、それは時間成分が最も小さいところである。ローターが励起されていなければ \(\theta=0\) であり、\(\cos\theta=1\) なので、二つの読みはともに特殊相対論的因子 \(\cosh\alpha\) を回復する。通常ブーストがなければ \(\alpha=0\) であり、時間成分は \(1\) のまま、ローターの双対励起はすべて間隔 \(|\cos\theta|\) に載る。特殊相対論は励起されていないローター \(\theta=0\) である。これらの陳述は、どれも場の角 \(\beta\) を書かない。
+時間成分は常に \(e^{-|\alpha|}\) 以上であり、したがって消えない。運動学的な時計として読めば遅れも進みもするが、止まらない。ブーストが零でなければ、この下限に達するのは \(\sin\theta\) が \(\alpha\) の符号に等しいときに限り、そこでは \(\cos\theta=0\) である。像はヌルである。止まるのは運動学的間隔であり、それは時間成分が最も小さいところである。ローターが励起されていなければ \(\theta=0\) であり、\(\cos\theta=1\) で、時間成分は特殊相対論的因子 \(\cosh\alpha\) を回復する。通常ブーストがなければ \(\alpha=0\) であり、時間成分は \(1\) のまま、ローターの双対励起はすべて間隔 \(|\cos\theta|\) に載る。特殊相対論は励起されていないローター \(\theta=0\) である。これらの陳述は、どれも場の角 \(\beta\) を書かない。
 
 \subsection{非励起の双対セクターと質量のない粒子}
 
@@ -500,12 +500,12 @@ ds^{2}=-\Omega^{2}c^{2}\,dt^{2}+\Omega^{-2}\,d\mathbf{x}^{2}
 \end{equation}
 である。局所速度は、局所の座標光速に対して測った座標速度である。ずれは現れない。空虚では \(\Omega=1\) であり、\eqref{eq:moving-clock} は特殊相対論的因子である。
 
-二つの静止局のあいだを昇る光子は、\(H=\Omega^{2}c|\mathbf{p}|\) を保存する。固有時と組むエネルギーは \(E=H/\Omega\) であるから、光線に沿って \(E=\Omega\,c|\mathbf{p}|\) である。したがって \(H\) の保存は \(E\propto\Omega\) を与える。静止時計が測る振動数は同じ比に立つ。
+二つの静止局のあいだを昇る光子は、\(H=\Omega^{2}c|\mathbf{p}|\) を保存する。固有時と組むエネルギーは \(E=H/\Omega\) であるから、光線に沿って \(E=\Omega\,c|\mathbf{p}|\) である。したがって \(H\) の保存は \(E\propto\Omega^{-1}\) を与える。静止時計が測る振動数は同じ比に立つ。
 \begin{equation}
 \frac{\nu_{\mathrm{rec}}}{\nu_{\mathrm{em}}}=\frac{\Omega_{\mathrm{em}}}{\Omega_{\mathrm{rec}}}.
 \label{eq:redshift}
 \end{equation}
-構成則~\eqref{eq:angle-law} のもとで、この比は \(\exp(\Delta\Phi_N/c^{2})\) である。\(\Delta\Phi_N\) は、受信点のポテンシャルから発射点のポテンシャルを引いたものである。その指数の一次が太陽の赤方偏移である。ずれが~\eqref{eq:redshift} にない理由は、\eqref{eq:moving-clock} にない理由と同じである。どちらも \(\Omega\) のスカラー読みである。
+構成則~\eqref{eq:angle-law} のもとで、この比は \(\exp(-\Delta\Phi_N/c^{2})\) である。\(\Delta\Phi_N\) は、受信点のポテンシャルから発射点のポテンシャルを引いたものである。その一次は \(1-\Delta\Phi_N/c^{2}\) であり、昇る光子は受信側で振動数が下がる。これが太陽の赤方偏移である。ずれが~\eqref{eq:redshift} にない理由は、\eqref{eq:moving-clock} にない理由と同じである。どちらも \(\Omega\) のスカラー読みである。
 
 \subsection{構成則}
 \label{sec:spherical}
