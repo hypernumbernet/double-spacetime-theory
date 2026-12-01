@@ -1,12 +1,22 @@
-import DoubleSpacetimeTheory.Gravity.Constitutive
+import DoubleSpacetimeTheory.Gravity.Light
 
 /-!
-# The exact continuation and the truncation
+# Repulsive layers and multilayer continuation
 
-For a point mass `Ω = exp(-r_s/(2r))`. The acceleration has magnitude
-`exp(-2 r_s/r) GM/r²`, largest at `r = r_s`, and the coordinate speed of light
-stays positive. The truncation `β = √(r_s/r)` produces `β_PPN = 2/3` and a
-perihelion factor `10/9`, and it reaches `π/2` at `r = 4 r_s/π²`.
+Under the hyperbolic constitutive law `sinh(β / √2)² = U`, the field angle
+`β(U) = √2 arsinh(√U)` is unbounded as `U → ∞`. For a point mass `U = r_s/(2r)`,
+the angle crosses every null barrier `β = (n + 1/2) π` at a finite radius
+`r_n^null` and every antiphase equilibrium shell `β = (n + 1) π` at a finite
+radius `r_n^eq`. Between them, the radial release acceleration
+`a^r = -releaseFactor β * ∂_r Φ_N` strictly alternates in sign:
+
+* `n π < β < (n + 1/2) π`  ⇒  `releaseFactor β > 0`  ⇒  `a^r < 0` (attractive layer),
+* `(n + 1/2) π < β < (n + 1) π`  ⇒  `releaseFactor β < 0`  ⇒  `a^r > 0` (repulsive layer),
+* `β = (n + 1/2) π` or `β = (n + 1) π`  ⇒  `releaseFactor β = 0`  ⇒  `a^r = 0`.
+
+By contrast, `log |cos β| = -U` traps `β ∈ [0, π/2)` and eliminates all repulsive
+layers, while the linear truncation `β = √(r_s/r)` produces `β_PPN = 2/3` and a
+perihelion factor `10/9`.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -15,23 +25,183 @@ open Real
 
 namespace DoubleSpacetimeTheory
 
-noncomputable def pointOmega (rₛ r : ℝ) : ℝ := exp (-rₛ / (2 * r))
+/-- Field angle outside a point mass of Schwarzschild scale `rₛ` at radius `r`:
+`β(r) = √2 arsinh(√(rₛ / (2r)))`. -/
+noncomputable def pointBeta (rₛ r : ℝ) : ℝ := fieldAngle (rₛ / (2 * r))
 
-lemma point_omega_pos (rₛ r : ℝ) : 0 < pointOmega rₛ r := exp_pos _
+/-- Radius of the `n`-th null barrier `β = (n + 1/2) π` (`n = 0, 1, 2, …`). -/
+noncomputable def nullRadius (rₛ : ℝ) (n : ℕ) : ℝ :=
+  rₛ / (2 * fieldPotential (((n : ℝ) + 1 / 2) * π))
 
-lemma point_fourth {rₛ r : ℝ} (hr : r ≠ 0) :
-    (pointOmega rₛ r) ^ 4 = exp (-(2 * rₛ) / r) := by
-  unfold pointOmega
-  rw [← exp_nat_mul]
-  congr 1
-  field_simp [hr]
-  ring
+/-- Radius of the `n`-th antiphase equilibrium shell `β = (n + 1) π` (`n = 0, 1, 2, …`). -/
+noncomputable def eqRadius (rₛ : ℝ) (n : ℕ) : ℝ :=
+  rₛ / (2 * fieldPotential (((n : ℝ) + 1) * π))
 
-lemma coordinate_light_positive {c rₛ r : ℝ} (hc : 0 < c) :
-    0 < c * exp (-rₛ / r) := by
-  exact mul_pos hc (exp_pos _)
+lemma fieldPotential_pos {β : ℝ} (hβ : 0 < β) : 0 < fieldPotential β := by
+  unfold fieldPotential
+  have hsh : 0 < sinh (β / √2) := sinh_pos_iff.mpr (div_pos hβ sqrt_two_pos)
+  positivity
 
-/-- `2 β_PPN = 4/3` gives `β_PPN = 2/3`, and with `γ = 1` the perihelion factor is `10/9`. -/
+lemma nullRadius_pos {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) : 0 < nullRadius rₛ n := by
+  unfold nullRadius
+  have hβ : 0 < ((n : ℝ) + 1 / 2) * π := by positivity
+  have hU : 0 < fieldPotential (((n : ℝ) + 1 / 2) * π) := fieldPotential_pos hβ
+  positivity
+
+lemma eqRadius_pos {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) : 0 < eqRadius rₛ n := by
+  unfold eqRadius
+  have hβ : 0 < ((n : ℝ) + 1) * π := by positivity
+  have hU : 0 < fieldPotential (((n : ℝ) + 1) * π) := fieldPotential_pos hβ
+  positivity
+
+lemma pointBeta_at_nullRadius {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) :
+    pointBeta rₛ (nullRadius rₛ n) = ((n : ℝ) + 1 / 2) * π := by
+  unfold pointBeta nullRadius
+  have hβ : 0 < ((n : ℝ) + 1 / 2) * π := by positivity
+  have hU : 0 < fieldPotential (((n : ℝ) + 1 / 2) * π) := fieldPotential_pos hβ
+  have harg : rₛ / (2 * (rₛ / (2 * fieldPotential (((n : ℝ) + 1 / 2) * π)))) =
+      fieldPotential (((n : ℝ) + 1 / 2) * π) := by
+    field_simp [hrₛ.ne', hU.ne']
+  rw [harg, fieldAngle_fieldPotential hβ.le]
+
+lemma pointBeta_at_eqRadius {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) :
+    pointBeta rₛ (eqRadius rₛ n) = ((n : ℝ) + 1) * π := by
+  unfold pointBeta eqRadius
+  have hβ : 0 < ((n : ℝ) + 1) * π := by positivity
+  have hU : 0 < fieldPotential (((n : ℝ) + 1) * π) := fieldPotential_pos hβ
+  have harg : rₛ / (2 * (rₛ / (2 * fieldPotential (((n : ℝ) + 1) * π)))) =
+      fieldPotential (((n : ℝ) + 1) * π) := by
+    field_simp [hrₛ.ne', hU.ne']
+  rw [harg, fieldAngle_fieldPotential hβ.le]
+
+/-- Every null barrier satisfies `cos β = 0`. -/
+lemma cos_at_nullRadius {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) :
+    cos (pointBeta rₛ (nullRadius rₛ n)) = 0 := by
+  rw [pointBeta_at_nullRadius hrₛ n]
+  have h : ((n : ℝ) + 1 / 2) * π = (n : ℝ) * π + π / 2 := by ring
+  rw [h, cos_add_pi_div_two, sin_nat_mul_pi, neg_zero]
+
+/-- Every antiphase equilibrium shell satisfies `|cos β| = 1`. -/
+lemma abs_cos_at_eqRadius {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) :
+    |cos (pointBeta rₛ (eqRadius rₛ n))| = 1 := by
+  rw [pointBeta_at_eqRadius hrₛ n]
+  have h : ((n : ℝ) + 1) * π = ((n + 1 : ℕ) : ℝ) * π := by push_cast; ring
+  rw [h, cos_nat_mul_pi, abs_pow, abs_neg, abs_one, one_pow]
+
+/-- Strict nesting of alternating layer radii:
+`r_{n+1}^null < r_n^eq < r_n^null` for every `n : ℕ`. -/
+lemma layer_ordering {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) :
+    nullRadius rₛ (n + 1) < eqRadius rₛ n ∧ eqRadius rₛ n < nullRadius rₛ n := by
+  have hβ1 : 0 ≤ ((n : ℝ) + 1 / 2) * π := by positivity
+  have hβ2 : 0 ≤ ((n : ℝ) + 1) * π := by positivity
+  have hβ3 : 0 ≤ (((n + 1 : ℕ) : ℝ) + 1 / 2) * π := by positivity
+  have hlt1 : ((n : ℝ) + 1 / 2) * π < ((n : ℝ) + 1) * π := by
+    nlinarith [pi_pos]
+  have hlt2 : ((n : ℝ) + 1) * π < (((n + 1 : ℕ) : ℝ) + 1 / 2) * π := by
+    push_cast
+    nlinarith [pi_pos]
+  have hU1 : fieldPotential (((n : ℝ) + 1 / 2) * π) < fieldPotential (((n : ℝ) + 1) * π) :=
+    fieldPotential_strictMono hβ1 hβ2 hlt1
+  have hU2 : fieldPotential (((n : ℝ) + 1) * π) <
+      fieldPotential ((((n + 1 : ℕ) : ℝ) + 1 / 2) * π) :=
+    fieldPotential_strictMono hβ2 hβ3 hlt2
+  have hpos1 : 0 < 2 * fieldPotential (((n : ℝ) + 1 / 2) * π) := by
+    have := fieldPotential_pos (by positivity : 0 < ((n : ℝ) + 1 / 2) * π)
+    positivity
+  have hpos2 : 0 < 2 * fieldPotential (((n : ℝ) + 1) * π) := by
+    have := fieldPotential_pos (by positivity : 0 < ((n : ℝ) + 1) * π)
+    positivity
+  constructor
+  · unfold nullRadius eqRadius
+    exact div_lt_div_of_pos_left hrₛ hpos2 (by linarith)
+  · unfold eqRadius nullRadius
+    exact div_lt_div_of_pos_left hrₛ hpos1 (by linarith)
+
+/-- Sign of `sin(2β)` in the `n`-th attractive layer `n π < β < (n + 1/2) π`. -/
+lemma sin_two_pos_attractive {β : ℝ} {n : ℕ}
+    (hlo : (n : ℝ) * π < β) (hhi : β < ((n : ℝ) + 1 / 2) * π) :
+    0 < sin (2 * β) := by
+  have hshift : 2 * β = (2 * β - 2 * (n : ℝ) * π) + (n : ℕ) * (2 * π) := by ring
+  rw [hshift, sin_add_nat_mul_two_pi]
+  exact sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+
+/-- Sign of `sin(2β)` in the `n`-th repulsive layer `(n + 1/2) π < β < (n + 1) π`. -/
+lemma sin_two_neg_repulsive {β : ℝ} {n : ℕ}
+    (hlo : ((n : ℝ) + 1 / 2) * π < β) (hhi : β < ((n : ℝ) + 1) * π) :
+    sin (2 * β) < 0 := by
+  have hshift : 2 * β = (2 * β - (2 * (n : ℝ) + 1) * π) + π + (n : ℕ) * (2 * π) := by ring
+  rw [hshift, sin_add_nat_mul_two_pi, sin_add_pi]
+  have hpos : 0 < sin (2 * β - (2 * (n : ℝ) + 1) * π) :=
+    sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  linarith
+
+/-- Nonvanishing of `cos β` inside an open layer `n π < β < (n + 1/2) π`. -/
+lemma cos_ne_zero_attractive {β : ℝ} {n : ℕ}
+    (hlo : (n : ℝ) * π < β) (hhi : β < ((n : ℝ) + 1 / 2) * π) :
+    cos β ≠ 0 := by
+  intro hc
+  have hsin : sin (2 * β) = 0 := by rw [sin_two_mul, hc]; ring
+  linarith [sin_two_pos_attractive hlo hhi]
+
+/-- Nonvanishing of `cos β` inside an open repulsive layer `(n + 1/2) π < β < (n + 1) π`. -/
+lemma cos_ne_zero_repulsive {β : ℝ} {n : ℕ}
+    (hlo : ((n : ℝ) + 1 / 2) * π < β) (hhi : β < ((n : ℝ) + 1) * π) :
+    cos β ≠ 0 := by
+  intro hc
+  have hsin : sin (2 * β) = 0 := by rw [sin_two_mul, hc]; ring
+  linarith [sin_two_neg_repulsive hlo hhi]
+
+/-- In every attractive layer `n π < β < (n + 1/2) π`, `releaseFactor β > 0`, so
+the release acceleration `-releaseFactor β * ∂_r Φ_N` points inward (`< 0`). -/
+lemma attractive_layer_acceleration {β dΦ : ℝ} {n : ℕ}
+    (hlo : (n : ℝ) * π < β) (hhi : β < ((n : ℝ) + 1 / 2) * π) (hdΦ : 0 < dΦ) :
+    0 < releaseFactor β ∧ -releaseFactor β * dΦ < 0 := by
+  have hβpos : 0 < β := lt_of_le_of_lt (by positivity : (0 : ℝ) ≤ (n : ℝ) * π) hlo
+  have hsh : 0 < sinh (√2 * β) := sinh_pos_iff.mpr (mul_pos sqrt_two_pos hβpos)
+  have hcos : 0 < cos β ^ 2 := sq_pos_of_ne_zero (cos_ne_zero_attractive hlo hhi)
+  have hsin : 0 < sin (2 * β) := sin_two_pos_attractive hlo hhi
+  have hfac : 0 < releaseFactor β := by
+    unfold releaseFactor
+    positivity
+  exact ⟨hfac, by nlinarith⟩
+
+/-- In every repulsive layer `(n + 1/2) π < β < (n + 1) π`, `releaseFactor β < 0`,
+so the release acceleration `-releaseFactor β * ∂_r Φ_N` points outward (`> 0`). -/
+lemma repulsive_layer_acceleration {β dΦ : ℝ} {n : ℕ}
+    (hlo : ((n : ℝ) + 1 / 2) * π < β) (hhi : β < ((n : ℝ) + 1) * π) (hdΦ : 0 < dΦ) :
+    releaseFactor β < 0 ∧ 0 < -releaseFactor β * dΦ := by
+  have hβpos : 0 < β := lt_of_le_of_lt (by positivity : (0 : ℝ) ≤ ((n : ℝ) + 1 / 2) * π) hlo
+  have hsh : 0 < sinh (√2 * β) := sinh_pos_iff.mpr (mul_pos sqrt_two_pos hβpos)
+  have hcos : 0 < cos β ^ 2 := sq_pos_of_ne_zero (cos_ne_zero_repulsive hlo hhi)
+  have hsin : sin (2 * β) < 0 := sin_two_neg_repulsive hlo hhi
+  have hden : 0 < √2 * sinh (√2 * β) := mul_pos sqrt_two_pos hsh
+  have hfac : releaseFactor β < 0 := by
+    unfold releaseFactor
+    exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hcos hsin) hden
+  exact ⟨hfac, by nlinarith⟩
+
+/-- At every null barrier `β = (n + 1/2) π`, the release acceleration vanishes smoothly. -/
+lemma acceleration_zero_at_null (n : ℕ) :
+    releaseFactor (((n : ℝ) + 1 / 2) * π) = 0 := by
+  unfold releaseFactor
+  have h : 2 * (((n : ℝ) + 1 / 2) * π) = ((2 * n + 1 : ℕ) : ℝ) * π := by push_cast; ring
+  rw [h, sin_nat_mul_pi, mul_zero, zero_div]
+
+/-- At every antiphase equilibrium shell `β = (n + 1) π`, the release acceleration vanishes. -/
+lemma acceleration_zero_at_eq (n : ℕ) :
+    releaseFactor (((n : ℝ) + 1) * π) = 0 := by
+  unfold releaseFactor
+  have h : 2 * (((n : ℝ) + 1) * π) = ((2 * n + 2 : ℕ) : ℝ) * π := by push_cast; ring
+  rw [h, sin_nat_mul_pi, mul_zero, zero_div]
+
+/-- Contrast 1: the exponential law `|cos β| = exp(-U)` traps `β = arccos(exp(-U))`
+strictly below `π/2`, forbidding any repulsive layer. -/
+lemma exponential_law_trapped {U : ℝ} (_hU : 0 ≤ U) :
+    0 ≤ arccos (exp (-U)) ∧ arccos (exp (-U)) < π / 2 := by
+  exact ⟨arccos_nonneg _, arccos_lt_pi_div_two.mpr (exp_pos (-U))⟩
+
+/-- Contrast 2: the linear truncation `β = √(r_s/r)` gives `2 β_PPN = 4/3`
+(`β_PPN = 2/3`) and perihelion factor `10/9`, and reaches `π/2` at `r = 4 r_s / π²`. -/
 lemma truncation_beta : (2 : ℝ) * (2 / 3) = 4 / 3 := by norm_num
 
 lemma truncation_perihelion : (2 - (2 : ℝ) / 3 + 2 * 1) / 3 = 10 / 9 := by norm_num
@@ -40,7 +210,6 @@ lemma truncation_square (U : ℝ) :
     (1 - U + U ^ 2 / 6) ^ 2 = 1 - 2 * U + (4 / 3) * U ^ 2 + (-(1 / 3) * U ^ 3 + U ^ 4 / 36) := by
   ring
 
-/-- `√(2U) = π/2` with `U = r_s/(2r)` is the radius `r = 4 r_s/π²`. -/
 lemma truncation_radius {rₛ r : ℝ} (hr : r ≠ 0) (h : √(rₛ / r) = π / 2) :
     r = 4 * rₛ / π ^ 2 := by
   have hπ : (π : ℝ) ≠ 0 := pi_ne_zero
@@ -58,11 +227,5 @@ lemma truncation_radius {rₛ r : ℝ} (hr : r ≠ 0) (h : √(rₛ / r) = π / 
   rw [sq_sqrt hnn, div_pow] at hsq
   field_simp [hr, hrₛ, hπ] at hsq ⊢
   nlinarith [hsq]
-
-/-- The logarithmic derivative of `exp(-2 r_s/r) / r²` vanishes exactly at `r = r_s`. -/
-lemma max_at_schwarzschild {rₛ r : ℝ} (hr : r ≠ 0) :
-    2 * rₛ / r ^ 2 - 2 / r = 0 ↔ r = rₛ := by
-  field_simp [hr]
-  constructor <;> intro h <;> linarith
 
 end DoubleSpacetimeTheory

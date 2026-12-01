@@ -1,12 +1,15 @@
 import DoubleSpacetimeTheory.Discrete.Dirichlet
 
 /-!
-# The floor on the occupied lattice
+# The floor on the occupied lattice across every layer barrier
 
-`δ_N` is the distance from `π/2` to the nearest occupied site. It is `2π/N`
-when `4 ∣ N`, `π/N` when `N ≡ 2 (mod 4)`, and `π/(2N)` otherwise. A step that
-crosses the excluded null site does not change `Ω`. The bound `|D_N| ≤ 1` is
-not this floor.
+`δ_N` is the distance from any null site `π/2 + m π` (`m ∈ ℤ`) to the nearest
+occupied site on `(2π/N) ℤ`. It is `2π/N` when `4 ∣ N`, `π/N` when
+`N ≡ 2 (mod 4)`, and `π/(2N)` otherwise. Every occupied site across all
+attractive and repulsive layers satisfies `|cos β| ≥ sin δ_N > 0`, so neither
+the static clock nor the coordinate speed of light vanishes at any layer
+boundary. A step that crosses an excluded null barrier from the attractive side
+to the repulsive side does not change `Ω`. The bound `|D_N| ≤ 1` is not this floor.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -70,13 +73,35 @@ lemma floor_bound {N : ℕ} (hN : 0 < N) (β : ℝ)
   rw [hcos]
   exact sin_le_sin_of_le_of_le_pi_div_two (by linarith [hgap, pi_nonneg]) hhi hlo
 
+/-- Multilayer generalization: around any null barrier `π/2 + m π` (`m ∈ ℤ`),
+every occupied site at distance at least `δ_N` (and at most `π/2`) satisfies
+`|cos β| ≥ sin δ_N`. -/
+lemma floor_bound_multilayer {N : ℕ} (hN : 0 < N) (m : ℤ) (β : ℝ)
+    (hlo : deltaN N ≤ |β - (π / 2 + m * π)|)
+    (hhi : |β - (π / 2 + m * π)| ≤ π / 2) :
+    sin (deltaN N) ≤ |cos β| := by
+  have hcos : |cos β| = |cos (β - m * π)| := by
+    have hshift : β = (β - m * π) + m * π := by ring
+    conv_lhs => rw [hshift]
+    rw [cos_add_int_mul_pi, abs_mul, abs_zpow, abs_neg, abs_one, one_zpow, one_mul]
+  rw [hcos]
+  have hsub : β - m * π - π / 2 = β - (π / 2 + m * π) := by ring
+  exact floor_bound hN (β - m * π) (by rwa [hsub]) (by rwa [hsub])
+
+/-- For `N > 4`, the occupied-lattice floor `sin δ_N` is strictly positive, so the
+coordinate light speed `c sin² δ_N` stays strictly positive across every barrier. -/
+lemma lattice_floor_pos {N : ℕ} (hN : 4 < N) : 0 < sin (deltaN N) :=
+  sin_pos_of_pos_of_lt_pi (delta_pos (by omega))
+    (lt_trans (delta_lt_half hN) (by linarith [pi_pos]))
+
 /-- The two occupied distances on one side of an excluded null site are `δ` and `2δ`. -/
 lemma step_two (δ : ℝ) (h : sin δ ≠ 0) :
     sin (2 * δ) / sin δ = 2 * cos δ := by
   rw [sin_two_mul]
   field_simp [h]
 
-/-- Crossing the excluded null site, both neighbours sit at distance `δ`. -/
+/-- Crossing an excluded null barrier from the attractive side to the repulsive
+side, both neighbours sit at distance `δ`, so `Ω` stays unchanged. -/
 lemma null_step (δ : ℝ) (h : sin δ ≠ 0) : sin δ / sin δ = 1 := by
   field_simp [h]
 

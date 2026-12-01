@@ -22,13 +22,13 @@ Lorentz boosts of the usual sector and elliptic rotations of the dual sector are
 
 Gravity is a different angle. Surrounding mass fixes the angular difference \(\beta\) of the two frames. The gravitational reading is the conjugate norm of the rest-frame field versor, \(\Omega=|\cos\beta|\). Empty space leaves the field unexcited, so \(\cos\beta=1\). The particle's rotor \((\alpha,\theta)\) is not added into that versor. On a body at rest the field versor induces the quadratic form \(\cos^{2}\beta\,\eta\). That form is the rest-frame reading of the angular difference. It is not a contraction of a rod in the usual sector, and it is not the propagation law. The pure-time interval is the static clock \(d\tau=|\cos\beta|\,dt\).
 
-The constitutive law, on the domain \(\Phi_N\le 0\), is \(\log|\cos\beta|=\Phi_N/c^{2}\), with \(\Phi_N\) the Newtonian potential. It is not only a first post-Newtonian matching. Through the weak field the linear term is \(\beta^{2}/2=U\), where \(U=-\Phi_N/c^{2}\). The usual chart stays Euclidean. Energy and momentum are the components of one grade-1 element of the usual sector, the four-momentum. The field acts on that vector by two scalar readings: the pure-time interval and the invariant length of the spatial image. The shear \(\sin\beta\) is the residual axis of the inverse dual map. It preserves those lengths and is not an observable. With that reading,
+The constitutive law, on the domain \(\Phi_N\le 0\) (\(U=-\Phi_N/c^{2}\ge 0\)), is the hyperbolic angle law \(\sinh^{2}(\beta/\sqrt{2})=U\), equivalently \(\cosh(\sqrt{2}\,\beta)=1+2U\) and \(\beta=\sqrt{2}\,\operatorname{arsinh}\sqrt{U}\), with \(\Phi_N\) the Newtonian potential. Through the weak field its expansion is \(\beta^{2}/2=U-\frac13 U^{2}+O(U^{3})\), giving \(\Omega=|\cos\beta|=1-U+\frac12 U^{2}+O(U^{3})\). The usual chart stays Euclidean. Energy and momentum are the components of one grade-1 element of the usual sector, the four-momentum. The field acts on that vector by two scalar readings: the pure-time interval and the invariant length of the spatial image. The shear \(\sin\beta\) is the residual axis of the inverse dual map. It preserves those lengths and is not an observable. With that reading,
 \[
 H=\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}},\qquad\Omega=|\cos\beta|.
 \]
 The outer factor is the clock. The inner factor is the momentum. On a static \(\Omega\), \(H\) is conserved. A photon carries energy and momentum, so its coordinate speed is \(c\Omega^{2}\). On the flat chart the index \(\Omega^{-2}\) deflects a ray by \(4GM/(c^{2}b)\) and supplies the Shapiro delay, through first post-Newtonian order. The bookkeeping line element \(-\Omega^{2}c^{2}dt^{2}+\Omega^{-2}d\mathbf{x}^{2}\) reproduces the Hamiltonian. Its coefficients are \(\gamma=1\) and \(\beta_{\mathrm{PPN}}=1\). They do not shorten a rod. The perihelion factor is the Einstein value. An energy-only coupling, without the inner factor, stops at half that deflection.
 
-The same law, continued past the weak field, does not reach \(\cos\beta=0\) at finite radius. For a point mass \(\Omega=\exp(-GM/(rc^{2}))\), and \(\beta=\arccos\Omega\) stays in \([0,\pi/2)\). The release acceleration is \(a^{i}=-\Omega^{4}\partial_{i}\Phi_{N}\), always downhill of \(\Phi_{N}\). Its magnitude is maximum at \(r=r_{s}\) and returns to zero at the origin. The coordinate speed of light \(c\exp(-r_{s}/r)\) stays positive, so there is no horizon. The linear truncation \(\beta=\sqrt{r_{s}/r}\) crosses \(\pi/2\) and, on the same bookkeeping element, yields a perihelion \(10/9\) of the Einstein value. That extrapolation is refused. On the occupied dual lattice a site with \(\cos\beta=0\) is not occupied, so the clock and the index stay finite as \(U\to\infty\). The rotor angle \(\theta\) may be discretized while the usual rapidity remains continuous. The Killing form of a relative rotor is not the definition of \(\beta\).
+Continued past the weak field, the same law lets the unwrapped field angle \(\beta\) grow without bound as \(U\to\infty\), crossing every null barrier \(\beta=(n+\frac12)\pi\) and antiphase equilibrium shell \(\beta=(n+1)\pi\) at finite radii. Under the universal release law \(a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega\), the acceleration becomes \(a^{i}=-\bigl(\cos^{2}\beta\,\sin(2\beta)/(\sqrt{2}\sinh(\sqrt{2}\,\beta))\bigr)\partial_{i}\Phi_N\). It recovers Newtonian gravity as \(\beta\to 0\), vanishes smoothly at every barrier and equilibrium shell, and strictly alternates between attractive layers (\(n\pi<\beta<(n+\frac12)\pi\), inward) and repulsive layers (\((n+\frac12)\pi<\beta<(n+1)\pi\), outward). Both the exponential closure \(\log|\cos\beta|=-U\) (which traps \(\beta\) below \(\pi/2\) and excludes repulsive layers) and the linear truncation \(\beta=\sqrt{r_s/r}\) (which shifts the perihelion to \(10/9\) of the Einstein value) are rejected. On the occupied dual lattice \(\beta\in(2\pi/N)\mathbb{Z}\), every null site \(\cos\beta=0\) is excluded, holding \(\Omega\ge\sin\delta_N>0\) and coordinate light speed \(c\Omega^{2}\ge c\sin^{2}\delta_N>0\) across every layer barrier so that no event horizon forms. Ultracompact masses deep enough to cross \(\beta=\pi/2\) are therefore horizonless, singularity-free multilayer torsion stars with alternating attractive and repulsive shells and an exterior photon sphere at \(r_{\mathrm{ph}}\approx 1.083\,r_s\) (critical impact parameter \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\)). The rotor angle \(\theta\) may be discretized while the usual rapidity remains continuous. The Killing form of a relative rotor is not the definition of \(\beta\).
 \end{abstract}
 
 \section{Introduction}
@@ -44,9 +44,9 @@ The kinematics of the pair is the kinematics of six bivectors. Three square to \
 
 Curvature compares the metric of a shared continuum. The antisymmetric part of a connection compares frames on that same continuum~\cite{einstein1928fern,einstein1928unified,sauer2006}. There is no such continuum here, and the gravitational field is not the torsion of a connection on one. The Killing form of \(\mathfrak{so}(3,1)\), the relative rotor built as \(R_{\mathrm{usual}}^{\dagger}R_{\mathrm{dual}}\), and any scalar formed from that form are not the definition of the field. The remaining comparison is the angle between the two frames carried by one particle. After the inverse dual map that angle is the field angle \(\beta\). The gravitational reading is \(\cos\beta\). The particle carries the frames on which the cosine is read, and the mass around the particle fixes the angle.
 
-Because the dual sector is elliptic, both \(\theta\) and \(\beta\) live on a compact manifold and may be taken discrete. The usual rapidity is hyperbolic and remains continuous, so the macroscopic Lorentz group is intact. The constitutive law is \(\log|\cos\beta|=\Phi_N/c^{2}\) on \(\Phi_N\le 0\). It is a postulate. The algebra does not yield \(G\). Its weak-field expansion matches the classical tests. Continued exactly, the same law never places a barrier at finite radius. The linear truncation that does so is refused in Section~\ref{sec:repulsive}. The lattice records the angle. On an occupied site the clock and the index stay finite as the potential deepens, as in Section~\ref{sec:barrier-lattice}.
+Because the dual sector is elliptic, both \(\theta\) and \(\beta\) live on a compact circle (with \(\beta\ge 0\) unwrapped along its covering line) and may be taken discrete. The usual rapidity is hyperbolic and remains continuous, so the macroscopic Lorentz group is intact. The constitutive law is \(\sinh^{2}(\beta/\sqrt{2})=-\Phi_N/c^{2}=U\) on \(\Phi_N\le 0\). It is a postulate. The algebra does not yield \(G\). Its weak-field expansion matches all classical first post-Newtonian tests (\(\gamma=1\), \(\beta_{\mathrm{PPN}}=1\)). Continued into strong fields, \(\beta\) crosses \(\pi/2\) and every subsequent \((n+\frac12)\pi\) at finite radii, producing alternating attractive and repulsive layers separated by null barriers and antiphase equilibrium shells without invoking the Killing form, as shown in Section~\ref{sec:repulsive}. Both the exponential closure \(\log|\cos\beta|=-U\) (which forbids repulsive layers) and the linear truncation \(\beta=\sqrt{r_s/r}\) (which breaks the perihelion to \(10/9\)) are rejected there. The lattice records the angle. On an occupied site every null barrier is excluded, so the clock and the index stay finite and strictly positive across every layer boundary, as in Section~\ref{sec:barrier-lattice}.
 
-The paper proceeds in that order. Section~\ref{sec:math} exhibits the algebra and the dual map. Section~\ref{sec:kinematics} writes the rotors and the sandwich product. Section~\ref{sec:timedilation} derives the effective Lorentz factor of the particle's rotor angle \(\theta\). Section~\ref{sec:gravity} places the field angle \(\beta\) and the interval factor \(\cos\beta\) as the primitive quantities of gravity, and keeps \(\theta\) out of that reading. The rest-frame quadratic form is the reading of \(\beta\). Promoting it to a propagation metric is refused. The usual-sector four-momentum is the grade-1 element on which the field is read. The dynamics is the Hamiltonian of the mass shell. Section~\ref{sec:interaction} matches the classical tests on the Euclidean chart through first post-Newtonian order and writes the moving clock and the redshift. Section~\ref{sec:spherical} states the constitutive law on \(\Phi_N\le 0\). Section~\ref{sec:repulsive} continues that law and refuses the truncation \(\beta=\sqrt{r_s/r}\). Section~\ref{sec:ledger} records what the scalar angle does not determine. Section~\ref{sec:discretetime} discretizes the rotor angle and places the clock and the index on the occupied lattice of the field. Section~\ref{sec:conclusions} restates the structure. The multiplication table is recorded in the appendix.
+The paper proceeds in that order. Section~\ref{sec:math} exhibits the algebra and the dual map. Section~\ref{sec:kinematics} writes the rotors and the sandwich product. Section~\ref{sec:timedilation} derives the effective Lorentz factor of the particle's rotor angle \(\theta\). Section~\ref{sec:gravity} places the field angle \(\beta\) and the interval factor \(\cos\beta\) as the primitive quantities of gravity, and keeps \(\theta\) out of that reading. The rest-frame quadratic form is the reading of \(\beta\). Promoting it to a propagation metric is refused. The usual-sector four-momentum is the grade-1 element on which the field is read, in both attractive (\(\cos\beta>0\)) and repulsive (\(\cos\beta<0\)) layers. The dynamics is the Hamiltonian of the mass shell. Section~\ref{sec:interaction} matches the classical tests on the Euclidean chart through first post-Newtonian order and writes the moving clock and the redshift. Section~\ref{sec:spherical} states the hyperbolic constitutive law on \(\Phi_N\le 0\) and derives its universal release law. Section~\ref{sec:repulsive} continues that law into strong fields, establishes the alternating attractive and repulsive layers, and contrasts it with the rejected exponential closure and linear truncation. Section~\ref{sec:ledger} records what the scalar angle does not determine. Section~\ref{sec:discretetime} discretizes the rotor angle and places the clock and the index on the occupied lattice across every layer barrier. Section~\ref{sec:torsion-stars} defines multilayer torsion stars and gives the resulting reinterpretation of black holes without horizons or singularities. Section~\ref{sec:conclusions} restates the structure. The multiplication table is recorded in the appendix.
 
 \section{Mathematical Foundation: The 16-Dimensional Biquaternion Algebra}
 \label{sec:math}
@@ -310,7 +310,7 @@ The primitive objects are these.
   \item Energy and momentum are the components of the usual-sector four-momentum \(P\). The action of the field is the pair of scalar readings in Section~\ref{sec:four-momentum}.
   \item The usual-sector chart stays Euclidean.
 \end{enumerate}
-The constitutive law~\eqref{eq:angle-law} is a postulate on the domain \(\Phi_N\le 0\). The algebra does not yield \(G\). The dynamics is the Hamiltonian~\eqref{eq:hamiltonian} read from the mass shell. The same law is the continuation past the weak field. A second field equation is not introduced.
+The constitutive law~\eqref{eq:angle-law} is a postulate on the domain \(\Phi_N\le 0\) that lets \(\beta\) range over \([0,\infty)\) along the covering line of the compact dual circle. The algebra does not yield \(G\). The dynamics is the Hamiltonian~\eqref{eq:hamiltonian} read from the mass shell. The same law continues past the weak field into alternating attractive and repulsive layers. A second field equation is not introduced.
 
 \subsection{The two angles}
 \label{sec:two-angles}
@@ -390,14 +390,15 @@ The action of the field on the usual spacetime is the sandwich of the rest-frame
 \mathcal{A}_{\beta}(v)=R_{\mathrm{eff}}\,v\,R_{\mathrm{eff}}^{\dagger}.
 \label{eq:dual-action}
 \end{equation}
-The versor in this equation carries \(\beta\), not the particle's \(\theta\). At rest relative to the field, and for \(\cos\beta>0\), the map factors on the axis \(\hat{p}=e_{0}e_{1}\). With \(\tanh u=\sin\beta\),
+The versor in this equation carries \(\beta\), not the particle's \(\theta\). Write \(\Omega=|\cos\beta|\). At rest relative to the field, and wherever \(\cos\beta\neq 0\) (in both positive-cosine and negative-cosine layers), the map factors on the axis \(\hat{p}=e_{0}e_{1}\). With \(\tanh u=\sin\beta\), one has \(\cosh u=\Omega^{-1}\) and \(\sinh u=\Omega^{-1}\sin\beta\), so on the \((e_{0},e_{1})\) plane \(\mathcal{A}_{\beta}=\Omega\,\Lambda_{u}\), while on the transverse plane \(\mathcal{A}_{\beta}(e_{\perp})=\operatorname{sgn}(\cos\beta)\,\Omega\,e_{\perp}\). Writing \(L_{\beta}=\Lambda_{u}\) when \(\cos\beta>0\) and \(L_{\beta}=\Lambda_{u}\circ R_{\perp}(\pi)\) when \(\cos\beta<0\)---where \(R_{\perp}(\pi)\) is the spatial \(\pi\)-rotation \((e_{2},e_{3})\mapsto(-e_{2},-e_{3})\) of determinant \(+1\)---the action factors uniformly as
 \begin{equation}
-\mathcal{A}_{\beta}=\cos\beta\,\Lambda_{u}.
+\mathcal{A}_{\beta}=\Omega\,L_{\beta},
+\qquad L_{\beta}\in\mathrm{SO}^{+}(3,1).
 \label{eq:factorization}
 \end{equation}
-Here \(\Lambda_{u}\) is the boost of rapidity \(u\) in that plane and the identity on the transverse plane. The boost preserves the Minkowski square. The scale \(\cos\beta\) is the gravitational content. Write \(\Omega=|\cos\beta|\). For \(\cos\beta>0\) the scale in~\eqref{eq:factorization} is this \(\Omega\).
+Here \(L_{\beta}\) is a proper orthochronous Lorentz transformation and preserves every Minkowski square. The positive scale \(\Omega=|\cos\beta|\) is the gravitational content across every layer, whether \(\cos\beta>0\) or \(\cos\beta<0\).
 
-The axis \(\hat{p}\) is not fixed by the mass. A spherical source determines the scalar \(\beta\) and no direction. The axis is the residual freedom in aligning the inverse dual map with the usual frame. It is a gauge axis. The boost \(\Lambda_{u}\) changes components along that axis and preserves every Minkowski square. The interval of a pure time leg and the invariant length of a pure spatial leg are such squares. They are unchanged if the axis is renamed. Therefore \(\sin\beta\) does not enter a scalar reading. It is not a preferred direction of the clock, of the inertial momentum, or of a ray. The quadratic form of Section~\ref{sec:rest-frame} already carries \(\cos^{2}\beta\) on every leg, and the axis drops out of that form. A reading that keeps a component along \(\hat{p}\), or that inserts \(\beta\) into \(\gamma_{\mathrm{eff}}(\alpha,\theta)\) in place of \(\theta\), promotes the gauge axis to an anisotropy of order \(v\sqrt{U}/c\). That reading is refused.
+The axis \(\hat{p}\) is not fixed by the mass. A spherical source determines the scalar \(\beta\) and no direction. The axis is the residual freedom in aligning the inverse dual map with the usual frame. It is a gauge axis. The Lorentz factor \(L_{\beta}\) changes components along that axis (and flips the transverse plane by a spatial \(\pi\)-rotation when \(\cos\beta<0\)) while preserving every Minkowski square. The interval of a pure time leg and the invariant length of a pure spatial leg are such squares. They are unchanged if the axis is renamed. Therefore \(\sin\beta\) does not enter a scalar reading. It is not a preferred direction of the clock, of the inertial momentum, or of a ray. The quadratic form of Section~\ref{sec:rest-frame} already carries \(\cos^{2}\beta\) on every leg, and the axis drops out of that form. A reading that keeps a component along \(\hat{p}\), or that inserts \(\beta\) into \(\gamma_{\mathrm{eff}}(\alpha,\theta)\) in place of \(\theta\), promotes the gauge axis to an anisotropy of order \(v\sqrt{U}/c\). That reading is refused.
 
 Two outputs of the action are kept. The image of the coordinate time leg \(c\,dt\,e_{0}\) has interval \(\Omega\,c\,dt\). The clock is that interval,~\eqref{eq:static-clock}. The inertial energy \(E\) is the energy paired with proper time. The coordinate-time energy is the same quantity paired with \(t\), so
 \begin{equation}
@@ -445,7 +446,7 @@ The refractive index on the Euclidean chart is \(n=\Omega^{-2}\). One factor of 
 
 The energy channel alone would be \(H=\Omega\sqrt{c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\). A photon would then move at \(c\Omega\), with index \(\Omega^{-1}\). In the weak field that index is \(1+U\), and the deflection is \(2GM/(c^{2}b)\): Einstein's result of 1911~\cite{einstein1911}. The momentum channel supplies the second \(U\).
 
-Through the constitutive law of Section~\ref{sec:spherical}, \(\log\Omega=\Phi_N/c^{2}=-U\). Through first post-Newtonian order,
+Through the constitutive law~\eqref{eq:angle-law} of Section~\ref{sec:spherical}, \(\Omega=1-U+\frac12 U^{2}+O(U^{3})\) and \(\log\Omega=-U+O(U^{3})\). Through first post-Newtonian order,
 \begin{equation}
 n=\Omega^{-2}=1+2U+O(U^{2}).
 \label{eq:index}
@@ -499,10 +500,10 @@ The local speed is the coordinate speed measured against the local coordinate sp
 
 A photon climbing between two static stations conserves \(H=\Omega^{2}c|\mathbf{p}|\). The energy paired with proper time is \(E=H/\Omega\), so along the ray \(E=\Omega\,c|\mathbf{p}|\). Conservation of \(H\) therefore gives \(E\propto\Omega^{-1}\). The frequency measured by the static clocks stands in the same ratio,
 \begin{equation}
-\frac{\nu_{\mathrm{rec}}}{\nu_{\mathrm{em}}}=\frac{\Omega_{\mathrm{em}}}{\Omega_{\mathrm{rec}}}.
+\frac{\nu_{\mathrm{rec}}}{\nu_{\mathrm{em}}}=\frac{\Omega_{\mathrm{em}}}{\Omega_{\mathrm{rec}}}=\frac{|\cos\beta_{\mathrm{em}}|}{|\cos\beta_{\mathrm{rec}}|}.
 \label{eq:redshift}
 \end{equation}
-Under the constitutive law~\eqref{eq:angle-law} the ratio is \(\exp(-\Delta\Phi_N/c^{2})\), with \(\Delta\Phi_N\) the potential at reception minus the potential at emission. Its first order is \(1-\Delta\Phi_N/c^{2}\): a photon that climbs is received at a lower frequency, and that is the solar redshift. The shear is absent from~\eqref{eq:redshift} for the same reason it is absent from~\eqref{eq:moving-clock}: both are scalar readings of \(\Omega\).
+This exact ratio holds across every attractive and repulsive layer where \(\cos\beta\neq 0\). Under the constitutive law~\eqref{eq:angle-law}, in the weak field \(\Omega=1+\Phi_N/c^{2}+O(U^{2})\), so its first order is \(1-\Delta\Phi_N/c^{2}\), with \(\Delta\Phi_N\) the potential at reception minus the potential at emission: a photon that climbs is received at a lower frequency, and that is the solar redshift. On any antiphase equilibrium shell \(\beta=n\pi\) one has \(\Omega=1\), so the static clock returns to the vacuum rate. The shear is absent from~\eqref{eq:redshift} for the same reason it is absent from~\eqref{eq:moving-clock}: both are scalar readings of \(\Omega\).
 
 \subsection{The constitutive law}
 \label{sec:spherical}
@@ -512,102 +513,139 @@ Under the constitutive law~\eqref{eq:angle-law} the ratio is \(\exp(-\Delta\Phi_
 \nabla^{2}\Phi_N=4\pi G\rho.
 \label{eq:poisson}
 \end{equation}
-Write \(U=-\Phi_N/c^{2}\). On the domain \(\Phi_N\le 0\), the law is
+Write \(U=-\Phi_N/c^{2}\). Because the Newtonian potential of a compact mass is unbounded below (\(U\in[0,\infty)\)), the field angle \(\beta\in[0,\infty)\) is treated as the unwrapped coordinate on the covering line of the compact dual circle. On the domain \(\Phi_N\le 0\) (\(U\ge 0\)), the hyperbolic constitutive law is
 \begin{equation}
-\log|\cos\beta|=\frac{\Phi_N}{c^{2}}=-U.
+\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)=U=-\frac{\Phi_N}{c^{2}},
+\qquad\text{equivalently}\qquad
+\cosh(\sqrt{2}\,\beta)=1+2U,
+\qquad
+\beta=\sqrt{2}\,\operatorname{arsinh}\sqrt{U}.
 \label{eq:angle-law}
 \end{equation}
-Hence \(|\cos\beta|=\exp(\Phi_N/c^{2})\). A positive potential cannot be written as the logarithm of a cosine, since that logarithm is at most zero. The static clock remains~\eqref{eq:static-clock}. At infinity, \(U=0\) and \(\cos\beta=1\). For an attractive source \(\Phi_N\le 0\), so \(\Omega=\exp(\Phi_N/c^{2})\) lies in \((0,1]\) and \(\beta=\arccos\Omega\) lies in \([0,\pi/2)\). The angle does not pass \(\pi/2\).
+A positive potential \(\Phi_N>0\) (\(U<0\)) lies outside the range of \(\sinh^{2}(\beta/\sqrt{2})\). The static clock remains~\eqref{eq:static-clock}, with \(\Omega=|\cos\beta|\). At infinity, \(U=0\), \(\beta=0\), and \(\cos\beta=1\). Unlike an exponential closure \(\log|\cos\beta|=-U\), the map \(\beta=\sqrt{2}\,\operatorname{arsinh}\sqrt{U}\) is a strictly increasing bijection from \([0,\infty)\) onto \([0,\infty)\): as the potential deepens, \(\beta\) is not trapped below \(\pi/2\), and crosses \(\pi/2\) and every subsequent \((n+\frac12)\pi\) at finite potential.
 
-The linear term of the angle is the expansion of this identity, not a second law. With \(\cos\beta=1-\beta^{2}/2+\beta^{4}/24+\cdots\) and \(\cos\beta=\exp(-U)=1-U+\frac12 U^{2}+O(U^{3})\),
+The weak-field expansion is an identity of~\eqref{eq:angle-law}, not a second law. From \(\cosh(\sqrt{2}\,\beta)=1+\beta^{2}+\beta^{4}/6+O(\beta^{6})=1+2U\), we have \(U=\frac{\beta^{2}}{2}+\frac{\beta^{4}}{12}+O(\beta^{6})\), which inverts to
 \begin{equation}
 \frac{\beta^{2}}{2}=U-\frac13 U^{2}+O(U^{3}).
 \label{eq:angle-quadratic}
 \end{equation}
-The leading piece is \(\beta^{2}/2=U\). Outside a spherical mass, \(U=GM/(rc^{2})\) and the leading piece is \(\beta=v_{\mathrm{esc}}/c\), with \(v_{\mathrm{esc}}=\sqrt{2GM/r}\). The strict closure \(\beta^{2}/2=U\), continued into the cosine as \(\cos\sqrt{2U}=1-U+U^{2}/6+\cdots\), is not the clock of~\eqref{eq:angle-law}. Section~\ref{sec:conformal} refuses it on the conformal metric. Section~\ref{sec:repulsive} refuses it on the bookkeeping element. The constitutive law does not write Einstein's equation.
+Substituting~\eqref{eq:angle-quadratic} into \(\cos\beta=1-\beta^{2}/2+\beta^{4}/24+O(\beta^{6})\) yields
+\begin{equation}
+\Omega=\cos\beta=1-U+\frac12 U^{2}+O(U^{3}),
+\label{eq:omega-1pn}
+\end{equation}
+so \(\Omega^{2}=1-2U+2U^{2}+O(U^{3})\) and \(\Omega^{-2}=1+2U+O(U^{2})\), fixing \(\gamma=1\), \(\beta_{\mathrm{PPN}}=1\), and the Einstein perihelion advance of Section~\ref{sec:interaction}. Outside a spherical mass, \(U=GM/(rc^{2})\) and the leading piece of~\eqref{eq:angle-quadratic} is \(\beta\approx v_{\mathrm{esc}}/c\), with \(v_{\mathrm{esc}}=\sqrt{2GM/r}\). The strict closure \(\beta^{2}/2=U\), continued as \(\cos\sqrt{2U}=1-U+U^{2}/6+\cdots\), misses the \(-\frac13 U^{2}\) term in~\eqref{eq:angle-quadratic}. Section~\ref{sec:conformal} refuses it on the conformal metric, and Section~\ref{sec:repulsive} contrasts it on the bookkeeping element. The constitutive law does not write Einstein's equation.
 
 \subsection{Source and equivalence}
 \label{sec:source}
 
 For an isolated source the boundary is \(\beta\to 0\) at infinity and \(\beta\ge 0\). The law~\eqref{eq:angle-law} converts Poisson's equation into
 \begin{equation}
-\nabla^{2}\log|\cos\beta|=\frac{4\pi G}{c^{2}}\rho.
+\nabla^{2}\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)=-\frac{4\pi G}{c^{2}}\rho,
+\qquad\text{equivalently}\qquad
+\nabla^{2}\cosh(\sqrt{2}\,\beta)=-\frac{8\pi G}{c^{2}}\rho.
 \label{eq:field}
 \end{equation}
-The equation is the postulate written on the potential. It is not a derivation of Einstein's equation. It holds wherever \(\Phi_N\le 0\), not only through order \(U^{2}\). Emptiness is the boundary value \(\beta=0\), so \(\cos\beta=1\). The response of the four-momentum answers to the mass in~\eqref{eq:poisson}. The source written there is the density \(\rho\). The energy of a null momentum is not given a separate source term. Pressure is not given one either. What that restriction leaves undetermined is Section~\ref{sec:ledger}.
+The equation is the postulate written directly on the field angle. It is not a derivation of Einstein's equation, and it is completely regular across every null surface \(\cos\beta=0\) and every antiphase shell \(\beta=n\pi\). Emptiness is the boundary value \(\beta=0\), so \(\cos\beta=1\). The response of the four-momentum answers to the mass in~\eqref{eq:poisson}. The source written there is the density \(\rho\). The energy of a null momentum is not given a separate source term. Pressure is not given one either. What that restriction leaves undetermined is Section~\ref{sec:ledger}.
 
-Where several sources overlap, \(\Phi_N\) adds. Through~\eqref{eq:angle-law}, on the domain where the sum is negative or zero,
+Where several sources overlap, \(\Phi_N\) adds, so \(U=\sum_{a}U_{a}\). Through~\eqref{eq:angle-law}, on the domain where the sum is negative or zero,
 \begin{equation}
-\log\Omega=\sum_{a}\frac{\Phi_{a}}{c^{2}},
+\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)=\sum_{a}\sinh^{2}\!\left(\frac{\beta_{a}}{\sqrt{2}}\right).
 \label{eq:superposition}
 \end{equation}
-so the factor \(\Omega\) on the four-momentum is the product of the factors of the separate sources. The angles themselves do not add. The linear piece of \(\beta^{2}\) adds with \(\Phi_N\) only through the order kept in~\eqref{eq:angle-quadratic}.
+The angles themselves do not add. Through first post-Newtonian order, the linear piece of \(\beta^{2}/2\) adds with \(U\), and \(\Omega\) agrees with the product \(\prod_{a}\Omega_{a}\) through order \(U^{2}\).
 
 The static clock and the weight of a body released from rest are two readings of one cosine. For a slow body the mass shell expands as
 \begin{equation}
 H=\Omega mc^{2}+\frac{\Omega^{3}\mathbf{p}^{2}}{2m}+O(p^{4}).
 \label{eq:slow-hamiltonian}
 \end{equation}
-Released from rest, the canonical equations give
+Released from rest, the canonical equations give the universal release law
 \begin{equation}
 \frac{d^{2}x^{i}}{dt^{2}}=-\Omega^{3}c^{2}\,\partial_{i}\Omega.
 \label{eq:rest-release}
 \end{equation}
-The mass cancels. This is the release law, and it is the whole of the equivalence that the cosine carries: inertial mass and gravitational mass are the same \(m\) because \(m\) drops out of~\eqref{eq:rest-release}. It is not the claim that a pure boost is a gravitational field. Under~\eqref{eq:angle-law}, \(\partial_{i}\Omega=\Omega\,\partial_{i}\Phi_N/c^{2}\), so the release law is
+The mass cancels. This is the release law, and it is the whole of the equivalence that the cosine carries: inertial mass and gravitational mass are the same \(m\) because \(m\) drops out of~\eqref{eq:rest-release}. It is not the claim that a pure boost is a gravitational field. Because \(\Omega=|\cos\beta|\), one has \(\Omega^{2}=\cos^{2}\beta\) and \(\Omega\,\partial_{i}\Omega=\frac12\partial_{i}(\cos^{2}\beta)=-\frac12\sin(2\beta)\,\partial_{i}\beta\) wherever \(\cos\beta\neq 0\), so~\eqref{eq:rest-release} reads purely in terms of \(\beta\) as
 \begin{equation}
-\frac{d^{2}x^{i}}{dt^{2}}=-\Omega^{4}\,\partial_{i}\Phi_N
+\frac{d^{2}x^{i}}{dt^{2}}=\frac12\cos^{2}\beta\,c^{2}\sin(2\beta)\,\partial_{i}\beta.
+\label{eq:release-angle}
+\end{equation}
+Differentiating~\eqref{eq:angle-law} gives \(\bigl(\sinh(\sqrt{2}\,\beta)/\sqrt{2}\bigr)\partial_{i}\beta=-\partial_{i}\Phi_N/c^{2}\). Substituting into~\eqref{eq:release-angle} yields the exact release law across all layers,
+\begin{equation}
+\frac{d^{2}x^{i}}{dt^{2}}=-\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}\,\partial_{i}\Phi_N.
 \label{eq:release-exact}
 \end{equation}
-everywhere on the domain, not only past the weak field. The Newtonian-order reading
+As \(\beta\to 0\), \(\cos^{2}\beta\to 1\) and \(\sin(2\beta)/(\sqrt{2}\sinh(\sqrt{2}\,\beta))\to 1\), so~\eqref{eq:release-exact} recovers the Newtonian-order reading
 \begin{equation}
-\frac{d^{2}x^{i}}{dt^{2}}=-c^{2}\,\partial_{i}\log|\cos\beta|=-\partial_{i}\Phi_N
+\frac{d^{2}x^{i}}{dt^{2}}=-\partial_{i}\Phi_N.
 \label{eq:release}
 \end{equation}
-agrees with~\eqref{eq:release-exact} when \(\Omega\approx 1\). The two formulae differ by the factor \(\Omega^{4}\). The dynamical law is~\eqref{eq:release-exact}. For \(\Phi_N=-GM/r\) the vector is \(-\Omega^{4}(GM/r^{2})\,\hat{r}\). It is not the Christoffel symbol~\eqref{eq:conformal-christoffel}. The cosine of an attractive source does not change sign, so the absolute value does not have to carry the reading across a reversal. A pure boost keeps \(\beta=0\), hence \(\Omega=1\), and the release acceleration vanishes. The kinematic factor \(\cosh\alpha\) is not a weight. The gravitational clock and the gravitational weight are one cosine.
+It is not the Christoffel symbol~\eqref{eq:conformal-christoffel}. Unlike the weak-field limit~\eqref{eq:release}, the exact prefactor in~\eqref{eq:release-exact} carries \(\sin(2\beta)\): once \(\beta\) passes \(\pi/2\), that prefactor reverses sign without diverging, turning attraction into repulsion. A pure boost keeps \(\beta=0\), hence \(\Omega=1\), and the release acceleration vanishes. The kinematic factor \(\cosh\alpha\) is not a weight. The gravitational clock and the gravitational weight are one cosine.
 
-\subsection{The exact continuation}
+\subsection{Repulsive layers and the multilayer continuation}
 \label{sec:repulsive}
 
-The law \(|\cos\beta|=\exp(\Phi_N/c^{2})\) is already the continuation. It is not a weak-field matching that must be replaced where \(U\) is no longer small. For a point mass, \(r_s=2GM/c^{2}\) and
+The constitutive law~\eqref{eq:angle-law} is already the strong-field continuation. For a point mass with Schwarzschild scale \(r_s=2GM/c^{2}\), \(U(r)=GM/(rc^{2})=r_s/(2r)\) and
 \begin{equation}
-\Omega=\exp\bigl(-GM/(rc^{2})\bigr)=\exp(-r_s/(2r)).
+\beta(r)=\sqrt{2}\,\operatorname{arsinh}\!\sqrt{\frac{r_s}{2r}},
+\qquad
+\Omega(r)=\bigl|\cos\beta(r)\bigr|.
 \label{eq:point-omega}
 \end{equation}
-Then \(\beta=\arccos\Omega\) increases toward \(\pi/2\) as \(r\) decreases, and it reaches \(\pi/2\) only in the limit \(r\to 0\), where \(\Omega\to 0\). There is no finite radius at which \(\cos\beta=0\), and no neighbourhood in which the angle has passed \(\pi/2\).
-
-The radial release acceleration is the radial part of~\eqref{eq:release-exact},
+As \(r\) decreases from infinity toward \(0\), \(\beta(r)\) increases strictly and without bound from \(0\) to \(+\infty\). Consequently, \(\beta(r)\) crosses every null barrier \(\beta=(n+\frac12)\pi\) and every antiphase equilibrium shell \(\beta=(n+1)\pi\) (\(n=0,1,2,\dots\)) at exact finite radii:
 \begin{equation}
-a^{r}=-\Omega^{4}\,\frac{GM}{r^{2}}.
+r_{n}^{\mathrm{null}}=\frac{r_s}{2\sinh^{2}\!\bigl((n+\tfrac12)\pi/\sqrt{2}\bigr)},
+\qquad
+r_{n}^{\mathrm{eq}}=\frac{r_s}{2\sinh^{2}\!\bigl((n+1)\pi/\sqrt{2}\bigr)}.
+\label{eq:layer-radii}
+\end{equation}
+They are strictly nested:
+\[
+\cdots < r_{n+1}^{\mathrm{null}} < r_{n}^{\mathrm{eq}} < r_{n}^{\mathrm{null}} < \cdots < r_{1}^{\mathrm{null}} < r_{0}^{\mathrm{eq}} < r_{0}^{\mathrm{null}},
+\]
+with \(r_{0}^{\mathrm{null}}\approx 0.273\,r_s\) (\(U_{0}^{\mathrm{null}}=\sinh^{2}(\pi/(2\sqrt{2}))\approx 1.832\)), \(r_{0}^{\mathrm{eq}}\approx 0.0241\,r_s\) (\(U_{0}^{\mathrm{eq}}\approx 20.76\)), \(r_{1}^{\mathrm{null}}\approx 0.00256\,r_s\), and asymptotic shell ratio \(r_{n+1}/r_{n}\to\mathrm{e}^{-\sqrt{2}\pi}\approx 0.0118\).
+
+On this exterior chart \(\partial_{r}\Phi_N=GM/r^{2}>0\), and the radial release acceleration~\eqref{eq:release-exact} is
+\begin{equation}
+a^{r}=-\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}\,\frac{GM}{r^{2}}.
 \label{eq:ar}
 \end{equation}
-It points inward at every finite radius. Its magnitude is \(\Omega^{4}GM/r^{2}=\exp(-2r_s/r)\,GM/r^{2}\). The exponent decays faster than any negative power of \(r\) grows, so \(a^{r}\to 0\) as \(r\to 0\). The maximum of the magnitude lies where the derivative of \(-2r_s/r-2\log r\) vanishes, which is \(r=r_s\). The coordinate speed of light is
+Because \(\beta>0\) implies \(\sinh(\sqrt{2}\,\beta)>0\) and \(\cos^{2}\beta\ge 0\), the sign of \(a^{r}\) is governed solely by \(-\sin(2\beta)\). The strong-field region therefore stratifies into an alternating onion-like sequence of attractive and repulsive layers:
+\begin{itemize}
+  \item \textbf{Attractive layers} (\(n\pi<\beta<(n+\tfrac12)\pi\), i.e.\ \(r>r_{0}^{\mathrm{null}}\) for \(n=0\) and \(r_{n}^{\mathrm{null}}<r<r_{n-1}^{\mathrm{eq}}\) for \(n\ge 1\)): \(\sin(2\beta)>0\) and \(a^{r}<0\) (inward attraction). In the outermost attractive layer (\(n=0\)), \(|a^{r}|\) reaches its maximum near \(r_{\max}\approx 1.004\,r_s\) and then decreases smoothly toward zero as \(r\to r_{0}^{\mathrm{null}}\).
+  \item \textbf{Null barriers} (\(\beta=(n+\tfrac12)\pi\), i.e.\ \(r=r_{n}^{\mathrm{null}}\)): \(\cos\beta=0\) and \(\sin(2\beta)=0\), so \(a^{r}=0\) smoothly (a triple zero of \(\cos^{2}\beta\sin(2\beta)\)). Across each barrier the conjugate norm \(\cos\beta\) reverses sign and the rest-frame energy \(H=\Omega mc^{2}\) passes through a minimum valley, flipping gravity from inward attraction to outward repulsion. In the continuum limit \(\Omega=0\) on the barrier, whereas on the occupied discrete dual lattice of Section~\ref{sec:barrier-lattice} the null site is excluded and \(\Omega\ge\sin\delta_N>0\).
+  \item \textbf{Repulsive layers} (\((n+\tfrac12)\pi<\beta<(n+1)\pi\), i.e.\ \(r_{n}^{\mathrm{eq}}<r<r_{n}^{\mathrm{null}}\)): \(\sin(2\beta)<0\) and \(a^{r}>0\) (outward repulsion). Here \(\Omega=|\cos\beta|\) increases as \(r\) decreases, so the static potential energy \(H=\Omega mc^{2}\) rises inward and pushes infalling matter back out.
+  \item \textbf{Antiphase equilibrium shells} (\(\beta=(n+1)\pi\), i.e.\ \(r=r_{n}^{\mathrm{eq}}\)): \(\cos\beta=(-1)^{n+1}\), \(\Omega=|\cos\beta|=1\), and \(a^{r}=0\). Both the static clock rate \(d\tau=\Omega\,dt\) and the coordinate speed of light \(c\Omega^{2}\) recover their vacuum values (\(d\tau=dt\), \(c\Omega^{2}=c\)) on these weightless shells before entering the next deeper attractive layer.
+\end{itemize}
+The coordinate speed of light is
 \begin{equation}
-c\Omega^{2}=c\exp(-r_s/r),
+c\Omega^{2}=c\cos^{2}\beta(r),
 \label{eq:light-floor}
 \end{equation}
-positive at every finite radius. The exact continuation has no horizon and no repulsive layer.
+which oscillates between \(c\) at each equilibrium shell and the strictly positive lattice floor \(c\sin^{2}\delta_N>0\) across each occupied barrier of Section~\ref{sec:barrier-lattice}. Thus the strong-field continuation produces a horizonless multilayer structure of alternating attraction and repulsion without invoking the Killing form \(J\).
 
-The linear truncation \(\beta=\sqrt{r_s/r}=\sqrt{2U}\) is a different reading. It agrees with~\eqref{eq:angle-quadratic} at order \(U\) and disagrees at order \(U^{2}\). Continued as a cosine, \(\Omega=\cos\sqrt{2U}=1-U+U^{2}/6+\cdots\), and on the bookkeeping element
-\[
-\Omega^{2}=1-2U+\frac43 U^{2}+O(U^{3}).
-\]
-The post-Newtonian coefficient in \(g_{00}=-(1-2U+2\beta_{\mathrm{PPN}}U^{2})\) is then \(\beta_{\mathrm{PPN}}=2/3\). The linear piece of \(\Omega^{-2}\) still gives \(\gamma=1\). The perihelion factor is
-\[
-\frac{2-\beta_{\mathrm{PPN}}+2\gamma}{3}=\frac{10}{9}
-\]
-of the Einstein value. The same truncation reaches \(\sqrt{2U}=\pi/2\) at the finite radius \(r=4r_s/\pi^{2}\). Past that radius it produces an outward acceleration and a stack of barriers. Those surfaces are properties of the truncation. They are not properties of~\eqref{eq:angle-law}. The truncation is refused, on the same ground as the conformal promotion of Section~\ref{sec:conformal}: it changes the post-Newtonian clock that the classical tests have already fixed.
+Two simpler alternatives fail one of these two requirements and are rejected:
+\begin{enumerate}
+  \item The \emph{exponential closure} \(\log|\cos\beta|=-U\) (giving \(|\cos\beta|=\mathrm{e}^{-U}\)) shares the same weak-field expansion~\eqref{eq:angle-quadratic}--\eqref{eq:omega-1pn} through \(O(U^{2})\), so it passes the first post-Newtonian tests. However, it compresses the entire unbounded domain \(U\in[0,\infty)\) into \(\beta=\arccos(\mathrm{e}^{-U})\in[0,\pi/2)\), trapping \(\cos\beta>0\) everywhere and eliminating all repulsive layers and multilayer structure.
+  \item The \emph{linear truncation} \(\beta=\sqrt{r_s/r}=\sqrt{2U}\) crosses \(\pi/2\) at \(r=4r_s/\pi^{2}\) and produces alternating layers, but disagrees with~\eqref{eq:angle-quadratic} at order \(U^{2}\). Continued as a cosine, \(\Omega=\cos\sqrt{2U}=1-U+U^{2}/6+\cdots\) and \(\Omega^{2}=1-2U+\frac43 U^{2}+O(U^{3})\), giving \(\beta_{\mathrm{PPN}}=2/3\) with \(\gamma=1\) and a perihelion factor
+  \[
+  \frac{2-\beta_{\mathrm{PPN}}+2\gamma}{3}=\frac{10}{9}
+  \]
+  of the Einstein value, violating the classical post-Newtonian tests.
+\end{enumerate}
+The hyperbolic constitutive law~\eqref{eq:angle-law} resolves this false dichotomy: it satisfies every first post-Newtonian test (\(\gamma=1\), \(\beta_{\mathrm{PPN}}=1\), perihelion factor \(1\)) while preserving the periodic sign reversals of \(\cos\beta\) and the resulting alternating repulsive layers in strong fields.
 
 \subsection{What the scalar angle does not determine}
 \label{sec:ledger}
 
-The established reading is the static scalar \(\beta\), the Euclidean chart, and the Hamiltonian~\eqref{eq:hamiltonian}. Through first post-Newtonian order it gives the light deflection~\eqref{eq:deflection}, the delay~\eqref{eq:shapiro}, and the Einstein perihelion factor. Continued by~\eqref{eq:angle-law}, it gives the release acceleration~\eqref{eq:release-exact}, the redshift~\eqref{eq:redshift}, and the moving clock~\eqref{eq:moving-clock}. The constant \(G\) remains the constant in~\eqref{eq:poisson}. The algebra does not produce it.
+The established reading is the static scalar \(\beta\), the Euclidean chart, and the Hamiltonian~\eqref{eq:hamiltonian}. Through first post-Newtonian order it gives the light deflection~\eqref{eq:deflection}, the delay~\eqref{eq:shapiro}, and the Einstein perihelion factor. Continued by~\eqref{eq:angle-law}, it gives the multilayer release acceleration~\eqref{eq:release-exact} with alternating attractive and repulsive layers, the redshift~\eqref{eq:redshift}, and the moving clock~\eqref{eq:moving-clock}. The constant \(G\) remains the constant in~\eqref{eq:poisson}. The algebra does not produce it.
 
 The same list bounds the theory. The source is \(\rho\). The angle does not assign a source to pressure, to the energy of a null momentum, or to gravitational binding energy, so it does not determine the active gravitational mass that a Nordtvedt test would weigh. The angle read on the four-momentum is a scalar. A gravitomagnetic field is not obtained from it. A wave is not obtained from it, and neither is a propagation speed for such a wave. A cosmological expansion is not obtained from it. The field is not a Killing scalar of a relative rotor; that refusal is the one in Section~\ref{sec:introduction}. These are boundaries of the scalar angle, not results postponed to a second field equation.
 
 \section{Discrete Time and the Compact Dual Angle}
 \label{sec:discretetime}
 
-The refusal of the spacetime continuum hypothesis is the reason the rotor angle is discretized, and the reason the field angle may sit on the same circle. The gravitational reading is \(\cos\beta\). The exact law drives that cosine toward zero only as \(U\to\infty\). The discretization places a floor on the reading in that limit. It does not build a wall at finite radius. The dual sector is compact. The usual sector is not. The intrinsic duality encoded in the biquaternion algebra --- particularly the pseudoscalar \(i\) and the dual map \(X \mapsto Xi\) that reverses the temporal arrow while preserving the Minkowski norm --- compactifies the dual spacetime intrinsically, while leaving the usual spacetime non-compact.
+The refusal of the spacetime continuum hypothesis is the reason the rotor angle is discretized, and the reason the field angle sits on the same discrete circle. The gravitational reading is \(\cos\beta\). Under the hyperbolic constitutive law~\eqref{eq:angle-law}, \(\beta\) crosses the null barriers \(\beta=(n+\frac12)\pi\) at finite radii \(r_{n}^{\mathrm{null}}\), where the continuum interval factor \(\Omega=|\cos\beta|\) would touch zero. The discretization excludes those null sites and places a strictly positive floor on \(\Omega\) across every attractive--repulsive barrier. The dual sector is compact. The usual sector is not. The intrinsic duality encoded in the biquaternion algebra --- particularly the pseudoscalar \(i\) and the dual map \(X \mapsto Xi\) that reverses the temporal arrow while preserving the Minkowski norm --- compactifies the dual spacetime intrinsically, while leaving the usual spacetime non-compact.
 
 We therefore discretize the dual-spacetime rotation angle of the rotor, and we allow the field angle the same lattice:
 \[
@@ -640,28 +678,146 @@ D_N(\theta)=\frac1N\sum_{k=0}^{N-1}\exp\bigl(i\bigl(k-\tfrac{N-1}{2}\bigr)\theta
 \]
 so the bound is the bound on that average. Those centered frequencies are the characters of \(\mathbb{Z}/N\mathbb{Z}\) only for odd \(N\). An amplitude \(f\) on the discrete dual circle has the transform \(\hat f(k)=\sum_j f(j)\exp(-2\pi i\,kj/N)\). It inverts by the conjugate average, and \(\sum_k|\hat f(k)|^2=N\sum_j|f(j)|^2\), so the normalised transform is unitary on that finite Hilbert space. On the three dual angles the factor is \(N^3\). The space records a configuration of the discrete dual angle. The usual rapidity remains continuous. Along one chart axis the points spaced by \(2\pi/N\) are one period. The field that reads winding \(k\) as the plane wave of momentum \(k\) on one carrier equals the amplitude at each of those points. Translation by one spacing shifts the amplitude by one site in the opposite direction, as a field on the whole chart, and it is the evolution generated by the momentum. After \(N\) spacings the displacement is \(2\pi\), and both the field and the amplitude have returned. Multiplication by the phase of an integer momentum multiplies the sampled amplitude by the character of the opposite winding, and the phase that separates this product from a translation is a character of the discrete circle. Off the samples, for \(N>1\), that product is not the field assembled from the character-multiplied amplitude. Multiplication by \(e^{-itx}\) is the evolution generated by the coordinate. At integer time \(n\) the samples see the winding character of \(n\), and at time \(N\) they have returned the amplitude while the field has been multiplied by \(e^{-iNx}\). Shifting the angle by \(s\) and multiplying by the winding character \(\exp(-2\pi i\, rj/N)\) both preserve the inner product of this space. The unit shift and the fundamental character each return the amplitude after \(N\) steps, and after no smaller positive number of steps. Shifting first and then multiplying by the character is \(\exp(-2\pi i\, rs/N)\) times the reverse order. The transform of a shift multiplies winding \(k\) by \(\exp(-2\pi i\, ks/N)\), and the transform of a character-multiplied amplitude, read at label \(k\), is the original transform at label \(k+r\). Circular convolution of two amplitudes is, winding by winding, the product of the transforms. For a nonzero amplitude the number \(A\) of occupied sites and the number \(B\) of occupied windings satisfy \(AB\ge N\), with equality for an amplitude concentrated at one site and for an amplitude concentrated at one winding. On the three dual angles the same bound is \(N^3\), and the transform of an amplitude that separates across the axes is the product of the three transforms.
 
-\subsection{The floor on the lattice}
+\subsection{The floor on the lattice across every barrier}
 \label{sec:barrier-lattice}
 
-The release acceleration~\eqref{eq:ar} of the exact continuation already returns to zero at the origin, and it does not diverge at any finite radius. What the lattice regularizes is not that acceleration. What the lattice keeps is the static clock and the index, in the limit where the exact law drives \(\Omega\) toward zero.
+The release acceleration~\eqref{eq:ar} already vanishes smoothly at every null barrier \(\beta=(n+\frac12)\pi\) and never diverges at any finite radius. What the lattice regularizes is not a force divergence; what it preserves across every layer boundary is the static clock and the refractive index, where the continuum cosine passes through zero.
 
-Under~\eqref{eq:point-omega} the field angle approaches the null value \(\pi/2\) only as \(r\to 0\). It does not occupy that value at a finite radius, and it does not pass it. The gravitational angle, when it is placed on the lattice \(\beta\in(2\pi/N)\mathbb{Z}\), has the same null sites \(\beta=\pi/2+n\pi\). A massive particle at rest has a timelike interval, so a site with \(\cos\beta=0\) is not occupied. If a deep potential would land on a null site, the expressed angle is the nearest occupied neighbour. That neighbour is a floor near the limit point. It is not a surface of the refused truncation.
+Under~\eqref{eq:point-omega} the field angle crosses the null values \(\beta=\pi/2+m\pi\) (\(m\in\mathbb{Z}\)) at the finite barrier radii \(r_{n}^{\mathrm{null}}\) of~\eqref{eq:layer-radii}. When the gravitational angle is placed on the discrete dual lattice \(\beta\in(2\pi/N)\mathbb{Z}\), a massive particle at rest carries a timelike interval, so no site with \(\cos\beta=0\) is occupied. Whenever a potential lands on a null barrier \(\pi/2+m\pi\), the expressed angle sits at the nearest occupied neighbour. That neighbour enforces a uniform positive floor across every attractive--repulsive barrier in the multilayer interior.
 
-Let \(\delta_N\) be the distance from \(\pi/2\) to the nearest occupied lattice point. The lattice spacing is \(2\pi/N\).
+Let \(\delta_N\) be the distance from any null site \(\pi/2+m\pi\) (\(m\in\mathbb{Z}\)) to the nearest occupied lattice point. The lattice spacing is \(2\pi/N\), and because \(|\cos\beta|=|\cos(\beta-m\pi)|\) is \(\pi\)-periodic, the same gap governs every barrier:
 \begin{itemize}
-  \item If \(4\mid N\), the null site itself lies on the lattice and is excluded. The nearest occupied point is one step away, \(\delta_N=2\pi/N\), and \(|\cos\beta|\ge\sin(2\pi/N)\).
+  \item If \(4\mid N\), the null sites \(\pi/2+m\pi\) themselves lie on the lattice and are excluded. The nearest occupied point is one step away, \(\delta_N=2\pi/N\), and \(|\cos\beta|\ge\sin(2\pi/N)\).
   \item If \(N\equiv 2\pmod{4}\), then \(\delta_N=\pi/N\) and \(|\cos\beta|\ge\sin(\pi/N)\).
   \item Otherwise \(\delta_N=\pi/(2N)\) and \(|\cos\beta|\ge\sin\bigl(\pi/(2N)\bigr)\).
 \end{itemize}
-On every occupied site \(\Omega\ge\sin\delta_N>0\). The static clock does not stop. The index and the coordinate speed of Section~\ref{sec:interaction} obey
+For every \(N>4\) and on every occupied site across all attractive and repulsive layers, \(\Omega=|\cos\beta|\ge\sin\delta_N>0\). The static clock never stops at any barrier. The index and the coordinate speed of Section~\ref{sec:interaction} obey
 \begin{equation}
 n=\Omega^{-2}\le\sin^{-2}\delta_N,\qquad
-\biggl|\frac{d\mathbf{x}}{dt}\biggr|\ge c\sin^{2}\delta_N.
+\biggl|\frac{d\mathbf{x}}{dt}\biggr|\ge c\sin^{2}\delta_N>0.
 \label{eq:index-ceiling}
 \end{equation}
-The solar system does not approach a null site. This floor belongs to the limit \(U\to\infty\) of the exact law. The limit \(N\to\infty\) restores a continuum in which \(\Omega\) may reach zero only at that ideal point: the clock would stop there and the coordinate speed of light would vanish there. At each finite \(N\), and at every finite radius of~\eqref{eq:point-omega}, neither does.
+The solar system lies far outside the first barrier \(r_{0}^{\mathrm{null}}\approx 0.273\,r_s\). The floor~\eqref{eq:index-ceiling} governs strong-field crossing of every layer boundary \(r_{n}^{\mathrm{null}}\). The continuum limit \(N\to\infty\) would restore ideal null surfaces where \(\Omega=0\) and the coordinate speed of light momentarily vanishes; at every finite \(N>4\), neither vanishes anywhere, and no event horizon forms.
 
-Read as a step from one occupied angle to the next, the change in \(\Omega\) is finite. When \(4\mid N\), the null site is excluded, and the two occupied distances on one side of the barrier are \(\delta_N\) and \(2\delta_N\). Then \(\Omega\) is \(\sin\delta_N\) and \(\sin(2\delta_N)\), and the ratio is \(2+O(\delta_N^{2})\). The step that skips the excluded site, from distance \(\delta_N\) on one side to distance \(\delta_N\) on the other, does not change \(\Omega\). When \(N\equiv 2\pmod{4}\), the two sites that bracket the barrier both lie at distance \(\delta_N\), and the step between them does not change \(\Omega\). The next step, from \(\delta_N\) to \(3\delta_N\), changes it by a factor \(3+O(\delta_N^{2})\). Otherwise the bracketing sites lie at \(\delta_N\) and \(3\delta_N\), one lattice step apart, and the ratio is \(3+O(\delta_N^{2})\). In every case the change of one step stays finite. The floor~\eqref{eq:index-ceiling} is a different statement from the bound \(|D_N|\le 1\).
+Read as a step from one occupied angle to the next across a barrier, the change in \(\Omega\) is finite. When \(4\mid N\), the null site is excluded, and the two occupied distances on one side of the barrier are \(\delta_N\) and \(2\delta_N\). Then \(\Omega\) is \(\sin\delta_N\) and \(\sin(2\delta_N)\), and the ratio is \(2+O(\delta_N^{2})\). The step that crosses the excluded barrier, from distance \(\delta_N\) on the attractive side to distance \(\delta_N\) on the repulsive side, leaves \(\Omega\) unchanged (ratio \(1\)). When \(N\equiv 2\pmod{4}\), the two sites that bracket the barrier both lie at distance \(\delta_N\), and the crossing step between them leaves \(\Omega\) unchanged; the next step, from \(\delta_N\) to \(3\delta_N\), changes it by a factor \(3+O(\delta_N^{2})\). Otherwise the bracketing sites lie at \(\delta_N\) and \(3\delta_N\), one lattice step apart, and the ratio is \(3+O(\delta_N^{2})\). In every case the transition from an attractive layer into a repulsive layer stays finite and nonsingular. The floor~\eqref{eq:index-ceiling} is a different statement from the bound \(|D_N|\le 1\).
+
+\section{Torsion Stars: Multilayer Reinterpretation of Black Holes}
+\label{sec:torsion-stars}
+
+In general relativity, gravitational collapse below the Schwarzschild radius \(r_s=2GM/c^{2}\) produces a black hole~\cite{schwarzschild1916}: an event horizon where the static clock stops and the coordinate speed of light vanishes, enclosing a central singularity. In the present framework both features are absent, and the collapsed interior is not featureless: it is stratified into alternating attractive and repulsive shells. Under the hyperbolic constitutive law~\eqref{eq:angle-law}, once the gravitational potential deepens past the first null threshold \(U_{0}^{\mathrm{null}}=\sinh^{2}(\pi/(2\sqrt{2}))\approx 1.832\), the field angle \(\beta\) passes \(\pi/2\), gravity reverses into a repulsive layer that resists further collapse, and still deeper potentials generate successive alternating attractive and repulsive layers. On the occupied dual lattice of Section~\ref{sec:barrier-lattice}, every null barrier \(\cos\beta=0\) is excluded so that \(\Omega\ge\sin\delta_N>0\) everywhere. What astronomical observations classify as black holes~\cite{abbott2016,eht2019} are therefore reinterpreted here as \emph{multilayer torsion stars}: horizonless, singularity-free, onion-stratified compact bodies sustained on the Euclidean chart.
+
+\subsection{Definition of a multilayer torsion star}
+\label{sec:torsion-star-def}
+
+A \emph{torsion star} of mass \(M\) and physical radius \(R\) is a self-gravitating, spherically symmetric (or compact) bound mass configuration on the Euclidean chart whose gravitational field is the unwrapped scalar angular difference \(\beta(\mathbf{x})\in[0,\infty)\) between the usual and dual frames, determined by Poisson's equation~\eqref{eq:poisson} and the hyperbolic constitutive law~\eqref{eq:angle-law},
+\begin{equation}
+\sinh^{2}\!\left(\frac{\beta(\mathbf{x})}{\sqrt{2}}\right)=-\frac{\Phi_N(\mathbf{x})}{c^{2}}=U(\mathbf{x}),
+\qquad
+\Omega(\mathbf{x})=\bigl|\cos\beta(\mathbf{x})\bigr|,
+\label{eq:torsion-star-omega}
+\end{equation}
+together with the mass-shell Hamiltonian~\eqref{eq:hamiltonian} and, on the discrete dual circle \(\beta\in(2\pi/N)\mathbb{Z}\) (\(N>4\)), the occupied-lattice floor \(\Omega\ge\sin\delta_N>0\) of~\eqref{eq:index-ceiling}. The name records that gravity is the frame misalignment \(\beta\) carried by matter, rather than curvature of an autonomous manifold.
+
+The astrophysical regime corresponding to a non-rotating black hole is an ultracompact torsion star whose physical radius lies inside the exterior photon sphere \(r_{\mathrm{ph}}\approx 1.083\,r_s\) (and, in the stratified regime, whose central potential exceeds the first reversal threshold):
+\begin{equation}
+U(0)=-\frac{\Phi_N(0)}{c^{2}}>U_{0}^{\mathrm{null}}=\sinh^{2}\!\left(\frac{\pi}{2\sqrt{2}}\right)\approx 1.832,
+\qquad\text{equivalently}\qquad
+\beta(0)>\frac{\pi}{2}.
+\label{eq:torsion-star-compact}
+\end{equation}
+Three structural properties replace the classical black hole:
+\begin{enumerate}
+  \item \textbf{Multilayer alternating attraction and repulsion (onion structure).} Whenever \(\beta(0)>\pi/2\), the interior divides into \(\lfloor 2\beta(0)/\pi\rfloor+1\) concentric layers: an outer attractive envelope (\(0<\beta<\pi/2\), \(a^{r}<0\)), a first repulsive layer (\(\pi/2<\beta<\pi\), \(a^{r}>0\)) that opposes inward infall and halts collapse, followed at deeper central potentials by a second attractive layer (\(\pi<\beta<3\pi/2\), \(a^{r}<0\)), a second repulsive layer (\(3\pi/2<\beta<2\pi\), \(a^{r}>0\)), and so on, separated alternately by null barriers \(\beta=(n+\frac12)\pi\) and weightless antiphase equilibrium shells \(\beta=(n+1)\pi\).
+  \item \textbf{No event horizon and no singularity.} At every null barrier, the release acceleration~\eqref{eq:release-exact} vanishes smoothly without diverging. On the occupied dual lattice (\(N>4\)), null sites are excluded across every barrier, so both the static clock \(d\tau=\Omega\,dt\ge\sin\delta_N\,dt\) and the coordinate speed of light \(c\Omega^{2}\ge c\sin^{2}\delta_N\) stay strictly positive everywhere. No one-way causal surface forms at \(r_s\), at any \(r_{n}^{\mathrm{null}}\), or at any finite radius.
+  \item \textbf{Multilayer structure without the Killing form.} Unlike the earlier formulation built from the Killing form \(J\) of a relative rotor (which introduced a saturated chart cutoff \(A_{\min}=\mathrm{e}^{-\pi\sqrt{3}}\) at \(r_\star>r_s\)), the present multilayer structure emerges directly from the periodicity of the frame-mismatch cosine \(\cos\beta\) under the first post-Newtonian-consistent hyperbolic law~\eqref{eq:angle-law}, using neither \(J\) nor the rejected \(10/9\)-perihelion truncation \(\beta=\sqrt{r_s/r}\).
+\end{enumerate}
+
+\subsection{Interior multilayer profile, surface redshift, and central core}
+\label{sec:torsion-star-interior}
+
+To make the interior layering explicit, consider a uniform spherical torsion star of mass \(M\) and physical radius \(R\). Inside \(0\le r\le R\), Poisson's equation~\eqref{eq:poisson} yields
+\begin{equation}
+\Phi_N(r)=-\frac{GM}{2R}\left(3-\frac{r^{2}}{R^{2}}\right)\le 0,
+\qquad
+U(r)=\frac{r_s}{4R}\left(3-\frac{r^{2}}{R^{2}}\right),
+\qquad
+\partial_r\Phi_N(r)=\frac{GM\,r}{R^{3}},
+\label{eq:uniform-potential}
+\end{equation}
+joining continuously to the exterior value \(U(R)=r_s/(2R)\) at the surface and attaining its maximum \(U(0)=3r_s/(4R)\) at the center. By the constitutive law~\eqref{eq:angle-law}, the interior angle profile is
+\begin{equation}
+\beta(r)=\sqrt{2}\,\operatorname{arsinh}\!\sqrt{\frac{r_s}{4R}\left(3-\frac{r^{2}}{R^{2}}\right)},
+\qquad
+\Omega(r)=\bigl|\cos\beta(r)\bigr|,
+\label{eq:uniform-omega}
+\end{equation}
+strictly decreasing from \(\beta(0)\) at the center to \(\beta(R)\) at the surface. By~\eqref{eq:release-exact} the radial release acceleration inside the star is
+\[
+a^{r}(r)=-\frac{\cos^{2}\beta(r)\,\sin(2\beta(r))}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta(r))}\,\frac{GM\,r}{R^{3}}.
+\]
+Because \(\beta(r)\) is continuous and strictly decreasing on \([0,R]\), the intermediate value theorem guarantees exact interior layer thresholds as compactness \(r_s/R\) increases:
+\begin{itemize}
+  \item For \(R < \frac{3}{4 U_{0}^{\mathrm{null}}}\,r_s \approx 0.409\,r_s\), one has \(\beta(0)>\pi/2\), so the star contains an interior \textbf{repulsive core} (\(a^{r}>0\)) surrounded by an outer attractive envelope (\(a^{r}<0\)), separated by a null barrier inside \((0,R)\).
+  \item For \(R < \frac{3}{4 U_{0}^{\mathrm{eq}}}\,r_s \approx 0.0361\,r_s\), one has \(\beta(0)>\pi\), producing a \textbf{three-layer star}: an outer attractive envelope, a middle repulsive shell, an antiphase equilibrium shell (\(\beta=\pi\), \(\Omega=1\), \(a^{r}=0\)), and a second inner attractive core.
+  \item For \(R < \frac{3}{4 U_{1}^{\mathrm{null}}}\,r_s \approx 0.00384\,r_s\), one has \(\beta(0)>3\pi/2\), exciting a second inner repulsive core (four layers), and so forth, with \(\lfloor 2\beta(0)/\pi\rfloor+1\) alternating attractive and repulsive layers in general.
+\end{itemize}
+At the surface \(r=R\), a photon emitted radially to infinity suffers the gravitational redshift~\eqref{eq:redshift},
+\begin{equation}
+1+z=\frac{\nu_{\mathrm{em}}}{\nu_{\mathrm{rec}}}=\frac{1}{\Omega(R)}=\frac{1}{\bigl|\cos\beta(R)\bigr|},
+\label{eq:surface-redshift}
+\end{equation}
+which remains finite everywhere on the occupied dual lattice (\(1+z\le\sin^{-1}\delta_N\)) and becomes large whenever the surface lies close to a null barrier. At the geometric center \(r=0\), \(\partial_{r}\Phi_N(0)=0\) so the weight vanishes (\(a^{r}(0)=0\)) regardless of the number of layers. Meanwhile the static clock rate \(\Omega(r)=|\cos\beta(r)|\) is not monotone in the interior: it drops toward the floor \(\sin\delta_N\) at each null barrier, rises back to the exact vacuum rate \(\Omega=1\) (\(d\tau=dt\)) on every antiphase equilibrium shell \(\beta(r)=(n+1)\pi\), and remains strictly positive at the center (\(\Omega(0)\ge\sin\delta_N\), approaching the vacuum rate whenever \(\beta(0)\) sits near an integer multiple of \(\pi\)).
+
+\subsection{Exterior photon sphere, apparent shadow, and multilayer ray propagation}
+\label{sec:torsion-star-shadow}
+
+Despite lacking an event horizon, an ultracompact multilayer torsion star reproduces the optical signature of a dark shadow. For a photon (\(m=0\)), the Hamiltonian~\eqref{eq:hamiltonian} is \(H=\Omega^{2}c|\mathbf{p}|\), conserved along rays on a static \(\Omega(r)\), and spherical symmetry conserves the orbital angular momentum \(L=|\mathbf{r}\times\mathbf{p}|\). Writing \(b=cL/H\) for the impact parameter at infinity and decomposing \(|\mathbf{p}|^{2}=p_r^{2}+L^{2}/r^{2}\) gives
+\begin{equation}
+p_r^{2}=L^{2}\left(\frac{1}{b^{2}\Omega^{4}(r)}-\frac{1}{r^{2}}\right)
+=\frac{L^{2}}{b^{2}r^{2}}\bigl(B(r)^{2}-b^{2}\bigr),
+\qquad
+B(r)\equiv\frac{r}{\Omega^{2}(r)}=\frac{r}{\cos^{2}\beta(r)}.
+\label{eq:photon-radial}
+\end{equation}
+A radial turning point (\(p_r=0\)) occurs where \(B(r)=b\). In the exterior first attractive layer (\(r>r_{0}^{\mathrm{null}}\), where \(0<\beta<\pi/2\)), differentiating \(\log B(r)=\log r-2\log\cos\beta\) with \(U=r_s/(2r)=\sinh^{2}(\beta/\sqrt{2})\) gives
+\[
+r\,\frac{B'(r)}{B(r)}
+=1-2U\,\frac{d\beta}{dU}\tan\beta
+=1-\sqrt{2}\,\tanh\!\left(\frac{\beta}{\sqrt{2}}\right)\tan\beta.
+\]
+The function \(\sqrt{2}\,\tanh(\beta/\sqrt{2})\tan\beta\) is strictly increasing on \((0,\pi/2)\), lies strictly below \(1\) at \(\beta=\pi/6\) (since \(\tanh x<1\) and \(\sqrt{2}/\sqrt{3}<1\)), and lies strictly above \(1\) at \(\beta=\pi/3\) (since \(\sqrt{6}\tanh(\pi/(3\sqrt{2}))>1\)). Hence \(B(r)\) attains a unique exterior minimum---an unstable circular photon orbit strictly outside the first null barrier \(r_{0}^{\mathrm{null}}\approx 0.273\,r_s\)---at the unique root \(\beta_{\mathrm{ph}}\in(\pi/6,\pi/3)\) of
+\begin{equation}
+\sqrt{2}\,\tanh\!\left(\frac{\beta_{\mathrm{ph}}}{\sqrt{2}}\right)\tan\beta_{\mathrm{ph}}=1,
+\label{eq:photon-sphere-eq}
+\end{equation}
+numerically
+\begin{equation}
+\beta_{\mathrm{ph}}\approx 0.8992,
+\qquad
+r_{\mathrm{ph}}\approx 1.083\,r_s\approx 2.166\,\frac{GM}{c^{2}},
+\qquad
+b_{\mathrm{crit}}=B(r_{\mathrm{ph}})\approx 2.797\,r_s\approx 5.593\,\frac{GM}{c^{2}}.
+\label{eq:photon-sphere}
+\end{equation}
+Whenever the physical surface lies inside \(r_{\mathrm{ph}}\) (in particular for every multilayer torsion star with \(R<0.409\,r_s\)), rays with \(b>b_{\mathrm{crit}}\) turn back outside \(r_{\mathrm{ph}}\) and escape to infinity, producing strong-field gravitational lensing outside the shadow edge \(b_{\mathrm{crit}}\). (For comparison, the Schwarzschild shadow radius in general relativity is \(3\sqrt{3}\,GM/c^{2}\approx 5.196\,GM/c^{2}\), differing from~\eqref{eq:photon-sphere} by about \(7.6\%\).)
+
+Rays with \(0<b<b_{\mathrm{crit}}\) cross \(r=r_{\mathrm{ph}}\) inward into the strong-field multilayer region, where the refractive index oscillates across the stratified shells:
+\begin{itemize}
+  \item At each occupied null barrier \(r_{n}^{\mathrm{null}}\), \(\Omega\) drops to the positive lattice floor \(\sin\delta_N\), so \(B(r)\) reaches a large finite barrier peak bounded by \(r\sin^{-2}\delta_N\) and the coordinate speed of light slows to \(c\sin^{2}\delta_N>0\).
+  \item Inside each repulsive layer, \(\Omega\) rises back toward \(1\), so \(B(r)\) drops to \(B(r_{n}^{\mathrm{eq}})=r_{n}^{\mathrm{eq}}\) on each antiphase equilibrium shell, forming stratified optical valleys between the barriers.
+  \item If the stratified matter shells are opaque, infalling rays with \(b<b_{\mathrm{crit}}\) are absorbed or thermalized and re-emitted with strong redshift~\eqref{eq:surface-redshift}; if a core region is transparent, an unabsorbed ray reaches an inner turning point \(r_{\mathrm{turn}}\) where \(B(r_{\mathrm{turn}})=b\) (since \(B(r)\le r\sin^{-2}\delta_N\to 0\) as \(r\to 0\) on the occupied lattice) and emerges back to infinity after a finite coordinate delay governed by~\eqref{eq:index-ceiling}.
+\end{itemize}
+In either case, an external observer looking within impact parameter \(b<b_{\mathrm{crit}}\) sees an apparent shadow~\cite{eht2019} formed by photon-sphere capture, stratified absorption, strong gravitational redshift, and barrier delay, without an event horizon.
+
+\subsection{What torsion stars do not imply}
+\label{sec:torsion-star-boundaries}
+
+In keeping with the boundaries recorded in Section~\ref{sec:ledger}, the multilayer torsion-star description does not claim effects that the static scalar angle \(\beta\) does not determine:
+\begin{itemize}
+  \item While the alternating shells produce stratified optical turning points, the static scalar field supplies no boundary condition or waveform for gravitational waves~\cite{abbott2016} and does not derive a ringdown echo train~\cite{abedi2017}.
+  \item Neither rotor tunneling, nor a Hawking thermal flux~\cite{hawking1975}, nor a quantum resolution of the black-hole information paradox~\cite{hawking1976}, nor a periodic modulation of accretion luminosity is derived from~\eqref{eq:torsion-star-omega} or from the lattice floor~\eqref{eq:index-ceiling} (though the classical horizon-based loss surface is absent because no horizon forms).
+  \item Rotating compact objects---the counterpart of the Kerr geometry~\cite{kerr1963}---involve frame dragging and gravitomagnetic components, which lie outside a single static scalar angle \(\beta\) as noted in Section~\ref{sec:ledger}.
+\end{itemize}
 
 \section{Conclusions}
 \label{sec:conclusions}
@@ -672,13 +828,13 @@ The sixteen-real-dimensional biquaternion algebra isomorphic to \(\mathrm{Cl}(3,
 \]
 The time component never vanishes, and at rest it equals \(1\). The equality \(\gamma_{\mathrm{eff}}=dt/d\tau\) belongs to the unexcited rotor \(\theta=0\). The length of that kinematic interval is \(ct\,|\cos\theta|\). It is not the gravitational clock. The field angle \(\beta\) is a different angle, fixed by the surrounding mass. Gravity is \(\cos\beta\). At rest the field versor induces the quadratic form \(\cos^{2}\beta\,\eta\). That form is the rest-frame reading of the field angle. Promoting it to a propagation metric gives a straight null ray, \(\gamma=-1\), and, under the strict square \(\beta^{2}/2=U\), a perihelion of \(-2/9\) the Einstein value. That reading is refused. The Killing form of a relative rotor is not the definition of \(\beta\).
 
-The constitutive law on \(\Phi_N\le 0\) is \(\log|\cos\beta|=\Phi_N/c^{2}\), so the weak-field expansion is \(\beta^{2}/2=U-\frac13 U^{2}+O(U^{3})\). The map is a postulate. Overlapping sources add \(\Phi_N\). The factor \(\Omega\) on the four-momentum is the product of the separate factors, and the linear piece of \(\beta^{2}\) adds with \(\Phi_N\). The angles themselves do not. The constant \(G\) is the constant in \(\nabla^{2}\Phi_N=4\pi G\rho\). The usual chart stays Euclidean. Energy and momentum are one grade-1 element \(P\). The field acts by the two scalar readings of Section~\ref{sec:four-momentum}. The shear axis is a gauge of the inverse dual map and drops out of those readings. The inertial four-momentum \(\Pi\) has \(H=\Omega E\) and \(\boldsymbol{\pi}=\Omega\mathbf{p}\). The mass shell \(\Pi^{2}=-m^{2}c^{2}\) is
+The constitutive law on \(\Phi_N\le 0\) (\(U=-\Phi_N/c^{2}\ge 0\)) is the hyperbolic angle law \(\sinh^{2}(\beta/\sqrt{2})=U\), equivalently \(\cosh(\sqrt{2}\,\beta)=1+2U\) and \(\beta=\sqrt{2}\,\operatorname{arsinh}\sqrt{U}\), so the weak-field expansion is \(\beta^{2}/2=U-\frac13 U^{2}+O(U^{3})\) and \(\Omega=|\cos\beta|=1-U+\frac12 U^{2}+O(U^{3})\). The map is a postulate. Overlapping sources add \(\Phi_N\), so \(\sinh^{2}(\beta/\sqrt{2})\) adds linearly; the angles themselves do not add, and \(\Omega\) agrees with the product of the separate factors through order \(U^{2}\). The constant \(G\) is the constant in \(\nabla^{2}\Phi_N=4\pi G\rho\). The usual chart stays Euclidean. Energy and momentum are one grade-1 element \(P\). Wherever \(\cos\beta\neq 0\)---in both positive-cosine and negative-cosine layers---the rest-frame action factors as \(\mathcal{A}_{\beta}=\Omega\,L_{\beta}\) with \(L_{\beta}\in\mathrm{SO}^{+}(3,1)\), so the shear axis drops out of both scalar readings. The inertial four-momentum \(\Pi\) has \(H=\Omega E\) and \(\boldsymbol{\pi}=\Omega\mathbf{p}\). The mass shell \(\Pi^{2}=-m^{2}c^{2}\) is
 \[
 H=\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}.
 \]
 On a static \(\Omega\), \(H\) is conserved. A photon keeps \(\theta=0\). It reads the field \(\Omega\). It carries a null momentum of the usual sector, so its coordinate speed is \(c\Omega^{2}\). The deflection is \(4GM/(c^{2}b)\), and the delay is~\eqref{eq:shapiro}. The redshift is~\eqref{eq:redshift}. The moving clock is~\eqref{eq:moving-clock}. The bookkeeping line element reproduces the Hamiltonian, with coefficients \(\gamma=1\) and \(\beta_{\mathrm{PPN}}=1\), and the perihelion factor equals the Einstein value. Those coefficients do not shorten a rod. Empty space leaves \(\cos\beta=1\). Special relativity is \(\theta=0\) together with \(\beta=0\). A negative scalar interference factor of the rotor leaves \(\gamma_{\mathrm{eff}}\) strictly positive: the time component does not run backward.
 
-The same law continued exactly gives \(\Omega=\exp(-r_s/(2r))\) outside a point mass. The release acceleration is \(-\Omega^{4}GM/r^{2}\,\hat{r}\), inward at every finite radius, maximum at \(r=r_s\), and returning to zero at the origin. The coordinate speed of light \(c\exp(-r_s/r)\) stays positive. There is no horizon and no repulsive layer. The truncation \(\beta=\sqrt{r_s/r}\) yields perihelion \(10/9\) of the Einstein value on the same bookkeeping element, and it is refused. On the occupied lattice the clock and the index obey the floor~\eqref{eq:index-ceiling} as \(U\to\infty\). The scalar angle does not determine a gravitomagnetic field, a wave, a wave speed, a source other than \(\rho\), or a cosmology; that ledger is Section~\ref{sec:ledger}. The rotor angle may be taken on the lattice \((2\pi/N)\mathbb{Z}\) while the usual rapidity remains continuous. The Dirichlet kernel of \(N\) dual phases is bounded, and that bound is not the floor on \(\Omega\). The finite Fourier transform on the discrete dual circle is unitary. The multiplication table of the algebra is recorded in the appendix.
+Continued into strong fields, the same hyperbolic law lets \(\beta\) grow without bound and cross every null barrier \(\beta=(n+\frac12)\pi\) and antiphase equilibrium shell \(\beta=(n+1)\pi\) at finite radii~\eqref{eq:layer-radii}. The universal release law \(-\Omega^{3}c^{2}\partial_{i}\Omega\) evaluates to \(a^{i}=-\bigl(\cos^{2}\beta\,\sin(2\beta)/(\sqrt{2}\sinh(\sqrt{2}\,\beta))\bigr)\partial_{i}\Phi_N\): it recovers Newtonian gravity as \(\beta\to 0\), vanishes smoothly at every barrier and equilibrium shell, and strictly alternates between attractive layers (\(n\pi<\beta<(n+\frac12)\pi\)) and repulsive layers (\((n+\frac12)\pi<\beta<(n+1)\pi\)). Both the exponential closure \(\log|\cos\beta|=-U\) (which forbids repulsive layers) and the linear truncation \(\beta=\sqrt{r_s/r}\) (which shifts the perihelion to \(10/9\)) are rejected. On the occupied dual lattice (\(N>4\)), every null site \(\cos\beta=0\) is excluded across all barriers, keeping \(\Omega\ge\sin\delta_N>0\) and \(c\Omega^{2}\ge c\sin^{2}\delta_N>0\) everywhere so that no event horizon forms. Ultracompact masses with \(\beta(0)>\pi/2\) are therefore horizonless, singularity-free multilayer torsion stars: they carry an onion-like interior of \(\lfloor 2\beta(0)/\pi\rfloor+1\) alternating attractive and repulsive layers, finite surface redshift~\eqref{eq:surface-redshift}, vanishing central weight with vacuum-rate clocks on every antiphase equilibrium shell, and a unique exterior photon sphere at \(r_{\mathrm{ph}}\approx 1.083\,r_s\) casting an apparent shadow of critical impact parameter \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\), without implying gravitational wave echoes, Hawking radiation, or gravitomagnetic spin. The scalar angle does not determine a gravitomagnetic field, a wave, a wave speed, a source other than \(\rho\), or a cosmology; that ledger is Section~\ref{sec:ledger}. The rotor angle may be taken on the lattice \((2\pi/N)\mathbb{Z}\) while the usual rapidity remains continuous. The Dirichlet kernel of \(N\) dual phases is bounded, and that bound is not the floor on \(\Omega\). The finite Fourier transform on the discrete dual circle is unitary. The multiplication table of the algebra is recorded in the appendix.
 
 \clearpage
 \appendix
@@ -776,6 +932,42 @@ C.~M.~Will,
 K.~Schwarzschild,
 ``\"Uber das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie,''
 \textit{Sitzungsber.\ K.\ Preuss.\ Akad.\ Wiss.}, 189--196 (1916).
+
+\bibitem{kerr1963}
+R.~P.~Kerr,
+``Gravitational field of a spinning mass as an example of algebraically special metrics,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{11}, 237--238 (1963).
+\url{https://doi.org/10.1103/PhysRevLett.11.237}.
+
+\bibitem{abbott2016}
+B.~P.~Abbott \textit{et~al.}\ (LIGO Scientific and Virgo Collaborations),
+``Observation of gravitational waves from a binary black hole merger,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{116}, 061102 (2016).
+\url{https://doi.org/10.1103/PhysRevLett.116.061102}.
+
+\bibitem{eht2019}
+Event Horizon Telescope Collaboration,
+``First M87 Event Horizon Telescope results. I. The shadow of the supermassive black hole,''
+\textit{Astrophys.\ J.\ Lett.} \textbf{875}, L1 (2019).
+\url{https://doi.org/10.3847/2041-8213/ab0ec7}.
+
+\bibitem{hawking1975}
+S.~W.~Hawking,
+``Particle creation by black holes,''
+\textit{Commun.\ Math.\ Phys.} \textbf{43}, 199--220 (1975).
+\url{https://doi.org/10.1007/BF02345020}.
+
+\bibitem{hawking1976}
+S.~W.~Hawking,
+``Breakdown of predictability in gravitational collapse,''
+\textit{Phys.\ Rev.\ D} \textbf{14}, 2460--2473 (1976).
+\url{https://doi.org/10.1103/PhysRevD.14.2460}.
+
+\bibitem{abedi2017}
+J.~Abedi, H.~Dykaar, and N.~Afshordi,
+``Echoes from the abyss: tentative evidence for Planck-scale structure at black hole horizons,''
+\textit{Phys.\ Rev.\ D} \textbf{96}, 082004 (2017).
+\url{https://doi.org/10.1103/PhysRevD.96.082004}.
 
 \bibitem{mach1883}
 E.~Mach,

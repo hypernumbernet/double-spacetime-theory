@@ -1,11 +1,13 @@
-import DoubleSpacetimeTheory.Gravity.FourMomentum
+import DoubleSpacetimeTheory.Gravity.Constitutive
 
 /-!
 # The moving clock and the redshift
 
 The proper-time rate is `Ω √(1 - v²/(c² Ω⁴))`, and the local speed is `v/Ω²`.
-Along a ray `E = H/Ω`, so a conserved `H` makes the received frequency
-`Ω_em/Ω_rec = exp(-(Φ_rec - Φ_em)/c²)`.
+Along a ray `E = H/Ω`, so a conserved `H` gives the exact frequency ratio
+`ν_rec / ν_em = Ω_em / Ω_rec = |cos β_em| / |cos β_rec|` across every layer.
+At an antiphase equilibrium shell `β = n π`, `Ω = 1` and the static clock runs
+at the vacuum rate.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -29,16 +31,22 @@ lemma ray_energy {Ω c H : ℝ} (hΩ : 0 < Ω) (hc : 0 < c) :
 lemma energy_inverse {Ω H : ℝ} (hΩ : Ω ≠ 0) : H / Ω = H * Ω⁻¹ := by
   field_simp [hΩ]
 
-/-- Conserved `H` sends the frequency ratio to `Ω_em/Ω_rec = exp(-ΔΦ/c²)`,
-where `ΔΦ` is the potential at reception minus the potential at emission. -/
-lemma redshift {Ωe Ωr Φe Φr c H : ℝ} (hΩe : 0 < Ωe) (hΩr : 0 < Ωr) (hc : c ≠ 0)
-    (hH : H ≠ 0) (hΩe' : Ωe = exp (Φe / c ^ 2)) (hΩr' : Ωr = exp (Φr / c ^ 2)) :
-    (H / Ωr) / (H / Ωe) = Ωe / Ωr ∧ Ωe / Ωr = exp (-(Φr - Φe) / c ^ 2) := by
-  constructor
-  · field_simp [hΩe.ne', hΩr.ne', hH]
-  · rw [hΩe', hΩr', ← exp_sub]
-    congr 1
-    field_simp [hc]
-    ring
+/-- Conserved `H` gives the exact gravitational redshift ratio
+`ν_rec / ν_em = Ω_em / Ω_rec = |cos β_em| / |cos β_rec|`. -/
+lemma redshift_ratio {Ωe Ωr H : ℝ} (hΩe : 0 < Ωe) (hΩr : 0 < Ωr) (hH : H ≠ 0) :
+    (H / Ωr) / (H / Ωe) = Ωe / Ωr := by
+  field_simp [hΩe.ne', hΩr.ne', hH]
+
+/-- At any antiphase equilibrium shell `β = n π`, `|cos β| = 1`, so the static
+clock rate returns to the vacuum rate. -/
+lemma antiphase_vacuum_clock (n : ℤ) : |cos (n * π)| = 1 := by
+  rw [cos_int_mul_pi, abs_zpow, abs_neg, abs_one, one_zpow]
+
+/-- Weak-field first-order redshift: `(1 + Φ_e / c²) / (1 + Φ_r / c²)` has linear
+numerator difference `-(Φ_r - Φ_e) / c²`. -/
+lemma redshift_weak_first_order (Φe Φr c : ℝ) (hc : c ≠ 0) :
+    (1 + Φe / c ^ 2) - (1 + Φr / c ^ 2) = -(Φr - Φe) / c ^ 2 := by
+  field_simp [hc]
+  ring
 
 end DoubleSpacetimeTheory

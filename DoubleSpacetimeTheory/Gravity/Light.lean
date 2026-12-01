@@ -1,4 +1,4 @@
-import DoubleSpacetimeTheory.Gravity.FourMomentum
+import DoubleSpacetimeTheory.Gravity.Constitutive
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -8,11 +8,14 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # Light, the Shapiro delay, and the PPN coefficients
 
-A photon has coordinate speed `c Ω²` and index `Ω⁻²`. With `log Ω = -U` the
-index is `exp(2U)`, whose derivative at zero is `2`. The straight-path integral
-of `b/r³` from `-R` to `R` is `(2/b) R/√(R²+b²)`, and the limit is `2/b`, so the
-deflection is `4GM/(c² b)`. The energy-only coupling gives half of that. The
-bookkeeping element has `γ = 1`, `β_PPN = 1`, and perihelion factor `1`.
+A photon has coordinate speed `c Ω²` and index `n = Ω⁻² = (cos β)⁻²`.
+Under the hyperbolic constitutive law `U = sinh(β / √2)²`, the weak-field
+expansions are `Ω = 1 - U + U²/2 + O(U³)`, `Ω² = 1 - 2U + 2U² + O(U³)`,
+and `n = Ω⁻² = 1 + 2U + O(U²)`. In particular, `(log n) / U → 2` as `β → 0`.
+The straight-path integral of `b/r³` from `-R` to `R` is `(2/b) R/√(R²+b²)`,
+with limit `2/b`, so the deflection is `4GM/(c² b)`. The energy-only coupling
+gives half of that. The bookkeeping element has `γ = 1`, `β_PPN = 1`, and
+perihelion factor `1`.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -26,14 +29,62 @@ lemma photon_speed {Ω c : ℝ} : Ω ^ 2 * c = c * Ω ^ 2 := by ring
 lemma refractive_index {Ω : ℝ} (hΩ : Ω ≠ 0) : (Ω ^ 2)⁻¹ = Ω⁻¹ ^ 2 := by
   field_simp [hΩ]
 
-lemma index_linear (U : ℝ) : deriv (fun t => exp (2 * t)) U = 2 * exp (2 * U) := by
-  have hchain : HasDerivAt (fun t => 2 * t) 2 U := by
-    simpa using (hasDerivAt_id U).const_mul 2
-  have h := (hasDerivAt_exp (2 * U)).comp U hchain
-  simp [mul_comm, h.deriv, Function.comp]
-
-lemma index_at_zero : deriv (fun t => exp (2 * t)) 0 = 2 := by
-  simpa using index_linear 0
+/-- Weak-field slope of the refractive index `n(β) = (cos β)⁻²` with respect to
+`U(β) = sinh(β / √2)²`: `((cos β)⁻² - 1) / sinh(β / √2)² → 2` as `β → 0`. -/
+lemma index_weak_slope :
+    Tendsto (fun β : ℝ => ((cos β)⁻¹ ^ 2 - 1) / fieldPotential β)
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds 2) := by
+  have hsin : Tendsto (fun β : ℝ => sin β / β) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds 1) := by
+    have hd : HasDerivAt sin 1 0 := by simpa [cos_zero] using hasDerivAt_sin 0
+    refine hd.tendsto_slope_zero.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with β _
+    simp [slope_def_field, sin_zero, div_eq_inv_mul]
+  have hsinh : Tendsto (fun β : ℝ => sinh (β / √2) / β)
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (1 / √2)) := by
+    have hlin : HasDerivAt (fun β : ℝ => β / √2) (1 / √2) 0 :=
+      (hasDerivAt_id (0 : ℝ)).div_const √2
+    have hd : HasDerivAt (fun β : ℝ => sinh (β / √2)) (1 / √2) 0 := by
+      have h := (hasDerivAt_sinh ((0 : ℝ) / √2)).comp (0 : ℝ) hlin
+      rw [zero_div, cosh_zero, one_mul] at h
+      exact h
+    refine hd.tendsto_slope_zero.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with β _
+    simp [slope_def_field, sinh_zero, zero_div, div_eq_inv_mul]
+  have hcos : Tendsto (fun β : ℝ => cos β ^ 2) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds 1) := by
+    have h : Continuous (fun β : ℝ => cos β ^ 2) := continuous_cos.pow 2
+    simpa [cos_zero] using (h.tendsto 0).mono_left nhdsWithin_le_nhds
+  have hnum : Tendsto (fun β : ℝ => (sin β / β) ^ 2) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (1 ^ 2)) :=
+    hsin.pow 2
+  have hsinh2 : Tendsto (fun β : ℝ => (sinh (β / √2) / β) ^ 2)
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds ((1 / √2) ^ 2)) :=
+    hsinh.pow 2
+  have hden : Tendsto (fun β : ℝ => cos β ^ 2 * (sinh (β / √2) / β) ^ 2)
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (1 * (1 / √2) ^ 2)) :=
+    hcos.mul hsinh2
+  have hden_ne : (1 : ℝ) * (1 / √2) ^ 2 ≠ 0 := by positivity
+  have hlim : (1 : ℝ) ^ 2 / (1 * (1 / √2) ^ 2) = 2 := by
+    rw [one_pow, div_pow, one_pow, sqrt_two_sq]
+    norm_num
+  have hratio := hnum.div hden hden_ne
+  rw [hlim] at hratio
+  refine hratio.congr' ?_
+  have hmem : ∀ᶠ β in nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ, cos β ≠ 0 ∧ β ≠ 0 := by
+    have hcos_ne : ∀ᶠ β in nhds (0 : ℝ), cos β ≠ 0 :=
+      continuous_cos.continuousAt.eventually_ne (by simp [cos_zero])
+    exact (eventually_nhdsWithin_of_eventually_nhds hcos_ne).and self_mem_nhdsWithin
+  filter_upwards [hmem] with β ⟨hc, hβ0⟩
+  dsimp only [Pi.div_apply]
+  unfold fieldPotential
+  have h1 : (cos β)⁻¹ ^ 2 - 1 = sin β ^ 2 / cos β ^ 2 := by
+    have htrig : 1 - cos β ^ 2 = sin β ^ 2 := by linarith [sin_sq_add_cos_sq β]
+    field_simp [hc]
+    linarith
+  rw [h1]
+  have hsh0 : sinh (β / √2) ≠ 0 := by
+    intro hs
+    have hdiv : β / √2 = 0 := sinh_eq_zero.mp hs
+    exact hβ0 ((div_eq_zero_iff.mp hdiv).resolve_right sqrt_two_ne_zero)
+  field_simp [hc, hβ0, hsh0]
 
 lemma deflection_coefficient (G M c b : ℝ) (hb : b ≠ 0) (hc : c ≠ 0) :
     (2 * G * M / c ^ 2) * (2 / b) = 4 * G * M / (c ^ 2 * b) := by
@@ -50,15 +101,12 @@ lemma bookkeeping_beta : (2 : ℝ) * 1 = 2 := by norm_num
 
 lemma perihelion_factor : (2 - (1 : ℝ) + 2 * 1) / 3 = 1 := by norm_num
 
-lemma omega_channels (U : ℝ) :
-    exp (-U) ^ 2 = exp (-(2 * U)) ∧ (exp (-U))⁻¹ ^ 2 = exp (2 * U) := by
-  constructor
-  · rw [← exp_nat_mul, show (2 : ℕ) = 2 by rfl]
-    congr 1
-    ring
-  · rw [inv_eq_one_div, one_div, ← exp_neg, ← exp_nat_mul]
-    congr 1
-    ring
+/-- Weak-field expansion of the two channels `Ω² = 1 - 2U + 2U² + O(U³)` and
+`Ω⁻² = 1 + 2U + O(U²)` from `Ω = 1 - U + U²/2 + O(U³)`. -/
+lemma omega_channels_1pn (U : ℝ) :
+    (1 - U + U ^ 2 / 2) ^ 2 = 1 - 2 * U + 2 * U ^ 2 + (-U ^ 3 + U ^ 4 / 4) ∧
+    (1 - 2 * U + 2 * U ^ 2) * (1 + 2 * U) = 1 - 2 * U ^ 2 + 4 * U ^ 3 := by
+  constructor <;> ring
 
 /-- The index is a function of `log|cos β|`. -/
 lemma index_uses_log_cos (β : ℝ) :

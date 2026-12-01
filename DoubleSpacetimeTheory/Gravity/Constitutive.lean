@@ -1,54 +1,255 @@
-import DoubleSpacetimeTheory.Gravity.Light
+import DoubleSpacetimeTheory.Gravity.FourMomentum
+import Mathlib.Analysis.SpecialFunctions.Arsinh
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
-# The constitutive law
+# The hyperbolic constitutive law
 
-On `Φ ≤ 0` one has `|cos β| = exp(Φ/c²) ∈ (0,1]` and `β = arccos Ω ∈ [0, π/2)`.
-A positive potential is not a cosine. The release acceleration is `-Ω⁴ ∂Φ`,
-and superposed sources multiply `Ω`.
+On the domain `Φ_N ≤ 0` (equivalently `U = -Φ_N / c² ≥ 0`), the unwrapped field
+angle `β ≥ 0` is related to the dimensionless Newtonian potential by the
+hyperbolic constitutive law
+
+  `sinh(β / √2)² = U`,   equivalently   `cosh(√2 β) = 1 + 2 U`,   `β = √2 arsinh(√U)`.
+
+Unlike `log |cos β| = -U` (which traps `β` in `[0, π/2)` and forbids repulsive
+layers), this law maps `[0, ∞)` strictly monotonically onto `[0, ∞)` while
+matching the 1PN weak-field expansion `β²/2 = U - U²/3 + O(U³)` and
+`cos β = 1 - U + U²/2 + O(U³)` (`γ = 1`, `β_PPN = 1`, Einstein perihelion).
+Under the universal release law `a = -Ω³ c² ∂Ω` with `Ω = |cos β|`, it yields
+
+  `a = -(cos² β · sin(2β) / (√2 sinh(√2 β))) ∂Φ_N`,
+
+which recovers Newtonian gravity `-∂Φ_N` as `β → 0` and alternates between
+attractive (`sin(2β) > 0`) and repulsive (`sin(2β) < 0`) layers as `β` crosses
+each multiple of `π/2`.
 -/
 
 set_option linter.unusedSimpArgs false
 
-open Real
+open Real Set Filter
 
 namespace DoubleSpacetimeTheory
 
-lemma cosine_in_unit {Φ c : ℝ} (_hc : c ≠ 0) (hΦ : Φ ≤ 0) :
-    0 < exp (Φ / c ^ 2) ∧ exp (Φ / c ^ 2) ≤ 1 := by
-  constructor
-  · exact exp_pos _
-  · rw [← exp_zero]
-    exact exp_le_exp.mpr (div_nonpos_of_nonpos_of_nonneg hΦ (sq_nonneg c))
+/-- Dimensionless potential as a function of the unwrapped field angle `β`:
+`U(β) = sinh(β / √2)²`. -/
+noncomputable def fieldPotential (β : ℝ) : ℝ := sinh (β / √2) ^ 2
 
-lemma field_angle_range {Ω : ℝ} (h0 : 0 < Ω) (h1 : Ω ≤ 1) :
-    0 ≤ arccos Ω ∧ arccos Ω < π / 2 ∧ cos (arccos Ω) = Ω := by
-  refine ⟨arccos_nonneg Ω, (arccos_lt_pi_div_two).mpr h0, cos_arccos (by linarith) h1⟩
+/-- Unwrapped field angle as a function of the dimensionless potential `U ≥ 0`:
+`β(U) = √2 arsinh(√U)`. -/
+noncomputable def fieldAngle (U : ℝ) : ℝ := √2 * arsinh √U
 
-/-- A positive number greater than one is not a cosine. -/
-lemma positive_potential_not_cosine {x : ℝ} (hx : 1 < x) : ¬ ∃ β : ℝ, cos β = x := by
-  rintro ⟨β, h⟩
-  have := abs_cos_le_one β
-  rw [h, abs_of_pos (by linarith)] at this
-  linarith
+/-- Gravitational interval factor `Ω(U) = |cos(β(U))|`. -/
+noncomputable def fieldOmega (U : ℝ) : ℝ := |cos (fieldAngle U)|
 
-lemma release_acceleration {Ω dΩ dΦ c : ℝ} (hc : c ≠ 0) (h : dΩ = Ω * dΦ / c ^ 2) :
-    -Ω ^ 3 * c ^ 2 * dΩ = -Ω ^ 4 * dΦ := by
-  rw [h]
-  field_simp [hc]
+/-- Release-acceleration modulation factor
+`κ(β) = cos² β · sin(2β) / (√2 sinh(√2 β))` in `a = -κ(β) ∂Φ_N`. -/
+noncomputable def releaseFactor (β : ℝ) : ℝ :=
+  cos β ^ 2 * sin (2 * β) / (√2 * sinh (√2 * β))
 
-/-- If the radial derivative of the potential is positive, the release acceleration
-points inward. -/
-lemma mass_falls {Ω dΦ : ℝ} (hΩ : 0 < Ω) (hdΦ : 0 < dΦ) : -Ω ^ 4 * dΦ < 0 := by
-  have h4 : 0 < Ω ^ 4 := by positivity
+lemma sqrt_two_pos : (0 : ℝ) < √2 := sqrt_pos.mpr (by norm_num)
+
+lemma sqrt_two_ne_zero : (√2 : ℝ) ≠ 0 := sqrt_two_pos.ne'
+
+lemma sqrt_two_sq : (√2 : ℝ) ^ 2 = 2 := sq_sqrt (by norm_num)
+
+/-- Equivalent form `sinh(β / √2)² = (cosh(√2 β) - 1) / 2`. -/
+lemma fieldPotential_eq_cosh (β : ℝ) :
+    fieldPotential β = (cosh (√2 * β) - 1) / 2 := by
+  unfold fieldPotential
+  have harg : 2 * (β / √2) = √2 * β := by
+    field_simp [sqrt_two_ne_zero]
+    rw [sqrt_two_sq]
+    ring
+  have hcosh := cosh_two_mul (β / √2)
+  rw [harg] at hcosh
+  have hid := cosh_sq_sub_sinh_sq (β / √2)
   nlinarith
 
-lemma sources_multiply {Ω₁ Ω₂ : ℝ} (h₁ : 0 < Ω₁) (h₂ : 0 < Ω₂) :
-    log (Ω₁ * Ω₂) = log Ω₁ + log Ω₂ := by
-  exact log_mul h₁.ne' h₂.ne'
+lemma cosh_constitutive {β U : ℝ} (h : fieldPotential β = U) :
+    cosh (√2 * β) = 1 + 2 * U := by
+  rw [fieldPotential_eq_cosh] at h
+  linarith
 
-/-- Matching `1 - β²/2 + β⁴/24` with `exp(-U)` through `U²` fixes the coefficient `-1/3`. -/
-lemma beta_quadratic_coefficient : (1 : ℝ) / 6 - (1 / 2) = -(1 / 3) := by norm_num
+lemma fieldPotential_nonneg (β : ℝ) : 0 ≤ fieldPotential β :=
+  sq_nonneg _
+
+lemma fieldPotential_zero : fieldPotential 0 = 0 := by
+  simp [fieldPotential, sinh_zero]
+
+lemma fieldAngle_zero : fieldAngle 0 = 0 := by
+  simp [fieldAngle, Real.sqrt_zero, arsinh_zero]
+
+lemma fieldOmega_zero : fieldOmega 0 = 1 := by
+  simp [fieldOmega, fieldAngle_zero, cos_zero]
+
+lemma fieldAngle_nonneg (U : ℝ) : 0 ≤ fieldAngle U := by
+  unfold fieldAngle
+  exact mul_nonneg (sqrt_nonneg 2) (arsinh_nonneg_iff.mpr (sqrt_nonneg U))
+
+/-- `fieldPotential` is a left inverse to `fieldAngle` on `U ≥ 0`. -/
+lemma fieldPotential_fieldAngle {U : ℝ} (hU : 0 ≤ U) :
+    fieldPotential (fieldAngle U) = U := by
+  unfold fieldPotential fieldAngle
+  rw [mul_div_cancel_left₀ _ sqrt_two_ne_zero, sinh_arsinh, sq_sqrt hU]
+
+/-- `fieldAngle` is a left inverse to `fieldPotential` on `β ≥ 0`. -/
+lemma fieldAngle_fieldPotential {β : ℝ} (hβ : 0 ≤ β) :
+    fieldAngle (fieldPotential β) = β := by
+  unfold fieldAngle fieldPotential
+  have hsh : 0 ≤ sinh (β / √2) :=
+    sinh_nonneg_iff.mpr (div_nonneg hβ (sqrt_nonneg 2))
+  rw [sqrt_sq hsh, arsinh_sinh]
+  field_simp [sqrt_two_ne_zero]
+
+/-- `fieldPotential` is strictly increasing on `[0, ∞)`. -/
+lemma fieldPotential_strictMono : StrictMonoOn fieldPotential (Ici 0) := by
+  intro a ha b hb hab
+  unfold fieldPotential
+  have hdiv : a / √2 < b / √2 := div_lt_div_of_pos_right hab sqrt_two_pos
+  have hsh : sinh (a / √2) < sinh (b / √2) := sinh_strictMono hdiv
+  have hnn : 0 ≤ sinh (a / √2) := sinh_nonneg_iff.mpr (div_nonneg ha (sqrt_nonneg 2))
+  nlinarith
+
+/-- `fieldAngle` is strictly increasing on `[0, ∞)`. -/
+lemma fieldAngle_strictMono : StrictMonoOn fieldAngle (Ici 0) := by
+  intro a ha b hb hab
+  unfold fieldAngle
+  have hsq : √a < √b := sqrt_lt_sqrt ha hab
+  exact mul_lt_mul_of_pos_left (arsinh_strictMono hsq) sqrt_two_pos
+
+/-- The field angle is unbounded above on `U ≥ 0`: it crosses `π/2` and every
+higher layer boundary. -/
+lemma fieldAngle_unbounded (B : ℝ) : ∃ U : ℝ, 0 ≤ U ∧ B < fieldAngle U := by
+  let β := max 0 (B + 1)
+  refine ⟨fieldPotential β, fieldPotential_nonneg β, ?_⟩
+  rw [fieldAngle_fieldPotential (le_max_left 0 (B + 1))]
+  exact lt_of_lt_of_le (by linarith) (le_max_right 0 (B + 1))
+
+/-- Derivative of `U(β) = sinh(β / √2)²` is `sinh(√2 β) / √2`. -/
+lemma hasDerivAt_fieldPotential (β : ℝ) :
+    HasDerivAt fieldPotential (sinh (√2 * β) / √2) β := by
+  have hlin : HasDerivAt (fun t : ℝ => √2 * t) √2 β := by
+    simpa using (hasDerivAt_id β).const_mul √2
+  have hcosh : HasDerivAt (fun t : ℝ => cosh (√2 * t)) (sinh (√2 * β) * √2) β :=
+    (hasDerivAt_cosh (√2 * β)).comp β hlin
+  have hsub : HasDerivAt (fun t : ℝ => (cosh (√2 * t) - 1) / 2)
+      (sinh (√2 * β) * √2 / 2) β :=
+    (hcosh.sub_const 1).div_const 2
+  have heq : (fun t : ℝ => (cosh (√2 * t) - 1) / 2) = fieldPotential := by
+    funext t
+    exact (fieldPotential_eq_cosh t).symm
+  rw [heq] at hsub
+  convert hsub using 1
+  field_simp [sqrt_two_ne_zero]
+  rw [sqrt_two_sq]
+  ring
+
+/-- Algebraic weak-field matching: from `U = β²/2 + β⁴/12 + O(β⁶)` one gets
+`β²/2 = U - U²/3 + O(U³)`. -/
+lemma beta_quadratic_coefficient : (1 : ℝ) / 6 - 1 / 2 = -(1 / 3) := by norm_num
+
+/-- Matching the degree-4 Taylor polynomial of `U(β) = (cosh(√2 β) - 1)/2 = β²/2 + β⁴/12 + …`
+with `β²/2 = U - U²/3 + …` matches `U` through `U²` and gives `cos β = 1 - U + U²/2 + …`. -/
+lemma hyperbolic_1pn_algebra (U : ℝ) :
+    (U - U ^ 2 / 3) + (2 * (U - U ^ 2 / 3)) ^ 2 / 12 =
+      U + (-(2 / 9) * U ^ 3 + (1 / 27) * U ^ 4) := by
+  ring
+
+lemma hyperbolic_cos_1pn (U : ℝ) :
+    1 - (U - U ^ 2 / 3) + (2 * (U - U ^ 2 / 3)) ^ 2 / 24 =
+      1 - U + (1 / 2) * U ^ 2 + (-(1 / 9) * U ^ 3 + (1 / 54) * U ^ 4) := by
+  ring
+
+lemma hyperbolic_omega_sq_1pn (U : ℝ) :
+    (1 - U + U ^ 2 / 2) ^ 2 =
+      1 - 2 * U + 2 * U ^ 2 + (-U ^ 3 + U ^ 4 / 4) := by
+  ring
+
+/-- Universal release acceleration in terms of the field angle `β`:
+with `Ω = |cos β|` and `Ω dΩ = -(1/2) sin(2β) dβ`,
+`-Ω³ c² dΩ = (1/2) cos² β · c² · sin(2β) dβ`. -/
+lemma release_acceleration_angle {Ω dΩ dβ β c : ℝ}
+    (hΩ : Ω ^ 2 = cos β ^ 2)
+    (hdΩ : Ω * dΩ = -(1 / 2) * sin (2 * β) * dβ) :
+    -Ω ^ 3 * c ^ 2 * dΩ = (1 / 2) * cos β ^ 2 * c ^ 2 * sin (2 * β) * dβ := by
+  have hcube : -Ω ^ 3 * c ^ 2 * dΩ = -Ω ^ 2 * c ^ 2 * (Ω * dΩ) := by ring
+  rw [hcube, hΩ, hdΩ]
+  ring
+
+/-- Under the hyperbolic constitutive law `sinh(√2 β) dβ / √2 = -dΦ / c²`, the
+universal release law `-Ω³ c² dΩ` becomes `-releaseFactor β * dΦ`. -/
+lemma release_acceleration_hyperbolic {Ω dΩ dβ dΦ β c : ℝ}
+    (hc : c ≠ 0) (hsh : sinh (√2 * β) ≠ 0)
+    (hΩ : Ω ^ 2 = cos β ^ 2)
+    (hdΩ : Ω * dΩ = -(1 / 2) * sin (2 * β) * dβ)
+    (hconst : sinh (√2 * β) / √2 * dβ = -dΦ / c ^ 2) :
+    -Ω ^ 3 * c ^ 2 * dΩ = -releaseFactor β * dΦ := by
+  rw [release_acceleration_angle hΩ hdΩ]
+  have hdβ : dβ = -(√2 * dΦ) / (c ^ 2 * sinh (√2 * β)) := by
+    field_simp [hc, hsh, sqrt_two_ne_zero] at hconst ⊢
+    linarith
+  rw [hdβ]
+  unfold releaseFactor
+  field_simp [hc, hsh, sqrt_two_ne_zero]
+  rw [show cos β ^ 2 * sin (2 * β) * (√2) ^ 2 * dΦ = (√2) ^ 2 * (cos β ^ 2 * sin (2 * β) * dΦ)
+    by ring, sqrt_two_sq]
+  ring
+
+/-- Newtonian limit: `releaseFactor β → 1` as `β → 0`. -/
+lemma releaseFactor_tendsto_one :
+    Tendsto releaseFactor (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds 1) := by
+  have hcos : Tendsto (fun β : ℝ => cos β ^ 2) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds 1) := by
+    have h : Continuous (fun β : ℝ => cos β ^ 2) := continuous_cos.pow 2
+    simpa [cos_zero] using (h.tendsto 0).mono_left nhdsWithin_le_nhds
+  have hsin : Tendsto (fun β : ℝ => sin (2 * β) / β) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds 2) := by
+    have hd : HasDerivAt (fun β : ℝ => sin (2 * β)) 2 0 := by
+      have h := (hasDerivAt_sin (2 * (0 : ℝ))).comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_mul 2)
+      rw [mul_zero, cos_zero, one_mul, mul_one] at h
+      exact h
+    have hslope := hd.tendsto_slope_zero
+    refine hslope.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with β _
+    simp [slope_def_field, sin_zero, div_eq_inv_mul]
+  have hsinh : Tendsto (fun β : ℝ => sinh (√2 * β) / β) (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds √2) := by
+    have hd : HasDerivAt (fun β : ℝ => sinh (√2 * β)) √2 0 := by
+      have h := (hasDerivAt_sinh (√2 * (0 : ℝ))).comp (0 : ℝ) ((hasDerivAt_id (0 : ℝ)).const_mul √2)
+      rw [mul_zero, cosh_zero, one_mul, mul_one] at h
+      exact h
+    have hslope := hd.tendsto_slope_zero
+    refine hslope.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with β _
+    simp [slope_def_field, sinh_zero, div_eq_inv_mul]
+  have hratio : Tendsto (fun β : ℝ => cos β ^ 2 * (sin (2 * β) / β) / (√2 * (sinh (√2 * β) / β)))
+      (nhdsWithin 0 {(0 : ℝ)}ᶜ) (nhds (1 * 2 / (√2 * √2))) := by
+    refine (hcos.mul hsin).div (tendsto_const_nhds.mul hsinh) ?_
+    positivity
+  have htarget : (1 : ℝ) * 2 / (√2 * √2) = 1 := by
+    have h2 : (√2 : ℝ) * √2 = 2 := by rw [← pow_two, sqrt_two_sq]
+    rw [h2]
+    norm_num
+  rw [htarget] at hratio
+  refine hratio.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with β hβ
+  have hβ0 : β ≠ 0 := by simpa using hβ
+  unfold releaseFactor
+  field_simp [hβ0, sqrt_two_ne_zero]
+
+/-- Superposition of Newtonian potentials adds `fieldPotential = sinh(β / √2)²`. -/
+lemma superposition_potential {β β₁ β₂ U₁ U₂ : ℝ}
+    (h₁ : fieldPotential β₁ = U₁) (h₂ : fieldPotential β₂ = U₂)
+    (hsum : fieldPotential β = U₁ + U₂) :
+    sinh (β / √2) ^ 2 = sinh (β₁ / √2) ^ 2 + sinh (β₂ / √2) ^ 2 := by
+  have h : fieldPotential β = fieldPotential β₁ + fieldPotential β₂ := by
+    rw [hsum, ← h₁, ← h₂]
+  simpa [fieldPotential] using h
+
+/-- A positive potential `Φ_N > 0` (i.e. `U < 0`) cannot be written as `sinh(β / √2)²`. -/
+lemma negative_U_not_fieldPotential {U : ℝ} (hU : U < 0) :
+    ¬ ∃ β : ℝ, fieldPotential β = U := by
+  rintro ⟨β, h⟩
+  linarith [fieldPotential_nonneg β]
 
 lemma slow_split {Ω c m p : ℝ} (hm : m ≠ 0) (hc : c ≠ 0) :
     Ω * m * c ^ 2 + Ω ^ 3 * p ^ 2 / (2 * m) =
