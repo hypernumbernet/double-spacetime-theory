@@ -18,3 +18,4 @@ import DoubleSpacetimeTheory.Discrete.Dirichlet
 import DoubleSpacetimeTheory.Discrete.Fourier
 import DoubleSpacetimeTheory.Discrete.Lattice
 import DoubleSpacetimeTheory.Gravity.TorsionStar
+import DoubleSpacetimeTheory.Gravity.Channels

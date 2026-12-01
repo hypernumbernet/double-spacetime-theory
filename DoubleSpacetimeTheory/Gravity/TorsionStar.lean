@@ -258,14 +258,16 @@ lemma exterior_photon_sphere_exists_unique :
   rintro β' ⟨hβ'mem, hβ'eq⟩
   exact photonSphereFn_strictMono.injOn hβ'mem hβmem (hβ'eq.trans hβeq.symm)
 
-/-- On the occupied dual lattice (`N > 4`), both the static clock `Ω` and the
-coordinate speed of light `c Ω²` remain strictly positive across all layers,
-excluding an event horizon. -/
+/-- On the occupied dual lattice (`N > 4`), the signed clock factor `Ω = cos β`
+stays bounded away from zero (`|Ω| ≥ sin δ_N > 0`), so neither the static clock
+magnitude nor the coordinate light speed `c Ω²` vanishes across any time-reversal
+barrier, excluding an event horizon. -/
 lemma no_horizon_on_lattice {N : ℕ} {c Ω : ℝ}
-    (hN : 4 < N) (hc : 0 < c) (hΩ : sin (deltaN N) ≤ Ω) :
-    0 < Ω ∧ 0 < c * Ω ^ 2 := by
+    (hN : 4 < N) (hc : 0 < c) (hΩ : sin (deltaN N) ≤ |Ω|) :
+    Ω ≠ 0 ∧ 0 < |Ω| ∧ 0 < c * Ω ^ 2 := by
   have hfl : 0 < sin (deltaN N) := lattice_floor_pos hN
-  have hpos : 0 < Ω := lt_of_lt_of_le hfl hΩ
-  exact ⟨hpos, mul_pos hc (sq_pos_of_pos hpos)⟩
+  have habs : 0 < |Ω| := lt_of_lt_of_le hfl hΩ
+  have hne : Ω ≠ 0 := abs_pos.mp habs
+  exact ⟨hne, habs, mul_pos hc (sq_pos_of_ne_zero hne)⟩
 
 end DoubleSpacetimeTheory

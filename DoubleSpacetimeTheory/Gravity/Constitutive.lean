@@ -17,12 +17,14 @@ Unlike `log |cos β| = -U` (which traps `β` in `[0, π/2)` and forbids repulsiv
 layers), this law maps `[0, ∞)` strictly monotonically onto `[0, ∞)` while
 matching the 1PN weak-field expansion `β²/2 = U - U²/3 + O(U³)` and
 `cos β = 1 - U + U²/2 + O(U³)` (`γ = 1`, `β_PPN = 1`, Einstein perihelion).
-Under the universal release law `a = -Ω³ c² ∂Ω` with `Ω = |cos β|`, it yields
+The signed gravitational time factor is `Ω = cos β` (without absolute value),
+so when `β` crosses `π/2` into `(π/2, π)`, proper time becomes negative
+(`dτ/dt = Ω = cos β < 0`) and the universal release law `a = -Ω³ c² ∂Ω` yields
 
   `a = -(cos² β · sin(2β) / (√2 sinh(√2 β))) ∂Φ_N`,
 
-which recovers Newtonian gravity `-∂Φ_N` as `β → 0` and alternates between
-attractive (`sin(2β) > 0`) and repulsive (`sin(2β) < 0`) layers as `β` crosses
+which recovers Newtonian gravity `-∂Φ_N` as `β → 0` and reverses from attraction
+(`sin(2β) > 0`) to repulsion (`sin(2β) < 0`) as `Ω = cos β` changes sign across
 each multiple of `π/2`.
 -/
 
@@ -40,8 +42,8 @@ noncomputable def fieldPotential (β : ℝ) : ℝ := sinh (β / √2) ^ 2
 `β(U) = √2 arsinh(√U)`. -/
 noncomputable def fieldAngle (U : ℝ) : ℝ := √2 * arsinh √U
 
-/-- Gravitational interval factor `Ω(U) = |cos(β(U))|`. -/
-noncomputable def fieldOmega (U : ℝ) : ℝ := |cos (fieldAngle U)|
+/-- Signed gravitational time/interval factor `Ω(U) = cos(β(U))`. -/
+noncomputable def fieldOmega (U : ℝ) : ℝ := cos (fieldAngle U)
 
 /-- Release-acceleration modulation factor
 `κ(β) = cos² β · sin(2β) / (√2 sinh(√2 β))` in `a = -κ(β) ∂Φ_N`. -/
@@ -167,8 +169,16 @@ lemma hyperbolic_omega_sq_1pn (U : ℝ) :
       1 - 2 * U + 2 * U ^ 2 + (-U ^ 3 + U ^ 4 / 4) := by
   ring
 
+/-- Universal release acceleration directly for signed `Ω = cos β` and
+`dΩ = -sin β dβ`: `-Ω³ c² dΩ = (1/2) cos² β · c² · sin(2β) dβ`. -/
+lemma release_acceleration_signed (β dβ c : ℝ) :
+    -(cos β) ^ 3 * c ^ 2 * (-sin β * dβ) =
+      (1 / 2) * cos β ^ 2 * c ^ 2 * sin (2 * β) * dβ := by
+  rw [sin_two_mul]
+  ring
+
 /-- Universal release acceleration in terms of the field angle `β`:
-with `Ω = |cos β|` and `Ω dΩ = -(1/2) sin(2β) dβ`,
+with `Ω = cos β`, `Ω² = cos² β`, and `Ω dΩ = -(1/2) sin(2β) dβ`,
 `-Ω³ c² dΩ = (1/2) cos² β · c² · sin(2β) dβ`. -/
 lemma release_acceleration_angle {Ω dΩ dβ β c : ℝ}
     (hΩ : Ω ^ 2 = cos β ^ 2)

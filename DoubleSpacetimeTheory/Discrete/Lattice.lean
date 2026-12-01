@@ -100,8 +100,15 @@ lemma step_two (δ : ℝ) (h : sin δ ≠ 0) :
   rw [sin_two_mul]
   field_simp [h]
 
-/-- Crossing an excluded null barrier from the attractive side to the repulsive
-side, both neighbours sit at distance `δ`, so `Ω` stays unchanged. -/
+/-- Crossing an excluded null barrier from the positive-time side (`π/2 - δ`) to
+the negative-time side (`π/2 + δ`), the signed factor `Ω = cos β` flips cleanly
+from `+sin δ` to `-sin δ` (ratio `-1`) while its magnitude stays `sin δ > 0`. -/
+lemma null_step_signed (δ : ℝ) (h : sin δ ≠ 0) :
+    cos (π / 2 + δ) / cos (π / 2 - δ) = -1 := by
+  rw [add_comm (π / 2) δ, cos_add_pi_div_two, cos_pi_div_two_sub]
+  field_simp [h]
+
+/-- Magnitude ratio across an excluded null barrier: both neighbours sit at distance `δ`. -/
 lemma null_step (δ : ℝ) (h : sin δ ≠ 0) : sin δ / sin δ = 1 := by
   field_simp [h]
 

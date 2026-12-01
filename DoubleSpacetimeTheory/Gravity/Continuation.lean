@@ -81,12 +81,18 @@ lemma cos_at_nullRadius {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) :
   have h : ((n : ℝ) + 1 / 2) * π = (n : ℝ) * π + π / 2 := by ring
   rw [h, cos_add_pi_div_two, sin_nat_mul_pi, neg_zero]
 
+/-- Every equilibrium shell `β = (n + 1) π` satisfies signed `cos β = (-1)^(n+1)`
+(negative vacuum clock `-1` at odd `(n+1)`, positive `+1` at even `(n+1)`). -/
+lemma cos_at_eqRadius {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) :
+    cos (pointBeta rₛ (eqRadius rₛ n)) = (-1 : ℝ) ^ (n + 1) := by
+  rw [pointBeta_at_eqRadius hrₛ n]
+  have h : ((n : ℝ) + 1) * π = ((n + 1 : ℕ) : ℝ) * π := by push_cast; ring
+  rw [h, cos_nat_mul_pi]
+
 /-- Every antiphase equilibrium shell satisfies `|cos β| = 1`. -/
 lemma abs_cos_at_eqRadius {rₛ : ℝ} (hrₛ : 0 < rₛ) (n : ℕ) :
     |cos (pointBeta rₛ (eqRadius rₛ n))| = 1 := by
-  rw [pointBeta_at_eqRadius hrₛ n]
-  have h : ((n : ℝ) + 1) * π = ((n + 1 : ℕ) : ℝ) * π := by push_cast; ring
-  rw [h, cos_nat_mul_pi, abs_pow, abs_neg, abs_one, one_pow]
+  rw [cos_at_eqRadius hrₛ n, abs_pow, abs_neg, abs_one, one_pow]
 
 /-- Strict nesting of alternating layer radii:
 `r_{n+1}^null < r_n^eq < r_n^null` for every `n : ℕ`. -/
@@ -179,6 +185,29 @@ lemma repulsive_layer_acceleration {β dΦ : ℝ} {n : ℕ}
     unfold releaseFactor
     exact div_neg_of_neg_of_pos (mul_neg_of_pos_of_neg hcos hsin) hden
   exact ⟨hfac, by nlinarith⟩
+
+/-- In the first repulsive layer `π/2 < β < π`, the signed time factor `Ω = cos β`
+is strictly negative (time runs backward) and the release acceleration turns from
+attraction to outward repulsion (`releaseFactor β < 0`, `-releaseFactor β * dΦ > 0`). -/
+lemma negative_time_repulsive_first_layer {β dΦ : ℝ}
+    (hlo : π / 2 < β) (hhi : β < π) (hdΦ : 0 < dΦ) :
+    cos β < 0 ∧ releaseFactor β < 0 ∧ 0 < -releaseFactor β * dΦ := by
+  have hcos : cos β < 0 := cos_neg_of_pi_div_two_lt_of_lt hlo (by linarith [pi_pos])
+  have hlo' : ((0 : ℕ) + 1 / 2 : ℝ) * π < β := by push_cast; linarith
+  have hhi' : β < ((0 : ℕ) + 1 : ℝ) * π := by push_cast; linarith
+  have hrep := repulsive_layer_acceleration hlo' hhi' hdΦ
+  exact ⟨hcos, hrep.1, hrep.2⟩
+
+/-- In the outer attractive layer `0 < β < π/2`, the signed time factor `Ω = cos β`
+is strictly positive (time runs forward) and gravity is attractive. -/
+lemma positive_time_attractive_outer_layer {β dΦ : ℝ}
+    (hlo : 0 < β) (hhi : β < π / 2) (hdΦ : 0 < dΦ) :
+    0 < cos β ∧ 0 < releaseFactor β ∧ -releaseFactor β * dΦ < 0 := by
+  have hcos : 0 < cos β := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], hhi⟩
+  have hlo' : ((0 : ℕ) : ℝ) * π < β := by push_cast; linarith
+  have hhi' : β < ((0 : ℕ) + 1 / 2 : ℝ) * π := by push_cast; linarith
+  have hatt := attractive_layer_acceleration hlo' hhi' hdΦ
+  exact ⟨hcos, hatt.1, hatt.2⟩
 
 /-- At every null barrier `β = (n + 1/2) π`, the release acceleration vanishes smoothly. -/
 lemma acceleration_zero_at_null (n : ℕ) :
