@@ -19,3 +19,6 @@ import DoubleSpacetimeTheory.Discrete.Fourier
 import DoubleSpacetimeTheory.Discrete.Lattice
 import DoubleSpacetimeTheory.Gravity.TorsionStar
 import DoubleSpacetimeTheory.Gravity.Channels
+import DoubleSpacetimeTheory.Gravity.Galactic
+import DoubleSpacetimeTheory.Electromagnetism.Faraday
+import DoubleSpacetimeTheory.Quantum.Spinor

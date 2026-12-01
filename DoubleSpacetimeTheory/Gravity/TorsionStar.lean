@@ -270,4 +270,67 @@ lemma no_horizon_on_lattice {N : ℕ} {c Ω : ℝ}
   have hne : Ω ≠ 0 := abs_pos.mp habs
   exact ⟨hne, habs, mul_pos hc (sq_pos_of_ne_zero hne)⟩
 
+/-- Optical impact-parameter profile `B(r) = r / Ω²` governing radial photon
+turning points (`p_r = 0 ↔ B(r) = b`). -/
+noncomputable def impactProfile (Ω r : ℝ) : ℝ := r / Ω ^ 2
+
+/-- Captured-ray turning-point existence and bounds on the occupied dual lattice:
+for any continuous radial profile `Ω : ℝ → ℝ` satisfying the lattice floor
+`sin δ_N ≤ |Ω(r)| ≤ 1` on `[0, r_max]` and any impact parameter `0 < b ≤ B(r_max)`
+(including rays captured past the exterior photon sphere `0 < b < b_crit`),
+there exists an inner turning point `r_turn ∈ (0, r_max]` where `B(r_turn) = b`,
+bounded strictly away from the origin by `b sin² δ_N ≤ r_turn ≤ b`. -/
+lemma captured_ray_turning_point {N : ℕ} {Ω : ℝ → ℝ} {r_max b : ℝ}
+    (hN : 4 < N) (hrmax : 0 < r_max) (hb : 0 < b)
+    (hcont : ContinuousOn Ω (Icc 0 r_max))
+    (hfloor : ∀ r ∈ Icc 0 r_max, sin (deltaN N) ≤ |Ω r|)
+    (hceil : ∀ r ∈ Icc 0 r_max, |Ω r| ≤ 1)
+    (hb_le : b ≤ impactProfile (Ω r_max) r_max) :
+    ∃ r_turn ∈ Ioc (0 : ℝ) r_max,
+      impactProfile (Ω r_turn) r_turn = b ∧
+      b * sin (deltaN N) ^ 2 ≤ r_turn ∧ r_turn ≤ b := by
+  have hfl : 0 < sin (deltaN N) := lattice_floor_pos hN
+  have hBcont : ContinuousOn (fun r => impactProfile (Ω r) r) (Icc 0 r_max) := by
+    intro r hr
+    unfold impactProfile
+    have hΩne : Ω r ≠ 0 := abs_pos.mp (lt_of_lt_of_le hfl (hfloor r hr))
+    exact continuousWithinAt_id.div ((hcont r hr).pow 2) (pow_ne_zero 2 hΩne)
+  have hB0 : impactProfile (Ω 0) 0 = 0 := by
+    unfold impactProfile; simp
+  have hmem : b ∈ Icc (impactProfile (Ω 0) 0) (impactProfile (Ω r_max) r_max) := by
+    rw [hB0]; exact ⟨hb.le, hb_le⟩
+  rcases intermediate_value_Icc hrmax.le hBcont hmem with ⟨r_turn, hr_mem, hBeq⟩
+  have hΩne : Ω r_turn ≠ 0 := abs_pos.mp (lt_of_lt_of_le hfl (hfloor r_turn hr_mem))
+  have hΩsq_pos : 0 < Ω r_turn ^ 2 := sq_pos_of_ne_zero hΩne
+  have hΩsq_ge : sin (deltaN N) ^ 2 ≤ Ω r_turn ^ 2 := by
+    have h1 := hfloor r_turn hr_mem
+    have hsq : |Ω r_turn| ^ 2 = Ω r_turn ^ 2 := sq_abs _
+    nlinarith
+  have hΩsq_le : Ω r_turn ^ 2 ≤ 1 := by
+    have h1 := hceil r_turn hr_mem
+    have h0 : 0 ≤ |Ω r_turn| := abs_nonneg _
+    have hsq : |Ω r_turn| ^ 2 = Ω r_turn ^ 2 := sq_abs _
+    nlinarith
+  have hr_eq : r_turn = b * Ω r_turn ^ 2 := by
+    unfold impactProfile at hBeq
+    exact (div_eq_iff hΩsq_pos.ne').mp hBeq
+  have hr_pos : 0 < r_turn := by rw [hr_eq]; exact mul_pos hb hΩsq_pos
+  refine ⟨r_turn, ⟨hr_pos, hr_mem.2⟩, hBeq, ?_, ?_⟩
+  · rw [hr_eq]; exact mul_le_mul_of_nonneg_left hΩsq_ge hb.le
+  · rw [hr_eq]; nlinarith
+
+/-- Finite coordinate traversal-time ceiling on the occupied dual lattice:
+along any segment of Euclidean length `L ≥ 0` where `|Ω| ≥ sin δ_N`, the local
+coordinate slowness `(c Ω²)⁻¹` is bounded above by `(c sin² δ_N)⁻¹`, ensuring
+a finite return time for every unabsorbed ray. -/
+lemma lattice_coordinate_delay_finite {N : ℕ} {c Ω L : ℝ}
+    (hN : 4 < N) (hc : 0 < c) (hL : 0 ≤ L) (hΩ : sin (deltaN N) ≤ |Ω|) :
+    L / (c * Ω ^ 2) ≤ L / (c * sin (deltaN N) ^ 2) := by
+  have hfl : 0 < sin (deltaN N) := lattice_floor_pos hN
+  have hΩsq_ge : sin (deltaN N) ^ 2 ≤ Ω ^ 2 := by
+    have hsq : |Ω| ^ 2 = Ω ^ 2 := sq_abs _
+    nlinarith
+  have hden_pos : 0 < c * sin (deltaN N) ^ 2 := mul_pos hc (sq_pos_of_pos hfl)
+  exact div_le_div_of_nonneg_left hL hden_pos (mul_le_mul_of_nonneg_left hΩsq_ge hc.le)
+
 end DoubleSpacetimeTheory
