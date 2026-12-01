@@ -1,4 +1,5 @@
 import DoubleSpacetimeTheory.Algebra.DualMap
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Electromagnetic bivector algebra, Lorentz 4-force, chirality split, and quark-charge chart
@@ -459,5 +460,115 @@ lemma nucleon_moment_ratios {μ_u μ_d : ℝ} (hd : μ_d ≠ 0) (hrel : μ_u = -
   · field_simp [hd]
   · field_simp [hd]
     ring
+
+/-! ### Circularly polarized wave non-drive boundary -/
+
+/-- Circularly polarized electromagnetic plane wave propagating along `+z` with amplitude
+`E₀`, helicity `σ ∈ {-1, +1}`, and phase `φ`:
+`E(φ) = E₀ (cos φ, σ sin φ, 0)`, `B(φ) = E₀ (-σ sin φ, cos φ, 0)`. -/
+noncomputable def circularWave (E₀ σ φ : ℝ) : Bi :=
+  faraday (E₀ * Real.cos φ) (E₀ * σ * Real.sin φ) 0
+          (-(E₀ * σ * Real.sin φ)) (E₀ * Real.cos φ) 0
+
+/-- A circularly polarized electromagnetic wave (`σ² = 1`) does not drive a local scalar
+field invariant or a helicity-switched longitudinal kick:
+1. It is Clifford-null (`F(φ)² = 0`) at every phase `φ`.
+2. Its four-phase average over `{0, π/2, π, 3π/2}` vanishes identically.
+3. The four-phase average of its rest-frame Lorentz kick `(1/2)[F(φ), e₀]` vanishes identically.
+4. For a velocity `(0, 0, v_z)` along the beam axis, the Lorentz 4-force is purely transverse
+   (zero `e₀` power component and zero `e₃` longitudinal component).
+5. The Poynting flux `(E × B)_z = E₀²` is helicity-even (fixed by the beam direction `+z`),
+   while the optical rotation helicity `(E × ∂_φ E)_z = σ E₀²` is helicity-odd and lies outside
+   the local Clifford square `F² = 0`. -/
+theorem circularWave_non_drive (E₀ σ φ v_z : ℝ) (hσ : σ ^ 2 = 1) :
+    circularWave E₀ σ φ * circularWave E₀ σ φ = 0 ∧
+    circularWave E₀ σ 0 + circularWave E₀ σ (Real.pi / 2) +
+      circularWave E₀ σ Real.pi + circularWave E₀ σ (3 * Real.pi / 2) = 0 ∧
+    (1 / 2 : ℝ) • (circularWave E₀ σ 0 * e0 - e0 * circularWave E₀ σ 0) +
+      (1 / 2 : ℝ) • (circularWave E₀ σ (Real.pi / 2) * e0 - e0 * circularWave E₀ σ (Real.pi / 2)) +
+      (1 / 2 : ℝ) • (circularWave E₀ σ Real.pi * e0 - e0 * circularWave E₀ σ Real.pi) +
+      (1 / 2 : ℝ) • (circularWave E₀ σ (3 * Real.pi / 2) * e0 -
+        e0 * circularWave E₀ σ (3 * Real.pi / 2)) = 0 ∧
+    (1 / 2 : ℝ) • (circularWave E₀ σ φ * fourVel 0 0 v_z -
+        fourVel 0 0 v_z * circularWave E₀ σ φ) =
+      ((1 + v_z) * E₀ * Real.cos φ) • e1 + ((1 + v_z) * E₀ * σ * Real.sin φ) • e2 ∧
+    (E₀ * Real.cos φ) * (E₀ * Real.cos φ) -
+      (E₀ * σ * Real.sin φ) * (-(E₀ * σ * Real.sin φ)) = E₀ ^ 2 ∧
+    (E₀ * Real.cos φ) * (E₀ * σ * Real.cos φ) -
+      (E₀ * σ * Real.sin φ) * (-(E₀ * Real.sin φ)) = σ * E₀ ^ 2 := by
+  have hsq : circularWave E₀ σ φ * circularWave E₀ σ φ = 0 := by
+    unfold circularWave
+    rw [faraday_sq]
+    have h1 : (E₀ * Real.cos φ) ^ 2 + (E₀ * σ * Real.sin φ) ^ 2 + 0 ^ 2 -
+        ((-(E₀ * σ * Real.sin φ)) ^ 2 + (E₀ * Real.cos φ) ^ 2 + 0 ^ 2) = 0 := by ring
+    have h2 : 2 * ((E₀ * Real.cos φ) * (-(E₀ * σ * Real.sin φ)) +
+        (E₀ * σ * Real.sin φ) * (E₀ * Real.cos φ) + 0 * 0) = 0 := by ring
+    rw [h1, h2, zero_smul, zero_smul, sub_zero]
+  have hmean : circularWave E₀ σ 0 + circularWave E₀ σ (Real.pi / 2) +
+      circularWave E₀ σ Real.pi + circularWave E₀ σ (3 * Real.pi / 2) = 0 := by
+    have hcos3 : Real.cos (3 * Real.pi / 2) = 0 := by
+      rw [show 3 * Real.pi / 2 = Real.pi / 2 + Real.pi by ring, Real.cos_add_pi,
+        Real.cos_pi_div_two, neg_zero]
+    have hsin3 : Real.sin (3 * Real.pi / 2) = -1 := by
+      rw [show 3 * Real.pi / 2 = Real.pi / 2 + Real.pi by ring, Real.sin_add_pi,
+        Real.sin_pi_div_two]
+    have hadd : ∀ a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ d₁ d₂ d₃ : ℝ,
+        faraday a₁ a₂ a₃ b₁ b₂ b₃ + faraday c₁ c₂ c₃ d₁ d₂ d₃ =
+          faraday (a₁ + c₁) (a₂ + c₂) (a₃ + c₃) (b₁ + d₁) (b₂ + d₂) (b₃ + d₃) := by
+      intros; unfold faraday; simp only [add_smul]; abel
+    have hzero : faraday 0 0 0 0 0 0 = 0 := by
+      unfold faraday; simp
+    unfold circularWave
+    rw [hadd, hadd, hadd]
+    simp only [Real.cos_zero, Real.sin_zero, Real.cos_pi_div_two, Real.sin_pi_div_two,
+      Real.cos_pi, Real.sin_pi, hcos3, hsin3]
+    convert hzero using 1 <;> ring
+  have hkick :
+      (1 / 2 : ℝ) • (circularWave E₀ σ 0 * e0 - e0 * circularWave E₀ σ 0) +
+      (1 / 2 : ℝ) • (circularWave E₀ σ (Real.pi / 2) * e0 - e0 * circularWave E₀ σ (Real.pi / 2)) +
+      (1 / 2 : ℝ) • (circularWave E₀ σ Real.pi * e0 - e0 * circularWave E₀ σ Real.pi) +
+      (1 / 2 : ℝ) • (circularWave E₀ σ (3 * Real.pi / 2) * e0 -
+        e0 * circularWave E₀ σ (3 * Real.pi / 2)) = 0 := by
+    have hlin : ∀ A B C D : Bi,
+        (1 / 2 : ℝ) • (A * e0 - e0 * A) + (1 / 2 : ℝ) • (B * e0 - e0 * B) +
+        (1 / 2 : ℝ) • (C * e0 - e0 * C) + (1 / 2 : ℝ) • (D * e0 - e0 * D) =
+        (1 / 2 : ℝ) • ((A + B + C + D) * e0 - e0 * (A + B + C + D)) := by
+      intro A B C D
+      simp only [add_mul, mul_add, ← smul_add, sub_eq_add_neg, neg_add]
+      congr 1
+      abel
+    rw [hlin, hmean, zero_mul, mul_zero, sub_self, smul_zero]
+  have hbeam :
+      (1 / 2 : ℝ) • (circularWave E₀ σ φ * fourVel 0 0 v_z -
+          fourVel 0 0 v_z * circularWave E₀ σ φ) =
+        ((1 + v_z) * E₀ * Real.cos φ) • e1 + ((1 + v_z) * E₀ * σ * Real.sin φ) • e2 := by
+    unfold circularWave
+    rw [faraday_lorentz_force]
+    have h0 : E₀ * Real.cos φ * 0 + E₀ * σ * Real.sin φ * 0 + 0 * v_z = 0 := by ring
+    have h1 : E₀ * Real.cos φ - (0 * 0 - v_z * (E₀ * Real.cos φ)) =
+        (1 + v_z) * E₀ * Real.cos φ := by ring
+    have h2 : E₀ * σ * Real.sin φ - (v_z * -(E₀ * σ * Real.sin φ) - 0 * 0) =
+        (1 + v_z) * E₀ * σ * Real.sin φ := by ring
+    have h3 : (0 : ℝ) - (0 * (E₀ * Real.cos φ) - 0 * -(E₀ * σ * Real.sin φ)) = 0 := by ring
+    rw [h0, h1, h2, h3]
+    simp only [zero_smul, zero_add, add_zero]
+  have hpoynt1 :
+      (E₀ * Real.cos φ) * (E₀ * Real.cos φ) -
+        (E₀ * σ * Real.sin φ) * (-(E₀ * σ * Real.sin φ)) = E₀ ^ 2 := by
+    have hsc := Real.cos_sq_add_sin_sq φ
+    calc (E₀ * Real.cos φ) * (E₀ * Real.cos φ) -
+          (E₀ * σ * Real.sin φ) * (-(E₀ * σ * Real.sin φ))
+        = E₀ ^ 2 * (Real.cos φ ^ 2 + σ ^ 2 * Real.sin φ ^ 2) := by ring
+      _ = E₀ ^ 2 * (Real.cos φ ^ 2 + 1 * Real.sin φ ^ 2) := by rw [hσ]
+      _ = E₀ ^ 2 := by rw [one_mul, hsc, mul_one]
+  have hpoynt2 :
+      (E₀ * Real.cos φ) * (E₀ * σ * Real.cos φ) -
+        (E₀ * σ * Real.sin φ) * (-(E₀ * Real.sin φ)) = σ * E₀ ^ 2 := by
+    have hsc := Real.cos_sq_add_sin_sq φ
+    calc (E₀ * Real.cos φ) * (E₀ * σ * Real.cos φ) -
+          (E₀ * σ * Real.sin φ) * (-(E₀ * Real.sin φ))
+        = σ * E₀ ^ 2 * (Real.cos φ ^ 2 + Real.sin φ ^ 2) := by ring
+      _ = σ * E₀ ^ 2 := by rw [hsc, mul_one]
+  exact ⟨hsq, hmean, hkick, hbeam, hpoynt1, hpoynt2⟩
 
 end DoubleSpacetimeTheory

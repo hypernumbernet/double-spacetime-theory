@@ -895,4 +895,159 @@ lemma covalent_square_outer_equilibrium {ℓ : ℝ} (hℓ : 0 < ℓ) :
   rcases intermediate_value_Ioo' hA_gt.le hcont ⟨hFA_neg, hF0_pos⟩ with ⟨a_eq, ha_mem, ha_eq⟩
   exact ⟨a_eq, ha_mem.1, ha_eq⟩
 
+/-! ### Nuclear magic-number shell-seat arithmetic and Rutherford head-on distance -/
+
+/-- Cumulative 3D isotropic harmonic-oscillator seat count (with 2 dual-spinor seats per
+orbital) through shell `N`: `C(N) = ∑_{k=0}^{N} (k + 1)(k + 2) = (N + 1)(N + 2)(N + 3) / 3`. -/
+def nuclearOscCumulative (N : ℕ) : ℕ :=
+  ∑ k ∈ Finset.range (N + 1), (k + 1) * (k + 2)
+
+lemma nuclearOscCumulative_closed (N : ℕ) :
+    3 * nuclearOscCumulative N = (N + 1) * (N + 2) * (N + 3) := by
+  induction N with
+  | zero => simp [nuclearOscCumulative]
+  | succ n ih =>
+    unfold nuclearOscCumulative at ih ⊢
+    rw [Finset.sum_range_succ, mul_add, ih]
+    ring
+
+/-- The empirical nuclear magic numbers `2, 8, 20, 28, 50, 82, 126` are the spin-weighted
+oscillator closures `C(0), C(1), C(2)` together with the intruder-shifted closures
+`C(N) + 2 (N + 2)` for `N = 2, 3, 4, 5` (distinct from the radial barrier sequence). -/
+theorem nuclear_magic_numbers :
+    nuclearOscCumulative 0 = 2 ∧
+    nuclearOscCumulative 1 = 8 ∧
+    nuclearOscCumulative 2 = 20 ∧
+    nuclearOscCumulative 2 + 2 * (2 + 2) = 28 ∧
+    nuclearOscCumulative 3 + 2 * (3 + 2) = 50 ∧
+    nuclearOscCumulative 4 + 2 * (4 + 2) = 82 ∧
+    nuclearOscCumulative 5 + 2 * (5 + 2) = 126 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
+
+/-- Rutherford head-on distance for `7.69 MeV` alpha particles on gold (`Z = 79`) with
+`k e² ∈ (1.439964, 1.439965) MeV fm` lies strictly in `(29, 30) fm`, far outside the first
+nuclear time-reversal barrier `r_{nuc,0}^null < 1 fm`. -/
+theorem rutherford_gold_headon_bounds {ke2 : ℝ}
+    (hlo : (1.439964 : ℝ) < ke2) (hhi : ke2 < 1.439965) :
+    let d_lab := 2 * (79 : ℝ) * ke2 / 7.69
+    (29 : ℝ) < d_lab ∧ d_lab < 30 := by
+  dsimp only
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
+
+/-! ### Radial exponential quantum-curvature force and signed-Coulomb Bohr balance -/
+
+/-- For a purely radial exponential amplitude `ψ(r) = exp(-r / a)` (`a > 0`, zero angular
+momentum), the Bohm quantum potential `Q(r) = -(ℏ² / (2 m)) (1 / a² - 2 / (a r))` generates
+the exact outward radial force `-Q'(r) = ℏ² / (m a r²)`. -/
+theorem radial_exp_quantum_force {ℏ m a r : ℝ} (hm : m ≠ 0) (ha : a ≠ 0) (hr : r ≠ 0) :
+    HasDerivAt (fun t => -((ℏ ^ 2 / (2 * m)) * (1 / a ^ 2 - 2 / (a * t))))
+      (-(ℏ ^ 2 / (m * a * r ^ 2))) r := by
+  have hinv : HasDerivAt (fun t : ℝ => t⁻¹) (-(r ^ 2)⁻¹) r := hasDerivAt_inv hr
+  have h1 : HasDerivAt (fun t : ℝ => (2 / a) * t⁻¹) ((2 / a) * (-(r ^ 2)⁻¹)) r :=
+    hinv.const_mul (2 / a)
+  have h2 : HasDerivAt (fun t : ℝ => 1 / a ^ 2 - (2 / a) * t⁻¹) (0 - (2 / a) * (-(r ^ 2)⁻¹)) r :=
+    (hasDerivAt_const r (1 / a ^ 2)).sub h1
+  have h3 := h2.const_mul (-(ℏ ^ 2 / (2 * m)))
+  have heq : (fun t => -((ℏ ^ 2 / (2 * m)) * (1 / a ^ 2 - 2 / (a * t)))) =
+      (fun t => -(ℏ ^ 2 / (2 * m)) * (1 / a ^ 2 - (2 / a) * t⁻¹)) := by
+    ext t; ring
+  rw [heq]
+  convert h3 using 1
+  field_simp [hm, ha, hr]
+  ring
+
+/-- Balancing the outward radial curvature force `ℏ² / (m a r²)` against the signed-Coulomb
+attraction `κ(β_E(r)) k e² / r²` in the outer positive-time well (`r > r_{E,0}^null`) yields
+the local Bohr decay length `a(r) = a₀ / κ(β_E(r))`, strictly greater than `a₀ = ℏ² / (m k e²)`. -/
+theorem bohr_signed_coulomb_decay_shift {ℓ r a₀ : ℝ}
+    (hℓ : 0 < ℓ) (ha₀ : 0 < a₀) (hr : channelNullRadius ℓ 0 < r) :
+    let κ := releaseFactor (channelBeta ℓ r)
+    0 < κ ∧ κ < 1 ∧ a₀ < a₀ / κ := by
+  have hr_null_pos : 0 < channelNullRadius ℓ 0 := by
+    rw [channelNullRadius_zero]; exact div_pos hℓ (fieldPotential_pos (by positivity))
+  have hr_pos : 0 < r := lt_trans hr_null_pos hr
+  have hβ_pos : 0 < channelBeta ℓ r := channelBeta_pos_of_pos hℓ hr_pos
+  have hβ_lt : channelBeta ℓ r < π / 2 := channelBeta_lt_pi_div_two hℓ hr
+  have hκ_pos : 0 < releaseFactor (channelBeta ℓ r) := by
+    unfold releaseFactor
+    have hc : 0 < cos (channelBeta ℓ r) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], hβ_lt⟩
+    have hs : 0 < sin (2 * channelBeta ℓ r) := sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+    have hsh : 0 < sinh (√2 * channelBeta ℓ r) := sinh_pos_iff.mpr (mul_pos sqrt_two_pos hβ_pos)
+    exact div_pos (mul_pos (sq_pos_of_pos hc) hs) (mul_pos sqrt_two_pos hsh)
+  have hκ_lt : releaseFactor (channelBeta ℓ r) < 1 := by
+    unfold releaseFactor
+    have hc : cos (channelBeta ℓ r) ^ 2 < 1 := by
+      have h1 : cos (channelBeta ℓ r) < 1 := by
+        have := Real.cos_lt_cos_of_nonneg_of_le_pi le_rfl (by linarith [pi_pos]) hβ_pos
+        simpa [Real.cos_zero] using this
+      have h2 : 0 < cos (channelBeta ℓ r) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], hβ_lt⟩
+      nlinarith
+    have hsin_le : sin (2 * channelBeta ℓ r) ≤ 2 * channelBeta ℓ r := sin_le_self (by linarith)
+    have hsin_pos : 0 < sin (2 * channelBeta ℓ r) :=
+      sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+    have hsh_ge : √2 * channelBeta ℓ r ≤ sinh (√2 * channelBeta ℓ r) :=
+      self_le_sinh (by positivity)
+    have hden_ge : 2 * channelBeta ℓ r ≤ √2 * sinh (√2 * channelBeta ℓ r) := by
+      have := mul_le_mul_of_nonneg_left hsh_ge sqrt_two_pos.le
+      nlinarith [sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)]
+    have hden_pos : 0 < √2 * sinh (√2 * channelBeta ℓ r) :=
+      mul_pos sqrt_two_pos (sinh_pos_iff.mpr (mul_pos sqrt_two_pos hβ_pos))
+    rw [div_lt_one hden_pos]
+    nlinarith
+  refine ⟨hκ_pos, hκ_lt, ?_⟩
+  exact lt_div_iff₀ hκ_pos |>.mpr (by nlinarith)
+
+/-! ### Symmetric covalent bond-angle progression (`180° → 120° → 109.47°`) -/
+
+/-- Dot product in `ℝ³`. -/
+def dot3 (u v : Fin 3 → ℝ) : ℝ := u 0 * v 0 + u 1 * v 1 + u 2 * v 2
+
+/-- Equal shared covalent pairs in 2 (linear, `cos θ = -1`), 3 (trigonal planar, `cos θ = -1/2`),
+and 4 (regular tetrahedral, `cos θ = -1/3`) directions satisfy:
+- unit length on every ray,
+- constant pairwise cosine strictly narrowing `-1 < -1/2 < -1/3 < 0`,
+- vanishing ray sum `∑ u_i = 0`, ensuring zero tangential net force on every ray for any
+  central radial force law (including the signed-cosine Coulomb force). -/
+theorem covalent_bond_angle_progression :
+    let u2 : Fin 2 → Fin 3 → ℝ := ![ ![1, 0, 0], ![-1, 0, 0] ]
+    let s3 := √3 / 2
+    let u3 : Fin 3 → Fin 3 → ℝ :=
+      ![ ![1, 0, 0], ![-1 / 2, s3, 0], ![-1 / 2, -s3, 0] ]
+    let t := (1 : ℝ) / √3
+    let u4 : Fin 4 → Fin 3 → ℝ :=
+      ![ ![t, t, t], ![t, -t, -t], ![-t, t, -t], ![-t, -t, t] ]
+    (∀ i, dot3 (u2 i) (u2 i) = 1) ∧
+    dot3 (u2 0) (u2 1) = -1 ∧
+    (∀ k, u2 0 k + u2 1 k = 0) ∧
+    (∀ i, dot3 (u3 i) (u3 i) = 1) ∧
+    (∀ i j, i ≠ j → dot3 (u3 i) (u3 j) = -1 / 2) ∧
+    (∀ k, u3 0 k + u3 1 k + u3 2 k = 0) ∧
+    (∀ i, dot3 (u4 i) (u4 i) = 1) ∧
+    (∀ i j, i ≠ j → dot3 (u4 i) (u4 j) = -1 / 3) ∧
+    (∀ k, u4 0 k + u4 1 k + u4 2 k + u4 3 k = 0) ∧
+    ((-1 : ℝ) < -1 / 2 ∧ (-1 / 2 : ℝ) < -1 / 3 ∧ (-1 / 3 : ℝ) < 0) := by
+  have hs3 : (√3 / 2) * (√3 / 2) = 3 / 4 := by
+    have := Real.mul_self_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+    nlinarith
+  have ht : (√3)⁻¹ * (√3)⁻¹ = 1 / 3 := by
+    rw [← mul_inv, Real.mul_self_sqrt (by norm_num)]
+    norm_num
+  dsimp only
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, by norm_num⟩
+  · intro i; fin_cases i <;> simp [dot3]
+  · simp [dot3]
+  · intro k; fin_cases k <;> simp
+  · intro i; fin_cases i <;> simp [dot3] <;> try linarith [hs3]
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;> try exact absurd rfl hij
+    all_goals simp [dot3]; try linarith [hs3]
+  · intro k; fin_cases k <;> simp <;> ring
+  · intro i; fin_cases i <;> simp [dot3] <;> try linarith [ht]
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;> try exact absurd rfl hij
+    all_goals simp [dot3]; try linarith [ht]
+  · intro k; fin_cases k <;> simp <;> ring
+
 end DoubleSpacetimeTheory

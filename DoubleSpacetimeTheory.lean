@@ -3,9 +3,11 @@ import DoubleSpacetimeTheory.Algebra.Twisted
 import DoubleSpacetimeTheory.Algebra.Cl31
 import DoubleSpacetimeTheory.Algebra.DualMap
 import DoubleSpacetimeTheory.Algebra.MulTable
+import DoubleSpacetimeTheory.Algebra.PGA
 import DoubleSpacetimeTheory.Kinematics.Rotors
 import DoubleSpacetimeTheory.Kinematics.Sandwich
 import DoubleSpacetimeTheory.Kinematics.Effective
+import DoubleSpacetimeTheory.Kinematics.ThreeSphereLog
 import DoubleSpacetimeTheory.Gravity.RestFrame
 import DoubleSpacetimeTheory.Gravity.Conformal
 import DoubleSpacetimeTheory.Gravity.FourMomentum
@@ -22,3 +24,4 @@ import DoubleSpacetimeTheory.Gravity.Channels
 import DoubleSpacetimeTheory.Gravity.Galactic
 import DoubleSpacetimeTheory.Electromagnetism.Faraday
 import DoubleSpacetimeTheory.Quantum.Spinor
+import DoubleSpacetimeTheory.Quantum.Entanglement
