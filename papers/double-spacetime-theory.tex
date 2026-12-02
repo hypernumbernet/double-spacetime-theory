@@ -506,7 +506,12 @@ Through first order the integrand is \(2GM/(c^{3}r)\). From a station at distanc
 \end{equation}
 When \(r_{1},r_{2}\gg b\) the logarithm is \(\ln(4r_{1}r_{2}/b^{2})\).
 
-The shear \(\sin\beta\) does not enter~\eqref{eq:hamiltonian}. It was excluded with the gauge axis. A coupling built from \(\nabla\beta\) rather than from \(\nabla\log|\cos\beta|\) would deflect a solar ray by an angle of order \(\sqrt{r_s/b}\). That angle is two orders of magnitude above the observed deflection. The sine is not the bend.
+The deflection~\eqref{eq:deflection} matches observation directly: at the solar limb (\(r_s=2GM_{\odot}/c^{2}\), \(r_s/R_{\odot}\approx 4.25\times 10^{-6}\)), \(\alpha=4GM_{\odot}/(c^{2}R_{\odot})=2r_s/R_{\odot}\approx 1.75''\). By contrast, the shear \(\sin\beta\) does not enter~\eqref{eq:hamiltonian} because it was excluded with the gauge axis in~\eqref{eq:factorization}, and that exclusion is equally demanded by observation. Since the even scalar reading \(\Omega=\cos\beta=1-\beta^{2}/2+O(\beta^{4})\) forces \(\beta\approx\sqrt{2U}=\sqrt{r_s/r}\) in the weak field, differentiating \(\log n=-2\log|\cos\beta|\) automatically supplies a second weak-field factor,
+\begin{equation}
+\nabla\log n=-2\nabla\log|\cos\beta|=2\tan\beta\,\nabla\beta,
+\label{eq:grad-log-index}
+\end{equation}
+where \(\tan\beta\approx\sqrt{r_s/r}\) suppresses the bare angle gradient \(\nabla\beta\) from \(O(\sqrt{r_s/r}/r)\) down to \(O(r_s/r^{2})\). A rejected alternative coupling built directly from the shear \(\sin\beta\) or from bare \(\nabla\beta\) without that \(\tan\beta\) factor would instead integrate \(\partial_{\perp}\beta\) along the straight ray to \(\frac{1}{2}\sqrt{r_s/b}\int_{-\infty}^{\infty}(1+u^{2})^{-5/4}\,du\approx 1.20\sqrt{r_s/b}\) (\(\approx 509''\) at the solar limb, with \(\sqrt{r_s/R_{\odot}}\approx 425''\))---more than two orders of magnitude above the observed \(1.75''\). The sine is not the bend; the bend comes solely from the signed cosine \(\Omega=\cos\beta\).
 
 Mach's principle is the boundary value already stated in Section~\ref{sec:introduction}. Surrounding mass fixes \(\Phi_N\), and \(\Phi_N\) fixes the field angle. Where there is no surrounding mass, \(\Phi_N=0\), \(\beta=0\), and \(\Omega=1\): the index is \(1\), the speed is \(c\), and a ray is straight. A photon keeps \(\theta=0\). The angle it reads is the field. Its bend is that field, acting on the null momentum it carries. The source in~\eqref{eq:poisson} remains \(\rho\).
 

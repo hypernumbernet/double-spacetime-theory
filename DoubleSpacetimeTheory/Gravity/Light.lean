@@ -114,6 +114,24 @@ lemma index_uses_log_cos (β : ℝ) :
   rw [log_pow (|cos β|⁻¹) 2, log_inv (|cos β|)]
   ring
 
+/-- Differentiating `log n = -2 log |cos β|` with respect to `β` yields `2 tan β`
+wherever `cos β ≠ 0` (across both positive-time and negative-time layers).
+In the weak field `tan β ≈ β ≈ √(r_s/r)` supplies the second weak-field factor that
+suppresses a bare `∇β` scale `O(√(r_s/b))` down to the observed `O(r_s/b)` deflection. -/
+lemma hasDerivAt_log_index {β : ℝ} (hcos : cos β ≠ 0) :
+    HasDerivAt (fun t : ℝ => -2 * log |cos t|) (2 * tan β) β := by
+  have hlog : HasDerivAt (fun t : ℝ => log (cos t)) (-sin β / cos β) β :=
+    (hasDerivAt_cos β).log hcos
+  have hmul : HasDerivAt (fun t : ℝ => -2 * log (cos t)) (-2 * (-sin β / cos β)) β :=
+    hlog.const_mul (-2)
+  have hfun : (fun t : ℝ => -2 * log (cos t)) = (fun t : ℝ => -2 * log |cos t|) := by
+    funext t
+    rw [log_abs]
+  rw [hfun] at hmul
+  convert hmul using 1
+  rw [tan_eq_sin_div_cos]
+  ring
+
 lemma hasDerivAt_impact {b x : ℝ} (hb : 0 < b) :
     HasDerivAt (fun t => t / √(t ^ 2 + b ^ 2)) (b ^ 2 / (√(x ^ 2 + b ^ 2)) ^ 3) x := by
   have hpos : 0 < x ^ 2 + b ^ 2 := by nlinarith [sq_nonneg x, sq_pos_of_pos hb]
