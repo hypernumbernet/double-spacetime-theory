@@ -151,6 +151,48 @@ lemma energy_only_photon {Ω c p : ℝ} (_hΩ : 0 ≤ Ω) (hp : 0 ≤ p) :
   rw [sqrt_mul (sq_nonneg c), sqrt_sq_eq_abs, sqrt_sq hp]
   ring
 
+/-- Both inertial-energy branches `H_{σ_E} = σ_E Ω √(Ω² c² p² + m² c⁴)` (`σ_E² = 1`)
+satisfy the exact same quadratic mass shell `(H/(Ω c))² - (Ω p)² = (m c)²` for every
+nonzero signed `Ω`. In particular, a trajectory crossing a time-reversal barrier with
+conserved coordinate-time energy `H` flips its inertial-energy sign `σ_E = sgn(H/Ω)`
+while staying on the exact same mass shell. -/
+lemma hamiltonian_shell_both_branches {σ_E Ω c p m : ℝ}
+    (hσ : σ_E ^ 2 = 1) (hΩ : Ω ≠ 0) (hc : c ≠ 0) :
+    let H := σ_E * Ω * √(Ω ^ 2 * c ^ 2 * p ^ 2 + m ^ 2 * c ^ 4)
+    (H / (Ω * c)) ^ 2 - (Ω * p) ^ 2 = (m * c) ^ 2 := by
+  intro H
+  dsimp only [H]
+  have hsq : √(c ^ 2 * (Ω ^ 2 * p ^ 2 + c ^ 2 * m ^ 2)) ^ 2 =
+      c ^ 2 * (Ω ^ 2 * p ^ 2 + c ^ 2 * m ^ 2) := by
+    rw [sq_sqrt]
+    positivity
+  field_simp [hΩ, hc]
+  rw [hσ, hsq]
+  ring
+
+/-- A photon (`m = 0`) crossing time-reversal layers with conserved coordinate-time energy
+`H = σ_H Ω² c p` (`σ_H² = 1`, `c > 0`, `p ≥ 0`) obeys the null mass shell `H² = Ω⁴ c² p²`
+across both positive-time (`Ω > 0`) and negative-time (`Ω < 0`) layers, with `|H| = Ω² c p`
+and inertial energy `E = H / Ω` reversing sign whenever `Ω` changes sign. -/
+lemma photon_conserved_H_shell {σ_H Ω c p : ℝ}
+    (hσ : σ_H ^ 2 = 1) (hc : 0 < c) (hp : 0 ≤ p) :
+    let H := σ_H * Ω ^ 2 * c * p
+    H ^ 2 = Ω ^ 4 * c ^ 2 * p ^ 2 ∧ |H| = Ω ^ 2 * c * p := by
+  intro H
+  dsimp only [H]
+  have hσabs : |σ_H| = 1 := by
+    have : |σ_H| ^ 2 = 1 ^ 2 := by rw [sq_abs, hσ]; norm_num
+    have hnn : 0 ≤ |σ_H| := abs_nonneg _
+    nlinarith
+  constructor
+  · calc (σ_H * Ω ^ 2 * c * p) ^ 2
+        = σ_H ^ 2 * (Ω ^ 4 * c ^ 2 * p ^ 2) := by ring
+      _ = 1 * (Ω ^ 4 * c ^ 2 * p ^ 2) := by rw [hσ]
+      _ = Ω ^ 4 * c ^ 2 * p ^ 2 := by ring
+  · rw [abs_mul, abs_mul, abs_mul, hσabs, abs_of_nonneg (sq_nonneg Ω),
+      abs_of_pos hc, abs_of_nonneg hp]
+    ring
+
 /-- The image square is `cos² β` times the Minkowski square, which is the conformal shell. -/
 lemma image_is_conformal (β t x y z : ℝ) :
     (-((t - x * sin β) ^ 2) + (-(t * sin β) + x) ^ 2 + (y * cos β) ^ 2 + (z * cos β) ^ 2) =

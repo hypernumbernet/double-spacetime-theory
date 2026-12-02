@@ -387,6 +387,187 @@ theorem translator_group_law (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : ℝ) :
   · simp [translator, hre]
   · simp [translator, transBiv, hN0, hN1, hN2, hN3]
 
+/-! ### Clifford reversion, motor unitarity, and relational two-particle space -/
+
+/-- Anti-automorphism `(a, b, c, d) ↦ (a, b, c, -d)` on the primary quaternion factor. -/
+private def qPrimaryRev : Quat →ₗ[ℝ] Quat where
+  toFun q := ⟨q.re, q.imI, q.imJ, -q.imK⟩
+  map_add' x y := by ext <;> simp; ring
+  map_smul' r x := by ext <;> simp
+
+/-- Standard quaternion conjugation `(a, b, c, d) ↦ (a, -b, -c, -d)` on the secondary factor. -/
+private def qSecondaryConj : Quat →ₗ[ℝ] Quat where
+  toFun q := ⟨q.re, -q.imI, -q.imJ, -q.imK⟩
+  map_add' x y := by ext <;> simp <;> ring
+  map_smul' r x := by ext <;> simp
+
+private lemma qPrimaryRev_mul (x y : Quat) :
+    qPrimaryRev (x * y) = qPrimaryRev y * qPrimaryRev x := by
+  ext <;> simp [qPrimaryRev] <;> ring
+
+private lemma qSecondaryConj_mul (x y : Quat) :
+    qSecondaryConj (x * y) = qSecondaryConj y * qSecondaryConj x := by
+  ext <;> simp [qSecondaryConj] <;> ring
+
+/-- Exact Clifford reversion `x ↦ x̃` on `Bi ≅ Cl(3,1)`, reversing grade-2 and grade-3
+elements while fixing grade-0, grade-1, and grade-4 elements. -/
+noncomputable def biRev : Bi →ₗ[ℝ] Bi :=
+  TensorProduct.map qPrimaryRev qSecondaryConj
+
+lemma biRev_tmul (p s : Quat) : biRev (p ⊗ₜ[ℝ] s) = qPrimaryRev p ⊗ₜ[ℝ] qSecondaryConj s := rfl
+
+lemma biRev_one : biRev 1 = 1 := by
+  change biRev ((1 : Quat) ⊗ₜ[ℝ] (1 : Quat)) = (1 : Quat) ⊗ₜ[ℝ] (1 : Quat)
+  rw [biRev_tmul]
+  have h1 : qPrimaryRev 1 = 1 := by ext <;> simp [qPrimaryRev]
+  have h2 : qSecondaryConj 1 = 1 := by ext <;> simp [qSecondaryConj]
+  rw [h1, h2]
+
+lemma biRev_mul (x y : Bi) : biRev (x * y) = biRev y * biRev x := by
+  induction x using TensorProduct.inductionOn with
+  | tmul p₁ s₁ =>
+    induction y using TensorProduct.inductionOn with
+    | tmul p₂ s₂ =>
+      rw [tmul_mul_tmul, biRev_tmul, biRev_tmul, biRev_tmul,
+        qPrimaryRev_mul, qSecondaryConj_mul, tmul_mul_tmul]
+    | add y₁ y₂ hy₁ hy₂ =>
+      rw [mul_add, map_add, hy₁, hy₂, map_add, add_mul]
+  | add x₁ x₂ hx₁ hx₂ =>
+    rw [add_mul, map_add, hx₁, hx₂, map_add, mul_add]
+
+lemma biRev_invol (x : Bi) : biRev (biRev x) = x := by
+  induction x using TensorProduct.inductionOn with
+  | tmul p s =>
+    rw [biRev_tmul, biRev_tmul]
+    have hp : qPrimaryRev (qPrimaryRev p) = p := by ext <;> simp [qPrimaryRev]
+    have hs : qSecondaryConj (qSecondaryConj s) = s := by ext <;> simp [qSecondaryConj]
+    rw [hp, hs]
+  | add x₁ x₂ hx₁ hx₂ =>
+    rw [map_add, map_add, hx₁, hx₂]
+
+lemma biRev_gradeInv_comm (x : Bi) : biRev (gradeInv x) = gradeInv (biRev x) := by
+  have hps : biRev pseudoscalar = pseudoscalar := by
+    unfold pseudoscalar pure
+    rw [biRev_tmul]
+    have h1 : qPrimaryRev qI = qI := by ext <;> simp [qPrimaryRev, qI]
+    have h2 : qSecondaryConj qOne = qOne := by ext <;> simp [qSecondaryConj, qOne]
+    rw [h1, h2]
+  have hneg : biRev (-pseudoscalar) = -pseudoscalar := by rw [map_neg, hps]
+  unfold gradeInv
+  rw [biRev_mul, biRev_mul, hps, hneg]
+  simp only [neg_mul, mul_neg, mul_assoc]
+
+lemma biRev_e0 : biRev e0 = e0 := by
+  unfold e0 pure; rw [biRev_tmul]
+  have h1 : qPrimaryRev qJ = qJ := by ext <;> simp [qPrimaryRev, qJ]
+  have h2 : qSecondaryConj qOne = qOne := by ext <;> simp [qSecondaryConj, qOne]
+  rw [h1, h2]
+
+lemma biRev_e1 : biRev e1 = e1 := by
+  unfold e1 pure; rw [biRev_tmul]
+  have h1 : qPrimaryRev qK = -qK := by ext <;> simp [qPrimaryRev, qK]
+  have h2 : qSecondaryConj qI = -qI := by ext <;> simp [qSecondaryConj, qI]
+  rw [h1, h2, neg_tmul, tmul_neg, neg_neg]
+
+lemma biRev_e2 : biRev e2 = e2 := by
+  unfold e2 pure; rw [biRev_tmul]
+  have h1 : qPrimaryRev qK = -qK := by ext <;> simp [qPrimaryRev, qK]
+  have h2 : qSecondaryConj qJ = -qJ := by ext <;> simp [qSecondaryConj, qJ]
+  rw [h1, h2, neg_tmul, tmul_neg, neg_neg]
+
+lemma biRev_e3 : biRev e3 = e3 := by
+  unfold e3 pure; rw [biRev_tmul]
+  have h1 : qPrimaryRev qK = -qK := by ext <;> simp [qPrimaryRev, qK]
+  have h2 : qSecondaryConj qK = -qK := by ext <;> simp [qSecondaryConj, qK]
+  rw [h1, h2, neg_tmul, tmul_neg, neg_neg]
+
+/-- Clifford reversion `M ↦ M̃` lifted to `G(3,1,1)`: `(a + b e₄)~ = ã + (b̃)̂ e₄`. -/
+noncomputable def rev (x : PGA) : PGA :=
+  ⟨biRev x.re, gradeInv (biRev x.eps)⟩
+
+lemma rev_mul (x y : PGA) : rev (x * y) = rev y * rev x := by
+  ext
+  · simp [rev, biRev_mul]
+  · simp only [rev, mul_eps, mul_re, map_add, biRev_mul, gradeInv_add, gradeInv_mul,
+      biRev_gradeInv_comm, gradeInv_invol]
+    abel
+
+/-- Reversion negates every null translation bivector (`Ñ_μ = -N_μ`), so
+`T̃(a) = T(-a)` and every translator is unimodular (`T(a) T̃(a) = 1`). -/
+theorem translator_rev_and_unitary (a₀ a₁ a₂ a₃ : ℝ) :
+    rev N0 = -N0 ∧ rev N1 = -N1 ∧ rev N2 = -N2 ∧ rev N3 = -N3 ∧
+    rev (translator a₀ a₁ a₂ a₃) = translator (-a₀) (-a₁) (-a₂) (-a₃) ∧
+    translator a₀ a₁ a₂ a₃ * rev (translator a₀ a₁ a₂ a₃) = 1 ∧
+    rev (translator a₀ a₁ a₂ a₃) * translator a₀ a₁ a₂ a₃ = 1 := by
+  obtain ⟨hN0, hN1, hN2, hN3⟩ := N_eq
+  have hrN0 : rev N0 = -N0 := by
+    ext <;> simp [rev, hN0, biRev_e0, gradeInv_neg]
+  have hrN1 : rev N1 = -N1 := by
+    ext <;> simp [rev, hN1, biRev_e1, gradeInv_neg]
+  have hrN2 : rev N2 = -N2 := by
+    ext <;> simp [rev, hN2, biRev_e2, gradeInv_neg]
+  have hrN3 : rev N3 = -N3 := by
+    ext <;> simp [rev, hN3, biRev_e3, gradeInv_neg]
+  have hrT : rev (translator a₀ a₁ a₂ a₃) = translator (-a₀) (-a₁) (-a₂) (-a₃) := by
+    ext
+    · simp [rev, translator, transBiv, hN0, hN1, hN2, hN3, biRev_one]
+    · simp only [rev, translator, transBiv, add_eps, one_eps, zero_add, smul_eps,
+        hN0, hN1, hN2, hN3, map_add, map_smul, map_neg, biRev_e0, biRev_e1, biRev_e2, biRev_e3,
+        gradeInv_add, gradeInv_smul, gradeInv_neg, gradeInv_e0, gradeInv_e1, gradeInv_e2,
+        gradeInv_e3, neg_neg, neg_div, neg_smul, smul_neg]
+  refine ⟨hrN0, hrN1, hrN2, hrN3, hrT, ?_, ?_⟩
+  · rw [hrT]; exact (translator_group_law a₀ a₁ a₂ a₃ 0 0 0 0).2.2
+  · rw [hrT]
+    have h := (translator_group_law (-a₀) (-a₁) (-a₂) (-a₃) a₀ a₁ a₂ a₃).2.1
+    rw [h]
+    ext
+    · simp [translator, transBiv, hN0, hN1, hN2, hN3]
+    · simp [translator, transBiv, hN0, hN1, hN2, hN3]
+
+/-- Geometric motor `M = R T(a)` uniting a unimodular Lorentz rotor `R` with a null translator. -/
+noncomputable def motor (R : PGA) (a₀ a₁ a₂ a₃ : ℝ) : PGA :=
+  R * translator a₀ a₁ a₂ a₃
+
+/-- Motor unitarity and relational two-particle space without a background continuum:
+1. If `R R̃ = 1` and `R̃ R = 1`, every motor `M = R T(a)` is unimodular (`M M̃ = 1`, `M̃ M = 1`).
+2. Between two particles sharing a rotor `R`, the relative motor `M̃_a M_b` cancels `R` and
+   equals the pure displacement translator `T(b - a)`.
+3. Relative motors compose transitively through a third particle:
+   `(M̃_a M_b)(M̃_b M_c) = M̃_a M_c`. -/
+theorem motor_unitary_and_relational_space (R : PGA)
+    (hR1 : R * rev R = 1) (hR2 : rev R * R = 1)
+    (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ c₀ c₁ c₂ c₃ : ℝ) :
+    let Ma := motor R a₀ a₁ a₂ a₃
+    let Mb := motor R b₀ b₁ b₂ b₃
+    let Mc := motor R c₀ c₁ c₂ c₃
+    Ma * rev Ma = 1 ∧
+    rev Ma * Ma = 1 ∧
+    rev Ma * Mb = translator (b₀ - a₀) (b₁ - a₁) (b₂ - a₂) (b₃ - a₃) ∧
+    (rev Ma * Mb) * (rev Mb * Mc) = rev Ma * Mc := by
+  intro Ma Mb Mc
+  have hTa := translator_rev_and_unitary a₀ a₁ a₂ a₃
+  have hTb := translator_rev_and_unitary b₀ b₁ b₂ b₃
+  have hMa1 : Ma * rev Ma = 1 := by
+    dsimp only [Ma, motor]
+    rw [rev_mul, mul_assoc', ← mul_assoc' (translator a₀ a₁ a₂ a₃),
+      hTa.2.2.2.2.2.1, one_mul', hR1]
+  have hMa2 : rev Ma * Ma = 1 := by
+    dsimp only [Ma, motor]
+    rw [rev_mul, mul_assoc', ← mul_assoc' (rev R), hR2, one_mul', hTa.2.2.2.2.2.2]
+  have hMb1 : Mb * rev Mb = 1 := by
+    dsimp only [Mb, motor]
+    rw [rev_mul, mul_assoc', ← mul_assoc' (translator b₀ b₁ b₂ b₃),
+      hTb.2.2.2.2.2.1, one_mul', hR1]
+  have hrel : rev Ma * Mb = translator (b₀ - a₀) (b₁ - a₁) (b₂ - a₂) (b₃ - a₃) := by
+    dsimp only [Ma, Mb, motor]
+    rw [rev_mul, mul_assoc', ← mul_assoc' (rev R), hR2, one_mul', hTa.2.2.2.2.1]
+    have hmul := (translator_group_law (-a₀) (-a₁) (-a₂) (-a₃) b₀ b₁ b₂ b₃).2.1
+    rw [hmul]
+    congr 1 <;> ring
+  have hcomp : (rev Ma * Mb) * (rev Mb * Mc) = rev Ma * Mc := by
+    rw [mul_assoc', ← mul_assoc' Mb, hMb1, one_mul']
+  exact ⟨hMa1, hMa2, hrel, hcomp⟩
+
 end PGA
 
 /-! ### Parabolic Lorentz null rotor `R_null(t) = 1 + t (iI + J)` in `Cl(3,1)` -/

@@ -1067,4 +1067,51 @@ theorem covalent_bond_angle_progression :
     all_goals simp [dot3]; linarith [ht]
   · intro k; fin_cases k <;> simp
 
+/-- Exact identification of the gravitational effective release potential with the universal
+bounded channel potential: setting `k_pair = -G m₁ m₂` and `ℓ_G = G m₁ / c²` yields
+`channelPotential (-G m₁ m₂) (G m₁ / c²) r = -(m₂ c² / 4) (1 - cos⁴ β(r)) = m₂ Φ_eff(r)`. -/
+lemma channelPotential_matches_gravity_eff {G m₁ m₂ c r : ℝ}
+    (hG : G ≠ 0) (hm₁ : m₁ ≠ 0) (hc : c ≠ 0) :
+    channelPotential (-(G * m₁ * m₂)) (G * m₁ / c ^ 2) r =
+      -(m₂ * c ^ 2 / 4) * (1 - cos (channelBeta (G * m₁ / c ^ 2) r) ^ 4) := by
+  unfold channelPotential
+  field_simp [hG, hm₁, hc]
+
+/-- Deep-interior screening envelope: for every `β > 0`,
+`|κ(β)| ≤ (3 √3 / (8 √2)) / sinh(√2 β)`, proving `|κ(β)| = O(e^{-√2 β}) = O(r/ℓ)` as `r → 0`. -/
+lemma releaseFactor_abs_bound {β : ℝ} (hβ : 0 < β) :
+    |releaseFactor β| ≤ (3 * √3) / (8 * √2 * sinh (√2 * β)) := by
+  unfold releaseFactor
+  have hsh : 0 < sinh (√2 * β) := sinh_pos_iff.mpr (mul_pos sqrt_two_pos hβ)
+  have hden : 0 < √2 * sinh (√2 * β) := mul_pos sqrt_two_pos hsh
+  rw [abs_div, abs_of_pos hden]
+  have hnum_sq : (cos β ^ 2 * sin (2 * β)) ^ 2 ≤ (3 * √3 / 8) ^ 2 := by
+    have htrig : cos β ^ 2 * sin (2 * β) = 2 * cos β ^ 3 * sin β := by
+      rw [sin_two_mul]; ring
+    rw [htrig]
+    set x : ℝ := cos β ^ 2
+    have hsin2 : sin β ^ 2 = 1 - x := by
+      have := sin_sq_add_cos_sq β
+      linarith
+    have hlhs : (2 * cos β ^ 3 * sin β) ^ 2 = 4 * x ^ 3 * (1 - x) := by
+      calc (2 * cos β ^ 3 * sin β) ^ 2 = 4 * (cos β ^ 2) ^ 3 * sin β ^ 2 := by ring
+        _ = 4 * x ^ 3 * (1 - x) := by rw [hsin2]
+    have hrhs : (3 * √3 / 8) ^ 2 = 27 / 64 := by
+      have h3 : (√3 : ℝ) ^ 2 = 3 := sq_sqrt (by norm_num)
+      calc (3 * √3 / 8) ^ 2 = 9 * (√3) ^ 2 / 64 := by ring
+        _ = 9 * 3 / 64 := by rw [h3]
+        _ = 27 / 64 := by norm_num
+    rw [hlhs, hrhs]
+    have hpoly : 27 - 256 * x ^ 3 * (1 - x) = (4 * x - 3) ^ 2 * ((4 * x + 1) ^ 2 + 2) := by ring
+    have hnn : 0 ≤ (4 * x - 3) ^ 2 * ((4 * x + 1) ^ 2 + 2) := by positivity
+    linarith
+  have hnum_le : |cos β ^ 2 * sin (2 * β)| ≤ 3 * √3 / 8 := by
+    have h0 : 0 ≤ (3 * √3 / 8 : ℝ) := by positivity
+    have hsq : |cos β ^ 2 * sin (2 * β)| ^ 2 ≤ (3 * √3 / 8) ^ 2 := by
+      rwa [sq_abs]
+    nlinarith [abs_nonneg (cos β ^ 2 * sin (2 * β))]
+  calc |cos β ^ 2 * sin (2 * β)| / (√2 * sinh (√2 * β))
+      ≤ (3 * √3 / 8) / (√2 * sinh (√2 * β)) := div_le_div_of_nonneg_right hnum_le hden.le
+    _ = (3 * √3) / (8 * √2 * sinh (√2 * β)) := by ring
+
 end DoubleSpacetimeTheory

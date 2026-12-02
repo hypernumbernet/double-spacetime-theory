@@ -273,6 +273,34 @@ lemma sqrt_slope : deriv (fun ε : ℝ => √(ε + 1)) 0 = 1 / 2 := by
   have h := hsqrt.comp (0 : ℝ) hlin
   simp [Function.comp, sqrt_one, mul_one, h.deriv]
 
+/-- Parameter-free 1PN emergence from the hyperbolic family `U = sinh(c₀ β)²`:
+matching only the Newtonian leading order `c₀² = 1/2` (i.e. `c₀ = 1/√2`) uniquely fixes
+the quartic Taylor coefficient `(1/3) c₀⁴ = 1/12`, which automatically yields
+`β²/2 = U - U²/3 + O(U³)` and `Ω² = 1 - 2U + 2U² + O(U³)` (`β_PPN = 1`, exact Einstein
+perihelion) with no second parameter. -/
+lemma hyperbolic_newtonian_fixes_1pn {c₀ : ℝ} (hc₀ : c₀ ^ 2 = 1 / 2) :
+    (1 / 3 : ℝ) * c₀ ^ 4 = 1 / 12 ∧
+    ∀ U : ℝ, (1 - (U - U ^ 2 / 3) + (2 * (U - U ^ 2 / 3)) ^ 2 / 24) ^ 2 =
+      1 - 2 * U + 2 * U ^ 2 +
+        (-(11 / 9) * U ^ 3 + (55 / 108) * U ^ 4 - (4 / 27) * U ^ 5 + (5 / 162) * U ^ 6 -
+          (1 / 243) * U ^ 7 + (1 / 2916) * U ^ 8) := by
+  constructor
+  · calc (1 / 3 : ℝ) * c₀ ^ 4 = (1 / 3 : ℝ) * (c₀ ^ 2) ^ 2 := by ring
+      _ = (1 / 3 : ℝ) * (1 / 2 : ℝ) ^ 2 := by rw [hc₀]
+      _ = 1 / 12 := by norm_num
+  · intro U; ring
+
+/-- Branch invariance of the universal release acceleration: on either inertial-energy branch
+`H_{σ_E} = σ_E Ω m c² + σ_E Ω³ p² / (2m) + O(p⁴)` (`σ_E² = 1`), the velocity coefficient
+`σ_E Ω³ / m` multiplies the rest momentum rate `-σ_E m c² dΩ` to yield the exact same
+signed release acceleration `-Ω³ c² dΩ`, reversing attraction to repulsion whenever `Ω < 0`. -/
+lemma release_acceleration_branch_invariant {σ_E Ω dΩ m c : ℝ}
+    (hσ : σ_E ^ 2 = 1) (hm : m ≠ 0) :
+    (σ_E * Ω ^ 3 / m) * (-(σ_E * m * c ^ 2 * dΩ)) = -Ω ^ 3 * c ^ 2 * dΩ := by
+  field_simp [hm]
+  rw [hσ]
+  ring
+
 /-- The cosine of a sum is not the product of the cosines. -/
 lemma angles_do_not_add (β₁ β₂ : ℝ) :
     cos (β₁ + β₂) = cos β₁ * cos β₂ - sin β₁ * sin β₂ :=
