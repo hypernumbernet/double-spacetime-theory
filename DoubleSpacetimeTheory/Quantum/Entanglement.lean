@@ -340,7 +340,8 @@ def weylSlash (p₀ p₁ p₂ p₃ : ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
 2. `(γ(p) - i m I₄)(γ(p) + i m I₄) = (Q31(p) + m²) I₄`, so every solution of `γ(p) Ψ = i m Ψ`
    lies on the mass shell `Q31(p) + m² = 0`.
 3. At rest `p = (m, 0, 0, 0)` (`m ≠ 0`), `γ(m, 0, 0, 0) (u_L, u_R) = i m (u_L, u_R)` holds
-   if and only if `u_R = i u_L`, matching the timelike rest-frame pair `(u, i u)` of `Spinor.lean`. -/
+   if and only if `u_R = i u_L`, matching the timelike rest-frame pair `(u, i u)` of
+   `Spinor.lean`. -/
 theorem weylSlash_dirac_factorization (p₀ p₁ p₂ p₃ m : ℝ) (uL uR : DualSpinor) :
     weylSlash p₀ p₁ p₂ p₃ * weylSlash p₀ p₁ p₂ p₃ =
       (↑(Q31 ![p₀, p₁, p₂, p₃]) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) ∧
@@ -357,7 +358,9 @@ theorem weylSlash_dirac_factorization (p₀ p₁ p₂ p₃ m : ℝ) (uL uR : Dua
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [weylSlash, Matrix.mul_apply, Fin.sum_univ_four]
-    all_goals (ring_nf; try (rw [Complex.I_sq]; ring))
+    all_goals ring_nf
+    all_goals rw [Complex.I_sq]
+    all_goals ring
   have hfac :
       (weylSlash p₀ p₁ p₂ p₃ - (Complex.I * ↑m) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) *
         (weylSlash p₀ p₁ p₂ p₃ + (Complex.I * ↑m) • (1 : Matrix (Fin 4) (Fin 4) ℂ)) =
@@ -383,17 +386,25 @@ theorem weylSlash_dirac_factorization (p₀ p₁ p₂ p₃ m : ℝ) (uL uR : Dua
   have hmC : (↑m : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hm
   constructor
   · intro h
-    have h0 := congrFun h 0
-    have h1 := congrFun h 1
-    simp [weylSlash, Matrix.mulVec, dotProduct, Fin.sum_univ_four] at h0 h1
+    have h0 : ↑m * uR 0 = Complex.I * ↑m * uL 0 := by
+      simpa [weylSlash, Matrix.mulVec, dotProduct, Fin.sum_univ_four] using congrFun h 0
+    have h1 : ↑m * uR 1 = Complex.I * ↑m * uL 1 := by
+      simpa [weylSlash, Matrix.mulVec, dotProduct, Fin.sum_univ_four] using congrFun h 1
     ext k
     fin_cases k
-    · exact mul_left_cancel₀ hmC (by change ↑m * uR 0 = ↑m * (Complex.I * uL 0); linear_combination h0)
-    · exact mul_left_cancel₀ hmC (by change ↑m * uR 1 = ↑m * (Complex.I * uL 1); linear_combination h1)
+    · exact mul_left_cancel₀ hmC <| by
+        simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue]
+        linear_combination h0
+    · exact mul_left_cancel₀ hmC <| by
+        simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue]
+        linear_combination h1
   · intro h
     subst h
     ext k
     fin_cases k <;>
-      (simp [weylSlash, Matrix.mulVec, dotProduct, Fin.sum_univ_four]; ring_nf; try (rw [Complex.I_sq]; ring))
+      simp [weylSlash, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+    all_goals ring_nf
+    all_goals rw [Complex.I_sq]
+    all_goals ring
 
 end DoubleSpacetimeTheory

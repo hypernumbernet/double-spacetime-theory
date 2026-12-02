@@ -79,7 +79,8 @@ lemma su2Rotor_unitary_det_period (θ n₁ n₂ n₃ : ℝ) (hn : n₁ ^ 2 + n�
   have hsc : c ^ 2 + s ^ 2 = 1 := Real.cos_sq_add_sin_sq _
   have hcomb : c ^ 2 + (n₁ ^ 2 + n₂ ^ 2 + n₃ ^ 2) * s ^ 2 = 1 := by
     rw [hn, one_mul, hsc]
-  have hcombC : (↑c : ℂ) ^ 2 + ((↑n₁ : ℂ) ^ 2 + (↑n₂ : ℂ) ^ 2 + (↑n₃ : ℂ) ^ 2) * (↑s : ℂ) ^ 2 = 1 := by
+  have hcombC :
+      (↑c : ℂ) ^ 2 + ((↑n₁ : ℂ) ^ 2 + (↑n₂ : ℂ) ^ 2 + (↑n₃ : ℂ) ^ 2) * (↑s : ℂ) ^ 2 = 1 := by
     exact_mod_cast hcomb
   have hsu2 : su2Rotor θ n₁ n₂ n₃ =
       !![(↑c : ℂ) - Complex.I * (↑n₃ * ↑s),

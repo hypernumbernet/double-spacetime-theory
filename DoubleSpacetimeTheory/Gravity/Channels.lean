@@ -341,6 +341,18 @@ lemma channelNullRadius_zero (ℓ : ℝ) : channelNullRadius ℓ 0 = ℓ / field
   unfold channelNullRadius
   rw [show (((0 : ℕ) : ℝ) + 1 / 2) * π = π / 2 by push_cast; ring]
 
+/-- Every time-reversal barrier radius is positive for `ℓ > 0`. -/
+lemma channelNullRadius_pos {ℓ : ℝ} (hℓ : 0 < ℓ) (n : ℕ) : 0 < channelNullRadius ℓ n := by
+  unfold channelNullRadius
+  exact div_pos hℓ (fieldPotential_pos (by positivity))
+
+/-- The field angle on the first barrier `r_0^null` is `π / 2`. -/
+lemma channelBeta_at_firstNull {ℓ : ℝ} (hℓ : 0 < ℓ) :
+    channelBeta ℓ (channelNullRadius ℓ 0) = π / 2 := by
+  rw [channelBeta_at_nullRadius hℓ 0]
+  push_cast
+  ring
+
 lemma channelEqRadius_zero (ℓ : ℝ) : channelEqRadius ℓ 0 = ℓ / fieldPotential π := by
   unfold channelEqRadius
   rw [show (((0 : ℕ) : ℝ) + 1) * π = π by push_cast; ring]
@@ -354,7 +366,7 @@ lemma channelBeta_pos_of_pos {ℓ r : ℝ} (hℓ : 0 < ℓ) (hr : 0 < r) : 0 < c
 lemma channelBeta_lt_pi_div_two {ℓ r : ℝ} (hℓ : 0 < ℓ) (hr : channelNullRadius ℓ 0 < r) :
     channelBeta ℓ r < π / 2 := by
   have hU0 : 0 < fieldPotential (π / 2) := fieldPotential_pos (by positivity)
-  have hr0_pos : 0 < channelNullRadius ℓ 0 := by rw [channelNullRadius_zero]; exact div_pos hℓ hU0
+  have hr0_pos : 0 < channelNullRadius ℓ 0 := channelNullRadius_pos hℓ 0
   have hr_pos : 0 < r := lt_trans hr0_pos hr
   have hU_lt : ℓ / r < fieldPotential (π / 2) := by
     rw [channelNullRadius_zero] at hr
@@ -606,8 +618,10 @@ lemma octahedral_cage_reversed_layer_inversion {ℓ : ℝ} (hℓ : 0 < ℓ) :
   have hf_deriv : ∀ t ∈ Set.Icc r_eq r_mid, DifferentiableAt ℝ f t := fun t ht => by
     have ht_pos : 0 < t := lt_of_lt_of_le hreq_pos ht.1
     have hβ_pos : 0 < channelBeta ℓ t := channelBeta_pos_of_pos hℓ ht_pos
-    exact ((hasDerivAt_releaseFactor hβ_pos).comp t (hasDerivAt_channelBeta hℓ ht_pos)).differentiableAt
-  have hcont : ContinuousOn f (Set.Icc r_eq r_mid) := fun t ht => (hf_deriv t ht).continuousAt.continuousWithinAt
+    exact ((hasDerivAt_releaseFactor hβ_pos).comp t
+      (hasDerivAt_channelBeta hℓ ht_pos)).differentiableAt
+  have hcont : ContinuousOn f (Set.Icc r_eq r_mid) := fun t ht =>
+    (hf_deriv t ht).continuousAt.continuousWithinAt
   have hdiff : DifferentiableOn ℝ f (Set.Ioo r_eq r_mid) := fun t ht =>
     (hf_deriv t ⟨ht.1.le, ht.2.le⟩).differentiableWithinAt
   obtain ⟨a, ha_mem, ha_eq⟩ := exists_deriv_eq_slope f hreq_lt_mid hcont hdiff
@@ -627,16 +641,32 @@ lemma octahedral_cage_reversed_layer_inversion {ℓ : ℝ} (hℓ : 0 < ℓ) :
         field_simp [hℓ.ne', hU_mid_pos.ne']]
       exact fieldAngle_fieldPotential (by positivity)
     rw [hβ]
-    exact (negative_time_repulsive_first_layer (by linarith [pi_pos]) (by linarith [pi_pos]) zero_lt_one).2.1
+    exact (negative_time_repulsive_first_layer (by linarith [pi_pos])
+      (by linarith [pi_pos]) zero_lt_one).2.1
   have hda_neg : deriv f a < 0 := by
     rw [ha_eq, hf_eq, sub_zero]
     exact div_neg_of_neg_of_pos hf_mid_neg (sub_pos.mpr hreq_lt_mid)
   have ha_pos : 0 < a := lt_trans hreq_pos ha_mem.1
-  refine ⟨a, ⟨ha_mem.1, lt_trans ha_mem.2 hmid_lt_null⟩, hda_neg, fun k_pair hk => ?_, fun k_pair hk => ?_⟩
+  refine ⟨a, ⟨ha_mem.1, lt_trans ha_mem.2 hmid_lt_null⟩, hda_neg,
+    fun k_pair hk => ?_, fun k_pair hk => ?_⟩
   · rw [(hasDerivAt_octahedralAxialForce_zero k_pair hℓ ha_pos).deriv]
     exact mul_neg_of_pos_of_neg (div_pos (by linarith) (sq_pos_of_pos ha_pos)) hda_neg
   · rw [(hasDerivAt_octahedralAxialForce_zero k_pair hℓ ha_pos).deriv]
     exact mul_pos_of_neg_of_neg (div_neg_of_neg_of_pos (by linarith) (sq_pos_of_pos ha_pos)) hda_neg
+
+/-- The release factor vanishes on a time-reversal barrier (`β = π / 2`). -/
+lemma releaseFactor_pi_div_two : releaseFactor (π / 2) = 0 := by
+  unfold releaseFactor
+  simp [cos_pi_div_two]
+
+/-- The release factor is positive throughout the outer positive-time well `0 < β < π / 2`. -/
+lemma releaseFactor_pos_outer {β : ℝ} (h0 : 0 < β) (hhi : β < π / 2) :
+    0 < releaseFactor β := by
+  unfold releaseFactor
+  have hc : 0 < cos β := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], hhi⟩
+  have hs : 0 < sin (2 * β) := sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  have hsh : 0 < sinh (√2 * β) := sinh_pos_iff.mpr (mul_pos sqrt_two_pos h0)
+  exact div_pos (mul_pos (sq_pos_of_pos hc) hs) (mul_pos sqrt_two_pos hsh)
 
 /-- Helper: `releaseFactor β ≤ 1` for all `0 < β < π/2`. -/
 lemma releaseFactor_le_one_outer {β : ℝ} (h0 : 0 < β) (hhi : β < π / 2) :
@@ -743,6 +773,21 @@ lemma releaseFactor_channelBeta_large {ℓ ε : ℝ} (hℓ : 0 < ℓ) (hε : 0 <
     exact lt_of_lt_of_le hβ_lt (le_trans (min_le_left _ _) (by linarith))
   exact hδ ⟨hdist, hβ_pos⟩
 
+/-- `t ↦ channelForce k ℓ (c * t)` is continuous at `r > 0` whenever `c, ℓ > 0`. -/
+lemma continuousAt_channelForce_scale {k ℓ c r : ℝ} (hℓ : 0 < ℓ) (hc : 0 < c) (hr : 0 < r) :
+    ContinuousAt (fun t => channelForce k ℓ (c * t)) r := by
+  have hcr : 0 < c * r := mul_pos hc hr
+  have hβ_pos : 0 < channelBeta ℓ (c * r) := channelBeta_pos_of_pos hℓ hcr
+  have hlin : HasDerivAt (fun t : ℝ => c * t) c r := by
+    simpa using (hasDerivAt_id r).const_mul c
+  have hκ : ContinuousAt (fun t => releaseFactor (channelBeta ℓ (c * t))) r :=
+    (((hasDerivAt_releaseFactor hβ_pos).comp (c * r)
+      (hasDerivAt_channelBeta hℓ hcr)).comp r hlin).continuousAt
+  have hinv : ContinuousAt (fun t => k / (c * t) ^ 2) r :=
+    continuousAt_const.div ((continuousAt_const.mul continuousAt_id).pow 2)
+      (pow_ne_zero 2 hcr.ne')
+  exact hκ.mul hinv
+
 /-- Radial outward force on each electron in a symmetric two-electron diameter
 (`2e⁻` at `(±r, 0, 0)` about a nucleus `+Ze` at the origin), in units of `k e²`. -/
 noncomputable def twoElectronRadialForce (Z ℓ r : ℝ) : ℝ :=
@@ -755,25 +800,17 @@ near `r_0^null` balances outer `e⁻e⁻` repulsion. -/
 lemma two_electron_diameter_outer_equilibrium {Z ℓ : ℝ} (hZ : 1 ≤ Z) (hℓ : 0 < ℓ) :
     ∃ r_eq > channelNullRadius ℓ 0, twoElectronRadialForce Z ℓ r_eq = 0 := by
   let r0 := channelNullRadius ℓ 0
-  have hr0_pos : 0 < r0 := by rw [show r0 = channelNullRadius ℓ 0 by rfl, channelNullRadius_zero]; exact div_pos hℓ (fieldPotential_pos (by positivity))
+  have hr0_pos : 0 < r0 := channelNullRadius_pos hℓ 0
   have hF0_pos : 0 < twoElectronRadialForce Z ℓ r0 := by
     unfold twoElectronRadialForce channelForce
-    have hβ0 : channelBeta ℓ r0 = π / 2 := by
-      have h := channelBeta_at_nullRadius hℓ 0
-      have heq : (((0 : ℕ) : ℝ) + 1 / 2) * π = π / 2 := by push_cast; ring
-      rwa [heq] at h
+    have hβ0 : channelBeta ℓ r0 = π / 2 := channelBeta_at_firstNull hℓ
     have hκ0 : releaseFactor (channelBeta ℓ r0) = 0 := by
-      rw [hβ0]; unfold releaseFactor; simp [cos_pi_div_two]
+      rw [hβ0, releaseFactor_pi_div_two]
     have hβ2_pos : 0 < channelBeta ℓ (2 * r0) := channelBeta_pos_of_pos hℓ (by linarith)
-    have hβ2_lt : channelBeta ℓ (2 * r0) < π / 2 := channelBeta_lt_pi_div_two hℓ (by linarith)
-    have hκ2_pos : 0 < releaseFactor (channelBeta ℓ (2 * r0)) := by
-      unfold releaseFactor
-      have hc : 0 < cos (channelBeta ℓ (2 * r0)) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], hβ2_lt⟩
-      have hs : 0 < sin (2 * channelBeta ℓ (2 * r0)) :=
-        sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-      have hsh : 0 < sinh (√2 * channelBeta ℓ (2 * r0)) :=
-        sinh_pos_iff.mpr (mul_pos sqrt_two_pos hβ2_pos)
-      exact div_pos (mul_pos (sq_pos_of_pos hc) hs) (mul_pos sqrt_two_pos hsh)
+    have hβ2_lt : channelBeta ℓ (2 * r0) < π / 2 :=
+      channelBeta_lt_pi_div_two hℓ (by linarith)
+    have hκ2_pos : 0 < releaseFactor (channelBeta ℓ (2 * r0)) :=
+      releaseFactor_pos_outer hβ2_pos hβ2_lt
     rw [hκ0, zero_mul, zero_add]
     exact mul_pos hκ2_pos (by positivity)
   obtain ⟨R, hR_gt, hR_κ⟩ := releaseFactor_channelBeta_large hℓ (by norm_num : (0 : ℝ) < 1 / 2)
@@ -799,18 +836,8 @@ lemma two_electron_diameter_outer_equilibrium {Z ℓ : ℝ} (hZ : 1 ≤ Z) (hℓ
   have hcont : ContinuousOn (twoElectronRadialForce Z ℓ) (Set.Icc r0 R) := by
     intro r hr
     have hr_pos : 0 < r := lt_of_lt_of_le hr0_pos hr.1
-    have hcont_cf : ∀ (k c : ℝ), 0 < c → ContinuousAt (fun t => channelForce k ℓ (c * t)) r := fun k c hc => by
-      have hcr : 0 < c * r := mul_pos hc hr_pos
-      have hβ_pos : 0 < channelBeta ℓ (c * r) := channelBeta_pos_of_pos hℓ hcr
-      have hκ_c : ContinuousAt (fun t => releaseFactor (channelBeta ℓ (c * t))) r := by
-        have hlin : HasDerivAt (fun t : ℝ => c * t) c r := by
-          have h := (hasDerivAt_id r).const_mul c; simpa using h
-        exact (((hasDerivAt_releaseFactor hβ_pos).comp (c * r) (hasDerivAt_channelBeta hℓ hcr)).comp r hlin).continuousAt
-      have hinv_c : ContinuousAt (fun t => k / (c * t) ^ 2) r :=
-        continuousAt_const.div (((continuousAt_const.mul continuousAt_id).pow 2)) (pow_ne_zero 2 hcr.ne')
-      exact hκ_c.mul hinv_c
-    have h1 := hcont_cf (-Z) 1 zero_lt_one
-    have h2 := hcont_cf 1 2 (by norm_num)
+    have h1 := continuousAt_channelForce_scale (k := -Z) (c := 1) hℓ zero_lt_one hr_pos
+    have h2 := continuousAt_channelForce_scale (k := 1) (c := 2) hℓ (by norm_num) hr_pos
     simp only [one_mul] at h1
     exact (h1.add h2).continuousWithinAt
   rcases intermediate_value_Ioo' hR_gt.le hcont ⟨hFR_neg, hF0_pos⟩ with ⟨r_eq, hr_mem, hr_eq⟩
@@ -828,28 +855,19 @@ repulsion without classical orbits or a centrifugal term. -/
 lemma covalent_square_outer_equilibrium {ℓ : ℝ} (hℓ : 0 < ℓ) :
     ∃ a_eq > channelNullRadius ℓ 0, covalentSquareForce ℓ a_eq = 0 := by
   let a0 := channelNullRadius ℓ 0
-  have ha0_pos : 0 < a0 := by rw [show a0 = channelNullRadius ℓ 0 by rfl, channelNullRadius_zero]; exact div_pos hℓ (fieldPotential_pos (by positivity))
+  have ha0_pos : 0 < a0 := channelNullRadius_pos hℓ 0
   have h1_lt_sq2 : (1 : ℝ) < √2 := by
     rw [lt_sqrt (by norm_num)]; norm_num
   have hF0_pos : 0 < covalentSquareForce ℓ a0 := by
     unfold covalentSquareForce channelForce
-    have hβ0 : channelBeta ℓ a0 = π / 2 := by
-      have h := channelBeta_at_nullRadius hℓ 0
-      have heq : (((0 : ℕ) : ℝ) + 1 / 2) * π = π / 2 := by push_cast; ring
-      rwa [heq] at h
+    have hβ0 : channelBeta ℓ a0 = π / 2 := channelBeta_at_firstNull hℓ
     have hκ0 : releaseFactor (channelBeta ℓ a0) = 0 := by
-      rw [hβ0]; unfold releaseFactor; simp [cos_pi_div_two]
+      rw [hβ0, releaseFactor_pi_div_two]
     have hβ2_pos : 0 < channelBeta ℓ (√2 * a0) := channelBeta_pos_of_pos hℓ (by positivity)
     have hβ2_lt : channelBeta ℓ (√2 * a0) < π / 2 :=
       channelBeta_lt_pi_div_two hℓ (by nlinarith)
-    have hκ2_pos : 0 < releaseFactor (channelBeta ℓ (√2 * a0)) := by
-      unfold releaseFactor
-      have hc : 0 < cos (channelBeta ℓ (√2 * a0)) := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], hβ2_lt⟩
-      have hs : 0 < sin (2 * channelBeta ℓ (√2 * a0)) :=
-        sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-      have hsh : 0 < sinh (√2 * channelBeta ℓ (√2 * a0)) :=
-        sinh_pos_iff.mpr (mul_pos sqrt_two_pos hβ2_pos)
-      exact div_pos (mul_pos (sq_pos_of_pos hc) hs) (mul_pos sqrt_two_pos hsh)
+    have hκ2_pos : 0 < releaseFactor (channelBeta ℓ (√2 * a0)) :=
+      releaseFactor_pos_outer hβ2_pos hβ2_lt
     rw [hκ0, zero_mul, mul_zero, zero_add]
     exact mul_pos hκ2_pos (by positivity)
   obtain ⟨A, hA_gt, hA_κ⟩ := releaseFactor_channelBeta_large hℓ (by norm_num : (0 : ℝ) < 1 / 2)
@@ -868,7 +886,8 @@ lemma covalent_square_outer_equilibrium {ℓ : ℝ} (hℓ : 0 < ℓ) :
       rw [show √2 * (releaseFactor (channelBeta ℓ A) * (-1 / A ^ 2)) =
         -(√2 * releaseFactor (channelBeta ℓ A)) / A ^ 2 by ring]
       exact div_lt_div_of_pos_right (by linarith) hA2
-    have hterm2 : releaseFactor (channelBeta ℓ (√2 * A)) * (1 / (√2 * A) ^ 2) ≤ (1 / 2) / A ^ 2 := by
+    have hterm2 :
+        releaseFactor (channelBeta ℓ (√2 * A)) * (1 / (√2 * A) ^ 2) ≤ (1 / 2) / A ^ 2 := by
       rw [mul_pow, hsq2, show (1 : ℝ) / (2 * A ^ 2) = (1 / 2) / A ^ 2 by ring]
       exact mul_le_of_le_one_left (by positivity) hκ2A_le
     have hsum_neg : -(√2 / 2) / A ^ 2 + (1 / 2) / A ^ 2 < 0 := by
@@ -878,18 +897,8 @@ lemma covalent_square_outer_equilibrium {ℓ : ℝ} (hℓ : 0 < ℓ) :
   have hcont : ContinuousOn (covalentSquareForce ℓ) (Set.Icc a0 A) := by
     intro a ha
     have ha_pos : 0 < a := lt_of_lt_of_le ha0_pos ha.1
-    have hcont_cf : ∀ (k c : ℝ), 0 < c → ContinuousAt (fun t => channelForce k ℓ (c * t)) a := fun k c hc => by
-      have hca : 0 < c * a := mul_pos hc ha_pos
-      have hβ_pos : 0 < channelBeta ℓ (c * a) := channelBeta_pos_of_pos hℓ hca
-      have hκ_c : ContinuousAt (fun t => releaseFactor (channelBeta ℓ (c * t))) a := by
-        have hlin : HasDerivAt (fun t : ℝ => c * t) c a := by
-          have h := (hasDerivAt_id a).const_mul c; simpa using h
-        exact (((hasDerivAt_releaseFactor hβ_pos).comp (c * a) (hasDerivAt_channelBeta hℓ hca)).comp a hlin).continuousAt
-      have hinv_c : ContinuousAt (fun t => k / (c * t) ^ 2) a :=
-        continuousAt_const.div (((continuousAt_const.mul continuousAt_id).pow 2)) (pow_ne_zero 2 hca.ne')
-      exact hκ_c.mul hinv_c
-    have h1 := hcont_cf (-1) 1 zero_lt_one
-    have h2 := hcont_cf 1 √2 sqrt_two_pos
+    have h1 := continuousAt_channelForce_scale (k := -1) (c := 1) hℓ zero_lt_one ha_pos
+    have h2 := continuousAt_channelForce_scale (k := 1) (c := √2) hℓ sqrt_two_pos ha_pos
     simp only [one_mul] at h1
     exact ((continuousAt_const.mul h1).add h2).continuousWithinAt
   rcases intermediate_value_Ioo' hA_gt.le hcont ⟨hFA_neg, hF0_pos⟩ with ⟨a_eq, ha_mem, ha_eq⟩
@@ -1039,15 +1048,23 @@ theorem covalent_bond_angle_progression :
   · intro i; fin_cases i <;> simp [dot3]
   · simp [dot3]
   · intro k; fin_cases k <;> simp
-  · intro i; fin_cases i <;> simp [dot3] <;> try linarith [hs3]
+  · intro i; fin_cases i <;> simp [dot3] <;> linarith [hs3]
+  · intro i j hij
+    fin_cases i <;> fin_cases j
+    · exact absurd rfl hij
+    · simp [dot3]
+    · simp [dot3]
+    · simp [dot3]
+    · exact absurd rfl hij
+    · simp [dot3]; linarith [hs3]
+    · simp [dot3]
+    · simp [dot3]; linarith [hs3]
+    · exact absurd rfl hij
+  · intro k; fin_cases k <;> simp; ring
+  · intro i; fin_cases i <;> simp [dot3] <;> linarith [ht]
   · intro i j hij
     fin_cases i <;> fin_cases j <;> try exact absurd rfl hij
-    all_goals simp [dot3]; try linarith [hs3]
-  · intro k; fin_cases k <;> simp <;> ring
-  · intro i; fin_cases i <;> simp [dot3] <;> try linarith [ht]
-  · intro i j hij
-    fin_cases i <;> fin_cases j <;> try exact absurd rfl hij
-    all_goals simp [dot3]; try linarith [ht]
-  · intro k; fin_cases k <;> simp <;> ring
+    all_goals simp [dot3]; linarith [ht]
+  · intro k; fin_cases k <;> simp
 
 end DoubleSpacetimeTheory

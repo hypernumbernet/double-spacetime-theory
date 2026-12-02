@@ -177,26 +177,30 @@ private lemma comm_biI_e1 : biI * e1 - e1 * biI = (2 : ℝ) • e0 := by
     sub_neg_eq_add, two_smul]
 
 private lemma comm_biI_e2 : biI * e2 - e2 * biI = 0 := by
-  simp [biI, e2, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qI_mul_qJ, qJ_mul_qI, neg_tmul, tmul_neg, neg_neg]
+  simp [biI, e2, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qI_mul_qJ, qJ_mul_qI,
+    neg_tmul, tmul_neg, neg_neg]
 
 private lemma comm_biI_e3 : biI * e3 - e3 * biI = 0 := by
-  simp [biI, e3, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qI_mul_qK, qK_mul_qI, neg_tmul, tmul_neg, neg_neg]
+  simp [biI, e3, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, neg_tmul, tmul_neg, neg_neg]
 
 private lemma comm_biJ_e1 : biJ * e1 - e1 * biJ = 0 := by
-  simp [biJ, e1, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qJ_mul_qI, qI_mul_qJ, neg_tmul, tmul_neg, neg_neg]
+  simp [biJ, e1, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qJ_mul_qI, qI_mul_qJ,
+    neg_tmul, tmul_neg, neg_neg]
 
 private lemma comm_biJ_e2 : biJ * e2 - e2 * biJ = (2 : ℝ) • e0 := by
   simp [biJ, e2, e0, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qJ_sq, neg_tmul, tmul_neg, neg_neg,
     sub_neg_eq_add, two_smul]
 
 private lemma comm_biJ_e3 : biJ * e3 - e3 * biJ = 0 := by
-  simp [biJ, e3, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qJ_mul_qK, qK_mul_qJ, neg_tmul, tmul_neg, neg_neg]
+  simp [biJ, e3, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qJ_mul_qK, qK_mul_qJ,
+    neg_tmul, tmul_neg, neg_neg]
 
 private lemma comm_biK_e1 : biK * e1 - e1 * biK = 0 := by
   simp [biK, e1, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, neg_tmul, tmul_neg, neg_neg]
 
 private lemma comm_biK_e2 : biK * e2 - e2 * biK = 0 := by
-  simp [biK, e2, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qK_mul_qJ, qJ_mul_qK, neg_tmul, tmul_neg, neg_neg]
+  simp [biK, e2, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qK_mul_qJ, qJ_mul_qK,
+    neg_tmul, tmul_neg, neg_neg]
 
 private lemma comm_biK_e3 : biK * e3 - e3 * biK = (2 : ℝ) • e0 := by
   simp [biK, e3, e0, pure, tmul_mul_tmul, qI_mul_qK, qK_mul_qI, qK_sq, neg_tmul, tmul_neg, neg_neg,
@@ -241,9 +245,6 @@ private lemma comm_bK_e2 : bK * e2 - e2 * bK = (-2 : ℝ) • e1 := by
 private lemma comm_bK_e3 : bK * e3 - e3 * bK = 0 := by
   simp [bK, e3, pure, tmul_mul_tmul]
 
-/-- Helper for expanding commutators of sums. -/
-private lemma comm_sub_eq (a b : Bi) : a * b - b * a = a * b - b * a := rfl
-
 /-- Exact Lorentz 4-force from the first-order sandwich commutator in `Cl(3,1)`:
 `(1/2)(F X - X F) = (E · v) e₀ + (E - v × B) · e`. -/
 lemma faraday_lorentz_force (E₁ E₂ E₃ B₁ B₂ B₃ v₁ v₂ v₃ : ℝ) :
@@ -256,14 +257,22 @@ lemma faraday_lorentz_force (E₁ E₂ E₃ B₁ B₂ B₃ v₁ v₂ v₃ : ℝ)
   let F := faraday E₁ E₂ E₃ B₁ B₂ B₃
   let X := fourVel v₁ v₂ v₃
   have hexp : F * X - X * F =
-      E₁ • (biI * e0 - e0 * biI) + E₂ • (biJ * e0 - e0 * biJ) + E₃ • (biK * e0 - e0 * biK) +
-      B₁ • (bI * e0 - e0 * bI) + B₂ • (bJ * e0 - e0 * bJ) + B₃ • (bK * e0 - e0 * bK) +
-      (E₁ * v₁) • (biI * e1 - e1 * biI) + (E₂ * v₁) • (biJ * e1 - e1 * biJ) + (E₃ * v₁) • (biK * e1 - e1 * biK) +
-      (B₁ * v₁) • (bI * e1 - e1 * bI) + (B₂ * v₁) • (bJ * e1 - e1 * bJ) + (B₃ * v₁) • (bK * e1 - e1 * bK) +
-      (E₁ * v₂) • (biI * e2 - e2 * biI) + (E₂ * v₂) • (biJ * e2 - e2 * biJ) + (E₃ * v₂) • (biK * e2 - e2 * biK) +
-      (B₁ * v₂) • (bI * e2 - e2 * bI) + (B₂ * v₂) • (bJ * e2 - e2 * bJ) + (B₃ * v₂) • (bK * e2 - e2 * bK) +
-      (E₁ * v₃) • (biI * e3 - e3 * biI) + (E₂ * v₃) • (biJ * e3 - e3 * biJ) + (E₃ * v₃) • (biK * e3 - e3 * biK) +
-      (B₁ * v₃) • (bI * e3 - e3 * bI) + (B₂ * v₃) • (bJ * e3 - e3 * bJ) + (B₃ * v₃) • (bK * e3 - e3 * bK) := by
+      E₁ • (biI * e0 - e0 * biI) + E₂ • (biJ * e0 - e0 * biJ) +
+        E₃ • (biK * e0 - e0 * biK) +
+      B₁ • (bI * e0 - e0 * bI) + B₂ • (bJ * e0 - e0 * bJ) +
+        B₃ • (bK * e0 - e0 * bK) +
+      (E₁ * v₁) • (biI * e1 - e1 * biI) + (E₂ * v₁) • (biJ * e1 - e1 * biJ) +
+        (E₃ * v₁) • (biK * e1 - e1 * biK) +
+      (B₁ * v₁) • (bI * e1 - e1 * bI) + (B₂ * v₁) • (bJ * e1 - e1 * bJ) +
+        (B₃ * v₁) • (bK * e1 - e1 * bK) +
+      (E₁ * v₂) • (biI * e2 - e2 * biI) + (E₂ * v₂) • (biJ * e2 - e2 * biJ) +
+        (E₃ * v₂) • (biK * e2 - e2 * biK) +
+      (B₁ * v₂) • (bI * e2 - e2 * bI) + (B₂ * v₂) • (bJ * e2 - e2 * bJ) +
+        (B₃ * v₂) • (bK * e2 - e2 * bK) +
+      (E₁ * v₃) • (biI * e3 - e3 * biI) + (E₂ * v₃) • (biJ * e3 - e3 * biJ) +
+        (E₃ * v₃) • (biK * e3 - e3 * biK) +
+      (B₁ * v₃) • (bI * e3 - e3 * bI) + (B₂ * v₃) • (bJ * e3 - e3 * bJ) +
+        (B₃ * v₃) • (bK * e3 - e3 * bK) := by
     dsimp only [F, X, faraday, fourVel]
     simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, smul_sub, smul_smul]
     module
@@ -373,7 +382,8 @@ lemma proj_sandwich_comm_anticomm {X : Bi} :
       simp [sub_eq_add_neg]
     rw [hX, mul_assoc, hLR, mul_zero]
 
-/-- Distinct spatial-axis chirality projectors do NOT commute (`P_R(e₁) P_R(e₂) ≠ P_R(e₂) P_R(e₁)`). -/
+/-- Distinct spatial-axis chirality projectors do NOT commute
+(`P_R(e₁) P_R(e₂) ≠ P_R(e₂) P_R(e₁)`). -/
 lemma distinct_axis_projectors_noncomm :
     projR e1 * projR e2 ≠ projR e2 * projR e1 := by
   intro heq
@@ -394,7 +404,7 @@ lemma distinct_axis_projectors_noncomm :
     have h := bK_sq
     rw [hbK0, mul_zero] at h
     exact neg_eq_zero.mp h.symm
-  haveI : Subsingleton Bi := subsingleton_of_zero_eq_one h10.symm
+  have : Subsingleton Bi := subsingleton_of_zero_eq_one h10.symm
   have hf := finrank_bi
   have h0' : Module.finrank ℝ Bi = 0 := Module.finrank_zero_of_subsingleton
   omega
@@ -424,7 +434,7 @@ lemma parallel_plane_stabilizer_iff (cB cE : ℝ) :
       have h := e0_sq
       rw [he0_zero, mul_zero] at h
       exact neg_eq_zero.mp h.symm
-    haveI : Subsingleton Bi := subsingleton_of_zero_eq_one h10.symm
+    have : Subsingleton Bi := subsingleton_of_zero_eq_one h10.symm
     have hf := finrank_bi
     have h0' : Module.finrank ℝ Bi = 0 := Module.finrank_zero_of_subsingleton
     omega
@@ -522,7 +532,7 @@ theorem circularWave_non_drive (E₀ σ φ v_z : ℝ) (hσ : σ ^ 2 = 1) :
     rw [hadd, hadd, hadd]
     simp only [Real.cos_zero, Real.sin_zero, Real.cos_pi_div_two, Real.sin_pi_div_two,
       Real.cos_pi, Real.sin_pi, hcos3, hsin3]
-    convert hzero using 1 <;> ring
+    convert hzero using 1; ring_nf
   have hkick :
       (1 / 2 : ℝ) • (circularWave E₀ σ 0 * e0 - e0 * circularWave E₀ σ 0) +
       (1 / 2 : ℝ) • (circularWave E₀ σ (Real.pi / 2) * e0 - e0 * circularWave E₀ σ (Real.pi / 2)) +

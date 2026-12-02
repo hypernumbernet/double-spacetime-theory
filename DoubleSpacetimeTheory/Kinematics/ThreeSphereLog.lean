@@ -162,8 +162,9 @@ lemma s3LogCurve_equator_velocity :
 noncomputable def chordMoment (χ α : ℝ) : ℝ :=
   (1 - Real.cos α) * χ * (χ - Real.sin χ * Real.cos χ) * Real.sin α
 
-/-- The chord moment vanishes on a common ray (`α = 0` or `π`) and at the chart origin (`χ = 0`),
-is odd in `α` (so mirror pairs cancel identically), and is strictly positive on `(0, π) × (0, π)`. -/
+/-- The chord moment vanishes on a common ray (`α = 0` or `π`) and at the chart origin
+(`χ = 0`), is odd in `α` (so mirror pairs cancel identically), and is strictly positive on
+`(0, π) × (0, π)`. -/
 theorem chordMoment_properties (χ α : ℝ) :
     chordMoment χ 0 = 0 ∧
     chordMoment χ π = 0 ∧
