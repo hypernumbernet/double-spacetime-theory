@@ -1,0 +1,700 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=25mm}
+
+\title{Spherical Grooves of the Electron Shell from the Signed Electrostatic Force:\\
+Covalent Bonds, Metallic Bonds, and Crystals}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the electromagnetic channel of double spacetime theory, the unwrapped dual-frame field angle \(\beta_E(r)\) obeys the hyperbolic constitutive law \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\) with characteristic length \(\ell_E=\hbar/(m_e c)\), the reduced Compton wavelength of the electron, and signed time factor \(\Omega_E=\cos\beta_E\). The resulting pair potential \(V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr)\) is smooth and bounded everywhere, and its negative radial gradient is the signed Coulomb force \(F_E(r)=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) with modulation \(\kappa(\beta)=\cos^{2}\beta\,\sin(2\beta)/\bigl(\sqrt{2}\,\sinh(\sqrt{2}\,\beta)\bigr)\). The sign of \(\Omega_E\) reverses attraction and repulsion without a centrifugal term: in the outer positive-time well (\(r>r_{E,0}^{\mathrm{null}}\approx 0.5458\,\ell_E\approx 210.8\,\mathrm{fm}\), where \(0<\beta_E<\pi/2\) and \(\Omega_E>0\)) unlike charges attract and like charges repel; inside the first negative-time reversed layer (\(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\), where \(\pi/2<\beta_E<\pi\), \(\Omega_E<0\), and proper time runs backward) unlike charges repel and like charges attract. Every time-reversal barrier \(r_{E,n}^{\mathrm{null}}=\ell_E/\sinh^{2}((n+\frac12)\pi/\sqrt{2})\) is a finite, smooth global minimum of \(V_E\) for an unlike pair (depth \(-\frac{Z\alpha}{4}m_e c^{2}\)), forming a restoring quartic spherical groove with no pole divergence and no orbital angular momentum. On the discrete dual lattice \(\beta_E\in(2\pi/N)\mathbb{Z}\) (\(N>4\)), null sites \(\cos\beta_E=0\) are excluded so that \(|\Omega_E|\ge\sin\delta_N>0\) stays strictly positive across every barrier. A single electron--proton pair carries both the mass and charge channels; at the Bohr radius \(a_0=\ell_E/\alpha\approx 251.1\,r_{E,0}^{\mathrm{null}}\) both \(\Omega_G\) and \(\Omega_E\) are positive, both terms attract, and the modulated mass term is smaller than the charge term by a factor strictly between \(4.537\times 10^{-40}\) and \(4.539\times 10^{-40}\) (bare coupling ratio \(4.408\times 10^{-40}\)). Laboratory attraction at \(a_0\) caps the electromagnetic length at \(\ell_E<U_0^{\mathrm{null}}a_0\approx 1.832\,a_0\), which \(\hbar/(m_e c)\) satisfies cleanly. The matter wave \((Et-\mathbf{p}\cdot\mathbf{x})/\hbar\) is not closed on a circumference about the nucleus, and \(pr=n\hbar\) does not select a shell. A purely radial exponential amplitude \(\mathrm{e}^{-r/a}\) supplies the outward Bohm quantum-curvature force \(+\hbar^{2}/(m_e a r^{2})\) with zero angular momentum; balancing it against \(-\kappa(\beta_E(r))\,k e^{2}/r^{2}\) yields the local decay length \(a(r)=a_0/\kappa(\beta_E(r))>a_0\), which at \(r=a_0\) gives \(a(a_0)\approx 1.0296\,a_0\), and because \(d\kappa/dr>0\) throughout the outer well, every such balance is radially restoring. The principal shell capacities \(2\), \(8\), \(18\), and \(32\) are not barrier indices: they count an \(\mathrm{SU}(2)\) dual spinor and its unique orthogonal spin-reversed partner across the \(2l+1=1,3,5,7\) directional modes through degrees \(l=0,1,2,3\) (\(2n^{2}\) total seats, carrying squared angular-momentum responses \(l(l+1)=0,2,6,12\)). Pauli exclusion rests on this dual-spinor orthogonality---no third mutually orthogonal ray exists on one spatial seat and a repeated ray cannot form the spin-\(0\) singlet---reinforced at femtometer overlap by the bounded negative-time repulsive core of the mass channel. Because \(\kappa(\beta_E(r))\) rises monotonically from \(0\) at \(r_{E,0}^{\mathrm{null}}\) toward \(1\) at infinity, short-range nuclear attraction is suppressed relative to longer inter-electron chords just outside \(r_{E,0}^{\mathrm{null}}\). Consequently, every symmetric one-center shell whose chords exceed the radius---the diameter (\(Z\ge 1\)), tetrahedron (\(Z\ge 1\)), octahedron (\(Z\ge 2\)), cube (\(Z\ge 3\)), and icosahedron (\(Z\ge 5\))---as well as the dodecahedron (\(Z\ge 8\)) closes at a restoring radial equilibrium directly inside the outer positive-time well with finite binding energy, whereas all-reversed-layer radial roots are unstable. For two protons and two electrons, the equilibrium condition \(F_z=F_\rho=0\) reduces to \(g(R)=g(r_{ee})=g(r_{ep})\) with \(g(r)=\kappa(\beta_E(r))/r^{3}\), yielding exactly three outer-well stationary points: two non-square saddles and one covalent square of side \(a_{\mathrm{sq}}\approx 1.2080\,\ell_E\approx 466.5\,\mathrm{fm}\) and diagonal \(R_{\mathrm{sq}}=\sqrt{2}\,a_{\mathrm{sq}}\approx 1.7084\,\ell_E\). All three separations lie in the outer positive-time well with laboratory signs, all six non-rotational internal 3D Hessian eigenvalues are strictly positive, and the energy \(V_{\mathrm{sq}}\approx -0.51654\,k e^{2}/\ell_E\) lies strictly below two separated one-electron grooves (\(-0.50\,k e^{2}/\ell_E\)). Replacing the protons by charge-\(2\) nuclei removes the square equilibrium wherever \(\kappa\neq 0\) and leaves only an outer-well saddle, keeping helium as the one-center shell of two (\(r_{\mathrm{eq}}\approx 1.0447\,\ell_E\)). In the monotone outer envelope where \(\kappa(\beta_E(r))/r\) strictly decreases (\(r>r_1^{*}\approx 3.910\,\ell_E\approx 1.51\,\mathrm{pm}\), covering all molecular bond lengths), two shared bonding electrons placed closer than their protons are restored toward the straight line by mutual repulsion, while protons acquire an intermediate zero-tangent angle. Symmetric shared pairs on \(2\), \(3\), and \(4\) rays exert zero tangential force at \(180^{\circ}\) (\(\cos=-1\)), \(120^{\circ}\) (\(\cos=-1/2\)), and \(109.47^{\circ}\) (\(\cos=-1/3\)); a closer non-shared pair narrows the remaining bonds, and two non-shared pairs double the narrowing. Nearest-neighbor metallic bonds carrying fractional electron content \(\nu=2/z\) (\(z=8,12\)) admit unique outer-well stationary points that are positive-energy saddles, with partial forces in the ratios \(0.00565\) and \(0.00237\) to the covalent diagonal. For a single point charge \(Q\), the three-direction force divergence is \(k q_0 Q e^{2}\,S(r)\) with \(S(r)=\frac{1}{r^{2}}\frac{d\kappa}{dr}\), breaking Earnshaw's theorem: in the outer well (\(d\kappa/dr>0\)) a symmetric positive-ion cage shallowly restores an electron (with stiffness suppressed by \(\ell_E/a\)) and pushes a positive ion off center, while inside the negative-time trough (\(r_{E,0}^{\mathrm{eq}}<r<r_{\mathrm{trough}}\approx 0.1371\,\ell_E\)) the sign inverts; in two-shell ionic crystals (rock salt, cesium chloride, zincblende, and both sites of fluorite) the nearest two shells satisfy \(N_2 Q_2 k_1^{2}<N_1 Q_1 k_2^{2}\) and restore the central ion in every direction at all crystal lattice spacings, while lattice trace integrality forbids fivefold axes. Finally, small radial oscillations across restoring multi-body sign boundaries obey \(\omega^{2}=K k e^{2}/(m\ell_E^{3})\); on the covalent square the scale-independent ratio of diagonal to electron wavelengths lies strictly between \(46.38\) and \(46.40\), and thermal occupation of fixed boundary frequencies under the geometric ladder \(1/(\mathrm{e}^{x}-1)\) and cavity mode density \(\propto\nu^{2}\) reproduces Wien's displacement peak in \((9/2,5)\,k_B T\), Stefan--Boltzmann's \(T^{4}\) scaling, and temperature-driven spectral shifting over unretuned roots.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The electromagnetic channel of double spacetime theory~\cite{dst-main} couples electric charges through the same signed-time dual-frame geometry that governs gravity and the nuclear force. Each charged massive particle carries an intrinsic pair of Minkowski frames inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\). Surrounding sources fix the unwrapped angular difference \(\beta_E(r)\in(0,\infty)\) along the covering line of the compact dual circle through the hyperbolic constitutive law \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\), where \(\ell_E=\hbar/(m_e c)\) is the reduced Compton wavelength of the electron~\cite{compton1923}. The fundamental field reading is the \emph{signed} Clifford reversion norm \(\Omega_E=\cos\beta_E\), taken without an absolute value. At large separation \(\beta_E\to 0\), \(\Omega_E\to 1\), and the inverse-square Coulomb law is recovered. Closer in, \(\beta_E\) crosses \(\pi/2\) at the first time-reversal barrier \(r_{E,0}^{\mathrm{null}}\approx 0.5458\,\ell_E\approx 210.8\,\mathrm{fm}\): proper time turns negative (\(\Omega_E=\cos\beta_E<0\)) and the electrostatic force smoothly changes sign across zero without any divergence. The exact pair potential \(V_E(r)=\frac{k q_1 q_2}{4\ell_E}(1-\cos^{4}\beta_E(r))\) stays finite and bounded everywhere. On the discrete dual circle \(\beta_E\in(2\pi/N)\mathbb{Z}\) (\(N>4\)), null sites \(\cos\beta_E=0\) are excluded so that \(|\Omega_E|\ge\sin\delta_N>0\) stays strictly nonzero across every layer boundary.
+
+A purely attractive \(1/r^{2}\) Coulomb force never vanishes at any finite radius, so the classical planetary atom balances it by assigning orbital angular momentum and adding a centrifugal term \(L^{2}/(m r^{3})\). No such term is added here. Section~\ref{sec:nocent} assigns no angular momentum and closes no de Broglie circumference \(pr=n\hbar\). Because \(F_E(r)\) itself vanishes smoothly at every time-reversal barrier \(r_{E,n}^{\mathrm{null}}\), an unlike pair already possesses finite, flat-bottomed quartic \emph{spherical grooves} formed where outer attraction meets inner negative-time repulsion. At laboratory atomic scales inside the outer positive-time well, a purely radial exponential amplitude \(\mathrm{e}^{-r/a}\) carries through its curvature the outward Bohm quantum force \(+\hbar^{2}/(m_e a r^{2})\)~\cite{bohm1952}, again with zero angular momentum. Balancing it against the signed Coulomb attraction fixes the local decay length \(a(r)=a_0/\kappa(\beta_E(r))>a_0\), and because \(d\kappa/dr>0\) throughout the outer well, every such balance---including \(r=a_0\) with \(a(a_0)\approx 1.0296\,a_0\)---is radially restoring.
+
+The principal electron-shell capacities \(2\), \(8\), \(18\), and \(32\) are not radial labels of the barriers \(r_{E,n}^{\mathrm{null}}\), which march inward geometrically as \(\mathrm{e}^{-\sqrt{2}\pi n}\). Section~\ref{sec:shells} identifies those counts as angular-mode seats: pairing the \(2l+1=1,3,5,7\) directional modes (monopole, dipole, traceless quadrupole, traceless octupole, carrying squared angular-momentum responses \(l(l+1)=0,2,6,12\)) with an \(\mathrm{SU}(2)\) dual spinor and its unique orthogonal spin-reversed partner yields \(2(2l+1)=2,6,10,14\) seats per degree and running totals \(2n^{2}=2,8,18,32\). An electron shell is a spherical groove; what is called an electron orbital is a stationary configuration on directions rather than a classical orbit; in a covalent bond the places are fixed. Section~\ref{sec:lab} shows that because \(\kappa(\beta_E(r))\) rises strictly from \(0\) at \(r_{E,0}^{\mathrm{null}}\) toward \(1\) at infinity, short-range nuclear attraction is suppressed relative to longer inter-electron chords just outside \(r_{E,0}^{\mathrm{null}}\). Every symmetric one-center shell whose chords exceed the radius---the diameter, tetrahedron, octahedron, cube, and icosahedron---as well as the regular dodecahedron therefore acquires a restoring radial equilibrium directly inside the outer positive-time well with finite binding energy whenever the nuclear charge \(Z\) exceeds its far-field geometric coefficient, whereas all-reversed-layer radial roots are unstable. Section~\ref{sec:pauli} links Pauli exclusion to dual-spinor orthogonality on \(\mathbb{C}^{2}\) and records the bounded negative-time repulsive core of the mass channel at the nuclear scale alongside the exact ratio \(G m_e^{2}/(k e^{2})\).
+
+Section~\ref{sec:covalent} solves the two-proton, two-electron midplane family in closed form via \(g(r)=\kappa(\beta_E(r))/r^{3}\). In the outer positive-time well there are exactly three stationary points: two non-square saddles and one covalent square of side \(a_{\mathrm{sq}}\approx 1.2080\,\ell_E\approx 466.5\,\mathrm{fm}\). All three separations obey the laboratory Coulomb signs, all six non-rotational 3D internal Hessian eigenvalues are strictly positive, and the energy \(V_{\mathrm{sq}}\approx -0.51654\,k e^{2}/\ell_E\) lies strictly below two separated one-electron grooves (\(-0.50\,k e^{2}/\ell_E\)), giving a finite, positive dissociation energy. Replacing the protons by charge-\(2\) nuclei forbids any square equilibrium wherever \(\kappa\neq 0\) and leaves only an outer-well saddle, keeping helium as the one-center shell of two. Sections~\ref{sec:water} and~\ref{sec:angle} establish the tangential force balances for the water molecule and symmetric covalent bond angles (\(180^{\circ}\to 120^{\circ}\to 109.47^{\circ}\)) together with lone-pair narrowing inside the monotone outer envelope \(r>r_1^{*}\approx 3.910\,\ell_E\approx 1.51\,\mathrm{pm}\), which covers all molecular bond lengths. Section~\ref{sec:metal} shows that monovalent coordination bonds carrying fractional electron content \(\nu=2/z\) (\(z=8,12\)) possess only positive-energy saddles in the outer well, reflecting metallic delocalization.
+
+Sections~\ref{sec:free} and~\ref{sec:crystal} derive the exact three-direction force divergence \(k q_0 Q e^{2}\,S(r)\) with \(S(r)=\frac{1}{r^{2}}\frac{d\kappa}{dr}\), breaking Earnshaw's theorem with sign governed by \(q_0 Q\,d\kappa/dr\). In the outer well (\(d\kappa/dr>0\)) a symmetric positive-ion cage shallowly restores an electron (with stiffness suppressed by \(\ell_E/a\ll 1\) at metallic lattice spacings) and pushes a central positive ion off center, whereas inside the inner negative-time trough (\(r_{E,0}^{\mathrm{eq}}<r<r_{\mathrm{trough}}\approx 0.1371\,\ell_E\)) the sign inverts. For two-shell ionic crystals (rock salt, cesium chloride, zincblende, and both sites of fluorite), the nearest two shells obey \(N_2 Q_2 k_1^{2}<N_1 Q_1 k_2^{2}\) and restore the central ion in every direction at all crystal lattice spacings, while lattice trace integrality excludes fivefold symmetry axes. Section~\ref{sec:numbers} orders all characteristic lengths and caps, and Section~\ref{sec:heat} analyzes radial vibrations across restoring sign boundaries, the scale-independent wavelength ratio on the covalent square, and the thermal radiation of an enclosure of fixed boundary frequencies. Throughout, every observational input is marked explicitly.
+
+\section{The signed electrostatic force and bounded pair potential}
+\label{sec:force}
+
+In the electromagnetic channel~\cite{dst-main}, the unwrapped angular difference \(\beta_E(r)\in(0,\infty)\) between the usual and dual frames of two interacting charges at Euclidean separation \(r>0\) obeys the hyperbolic constitutive law
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\beta_E(r)=\sqrt{2}\,\operatorname{arsinh}\!\sqrt{\frac{\ell_E}{r}},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\end{equation}
+where \(\ell_E>0\) is the electromagnetic characteristic length---identified below with the reduced Compton wavelength of the electron \(\ell_E=\hbar/(m_e c)\)---and \(\Omega_E=\cos\beta_E\) is the \emph{signed} conjugate norm of the rest-frame field versor, taken without an absolute value. Writing \(U(r)=\ell_E/r\), differentiation gives \(\sinh(\sqrt{2}\,\beta_E)=2\sqrt{U(1+U)}\) and
+\begin{equation}
+\label{eq:dbeta}
+\frac{d\beta_E}{dr}=-\frac{\sqrt{2}\,\ell_E}{r^{2}\sinh\bigl(\sqrt{2}\,\beta_E(r)\bigr)}<0.
+\end{equation}
+
+For two point charges \(q_1,q_2\) with observational Coulomb constant \(k=\alpha\hbar c/e^{2}\) (where the fine-structure constant \(\alpha\) is an input), the exact pair potential is
+\begin{equation}
+\label{eq:potential}
+V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\Omega_E(r)^{4}\bigr)
+=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr).
+\end{equation}
+By~\eqref{eq:dbeta}, its negative radial gradient---the force increasing the separation \(r\)---is identically
+\begin{equation}
+\label{eq:force}
+F_E(r)=-\frac{dV_E}{dr}=\kappa\bigl(\beta_E(r)\bigr)\,\frac{k q_1 q_2}{r^{2}},
+\qquad
+\kappa(\beta)\equiv\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}
+=\frac{2\cos^{3}\beta\,\sin\beta}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}.
+\end{equation}
+Both attraction and repulsion come from the single formula~\eqref{eq:force}. The sign of \(\kappa(\beta_E)\) alternates strictly on the intervals separated by the time-reversal barriers \(\beta_E=(n+\frac12)\pi\) (where \(\Omega_E=\cos\beta_E=0\)) and the equilibrium shells \(\beta_E=(n+1)\pi\) (where \(\Omega_E=(-1)^{n+1}\) and \(\sin(2\beta_E)=0\)):
+\begin{equation}
+\label{eq:layer-radii}
+r_{E,n}^{\mathrm{null}}=\frac{\ell_E}{\sinh^{2}\!\bigl((n+\tfrac12)\pi/\sqrt{2}\bigr)},
+\qquad
+r_{E,n}^{\mathrm{eq}}=\frac{\ell_E}{\sinh^{2}\!\bigl((n+1)\pi/\sqrt{2}\bigr)}
+\qquad (n=0,1,2,\dots).
+\end{equation}
+The outermost barrier and first inner equilibrium shell stand at
+\begin{equation}
+\label{eq:first-radii}
+U_0^{\mathrm{null}}=\sinh^{2}\!\left(\frac{\pi}{2\sqrt{2}}\right)\approx 1.83227,
+\qquad
+\frac{r_{E,0}^{\mathrm{null}}}{\ell_E}\approx 0.54577,
+\qquad
+\frac{r_{E,0}^{\mathrm{eq}}}{\ell_E}\approx 0.048175,
+\qquad
+\frac{r_{E,1}^{\mathrm{null}}}{\ell_E}\approx 0.0051155.
+\end{equation}
+Thus \(r_{E,0}^{\mathrm{eq}}/r_{E,0}^{\mathrm{null}}\approx 0.08827\), \(r_{E,1}^{\mathrm{null}}/r_{E,0}^{\mathrm{null}}\approx 0.009373\), and successive layers contract geometrically at the pure scale-invariant ratio \(r_{E,n+1}/r_{E,n}\to\mathrm{e}^{-\sqrt{2}\pi}\approx 0.01176\). Ordered by decreasing radius:
+\begin{itemize}
+  \item \textbf{Outer positive-time well (\(r>r_{E,0}^{\mathrm{null}}\), \(0<\beta_E<\pi/2\)):} \(\Omega_E=\cos\beta_E>0\) (forward proper time) and \(0<\kappa(\beta_E)<1\). Like charges (\(q_1 q_2>0\)) repel (\(F_E>0\)) and unlike charges (\(q_1 q_2<0\)) attract (\(F_E<0\)).
+  \item \textbf{First negative-time reversed layer (\(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\), \(\pi/2<\beta_E<\pi\)):} \(\Omega_E=\cos\beta_E<0\) (negative proper time) and \(\kappa(\beta_E)<0\). Both charge parities invert: unlike charges \emph{repel} (\(F_E>0\)) and like charges \emph{attract} (\(F_E<0\)).
+  \item \textbf{Deeper stratified layers (\(r<r_{E,0}^{\mathrm{eq}}\)):} \(\kappa(\beta_E)\) continues to alternate in sign on every \(\pi/2\) interval of \(\beta_E\), while obeying the global deep-interior screening envelope
+  \begin{equation}
+  \label{eq:screening}
+  \bigl|\kappa(\beta)\bigr|\le\frac{3\sqrt{3}}{8\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}=O\!\left(\frac{r}{\ell_E}\right)
+  \qquad (r\to 0),
+  \end{equation}
+  since \(\max_{\beta}|2\cos^{3}\beta\sin\beta|=3\sqrt{3}/8\).
+\end{itemize}
+
+An electron (\(-e,m_e\)) and a proton (\(+e,m_p\)) carry the gravitational (mass) channel alongside the electromagnetic (charge) channel~\cite{dst-main}. Writing \(\beta_G(r)\) for the mass-channel angle at the nuclear sign-reversal scale \(\ell_{\mathrm{nuc}}\), the total radial force increasing their separation is
+\begin{equation}
+\label{eq:both}
+F_r(r)=-\kappa\bigl(\beta_G(r)\bigr)\,\frac{G m_e m_p}{r^{2}}
+-\kappa\bigl(\beta_E(r)\bigr)\,\frac{k e^{2}}{r^{2}}.
+\end{equation}
+Wherever \(\kappa(\beta_G)\) and \(\kappa(\beta_E)\) share the same sign, the two terms point the same way and cannot cancel. At the Bohr radius \(a_0=\hbar^{2}/(m_e k e^{2})=\ell_E/\alpha\approx 5.2918\times 10^{4}\,\mathrm{fm}\), both channels sit deep in their outer positive-time wells (\(\Omega_G>0\), \(\Omega_E>0\)): both terms attract, \(\kappa(\beta_E(a_0))\approx 0.97125\), \(\kappa(\beta_G(a_0))\approx 0.9999\), the bare coupling ratio is \(G m_e m_p/(k e^{2})\approx 4.408\times 10^{-40}\), and the modulated mass term is smaller than the charge term by a factor strictly between \(4.537\times 10^{-40}\) and \(4.539\times 10^{-40}\).
+
+Expanding~\eqref{eq:constitutive}--\eqref{eq:force} in powers of \(U=\ell_E/r\ll 1\) yields the exact weak-field series
+\begin{align}
+\Omega_E(r)&=1-U+\frac12 U^{2}-\frac{3}{10}U^{3}+O(U^{4}),
+\label{eq:series-omega}\\
+V_E(r)&=\frac{k q_1 q_2}{r}\left(1-2\frac{\ell_E}{r}+\frac{14}{5}\frac{\ell_E^{2}}{r^{2}}-\frac{113}{35}\frac{\ell_E^{3}}{r^{3}}+O\!\left(\frac{\ell_E^{4}}{r^{4}}\right)\right),
+\label{eq:series-V}\\
+\kappa\bigl(\beta_E(r)\bigr)&=1-4\frac{\ell_E}{r}+\frac{42}{5}\frac{\ell_E^{2}}{r^{2}}-\frac{452}{35}\frac{\ell_E^{3}}{r^{3}}+O\!\left(\frac{\ell_E^{4}}{r^{4}}\right).
+\label{eq:series-kappa}
+\end{align}
+The leading correction to the Coulomb force enters at first order in \(\ell_E/r\) with negative sign (\(-4\ell_E/r\)), softening short-range interaction monotonically as \(r\) approaches the first barrier from outside.
+
+In sharp contrast to a singular \(1/r\) potential,~\eqref{eq:potential} and~\eqref{eq:force} are smooth and bounded on all of \((0,\infty)\): for any unlike pair (\(q_1 q_2<0\)),
+\begin{equation}
+\label{eq:bounded}
+\frac{k q_1 q_2}{4\ell_E}\le V_E(r)\le 0 \qquad (\text{all }r>0),
+\end{equation}
+and the work \(\int_r^{\infty}F_E(s)\,ds=-V_E(r)\) required to remove a charge to infinity is finite from every radius \(r>0\), including inside reversed layers. Discretizing the compact dual circle to \(\beta_E\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) is therefore not needed to tame a force divergence; its role is to exclude null sites \(\cos\beta_E=0\) so that every occupied state across all positive-time and negative-time layers preserves a strictly positive clock floor \(|\Omega_E|=|\cos\beta_E|\ge\sin\delta_N>0\), where \(\delta_N=2\pi/N\) for \(4\mid N\), \(\pi/N\) for \(N\equiv 2\pmod 4\), and \(\pi/(2N)\) for odd \(N\)~\cite{dst-main}.
+
+\section{No centrifugal term and the radial curvature balance}
+\label{sec:nocent}
+
+Consider one proton (\(+e\)) and one electron (\(-e\)). The radial electromagnetic force is
+\begin{equation}
+\label{eq:ep-force}
+F_E(r)=-\kappa\bigl(\beta_E(r)\bigr)\,\frac{k e^{2}}{r^{2}},
+\end{equation}
+with exact potential \(V_E(r)=-\frac{k e^{2}}{4\ell_E}(1-\cos^{4}\beta_E(r))\). No angular momentum is assigned, no centrifugal term \(L^{2}/(m_e r^{3})\) is added, and no circular orbit condition \(pr=n\hbar\) is imposed. Instead, \(F_E(r)\) already vanishes smoothly at every time-reversal barrier \(r_{E,n}^{\mathrm{null}}\), where \(V_E\) attains its finite global minimum
+\begin{equation}
+\label{eq:groove-depth}
+V_E\bigl(r_{E,n}^{\mathrm{null}}\bigr)=-\frac{k e^{2}}{4\ell_E}=-\frac{\alpha}{4}\,m_e c^{2}\approx -932.2\,\mathrm{eV},
+\end{equation}
+small compared to the electron rest energy \(m_e c^{2}\). Outside \(r_{E,0}^{\mathrm{null}}\) the force pulls inward (\(F_E<0\)); inside \((r_{E,0}^{\mathrm{eq}},r_{E,0}^{\mathrm{null}})\) negative proper time (\(\Omega_E<0\)) pushes outward (\(F_E>0\)). The outer attractive well and inner negative-time repulsive layer meet smoothly at \(r_{E,0}^{\mathrm{null}}\), forming a restoring \emph{spherical groove}. Because \(\cos\beta_E=-(\beta_E-\pi/2)+O((\beta_E-\pi/2)^{3})\) near \(\beta_E=\pi/2\) and \(|d\beta_E/dr|_{r_{E,0}^{\mathrm{null}}}\approx 1.0421/\ell_E\), the barrier groove is flat-bottomed and quartic:
+\begin{equation}
+\label{eq:quartic}
+V_E(r)-V_E\bigl(r_{E,0}^{\mathrm{null}}\bigr)\approx 0.2948\,\frac{k e^{2}}{\ell_E^{5}}\bigl(r-r_{E,0}^{\mathrm{null}}\bigr)^{4},
+\qquad
+F_E(r)\approx -1.179\,\frac{k e^{2}}{\ell_E^{5}}\bigl(r-r_{E,0}^{\mathrm{null}}\bigr)^{3}.
+\end{equation}
+
+The dimensionless unit-pair force \(f(r)\equiv\kappa(\beta_E(r))/r^{2}\) (with \(r\) in units of \(\ell_E\)) is everywhere finite and exhibits one extremum in each of the outermost two layers:
+\begin{itemize}
+  \item In the outer positive-time well (\(r>r_{E,0}^{\mathrm{null}}\)), \(f(r)\) rises smoothly from \(0\) at \(r_{E,0}^{\mathrm{null}}\approx 0.5458\,\ell_E\) to a single positive maximum
+  \begin{equation}
+  \label{eq:outer-peak}
+  f_{\max}^{\mathrm{outer}}\approx 0.034822\,\ell_E^{-2}
+  \qquad\text{at}\qquad
+  r_{F,\mathrm{peak}}\approx 2.0085\,\ell_E\approx 775.6\,\mathrm{fm}
+  \quad(\beta_E\approx 0.9295,\;\kappa\approx 0.1405),
+  \end{equation}
+  and strictly decreases toward \(1/r^{2}\) for all \(r>r_{F,\mathrm{peak}}\).
+  \item In the first negative-time reversed layer (\(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\)), \(\kappa(\beta_E(r))\) descends from \(0\) at \(r_{E,0}^{\mathrm{eq}}\approx 0.04817\,\ell_E\) to its negative minimum \(\kappa_{\min}\approx -0.02584\) at \(r_{\mathrm{trough}}\approx 0.13713\,\ell_E\approx 53.0\,\mathrm{fm}\) (\(\beta_E\approx 2.4313\)) and rises back to \(0\) at \(r_{E,0}^{\mathrm{null}}\). Because of the \(1/r^{2}\) factor, the outward repulsive magnitude \(|F_E|\) attains its single reversed-layer maximum closer in:
+  \begin{equation}
+  \label{eq:rev-peak}
+  \bigl|F_{\max}^{\mathrm{rev}}\bigr|\approx 2.4112\,\frac{k e^{2}}{\ell_E^{2}}
+  \qquad\text{at}\qquad
+  r_{F,\mathrm{rev}}\approx 0.08145\,\ell_E\approx 31.5\,\mathrm{fm}
+  \quad(\beta_E\approx 2.7815,\;\kappa\approx -0.01600).
+  \end{equation}
+\end{itemize}
+
+At laboratory atomic radii deep inside the outer positive-time well, a purely radial real exponential amplitude \(\psi(r)=\mathrm{e}^{-r/a}\) (\(a>0\), carrying zero angular momentum) generates an outward force of its own. Because \(\nabla^{2}\psi/\psi=a^{-2}-2/(ar)\), the Bohm quantum potential~\cite{bohm1952} \(Q(r)=-\frac{\hbar^{2}}{2m_e}\frac{\nabla^{2}\psi}{\psi}\) yields the exact outward radial force
+\begin{equation}
+\label{eq:quantum-force}
+F_Q(r)=-\frac{dQ}{dr}=+\frac{\hbar^{2}}{m_e a r^{2}}.
+\end{equation}
+It falls as \(1/r^{2}\), the same power as~\eqref{eq:ep-force}, with no angular momentum. Writing the Bohr radius \(a_0=\hbar^{2}/(m_e k e^{2})\)~\cite{bohr1913}, the net radial force on the outer positive-time well is
+\begin{equation}
+\label{eq:curv-net}
+F_{\mathrm{net}}(r)=F_Q(r)+F_E(r)=\frac{k e^{2}}{r^{2}}\left(\frac{a_0}{a}-\kappa\bigl(\beta_E(r)\bigr)\right).
+\end{equation}
+Throughout the outer well (\(r>r_{E,0}^{\mathrm{null}}\), \(0<\beta_E<\pi/2\)), \(\kappa(\beta_E)\) satisfies \(d\kappa/d\beta_E<0\) and hence \(d\kappa/dr>0\), rising strictly from \(0\) at \(r_{E,0}^{\mathrm{null}}\) toward \(1\) at infinity. Two immediate consequences follow:
+\begin{enumerate}
+  \item \textbf{Unique outer-well balance for every \(a>a_0\).} The two forces cancel at a radius \(r_*\) precisely when
+  \begin{equation}
+  \label{eq:bohr-shift}
+  a(r_*)=\frac{a_0}{\kappa\bigl(\beta_E(r_*)\bigr)}>a_0.
+  \end{equation}
+  The bare Coulomb decay \(a=a_0\) has no finite root because \(\kappa(\beta_E(r))<1\) everywhere on \((r_{E,0}^{\mathrm{null}},\infty)\), whereas every lengthened decay \(a>a_0\) meets the signed attraction at exactly one outer-well radius \(r_*\).
+  \item \textbf{Radial stability of the curvature balance.} Differentiating~\eqref{eq:curv-net} at the root \(r_*\) where \(a_0/a=\kappa(\beta_E(r_*))\) gives
+  \begin{equation}
+  \label{eq:curv-stiff}
+  F_{\mathrm{net}}'(r_*)=-\frac{k e^{2}}{r_*^{2}}\,\frac{d}{dr}\kappa\bigl(\beta_E(r)\bigr)\Big|_{r=r_*}<0.
+  \end{equation}
+  At any radius \(r>r_*\) we have \(\kappa(\beta_E(r))>a_0/a\), so \(F_{\mathrm{net}}(r)<0\) pulls inward; at any \(r\in(r_{E,0}^{\mathrm{null}},r_*)\) we have \(\kappa(\beta_E(r))<a_0/a\), so \(F_{\mathrm{net}}(r)>0\) pushes outward. Unlike a pure Coulomb balance, the signed-cosine modulation renders the radial curvature balance \emph{radially restoring}.
+\end{enumerate}
+
+Identifying \(\ell_E=\hbar/(m_e c)\) gives \(a_0=\ell_E/\alpha\) (with \(\alpha\) remaining an observational input). Evaluating~\eqref{eq:bohr-shift} at the Bohr radius \(r_*=a_0\) (\(U=\alpha\)) gives
+\begin{equation}
+\label{eq:bohr-values}
+\kappa\bigl(\beta_E(a_0)\bigr)\approx 0.971253\approx 1-4\alpha,
+\qquad
+\frac{a(a_0)}{a_0}=\frac{1}{\kappa\bigl(\beta_E(a_0)\bigr)}\approx 1.02960,
+\end{equation}
+a clean \(O(\alpha)\) outward lengthening of \(2.960\%\) (with restoring stiffness \(|F_{\mathrm{net}}'(a_0)|\approx 4\alpha^{4}\,k e^{2}/\ell_E^{3}\approx 1.100\times 10^{-8}\,k e^{2}/\ell_E^{3}\)), while the first time-reversal barrier lies at \(r_{E,0}^{\mathrm{null}}\approx a_0/251.1\), strictly between \(a_0/252\) and \(a_0/251\). The amplitude \(\mathrm{e}^{-r/a}\) is not an energy eigenfunction of a Schr\"odinger equation, no reduced mass is introduced, and \(pr=n\hbar\) does not select the radius.
+
+Observational attraction at the Bohr radius places \(a_0\) strictly in the outer positive-time well (\(a_0>r_{E,0}^{\mathrm{null}}=\ell_E/U_0^{\mathrm{null}}\)), which imposes the upper cap
+\begin{equation}
+\label{eq:bohr-cap}
+\ell_E<U_0^{\mathrm{null}}\,a_0\approx 1.83227\,a_0.
+\end{equation}
+On CODATA~2018 values~\cite{codata2018} this cap lies strictly between \(969\times 10^{-13}\,\mathrm{m}\) and \(970\times 10^{-13}\,\mathrm{m}\), far above \(\ell_E=\hbar/(m_e c)\approx 3.8616\times 10^{-13}\,\mathrm{m}\). The matter wave is the plane-wave de Broglie phase \((Et-\mathbf{p}\cdot\mathbf{x})/\hbar\); it is not closed on a circumference about the nucleus. One full revolution of the compact \(\mathrm{SU}(2)\) dual rotor restores every spatial direction and sends the spinor to \(-1\) (\(R_{\mathrm{dual}}(2\pi)=-1\), \(R_{\mathrm{dual}}(4\pi)=+1\)) at every radius, carrying no linear momentum. The barrier sequence~\eqref{eq:layer-radii} marches inward geometrically as \(\mathrm{e}^{-\sqrt{2}\pi n}\) and does not occupy the outward Rydberg ladder \(n^{2}a_0\).
+
+\section{Shell counts and angular seats}
+\label{sec:shells}
+
+The principal electron-shell capacities \(2\), \(8\), \(18\), and \(32\) are not radial indices of the barriers \(r_{E,n}^{\mathrm{null}}\). They count angular-mode seats paired with the two orthogonal rays of an \(\mathrm{SU}(2)\) dual spinor.
+
+A real directional pattern of harmonic degree \(l\) on the unit sphere spans \(2l+1\) independent modes: one monopole (\(l=0\)), three dipoles (\(l=1\)), five traceless quadrupoles (\(l=2\)), and seven traceless octupoles (\(l=3\)). The square of the angular momentum on a pattern of degree \(l\)---its eigenvalue under infinitesimal turning of direction---is \(l(l+1)\), giving \(0\), \(2\), \(6\), and \(12\) on the four degrees:
+\begin{itemize}
+  \item The monopole (\(l=0\), \(l(l+1)=0\)) takes the same value in every direction.
+  \item A dipole (\(l=1\), \(l(l+1)=2\)) changes sign across the nodal plane through the nucleus perpendicular to its axis.
+  \item A traceless quadrupole (\(l=2\), \(l(l+1)=6\)) is even under spatial inversion (\(\hat{\mathbf{r}}\mapsto-\hat{\mathbf{r}}\)), takes both signs on the sphere, and vanishes along nodal directions in between.
+  \item A traceless octupole (\(l=3\), \(l(l+1)=12\)) is odd under spatial inversion and changes sign across opposite directions.
+\end{itemize}
+In the compact dual sector \(\mathrm{SU}(2)\) acting on \(\mathbb{C}^{2}\), each directional mode accommodates one unit dual spinor and its unique orthogonal spin-reversed partner. Degree by degree the seats therefore number \(2(2l+1)=2,6,10,14\), and summing through degree \(n-1\) yields the exact running principal capacities
+\begin{equation}
+\label{eq:capacities}
+2\sum_{l=0}^{n-1}(2l+1)=2n^{2}=2,\;8,\;18,\;32 \qquad (n=1,2,3,4).
+\end{equation}
+This count does not locate a radial barrier, and no figure of eighteen or thirty-two point charges is claimed to be a polyhedral force minimum.
+
+In this reading, a \emph{seat} is a directional pattern together with a dual-spinor ray; an \emph{electron shell} is a spherical groove in which the electron can move about; what is called an \emph{electron orbital} is a stationary electron configuration rather than a planetary orbit; and in a covalent bond the places are fixed. Quantum mechanics already reads an orbital as a stationary pattern, and the signed electrostatic force carries that reading directly to the physical places.
+
+On a sphere of fixed radius \(R\), the angular stability of two electrons depends directly on the sign of \(\kappa(\beta_E(d))\) at their chord separation \(d\le 2R\). When the chord lies in the outer positive-time well (\(d>r_{E,0}^{\mathrm{null}}\), \(\kappa>0\)), the pair potential \(V_E(d)>0\) strictly decreases as \(d\) grows: the antipode (\(d=2R\)) is therefore an \emph{angular minimum}, and the two electrons spread apart to opposite sides of the sphere. Inside the first negative-time reversed layer (\(r_{E,0}^{\mathrm{eq}}<d<r_{E,0}^{\mathrm{null}}\), \(\kappa<0\)), like charges attract and \(V_E(d)\) increases with separation, making the antipode an angular maximum from which the electrons slide toward coincidence until expelled at femtometer overlap (Section~\ref{sec:pauli}).
+
+\section{Multi-electron equilibria in the outer positive-time well}
+\label{sec:lab}
+
+Scattering and atomic spectroscopy measure the signs of the outer positive-time well (\(r>r_{E,0}^{\mathrm{null}}\), where \(\Omega_E>0\) and \(\kappa(\beta_E)>0\)): nuclei attract electrons, electrons repel one another, and the removal energy \(-V_E\) to infinity is finite along paths that cross no barrier.
+
+Because \(\kappa(\beta_E(r))\) rises strictly from \(0\) at \(r_{E,0}^{\mathrm{null}}\) toward \(1\) at infinity, a short nuclear radius \(R\) just outside \(r_{E,0}^{\mathrm{null}}\) has its attraction strongly suppressed relative to any longer inter-electron chord \(d=cR>R\). Consider \(N\) electrons placed symmetrically at the vertices of a regular figure on a sphere of radius \(R\) about a nucleus of charge \(+Ze\). From each vertex, let there be \(m_i\) partner vertices at chord distance \(d_i=c_i R\). Because the radial projection of the unit chord vector is \(d_i/(2R)=c_i/2\), the outward radial force on each electron is
+\begin{equation}
+\label{eq:poly-force}
+F_{\mathrm{out}}(R)=\frac{k e^{2}}{R^{2}}\left(-Z\,\kappa\bigl(\beta_E(R)\bigr)+\sum_{i}\frac{m_i}{2c_i}\,\kappa\bigl(\beta_E(c_i R)\bigr)\right).
+\end{equation}
+In the far field (\(R\to\infty\)), every \(\kappa\to 1\) and \(F_{\mathrm{out}}(R)\sim (C_{\mathrm{far}}-Z)\,k e^{2}/R^{2}\), where \(C_{\mathrm{far}}=\sum_{i} m_i/(2c_i)\) is the pure geometric far-field repulsion coefficient of the figure.
+
+When every chord exceeds the radius (\(c_i>1\) for all \(i\)), setting \(R=r_{E,0}^{\mathrm{null}}\) annihilates the nuclear term (\(\kappa(\beta_E(r_{E,0}^{\mathrm{null}}))=0\)) while keeping every chord strictly inside the outer well (\(c_i r_{E,0}^{\mathrm{null}}>r_{E,0}^{\mathrm{null}}\), so \(\kappa(\beta_E(c_i r_{E,0}^{\mathrm{null}}))>0\)). Thus \(F_{\mathrm{out}}(r_{E,0}^{\mathrm{null}})>0\). Whenever \(Z>C_{\mathrm{far}}\), \(F_{\mathrm{out}}(R)<0\) at large \(R\); by continuity, every such symmetric shell closes at a \emph{restoring radial equilibrium directly inside the outer positive-time well}, with laboratory signs and finite binding energy. Conversely, whenever \(Z\le C_{\mathrm{far}}\), because \(\kappa(\beta_E(c_i R))>\kappa(\beta_E(R))>0\) for all \(R>r_{E,0}^{\mathrm{null}}\), we have \(F_{\mathrm{out}}(R)>(C_{\mathrm{far}}-Z)\kappa(\beta_E(R))\,k e^{2}/R^{2}\ge 0\) throughout the entire outer well, so the nucleus cannot bind the figure there.
+
+Evaluating~\eqref{eq:poly-force} across the diameter and the five Platonic solids yields a complete classification:
+\begin{itemize}
+  \item \textbf{Diameter (\(N=2\), \(c_1=2\), \(C_{\mathrm{far}}=\tfrac14\)):} Restoring outer-well equilibrium for every \(Z>\tfrac14\). For \(Z=1\) (\(\mathrm{H}^{-}\)), \(R/\ell_E\approx 1.4601\) (\(563.8\,\mathrm{fm}\)), \(V\approx -0.2850\,k e^{2}/\ell_E\), dimensionless curvature \(K\equiv -(\ell_E^{3}/k e^{2})F_{\mathrm{out}}'(R)\approx 0.03259\); for neutral helium \(Z=2\), \(R/\ell_E\approx 1.0447\) (\(403.4\,\mathrm{fm}\)), \(V_{\mathrm{He}}\approx -0.7716\,k e^{2}/\ell_E\), \(K\approx 0.09201\). Because \(2R>r_{E,0}^{\mathrm{null}}\), the antipode is simultaneously an angular minimum.
+  \item \textbf{Regular tetrahedron (\(N=4\), \(m_1=3\), \(c_1=\sqrt{8/3}\), \(C_{\mathrm{far}}=3\sqrt{6}/8\approx 0.9186\)):} Restoring outer-well root for every \(Z\ge 1\). At \(Z=1\), \(R/\ell_E\approx 18.11\); for neutral \(Z=4\), \(R/\ell_E\approx 1.1348\), \(K\approx 0.1429\).
+  \item \textbf{Regular octahedron (\(N=6\), \(c_1=\sqrt{2}\), \(c_2=2\), \(C_{\mathrm{far}}=\sqrt{2}+\tfrac14\approx 1.6642\)):} Pushed outward everywhere in the outer well for \(Z=1\); restoring outer-well root for every \(Z\ge 2\) (at \(Z=2\), \(R/\ell_E\approx 6.964\); neutral \(Z=6\), \(R/\ell_E\approx 1.1340\), \(K\approx 0.1952\)).
+  \item \textbf{Cube (\(N=8\), \(c_1=2/\sqrt{3}\), \(c_2=2\sqrt{2/3}\), \(c_3=2\), \(C_{\mathrm{far}}=\frac{3\sqrt{3}}{4}+\frac{3\sqrt{6}}{8}+\frac14\approx 2.4676\)):} Pushed outward for \(Z\le 2\); restoring outer-well root for every \(Z\ge 3\) (neutral \(Z=8\), \(R/\ell_E\approx 1.1208\), \(K\approx 0.2540\)).
+  \item \textbf{Regular icosahedron (\(N=12\), \(C_{\mathrm{far}}=\frac54\sqrt{5+2\sqrt{5}}+\frac14\approx 4.0971\)):} Pushed outward for \(Z\le 4\); restoring outer-well root for every \(Z\ge 5\) (neutral \(Z=12\), \(R/\ell_E\approx 1.1066\), \(K\approx 0.3754\)).
+  \item \textbf{Regular dodecahedron (\(N=20\), \(C_{\mathrm{far}}\approx 7.5899\)):} Unlike the preceding five figures, its three nearest neighbors have chord ratio \(c_{\min}=\sqrt{2(3-\sqrt{5})/3}\approx 0.7136<1\). All twenty vertices and all chords stay in the outer well for \(R>R_{\min}=r_{E,0}^{\mathrm{null}}/c_{\min}\approx 0.7648\,\ell_E\). On \((R_{\min},\infty)\) the response \(\sum_i (m_i/(2c_i))\kappa(\beta_E(c_i R))/\kappa(\beta_E(R))\) falls from \(\approx 63.16\) at \(R_{\min}\) down to \(C_{\mathrm{far}}\approx 7.590\) as \(R\to\infty\). Consequently, any nuclear charge \(Z\le 7\) is pushed outward on the entire all-outer interval, while every \(Z\in\{8,\dots,63\}\) admits a restoring all-outer equilibrium---for instance \(Z=8\) at \(R/\ell_E\approx 8.8557\) (\(K\approx 0.000457\)) and neutral \(Z=20\) at \(R/\ell_E\approx 1.1002\) (\(K\approx 0.6442\)).
+\end{itemize}
+Four, six, twelve, and twenty are vertex counts of polyhedra, not principal shell capacities; the capacities remain \(2,8,18,32\) from~\eqref{eq:capacities}.
+
+In contrast, if every radius and chord is forced inside the first negative-time reversed layer \((r_{E,0}^{\mathrm{eq}},r_{E,0}^{\mathrm{null}})\), where \(\kappa<0\), the radial roots that appear (such as \(R/\ell_E\approx 0.0606\) for the \(Z=1\) diameter, \(0.0574\) for the \(Z=4\) tetrahedron, \(0.0577\) for the \(Z=6\) octahedron, and \(0.0572\) for the \(Z=8\) cube) all carry strictly negative curvature (\(K<0\)) and are radially unstable. Under the signed-cosine law, stable multi-electron shells reside cleanly in the outer positive-time well where the laboratory Coulomb signs hold.
+
+\section{Pauli exclusion, dual-spinor orthogonality, and the mass channel}
+\label{sec:pauli}
+
+The spin of one electron is a unit ray \(u\in\mathbb{C}^{2}\) in the compact \(\mathrm{SU}(2)\) dual-spinor sector~\cite{dst-main}. Its spin-reversed partner \(u_{\perp}=(-\bar{u}_1,\bar{u}_0)^{\top}\) is orthogonal to \(u\) (\(\langle u,u_{\perp}\rangle=0\)), occupies the same spatial place, and reverses the Bloch spin vector \(\mathbf{r}(u_{\perp})=-\mathbf{r}(u)\). Because \(\dim_{\mathbb{C}}\mathbb{C}^{2}=2\), the two rays \(u\) and \(u_{\perp}\) exhaust the dual-spinor space on a given spatial seat: no third mutually orthogonal dual spinor exists on that seat.
+
+A repeated ray \(u\otimes u\) is a joint state of two carriers, not a third seat. It is symmetric under particle exchange and carries total spin \(1\). The spin-\(0\) singlet, \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\), is antisymmetric and pairs a ray strictly with its orthogonal reverse; a repeated ray of any nonzero dual spinor is never a scalar multiple of the singlet. Two electrons occupying one spatial seat can form the singlet only on opposite rays, whereas two electrons sharing one ray carry a symmetric spin state and require an antisymmetric spatial amplitude that vanishes at coincidence. Reversing one spin factor does not shift either spatial position, and two electrons may occupy antipodal points on \(S^{3}\) while sharing one ray.
+
+At short separation, two electron masses also interact through the gravitational (mass) channel~\cite{dst-main} at the nuclear sign-reversal scale \(\ell_{\mathrm{nuc}}\) (where nucleon--nucleon potentials place the first barrier in \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\), hence \(\ell_{\mathrm{nuc}}=U_0^{\mathrm{null}}r_{\mathrm{nuc},0}^{\mathrm{null}}\in(0.916,1.832)\,\mathrm{fm}\)~\cite{wiringa1995}):
+\begin{equation}
+\label{eq:grav}
+F_G(r)=-\kappa\bigl(\beta_G(r)\bigr)\,\frac{G m_e^{2}}{r^{2}},
+\qquad
+\sinh^{2}\!\left(\frac{\beta_G(r)}{\sqrt{2}}\right)=\frac{\ell_{\mathrm{nuc}}}{r},
+\qquad
+\Omega_G(r)=\cos\beta_G(r).
+\end{equation}
+The bare mass-to-charge coupling ratio of two electrons satisfies
+\begin{equation}
+\label{eq:ratioG}
+2.400\times 10^{-43}<\frac{G m_e^{2}}{k e^{2}}<2.401\times 10^{-43}.
+\end{equation}
+Throughout the outer positive-time well (\(r>r_{E,0}^{\mathrm{null}}\approx 210.8\,\mathrm{fm}\)), both \(\Omega_E\) and \(\Omega_G\) are positive: two electrons repel electrically and attract gravitationally. At the Bohr radius \(a_0\), the modulated gravitational term is a fraction of the electric repulsion strictly between \(2.471\times 10^{-43}\) and \(2.472\times 10^{-43}\), so the net force remains repulsive. Inside the first nuclear barrier (\(r_{\mathrm{nuc},0}^{\mathrm{eq}}<r<r_{\mathrm{nuc},0}^{\mathrm{null}}\)), negative proper time (\(\Omega_G=\cos\beta_G<0\)) turns the mass channel repulsive (\(F_G>0\)), smoothly and without any pole divergence because \(|\kappa(\beta_G)|\le|\kappa_{\min}|\approx 0.02584\) in the first reversed layer. Because the signed-cosine force is bounded everywhere, bare \(G m_e^{2}\) does not by itself overpower \(k e^{2}\) at non-nodal electromagnetic separations. Pauli exclusion is therefore grounded directly in algebraic dual-spinor orthogonality on \(\mathbb{C}^{2}\) (at most two orthogonal rays per spatial seat; repeated ray \(\neq\) singlet), reinforced at femtometer overlap by the negative-time repulsive core of the mass channel. Neither mechanism claims a derivation of the full relativistic spin--statistics theorem from the static scalar angle alone.
+
+\section{The covalent square and the two-electron bond}
+\label{sec:covalent}
+
+Place two protons of charge \(+e\) at \(z=\pm R/2\) and two electrons of charge \(-e\) at cylindrical radius \(\rho\) opposite one another in the midplane \(z=0\). The three separations are the proton--proton distance \(R\), the electron--electron distance \(r_{ee}=2\rho\), and the four equal electron--proton distances
+\[
+r_{ep}=\sqrt{(R/2)^{2}+\rho^{2}}.
+\]
+No angular momentum is assigned. Between the nuclei the electrons occupy fixed places in one configuration, and the total electrostatic potential energy is
+\begin{equation}
+\label{eq:V-midplane}
+V(R,\rho)=k e^{2}\Bigl[V_1(R)+V_1(2\rho)-4\,V_1(r_{ep})\Bigr],
+\qquad
+V_1(r)\equiv\frac{1-\cos^{4}\beta_E(r)}{4\ell_E}.
+\end{equation}
+The axial force on the proton at \(+R/2\) (counted positive when increasing \(R\)) and the cylindrical force on each electron (counted positive when increasing \(\rho\)) are
+\begin{align}
+F_z=-\frac{\partial V}{\partial R}
+&=k e^{2}\left(
+  \frac{\kappa(\beta_E(R))}{R^{2}}
+  -\frac{R\,\kappa(\beta_E(r_{ep}))}{r_{ep}^{3}}
+\right),
+\label{eq:Faxial}\\
+F_{\rho}=-\frac12\,\frac{\partial V}{\partial\rho}
+&=k e^{2}\left(
+  \frac{\kappa(\beta_E(r_{ee}))}{r_{ee}^{2}}
+  -\frac{2\rho\,\kappa(\beta_E(r_{ep}))}{r_{ep}^{3}}
+\right).
+\label{eq:Frho}
+\end{align}
+In the outer positive-time well, the first term of \(F_\rho\) is the electrostatic electron--electron repulsion pointing outward, occupying the stabilizing role a centrifugal term would have played.
+
+Define the cubic-scaled modulation
+\begin{equation}
+\label{eq:g-func}
+g(r)\equiv\frac{\kappa\bigl(\beta_E(r)\bigr)}{r^{3}}.
+\end{equation}
+Then~\eqref{eq:Faxial} and~\eqref{eq:Frho} vanish simultaneously if and only if
+\begin{equation}
+\label{eq:g-cond}
+g(R)=g(r_{ee})=g(r_{ep}).
+\end{equation}
+On the outer positive-time well \((r_{E,0}^{\mathrm{null}},\infty)\), \(g(r)\) rises strictly from \(0\) at \(r_{E,0}^{\mathrm{null}}\) to a single maximum \(g_{\max}\approx 0.020922\,\ell_E^{-3}\) at \(r_g\approx 1.4232\,\ell_E\) and falls strictly back to \(0\) as \(r\to\infty\). Consequently, any positive value in \((0,g_{\max})\) is attained by \(g\) at most twice: at least two of the three separations \(\{R,r_{ee},r_{ep}\}\) must coincide! Since \(r_{ep}^{2}=(R^{2}+r_{ee}^{2})/4\), this gives an exhaustive classification of all outer-well stationary points into exactly three configurations:
+\begin{enumerate}
+  \item \textbf{The covalent square (\(R=r_{ee}=\sqrt{2}\,a\), \(r_{ep}=a\), \(\rho=R/2\)):} On the square, \(F_z=F_\rho\) reduces to the single condition \(g(\sqrt{2}\,a)=g(a)\), equivalently
+  \begin{equation}
+  \label{eq:squarecond}
+  \kappa\bigl(\beta_E(\sqrt{2}\,a)\bigr)=2\sqrt{2}\,\kappa\bigl(\beta_E(a)\bigr).
+  \end{equation}
+  At \(a=r_{E,0}^{\mathrm{null}}\) the right-hand side vanishes while the left-hand side is positive; as \(a\to\infty\) both \(\kappa\to 1\) and the right-hand side exceeds the left. There is a unique outer-well root, at
+  \begin{equation}
+  \label{eq:square-root}
+  \frac{a_{\mathrm{sq}}}{\ell_E}\approx 1.20804\quad(466.5\,\mathrm{fm}),
+  \qquad
+  \frac{R_{\mathrm{sq}}}{\ell_E}\approx 1.70842\quad(659.7\,\mathrm{fm}),
+  \qquad
+  \frac{\rho_{\mathrm{sq}}}{\ell_E}\approx 0.85421,
+  \end{equation}
+  where \(\kappa(\beta_E(a_{\mathrm{sq}}))\approx 0.034828\) and \(\kappa(\beta_E(R_{\mathrm{sq}}))\approx 0.098507\). All three separations lie strictly in the outer positive-time well (\(a_{\mathrm{sq}}>r_{E,0}^{\mathrm{null}}\approx 0.5458\,\ell_E\)): protons attract electrons along the sides, and like charges repel along the diagonals. The partial diagonal and side forces at this root are
+  \begin{equation}
+  \label{eq:Fdiag}
+  F_{\mathrm{diag}}=\frac{\kappa(\beta_E(R_{\mathrm{sq}}))}{R_{\mathrm{sq}}^{2}}\,k e^{2}
+  \approx 0.033750\,\frac{k e^{2}}{\ell_E^{2}},
+  \qquad
+  F_{\mathrm{side}}=\frac{F_{\mathrm{diag}}}{\sqrt{2}}
+  \approx 0.023865\,\frac{k e^{2}}{\ell_E^{2}}.
+  \end{equation}
+  At~\eqref{eq:square-root}, the \((R,\rho)\) Hessian of \(V(R,\rho)\) has two strictly positive eigenvalues: \(0.08008\) and \(0.01561\) in units of \(k e^{2}/\ell_E^{3}\). Moreover, checking all six non-rotational internal degrees of freedom of the four-charge square in three dimensions (fixing the proton axis along \(z\)) confirms strictly positive curvature along every mode: out-of-plane symmetric bending (\(0.03951\,k e^{2}/\ell_E^{3}\), with antisymmetric \(z\)-rotation identically zero), symmetric axial shift (\(0.05417\)), antisymmetric axial tilt (\(0.01466\)), symmetric transverse shift (\(0.05417\)), and radial breathing (\(0.03827\)). The outer-well covalent square is a \emph{full three-dimensional local minimum} of the electrostatic energy. Allowing \(\rho\) to relax adiabatically with \(R\), the diagonal stiffness is
+  \begin{equation}
+  \label{eq:kappa-diag}
+  \kappa_{\mathrm{diag}}=V_{RR}-\frac{V_{R\rho}^{2}}{V_{\rho\rho}}\approx 0.016328\,\frac{k e^{2}}{\ell_E^{3}},
+  \end{equation}
+  while the symmetric cylindrical electron curvature at fixed protons is \(K_\rho=-\partial F_\rho/\partial\rho=\frac12 V_{\rho\rho}\approx 0.038273\,k e^{2}/\ell_E^{3}\). Because all separations lie in the outer well,~\eqref{eq:V-midplane} assigns a strictly finite binding energy:
+  \begin{equation}
+  \label{eq:V-square}
+  V_{\mathrm{sq}}\approx -0.51654\,\frac{k e^{2}}{\ell_E},
+  \end{equation}
+  lying strictly below two separated one-electron hydrogen grooves (\(-0.50\,k e^{2}/\ell_E\) combined) by a positive dissociation margin \(\Delta E_{\mathrm{sq}}\approx 0.01654\,k e^{2}/\ell_E\).
+  \item \textbf{Two non-square saddles:} Setting \(R=r_{ep}=x\) forces \(r_{ee}=\sqrt{3}\,x\) and \(g(x)=g(\sqrt{3}\,x)\), whose unique outer-well root is \(x/\ell_E\approx 1.1071\) (\(R=1.1071\,\ell_E\), \(\rho=0.9588\,\ell_E\), \(V\approx -0.51542\,k e^{2}/\ell_E\)) with indefinite Hessian eigenvalues \((+0.1360,-0.0197)\,k e^{2}/\ell_E^{3}\). Exchanging \(R\) and \(r_{ee}\) gives the dual saddle at \(R=1.9176\,\ell_E\), \(\rho=0.5536\,\ell_E\), and \(V\approx -0.51542\,k e^{2}/\ell_E\), with Hessian eigenvalues \((+0.0371,-0.0724)\,k e^{2}/\ell_E^{3}\).
+\end{enumerate}
+Inside the first negative-time reversed layer, the square equation~\eqref{eq:squarecond} has one further root at \(a/\ell_E\approx 0.06034\), but its potential energy is positive (\(V\approx +0.0880\,k e^{2}/\ell_E\)) and both Hessian eigenvalues are negative (\(-47.51,-269.76\,k e^{2}/\ell_E^{3}\)): it is an unstable maximum. The outer-well covalent square~\eqref{eq:square-root} is therefore the unique stable equilibrium of the entire two-proton, two-electron family. Its two electrons sit at opposite vertices separated by \(R_{\mathrm{sq}}\); any collapse toward coincidence is resisted by the positive-definite electrostatic Hessian and, at femtometer overlap, by dual-spinor exclusion and the negative-time mass core (Section~\ref{sec:pauli}).
+
+Now replace each proton by a nucleus of charge \(+2e\) while keeping two electrons (\(Z=2\)). The equilibrium equations become \(g(r_{ep})=2g(R)\) and \(g(r_{ee})=2g(r_{ep})=4g(R)\). On the square (\(R=r_{ee}\)), this requires \(g(R)=4g(R)\), which is impossible wherever \(\kappa\neq 0\): the square is never an equilibrium. Across the entire outer positive-time well, the coupled system admits only one non-square stationary point (\(R\approx 0.7538\,\ell_E\), \(\rho\approx 0.7807\,\ell_E\), \(r_{ep}\approx 0.8669\,\ell_E\)), whose Hessian eigenvalues are \((+0.2810,-0.1300)\,k e^{2}/\ell_E^{3}\)---an unstable saddle. Thus charge \(+2e\) with two electrons remains the one-center shell of two (Section~\ref{sec:lab}: outer-well diameter at \(r_{\mathrm{eq}}\approx 1.0447\,\ell_E\), \(V_{\mathrm{He}}\approx -0.7716\,k e^{2}/\ell_E\), the two monopole seats).
+
+Relative to the nucleus, the same two electrons may be tracked as two elements of the compact dual three-sphere \(S^{3}\cong\mathrm{SU}(2)\). A common left rotation fixes relative orientation; a common right rotation preserves the cosine of each electron's angle from the nucleus and the cosine of the angle between them, so any rotation-invariant spatial amplitude depends only on these three cosines. Particle exchange swaps the two nuclear angles, preserves the inter-electron angle, and inverts the relative rotor. Because the spin-\(0\) singlet is antisymmetric under exchange of the spin factors, the accompanying spatial amplitude is symmetric in the two nuclear angles and need not vanish at coincidence, whereas an antisymmetric spatial amplitude vanishes whenever the two elements coincide. These \(S^{3}\) relational angles are independent of the atomic separations entering \(\beta_E\), and galactic or cosmic compactification scales of \(S^{3}\) do not enter the atomic electrostatic force~\cite{dst-main}.
+
+\section{The water molecule}
+\label{sec:water}
+
+The water molecule places a central nucleus of charge \(+Ze\) at the origin and one proton on each of two rays \(\hat{\mathbf{u}}_1,\hat{\mathbf{u}}_2\) separated by angle \(\theta\in(0,\pi)\), with one bonding electron at radius \(r_e\) and its proton at radius \(r_p>r_e\) on each ray. Further non-shared electrons may stand off the rays.
+
+On ray~\(1\), the tangential force on the bonding electron directed toward a wider angle \(\theta\) receives no contribution from the nucleus or from its own proton; the other bond contributes
+\begin{equation}
+\label{eq:Te-water}
+T_e(\theta)=k e^{2}\sin\theta\,\Bigl(r_e\,g(d_{ee})-r_p\,g(d_{ep})\Bigr),
+\end{equation}
+where \(d_{ee}=r_e\sqrt{2(1-\cos\theta)}\) and \(d_{ep}=\sqrt{r_e^{2}+r_p^{2}-2r_e r_p\cos\theta}\). Write \(g(d)=\phi(d)/d^{2}\) with \(\phi(d)\equiv\kappa(\beta_E(d))/d\). In the outer positive-time well, \(\phi(d)\) rises from \(0\) at \(r_{E,0}^{\mathrm{null}}\) to a single maximum at
+\begin{equation}
+\label{eq:r1star}
+r_1^{*}\approx 3.9098\,\ell_E\approx 1.510\,\mathrm{pm}
+\end{equation}
+and is \emph{strictly decreasing} for all \(d>r_1^{*}\)---a regime that contains every atomic and molecular separation (since \(a_0\approx 137.0\,\ell_E\approx 35\,r_1^{*}\)). Now observe two elementary geometric identities valid for all \(r_p>r_e>0\) and all \(\theta\in(0,\pi)\):
+\[
+d_{ep}^{2}-d_{ee}^{2}=(r_p-r_e)\bigl(r_p+r_e-2r_e\cos\theta\bigr)>0,
+\qquad
+\frac{r_e}{d_{ee}^{2}}-\frac{r_p}{d_{ep}^{2}}=\frac{(r_p-r_e)^{2}}{2r_e(1-\cos\theta)\,d_{ep}^{2}}>0.
+\]
+Hence \(d_{ep}>d_{ee}\) and \(r_e/d_{ee}^{2}>r_p/d_{ep}^{2}>0\). Whenever \(d_{ee}\ge r_1^{*}\), strict decrease of \(\phi\) gives \(\phi(d_{ee})>\phi(d_{ep})>0\), so multiplying the two inequalities proves immediately that
+\begin{equation}
+\label{eq:Te-pos}
+r_e\,g(d_{ee})=\frac{r_e}{d_{ee}^{2}}\,\phi(d_{ee})
+>\frac{r_p}{d_{ep}^{2}}\,\phi(d_{ep})=r_p\,g(d_{ep}),
+\end{equation}
+and therefore \(T_e(\theta)>0\) on the entire interval \(\theta\in(0,\pi)\), independently of the nuclear charge \(Z\). Any further electron on the same ray adds zero tangential force, and any electron repelling from the side toward the other bond adds positively to \(T_e\). So long as every further electron stands on the ray or repels from the side toward the other bond, the straight line (\(\theta=\pi\)) restores the bonding electrons.
+
+The tangential force on proton~\(1\) toward a wider angle is
+\begin{equation}
+\label{eq:Tp-water}
+T_p(\theta)=k e^{2}\sin\theta\,\Bigl(r_p\,g(d_{pp})-r_e\,g(d_{ep})\Bigr),
+\qquad
+d_{pp}=r_p\sqrt{2(1-\cos\theta)},
+\end{equation}
+again independent of \(Z\). The two distances \(d_{pp}\) and \(d_{ep}\) coincide at the unique angle
+\begin{equation}
+\label{eq:theta-eq}
+\cos\theta_{\mathrm{eq}}=\frac{r_p+r_e}{2r_p}>\frac12,
+\end{equation}
+strictly less than a third of a straight angle (\(\theta_{\mathrm{eq}}<\pi/3\)). At \(\theta=\theta_{\mathrm{eq}}\), provided \(d_{pp}>r_{E,0}^{\mathrm{null}}\), we have \(T_p(\theta_{\mathrm{eq}})=k e^{2}\sin\theta_{\mathrm{eq}}\,(r_p-r_e)\,g(d_{pp})>0\). On the straight line (\(\theta=\pi\)), writing \(t=r_e/r_p\in(0,1)\) gives \(d_{pp}=2r_p\), \(d_{ep}=(1+t)r_p\), and
+\[
+\frac{T_p(\theta)}{k e^{2}\sin\theta}\Big|_{\theta=\pi}
+=\frac{1}{r_p^{2}}\left(\frac{\kappa(\beta_E(2r_p))}{8}-\frac{t\,\kappa(\beta_E((1+t)r_p))}{(1+t)^{3}}\right).
+\]
+For \(t\ge\tfrac14\) we have \(8t/(1+t)^{3}\ge 128/125=1.024\). Because \(\kappa(\beta_E(2r_p))/\kappa(\beta_E(\frac54 r_p))<1.024\) for all \(r_p>50.48\,\ell_E\approx 19.5\,\mathrm{pm}\) (well below both \(a_0\approx 52.9\,\mathrm{pm}\) and the \(\mathrm{O\text{--}H}\) bond length \(\approx 95.8\,\mathrm{pm}\)), the straight-line coefficient is strictly negative throughout atomic bond lengths. Thus \(T_p(\theta)\) vanishes at an intermediate angle strictly between \(\theta_{\mathrm{eq}}\) and \(\pi\), and the straight line does not restore the protons. Meanwhile, at that angle \(T_e>0\) still drives the bonding electrons toward the straight line unless off-ray electrons oppose it. Placing a non-shared electron on the axis opposite the bonds in the outer well contributes a strictly negative tangential force at \(\theta=\pi\), breaking the stability of the straight line.
+
+On the straight line with each electron between the nucleus and its proton (\(0<r_e<r_p\)), the internal electron--proton attraction \(F_E(r_p-r_e)\) cancels identically in the sum of the outward radial forces on the electron and proton of one bond:
+\begin{equation}
+\label{eq:straight-sum}
+F_e+F_p=k e^{2}\Bigl[-Z\bigl(f(r_e)-f(r_p)\bigr)+f(2r_e)+f(2r_p)-2f(r_p+r_e)\Bigr],
+\end{equation}
+where \(f(r)=\kappa(\beta_E(r))/r^{2}\). In the limit \(r_p\to\infty\),~\eqref{eq:straight-sum} reduces directly to the two-electron diameter force \(\bigl(-Z\kappa(\beta_E(r_e))+\tfrac14\kappa(\beta_E(2r_e))\bigr)k e^{2}/r_e^{2}\), which is strictly negative for every \(Z\ge 1\) whenever \(r_e>1.4601\,\ell_E\). Across the entire monotone force regime \(r_p>r_e>r_{F,\mathrm{peak}}\approx 2.0085\,\ell_E\) (where \(f'(r)<0\)), the sum~\eqref{eq:straight-sum} remains strictly negative for every physical nucleus \(Z\ge 1\) (and indeed for every \(Z\ge\tfrac12\)). The water molecule consists of these two shared bonds together with the closer non-shared electrons standing off their rays.
+
+\section{The angle of a covalent bond}
+\label{sec:angle}
+
+Each ray from the nucleus carries the electron of one pair; a shared pair also carries a proton farther out on the same ray, whereas a non-shared (lone) pair has no proton on its ray. Placing four electrons at a common radius \(r_b\) on the rays of a regular tetrahedron and placing protons at a greater radius \(r_p>r_b\) on some of those rays (with all separations in the outer positive-time well) produces a strictly greater outward radial force on each electron whose ray carries a proton than on a non-shared electron. Each non-shared electron is therefore driven inward and sits closer to the nucleus.
+
+For \(m\in\{2,3,4\}\) equal shared pairs arranged symmetrically on unit rays \(\{\hat{\mathbf{u}}_i\}_{i=1}^{m}\)---linear (\(\cos\theta=-1\), \(180^{\circ}\)), trigonal planar (\(\cos\theta=-\tfrac12\), \(120^{\circ}\)), and regular tetrahedral (\(\cos\theta=-\tfrac13\), \(109.47^{\circ}\))---all pairwise separations are equal and the ray vectors sum to zero (\(\sum_{i=1}^{m}\hat{\mathbf{u}}_i=0\)). Under any central radial force law, and in particular under the signed-cosine Coulomb force~\eqref{eq:force}, the net tangential force on every bonding electron and every proton vanishes identically. The balanced bond angle therefore narrows strictly from \(180^{\circ}\) to \(120^{\circ}\) to \(109.47^{\circ}\) (\(-1<-\tfrac12<-\tfrac13<0\)) as the number of equal shared pairs increases from two to three to four.
+
+If three equal shared pairs tilt symmetrically off their common plane while staying equally spaced about the normal axis, the pairwise electron separation \(d_{ee}\) remains strictly shorter than the cross electron--proton separation \(d_{ep}\), and the exact same monotone-envelope inequality~\eqref{eq:Te-pos} ensures that for all \(d_{ee}\ge r_1^{*}\approx 3.910\,\ell_E\) the tangential force on each bonding electron points strictly back toward the plane, vanishing only in the plane (independently of \(Z\)). Placing a non-shared electron on the normal axis in the outer well at any positive radius \(r_l\le r_b\) drives all three rays off the plane toward the opposite side, narrowing the inter-bond angle.
+
+To quantify lone-pair narrowing at the tetrahedral configuration (\(\cos\theta=-\tfrac13\)), keep three shared pairs at radius \(r_b\) and move the fourth electron inward to radius \(r_l\in[r_b/\sqrt{2},r_b)\) while removing its proton. The tangential repulsion exerted by that closer electron on each of the three remaining bonding electrons is proportional to \(T_{\mathrm{lone}}(r_l)=r_l\,g(d(r_l))\) with \(d(r_l)=\sqrt{r_b^{2}+r_l^{2}+\frac23 r_b r_l}\). In the pure Coulomb limit, \(\frac{d}{dr_l}[r_l d^{-3}]=d^{-5}(r_b^{2}-2r_l^{2}-\tfrac13 r_b r_l)<0\) throughout \(r_l\ge r_b/\sqrt{2}\). Under the signed-cosine modulation, direct evaluation shows that \(T_{\mathrm{lone}}(r_b/\sqrt{2})>T_{\mathrm{lone}}(r_b)\) for all \(r_b>3.668\,\ell_E\approx 1.42\,\mathrm{pm}\), and \(dT_{\mathrm{lone}}/dr_l<0\) across the entire interval \([r_b/\sqrt{2},r_b]\) for all \(r_b>8.775\,\ell_E\approx 3.39\,\mathrm{pm}\)---both far below atomic bond lengths. Removing the fourth proton and drawing the fourth electron inward therefore exerts a strictly stronger tangential push than a shared pair at radius \(r_b\), narrowing the angle between the remaining three bonds below \(109.47^{\circ}\) (as in ammonia). Drawing a second non-shared electron inward by the same amount on a second tetrahedral ray contributes the exact same narrowing by symmetry, doubling the push and driving the remaining two-bond angle further below \(109.47^{\circ}\) (as in water).
+
+\section{Coordination and the metallic force}
+\label{sec:metal}
+
+Model a nearest-neighbor bond in a monovalent coordination shell of \(z\) neighbors by assigning electron content \(\nu=2/z\) to the bond (the covalent dimer of Section~\ref{sec:covalent} is \(z=1,\nu=2\)), split into two lumps of charge \(-(\nu/2)e\) at opposite points of the midplane at cylindrical radius \(\rho\). The potential~\eqref{eq:V-midplane} and forces~\eqref{eq:Faxial}--\eqref{eq:Frho} become
+\begin{align}
+V_{\nu}(R,\rho)&=k e^{2}\Bigl[V_1(R)+\Bigl(\frac{\nu}{2}\Bigr)^{2}V_1(2\rho)-2\nu\,V_1(r_{ep})\Bigr],
+\label{eq:V-metal}\\
+F_z&=k e^{2}\left(\frac{\kappa(\beta_E(R))}{R^{2}}-\frac{\nu R\,\kappa(\beta_E(r_{ep}))}{2\,r_{ep}^{3}}\right),
+\label{eq:Fznu}\\
+F_\rho&=k e^{2}\left(\frac{(\nu/2)^{2}\kappa(\beta_E(r_{ee}))}{r_{ee}^{2}}-\frac{\nu\rho\,\kappa(\beta_E(r_{ep}))}{r_{ep}^{3}}\right).
+\label{eq:Frhonu}
+\end{align}
+Equilibrium \(F_z=F_\rho=0\) with no centrifugal term reduces via \(g(r)=\kappa(\beta_E(r))/r^{3}\) to the two-step scaling relation
+\begin{equation}
+\label{eq:metal-g}
+g(r_{ep})=z\,g(R),
+\qquad
+g(r_{ee})=z^{2}g(R),
+\qquad
+r_{ep}^{2}=\frac{R^{2}+r_{ee}^{2}}{4}.
+\end{equation}
+
+Scanning all branch combinations of \(g^{-1}\) across the entire outer positive-time well yields a unique outer-well stationary point for both \(z=8\) (\(\nu=\tfrac14\)) and \(z=12\) (\(\nu=\tfrac16\)), with all three separations strictly outside \(r_{E,0}^{\mathrm{null}}\) (laboratory signs). The equilibrium separations, partial proton--proton force \(F_{\parallel}=\kappa(\beta_E(R))\,k e^{2}/R^{2}\), ratio to the covalent diagonal~\eqref{eq:Fdiag}, potential energy, and \((R,\rho)\) Hessian eigenvalues are:
+\begin{align}
+z=8:\quad
+\frac{R}{\ell_E}&\approx 0.60628,&
+\frac{\rho}{\ell_E}&\approx 0.62039,&
+F_{\parallel}&\approx 1.91\times 10^{-4}\,\frac{k e^{2}}{\ell_E^{2}},&
+\frac{F_{\parallel}}{F_{\mathrm{diag}}}&\approx 0.00565,
+\label{eq:ratio8}\\
+z=12:\quad
+\frac{R}{\ell_E}&\approx 0.58984,&
+\frac{\rho}{\ell_E}&\approx 0.59541,&
+F_{\parallel}&\approx 8.01\times 10^{-5}\,\frac{k e^{2}}{\ell_E^{2}},&
+\frac{F_{\parallel}}{F_{\mathrm{diag}}}&\approx 0.00237.
+\label{eq:ratio12}
+\end{align}
+At \(z=8\), \(V_{\nu}\approx +0.1288\,k e^{2}/\ell_E>0\) and the Hessian eigenvalues are \((+9.87\times 10^{-3},-7.92\times 10^{-3})\,k e^{2}/\ell_E^{3}\); at \(z=12\), \(V_{\nu}\approx +0.1684\,k e^{2}/\ell_E>0\) and the Hessian eigenvalues are \((+5.25\times 10^{-3},-4.75\times 10^{-3})\,k e^{2}/\ell_E^{3}\). Both roots are positive-energy \emph{saddles}, not local minima. Reducing the electron content from a full covalent pair (\(\nu=2\)) to a fractional metallic share (\(2/z\)) removes the stable two-center minimum: localized midplane bonds do not form, leaving the electrons to delocalize across the ion lattice.
+
+\section{Symmetric ionic cages and Earnshaw-breaking stiffness}
+\label{sec:free}
+
+Consider a test charge \(q_0 e\) in the field of a point ion of charge \(Q e\) at Euclidean separation \(r=|\mathbf{x}-\mathbf{x}_Q|\). The signed electrostatic force is \(\mathbf{F}=k q_0 Q e^{2}\frac{\kappa(\beta_E(r))}{r^{2}}\hat{\mathbf{r}}\). Taking the three-dimensional divergence---the sum of the force-change rates \(\partial F_i/\partial x_i\) along any three mutually perpendicular directions---cancels the \(1/r^{2}\) geometric dilution identically and leaves the exact identity
+\begin{equation}
+\label{eq:outflow}
+\sum_{i=1}^{3}\frac{\partial F_i}{\partial x_i}
+=\nabla\cdot\mathbf{F}
+=k q_0 Q e^{2}\,S(r),
+\qquad
+S(r)\equiv\frac{1}{r^{2}}\,\frac{d}{dr}\kappa\bigl(\beta_E(r)\bigr).
+\end{equation}
+Under pure Coulomb (\(\kappa\equiv 1\)), \(S(r)\equiv 0\) everywhere: that zero is Earnshaw's theorem, forbidding static three-dimensional confinement of any point charge by electrostatic fields alone. Under the signed-cosine law, \(S(r)\neq 0\) breaks Earnshaw's theorem, with the sign of the net restoring or destabilizing stiffness fixed strictly by the product \(q_0 Q\,\frac{d\kappa}{dr}\):
+\begin{itemize}
+  \item Throughout the \emph{outer positive-time well} (\(r>r_{E,0}^{\mathrm{null}}\)), \(\frac{d\kappa}{dr}>0\), so \(S(r)>0\). Expanding~\eqref{eq:series-kappa} gives the exact far-field behavior
+  \begin{equation}
+  \label{eq:S-asymp}
+  S(r)=\frac{4\ell_E}{r^{4}}-\frac{84}{5}\,\frac{\ell_E^{2}}{r^{5}}+O\!\left(\frac{\ell_E^{3}}{r^{6}}\right)>0
+  \qquad (r\to\infty),
+  \end{equation}
+  while \(S(r)\) rises from \(0\) at \(r_{E,0}^{\mathrm{null}}\) to a single outer-well maximum \(S_{\max}\approx 0.07787\,\ell_E^{-3}\) at \(r\approx 1.0479\,\ell_E\).
+  \item Inside the \emph{first negative-time reversed layer} (\(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\)), \(\kappa(\beta_E(r))\) descends from \(0\) at \(r_{E,0}^{\mathrm{eq}}\) to \(\kappa_{\min}\approx -0.02584\) at \(r_{\mathrm{trough}}\approx 0.13713\,\ell_E\approx 53.0\,\mathrm{fm}\) and climbs back to \(0\) at \(r_{E,0}^{\mathrm{null}}\). Hence \(S(r)>0\) on \((r_{\mathrm{trough}},r_{E,0}^{\mathrm{null}})\), vanishes at \(r_{\mathrm{trough}}\), and turns strictly \emph{negative} (\(S(r)<0\)) on the inner trough \((r_{E,0}^{\mathrm{eq}},r_{\mathrm{trough}})\).
+\end{itemize}
+
+At the center of any cubically symmetric shell of \(N_{\mathrm{shell}}\) identical ions of charge \(+Qe\) at radius \(a\)---a regular octahedron (\(N_{\mathrm{shell}}=6\)), a cube (\(N_{\mathrm{shell}}=8\)), or a cuboctahedron (\(N_{\mathrm{shell}}=12\))---the force vanishes by symmetry and every displacement shares one isotropic linearized stiffness:
+\begin{equation}
+\label{eq:cage-stiffness}
+\left.\frac{\partial F_x}{\partial x}\right|_{0}
+=\frac{N_{\mathrm{shell}}}{3}\,k q_0 Q e^{2}\,S(a)
+=\frac{N_{\mathrm{shell}}}{3}\,\frac{k q_0 Q e^{2}}{a^{2}}\,\frac{d}{da}\kappa\bigl(\beta_E(a)\bigr).
+\end{equation}
+For the regular octahedron (\(N_{\mathrm{shell}}=6\)),~\eqref{eq:cage-stiffness} simplifies to \(F_x'(0)=(2k q_0 Q e^{2}/a^{2})\,d\kappa/da\)~\cite{dst-main}. The nearest two shells about a lattice site of the simple cubic, body-centered cubic, and face-centered cubic lattices, as well as the nearest two shells about the octahedral hole of the face-centered cubic lattice, are all built from these three polyhedra.
+
+Two distinct physical regimes follow immediately from~\eqref{eq:cage-stiffness}:
+\begin{enumerate}
+  \item \textbf{Outer positive-time well (\(a>r_{E,0}^{\mathrm{null}}\), \(d\kappa/da>0\)):} A central positive ion (\(q_0 Q>0\)) experiences \(F_x'(0)>0\) and is pushed off center by like ions alone, whereas a central electron (\(q_0 Q<0\)) experiences \(F_x'(0)<0\) (restoring) with stiffness
+  \[
+  \bigl|F_x'(0)\bigr|\approx\frac{4 N_{\mathrm{shell}}}{3}\,\frac{k Q e^{2}\ell_E}{a^{4}}.
+  \]
+  Notice the scale factor \(\ell_E/a\): relative to bare Coulomb curvature \(k Q e^{2}/a^{3}\), the outer-well stiffness is suppressed by \(\ell_E/a\). At metallic lattice spacings \(a\sim 2\,\text{\AA}\approx 500\,\ell_E\), this suppression is \(\ell_E/a\approx 2\times 10^{-3}\) (and the corresponding electrostatic potential well depth \(\sim \frac{N_{\mathrm{shell}}}{2} k Q e^{2}\ell_E/a^{2}\) is tiny compared with atomic kinetic scales), yielding a nearly flat potential landscape across the ion lattice in which conduction electrons delocalize freely while localized fractional-content bonds remain unstable saddles (Section~\ref{sec:metal}).
+  \item \textbf{Inner negative-time trough (\(r_{E,0}^{\mathrm{eq}}<a<r_{\mathrm{trough}}\approx 0.1371\,\ell_E\), \(d\kappa/da<0\)):} The sign of~\eqref{eq:cage-stiffness} inverts cleanly: a symmetric positive-ion cage restores a central positive ion (\(F_x'(0)<0\)) and pushes an electron off center (\(F_x'(0)>0\)).
+\end{enumerate}
+No infinite lattice sum, screening length, cohesive energy, or electrical conductivity is derived here; each ion is treated as an unscreened point charge.
+
+\section{Crystals and lattice symmetry}
+\label{sec:crystal}
+
+Any finite set of point charges about a site that is mapped into itself (charges included) by the rotation group of a regular tetrahedron---generated by a threefold rotation about a body diagonal and half-turns about the coordinate axes---exerts zero net force at the site and isotropic linearized stiffness
+\begin{equation}
+\label{eq:lattice-stiff}
+\left.\frac{\partial F_x}{\partial x}\right|_{0}
+=\frac{k q_0 e^{2}}{3}\sum_{j} Q_j\,S(r_j).
+\end{equation}
+Any cubical truncation (or spherical shell truncation) of a simple cubic, body-centered cubic, or face-centered cubic lattice about a site satisfies this symmetry to any finite number of shells, with no infinite lattice sum required. For a single-species positive lattice (\(Q_j>0\)), every shell with \(r_j>r_{\mathrm{trough}}\) (including the entire outer positive-time well) contributes positively to \(\sum Q_j S(r_j)\), while every shell inside \((r_{E,0}^{\mathrm{eq}},r_{\mathrm{trough}})\) contributes negatively; the sign reversal of the cage rate occurs at the trough radius \(r_{\mathrm{trough}}\approx 0.1371\,\ell_E\), not at the barrier \(r_{E,0}^{\mathrm{null}}\).
+
+Now consider an alternating \emph{ionic crystal} site whose nearest shell consists of \(N_1\) unlike ions (charge \(-Q_1 e\) relative to a positive test ion \(q_0>0\)) at squared lattice distance \(k_1\) (radius \(r_1=\sqrt{k_1}\,s\)) and whose second shell consists of \(N_2\) like ions (charge \(+Q_2 e\)) at squared lattice distance \(k_2\) (radius \(r_2=\sqrt{k_2}\,s\)). Tetrahedral symmetry cancels the force and gives the two-shell linearized stiffness on the central ion:
+\begin{equation}
+\label{eq:twoshell-stiff}
+\left.\frac{\partial F_x}{\partial x}\right|_{0}
+=\frac{k q_0 e^{2}}{3}\Bigl(-N_1 Q_1\,S(r_1)+N_2 Q_2\,S(r_2)\Bigr).
+\end{equation}
+Because \(r^{4}S(r)\to 4\ell_E\) monotonically from below as \(r\to\infty\), the central ion is \emph{restored in every direction} (\(F_x'(0)<0\)) at all sufficiently large outer-well spacings whenever the pure geometric criterion
+\begin{equation}
+\label{eq:twoshell}
+N_2 Q_2 k_1^{2}<N_1 Q_1 k_2^{2}
+\end{equation}
+holds! Under pure Coulomb (\(\kappa\equiv 1\)) the same two-shell rate is identically zero. Under the signed-cosine law, all four standard ionic crystal structures meet~\eqref{eq:twoshell} for their ordinary ionic charges, and direct evaluation of~\eqref{eq:twoshell-stiff} fixes the exact nearest-neighbor threshold \(r_{1,\mathrm{cross}}\) above which the two shells restore the ion:
+\begin{itemize}
+  \item \textbf{Rock salt (\(\mathrm{NaCl}\)):} \(N_1=6,k_1=1\); \(N_2=12,k_2=2\). Condition~\eqref{eq:twoshell} is \(Q_2<2Q_1\) (met for \(Q_1=Q_2\)); restoring for all \(r_1>1.612\,\ell_E\approx 622\,\mathrm{fm}\).
+  \item \textbf{Cesium chloride (\(\mathrm{CsCl}\)):} \(N_1=8,k_1=3\); \(N_2=6,k_2=4\). Condition~\eqref{eq:twoshell} is \(27Q_2<64Q_1\) (met for \(Q_1=Q_2\)); restoring for all \(r_1>0.773\,\ell_E\approx 299\,\mathrm{fm}\).
+  \item \textbf{Zincblende (\(\mathrm{ZnS}\)):} \(N_1=4,k_1=3\); \(N_2=12,k_2=8\). Condition~\eqref{eq:twoshell} is \(27Q_2<64Q_1\) (met for \(Q_1=Q_2\)); restoring for all \(r_1>1.714\,\ell_E\approx 662\,\mathrm{fm}\).
+  \item \textbf{Fluorite (\(\mathrm{CaF}_2\)):} Seen from the cation (\(N_1=8,k_1=3\); \(N_2=12,k_2=8\)),~\eqref{eq:twoshell} is \(27Q_2<128Q_1\), restoring for \(r_1>1.714\,\ell_E\approx 662\,\mathrm{fm}\); seen from the anion (\(N_1=4,k_1=3\); \(N_2=6,k_2=4\)),~\eqref{eq:twoshell} is \(27Q_2<32Q_1\), restoring for \(r_1>0.773\,\ell_E\approx 299\,\mathrm{fm}\). A divalent cation with monovalent anions (\(Q_{\mathrm{cat}}=2Q_{\mathrm{an}}\)) meets both bounds simultaneously.
+\end{itemize}
+Because real ionic crystal nearest-neighbor spacings are \(r_1\sim 2\text{--}3\,\text{\AA}\sim 500\text{--}800\,\ell_E\), orders of magnitude above \(1.72\,\ell_E\), the nearest two shells of rock salt, cesium chloride, zincblende, and both sites of fluorite restore the central ion in every direction.
+
+Finally, any linear map carrying a three-dimensional Bravais lattice into itself has an integer matrix in a lattice basis and hence an integer trace. A proper or improper rotation through angle \(\theta\) has trace \(2\cos\theta\pm 1\). Requiring \(2\cos(2\pi/n)\in\mathbb{Z}\) restricts lattice rotations strictly to \(n\in\{1,2,3,4,6\}\). A crystal site has no fivefold symmetry axis: the icosahedron and dodecahedron of Section~\ref{sec:lab} remain one-center polyhedral equilibria and are not the point symmetry of a periodic lattice site.
+
+\section{Numerical hierarchy and scale comparisons}
+\label{sec:numbers}
+
+Taking \(\ell_E=\hbar/(m_e c)\) as the unit of length and \(k e^{2}/\ell_E^{2}\) as the unit of force, CODATA~2018 values~\cite{codata2018} place \(\ell_E\) strictly between \(3861\times 10^{-16}\,\mathrm{m}\) and \(3862\times 10^{-16}\,\mathrm{m}\) (\(\approx 386.16\,\mathrm{fm}\)), and the Bohr radius \(a_0=\ell_E/\alpha\) at \(5.2918\times 10^{-11}\,\mathrm{m}\) (\(\approx 137.04\,\ell_E\)).
+
+Laboratory attraction at \(a_0\) requires \(a_0>r_{E,0}^{\mathrm{null}}=\ell_E/U_0^{\mathrm{null}}\) and therefore imposes the Bohr cap \(\ell_E<U_0^{\mathrm{null}}a_0\approx 1.8323\,a_0\), strictly between \(969\times 10^{-13}\,\mathrm{m}\) and \(970\times 10^{-13}\,\mathrm{m}\), which \(\hbar/(m_e c)\) satisfies by more than two orders of magnitude. Placing the first barrier \(r_{E,0}^{\mathrm{null}}\) at \(a_0\) would instead put \(a_0/2\) inside the negative-time reversed layer (\(\Omega_E<0\)), contradicting laboratory attraction there.
+
+The characteristic radii of the electromagnetic channel stand in the strict order
+\begin{align}
+r_{E,1}^{\mathrm{null}}\,(0.00512\,\ell_E)
+&<r_{E,0}^{\mathrm{eq}}\,(0.04817\,\ell_E)
+<r_{F,\mathrm{rev}}\,(0.08145\,\ell_E)
+<r_{\mathrm{trough}}\,(0.1371\,\ell_E)
+\nonumber\\
+&<r_{E,0}^{\mathrm{null}}\,(0.5458\,\ell_E)
+<a_{\mathrm{sq}}\,(1.2080\,\ell_E)
+<R_{\mathrm{sq}}\,(1.7084\,\ell_E)
+\nonumber\\
+&<r_{F,\mathrm{peak}}\,(2.0085\,\ell_E)
+<r_1^{*}\,(3.9098\,\ell_E)
+\ll a_0\,(137.04\,\ell_E).
+\label{eq:hierarchy}
+\end{align}
+In physical units, the first electromagnetic barrier lies at \(210.8\,\mathrm{fm}\) (roughly \(211\) to \(422\) times farther out than the nuclear sign-reversal barrier \(\frac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\), cleanly separating atomic electron-shell structure from the nuclear core), the outer-well covalent square has side \(466.5\,\mathrm{fm}\) and diagonal \(659.7\,\mathrm{fm}\), the one-electron outer force peaks at \(775.6\,\mathrm{fm}\), and the monotone molecular envelope begins at \(1510\,\mathrm{fm}\approx 1.51\,\mathrm{pm}\), far inside \(a_0\approx 52.92\,\mathrm{pm}\).
+
+Identifying the bare electrostatic covalent-square side \(a_{\mathrm{sq}}\approx 1.2080\,\ell_E\) with the Bohr radius \(a_0\) is excluded: it would require an electromagnetic length \(\ell_{\mathrm{hyp}}\approx 0.8278\,a_0\approx 113.4\,\ell_E\), placing the first barrier at \(0.452\,a_0\) (contradicting laboratory attraction at smaller atomic radii) and breaking the identification \(\ell_E=\hbar/(m_e c)\). Likewise, the bare groove depth \(k e^{2}/(4\ell_E)\approx 932.2\,\mathrm{eV}\) and bare covalent-square binding excess \(\Delta E_{\mathrm{sq}}\approx 61.7\,\mathrm{eV}\) belong to the static electrostatic groove at \(\ell_E=\hbar/(m_e c)\), whereas laboratory chemical binding energies and the Bohr radius incorporate the quantum curvature scale~\eqref{eq:quantum-force} and dynamical many-body structure.
+
+\section{Vibration across the sign boundary and thermal radiation}
+\label{sec:heat}
+
+A restoring radial equilibrium \(r_*\) is a sign boundary of the outward force: \(F_{\mathrm{out}}(r)<0\) for \(r>r_*\) and \(F_{\mathrm{out}}(r)>0\) for \(r<r_*\). Small radial displacements oscillate across that sign change. For the one-electron barrier groove \(r_{E,0}^{\mathrm{null}}\), the restoring force~\eqref{eq:quartic} is cubic (\(\propto -(r-r_{E,0}^{\mathrm{null}})^{3}\)), so the linear curvature vanishes and the oscillation frequency scales with amplitude. By contrast, every multi-body outer-well equilibrium of Sections~\ref{sec:lab} and~\ref{sec:covalent} is a simple root of \(F_{\mathrm{out}}\) with strictly positive linear curvature
+\begin{equation}
+\label{eq:curv}
+F_{\mathrm{out}}'(r_*)=-\frac{k e^{2}}{\ell_E^{3}}\,K,
+\qquad
+K>0.
+\end{equation}
+An electron of mass \(m_e\) oscillating radially across \(r_*\) therefore carries the fixed linear angular frequency
+\begin{equation}
+\label{eq:omega}
+\omega^{2}=\frac{K\,k e^{2}}{m_e\ell_E^{3}}.
+\end{equation}
+Within this linear regime \(\omega\) is determined entirely by \(K\), \(m_e\), and \(\ell_E\); it does not scale with amplitude or with temperature.
+
+The radial root leaves tangential motion free. In polar coordinates,
+\begin{equation}
+\label{eq:polar}
+m_e\bigl(\ddot r-r\dot\theta^{2}\bigr)=F_{\mathrm{out}}(r).
+\end{equation}
+The term \(m_e r\dot\theta^{2}\) is purely the kinematics of a tangential velocity, not an added term in~\eqref{eq:force}. For small tangential speed \(v_\theta\), the mean radius shifts outward by
+\begin{equation}
+\label{eq:shift}
+\delta r=\frac{m_e\langle v_\theta^{2}\rangle}{|F_{\mathrm{out}}'(r_*)|\,r_*}.
+\end{equation}
+When the tangential kinetic energy equals the energy of a radial oscillation of amplitude \(A\), the shift is \(A^{2}/r_*\), smaller than \(A\) by \(A/r_*\). The mean radius remains the electrostatic root while the electron oscillates radially across the sign boundary.
+
+Temperature supplies the energy populating the oscillator. Classical equipartition of one radial mode gives
+\begin{equation}
+\label{eq:amp}
+\langle(\delta r)^{2}\rangle
+=\frac{k_B T}{|F_{\mathrm{out}}'(r_*)|}
+=\frac{k_B T\,\ell_E^{3}}{K\,k e^{2}},
+\end{equation}
+so the root-mean-square amplitude grows as \(\sqrt{T}\). The constants \(k_B\), \(c\), and \(h\) below are observational inputs not fixed by \(\beta_E\). An accelerated charge radiates with mean nonrelativistic Larmor power
+\begin{equation}
+\label{eq:larmor}
+P=\frac{2k e^{2}\langle a^{2}\rangle}{3c^{3}},
+\qquad
+a=-\omega^{2}\,\delta r.
+\end{equation}
+Combining~\eqref{eq:amp} and~\eqref{eq:larmor} yields \(\langle a^{2}\rangle=\omega^{2}k_B T/m_e\), so the classical power of one root scales as \(T\) at fixed \(\omega\) and as \(K\) at fixed \(T\). A warm body is a large ensemble of roots, and its thermal radiation is the collective emission of those roots rather than a single spectral line.
+
+The dimensionless curvatures \(K\) already computed in Sections~\ref{sec:lab} and~\ref{sec:covalent} span several orders of magnitude: \(K\approx 0.000457\) on the charge-\(8\) dodecahedron, \(K\approx 0.03259\) on the \(Z=1\) diameter, \(K\approx 0.09201\) on the \(Z=2\) helium diameter, \(K\approx 0.2540\) on the neutral cube, and \(K\approx 0.6442\) on the neutral dodecahedron, while the radial curvature balance at the Bohr radius~\eqref{eq:curv-stiff} has \(K\approx 1.100\times 10^{-8}\). Furthermore, a single equilibrium configuration can radiate at distinct frequencies because different coordinates carry different inertias. On the outer-well covalent square of Section~\ref{sec:covalent}, the symmetric cylindrical electron mode at fixed protons has curvature \(K_\rho\approx 0.038273\,k e^{2}/\ell_E^{3}\) and inertia \(m_e\), while the proton diagonal mode has adiabatic stiffness \(\kappa_{\mathrm{diag}}\approx 0.016328\,k e^{2}/\ell_E^{3}\) and reduced mass \(m_p/2\). By~\eqref{eq:omega}, the ratio of the diagonal wavelength to the electron wavelength is
+\begin{equation}
+\label{eq:wave-ratio}
+\frac{\lambda_{\mathrm{diag}}}{\lambda_e}
+=\sqrt{\frac{K_\rho/m_e}{\kappa_{\mathrm{diag}}/(m_p/2)}}
+\approx 46.389,
+\end{equation}
+lying strictly between \(46.38\) and \(46.40\). Because both wavelengths scale as \(\ell_E^{3/2}\), this ratio is completely independent of \(\ell_E\).
+
+A quantum transition frequency \(\nu=(E_i-E_j)/h\) is an eigenvalue difference of a fixed Hamiltonian: temperature parameterizes the ensemble occupation over that spectrum without shifting the eigenvalues themselves. Likewise, a stationary orbital fixes the electron's motion while the nucleus carries the atom's thermal velocity, so the relative velocity difference is not a temperature-scaling quantity computed by a stationary orbital. Yet the peak of blackbody radiation scales directly with temperature---at \(300\,\mathrm{K}\) (\(k_B T\approx 0.02585\,\mathrm{eV}\)), the laboratory wavelength peak sits at \(9.659\,\mu\mathrm{m}\) (\(0.1284\,\mathrm{eV}\approx 4.965\,k_B T\))~\cite{codata2018}.
+
+That temperature scaling arises from the thermal occupation of fixed frequencies on a harmonic ladder. Writing the dimensionless spacing \(x=\varepsilon/(k_B T)=h\nu/(k_B T)>0\), the geometric series gives the mean number of quanta above the ground state,
+\begin{equation}
+\label{eq:bose}
+\langle n\rangle=\frac{1}{\mathrm{e}^{x}-1},
+\end{equation}
+and mean excitation energy \(\varepsilon\langle n\rangle\). As \(x\to 0\) this recovers classical equipartition \(k_B T\); once \(x\ge 1\), \(\langle n\rangle<2\mathrm{e}^{-x}\), suppressing stiff oscillators whose spacing exceeds \(k_B T\). In a large three-dimensional enclosure, the geometric mode density in \(d\nu\) grows as \(\nu^{2}\,d\nu\) (an input of cavity geometry, alongside \(h\), \(k_B\), and \(c\)). The energy density per unit frequency is then proportional to \(x^{3}/(\mathrm{e}^{x}-1)\), which attains a unique positive maximum at the root of \((3-x)\mathrm{e}^{x}=3\) (\(x_\nu\approx 2.8214\in(5/2,3)\)), so the peak frequency scales linearly with \(T\). Expressed per unit wavelength via \(\nu=c/\lambda\), the Jacobian \(c/\lambda^{2}\) gives the shape \(x^{5}/(\mathrm{e}^{x}-1)\) with \(x=hc/(\lambda k_B T)\), whose unique maximum solves \((5-x)\mathrm{e}^{x}=5\) (\(x_\lambda\approx 4.9651\in(9/2,5)\)). This fixes Wien's displacement law \(\lambda_{\mathrm{peak}}T=\text{const}\) and matches the laboratory value \(4.965\,k_B T\). By contrast, Rayleigh--Jeans equipartition (\(\propto T\nu^{2}\)) increases without bound and admits no maximum.
+
+Integrating the frequency density gives
+\[
+\int_{0}^{\infty}\frac{x^{3}}{\mathrm{e}^{x}-1}\,dx=\frac{\pi^{4}}{15},
+\]
+so the integrated cavity energy density scales as \(T^{4}\) (Stefan--Boltzmann's law, with polarization and flux conversion factors remaining external inputs), whereas a single classical root radiates proportionally to \(T\). In an atomic collision, the approaching partner first meets the outermost electron along the line of centres, delivering a longitudinal radial impulse \(p\) that deposits kinetic energy \(p^{2}/(2m_e)\) independently of \(K\) and excites radial vibration at the root's fixed frequency~\eqref{eq:omega} with amplitude \(|p|/\sqrt{m_e K k e^{2}/\ell_E^{3}}\). Because distinct configurations have distinct curvatures \(K\), the excited longitudinal frequencies carry positive variance rather than a single value. Under equipartition the power ratio of two roots \(\nu_1<\nu_2\) is \((\nu_2/\nu_1)^{2}\), independent of \(T\); under the geometric weight~\eqref{eq:bose}, the radiated weight scales as \(\nu^{3}/(\mathrm{e}^{a\nu/T}-1)\) (\(a=h/k_B\)), so both the higher-to-lower ratio and the weighted mean frequency (which stays strictly between \(\nu_1\) and \(\nu_2\)) increase strictly with \(T\) without retuning either root. For the full normalized frequency density of the enclosure, the mean dimensionless frequency is \(\langle x\rangle=24\zeta(5)/(\pi^{4}/15)\approx 3.8322\in(3,4)\), strictly above the mode \(x_\nu\in(5/2,3)\), so the mean frequency shifts linearly upward with \(T\) over roots whose own frequencies remain fixed.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+In double spacetime theory, the electromagnetic channel is governed by the hyperbolic constitutive law \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\) with \(\ell_E=\hbar/(m_e c)\) and the signed time factor \(\Omega_E=\cos\beta_E\). The resulting pair potential \(V_E(r)=\frac{k q_1 q_2}{4\ell_E}(1-\cos^{4}\beta_E(r))\) is bounded and smooth everywhere, and its radial force \(F_E(r)=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) reverses sign smoothly across every time-reversal barrier \(r_{E,n}^{\mathrm{null}}\) when proper time turns negative (\(\Omega_E<0\)). No centrifugal term and no circular quantization condition \(pr=n\hbar\) are introduced.
+
+The principal results established here are:
+\begin{enumerate}
+  \item \textbf{Finite spherical grooves and stable radial curvature balance.} For one electron and one proton, every time-reversal barrier \(r_{E,n}^{\mathrm{null}}\) is a smooth quartic spherical groove of finite depth \(-\frac{\alpha}{4}m_e c^{2}\), with the outermost barrier at \(r_{E,0}^{\mathrm{null}}\approx 0.5458\,\ell_E\approx 210.8\,\mathrm{fm}\approx a_0/251.1\). At laboratory atomic radii in the outer positive-time well, balancing the outward Bohm curvature force \(+\hbar^{2}/(m_e a r^{2})\) of \(\mathrm{e}^{-r/a}\) against the signed Coulomb attraction yields \(a(r)=a_0/\kappa(\beta_E(r))>a_0\) (\(a(a_0)\approx 1.0296\,a_0\)), and \(d\kappa/dr>0\) makes every such balance radially restoring.
+  \item \textbf{Outer-well multi-electron equilibria and dual-spinor capacities.} Because \(\kappa(\beta_E(r))\) rises monotonically from \(0\) to \(1\) across the outer positive-time well, the diameter (\(Z\ge 1\)), tetrahedron (\(Z\ge 1\)), octahedron (\(Z\ge 2\)), cube (\(Z\ge 3\)), icosahedron (\(Z\ge 5\)), and dodecahedron (\(Z\ge 8\)) all close at restoring radial equilibria directly inside the outer well with finite binding energy, whereas all-reversed-layer radial roots are unstable. The principal shell capacities \(2,8,18,32\) are the angular-mode seat counts \(2n^{2}\) of an \(\mathrm{SU}(2)\) dual spinor and its unique orthogonal spin-reversed partner on degrees \(l=0,1,2,3\) (responses \(l(l+1)=0,2,6,12\)), and Pauli exclusion rests on this dual-spinor orthogonality reinforced at femtometer overlap by the bounded negative-time repulsive core of the mass channel.
+  \item \textbf{Full 3D-stable outer-well covalent square and chemical bond angles.} For two protons and two electrons, the equilibrium condition \(g(R)=g(r_{ee})=g(r_{ep})\) yields exactly three outer-well stationary points: two non-square saddles and one covalent square (\(a_{\mathrm{sq}}\approx 1.2080\,\ell_E\approx 466.5\,\mathrm{fm}\), \(R_{\mathrm{sq}}\approx 1.7084\,\ell_E\)) that is a full three-dimensional local minimum with laboratory signs and strictly lower energy (\(V_{\mathrm{sq}}\approx -0.51654\,k e^{2}/\ell_E\)) than two separated one-electron grooves. Charge-\(2\) nuclei admit no square equilibrium and only an outer-well saddle, keeping helium as the one-center shell of two. Inside the monotone outer envelope \(r>r_1^{*}\approx 3.910\,\ell_E\approx 1.51\,\mathrm{pm}\), symmetric shared pairs yield exact zero-tangent bond angles \(180^{\circ}\to 120^{\circ}\to 109.47^{\circ}\), and closer non-shared pairs narrow the remaining bonds proportionally to their count.
+  \item \textbf{Metallic saddles, Earnshaw-breaking ionic cages, and crystal stability.} Fractional-content nearest-neighbor bonds (\(\nu=2/z\) for \(z=8,12\)) admit only positive-energy saddles in the outer well. The exact three-direction divergence \(k q_0 Q e^{2}\,S(r)\) with \(S(r)=\frac{1}{r^{2}}\frac{d\kappa}{dr}\) breaks Earnshaw's theorem: in the outer well (\(d\kappa/dr>0\)) a symmetric positive-ion cage shallowly restores an electron with \(\ell_E/a\)-suppressed stiffness and pushes a like ion off center, inverting sign inside the inner negative-time trough (\(r_{E,0}^{\mathrm{eq}}<r<r_{\mathrm{trough}}\approx 0.1371\,\ell_E\)). In two-shell ionic crystals (rock salt, cesium chloride, zincblende, and both sites of fluorite), \(N_2 Q_2 k_1^{2}<N_1 Q_1 k_2^{2}\) holds and the nearest two shells restore the central ion in every direction at all crystal lattice spacings, while lattice trace integrality excludes fivefold axes.
+  \item \textbf{Boundary vibrations and thermal radiation.} Small radial vibrations across restoring multi-body boundaries obey \(\omega^{2}=K k e^{2}/(m\ell_E^{3})\); on the covalent square the scale-independent wavelength ratio \(\lambda_{\mathrm{diag}}/\lambda_e\) lies strictly in \((46.38,46.40)\). Populating fixed boundary frequencies via \(1/(\mathrm{e}^{x}-1)\) on a \(\nu^{2}\) enclosure mode density reproduces Wien's peak in \((9/2,5)\,k_B T\), Stefan--Boltzmann's \(T^{4}\) law, and upward thermal shifting of the mean frequency over unretuned roots.
+\end{enumerate}
+
+The boundary ledger remains explicit: the fine-structure constant \(\alpha\), the electron reduced Compton wavelength \(\ell_E=\hbar/(m_e c)\), the gravitational constant \(G\), the particle masses \(m_e,m_p\), the femtometer nuclear sign-reversal scale \(r_{\mathrm{nuc},0}^{\mathrm{null}}\), the thermal constants \(h,k_B,c\), and the enclosure mode growth \(\propto\nu^{2}\) enter as observational or geometric inputs rather than deductions from the static scalar angle \(\beta_E\). Likewise, dynamical radiative transitions, cohesive energies, electrical conductivity, and the relativistic spin--statistics theorem lie outside the static scalar channel alone.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{bohr1913}
+N.~Bohr,
+``On the constitution of atoms and molecules,''
+\textit{Philos.\ Mag.} \textbf{26}, 1--25 (1913).
+\url{https://doi.org/10.1080/14786441308634955}.
+
+\bibitem{compton1923}
+A.~H.~Compton,
+``A quantum theory of the scattering of X-rays by light elements,''
+\textit{Phys.\ Rev.} \textbf{21}, 483--502 (1923).
+\url{https://doi.org/10.1103/PhysRev.21.483}.
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A Suggested Interpretation of the Quantum Theory in Terms of ``Hidden'' Variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\bibitem{wiringa1995}
+R.~B.~Wiringa, V.~G.~J.~Stoks, and R.~Schiavilla,
+``Accurate nucleon-nucleon potential with charge-independence breaking,''
+\textit{Phys.\ Rev.\ C} \textbf{51}, 38--51 (1995).
+\url{https://doi.org/10.1103/PhysRevC.51.38}.
+
+\end{thebibliography}
+
+\end{document}

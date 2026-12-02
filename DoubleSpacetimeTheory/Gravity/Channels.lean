@@ -1114,4 +1114,110 @@ lemma releaseFactor_abs_bound {β : ℝ} (hβ : 0 < β) :
       ≤ (3 * √3 / 8) / (√2 * sinh (√2 * β)) := div_le_div_of_nonneg_right hnum_le hden.le
     _ = (3 * √3) / (8 * √2 * sinh (√2 * β)) := by ring
 
+/-! ### Companion electron-shell paper theorems (`papers/dst-electron-shell.tex`) -/
+
+/-- Radial stability of the Bohm curvature balance in the outer positive-time well:
+at any outer-well radius `r_* > r_0^null` where `a₀ / a = κ(β(r_*))`, the net radial
+force `F_net(r) = (k_e2 / r²) * (a₀ / a - κ(β(r)))` has strictly negative radial
+derivative `F_net'(r_*) = -(k_e2 / r_*²) * dκ/dr(r_*) < 0`, so the balance is
+radially restoring. -/
+theorem bohr_curvature_balance_restoring {k_e2 ℓ a₀ a r_star : ℝ}
+    (hke2 : 0 < k_e2) (hℓ : 0 < ℓ) (hr : channelNullRadius ℓ 0 < r_star)
+    (hbal : a₀ / a = releaseFactor (channelBeta ℓ r_star)) :
+    HasDerivAt (fun r => (k_e2 / r ^ 2) * (a₀ / a - releaseFactor (channelBeta ℓ r)))
+      (-(k_e2 / r_star ^ 2) * deriv (fun t => releaseFactor (channelBeta ℓ t)) r_star) r_star ∧
+    -(k_e2 / r_star ^ 2) * deriv (fun t => releaseFactor (channelBeta ℓ t)) r_star < 0 := by
+  have hr_pos : 0 < r_star := lt_trans (channelNullRadius_pos hℓ 0) hr
+  have ⟨hκ_deriv, hκ_pos⟩ := deriv_channelKappa_pos_outer hℓ hr
+  have hdκ_pos : 0 < deriv (fun t => releaseFactor (channelBeta ℓ t)) r_star := by
+    rw [hκ_deriv.deriv]; exact hκ_pos
+  have hsq : HasDerivAt (fun t : ℝ => t ^ 2) (2 * r_star) r_star :=
+    ((hasDerivAt_id r_star).pow 2).congr_deriv (by simp [mul_comm])
+  have hinv : HasDerivAt (fun t : ℝ => k_e2 / t ^ 2) (-(2 * k_e2 * r_star) / r_star ^ 4) r_star :=
+    ((hasDerivAt_const r_star k_e2).div hsq (pow_ne_zero 2 hr_pos.ne')).congr_deriv (by ring)
+  have hdiff : HasDerivAt (fun t => a₀ / a - releaseFactor (channelBeta ℓ t))
+      (-deriv (fun t => releaseFactor (channelBeta ℓ t)) r_star) r_star := by
+    have h1 := (hasDerivAt_const r_star (a₀ / a)).sub hκ_deriv
+    rw [hκ_deriv.deriv]
+    convert h1 using 1
+    ring
+  have hprod := hinv.mul hdiff
+  have hderiv : HasDerivAt (fun r => (k_e2 / r ^ 2) * (a₀ / a - releaseFactor (channelBeta ℓ r)))
+      (-(k_e2 / r_star ^ 2) * deriv (fun t => releaseFactor (channelBeta ℓ t)) r_star) r_star := by
+    refine hprod.congr_deriv ?_
+    rw [hbal, sub_self, mul_zero, zero_add]
+    ring
+  refine ⟨hderiv, ?_⟩
+  have hfrac : 0 < k_e2 / r_star ^ 2 := div_pos hke2 (sq_pos_of_pos hr_pos)
+  nlinarith
+
+/-- Exact 3D spherical divergence identity for a central signed-cosine force:
+`dF/dr + 2 F / r = (k_pair / r²) * dκ/dr`, which breaks Earnshaw's theorem
+with sign fixed strictly by `k_pair * dκ/dr`. -/
+theorem channelForce_divergence_identity (k_pair : ℝ) {ℓ r : ℝ} (hℓ : 0 < ℓ) (hr : 0 < r) :
+    HasDerivAt (channelForce k_pair ℓ)
+      ((k_pair / r ^ 2) * deriv (fun t => releaseFactor (channelBeta ℓ t)) r -
+        2 * channelForce k_pair ℓ r / r) r := by
+  have hβ_pos : 0 < channelBeta ℓ r := channelBeta_pos_of_pos hℓ hr
+  have hκ0 : HasDerivAt (fun t => releaseFactor (channelBeta ℓ t)) _ r :=
+    (hasDerivAt_releaseFactor hβ_pos).comp r (hasDerivAt_channelBeta hℓ hr)
+  set dκ : ℝ := deriv (fun t => releaseFactor (channelBeta ℓ t)) r
+  have hκ : HasDerivAt (fun t => releaseFactor (channelBeta ℓ t)) dκ r := by
+    change HasDerivAt (fun t => releaseFactor (channelBeta ℓ t))
+      (deriv (fun t => releaseFactor (channelBeta ℓ t)) r) r
+    rw [hκ0.deriv]
+    exact hκ0
+  have hsq : HasDerivAt (fun t : ℝ => t ^ 2) (2 * r) r :=
+    ((hasDerivAt_id r).pow 2).congr_deriv (by simp [mul_comm])
+  have hinv : HasDerivAt (fun t : ℝ => k_pair / t ^ 2) (-(2 * k_pair * r) / r ^ 4) r :=
+    ((hasDerivAt_const r k_pair).div hsq (pow_ne_zero 2 hr.ne')).congr_deriv (by ring)
+  refine (hκ.mul hinv).congr_deriv ?_
+  unfold channelForce
+  field_simp [hr.ne']
+  ring
+
+/-- Water-molecule geometric dominance identities: for two equal rays with bonding
+electron radius `r_e` and proton radius `r_p > r_e` at angle cosine `c < 1`,
+`d_ep² > d_ee²` and `r_e / d_ee² > r_p / d_ep²`, ensuring `r_e g(d_ee) > r_p g(d_ep)`
+wherever `d ↦ κ(β(d)) / d` is decreasing on `[d_ee, d_ep]`. -/
+theorem water_geometric_dominance {r_e r_p c : ℝ}
+    (hre : 0 < r_e) (hrp : r_e < r_p) (hc : c < 1) :
+    let d_ee_sq := 2 * r_e ^ 2 * (1 - c)
+    let d_ep_sq := r_e ^ 2 + r_p ^ 2 - 2 * r_e * r_p * c
+    0 < d_ee_sq ∧ d_ee_sq < d_ep_sq ∧ r_p / d_ep_sq < r_e / d_ee_sq := by
+  dsimp only
+  have h1c : 0 < 1 - c := by linarith
+  have hdee : 0 < 2 * r_e ^ 2 * (1 - c) := by positivity
+  have hdiff_d : r_e ^ 2 + r_p ^ 2 - 2 * r_e * r_p * c - 2 * r_e ^ 2 * (1 - c) =
+      (r_p - r_e) * (r_p + r_e - 2 * r_e * c) := by ring
+  have hfac2 : 0 < r_p + r_e - 2 * r_e * c := by nlinarith
+  have hlt_d : 2 * r_e ^ 2 * (1 - c) < r_e ^ 2 + r_p ^ 2 - 2 * r_e * r_p * c := by
+    have : 0 < (r_p - r_e) * (r_p + r_e - 2 * r_e * c) := mul_pos (by linarith) hfac2
+    linarith
+  have hdep : 0 < r_e ^ 2 + r_p ^ 2 - 2 * r_e * r_p * c := lt_trans hdee hlt_d
+  have hcross : r_e * (r_e ^ 2 + r_p ^ 2 - 2 * r_e * r_p * c) -
+      r_p * (2 * r_e ^ 2 * (1 - c)) = r_e * (r_p - r_e) ^ 2 := by ring
+  have hcross_pos : 0 < r_e * (r_p - r_e) ^ 2 := mul_pos hre (sq_pos_of_pos (by linarith))
+  refine ⟨hdee, hlt_d, ?_⟩
+  rw [div_lt_div_iff₀ hdep hdee]
+  linarith
+
+/-- Two-shell ionic crystal geometric restoration criteria `N₂ Q₂ k₁² < N₁ Q₁ k₂²`
+for rock salt, cesium chloride, zincblende, and both cation and anion sites of
+fluorite with their ordinary ionic charges. -/
+theorem two_shell_ionic_crystal_bounds :
+    (12 * 1 * 1 ^ 2 < 6 * 1 * 2 ^ 2) ∧
+    (6 * 1 * 3 ^ 2 < 8 * 1 * 4 ^ 2) ∧
+    (12 * 1 * 3 ^ 2 < 4 * 1 * 8 ^ 2) ∧
+    (12 * 2 * 3 ^ 2 < 8 * 1 * 8 ^ 2) ∧
+    (6 * 1 * 3 ^ 2 < 4 * 2 * 4 ^ 2) := by
+  norm_num
+
+/-- Non-existence of a covalent square equilibrium for two charge-`2` nuclei and
+two electrons (`Z = 2, ν = 2`): on the square `R = r_ee`, `g(r_ep) = 2 g(R)` and
+`g(R) = 2 g(r_ep)` force `g(R) = 0`, contradicting `κ(β(R)) ≠ 0`. -/
+theorem helium_square_no_equilibrium {gR gep : ℝ}
+    (hFz : gep = 2 * gR) (hFrho : gR = 2 * gep) : gR = 0 := by
+  linarith
+
 end DoubleSpacetimeTheory
