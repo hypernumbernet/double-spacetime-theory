@@ -1,0 +1,1143 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=25mm}
+
+\title{双四元数二重時空における量子重力：\\
+双対スピノル運動学、符号付き時間、および地平なき多層重力}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+一般相対性理論は重力を単一の時空連続体の曲率として記述するが、量子力学との統合はなお未解決である。特異点、事象の地平線、連続体仮説、および時空幾何の微視的起源がその障壁となっている。本稿は、姉妹論文~\cite{dst-main}で導入された二重時空理論（DST）の量子セクターおよび強場量子重力領域を展開する。ここでは時空は自律した共有多様体ではなく、符号 \((-,+,+,+)\) を持つ十六実次元の双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部ですべての質量粒子が内在的に運ぶミンコフスキー枠の対である。通常セクターは双曲的かつ非コンパクトであり、双対セクターは楕円的・コンパクトであって擬スカラー写像 \(X\mapsto Xi\) により時間反転している。相互作用は、静止場ベルソルの\emph{符号付き}共役ノルム \(\Omega=\cos\beta\) を通じて、巻き戻されたスカラー場の角 \(\beta(\mathbf{x})\in[0,\infty)\) と双曲構成則 \(\sinh^{2}(\beta/\sqrt{2})=U=\ell/r\) によって支配される。すべての時間反転障壁 \(\beta=(n+\tfrac12)\pi\) を越えると \(\Omega\) は負となり――固有時が後ろ向きに流れ（\(d\tau/dt<0\)）――枝不変な普遍的放出法則 \(a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega=-\partial_{i}\Phi_{\mathrm{eff}}\) が発散なしに引力を斥力へ滑らかに反転させる。コンパクトな双対角のみを \(\beta,\theta\in(2\pi/N)\mathbb{Z}\)（\(N>4\)）へ離散化するとヌル点 \(\cos\beta=0\) がことごとく除外され、至るところで \(|\Omega|\ge\sin\delta_{N}>0\) および座標光速 \(|d\mathbf{x}/dt|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) が保たれて、超コンパクト質量は地平線も特異点も持たない多層ねじれ星となる。
+
+量子状態はこのコンパクトな双対セクターに本来的に居住する。双対生成子 \(\{I,J,K\}\) は \(\mathbb{C}^{2}\) 上に \(-i\sigma_{a}\) として作用し、双対ローターは厳密にユニタリ群 \(\mathrm{SU}(2)\) に一致する。双対ローターは実指標 \(2\cos(\theta/2)\)、複素対角振幅、相対整列跡、および普遍的 \(4\pi\) スピノル干渉 \(\|u+R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})u\|^{2}=4\cos^{2}(\theta/4)\|u\|^{2}\) を運ぶ。単位双対スピノルはブロッホ球 \(S^{2}\) 上の一点であり、双対ローターはそのスピンベクトルを全角 \(\theta\) だけ回転させ、任意の二単位スピン軸に対するロバートソン--シュレーディンガー関係は厳密な等号となる。単一の双対スピノルから通常のミンコフスキー図が受け取る像は、\(Q(m(u))=0\) を満たす未来光円錐フィルター \(m(u)=(\|u\|^{2},\mathbf{r}(u))\) に限られ、\(\mathrm{U}(1)\) 位相不変であり、重ね合わせに対して非加法的であって厳密な平行四辺形則に従う。\(\mathrm{Cl}(3,1)\) の一次生成子 \(\gamma^{\mu}\) はミンコフスキー二次形式を運動量空間ディラック方程式 \(\gamma(p)\Psi=im\Psi\) へ因数分解し、その質量殻解は双対スピノルから組み立てられる。とりわけ静止対 \((u,iu)\) では空間鏡像となる二つのカイラル像が合成されて純時間的確率流 \((2\|u\|^{2},0,0,0)\) を生む。\(\mathrm{SL}(2,\mathbb{C})\) の全ローターは \(M=V(\alpha)U(\beta)\) と一意に極分解され、双対セクターが静止運動量を固定するリトル群、通常セクターが運動量の担い手となり、直交ブーストの合成がトーマス--ウィグナー双対回転を生む。ヴィントナーの跡障害により正準交換関係 \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\) は有限次元 \(\mathbb{C}^{2}\) には収まらず通常図上の微分可能な場に作用する（一方、離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) はユニタリ有限フーリエ変換、厳密なワイル交換関係、および離散不確定性 \(AB\ge N\) を運ぶ）。時空ディラック方程式は符号付き重力因子 \(\Omega=\cos\beta\) とは明確に区別される保存非負ボルン密度 \(\rho=\Psi^{\dagger}\Psi\) を備える。最小電磁結合はゲージ共変であり、磁場を磁気回転比 \(g=2\) で双対生成子へ（スピン歳差を双対回転として駆動）、電場を通常ブースト生成子へ結合させ、双対写像 \(\omega=i\gamma^{5}\) と四元数荷電共役 \(\Psi^{c}\) の合成によって反粒子 \(\omega\Psi^{c}\) を代数内部で生成する。二つの双対スピノルは \(\mathbb{C}^{2}\otimes\mathbb{C}^{2}\cong M_{2}(\mathbb{C})\) の結合状態を形成し、局所ローターは \(\det\Psi\) とコンカレンス上界 \(4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}\) を保存する。共通ローター不変な一意の一重項 \(\varepsilon\) は各スピノルをスピン反転対 \(Ju\) と対にし、交換はスピン \(0\) 一重項とスピン \(1\) 三重項へ空間を分割して同一射線の一重項占有を禁じ、一重項相関 \(E(\hat{\mathbf{a}},\hat{\mathbf{b}})=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}\) は無信号性を保ちながらベル--CHSH 値 \(2\sqrt{2}>2\) に到達する。
+
+代数はすべての力学を固定するわけではない。電磁チャンネルでは時間反転障壁は外向きのボーア梯子 \(n^{2}a_{0}\) ではなく \(\mathrm{e}^{-\sqrt{2}\pi n}\) で内向きに縮小する有界な四次球面溝を作り、外側井戸の原子半径では動径ボーム曲率力が符号付きクーロン引力と復元的な減衰長 \(a(a_{0})\approx 1.0296\,a_{0}\) で釣り合い、主殻収容数 \(2n^{2}\) は方向モード上の双対スピノル席を数える。異符号運動項を持つ候補粒子ローター作用は位相遅れ \(\delta=\phi-\theta\) を自由にし共通角を三次関数的に加速させ不定符号のヤコビ積分を持つため、コンプトン振動子もヒッグス型の質量導出も与えない。要素的離散双対ステップ \(\Delta\theta=2\pi/N\) は計算固有状態に横断作用してボルン反転誤差 \(\sin^{2}(\pi/N)\) を生み、互いに直交する二横断ステップは非可換でありながら整列二ステップの厳密に半分の共通誤差を与える。外部光子球 \(r_{\mathrm{ph}}\approx 1.083\,r_{s}\)、影半径 \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\)、捕獲光線の有限時間帰還、弱場での一般相対性理論一致と強場での内部時計符号反転、および銀河回転遷移 \(1.31<\coth 1<1.32\) を含む具体的予言を、観測入力と枠組み境界の明示的台帳とともに記録する。
+\end{abstract}
+
+\section{はじめに：量子重力への代数的アプローチ}
+\label{sec:intro}
+
+一般相対性理論と量子力学の統合は、理論物理学において最も深い未解決問題の一つであり続けている。数十年にわたる研究にもかかわらず、両理論の経験的成功を同時に再現しつつ概念的不整合を解消する合意枠組みはいまだ確立されていない。ループ量子重力はスピンネットワークによって幾何を離散化するが背景多様体と曲率拘束を基本に残す~\cite{rovelli2004,ashtekar-lewandowski2004}。弦理論は十次元あるいは十一次元と時空超対称性を導入し広大な真空ランドスケープを抱える~\cite{polchinski1998,green-schwarz-witten1987}。漸近的安全性~\cite{niedermaier-reuter2006}や因果的力学的単体分割~\cite{ambjorn-jurkiewicz-loll2005}も連続体極限と時空自体の微視的起源という課題に直面している。従来のほぼすべての試みは、物質から独立した滑らかな自律多様体が存在しその曲率が重力を生むという共通の前提――\emph{時空連続体仮説}――を共有している。
+
+この前提は巨視的スケールでは驚異的な成功を収める一方、量子レベルではブラックホール特異点、一方向の事象の地平線と情報パラドックス~\cite{hawking1975,ampss2013}、曲がった背景上の紫外発散、真空エネルギーの大惨事~\cite{weinberg1989}、そして物質がなぜ自律連続体を曲げるのか、なぜ慣性質量と重力質量が一致するのかという微視的機構の欠如といった深刻な困難を引き起こす。
+
+本稿は、二重時空理論（DST）~\cite{dst-main}の量子セクターおよび量子重力領域を展開する。DST は先験的に曲がった多様体を量子化するのではなく、時空の自由度を物質の内部に配置する。すべての質量粒子は、符号 \((-,+,+,+)\) を持つ十六実次元の双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部にミンコフスキー枠の対を内在的に運ぶ：
+\begin{itemize}
+  \item \textbf{通常時空}：双曲的かつ非コンパクトであり、巨視的記帳の舞台として平坦なユークリッド空間を用いる。
+  \item \textbf{双対時空}：楕円的かつコンパクトであり、擬スカラーの右乗算 \(X\mapsto Xi\) のもとで厳密なミンコフスキー間隔を保ちつつ通常枠に対して時間反転している。
+\end{itemize}
+粒子間の関係的隔たりは、曲がった連続体舞台を仮定することなく、単一のヌル生成子 \(e_{4}\)（\(e_{4}^{2}=0\)）を添加した 32 次元の射影幾何代数 \(G(3,1,1)\) 内のユニモジュラ・モーターによって代数的に運ばれる~\cite{dst-main}。
+
+この代数の内部で、明確に分離された二つの構造が物理を支配する：
+\begin{enumerate}
+  \item \textbf{符号付き時間因子 \(\Omega=\cos\beta\) による重力および相互作用チャンネル。} 周囲の源は、空虚において \(\beta=0\)（境界値としてのマッハの原理）となる通常枠と双対枠の巻き戻されたスカラー角度差 \(\beta(\mathbf{x})\in[0,\infty)\) を定める。基本となる場の読みは、絶対値を取らない静止場ベルソルの\emph{符号付き}クリフォード逆転ノルム \(\Omega=\cos\beta\) である。これは符号付き静止時計 \(d\tau=\Omega\,dt=\cos\beta\,dt\) を定めると同時に通常セクターの四元運動量へ作用し、二次質量殻 \(H^{2}=\Omega^{2}(\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4})\) と二つの慣性エネルギー枝 \(H_{\sigma_{E}}=\sigma_{E}\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\)（\(\sigma_{E}=\pm 1\)）を与える。両枝は同一の枝不変な普遍的放出法則 \(a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega=-\partial_{i}\Phi_{\mathrm{eff}}\)（有界有効ポテンシャル \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\)）に従い、慣性質量 \(m\) は恒等的に相殺される。双曲構成則 \(\sinh^{2}(\beta/\sqrt{2})=U=-\Phi_{N}/c^{2}\) のもとでは、ニュートン極限の一致のみが一意の尺度因子 \(1/\sqrt{2}\) を固定し、ものさしを曲げたり第二の調整定数を加えたりすることなく \(\Omega=1-U+\frac12 U^{2}+O(U^{3})\)、\(\gamma=1\)、\(\beta_{\mathrm{PPN}}=1\)、光屈曲 \(4GM/(c^{2}b)\)、シャピロ遅延、および厳密なアインシュタイン近日点移動を自動的に与える。強場へ接続すると \(\beta\) は有限半径 \(r_{n}^{\mathrm{null}}\)（\(r_{0}^{\mathrm{null}}\approx 0.273\,r_{s}\)）で時間反転障壁 \(\beta=(n+\frac12)\pi\) を横切り、\(\Omega=\cos\beta<0\) になると固有時が後ろ向きに流れて \(\Omega^{3}<0\) が内向き引力を外向き斥力へ反転させる。通常ラピディティ \(\phi\in\mathbb{R}\) を連続に保ったままコンパクトな双対角のみを \(\beta,\theta\in(2\pi/N)\mathbb{Z}\)（\(N>4\)）へ離散化すると、あらゆるヌル点 \(\cos\beta=0\) が除外されて至るところ \(|\Omega|\ge\sin\delta_{N}>0\) と座標光速 \(|d\mathbf{x}/dt|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) が保たれ、\(\beta(0)>\pi/2\) の超コンパクト質量は地平線も特異点も持たない多層ねじれ星となる~\cite{dst-main}。
+  \item \textbf{コンパクト \(\mathrm{SU}(2)\) 双対セクター上の量子状態。} 双対生成子 \(\{I,J,K\}\) は \(\mathbb{C}^{2}\) 上に \(-i\sigma_{a}\) として作用し、双対ローターは厳密に \(\mathrm{SU}(2)\) の行列群をなす（第\ref{sec:quantumstates}節）。単位双対スピノルはブロッホ球 \(S^{2}\) 上の一点であり、双対ローターはそのスピンベクトルを全角だけ回し、普遍的 \(4\pi\) 干渉強度は \(4\cos^{2}(\theta/4)\|u\|^{2}\) であり、任意の二スピン軸に対するロバートソン--シュレーディンガー関係は厳密な等号となる。単一の双対スピノルは未来光円錐フィルター \(m(u)=(\|u\|^{2},\mathbf{r}(u))\) を通してのみ通常ミンコフスキー図へ現れる（第\ref{sec:lightfilter}節）。\(\mathrm{Cl}(3,1)\) の一次生成子 \(\gamma^{\mu}\) はミンコフスキー二次形式を運動量空間ディラック方程式 \(\gamma(p)\Psi=im\Psi\) へ因数分解する（第\ref{sec:dirac}節）。そこでは双対セクターが静止運動量を固定するリトル群、通常セクターが運動量の担い手となり、カイラル対形成が空間鏡像をなす二つのヌル像を時間的な静止確率流 \((2\|u\|^{2},0,0,0)\) へ持ち上げる。時空上では保存ディラック流が符号付き重力因子 \(\Omega=\cos\beta\) とは明確に区別される非負のボルン密度 \(\rho=\Psi^{\dagger}\Psi\) を運ぶ。最小電磁結合はゲージ共変であって磁場を磁気回転比 \(g=2\) で双対生成子に結合し、双対写像 \(\omega=i\gamma^{5}\) と四元数荷電共役 \(\Psi^{c}\) の合成が反粒子 \(\omega\Psi^{c}\) を代数内部で生成する。二粒子系では同一の四元数構造が共通ローター不変な一意の一重項 \(\varepsilon\) を組み上げ、同一双対スピノル射線のパウリ排他、局所ローターおよび測定軸選択に対する無信号性、ならびにベル--CHSH 値 \(2\sqrt{2}>2\) を導く（第\ref{sec:entanglement}節）。
+\end{enumerate}
+
+本稿の構成は以下のとおりである。第\ref{sec:spinor}節は \(\mathrm{Cl}(3,1)\) と \(G(3,1,1)\) の平方 \(+1\) 射影子を構成する。第\ref{sec:quantumstates}節は \(\mathrm{SU}(2)\) 双対スピノル運動学、ヴィントナーの有限次元障害、離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) の調和解析、および未来光円錐フィルターを展開する。第\ref{sec:dirac}節はクリフォード平方からディラック方程式、全ローター共変性、リトル群、トーマス--ウィグナー回転、ゴードン恒等式、時空ボルン密度、電磁結合、および内在的反粒子を導く。第\ref{sec:entanglement}節は二スピノルのもつれ、交換、無信号性、および CHSH 境界を扱う。第\ref{sec:orbit}節は自由電子を符号付き静電チャンネルの束縛電子殻と有限球面溝~\cite{dst-electron-shell}へ接続する。第\ref{sec:mass}節と第\ref{sec:dynamics}節は枠角剛性、候補粒子ローター作用、パウリ--ディラックのスピン架橋、および重力質量殻を解析する。第\ref{sec:susy}節は内在的バイベクトル双対性と宇宙定数境界を検討する。第\ref{sec:predictions}節は離散スピノルステップ、地平なき多層ねじれ星、内部時計、合体影、および銀河回転曲線にわたる具体的予言を提示する。第\ref{sec:comparison}節は他の量子重力プログラムと DST を比較し、第\ref{sec:experiments}節は実験的検証可能性と電磁境界を論じ、第\ref{sec:status}節は代数的全体像と要約台帳をまとめ、第\ref{sec:conclusions}節で結論を述べる。
+
+\(\mathrm{Cl}(3,1)\) のみから量子重力の全体が完全に導出されると主張するものではない。本稿全体を通じて、すべての代数的定理、構成則からの帰結、観測入力、および開いた力学的境界を明示的に区別する。
+
+\section{双四元数スピノルと平方 \texorpdfstring{\(+1\)}{+1} 射影子}
+\label{sec:spinor}
+
+双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\) は、互いに可換な二組のハミルトン四元数――一次生成子 \(i,j,k\)（\(i^{2}=j^{2}=k^{2}=-1\)、\(ij=k\)）と二次生成子 \(I,J,K\)（\(I^{2}=J^{2}=K^{2}=-1\)、\(IJ=K\)）――によって生成される。これは一次（ベクトル）基底~\cite{dst-main,lounesto2001,doran-lasenby2003}
+\begin{equation}
+\label{eq:cl31-basis}
+e_{0}=j,
+\qquad
+e_{1}=kI,
+\qquad
+e_{2}=kJ,
+\qquad
+e_{3}=kK
+\end{equation}
+を通じて、符号 \((-,+,+,+)\) のミンコフスキー時空のクリフォード代数 \(\mathrm{Cl}(3,1)\) と標準的に同型であり、\(e_{0}^{2}=-1\)、\(e_{1}^{2}=e_{2}^{2}=e_{3}^{2}=+1\)、\(\{e_{\mu},e_{\nu}\}=0\)（\(\mu\neq\nu\)）を満たす。六つの二次バイベクトルは三つの双曲ブースト生成子と三つの楕円双対回転生成子へ分割される：
+\begin{equation}
+\label{eq:bivectors}
+B_{1}^{+}=e_{0}e_{1}=iI,\quad
+B_{2}^{+}=e_{0}e_{2}=iJ,\quad
+B_{3}^{+}=e_{0}e_{3}=iK
+\qquad\bigl((B_{a}^{+})^{2}=+1\bigr),
+\end{equation}
+\begin{equation}
+\label{eq:dual-bivectors}
+B_{1}^{-}=e_{3}e_{2}=I,\quad
+B_{2}^{-}=e_{1}e_{3}=J,\quad
+B_{3}^{-}=e_{2}e_{1}=K
+\qquad\bigl((B_{a}^{-})^{2}=-1\bigr),
+\end{equation}
+また四次擬スカラーは \(i=e_{0}e_{1}e_{2}e_{3}\)（\(i^{2}=-1\)）である。直和 \(\mathbb{H}\oplus\mathbb{H}\) は八次元であり、この十六実次元代数ではない。
+
+\(\mathrm{Cl}(3,1)\) 内の冪等射影子は平方して \(+1\) になる元から構成されなければならない。\(g^{2}=+1\) ならば
+\begin{equation}
+\label{eq:idemp}
+P_{g}=\frac{1+g}{2}
+\end{equation}
+は \(P_{g}^{2}=P_{g}\) を満たす。平方して \(-1\) となる時間ベクトル \(e_{0}=j\) とは明確に区別される平方 \(+1\) の双曲ブースト・バイベクトル \(B_{1}^{+}=e_{0}e_{1}=iI\) を用いれば、基本となる射影子は
+\begin{equation}
+\label{eq:working-projectors}
+P_{\mathrm{spin}}=\frac{1+e_{0}e_{1}}{2}=\frac{1+iI}{2},
+\qquad
+P_{L}=\frac{1-e_{1}}{2},
+\qquad
+P_{R}=\frac{1+e_{1}}{2}
+\end{equation}
+であり、\(P_{L},P_{R}\) は互いに直交する相補冪等元 \(P_{L}^{2}=P_{L}\)、\(P_{R}^{2}=P_{R}\)、\(P_{L}P_{R}=P_{R}P_{L}=0\)、\(P_{L}+P_{R}=1\) をなす。\(e_{1}\) に対して \(P_{L},P_{R}\) を保存する安定化部分代数は三次元リー代数 \(\mathfrak{so}(2,1)=\mathrm{span}\{I,iJ,iK\}\) であり、\(\{iI,J,K\}\) は \(e_{1}\) と反可換であって \(P_{L}\leftrightarrow P_{R}\) を交換する~\cite{dst-main}。こうして \(P_{L},P_{R}\) は \(\mathrm{Cl}(3,1)\) 内の代数的カイラリティ分割を組織するが、それだけで標準模型の弱い相互作用を導出するわけではない。
+
+これら射影子の積には二つの代数的制約が働く：
+\begin{enumerate}
+  \item \textbf{\(P_{\mathrm{spin}}P_{R}\) の非冪等性と可換な平方 \(+1\) 対。} \(e_{0}e_{1}\) と \(e_{1}\) は反可換（\((e_{0}e_{1})e_{1}=e_{0}=-e_{1}(e_{0}e_{1})\)）であるため、\(P_{\mathrm{spin}}\) と \(P_{R}\) は可換でなく、その積 \(P_{\mathrm{spin}}P_{R}\) は冪等でない：\((P_{\mathrm{spin}}P_{R})^{2}=\frac12 P_{\mathrm{spin}}P_{R}\neq P_{\mathrm{spin}}P_{R}\)。これに対し空間ベクトル \(e_{1}=kI\) と非共軸ブースト・バイベクトル \(B_{2}^{+}=e_{0}e_{2}=iJ\) は双方とも平方 \(+1\) で\emph{可換}（\(e_{1}(e_{0}e_{2})=jK=(e_{0}e_{2})e_{1}\)）であるため、その積
+  \begin{equation}
+  \label{eq:commuting-proj}
+  P=\frac{1+e_{1}}{2}\,\frac{1+e_{0}e_{2}}{2}
+  \end{equation}
+  は真の冪等元（\(P^{2}=P\)）となり、四実次元の極小左イデアル \(\mathrm{Cl}(3,1)\,P\) を生成する。ヌルベクトル \(e_{4}\)（\(e_{4}^{2}=0\)、\(\{e_{4},e_{\mu}\}=0\)）を添加して 32 次元の射影幾何代数 \(G(3,1,1)=\mathrm{Cl}(3,1)\oplus\mathrm{Cl}(3,1)e_{4}\) へ拡張すると~\cite{dst-main}、\(P\) は八実次元の左イデアル \(G(3,1,1)\,P=\mathrm{Cl}(3,1)\,P\oplus\mathrm{Cl}(3,1)\,P\,e_{4}\) へ持ち上がる。\(\mathrm{Cl}(3,1)\,P\,e_{4}\) は真の \(G(3,1,1)\)-部分加群であるためこの八次元イデアルは \(G(3,1,1)\)-加群として可約であり、実次元 \(8\) は複素ディラック・スピノル空間 \(\mathbb{C}^{4}\) との既約同定ではなくヌル倍化を反映している。
+  \item \textbf{裸の擬スカラー射影子の不適格性。} 擬スカラーは \(i^{2}=-1\) を満たすため、素朴な組み合わせ
+  \begin{equation}
+  \label{eq:bad-proj}
+  \frac{1\pm i}{2}
+  \end{equation}
+  は冪等でない：\(\bigl((1-i)/2\bigr)^{2}=-i/2\neq(1-i)/2\)。\(i e_{1}e_{2}\) のように平方して \(+1\) になる合成元は有効な射影子素材となるが、裸の擬スカラーはならない。双対写像 \(X\mapsto Xi\) は冪等カイラリティ射影子ではなく、時間反転を行う内部自己同型（ディラック・スピノル上では \(i\gamma^{5}\)、第\ref{subsec:antiparticle}節）として働く。
+\end{enumerate}
+
+可換な平方 \(+1\) 射影子 \(P\) が生成する左イデアルの一般元は \(\psi=A\,P\)（\(A\in\mathrm{Cl}(3,1)\)）と表される。擬スカラー \(i\) を量子力学の虚数単位へ対応づけるのは辞書であり、単一の左イデアルが完全なディラック表現を担うことの証明ではない。第\ref{sec:quantumstates}節および第\ref{sec:dirac}節では \(\mathbb{C}^{2}\) および \(\mathbb{C}^{4}\) 上の忠実な行列表現を直接用いる。
+
+ローターは代数元へ左乗算で作用する。同軸のブースト生成子と双対生成子は可換（\([i\Gamma_{a},\Gamma_{a}]=0\)）だが非共軸対は非可換（\([i\Gamma_{1},\Gamma_{2}]=2i\Gamma_{3}\)）であるため、\(R_{\mathrm{total}}=R_{\mathrm{usual}}R_{\mathrm{dual}}\) の因子の順序は非共軸では本質的である。通常因子を先に置く順序を固定すれば、\(\mathrm{SL}(2,\mathbb{C})\) の極分解によりこの因数分解はすべての全ローターに対し厳密かつ一意に成立する（第\ref{sec:dirac}節）。標準模型の完全なフェルミオン族や静止質量値の射影子計算からの導出は主張しない。
+
+\section{双対時空回転としての量子状態}
+\label{sec:quantumstates}
+
+コンパクトな楕円バイベクトル \(\Gamma_{1}=I\)、\(\Gamma_{2}=J\)、\(\Gamma_{3}=K\)（\(\Gamma_{a}^{2}=-1\)、\(IJ=K\)）が生成する双対ローターは指数形式
+\begin{equation}
+\label{eq:dual-rotor-exp}
+R_{\mathrm{dual}}=\exp\!\left(\sum_{a=1}^{3}\frac{\theta_{a}}{2}\,\Gamma_{a}\right)
+\end{equation}
+をとる。\(\mathbb{C}^{2}\) 上で \(\Gamma_{a}\mapsto -i\sigma_{a}\) と表現すれば、\((-i\sigma_{1})(-i\sigma_{2})=-\sigma_{1}\sigma_{2}=-i\sigma_{3}\) により四元数関係がことごとく保たれる（逆符号辞書 \(\Gamma_{a}\mapsto +i\sigma_{a}\) は向きを \(IJ=-K\) に反転させる）。
+
+任意の双対回転ベクトル \(\boldsymbol{\theta}=\theta\hat{\mathbf{n}}\)（\(\|\hat{\mathbf{n}}\|=1\)、\(\theta=\|\boldsymbol{\theta}\|\ge 0\)）に対し、指数関数は閉じたロドリゲス行列
+\begin{equation}
+\label{eq:su2-rodrigues}
+R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})
+=\cos\frac{\theta}{2}\,I_{2}-i\sin\frac{\theta}{2}\,(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})
+\end{equation}
+（\(R_{\mathrm{dual}}(0,\hat{\mathbf{n}})=I_{2}\)）となる。すべてのこのような行列は行列式 \(1\) のユニタリ行列であり、逆に \(\mathrm{SU}(2)\) のすべての元がこの形で得られる。すなわち双対ローターは厳密にコンパクト群 \(\mathrm{SU}(2)\) に一致する~\cite{dst-main}。任意の固定軸 \(\hat{\mathbf{n}}\) 周りの \(2\pi\) 双対回転は \(R_{\mathrm{dual}}(2\pi,\hat{\mathbf{n}})=-I_{2}\) を与え、完全周期は \(4\pi\)（\(R_{\mathrm{dual}}(4\pi,\hat{\mathbf{n}})=I_{2}\)）である。
+
+式~\eqref{eq:su2-rodrigues} の三つの不変量が実指標、スピノル位相、および相対整列を分離する：
+\begin{enumerate}
+  \item \textbf{実指標。} 跡 \(\operatorname{Tr}R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})=2\cos(\theta/2)\) は二つの計算固有状態上の逆符号半角位相の和であるため厳密に実である。
+  \item \textbf{複素対角振幅。} 計算固有状態 \(e_{\uparrow}=(1,0)^{\mathsf{T}}\) 上で \(\langle e_{\uparrow},R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})e_{\uparrow}\rangle=\cos(\theta/2)-i n_{3}\sin(\theta/2)\) であり、その絶対値二乗 \(1-(n_{1}^{2}+n_{2}^{2})\sin^{2}(\theta/2)\) は \(\pm\hat{\mathbf{z}}\) 軸上で \(1\)（純位相）、赤道面 \(n_{3}=0\) 上で \(\cos^{2}(\theta/2)\) をとる。
+  \item \textbf{相対整列と普遍的 \(4\pi\) 干渉。} 二つの双対ローター \(R_{1}=R_{\mathrm{dual}}(\theta_{1},\hat{\mathbf{a}})\) と \(R_{2}=R_{\mathrm{dual}}(\theta_{2},\hat{\mathbf{b}})\) に対し、逆元は逆回転であり相対ローター \(R_{1}^{\dagger}R_{2}\in\mathrm{SU}(2)\) の実半跡は
+  \begin{equation}
+  \label{eq:rel-rotor}
+  \frac12\operatorname{Tr}\bigl(R_{1}^{\dagger}R_{2}\bigr)
+  =\cos\frac{\theta_{1}}{2}\cos\frac{\theta_{2}}{2}
+  +(\hat{\mathbf{a}}\cdot\hat{\mathbf{b}})\sin\frac{\theta_{1}}{2}\sin\frac{\theta_{2}}{2}
+  \end{equation}
+  となり、非可換残差は跡零の傾きを与える。\(-i(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})\) が反エルミートであることから \(\operatorname{Re}\langle u,R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})u\rangle=\cos(\theta/2)\|u\|^{2}\) が成り立ち、\emph{すべて}の双対スピノル \(u\in\mathbb{C}^{2}\) に対して普遍的 \(4\pi\) 干渉強度
+  \begin{equation}
+  \label{eq:4pi-interf}
+  \bigl\|u+R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})\,u\bigr\|^{2}
+  =4\cos^{2}\!\left(\frac{\theta}{4}\right)\|u\|^{2}
+  \end{equation}
+  が従う。これは \(\theta=2\pi\) で \(R_{\mathrm{dual}}(2\pi,\hat{\mathbf{n}})u=-u\) のため恒等的に消え、強め合う最大強度 \(4\|u\|^{2}\) は \(\theta=4\pi\) でのみ回復する。
+\end{enumerate}
+
+単位双対スピノル（\(\|u\|^{2}=1\)）はその実スピンベクトル \(r_{k}(u)=\langle u,\sigma_{k}u\rangle\) により単位ブロッホ球 \(S^{2}\) 上の一点を定める。これは \(\langle u,(\hat{\mathbf{a}}\cdot\boldsymbol{\sigma})u\rangle=\hat{\mathbf{a}}\cdot\mathbf{r}(u)\) および \(|\mathbf{r}(u)|=1\) を満たし、単位軸 \(\hat{\mathbf{a}}\) に沿う測定結果 \(s=\pm 1\) はボルン確率 \((1+s\,\hat{\mathbf{a}}\cdot\mathbf{r})/2\) で生起する。\(u\mapsto R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})u\) のもとでスピンベクトルはロドリゲス公式に従い \(\hat{\mathbf{n}}\) 周りに\emph{全角} \(\theta\) だけ回転する：
+\begin{equation}
+\label{eq:rodrigues-bloch}
+\mathbf{r}\bigl(R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})\,u\bigr)
+=\cos\theta\,\mathbf{r}(u)+\sin\theta\,(\hat{\mathbf{n}}\times\mathbf{r}(u))
++(1-\cos\theta)\bigl(\hat{\mathbf{n}}\cdot\mathbf{r}(u)\bigr)\hat{\mathbf{n}},
+\end{equation}
+また \(\mathrm{SU}(2)\) の二元が \(S^{2}\) 上に同一の空間回転を引き起こすのは符号 \(\pm 1\) のみ異なるときに限られる。
+
+双対生成子はスピン交換関係 \([\boldsymbol{\sigma}\cdot\hat{\mathbf{a}},\boldsymbol{\sigma}\cdot\hat{\mathbf{b}}]=2i\,\boldsymbol{\sigma}\cdot(\hat{\mathbf{a}}\times\hat{\mathbf{b}})\) を供給する。任意の単位双対スピノルおよび任意の二単位軸 \(\hat{\mathbf{a}},\hat{\mathbf{b}}\) に対してロバートソン--シュレーディンガー関係は\emph{厳密な等号}となる：
+\begin{equation}
+\label{eq:rs-eq}
+\mathrm{Var}(\boldsymbol{\sigma}\cdot\hat{\mathbf{a}})\,\mathrm{Var}(\boldsymbol{\sigma}\cdot\hat{\mathbf{b}})
+=\bigl(\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}-(\hat{\mathbf{a}}\cdot\mathbf{r})(\hat{\mathbf{b}}\cdot\mathbf{r})\bigr)^{2}
++\bigl((\hat{\mathbf{a}}\times\hat{\mathbf{b}})\cdot\mathbf{r}\bigr)^{2}
+\end{equation}
+したがってハイゼンベルクのスピン不等式 \(\tfrac14|\langle[\boldsymbol{\sigma}\cdot\hat{\mathbf{a}},\boldsymbol{\sigma}\cdot\hat{\mathbf{b}}]\rangle|^{2}\le\mathrm{Var}(\boldsymbol{\sigma}\cdot\hat{\mathbf{a}})\,\mathrm{Var}(\boldsymbol{\sigma}\cdot\hat{\mathbf{b}})\) は共分散の二乗を厳密な余剰として成り立ち、互いに直交する三軸に沿う分散の和は恒等的に \((1-r_{1}^{2})+(1-r_{2}^{2})+(1-r_{3}^{2})=2\) となる。
+
+対照的に、正準位置--運動量交換関係は \(\mathbb{C}^{2}\) あるいは任意の有限次元複素空間には収まらない。ヴィントナーの跡障害~\cite{wintner1947}により、任意の \(n\times n\) 行列（\(n\ge 1\)）の交換子は跡零 \(\operatorname{Tr}(AB-BA)=0\) である一方 \(\operatorname{Tr}(iI_{n})=ni\neq 0\) であるため、有限次元演算子は決して \([A,B]=iI_{n}\) を満たさない。スピン交換関係が \(\mathbb{C}^{2}\) 上に住めるのはパウリ行列が跡零だからである。位置および運動量演算子は通常ミンコフスキー図上の微分可能な場に作用し、\(X^{\nu}\Psi(x)=x^{\nu}\Psi(x)\) と \(P_{\mu}=-i\partial_{\mu}\) が \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\) を満たす（第\ref{sec:dirac}節）。
+
+コンパクトな離散双対円 \(\mathbb{Z}/N\mathbb{Z}\)（\(N\ge 1\)）が運ぶのは、\(\mathbb{C}^{2}\) とは別個の双対角振幅 \(f\colon\mathbb{Z}/N\mathbb{Z}\to\mathbb{C}\) の標準的有限ヒルベルト空間であり、厳密な調和双対性を備えている~\cite{dst-main}：
+\begin{itemize}
+  \item \textbf{ユニタリ有限フーリエ変換。} \(\hat{f}(k)=\sum_{j=0}^{N-1}f(j)\exp(-2\pi i\,kj/N)\) は共役平均により逆変換でき、プランシュレル恒等式 \(\sum_{k}|\hat{f}(k)|^{2}=N\sum_{j}|f(j)|^{2}\)（三つの双対角 \((\mathbb{Z}/N\mathbb{Z})^{3}\) 上では因子 \(N^{3}\)）を満たすため \(N^{-1/2}\hat{f}\) はユニタリである。
+  \item \textbf{有限位数のワイル対と畳み込み。} 角度並進 \((S_{s}f)(j)=f(j-s)\) と巻き数指標乗算 \((M_{r}f)(j)=\exp(-2\pi i\,rj/N)f(j)\) はともに厳密位数 \(N\) のユニタリ演算子であり、有限ワイル交換関係 \(M_{r}S_{s}=\exp(-2\pi i\,rs/N)\,S_{s}M_{r}\) を満たし、フーリエ変換のもとで並進と位相乗算を交換し、巡回畳み込みを変換の各点積へ写す。
+  \item \textbf{標本化された図上の発展と離散不確定性。} 巻き数 \(k\) を間隔 \(2\pi/N\) の \(N\) 標本点上の平面波 \(\mathrm{e}^{ikx}\) として読むと全標本点で \(f\) と一致し、一間隔の並進は \(f\) の逆方向シフトを実現して \(N\) 歩で元に戻り、整数運動量キックは標本点上で逆巻き数指標を掛ける（\(N>1\) では標本点外で一致しない）。任意の非零振幅に対し台のサイズ \(A=|\operatorname{supp}(f)|\) と \(B=|\operatorname{supp}(\hat{f})|\) は厳密な離散不確定性不等式 \(AB\ge N\)（三双対角では \(AB\ge N^{3}\)）を満たし、単一サイト状態と単一巻き数状態が等号を達成する。
+\end{itemize}
+
+最後に、重力場の読みとボルンの規則は理論の別々の層に属する。重力場は静止場ベルソルの\emph{符号付き}共役ノルム \(\Omega=\cos\beta\in[-1,1]\) であり、時間反転障壁（\(\beta>\pi/2\)）を越えて負となるため確率密度ではない。ボルンの規則は \(\mathbb{C}^{2}\) 上のユニタリ・ヒルベルト層（光円錐重み \(\|u\|^{2}\) と結果確率 \((1+s\,\hat{\mathbf{a}}\cdot\mathbf{r})/2\)）およびその \(\mathbb{C}^{4}\) へのディラック持ち上げに属し、そこで保存確率密度を担うのがディラック流の非負時間成分 \(\rho=\Psi^{\dagger}\Psi\) である（第\ref{sec:dirac}節）。波動関数の収縮は開いた力学的問題に留まり、二粒子もつれの運動学は第\ref{sec:entanglement}節で固定される。
+
+\subsection{フィルターとしての光円錐}
+\label{sec:lightfilter}
+
+単一のスピン \(\tfrac12\) 自由度における量子情報の本体は、双対ローターが \(\mathrm{SU}(2)\) としてユニタリ作用する双対スピノル \(u=(u_{0},u_{1})^{\mathsf{T}}\in\mathbb{C}^{2}\) である。絶対値 \(1\) の複素位相 \(z\in\mathrm{U}(1)\)（\(|z|=1\)）だけ異なる二ベクトルは同一の物理情報を担い、位相はノルム二乗およびあらゆるスピン期待値から相殺される。
+
+通常ミンコフスキー図が \(u\) から受け取るのは、時間成分に情報重み \(\|u\|^{2}\)、空間成分にスピンベクトル \(\mathbf{r}(u)\) を持つ四元ベクトル \(m(u)\in\mathbb{R}^{1,3}\) である：
+\begin{equation}
+\label{eq:lc-filter}
+m(u)=\Bigl(\,|u_{0}|^{2}+|u_{1}|^{2},\;\;2\operatorname{Re}(u_{0}^{*}u_{1}),\;\;2\operatorname{Im}(u_{0}^{*}u_{1}),\;\;|u_{0}|^{2}-|u_{1}|^{2}\,\Bigr)
+=\bigl(\|u\|^{2},\,\mathbf{r}(u)\bigr).
+\end{equation}
+符号 \((-,+,+,+)\) のミンコフスキー二次形式 \(Q(v)=-(v^{0})^{2}+(v^{1})^{2}+(v^{2})^{2}+(v^{3})^{2}\) のもとで、恒等式 \(|\mathbf{r}(u)|^{2}=\|u\|^{4}\) は
+\begin{equation}
+\label{eq:lc-null}
+Q\bigl(m(u)\bigr)=0,
+\qquad
+m^{0}(u)=\|u\|^{2}\ge 0,
+\qquad
+m(u)=0\iff u=0
+\end{equation}
+と読まれる。単位位相は \(m(zu)=m(u)\) を不変に保ち、一般の複素定数倍 \(c\in\mathbb{C}\) は同じ未来ヌル射線に沿って \(m(cu)=|c|^{2}m(u)\) と伸縮させ、すべての双対ローター \(R_{\mathrm{dual}}\in\mathrm{SU}(2)\) は \(m^{0}\) を保ったまま \(\mathbf{r}(u)\) を~\eqref{eq:rodrigues-bloch} の全角だけ回転させる。時間的ベクトルも空間的ベクトルも \(m\) からは一切出力されない。逆に、原点を含むすべての未来光円錐上の四元ベクトルはある \(u\in\mathbb{C}^{2}\) に対する \(m(u)\) として現れる。このフィルターの像は未来光円錐全体である。
+
+重ね合わせはフィルターの\emph{手前}の双対セクターで形成され、通常図上のベクトル和としては現れない。計算基底 \(e_{\uparrow}=(1,0)^{\mathsf{T}}\) と \(e_{\downarrow}=(0,1)^{\mathsf{T}}\) の像は \(m(e_{\uparrow})=(1,0,0,1)\) および \(m(e_{\downarrow})=(1,0,0,-1)\) である。その図上の和 \(m(e_{\uparrow})+m(e_{\downarrow})=(2,0,0,0)\) は厳密に\emph{時間的}（\(Q=-4\)）であるのに対し、重ね合わせの像 \(m(e_{\uparrow}+e_{\downarrow})=(2,2,0,0)\) は\emph{ヌル}（\(Q=0\)）であり、干渉差 \(m(e_{\uparrow}+e_{\downarrow})-\bigl(m(e_{\uparrow})+m(e_{\downarrow})\bigr)=(0,2,0,0)\) は厳密に\emph{空間的}（\(Q=+4\)）である。\(e_{\downarrow}\) に位相 \(i\) を掛けても \(m(i e_{\downarrow})=m(e_{\downarrow})\) は不変だが、重ね合わせの像は別のヌルベクトル \(m(e_{\uparrow}+i e_{\downarrow})=(2,0,2,0)\) へ移る。フィルター後に残る加法性の痕跡は厳密な平行四辺形則
+\begin{equation}
+\label{eq:parallelogram}
+m(u+v)+m(u-v)=2\bigl(m(u)+m(v)\bigr)
+\qquad(\forall\,u,v\in\mathbb{C}^{2})
+\end{equation}
+であり、交差干渉項は二つの相対符号の間で打ち消し合う。したがって干渉は本来的に双対セクターに居住し、通常図は光的な結果のみを受け取る。この見方では、単一双対スピノルに対する光速不変性は代数的恒等式 \(|\mathbf{r}(u)|=\|u\|^{2}\)――スピンの現れは情報重みを追い越せない――そのものである。
+
+四成分ディラック・スピノル \(\Psi=(u_{L},u_{R})\in\mathbb{C}^{2}\times\mathbb{C}^{2}\) は上（左カイラル）ブロック \(u_{L}\) と下（右カイラル）ブロック \(u_{R}\) の二つの双対スピノルを運ぶ。その確率流は \(m(u_{R})\) と空間反転像 \(\overline{m}(u_{L})=(m^{0}(u_{L}),-\mathbf{r}(u_{L}))\) の和
+\begin{equation}
+\label{eq:dirac-curr-filter}
+J(u_{L},u_{R})=m(u_{R})+\overline{m}(u_{L})
+=\bigl(\|u_{L}\|^{2}+\|u_{R}\|^{2},\;\mathbf{r}(u_{R})-\mathbf{r}(u_{L})\bigr)
+\end{equation}
+であり、厳密なミンコフスキー平方恒等式~\cite{dst-main}
+\begin{equation}
+\label{eq:dirac-curr-sq}
+Q\bigl(J(u_{L},u_{R})\bigr)=-4\,\bigl|\langle u_{L},u_{R}\rangle\bigr|^{2}\le 0
+\end{equation}
+を満たす。片方のカイラリティのみが存在するとき（\(u_{L}=0\) または \(u_{R}=0\)）内積は消えて確率流は厳密に光的であり、質量零のワイル方程式は上ブロックでヌル運動量を \(m(u_{L})\)、下ブロックで \(\overline{m}(u_{R})\) に置く（空間流と逆向き、第\ref{sec:dirac}節の符号規約と一致）。対照的に、非零質量 \(m\neq 0\) が選び出す静止ディラック対 \((u_{L},u_{R})=(u,iu)\) では単位位相 \(i\) が \(m(iu)=m(u)\) を保つため二つの空間スピンベクトルが恒等的に相殺し重みが加算される：
+\begin{equation}
+\label{eq:rest-curr-filter}
+J(u,iu)=\bigl(2\|u\|^{2},\,0,\,0,\,0\bigr),
+\qquad
+Q\bigl(J(u,iu)\bigr)=-4\|u\|^{4}<0 \quad(u\neq 0).
+\end{equation}
+単一スピノル・フィルターは時間的ベクトルを決して出力しない。静止質量とは、単一双対スピノルの空間鏡像コピー二つを確率流へ供給し、光円錐上のヌル像を時間的世界線へと持ち上げるカイラル結合である。
+
+\section{クリフォード平方からのディラック方程式}
+\label{sec:dirac}
+
+\subsection{クリフォード関係と運動量空間方程式}
+
+符号 \((-,+,+,+)\) のディラック行列~\cite{dirac1928}は \(\mathrm{Cl}(3,1)\) の一次生成子 \(\gamma^{\mu}\) であり、
+\begin{equation}
+\label{eq:clifford-rel}
+\{\gamma^{\mu},\gamma^{\nu}\}=2\eta^{\mu\nu}\,I_{4},
+\qquad
+\eta=\mathrm{diag}(-1,+1,+1,+1)
+\end{equation}
+に従う。とりわけ \((\gamma^{0})^{2}=-I_{4}\) であり、第\ref{sec:spinor}節の \(P_{\mathrm{spin}}\) に用いた平方 \(+1\) の双曲ブースト・バイベクトル \(B_{a}^{+}=e_{0}e_{a}\) とは明確に区別される。\(\mathbb{C}^{4}=\mathbb{C}^{2}\oplus\mathbb{C}^{2}\) 上のワイル表現~\cite{weyl1929}では、任意の四元運動量 \(p=(p_{0},p_{1},p_{2},p_{3})\in\mathbb{R}^{4}\) に対する一次スラッシュ行列 \(\gamma(p)=\sum_{\mu=0}^{3}p_{\mu}\gamma^{\mu}\) はブロック非対角形
+\begin{equation}
+\label{eq:weyl-slash-mat}
+\gamma(p)=
+\begin{pmatrix}
+0 & \hat{p}\\
+\tilde{p} & 0
+\end{pmatrix},
+\qquad
+\hat{p}=p_{0}I_{2}+\mathbf{p}\cdot\boldsymbol{\sigma},
+\qquad
+\tilde{p}=-p_{0}I_{2}+\mathbf{p}\cdot\boldsymbol{\sigma}
+\end{equation}
+をとる。直接乗算により \(\hat{p}\tilde{p}=\tilde{p}\hat{p}=Q(p)I_{2}\)（\(Q(p)=-p_{0}^{2}+p_{1}^{2}+p_{2}^{2}+p_{3}^{2}\)）となり、\(\mathrm{Cl}(3,1)\) のクリフォード平方が \(\mathbb{C}^{4}\) 上に実現される：
+\begin{equation}
+\label{eq:dirac-sq}
+\gamma(p)^{2}=Q(p)\,I_{4},
+\qquad
+\bigl(\gamma(p)-imI_{4}\bigr)\bigl(\gamma(p)+imI_{4}\bigr)=\bigl(Q(p)+m^{2}\bigr)I_{4}.
+\end{equation}
+したがって運動量空間ディラック方程式
+\begin{equation}
+\label{eq:dirac-mom}
+\gamma(p)\Psi=im\Psi
+\end{equation}
+を満たすすべての非零スピノル \(\Psi=(u_{L},u_{R})^{\mathsf{T}}\) は自動的に質量殻 \(Q(p)=-m^{2}\) 上にある。\(\gamma(p)\) がブロック非対角であるため \(m=0\) では二つのカイラル・ワイルブロックが分離し、\(m\neq 0\) では結合する。カイラリティ演算子 \(\gamma^{5}=\mathrm{diag}(I_{2},-I_{2})\) は \(\gamma(p)\) と反可換であり、質量 \(m\) の解を質量 \(-m\) の解へ写す。
+
+\subsection{質量殻解と縦ブースト}
+
+\(m\neq 0\) の質量殻 \(Q(p)=-m^{2}\) 上では、任意の上部双対スピノル \(u\in\mathbb{C}^{2}\) が \(l=\frac{1}{im}\tilde{p}\,u\) を通じて~\eqref{eq:dirac-mom} の一意の解 \(\Psi=(u,l)^{\mathsf{T}}\) を定める（\(\hat{p}l=\frac{1}{im}\hat{p}\tilde{p}\,u=im\,u\)）。静止運動量 \(p_{\mathrm{rest}}=(m,0,0,0)\) では \(\tilde{p}_{\mathrm{rest}}=-mI_{2}\) であり、静止対
+\begin{equation}
+\label{eq:rest-pair}
+\Psi_{\mathrm{rest}}(u)=\begin{pmatrix} u \\ iu \end{pmatrix}
+\end{equation}
+が得られる。任意の双対ローター \(R_{\mathrm{dual}}\in\mathrm{SU}(2)\) を \(u\) に内部作用させても静止運動量は固定され別の静止解を与える。
+
+\(z\) 軸に沿うラピディティ \(\alpha\in\mathbb{R}\) の縦ブーストは静止運動量を質量殻上の運動量
+\begin{equation}
+\label{eq:long-p}
+p(\alpha)=(m\cosh\alpha,\,0,\,0,\,m\sinh\alpha)
+\end{equation}
+へ送り、ディラック・スピノルの上部ワイルブロックへ双曲ロドリゲス因子
+\begin{equation}
+\label{eq:long-boost}
+V_{z}(\alpha)=\cosh\frac{\alpha}{2}\,I_{2}+\sinh\frac{\alpha}{2}\,\sigma_{z}
+\end{equation}
+を、下部ブロックへ \(V_{z}(-\alpha)=V_{z}(\alpha)^{-1}\) を作用させる：
+\begin{equation}
+\label{eq:boosted-pair}
+\Psi_{\alpha}(u)=\begin{pmatrix} V_{z}(\alpha)\,u \\ i\,V_{z}(-\alpha)\,u \end{pmatrix}.
+\end{equation}
+\(\tilde{p}(\alpha)V_{z}(\alpha)=-m\,V_{z}(-\alpha)\) および \(\hat{p}(\alpha)V_{z}(-\alpha)=m\,V_{z}(\alpha)\) より~\eqref{eq:boosted-pair} はワイル引数 \(V_{z}(\alpha)u\) を持つ \(p(\alpha)\) での解である。ブースト軸 \(\hat{\mathbf{z}}\) 周りの双対回転は \(V_{z}(\alpha)\) と可換であり順序を入れ替えられるが、直交軸周りの双対回転は \(V_{z}(\alpha)\) と可換でない。
+
+\subsection{重なり、質量双一次形式、および確率流}
+
+二つの静止解 \(\Psi_{\mathrm{rest}}(u)\) と \(\Psi_{\mathrm{rest}}(v)\) の \(\mathbb{C}^{4}\) ユークリッド内積は \(2\langle u,v\rangle\) であり双対スピノル重なりの二倍である。縦ブースト~\eqref{eq:boosted-pair} のもとでは \(V_{z}(\alpha)^{2}+V_{z}(-\alpha)^{2}=2\cosh\alpha\,I_{2}\) より
+\begin{equation}
+\label{eq:boost-overlap}
+\Psi_{\alpha}(u)^{\dagger}\Psi_{\alpha}(v)
+=\langle u,\bigl(V_{z}(\alpha)^{2}+V_{z}(-\alpha)^{2}\bigr)v\rangle
+=2\cosh\alpha\,\langle u,v\rangle
+\end{equation}
+となる。ユークリッド重なりが静止値と一致するのは \(\alpha=0\) のみであり、これはローレンツスカラーではなく四元ベクトルの時間成分として変換する。
+
+ローレンツ不変な対形成は、エルミート随伴行列 \(-i\gamma^{0}=\bigl(\begin{smallmatrix}0&-iI_{2}\\iI_{2}&0\end{smallmatrix}\bigr)\) から組まれるディラック質量双一次形式
+\begin{equation}
+\label{eq:mass-bilinear}
+\bar{\Psi}\Phi\equiv\Psi^{\dagger}(-i\gamma^{0})\Phi
+=-i\langle u_{L},v_{R}\rangle+i\langle u_{R},v_{L}\rangle
+\end{equation}
+である。静止対上で \(\bar{\Psi}_{\mathrm{rest}}(u)\Psi_{\mathrm{rest}}(v)=2\langle u,v\rangle\) となり、\(V_{z}(\alpha)^{\dagger}V_{z}(-\alpha)=I_{2}\) により縦ブーストは \(\bar{\Psi}_{\alpha}(u)\Psi_{\alpha}(v)=2\langle u,v\rangle\) を厳密に保つ。付随するディラック流 \(j^{\mu}=\bar{\Psi}\gamma^{\mu}\Phi=\Psi^{\dagger}(-i\gamma^{0})\gamma^{\mu}\Phi\) はブーストされた二解上で
+\begin{equation}
+\label{eq:long-current}
+j^{\mu}=i\,\bar{\Psi}\Phi\,(\cosh\alpha,\,0,\,0,\,-\sinh\alpha)
+\end{equation}
+となる。\((-i\gamma^{0})\gamma^{0}=iI_{4}\) より時間成分は \(j^{0}=i\,\Psi^{\dagger}\Phi=2i\cosh\alpha\,\langle u,v\rangle\)、横断成分は零、クリフォード縮約 \(p_{\mu}j^{\mu}\) は \(-im\,\bar{\Psi}\Phi\) に等しい。
+
+\(\sigma_{z}\) の計算固有射線 \(e_{\uparrow},e_{\downarrow}\) はブースト軸に沿うスピンを標識する。\(V_{z}(\alpha)\) は \(e_{\uparrow}\) に対し上ブロックに \(\mathrm{e}^{\alpha/2}\)、下ブロックに \(\mathrm{e}^{-\alpha/2}\) を掛け、\(e_{\downarrow}\) に対しその因子を交換するため、大きな正のラピディティではスピン上向きが上ワイルブロックに、下向きが下ブロックに集中する。\(e_{\uparrow}\) と \(e_{\downarrow}\) の間の質量双一次形式および \(j^{\mu}\) の全成分はすべての \(\alpha\) で零となる。\(\hat{\mathbf{z}}\) 周りの角 \(\theta\) の双対回転は \(e_{\uparrow}\) に \(\mathrm{e}^{-i\theta/2}\)、\(e_{\downarrow}\) に \(\mathrm{e}^{i\theta/2}\) を掛け、直交軸周りの角 \(\pi\) の双対回転は二射線を交換する。
+
+\subsection{全ローター共変性、リトル群、およびトーマス--ウィグナー回転}
+
+縦ブーストは全ローター群 \(\mathrm{SL}(2,\mathbb{C})\) に対する共変性の一例である。行列式 \(1\) の任意の複素 \(2\times 2\) 行列 \(M\) は、行列式が \(-Q(p)\) となるエルミート運動量行列 \(\hat{p}=p_{0}I_{2}+\mathbf{p}\cdot\boldsymbol{\sigma}\) へ
+\begin{equation}
+\label{eq:lorentz-action}
+\hat{p}'=M\,\hat{p}\,M^{\dagger}
+\end{equation}
+と作用し、\(Q(p)\) を保つ固有順時ローレンツ変換 \(p'=\Lambda(M)p\) を定める。ディラック・スピノル上ではブロック対角行列
+\begin{equation}
+\label{eq:spinor-action}
+S(M)=\begin{pmatrix} M & 0 \\ 0 & (M^{\dagger})^{-1} \end{pmatrix}
+\end{equation}
+として作用する。\(\det M=1\) より \(\tilde{p}'=(M^{\dagger})^{-1}\tilde{p}\,M^{-1}\) したがって \(S(M)\,\gamma(p)\,S(M)^{-1}=\gamma(\Lambda(M)p)\) が成り立ち、質量 \(m\)・運動量 \(p\) のすべての解を同一質量・運動量 \(\Lambda(M)p\) の解へ写し、質量双一次形式 \(\bar{\Psi}\Phi\) を厳密に不変に保ち、\(j^{\mu}\) を四元ベクトルとして共変変換させる。双対ローター \(U\in\mathrm{SU}(2)\) は \((U^{\dagger})^{-1}=U\) を満たして両ワイルブロックに同一行列で作用し、通常ブースト・ローター \(V(\boldsymbol{\alpha})=\exp(\boldsymbol{\alpha}\cdot\boldsymbol{\sigma}/2)\) は正定値エルミートであって下ブロックに逆行列 \(V(-\boldsymbol{\alpha})\) で作用する。
+
+\(\mathrm{SL}(2,\mathbb{C})\) の極分解により、すべての全ローターは通常ローターの後に双対ローターを置いた積へと\emph{一意}に分解される：
+\begin{equation}
+\label{eq:polar-decomp}
+M=V(\boldsymbol{\alpha})\,U(\boldsymbol{\theta}),
+\qquad
+V(\boldsymbol{\alpha})=\sqrt{MM^{\dagger}},
+\qquad
+U(\boldsymbol{\theta})=V(\boldsymbol{\alpha})^{-1}M\in\mathrm{SU}(2).
+\end{equation}
+全ローターが静止運動量 \(\hat{p}_{\mathrm{rest}}=mI_{2}\)（\(m\neq 0\)）を固定するのは \(MM^{\dagger}=I_{2}\)、すなわち \(M\in\mathrm{SU}(2)\) が純双対ローターであるときに限られる。したがって：
+\begin{itemize}
+  \item コンパクトな\textbf{双対セクター} \(\mathrm{SU}(2)\) は質量粒子のウィグナー・リトル群であり、固有スピン \(\tfrac12\) の自由度を担う。
+  \item 非コンパクトな\textbf{通常セクター}は四元運動量を担い、前方質量殻上のすべての運動量は静止から一意の通常ブースト・ローター \(V(\boldsymbol{\alpha})\) によって到達される。
+  \item \(V_{x}(\alpha_{1})V_{z}(\alpha_{2})\) のような直交する二つの通常ブースト・ローターの積はエルミート行列にならず、~\eqref{eq:polar-decomp} により純通常ブーストの後に \(y\) 軸周りの非自明な双対回転を伴う形へ一意に分解される。これが\textbf{トーマス--ウィグナー回転}であり、二重時空では非共線通常ブーストの合成が生み出す双対スピノルの内部回転として実現される。
+\end{itemize}
+
+\subsection{ゴードン恒等式とボルン密度}
+
+\(-i\gamma^{0}\) がエルミートかつ各 \((-i\gamma^{0})\gamma^{\mu}\) が反エルミートであるため、クリフォード反交換関係 \(\{\gamma(p),\gamma^{\mu}\}=2p^{\mu}I_{4}\)（\(p^{\mu}=\eta^{\mu\nu}p_{\nu}=(-p_{0},p_{1},p_{2},p_{3})\)）に \(\gamma(p)\Phi=im\Phi\) と \(\Psi^{\dagger}\gamma(p)^{\dagger}(-i\gamma^{0})=-im\bar{\Psi}\) を代入すると、同一運動量 \(p\)・質量 \(m\) の任意の二解 \(\Psi,\Phi\) に対する厳密な質量殻ゴードン恒等式
+\begin{equation}
+\label{eq:gordon}
+m\,j^{\mu}=-i\,p^{\mu}\,\bar{\Psi}\Phi
+\end{equation}
+が得られる。その時間成分は \(m\,\Psi^{\dagger}\Phi=p_{0}\,\bar{\Psi}\Phi\) であり、\(m\neq 0\) のすべての質量殻運動量でユークリッド重なりは不変質量双一次形式の \(p_{0}/m\) 倍（縦ブースト~\eqref{eq:boost-overlap} では \(\cosh\alpha\) 倍）となる。
+
+単一スピノル \(\Phi=\Psi\) に対する実確率四元流 \(J^{\mu}\equiv -ij^{\mu}\) は時間成分 \(J^{0}=\Psi^{\dagger}\Psi=\|u_{L}\|^{2}+\|u_{R}\|^{2}\ge 0\) と空間成分 \(\mathbf{r}(u_{R})-\mathbf{r}(u_{L})\) を持ち、~\eqref{eq:dirac-curr-filter} と一致する。\(m\neq 0\) の非零解上では \(p_{0}\neq 0\)、\(\bar{\Psi}\Psi=(m/p_{0})\Psi^{\dagger}\Psi\) は非零実数、かつ \(Q(J)=-(\bar{\Psi}\Psi)^{2}<0\) であり、実確率流は不変長 \(|\bar{\Psi}\Psi|\) を持つ厳密な時間的ベクトルとなる。\(m>0,p_{0}>0\) では \(0<\bar{\Psi}\Psi\le\Psi^{\dagger}\Psi\) が成り立つ。静止運動量を \(p\) へ移す全ローターは静止密度 \(\Psi^{\dagger}\Psi\) を \(p_{0}/m\) 倍する一方、すべての双対ローターはこれを不変に保つ。
+
+\subsection{時空方程式と図上の演算子}
+
+\(p_{\mu}\mapsto -i\partial_{\mu}\) と置き換えると~\eqref{eq:dirac-mom} は自由時空ディラック方程式
+\begin{equation}
+\label{eq:dirac-st}
+\gamma^{\mu}\partial_{\mu}\Psi=-m\Psi
+\end{equation}
+になる。平面波 \(\Psi(x)=\mathrm{e}^{ip_{\mu}x^{\mu}}w\) が~\eqref{eq:dirac-st} を解くのは定数振幅 \(w\in\mathbb{C}^{4}\) が \(p\) で~\eqref{eq:dirac-mom} を解くときに限られ、固定質量 \(m\) の解は複素ベクトル空間をなすため質量殻平面波の有限重ね合わせは再び解となりド・ブロイ位相 \(p_{\mu}x^{\mu}\) を運ぶ。同一実質量 \(m\) の任意の二個の微分可能解に対し確率流 \(j^{\mu}=\bar{\Psi}\gamma^{\mu}\Phi\) は局所保存される：
+\begin{equation}
+\label{eq:curr-cons}
+\partial_{\mu}j^{\mu}=0.
+\end{equation}
+\(\Phi=\Psi\) とおけば、非負密度 \(\rho=\Psi^{\dagger}\Psi\) は \(\Psi=0\) の点でのみ零となり \(\mathbf{J}=-i\mathbf{j}\) とともに連続の方程式 \(\partial_{t}\rho+\nabla\cdot\mathbf{J}=0\) に従う。この \(\rho=\Psi^{\dagger}\Psi\) がボルンの規則の要求する保存非負確率密度であり、符号付き重力因子 \(\Omega=\cos\beta\) ではなく \(\mathbb{C}^{4}\) ヒルベルト層に属する。
+
+平面波位相は鋭い運動量と図上の局在を直ちに分離する：
+\begin{itemize}
+  \item 平面波 \(\mathrm{e}^{ip_{\mu}x^{\mu}}w\)（\(w\neq 0\)）は至るところ一様密度 \(\|w\|^{2}\) を持ちどこでも零にならない。\(m\neq 0\) では非零の質量殻振幅 \(w\) が四元運動量を一意に定め、異なる運動量を持つ二平面波の和は単一運動量固有場ではない。
+  \item 運動量シフト \(\Psi(x)\mapsto\mathrm{e}^{ik_{\mu}x^{\mu}}\Psi(x)\) と図並進 \(\Psi(x)\mapsto\Psi(x+a)\) は位相 \(\mathrm{e}^{ik_{\mu}a^{\mu}}\) だけ非可換である。
+  \item 通常図上の微分可能な場の上で、乗算演算子 \((X^{\nu}\Psi)(x)=x^{\nu}\Psi(x)\) と微分演算子 \(P_{\mu}=-i\partial_{\mu}\) は
+  \begin{equation}
+  \label{eq:chart-ccr}
+  [X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu},
+  \qquad
+  [X^{\nu},X^{\lambda}]=0,
+  \qquad
+  [P_{\mu},P_{\nu}]=0
+  \end{equation}
+  （最後は二階微分可能場上）を満たす。微分可能な場が固有値 \(p_{\mu}\) を持つ全 \(P_{\mu}\) の同時固有場となるのは、並進 \(a\) が位相 \(\mathrm{e}^{ip_{\mu}a^{\mu}}\) 倍するときに限られる。任意の \(X^{\nu}\) 固有場は座標超平面外で（固有値が非実なら全域で）零となるため、位置と運動量の同時固有場は零のみであり、非零の連続場はどの \(X^{\nu}\) の固有場にもならない。
+  \item スピノル値に作用する定数全ローターは \(X^{\nu}\)、\(P_{\mu}\)、および軌道角運動量 \(L_{3}=X^{1}P_{2}-X^{2}P_{1}\) と可換である。\(L_{3}\) は横断座標と横断運動量を同様に回転させ（\([L_{3},X^{1}]=iX^{2}\)、\([L_{3},X^{2}]=-iX^{1}\)、\([L_{3},P_{1}]=iP_{2}\)、\([L_{3},P_{2}]=-iP_{1}\)）、\(X^{3},P_{3},P_{0}\) と可換である。
+\end{itemize}
+\(M\in\mathrm{SL}(2,\mathbb{C})\) の時空共変性は \(\Psi'(x)=S(M)\,\Psi\bigl(\Lambda(M)^{\mathsf{T}}x\bigr)\) で成り立ち、~\eqref{eq:dirac-st} の解を保存し運動量 \(p\)・振幅 \(w\) の平面波を運動量 \(\Lambda(M)p\)・振幅 \(S(M)w\) の平面波へ送る。
+
+\subsection{電磁結合と磁気回転比 \texorpdfstring{\(2\)}{2}}
+
+最小結合の共変微分 \(D_{\mu}=\partial_{\mu}-ieA_{\mu}\) によって電磁四元ポテンシャル \(A_{\mu}\) を導入すると
+\begin{equation}
+\label{eq:dirac-em}
+\gamma^{\mu}D_{\mu}\Psi=-m\Psi
+\end{equation}
+が得られる。これは任意の微分可能スカラー \(\chi\) に対する局所 \(\mathrm{U}(1)\) ゲージ変換 \(\Psi\mapsto\mathrm{e}^{ie\chi}\Psi\)、\(A_{\mu}\mapsto A_{\mu}+\partial_{\mu}\chi\) のもとで共変である。スカラー位相因子 \(\mathrm{e}^{ie\chi}\) はすべての全ローターと可換であり \(\mathrm{SU}(2)\) 双対ローターとは異なる。定数ポテンシャル \(a_{\mu}\) では、平面波 \(\mathrm{e}^{ip_{\mu}x^{\mu}}w\) が~\eqref{eq:dirac-em} を解くのは \(w\) が運動学的運動量 \(p-ea\) で運動量空間方程式を解くときに限られる。実の \(m,e,A_{\mu}\) に対しディラック流 \(\bar{\Psi}\gamma^{\mu}\Phi\) はゲージ不変かつ~\eqref{eq:dirac-em} の解上で局所保存され、ボルン密度 \(\rho=\Psi^{\dagger}\Psi\) は電磁結合のもとでも保たれる。
+
+二階微分可能なスピノル上で \([D_{\mu},D_{\nu}]\Psi=-ieF_{\mu\nu}\Psi\)（\(F_{\mu\nu}=\partial_{\mu}A_{\nu}-\partial_{\nu}A_{\mu}\)）が成り立つ。~\eqref{eq:dirac-em} に \(\gamma^{\nu}D_{\nu}\) を作用させて \(\gamma^{\mu}\gamma^{\nu}=\eta^{\mu\nu}+\frac12[\gamma^{\mu},\gamma^{\nu}]\) と分けると、二階パウリ--ディラック方程式
+\begin{equation}
+\label{eq:pauli-dirac}
+\eta^{\mu\nu}D_{\mu}D_{\nu}\Psi-\frac{ie}{2}\,F_{\mu\nu}\gamma^{\mu}\gamma^{\nu}\Psi=m^{2}\Psi
+\end{equation}
+が得られる。\(e=0\) では各成分が自由クライン--ゴルドン方程式 \(\eta^{\mu\nu}\partial_{\mu}\partial_{\nu}\Psi=m^{2}\Psi\) に従う。磁場 \(\mathbf{B}=(F_{23},F_{31},F_{12})\) と電場 \(E_{k}=F_{k0}\) を用いれば、場強度項はワイル表現でブロック対角となる：
+\begin{equation}
+\label{eq:weyl-em-blocks}
+-\frac{ie}{2}\,F_{\mu\nu}\gamma^{\mu}\gamma^{\nu}
+=\begin{pmatrix}
+e\,\boldsymbol{\sigma}\cdot(\mathbf{B}+i\mathbf{E}) & 0 \\
+0 & e\,\boldsymbol{\sigma}\cdot(\mathbf{B}-i\mathbf{E})
+\end{pmatrix}.
+\end{equation}
+これは \(\mathrm{Cl}(3,1)\) のファラデー・バイベクトル分解 \(F=\mathbf{E}\cdot(i\boldsymbol{\Gamma})+\mathbf{B}\cdot\boldsymbol{\Gamma}\)~\cite{dst-main}をそのまま映している：
+\begin{itemize}
+  \item 磁場項 \(e\,\boldsymbol{\sigma}\cdot\mathbf{B}=ie\sum_{a}B_{a}(-i\sigma_{a})\) は双対生成子 \(-i\sigma_{a}\) を通じて両ワイルブロックに\emph{同一}に作用し、磁場をリトル群のスピンへ直接結合させる。
+  \item 電場項 \(\pm ie\,\boldsymbol{\sigma}\cdot\mathbf{E}\) は通常ブースト生成子 \(V(\boldsymbol{\alpha})\) と同じく両ブロック間で符号を反転する。
+\end{itemize}
+\(\Pi_{k}=-iD_{k}\) とおけば空間運動項と磁場項は厳密なパウリ平方
+\begin{equation}
+\label{eq:pauli-sq}
+(\boldsymbol{\sigma}\cdot\boldsymbol{\Pi})^{2}=\boldsymbol{\Pi}^{2}-e\,\boldsymbol{\sigma}\cdot\mathbf{B}
+\end{equation}
+へまとまり、一次クリフォード方程式から磁気回転比 \(g=2\) が直接固定される（第\ref{sec:dynamics}節）。
+
+\subsection{双対写像、荷電共役、および反粒子}
+\label{subsec:antiparticle}
+
+擬スカラー双対写像 \(X\mapsto Xi\) はディラック・スピノル上に行列
+\begin{equation}
+\label{eq:omega-mat}
+\omega=\gamma^{0}\gamma^{1}\gamma^{2}\gamma^{3}=i\gamma^{5}
+=\begin{pmatrix} iI_{2} & 0 \\ 0 & -iI_{2} \end{pmatrix}
+\end{equation}
+として作用する。これは \(\omega^{2}=-I_{4}\) を満たし、すべての \(\gamma^{\mu}\) と反可換、すべての全ローター \(S(M)\) と可換である。したがって \(\Psi\mapsto\omega\Psi\) は質量 \(m\)・運動量 \(p\) の解を同一質量・運動量 \(-p\) の解へ写す。ディラック・スピノル上では、双対写像による時間の向きの反転は四元運動量とエネルギー符号の反転として現れる。静止では \(\omega(u,iu)=i(u,-iu)\) が \((-m,0,0,0)\) での解となり、\(\omega\) は \(J^{\mu}\) と \(\rho=\Psi^{\dagger}\Psi\) を不変に保ちつつ \(\bar{\Psi}\Psi\) の符号を反転させる。時空上では \(\omega\Psi(-x)\) が点反転ポテンシャル \(-A_{\mu}(-x)\) 中の同電荷 \(e\) の解となる。
+
+双対スピノル空間 \(\mathbb{C}^{2}\) には第二の構造が備わっている。反線形な四元数スピン反転
+\begin{equation}
+\label{eq:quat-J}
+J(u_{0},u_{1})=(u_{1}^{*},\,-u_{0}^{*})=i\sigma_{y}\,u^{*}
+\end{equation}
+は \(J^{2}=-I\)、ノルム保存 \(\|Ju\|^{2}=\|u\|^{2}\)、直交性 \(\langle u,Ju\rangle=0\) を満たし、すべての双対ローター \(U\in\mathrm{SU}(2)\) と可換であり、すべての軸に沿うスピンベクトルを反転させる：\(m(Ju)=\overline{m}(u)\)、すなわち \(\mathbf{r}(Ju)=-\mathbf{r}(u)\)~\cite{dst-main}。一般の全ローター \(M\in\mathrm{SL}(2,\mathbb{C})\) に対しては \(J(Mu)=(M^{\dagger})^{-1}Ju\) が成り立つ。ゆえに荷電共役
+\begin{equation}
+\label{eq:charge-conj}
+\Psi^{c}=(-J u_{R},\,J u_{L})
+\qquad\bigl(\Psi=(u_{L},u_{R})\bigr)
+\end{equation}
+はすべての \(\gamma^{\mu}\) および全ローター \(S(M)\) と可換な反線形対合（\((\Psi^{c})^{c}=\Psi\)）である。反線形性により~\eqref{eq:dirac-mom} の \(im\) の符号を反転するため、\(p\) での解を \(-p\) での解へ全単射に写す。電磁ポテンシャル \(A_{\mu}\) 中では \(\Psi^{c}\) は同一ポテンシャル \(A_{\mu}\) で逆電荷 \(-e\) の解となり、平面波 \(\mathrm{e}^{ip_{\mu}x^{\mu}}w\) を負振動数波 \(\mathrm{e}^{-ip_{\mu}x^{\mu}}w^{c}\) へ送る。また単一スピノルの \(\rho\) と \(J^{\mu}\) を保ち \(\bar{\Psi}\Psi\) の符号を反転する。
+
+いずれの操作も単独では逆電荷の正エネルギー状態を与えない。両者の合成である反粒子写像
+\begin{equation}
+\label{eq:antiparticle}
+\Psi\longmapsto\omega\Psi^{c}
+\end{equation}
+はすべての全ローターと可換であり、質量 \(m\)・運動量 \(p\) の解を同一質量・\emph{同一}運動量 \(p\) の解へ写し、\(\rho\)、\(J^{\mu}\)、および \(\bar{\Psi}\Psi\) をすべて保存する。時空上では \(\omega\Psi^{c}(-x)\) が点反転ポテンシャル \(-A_{\mu}(-x)\) で逆電荷 \(-e\) の~\eqref{eq:dirac-em} を解き、運動量 \(p\) の平面波を振幅 \(\omega w^{c}\) の同一運動量 \(p\) 平面波へ写す。静止では
+\begin{equation}
+\label{eq:antiparticle-rest}
+\omega\bigl(\Psi_{\mathrm{rest}}(u)\bigr)^{c}=-\begin{pmatrix} Ju \\ iJu \end{pmatrix}=-\Psi_{\mathrm{rest}}(Ju)
+\end{equation}
+となり、スピン反転された双対スピノル \(Ju\) の静止解を与える。これはシュテュッケルベルク--ファインマン解釈~\cite{stueckelberg1941,feynman1949}を完全に代数内部で実現するものである。すなわち荷電共役が電荷とエネルギーを反転させ、双対写像 \(X\mapsto Xi\) が時間の向きを反転させて、時間を遡る荷電共役解を同一四元運動量で時間順行する反粒子へと転ずる。
+
+\section{二双対スピノルともつれ}
+\label{sec:entanglement}
+
+質量粒子のスピンはその双対スピノル \(u\in\mathbb{C}^{2}\) が担うため、二質量粒子の結合スピン状態はテンソル積空間 \(\mathbb{C}^{2}\otimes\mathbb{C}^{2}\) のベクトル \(\Psi\) であり、\(e_{i}\otimes e_{j}\) の振幅からなる \(2\times 2\) 複素行列 \(\Psi_{ij}\) として表される。独立な局所ローター \(A,B\in\mathrm{SL}(2,\mathbb{C})\)（とりわけ局所双対ローター \(A,B\in\mathrm{SU}(2)\)）は
+\begin{equation}
+\label{eq:local-rotor}
+\Psi\longmapsto A\,\Psi\,B^{\mathsf{T}}
+\end{equation}
+と作用し、分離可能な積状態 \((u\otimes v)_{ij}=u_{i}v_{j}\) は階数 \(\le 1\) の行列をなす。
+
+行列式 \(\det\Psi\) が厳密な反対称もつれ不変量である~\cite{dst-main}：
+\begin{equation}
+\label{eq:concurrence}
+\det\bigl(A\,\Psi\,B^{\mathsf{T}}\bigr)=(\det A)(\det\Psi)(\det B)=\det\Psi,
+\qquad
+\det(u\otimes v)=0,
+\qquad
+4\,|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}
+\end{equation}
+（ただし \(\|\Psi\|_{F}^{2}=\sum_{i,j}|\Psi_{ij}|^{2}\)）。\(\mathrm{SU}(2)\) の局所双対ローターは \(\det\Psi\) とフロベニウス・ノルム \(\|\Psi\|_{F}\) の双方を保存するため、コンカレンス \(C=2|\det\Psi|/\|\Psi\|_{F}^{2}\in[0,1]\) は独立な局所双対回転のもとで厳密に不変であり、局所双対ローターがもつれを生成・消去することはできない。
+
+すべての共通双対ローター \(U\otimes U\) によって固定される結合状態は、スピン一重項
+\begin{equation}
+\label{eq:singlet-def}
+\varepsilon=e_{\uparrow}\otimes e_{\downarrow}-e_{\downarrow}\otimes e_{\uparrow}
+=\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}
+\end{equation}
+の張る一意の複素直線をなす。一重項はすべての共通全ローター \(M\in\mathrm{SL}(2,\mathbb{C})\) に対し \(M\varepsilon M^{\mathsf{T}}=(\det M)\varepsilon=\varepsilon\) を満たし、\(C=1\) で~\eqref{eq:concurrence} の等号を達成する。さらに~\eqref{eq:quat-J} の四元数スピン反転 \(J\) を用いて基底に依らず
+\begin{equation}
+\label{eq:singlet-J}
+J(u)\otimes u-u\otimes J(u)=\|u\|^{2}\,\varepsilon
+\qquad(\forall\,u\in\mathbb{C}^{2})
+\end{equation}
+と構成される。積状態 \(u\otimes v\) との重なりは \(-\langle Ju,v\rangle\) であり、\(u\) と \(v\) が同一射線（平行スピン）にあるとき零となり、反転対 \(v=Ju\) に対して \(-\|u\|^{2}\) をとる。
+
+規格化された結合状態（\(\|\Psi\|_{F}=1\)）上で各粒子の縮約ブロッホベクトル長は \(\sqrt{1-C^{2}}\) であり、積状態（\(C=0\)）では各粒子が純粋なスピン方向を持つのに対し、一重項（\(C=1\)）ではどちらの粒子も固有のスピン方向を持たない。粒子交換 \(\Psi\mapsto\Psi^{\mathsf{T}}\) はすべての共通ローター \(M\otimes M\) と可換であり、\(\mathbb{C}^{2}\otimes\mathbb{C}^{2}\) を反対称一重項直線（\(\varepsilon^{\mathsf{T}}=-\varepsilon\)、全スピン \(0\)）と三次元対称三重項（\(\Psi^{\mathsf{T}}=\Psi\)、全スピン \(1\)）へ分割する。任意の非零 \(u\in\mathbb{C}^{2}\) に対し射線 \(\mathbb{C}u\) の直交補空間は一意のスピン反転射線 \(\mathbb{C}Ju\) であり、これら二射線が \(\mathbb{C}^{2}\) を尽くす。同一射線上の二双対スピノルは対称積 \((u\otimes u)^{\mathsf{T}}=u\otimes u\) を作りその反対称化は恒等的に零となるため、反復射線はスピン \(0\) 一重項を占有できず、一つの空間席に第三の互いに直交する射線は存在しない。この双対スピノル直交性が各空間モード上のパウリ排他原理の基礎をなし、フェムトメートル重なり領域では質量チャンネルの有界な負時間斥力コアによって補強される~\cite{dst-electron-shell}（これは相対論的スピン--統計定理の証明とは別である）。
+
+粒子 1 の単位軸 \(\hat{\mathbf{a}}\) と粒子 2 の単位軸 \(\hat{\mathbf{b}}\) に沿うスピン測定では、規格化一重項 \(\varepsilon/\sqrt{2}\) の各単粒子期待値は零であり、結合相関は~\cite{dst-main}
+\begin{equation}
+\label{eq:singlet-corr}
+E(\hat{\mathbf{a}},\hat{\mathbf{b}})
+=\frac12\operatorname{Tr}\!\bigl(\varepsilon^{\dagger}(\hat{\mathbf{a}}\cdot\boldsymbol{\sigma})\,\varepsilon\,(\hat{\mathbf{b}}\cdot\boldsymbol{\sigma})^{\mathsf{T}}\bigr)
+=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}
+\end{equation}
+となる。結果 \(s,t=\pm 1\) は確率 \((1-st\,\hat{\mathbf{a}}\cdot\hat{\mathbf{b}})/4\) で生起し、なす角 \(\theta\) の軸上で逆結果が出る確率は \(\cos^{2}(\theta/2)\) である。
+
+二つの相補的境界性質が DST におけるもつれの操作的地位を定める：
+\begin{enumerate}
+  \item \textbf{厳密な無信号性。} 任意の結合状態 \(\Psi\) と粒子 1 への任意の局所双対ローター \(U\in\mathrm{SU}(2)\)（\(\Psi\mapsto U\Psi\)）に対し、ユニタリ性 \(U^{\dagger}U=I_{2}\) より
+  \begin{equation}
+  \label{eq:no-signal}
+  \operatorname{Tr}\!\bigl((U\Psi)^{\dagger}(U\Psi)\,(\hat{\mathbf{b}}\cdot\boldsymbol{\sigma})^{\mathsf{T}}\bigr)
+  =\operatorname{Tr}\!\bigl(\Psi^{\dagger}\Psi\,(\hat{\mathbf{b}}\cdot\boldsymbol{\sigma})^{\mathsf{T}}\bigr)
+  \end{equation}
+  が成り立つ。同様に粒子 1 の二射影結果 \((I_{2}\pm\hat{\mathbf{a}}\cdot\boldsymbol{\sigma})/2\) について和をとれば粒子 2 の縮約統計は \(\hat{\mathbf{a}}\) に一切依存しない。もつれ相関は信号を伝送せず、情報は通常セクターの光円錐に沿ってのみ伝播する。
+  \item \textbf{粒子局所変数限界を超えるベル--CHSH 破れ。} 各粒子の測定結果がその粒子固有の局所変数（独立な単粒子双対位相など）により定まる任意の模型は、クラウザー--ホーン--シモニー--ホルト不等式 \(|S|\le 2\)~\cite{bell1964,chsh1969}に従う。ここで
+  \begin{equation}
+  \label{eq:chsh-def}
+  S=E(\hat{\mathbf{a}},\hat{\mathbf{b}})+E(\hat{\mathbf{a}},\hat{\mathbf{b}}')+E(\hat{\mathbf{a}}',\hat{\mathbf{b}})-E(\hat{\mathbf{a}}',\hat{\mathbf{b}}')
+  \end{equation}
+  である。一重項~\eqref{eq:singlet-corr} に対し \(\hat{\mathbf{a}}=(1,0,0)\)、\(\hat{\mathbf{a}}'=(0,1,0)\)、\(\hat{\mathbf{b}}=(-1,-1,0)/\sqrt{2}\)、\(\hat{\mathbf{b}}'=(-1,1,0)/\sqrt{2}\) を選べば
+  \begin{equation}
+  \label{eq:chsh-val}
+  S=2\sqrt{2}>2
+  \end{equation}
+  となりツィレルソン上限に達する。アインシュタイン--ポドルスキー--ローゼンが問うた相関~\cite{epr1935}は、各粒子が別個に担う双対位相の古典相関ではなく、分離不能な結合双対状態 \(\Psi\in\mathbb{C}^{2}\otimes\mathbb{C}^{2}\) の性質である。
+\end{enumerate}
+
+\section{束縛電子と球面溝}
+\label{sec:orbit}
+
+第\ref{sec:dirac}節のディラック電子は自由粒子――静止では \((u,iu)\) として双対スピノルから組まれド・ブロイ位相 \((Et-\mathbf{p}\cdot\mathbf{x})/\hbar\) を運ぶ質量殻スピノル――である。電子を原子核に束縛する際、その位相を円軌道条件 \(pr=n\hbar\) で閉じることはせず、遠心力項 \(L^{2}/(m_{e}r^{3})\) も加えない。代わって電磁相互作用は重力を支配するのと同一の符号付き時間・双対枠幾何を通じて働く~\cite{dst-main,dst-electron-shell}。
+
+電磁チャンネルでは、巻き戻された場の角 \(\beta_{E}(r)\in(0,\infty)\) が双曲構成則
+\begin{equation}
+\label{eq:em-constitutive}
+\sinh^{2}\!\left(\frac{\beta_{E}(r)}{\sqrt{2}}\right)=\frac{\ell_{E}}{r},
+\qquad
+\Omega_{E}(r)=\cos\beta_{E}(r),
+\qquad
+\ell_{E}=\frac{\hbar}{m_{e}c}
+\end{equation}
+に従う（\(\ell_{E}\) は電子の換算コンプトン波長~\cite{compton1923}）。電荷 \(q_{1},q_{2}\) の対ポテンシャルは \((0,\infty)\) 全域で滑らかかつ厳密に有界である：
+\begin{equation}
+\label{eq:em-potential}
+V_{E}(r)=\frac{k q_{1}q_{2}}{4\ell_{E}}\bigl(1-\cos^{4}\beta_{E}(r)\bigr),
+\qquad
+F_{E}(r)=-\frac{dV_{E}}{dr}=\kappa\bigl(\beta_{E}(r)\bigr)\,\frac{k q_{1}q_{2}}{r^{2}},
+\end{equation}
+ここで変調因子は
+\begin{equation}
+\label{eq:kappa-def}
+\kappa(\beta)=\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}
+\end{equation}
+である。第一時間反転障壁 \(r_{E,0}^{\mathrm{null}}=\ell_{E}/\sinh^{2}(\pi/(2\sqrt{2}))\approx 0.5458\,\ell_{E}\approx 210.8\,\mathrm{fm}\) の外側では \(\Omega_{E}=\cos\beta_{E}>0\) かつ \(0<\kappa(\beta_{E})<1\) であり異符号電荷は引き合い同符号電荷は退け合う。第一負時間反転層（\(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\)、\(\pi/2<\beta_{E}<\pi\)、\(\Omega_{E}<0\)）では固有時が後ろ向きに流れて両パリティが反転し、異符号電荷が\emph{退け合い}同符号電荷が\emph{引き合う}。ゆえにすべての障壁 \(r_{E,n}^{\mathrm{null}}=\ell_{E}/\sinh^{2}((n+\frac12)\pi/\sqrt{2})\) は、角運動量も極発散もなしに外側引力と内側負時間斥力が滑らかに出会う、深さ \(-\frac{Z\alpha}{4}m_{e}c^{2}\)（\(Z=1\) で \(\approx -932.2\,\mathrm{eV}\)）の有限かつ底の平らな四次\emph{球面溝}を形成する~\cite{dst-electron-shell}。
+
+四つの構造的特徴がこれらの球面溝を古典的ボーア模型~\cite{bohr1913}から区別する：
+\begin{enumerate}
+  \item \textbf{内向きの幾何級数障壁列と外向きのボーア梯子。} 時間反転障壁列 \(r_{E,n}^{\mathrm{null}}\) は \(r_{E,n+1}^{\mathrm{null}}/r_{E,n}^{\mathrm{null}}\to\mathrm{e}^{-\sqrt{2}\pi}\approx 0.0118\) として\emph{内向き}に縮小する。これらは外向きのボーア半径 \(r_{n}=n^{2}a_{0}\)（\(a_{0}=\ell_{E}/\alpha\approx 251.1\,r_{E,0}^{\mathrm{null}}\)）を再現せず、\(pr=n\hbar\) が殻を選ぶこともない。双対ローターの一回転 \(2\pi\) はすべての半径で \(R_{\mathrm{dual}}(2\pi)=-I_{2}\) を残すのみであり軌道運動量を含まない。
+  \item \textbf{原子スケールでの動径ボーム曲率釣り合い。} 外側の正時間井戸（\(r>r_{E,0}^{\mathrm{null}}\)）の深部では、角運動量零の純動径実指数振幅 \(\psi(r)=\mathrm{e}^{-r/a}\) が外向きのボーム量子曲率力 \(F_{Q}(r)=+\hbar^{2}/(m_{e}ar^{2})\)~\cite{bohm1952}を生む。これを符号付きクーロン引力 \(-\kappa(\beta_{E}(r))ke^{2}/r^{2}\) と釣り合わせると局所減衰長が一意に定まる：
+  \begin{equation}
+  \label{eq:bohr-decay-shift}
+  a(r_{*})=\frac{a_{0}}{\kappa\bigl(\beta_{E}(r_{*})\bigr)}>a_{0},
+  \qquad
+  \frac{a(a_{0})}{a_{0}}\approx 1.02960.
+  \end{equation}
+  \(r_{*}=a_{0}\)（\(\kappa(\beta_{E}(a_{0}))\approx 0.97125\)）では \(2.96\%\) の \(O(\alpha)\) 外向き伸長が生じ、外側井戸全域で \(d\kappa/dr>0\) であるため、このような曲率釣り合いはすべて\emph{動径方向に復元}（\(F_{\mathrm{net}}'(r_{*})=-(ke^{2}/r_{*}^{2})\,d\kappa/dr|_{r_{*}}<0\)）する~\cite{dst-electron-shell}。
+  \item \textbf{双対スピノル角席数としての主殻収容数。} 収容数 \(2,8,18,32\)（\(2n^{2}\)）は動径障壁番号ではなく、次数 \(l=0,1,2,3\) の \(2l+1=1,3,5,7\) 個の方向モード（角運動量平方応答 \(l(l+1)=0,2,6,12\)）のそれぞれに \(\mathrm{SU}(2)\) 双対スピノルとその一意の直交スピン反転対 \(Ju\) を割り当てた席数である。
+  \item \textbf{外側井戸での多電子および共有結合均衡。} \(\kappa(\beta_{E}(r))\) が \(r_{E,0}^{\mathrm{null}}\) の \(0\) から無限遠の \(1\) へ単調増加するため、\(r_{E,0}^{\mathrm{null}}\) のすぐ外側では近距離の核引力がより長い電子間弦の斥力に比べて抑制される。その結果、二電子直径（\(Z\ge 1\)）から正多面体殻に至るすべての弦が半径より長い一中心対称殻が外側正時間井戸内で直接に復元的な動径均衡と有限束縛エネルギーをもって閉じ、二陽子・二電子系は辺長 \(a_{\mathrm{sq}}\approx 1.2080\,\ell_{E}\approx 466.5\,\mathrm{fm}\) の共有結合正方形に完全な三次元極小を持つ~\cite{dst-electron-shell}。
+\end{enumerate}
+式~\eqref{eq:em-constitutive}--\eqref{eq:kappa-def} の原子・共有結合・金属・結晶への完全な帰結は姉妹論文~\cite{dst-electron-shell}で詳述されている。
+
+\section{枠角剛性と質量の境界}
+\label{sec:mass}
+
+DST において静止質量 \(m\) は、その数値自体は代数から導出されないまま、二つの厳密な構造に入る：
+\begin{itemize}
+  \item \textbf{量子ディラック・セクター}（第\ref{sec:lightfilter}・\ref{sec:dirac}節）では、\(m\) は \(\gamma(p)\Psi=im\Psi\) における \(u_{L}\) と \(u_{R}\) のカイラル結合であり、空間鏡像をなす二つのヌル像 \(m(u)\) と \(\overline{m}(u)\) を時間的静止確率流 \((2\|u\|^{2},0,0,0)\)（\(Q(J)=-4\|u\|^{4}\)）へ組む。
+  \item \textbf{重力チャンネル}~\cite{dst-main}では、\(m\) は質量殻 \(H_{\sigma_{E}}=\sigma_{E}\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) に入り、普遍的放出加速度 \(a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega\) から恒等的に相殺されて弱い等価原理を与える一方、粒子質量スペクトルそのものは導かない。
+\end{itemize}
+
+これに対し、粒子固有の通常ブースト・ラピディティ \(\phi_{a}\) と双対回転角 \(\theta_{a}\) の差に対する調和模型ポテンシャル
+\begin{equation}
+\label{eq:v-stiff}
+V_{\mathrm{stiff}}=\frac12 m\sum_{a=1}^{3}\delta_{a}^{2},
+\qquad
+\delta_{a}=\phi_{a}-\theta_{a}
+\end{equation}
+によって \(m\) の数値を力学的に生成できるか否かを検討しておく。この候補ポテンシャルはあくまで粒子固有の仮説であり、重力場ポテンシャル \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\)~\cite{dst-main}とは完全に別物である。さらにこれはヒッグス機構~\cite{higgs1964,englert-brout1964}を与えない：
+\begin{enumerate}
+  \item 標準模型では四次ヒッグス・ポテンシャルが対称点から離れた非零の真空期待値を獲得し、その周りの曲率がボソン質量とワインバーグ角を生む。ここでは~\eqref{eq:v-stiff} は整列点 \(\delta_{a}=0\) で最小となる。
+  \item 第\ref{sec:dynamics}節で解析する異符号運動項の候補粒子作用のもとでは、すべての定数位相遅れ \(\delta_{a}\) は振動せず自由（\(\ddot{\delta}_{a}=0\)）であり、非零の調和遅れは平衡不整合へ落ち着く代わりに共通角 \(\sigma_{a}=\phi_{a}+\theta_{a}\) を際限なく加速させる。
+  \item ~\eqref{eq:v-stiff} を原点外の四次井戸へ置き換えて非零の遅れを凍結できるのは両運動項の符号を正に揃えた場合に限られ、その場合も共通位相は平坦方向のまま速度が任意の初期データとなり、\(W/Z\) 質量もワインバーグ角も導かれない。
+\end{enumerate}
+したがって静止質量値 \(m_{e},m_{p},\dots\) は枠角剛性からの代数的帰結ではなく、第\ref{sec:status}節の台帳に記録される観測入力に留まる。
+
+\section{量子運動学、ローター角作用、および重力結合}
+\label{sec:dynamics}
+
+\(\mathrm{SU}(2)\) 双対スピノルの代数的運動学（第\ref{sec:quantumstates}--\ref{sec:entanglement}節）および符号付き時間重力質量殻~\cite{dst-main}は明確である。他方、両者を統合する単一の力学作用はなお開いた課題である。その境界を完全に透明にするため、単一粒子の六つの固有ローター角 \((\phi_{a},\theta_{a})\) に対する自然な候補作用を、ディラック方程式がすでに供給する厳密なスピン歳差力学と並べて解析する。
+
+\subsection{候補粒子ローター作用の解析}
+
+通常ラピディティ \(\phi_{a}\) の双曲（ブースト）的性格と双対角 \(\theta_{a}\) の楕円（回転）的性格を反映する異符号運動項の有効粒子作用
+\begin{equation}
+\label{eq:s-particle}
+S_{\mathrm{particle}}=\int\left[\frac12\sum_{a=1}^{3}\dot{\phi}_{a}^{2}
+-\frac12\sum_{a=1}^{3}\dot{\theta}_{a}^{2}
+-\frac{m}{2}\sum_{a=1}^{3}(\phi_{a}-\theta_{a})^{2}\right]dt
+\end{equation}
+を考える。この異符号運動項はローターのユニタリ性からの導出ではなく書かれた模型の一部である。各軸で共通角 \(\sigma_{a}=\phi_{a}+\theta_{a}\) と位相遅れ \(\delta_{a}=\phi_{a}-\theta_{a}\) へ変換すると、単軸ラグランジアンは恒等的に
+\begin{equation}
+\label{eq:L-mixed}
+L=\frac12\dot{\sigma}\dot{\delta}-\frac{m}{2}\delta^{2}
+\end{equation}
+となる。オイラー--ラグランジュ方程式は
+\begin{equation}
+\label{eq:el-opp}
+\ddot{\phi}_{a}=-m(\phi_{a}-\theta_{a}),
+\qquad
+\ddot{\theta}_{a}=-m(\phi_{a}-\theta_{a})
+\end{equation}
+であり、双方の角が同一の加速度を受ける。差と和をとれば \(\ddot{\delta}_{a}=0\) および \(\ddot{\sigma}_{a}=-2m\delta_{a}\) となる。すなわち位相遅れは\emph{完全に自由}であり、剛性項は純粋に共通角を駆動する源として働く。単軸上の厳密な一般解は
+\begin{equation}
+\label{eq:sol-opp}
+\delta(t)=\delta_{0}+\nu t,
+\qquad
+\sigma(t)=\sigma_{0}+\dot{\sigma}_{0}t-m\delta_{0}t^{2}-\frac{m\nu}{3}t^{3}
+\end{equation}
+である。\(m>0\) のとき、凍結した非零遅れ \(\delta_{0}\) は \(\sigma(t)\) を二次関数的に \(-\operatorname{sgn}(\delta_{0})\infty\) へ、非零遅れ速度 \(\nu\) は三次関数的に \(\mp\infty\) へ送り、全時刻にわたり角が有界に留まるのは \(\delta_{0}=\nu=\dot{\sigma}_{0}=0\) の場合に限られる。
+
+式~\eqref{eq:L-mixed} の保存ヤコビ積分（正準ハミルトニアン）は
+\begin{equation}
+\label{eq:jacobi-opp}
+E=\frac12\dot{\phi}^{2}-\frac12\dot{\theta}^{2}+\frac{m}{2}\delta^{2}
+=\frac12\dot{\sigma}\dot{\delta}+\frac{m}{2}\delta^{2}
+\end{equation}
+である。解~\eqref{eq:sol-opp} に沿って、\(\dot{\sigma}(t)\) の二次成長が \(\frac{m}{2}\delta(t)^{2}\) の二次成長を恒等的に打ち消すため、\(\sigma(t)\) が発散するにもかかわらず \(E(t)\) は初期値 \(\frac12\nu\dot{\sigma}_{0}+\frac{m}{2}\delta_{0}^{2}\) に厳密に保たれる。この積分は厳密解上ですでに不定符号である（\(\delta_{0}=0,\dot{\phi}=0,\dot{\theta}\neq 0\) で \(E<0\)、静止した非零遅れ \(\dot{\phi}=\dot{\theta}=0,\delta_{0}\neq 0\) で \(E>0\)）。各軸の運動ヘッセ行列式は \((\dot{\phi},\dot{\theta})\) で \(-1\)（\((\dot{\sigma},\dot{\delta})\) で \(-\frac14\)）であり、外部発展パラメータ \(t\) においてルジャンドル変換は大域的に可逆である。
+
+隣接する二つの符号選択により、~\eqref{eq:s-particle} がコンプトン振動子を与えない理由が明確になる：
+\begin{itemize}
+  \item 暴走符号型 \(\ddot{\phi}=m\delta\)、\(-\ddot{\theta}=m\delta\) は \(\ddot{\delta}=2m\delta\) に従い、非有界な双曲成長 \(\delta(t)=A\cosh(\sqrt{2m}\,t)+B\sinh(\sqrt{2m}\,t)\) を生む。
+  \item 振動子が現れるのは\emph{双方}の運動項を正とした同符号模型 \(L_{+}=\frac12\dot{\phi}^{2}+\frac12\dot{\theta}^{2}-\frac{m}{2}(\phi-\theta)^{2}\) のみであり、自由共通角 \(\ddot{\sigma}=0\)、\(\ddot{\delta}+2m\delta=0\)、正定値運動ヘッセ行列式 \(+1\)、および \(m\ge 0\) で非負のヤコビ積分 \(E_{+}=\frac14\dot{\sigma}_{0}^{2}+\frac{m}{2}(A^{2}+B^{2})\) を与える。それでも（\(\hbar=c=1\) 単位で）その振動数 \(\sqrt{2m}\) がコンプトン振動数 \(m\) と一致するのは孤立値 \(m=0\) と \(m=2\) に限られる。
+\end{itemize}
+このように~\eqref{eq:s-particle} は調和位相遅れからド・ブロイ位相 \((Et-\mathbf{p}\cdot\mathbf{x})/\hbar\) やコンプトン干渉を導かない。自由遅れ速度 \(\nu\) を \(E/\hbar\) と読むのは一つの解釈に留まる一方、ド・ブロイ位相そのものはすでに第\ref{sec:dirac}節の時空ディラック平面波から直接現れている。
+
+\subsection{双対ローターのスピン発展、パウリ--ディラック架橋、および重力結合}
+
+量子力学の発展が代数的に固定されているのは、双対ローターのスピン発展と電磁最小結合である。双対ローター \(R_{\mathrm{dual}}(t\boldsymbol{\omega})=\exp\bigl(-\frac{i}{2}t\,\boldsymbol{\omega}\cdot\boldsymbol{\sigma}\bigr)\) は双対スピノル \(u(t)=R_{\mathrm{dual}}(t\boldsymbol{\omega})u_{0}\) を
+\begin{equation}
+\label{eq:spin-schrod}
+i\,\dot{u}=\frac12(\boldsymbol{\omega}\cdot\boldsymbol{\sigma})\,u
+\end{equation}
+に従って発展させ、光円錐の時間重み \(m^{0}(u(t))=\|u_{0}\|^{2}\) を保存する。このスピン発展はスカラー図位相 \(\mathrm{e}^{-ip_{0}t}I_{2}\) と構造的に異なる。スカラー位相 \(\mathrm{e}^{i\alpha}I_{2}\) が \(\mathrm{SU}(2)\) に属するのは \(\mathrm{e}^{i\alpha}=\pm 1\) のときに限られるため、定数外部ポテンシャル \(V\) が全時刻 \(t\) で双対ローター \(\mathrm{e}^{-iVt}I_{2}\) を与えるのは \(V=0\) のみであり、跡零の磁気スピン・ハミルトニアン \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\) は決して図位相にならない。
+
+第\ref{sec:dirac}節のパウリ平方~\eqref{eq:pauli-sq}、\((\boldsymbol{\sigma}\cdot\boldsymbol{\Pi})^{2}=\boldsymbol{\Pi}^{2}-e\,\boldsymbol{\sigma}\cdot\mathbf{B}\) を \(2m\)（\(m\neq 0\)）で割ると、図上の軌道運動項 \(\boldsymbol{\Pi}^{2}/(2m)\) と内部の双対セクター・スピン・ハミルトニアン
+\begin{equation}
+\label{eq:spin-ham}
+H_{\mathrm{spin}}=-\frac{e}{2m}\,\boldsymbol{\sigma}\cdot\mathbf{B}
+=\frac12(\boldsymbol{\omega}\cdot\boldsymbol{\sigma}),
+\qquad
+\boldsymbol{\omega}=-\frac{e}{m}\,\mathbf{B}
+\end{equation}
+が分離される。これは両ワイルブロックに同一に作用し、サイクロトロン角速度 \(|e|\|\mathbf{B}\|/m\)（磁気回転比 \(g=2\)）の厳密な \(\mathrm{SU}(2)\) 双対回転としてスピン歳差を駆動する一方、図引数 \(x^{\mu}\) がシュレーディンガー定義域と正準交換関係 \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\) を担う。
+
+静的重力チャンネル~\cite{dst-main}では、周囲の物質が \(\sinh^{2}(\beta/\sqrt{2})=-\Phi_{N}/c^{2}\) と符号付き時間因子 \(\Omega=\cos\beta\) を通じて巻き戻された場の角 \(\beta(\mathbf{x})\) を定め、二枝質量殻ハミルトニアン \(H_{\sigma_{E}}=\sigma_{E}\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) と有界放出ポテンシャル \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) によって古典軌道を支配する。空間変動する \(\Omega(\mathbf{x})\) へ時空ディラック方程式を力学的に結合すること、ローター経路積分 \(\langle R_{f}|R_{i}\rangle=\int\mathcal{D}[\phi,\theta]\exp(\frac{i}{\hbar}S)\) を定式化すること、および波動関数収縮を双対ローターの集団同期として模型化することは、開いた力学的仮説に留まる。将来のいかなる収縮機構も第\ref{sec:entanglement}節の厳密な二スピノル運動学――もつれは個別の単粒子位相ではなく結合状態 \(\Psi\in\mathbb{C}^{2}\otimes\mathbb{C}^{2}\) に居住し \(S=2\sqrt{2}\) に達すること、および厳密な無信号性――を尊重しなければならない。
+
+\section{内在的バイベクトル双対性と真空エネルギー境界}
+\label{sec:susy}
+
+宇宙定数問題――真空エネルギーの大惨事~\cite{weinberg1989}――は、場の量子論と連続体重力との最も鋭い緊張を露わにしている。プランク切断 \(M_{\mathrm{Pl}}\) までの零点エネルギーの和は \(M_{\mathrm{Pl}}^{4}\approx 10^{74}\,\mathrm{GeV}^{4}\approx 10^{113}\,\mathrm{J/m}^{3}\) の真空エネルギー密度を予言するのに対し、宇宙論的観測は \(\rho_{\mathrm{vac}}^{\mathrm{obs}}\approx 5.4\times 10^{-10}\,\mathrm{J/m}^{3}\)（\(\Lambda\sim 1.1\times 10^{-52}\,\mathrm{m}^{-2}\)）を示し、その比は
+\begin{equation}
+\label{eq:vac-ratio}
+\frac{\rho_{\mathrm{vac}}^{\mathrm{theory}}}{\rho_{\mathrm{vac}}^{\mathrm{obs}}}\sim 10^{120}
+\end{equation}
+に達する。
+
+十六実次元の代数 \(\mathrm{Cl}(3,1)\) の内部には、余剰次元や新たな超対称性パートナー場を導入することなく内在的代数的双対性が存在する：
+\begin{enumerate}
+  \item \textbf{二バイベクトル・セクターの逆符号クリフォード平方。} \(\mathfrak{so}(3,1)\) の六生成子は、\((B_{a}^{+})^{2}=+1\) を満たす双曲的通常ブースト・セクター \(\{B_{a}^{+}=i\Gamma_{a}\}\) と、\((B_{a}^{-})^{2}=-1\) を満たす楕円的双対回転セクター \(\{B_{a}^{-}=\Gamma_{a}\}\) へ二分される。
+  \item \textbf{内部複素構造と反粒子写像。} 擬スカラー \(i=e_{0}e_{1}e_{2}e_{3}\) の右乗算は、ミンコフスキーノルムを保ち時間の向きを反転しながら両セクターを交換する内部複素構造（\(B_{a}^{-}i=B_{a}^{+}\)、\(B_{a}^{+}i=-B_{a}^{-}\)）として働く~\cite{dst-main}。ディラック・スピノル上では \(\omega=i\gamma^{5}\) として作用し、四元数荷電共役と合成されて反粒子 \(\omega\Psi^{c}\) を内部的に生成する（第\ref{subsec:antiparticle}節）。
+  \item \textbf{有界な重力の読みと有限双対位相体積。} 重力チャンネルでは空虚がマッハ境界値 \(\beta=0\)、\(\Omega=\cos 0=1\)、\(\Phi_{\mathrm{eff}}=0\) を定め、その他の至るところでも符号付き因子は \(\Omega\in[-1,1]\)、\(-c^{2}/4\le\Phi_{\mathrm{eff}}\le 0\) に厳密に有界である。さらに双対円 \(\mathbb{Z}/N\mathbb{Z}\) のコンパクト性と離散化（第\ref{sec:quantumstates}節）は、双対角の紫外発散的連続体ではなく有限の \(N\) 次元（あるいは \(N^{3}\) 次元）ヒルベルト空間を双対セクターに与える。
+\end{enumerate}
+
+同時に、二つの確固たる代数的境界を明示しておかなければならない：
+\begin{itemize}
+  \item \textbf{十次元時空超対称性ではない。} クリフォード代数 \(\mathrm{Cl}(3,1)\) と \(\mathrm{Cl}(9,1)\) は同型でなく、\(\mathbb{C}^{2}\) は \(\mathrm{Cl}(9,1)\) の十六実次元マヨラナ--ワイル・スピノル加群ではなく、\(G(3,1,1)\) の十個のバイベクトルは超ポアンカレ代数ではなくポアンカレ・リー代数 \(\mathfrak{so}(3,1)\ltimes\mathbb{R}^{3,1}\) として閉じる。双対写像 \(X\mapsto Xi\) は四次元 \(\mathrm{Cl}(3,1)\) の内部自己同型である。
+  \item \textbf{\(\Lambda\) の非導出。} \(\{i\Gamma_{a},\Gamma_{a}\}\) の逆符号クリフォード平方も、\(\Omega=\cos\beta\) の有界性も、有限格子整数 \(N\) も、観測された宇宙定数 \(\Lambda\sim 1.1\times 10^{-52}\,\mathrm{m}^{-2}\) や宇宙膨張を算出しない。真空エネルギーの相殺と加速膨張は静的スカラー角と有限次元代数の外に残る。
+\end{itemize}
+
+\section{全スケールにわたる具体的予言}
+\label{sec:predictions}
+
+コンパクト双対角の離散化、符号付き時間因子 \(\Omega=\cos\beta\)、双曲構成則 \(\sinh^{2}(\beta/\sqrt{2})=U\)、および \(S^{3}\) 双対コンパクト性の組み合わせは、量子・強場・地球内部・銀河の各領域にわたり鋭く反証可能な予言を与える。
+
+\subsection{離散双対角、要素スピノルステップ、および特異点解消}
+\label{subsec:discrete-steps}
+
+平方して \(-1\) になるのは双対生成子のみであるため、コンパクト双対円上で本来的に周期的かつ離散化されるのは双対角のみである~\cite{dst-main}：
+\begin{equation}
+\label{eq:dual-lattice}
+\theta_{a},\,\beta\in\frac{2\pi}{N}\mathbb{Z}
+\qquad(N>4),
+\end{equation}
+一方、双曲的な通常ラピディティは連続 \(\phi_{a}\in\mathbb{R}\) のまま保たれ、巨視的ローレンツ不変性が厳密に維持される。
+
+重力・相互作用側では、~\eqref{eq:dual-lattice} は \(\beta\) に上限を課すものではなく（巻き戻された角は \(\sinh^{2}(\beta/\sqrt{2})=U=\sum_{a}U_{a}\)、すなわち非線形角重ね合わせ \(\sinh^{2}(\beta/\sqrt{2})=\sum_{a}\sinh^{2}(\beta_{a}/\sqrt{2})\) に従って有界なく増大する）、力の発散を治すために必要なのでもない（放出ポテンシャル \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) と対ポテンシャル \(V(r)=\frac{k_{\mathrm{pair}}}{4\ell}(1-\cos^{4}\beta(r))\) はすでに至るところ滑らかで有界である）。静止質量粒子は時間的間隔を運ぶため、時間反転障壁 \(\beta=(n+\frac12)\pi\) 上のヌル点 \(\cos\beta=0\) が除外される。\(\pi/2+m\pi\) から最近接占有格子点までの距離 \(\delta_{N}\) を
+\begin{equation}
+\label{eq:deltaN}
+\delta_{N}=
+\begin{cases}
+2\pi/N & (4\mid N),\\
+\pi/N & (N\equiv 2\pmod 4),\\
+\pi/(2N) & (N\text{ が奇数})
+\end{cases}
+\end{equation}
+と置けば、正時間・負時間の全層にわたるすべての占有格子点で一様な厳密下限~\cite{dst-main}
+\begin{equation}
+\label{eq:lattice-floor}
+|\Omega|=|\cos\beta|\ge\sin\delta_{N}>0,
+\qquad
+\biggl|\frac{d\mathbf{x}}{dt}\biggr|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0,
+\qquad
+n=\Omega^{-2}\le\frac{1}{\sin^{2}\delta_{N}}
+\end{equation}
+が成立する。除外されたヌル障壁を横切るとき \(\Omega\) は時計も光速も止めることなく正時間と負時間の間を不連続に跳躍する（偶数 \(N\) では符号付き横断比 \(-1\)、奇数 \(N\) では \(-3+O(\delta_{N}^{2})\) または \(-1/3+O(\delta_{N}^{2})\)）。フェムトメートル尺度 \(\ell_{\mathrm{nuc}}\) では、\(r_{\mathrm{nuc},0}^{\mathrm{null}}\approx 0.5458\,\ell_{\mathrm{nuc}}\) の内側の同一のスケール不変な負時間層が核力の斥力ハードコアと核密度飽和を生み、原子核を原始ねじれ星として記述する~\cite{dst-main}。
+
+量子スピノル側では、角度 \(\Delta\theta=2\pi/N\) の要素的離散双対ステップが \(\mathbb{C}^{2}\) の双対スピノルに \(\mathrm{SU}(2)\) ローター \(R_{\mathrm{dual}}(2\pi/N,\hat{\mathbf{n}})\) として作用する。計算固有状態 \(e_{\uparrow}=(1,0)^{\mathsf{T}}\) への操作的痕跡は四つの厳密な代数的恒等式に従う：
+\begin{enumerate}
+  \item \textbf{軸方向ステップ対横断単一ステップ。} 固有軸 \(\hat{\mathbf{n}}=\pm\hat{\mathbf{z}}\) に沿っては \(R_{\mathrm{dual}}(2\pi/N,\pm\hat{\mathbf{z}})e_{\uparrow}=\mathrm{e}^{\mp i\pi/N}e_{\uparrow}\) となり計算射線をボルン重み \(1\)・直交反転確率 \(0\) のまま保つ（\(N\ge 3\) では \(\pm I_{2}\) と異なる）。任意の横断軸 \(\hat{\mathbf{n}}\perp\hat{\mathbf{z}}\)（\(\hat{\mathbf{x}}\) や \(\hat{\mathbf{y}}\) など）周りでは計算重み \(1\) が \(\cos^{2}(\pi/N)\) に変わり、直交結果確率
+  \begin{equation}
+  \label{eq:single-step-err}
+  p_{\perp}(1)=\sin^{2}\!\left(\frac{\pi}{N}\right)
+  \end{equation}
+  が生じる。これは \(N\ge 5\) のすべてで厳密に \((0,\frac12)\) にあり、担体を \(e_{\uparrow},e_{\downarrow}\) のいずれとも異なる第三射線へ置く。横断ステップの\emph{後}に軸ステップを掛けても \(p_{\perp}(1)\) は不変のまま射線のみが動き、\emph{前}に掛ければ射線は横断ステップが定めるものに留まる。
+  \item \textbf{整列多ステップ回転。} 共線双対ローターは可換であるため、\(n\) 回の整列横断ステップは角 \(2\pi n/N\) の単一回転として働き、直交反転確率は
+  \begin{equation}
+  \label{eq:n-step-err}
+  p_{\perp}(n)=\sin^{2}\!\left(\frac{n\pi}{N}\right)
+  \end{equation}
+  となる。\(2\le n\) かつ \(4n\le N\) で \(p_{\perp}(n)<n^{2}p_{\perp}(1)\) が厳密に成り立つ。\(4\mid N\) のとき、四分の一回転（\(n=N/4\)）、半回転（\(n=N/2\)）、四分の三回転（\(n=3N/4\)）、および一回転（\(n=N\)）はそれぞれ直交確率 \(\frac12,1,\frac12,0\) を与え、否定射線 \(e_{\downarrow}\) に達するのは半回転のみ、確率 \(\frac12\) の二回転は異なる第三射線を占め、一回転は \(-I_{2}\) により計算射線を回復する（一方 \(4\pi\) 干渉~\eqref{eq:4pi-interf} は \(n=N\) で零となり \(n=2N\) で初めて回復する）。
+  \item \textbf{非可換な直交二ステップと厳密な半誤差比。} \(\hat{\mathbf{x}}\) 周りと \(\hat{\mathbf{y}}\) 周りに各一回の要素ステップ（角 \(\theta=2\pi/N\)）を考える。\(e_{\uparrow}\) 上の直接行列積は \(c=\cos(\theta/2)\)、\(s=\sin(\theta/2)\) として
+  \begin{equation}
+  \label{eq:perp-steps}
+  R_{x}(\theta)R_{y}(\theta)\,e_{\uparrow}
+  =\begin{pmatrix} c^{2}-is^{2} \\ cs(1-i) \end{pmatrix},
+  \qquad
+  R_{y}(\theta)R_{x}(\theta)\,e_{\uparrow}
+  =\begin{pmatrix} c^{2}+is^{2} \\ cs(1-i) \end{pmatrix}
+  \end{equation}
+  を与える。\(0<\theta<\pi\)（ゆえにすべての \(N\ge 3\)）で両順序は\emph{非可換}であり異なる射線へ至るが、双方とも\emph{同一}の直交反転確率
+  \begin{equation}
+  \label{eq:perp-err}
+  p_{\perp}(x,y)=p_{\perp}(y,x)=2c^{2}s^{2}=\frac12\sin^{2}\theta
+  =\frac12\,p_{\perp}(2)<2\,p_{\perp}(1)
+  \end{equation}
+  ――整列二横断ステップの誤差 \(p_{\perp}(2)=\sin^{2}(2\pi/N)\) の厳密に\emph{半分}であり、単一ステップ誤差の二倍より厳密に小さい――を与える。
+  \item \textbf{観測入力としての \(N\) の尺度。} 格子整数 \(N\) は代数から導出されず観測入力に留まる。仮に \(N\) をプランク質量と粒子質量の比程度（陽子尺度で \(N\gtrsim 10^{19}\) など）に置けば \(\sin^{2}(\pi/N)\lesssim 10^{-37}\) となり、単一ステップの離散スピノル誤差は現在の量子デバイスの雑音下限より遥かに小さいまま~\eqref{eq:lattice-floor} によってヌル地平線を厳密に排除する。
+\end{enumerate}
+
+\subsection{地平なき多層ねじれ星と光学的影}
+\label{subsec:no-horizon}
+
+古典的一般相対性理論ではシュワルツシルト半径 \(r_{s}=2GM/c^{2}\) 以内への重力崩壊が事象の地平線と中心特異点を生む。DST では \(\sinh^{2}(\beta/\sqrt{2})=U=r_{s}/(2r)\) および \(\Omega=\cos\beta\) のもとで、\(\beta(r)\) は有限外部半径
+\begin{equation}
+\label{eq:r0-null}
+r_{0}^{\mathrm{null}}=\frac{r_{s}}{2\sinh^{2}\!\bigl(\pi/(2\sqrt{2})\bigr)}\approx 0.273\,r_{s},
+\qquad
+U_{0}^{\mathrm{null}}=\sinh^{2}\!\left(\frac{\pi}{2\sqrt{2}}\right)\approx 1.832
+\end{equation}
+で第一時間反転障壁 \(\pi/2\) を横切り、さらに \(\mathrm{e}^{-\sqrt{2}\pi}\approx 0.0118\) の幾何比で入れ子状に縮小する平衡殻 \(r_{n}^{\mathrm{eq}}\)（\(r_{0}^{\mathrm{eq}}\approx 0.0241\,r_{s}\)）と深部障壁 \(r_{n}^{\mathrm{null}}\)（\(r_{1}^{\mathrm{null}}\approx 0.00256\,r_{s}\)）が続く~\cite{dst-main}。\((r_{0}^{\mathrm{eq}},r_{0}^{\mathrm{null}})\) の内部では \(\Omega<0\) が重力を斥力（\(a^{r}>0\)）へ反転させて崩壊に対抗する。
+
+一様球質量 \(M\)・物理半径 \(R\) では内部ポテンシャル \(U(r)=\frac{r_{s}}{4R}(3-r^{2}/R^{2})\) が中心で最大値 \(U(0)=3r_{s}/(4R)\) をとる。\(R<\frac{3}{4U_{0}^{\mathrm{null}}}r_{s}\approx 0.409\,r_{s}\) で \(\beta(0)>\pi/2\) となって星内部に負時間斥力コアが生じ、\(R<0.0361\,r_{s}\) で反位相平衡殻（\(\Omega=-1\)、\(d\tau=-dt\)）を含む三層星となり、一般には \(\lfloor 2\beta(0)/\pi\rfloor+1\) 層の交互の引力・斥力殻へ成層化する。占有双対格子（\(N>4\)）上では~\eqref{eq:lattice-floor} により至るところ \(|\Omega|\ge\sin\delta_{N}>0\)、表面重力赤方偏移 \(1+z=1/|\cos\beta(R)|\le 1/\sin\delta_{N}\) は有限、座標光速 \(c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) は厳密に正に保たれ、事象の地平線も特異点も形成されない。
+
+地平線を欠くにもかかわらず、超コンパクト多層ねじれ星は暗い光学的影を落とす~\cite{dst-main}。衝突径数 \(b=cL/|H|\) の光線に沿い動径運動量は光学プロファイル \(B(r)=r/\Omega^{2}(r)=r/\cos^{2}\beta(r)\) を用いて \(p_{r}^{2}=(L^{2}/b^{2}r^{2})(B(r)^{2}-b^{2})\) に従う。外側の引力層（\(0<\beta<\pi/2\)）において \(B(r)\) は \(\sqrt{2}\tanh(\beta_{\mathrm{ph}}/\sqrt{2})\tan\beta_{\mathrm{ph}}=1\) の一意解に極小――\(r_{0}^{\mathrm{null}}\) より厳密に外側の不安定円形光子球――を持つ：
+\begin{equation}
+\label{eq:photon-sphere}
+\beta_{\mathrm{ph}}\approx 0.8992,
+\qquad
+r_{\mathrm{ph}}\approx 1.083\,r_{s}\approx 2.166\,\frac{GM}{c^{2}},
+\qquad
+b_{\mathrm{crit}}=B(r_{\mathrm{ph}})\approx 2.797\,r_{s}\approx 5.593\,\frac{GM}{c^{2}}.
+\end{equation}
+この見かけの影半径はシュワルツシルト影 \(3\sqrt{3}\,GM/c^{2}\approx 5.196\,GM/c^{2}\) を \(7.6\%\) 上回る。光子球の内側へ捕獲された非吸収光線（\(0<b<b_{\mathrm{crit}}\)）はいずれも占有格子上で \(b\sin^{2}\delta_{N}\le r_{\mathrm{turn}}\le b\) を満たす厳密に非零の内部転回点 \(r_{\mathrm{turn}}\) に到達し、ユークリッド経路長 \(L\) に対し \(L/(c\sin^{2}\delta_{N})\) で上から抑えられる有限座標時間で無限遠へ帰還する。古典的な地平線型の情報損失面は存在しない一方、静的スカラー場 \(\beta\) 自体はホーキング熱放射~\cite{hawking1975}や量子情報パラドックスの力学的解決を導出するものではない。
+
+\subsection{内部時計：弱場一致と強場時間反転}
+\label{subsec:interior-clock}
+
+DST では物質内部の場の角 \(\beta(\mathbf{x})\) はポアソン方程式 \(\nabla^{2}\Phi_{N}=4\pi G\rho\) と \(\sinh^{2}(\beta/\sqrt{2})=U=-\Phi_{N}/c^{2}\)、および符号付き静止時計 \(d\tau/dt=\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\) により定まる~\cite{dst-main}。質量 \(M\)・半径 \(R\) の一様球では内部ポテンシャルは
+\begin{equation}
+\label{eq:uniform-int}
+U(r)=\frac{GM}{2Rc^{2}}\left(3-\frac{r^{2}}{R^{2}}\right),
+\qquad
+U(0)=\frac{3GM}{2Rc^{2}}=\frac32\,U(R)
+\end{equation}
+であり、中心では動径勾配が零（\(\partial_{r}\Phi_{N}(0)=0\) より重み \(a^{r}(0)=0\)）である一方、累積ポテンシャル \(U(0)\) は最大となる。ここから鮮明に分かれる二つの領域が従う：
+\begin{itemize}
+  \item \textbf{弱場天体（地球および惑星内部）。} \(U(0)\ll 1\)（内部全域で \(\beta(r)\ll\pi/2\)）のとき、\(\Omega(r)=1-U(r)+\frac12 U(r)^{2}+O(U^{3})\) の展開から中心と表面の時計比は
+  \begin{equation}
+  \label{eq:weak-center-clock}
+  \frac{\Omega(0)}{\Omega(R)}-1
+  =-\bigl(U(0)-U(R)\bigr)+O(U^{2})
+  =-\frac{GM}{2Rc^{2}}+O\!\left(\frac{G^{2}M^{2}}{R^{2}c^{4}}\right)
+  \end{equation}
+  となる。地球（\(GM=3.986004418\times 10^{14}\,\mathrm{m^{3}s^{-2}}\)、\(R=6.371\times 10^{6}\,\mathrm{m}\)、\(GM/(Rc^{2})=6.96\times 10^{-10}\)）では一様密度中心時計は表面より \(3.48\times 10^{-10}\) 遅れ（中心集中によりさらに深まる）、外殻が \(\Phi_{N}\) したがって \(\beta\) に寄与するため一次ポストニュートン精度で一般相対性理論と一致する。惑星や中性子星外部にプランク尺度 \(\ell_{P}^{2}/r^{2}\sim 10^{-83}\) の異常は予言されない。
+  \item \textbf{強場多層内部（\(U(0)>U_{0}^{\mathrm{null}}\approx 1.832\)）。} コンパクト度が \(r_{s}/R>4U_{0}^{\mathrm{null}}/3\approx 2.443\)（一様球で \(R<0.409\,r_{s}\)）を越えると DST は一般相対性理論から劇的に分岐する。\(\Omega(r)=\cos\beta(r)\) は零へ単調凍結して地平線を作る代わりに障壁 \(r_{0}^{\mathrm{null}}\) をまたいで（双対格子上では~\eqref{eq:lattice-floor} により跳躍して）\textbf{負の固有時}（\(d\tau/dt<0\)）へ転じ、すべての内部平衡殻 \(\beta(r)=(n+1)\pi\) 上で完全な真空時計速度の大きさ \(|\Omega|=1\)――奇数の \(n+1\) で反位相負真空速度 \(d\tau=-dt\)、偶数の \(n+1\) で順行真空速度 \(d\tau=+dt\)――を回復し、中心でも零から有界に離れ続ける。
+\end{itemize}
+
+\subsection{コンパクト天体の影と合体波形の境界}
+
+重力波エコー探索は、古典地平線の数プランク長外側に置かれた仮想反射面からリングダウン後に届く遅延パルス列を探している~\cite{ligo-gw150914,cardoso-pani2019,abedi-dykaar-afshordi2017}。第\ref{subsec:no-horizon}節の多層ねじれ星はこれとは異なる物理対象であり、最外時間反転障壁は外部光子球 \(r_{\mathrm{ph}}\approx 1.083\,r_{s}\) の十分内側の \(r_{0}^{\mathrm{null}}\approx 0.273\,r_{s}\) にあり、観測上の光学的識別子はシュワルツシルト値を \(7.6\%\) 上回る影半径 \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\) である~\cite{eht2019,eht-sgra2022}。静的スカラー角 \(\beta\) は動的な重力波方程式もリングダウン境界条件も供給しないため~\cite{dst-main}、LIGO、LISA~\cite{lisa2017}、あるいはアインシュタイン望遠鏡~\cite{einstein-telescope2010}でのプランク尺度遅延エコー列の非検出は多層ねじれ星を制約しない一方、精密な影測定は \(b_{\mathrm{crit}}\) を直接検証する（また光速が真に零となる一方向地平線が確認されれば~\eqref{eq:lattice-floor} は反証される）。
+
+\subsection{銀河回転曲線と宇宙論的境界}
+
+銀河スケールでは、観測入力である普遍銀河加速度スケール \(a_{0}\) が定めるパッチ半径 \(R=\sqrt{GM/a_{0}}\) においてコンパクト双対三次元球面 \(S^{3}\cong\mathrm{SU}(2)\) の双対方向に周期像を並べることで、暗黒物質ハローなしの回転則~\cite{dst-main}
+\begin{equation}
+\label{eq:galactic-rot}
+v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x,
+\qquad
+x=\sqrt{\frac{a_{0}r}{v_{\mathrm{bar}}^{2}(r)}}
+\end{equation}
+が得られる。これは厳密な両側評価 \(\max\bigl(v_{\mathrm{bar}}^{2},\sqrt{a_{0}r\,v_{\mathrm{bar}}^{2}}\bigr)<v^{2}<v_{\mathrm{bar}}^{2}+\sqrt{a_{0}r\,v_{\mathrm{bar}}^{2}}\) を満たし、\(x\to 0^{+}\) でニュートン力学を回復し、\(3R\) 以遠で \(0.25\%\) 以内に平坦化しつつ厳密なバリオン的タリー・フィッシャー漸近則 \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\) へ上から収束し、\(g_{N}=a_{0}\) における反証可能な遷移増強率 \(1.31<\coth 1<1.32\) を予言する。
+
+対照的に、第\ref{sec:susy}節に記したとおり、観測された宇宙定数 \(\Lambda\sim 1.1\times 10^{-52}\,\mathrm{m}^{-2}\) やインフラトンなしの宇宙膨張・原始揺らぎスペクトル~\cite{guth1981,starobinsky1980}は静的スカラー角 \(\beta\) や双対格子からは導出されない。
+
+\section{他の量子重力アプローチとの比較}
+\label{sec:comparison}
+
+既存の量子重力プログラムの大半は、曲率を基本量に残したまま先験的な時空多様体を量子化または離散化する。DST は代わりに、\(\mathrm{Cl}(3,1)\) と \(G(3,1,1)\) の代数的恒等式および符号付き時間スカラー場 \(\Omega=\cos\beta\) を基礎とする。
+
+\subsection{ループ量子重力}
+
+ループ量子重力（LQG）~\cite{rovelli2004,ashtekar-lewandowski2004}は背景位相多様体と複雑なハミルトニアン拘束を保持したままスピンネットワークと面積・体積スペクトルにより幾何を離散化するが、半古典連続体極限の回復が課題である。DST では通常ラピディティ \(\phi\in\mathbb{R}\) を連続に保ちつつコンパクトな双対角 \(\theta,\beta\in(2\pi/N)\mathbb{Z}\)（\(N>4\)）のみを直接離散化するため、スピンネットワーク背景なしに巨視的ローレンツ対称性が厳密に保存される。曲率は存在せず、重力は \(\sinh^{2}(\beta/\sqrt{2})=U\) に従う静止場ベルソルの符号付き共役ノルム \(\Omega=\cos\beta\) から読まれる。
+
+\subsection{弦理論}
+
+弦理論~\cite{polchinski1998,green-schwarz-witten1987}は時空超対称性とカラビ--ヤウ・コンパクト化を伴う十次元あるいは十一次元に重力を埋め込み、広大な真空ランドスケープを抱える。DST は厳密に四次元の \(\mathrm{Cl}(3,1)\) 内で完結しており、\(\mathrm{Cl}(3,1)\not\cong\mathrm{Cl}(9,1)\)、双対スピノル空間 \(\mathbb{C}^{2}\) は \(\mathrm{Cl}(9,1)\) の十六実次元マヨラナ--ワイル加群ではなく、双対写像 \(X\mapsto Xi\) は時空超対称性ではなく内部自己同型である。双対三次元球面 \(S^{3}\cong\mathrm{SU}(2)\) のコンパクト性は \(\mathrm{Cl}(3,1)\) の楕円バイベクトルに内在的でありカラビ--ヤウ多様体を要しない。\(\mathrm{Cl}(3,1)\) のみから標準模型の全ゲージ相互作用と粒子スペクトルの統一を主張するものではないが、第\ref{sec:dirac}節の最小電磁結合はすでに双対セクターの磁気スピン結合と通常セクターの電気ブースト結合を分離している。
+
+\subsection{正準およびアシュテカー・アプローチ}
+
+アシュテカー定式化~\cite{ashtekar1986}は一般相対性理論を自己双対接続で書き換えるが、古典特異点および因子順序・時間問題を含むホイーラー--ドウィット拘束~\cite{dewitt1967}を継承する。DST では重力場変数は空間三次元計量上の接続ではない。一パラメータ・ローターに対し \(\omega=(dR)\widetilde{R}\) は自己交換子が零となる定数バイベクトル係数を持ち、ユークリッド図上の重力力学は座標時間 \(t\) におけるスカラー場角 \(\beta\) と二枝質量殻ハミルトニアン \(H_{\sigma_{E}}=\sigma_{E}\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) に支配される（純ブーストは \(\beta=0,\Omega=1\) と零の放出加速度を保ち、運動学的ラピディティと重力を明瞭に分離する）。同様に第\ref{sec:dynamics}節の候補粒子ローター作用も可逆な運動ヘッセ行列と外部発展時間 \(t\) の通常のハミルトン方程式を持ち、計量波動汎関数のホイーラー--ドウィット消滅は生じない。
+
+\subsection{創発重力および因果集合論}
+
+熱力学的・エントロピー的重力~\cite{jacobson1995,verlinde2011}は地平線エントロピーからアインシュタイン方程式を導き、因果集合論~\cite{bombelli-lee-meyer-sorkin1987}はランダム半順序集合でローレンツ順序を離散化するが連続体回復とフェルミオン力学に課題を抱える。DST は熱力学的地平線類推を一切用いず（占有双対格子上では地平線自体が存在しない）、第二のパラメータなしに \(\Omega=\cos\beta\) と \(\sinh^{2}(\beta/\sqrt{2})=U\) から直接すべての古典一次ポストニュートン試験（\(\gamma=1\)、\(\beta_{\mathrm{PPN}}=1\)、光屈曲 \(4GM/(c^{2}b)\)、シャピロ遅延、アインシュタイン近日点移動）を再現する一方、アインシュタインの完全なテンソル場方程式と重力波は静的スカラー角 \(\beta\) の外にあることを明示的に記録する~\cite{dst-main}。粒子間の関係的空間は背景多様体なしに \(G(3,1,1)\) のユニモジュラ・モーター \(\widetilde{M}_{a}M_{b}=T(b-a)\) から代数的に生じ、双対スピノルは \(m(u)\) を通じて未来光円錐上のみへ現れる。
+
+\section{量子視点からの実験的検証可能性}
+\label{sec:experiments}
+
+DST は代数的に根拠づけられた鋭い実験検証と、思弁的な力学結合仮説を明確に区別する。
+
+\subsection{電磁バイベクトル境界と最小スピン結合}
+
+\(\mathrm{Cl}(3,1)\) 内部のファラデー・バイベクトル \(F=\mathbf{E}\cdot(i\boldsymbol{\Gamma})+\mathbf{B}\cdot\boldsymbol{\Gamma}\) は厳密なクリフォード平方 \(F^{2}=(\mathbf{E}^{2}-\mathbf{B}^{2})-2(\mathbf{E}\cdot\mathbf{B})i\) と交換子ローレンツ四元力 \(\frac12(FX-XF)=(\mathbf{E}\cdot\mathbf{v})e_{0}+(\mathbf{E}-\mathbf{v}\times\mathbf{B})\cdot\mathbf{e}\) を満たす~\cite{dst-main}。円偏光平面電磁波上ではすべてのローレンツ不変量が至るところ零（\(F^{2}=0\)）であり、すべての線形ファラデー成分の四位相平均が恒等的に消え、ローレンツ力はビーム軸に対し純粋に横断方向となる。ゆえに円偏光放射はファラデー・バイベクトル代数のみからは局所的なヘリシティ切替推力も直接的な重力シフトも\emph{生まない}。
+
+代数が確実に確立するのは第\ref{sec:dirac}節のゲージ不変な最小結合~\eqref{eq:dirac-em}であり、そこでは磁場が磁気回転比 \(g=2\) で双対生成子 \(-i\sigma_{a}\) へ直接結合して速度 \(\boldsymbol{\omega}=-(e/m)\mathbf{B}\) の \(\mathrm{SU}(2)\) 双対回転としてスピン歳差を駆動し、電場は通常ブースト生成子へ結合する。
+
+\subsection{近未来および精密実証試験}
+
+四つの具体的な観測窓がこの枠組みを直接検証する：
+\begin{enumerate}
+  \item \textbf{量子双対スピノルと離散ステップの上限。} 中性子・物質波干渉実験は普遍的 \(4\pi\) 干渉則~\eqref{eq:4pi-interf}を、ベル実験は~\eqref{eq:chsh-val}を検証し、超高コヒーレンス・スピン量子ビットは要素横断離散ステップ誤差 \(p_{\perp}(1)=\sin^{2}(\pi/N)\)（~\eqref{eq:single-step-err}）および直交対整列の半誤差比~\eqref{eq:perp-err}へ直接の経験的上界を課す。
+  \item \textbf{原子電磁チャンネル試験。} 符号付き静電チャンネル~\cite{dst-electron-shell}では主要弱場変調 \(\kappa(\beta_{E}(r))=1-4\ell_{E}/r+O(\ell_{E}^{2}/r^{2})\) が \(r_{E,0}^{\mathrm{null}}\approx 210.8\,\mathrm{fm}\) へ近づく近距離クーロン引力を単調に軟化させ、ボーア半径における動径ボーム曲率減衰長を \(2.96\%\) 伸長させる（\(a(a_{0})\approx 1.0296\,a_{0}\)）。これは精密分光および近距離散乱の検証対象を与える。
+  \item \textbf{強場光学的影。} 超大質量コンパクト天体の超長基線電波干渉観測~\cite{eht2019,eht-sgra2022}は、多層ねじれ星の影半径 \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\)（~\eqref{eq:photon-sphere}）をシュワルツシルト影 \(5.196\,GM/c^{2}\)（\(7.6\%\) 差）に対して直接検証する。
+  \item \textbf{銀河回転遷移。} 高分解能バリオン回転曲線は、暗黒物質ハローの当てはめなしに~\eqref{eq:galactic-rot} が予言する \(g_{N}=a_{0}\) での反証可能な遷移増強率 \(1.31<\coth 1<1.32\) を直接検証する~\cite{dst-main}。
+\end{enumerate}
+
+\subsection{卓上双対位相駆動提案の思弁的位置づけ}
+
+円偏光テラヘルツ共振器内部の精密ねじれ秤に懸架したマイクログラム規模の超伝導体またはボース--アインシュタイン凝縮体（\(N_{\mathrm{part}}\sim 10^{26}\)）のような巨視的コヒーレント物質において、ポインティング双一次結合 \(H_{\mathrm{int}}=\kappa_{\mathrm{lab}}\sigma E_{0}^{2}\sum_{a}\theta_{a}\Gamma_{a}\) が双対位相を駆動すればヘリシティ反転可能な見かけの重量変化が現れうる、という推測が論じられることがある。本枠組みでは、この結合は厳密に\emph{追加の力学的仮説}である。ファラデー・バイベクトル代数（円偏光波で \(F^{2}=0\)、四位相平均零）も静的ポアソン構成則 \(\nabla^{2}\sinh^{2}(\beta/\sqrt{2})=-(4\pi G/c^{2})\rho\) も結合定数 \(\kappa_{\mathrm{lab}}\) やヘリシティ依存質量変化を生成せず、核斥力コア~\cite{dst-main}も同様に核変換収率や放射性無害化率を導出しない。したがって卓上ヘリシティ切替重量走査での零結果は追加結合 \(\kappa_{\mathrm{lab}}\) のみを制約し、代数的量子セクター・符号付き時間重力チャンネル・多層ねじれ星予言には影響しない。逆に再現可能なヘリシティ奇の変位が検出されれば、静的スカラー角を超える新たな力学的結合の兆候となる。
+
+\section{代数的全体像と要約台帳}
+\label{sec:status}
+
+二重時空理論の量子セクターは、十六実次元代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) 内部のコンパクト楕円双対セクターの運動学である。量子情報はユニタリ \(\mathrm{SU}(2)\) 双対スピノル空間 \(\mathbb{C}^{2}\) と離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) に居住し、未来光円錐フィルター \(m(u)\) を通じてのみ通常ミンコフスキー図へ現れる。クリフォード因数分解されたディラック方程式のカイラル対形成が二つの空間鏡像ヌル像を保存非負ボルン密度 \(\rho=\Psi^{\dagger}\Psi\) を持つ時間的確率流へ持ち上げ、全ローターは \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\) と一意分解されて \(\mathrm{SU}(2)\) が質量粒子のリトル群となり、最小電磁結合が \(g=2\) の双対セクター・スピン歳差を与え、双対写像 \(\omega=i\gamma^{5}\) と四元数荷電共役 \(\Psi^{c}\) の合成が反粒子を代数内部で構成し、二双対スピノルが局所ローター不変なもつれ、一意の一重項 \(\varepsilon\)、厳密な無信号性、反復射線のパウリ排他、およびベル--CHSH 相関 \(2\sqrt{2}>2\) を運ぶ。
+
+重力および近接相互作用は全スケールにわたり巻き戻された場の角 \(\beta(\mathbf{x})\)、双曲構成則 \(\sinh^{2}(\beta/\sqrt{2})=U=\ell/r\)、および符号付き共役ノルム \(\Omega=\cos\beta\) によって支配され、\(\pi/2\) を越える符号反転が固有時を負にして曲率も特異点もなしに引力を斥力へ転ずる。コンパクト双対角のみを \(\theta,\beta\in(2\pi/N)\mathbb{Z}\)（\(N>4\)）へ離散化するとすべてのヌル点 \(\cos\beta=0\) が除外され、あらゆる障壁で \(|\Omega|\ge\sin\delta_{N}>0\) と座標光速 \(c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) が保たれて崩壊質量は地平なき多層ねじれ星となる。表~\ref{tab:qg-ledger} に代数的定理、符号付き時間からの帰結、観測入力、および開いた力学的仮説の厳密な境界をまとめる。
+
+\begin{table}[ht]
+\centering
+\caption{量子重力セクターにおける代数的定理、符号付き時間帰結、観測入力、および明示的境界の要約台帳。}
+\label{tab:qg-ledger}
+\small
+\begin{tabular}{p{0.22\textwidth}p{0.44\textwidth}p{0.26\textwidth}}
+\hline
+\textbf{セクター} & \textbf{代数・構成則からの導出} & \textbf{観測入力と明示的境界} \\
+\hline
+射影子・\(\mathrm{SU}(2)\) 双対スピノル（第\ref{sec:spinor}--\ref{sec:quantumstates}節） &
+可換射影子 \(\frac{1+e_{1}}{2}\frac{1+e_{0}e_{2}}{2}\)；\(\mathrm{SU}(2)\) ロドリゲス双対ローター；\(4\pi\) 干渉 \(4\cos^{2}(\theta/4)\|u\|^{2}\)；全角ブロッホ回転；ロバートソン--シュレーディンガー等号；未来光円錐フィルター \(Q(m(u))=0\) と平行四辺形則；ヴィントナー障害；\(\mathbb{Z}/N\mathbb{Z}\) ユニタリ DFT・ワイル対・\(AB\ge N\) &
+有限次元 \([A,B]=iI\) は不在；\(N\) は入力；測定・収縮は未解決 \\
+\hline
+ディラック方程式・電磁結合・反粒子（第\ref{sec:dirac}節） &
+\(\gamma(p)^{2}=Q(p)I_{4}\)；静止対 \((u,iu)\) と時間的流 \((2\|u\|^{2},0,0,0)\)；極分解 \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\)・リトル群 \(\mathrm{SU}(2)\)・トーマス--ウィグナー回転；ゴードン恒等式；保存ボルン密度 \(\rho=\Psi^{\dagger}\Psi\)；図上 \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\)；\(g=2\) 双対歳差を伴う最小電磁結合；内在的反粒子 \(\omega\Psi^{c}\) &
+入力：\(m,e,c,\hbar\)。境界：\(m\) は剛性・ヒッグスから非導出；動的マクスウェル方程式は不在 \\
+\hline
+二スピノルもつれ（第\ref{sec:entanglement}節） &
+\(\det\Psi\) の局所 \(\mathrm{SL}(2,\mathbb{C})\) 不変性；コンカレンス \(4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}\)；普遍一重項 \(\varepsilon=J(u)\otimes u-u\otimes J(u)\)；交換によるスピン \(0\)/\(1\) 分割とパウリ射線排他；厳密無信号性；一重項 \(E=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}\) と CHSH \(2\sqrt{2}>2\) &
+相対論的スピン--統計定理の証明ではない；収縮力学は未解決 \\
+\hline
+束縛電子と力学（第\ref{sec:orbit}--\ref{sec:dynamics}節） &
+有界 \(V_{E}=\frac{kq_{1}q_{2}}{4\ell_{E}}(1-\cos^{4}\beta_{E})\)；\(r_{E,n}^{\mathrm{null}}\) の四次溝；復元的ボームシフト \(a(a_{0})\approx 1.0296\,a_{0}\)；殻席 \(2n^{2}\)；外側井戸共有結合正方形；異符号作用は \(\ddot{\delta}=0\) と不定ヤコビ積分；パウリ・スピン・ハミルトニアン \(-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\) &
+入力：\(\alpha,\ell_{E},m_{e},m_{p}\)。境界：異符号作用はコンプトン振動子を与えず；経路積分と動的重力--ディラック結合は未解決 \\
+\hline
+離散格子・ねじれ星・宇宙論（第\ref{sec:susy}--\ref{sec:experiments}節） &
+占有下限 \(|\Omega|\ge\sin\delta_{N}>0\)、\(c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\)；単一ステップ横断誤差 \(\sin^{2}(\pi/N)\) と直交半誤差 \(\frac12\sin^{2}(2\pi/N)\)；多層ねじれ星（\(r_{0}^{\mathrm{null}}\approx 0.273\,r_{s}\)、\(r_{\mathrm{ph}}\approx 1.083\,r_{s}\)、\(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\)）；弱場 GR 内部時計一致と強場 \(\Omega<0\) 反転；\(S^{3}\) 回転則 \(x\coth x\) &
+入力：\(G,N,\ell_{\mathrm{nuc}},a_{0}\)。境界：\(\Lambda\) 非導出、10D SUSY 不在、重力波波形・エコー不在、ホーキング放射不在、ファラデー円偏光推力不在 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{結論}
+\label{sec:conclusions}
+
+二重時空理論は、自律的に曲がった時空連続体を基本量として仮定することなく、十六実次元の双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部に量子運動学と地平なき強場重力の統一的な代数的舞台を与える。
+
+量子側では、コンパクトな楕円双対セクターが双対ローターを \(\mathrm{SU}(2)\) として固定し、ブロッホ球のスピン回転、普遍的 \(4\pi\) 干渉、および厳密なロバートソン--シュレーディンガー等号を支配し、単一双対スピノルを非加法的重ね合わせと厳密な平行四辺形則を持つ未来光円錐フィルター \(m(u)\) を通じて通常ミンコフスキー図へ射影する。一次生成子のクリフォード平方がディラック方程式を生み、その質量殻解は空間鏡像のヌル像対を保存非負ボルン密度 \(\rho=\Psi^{\dagger}\Psi\) を持つ時間的質量確率流へ持ち上げる一方、ヴィントナーの跡定理が正準交換関係 \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\) を微分可能な図上の場へ、有限ワイル双対性を離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) へ配置する。極分解は双対セクターを質量粒子のリトル群およびトーマス--ウィグナー回転と同定し、最小電磁結合は双対セクターのスピン歳差に磁気回転比 \(g=2\) を割り当て、双対写像 \(\omega=i\gamma^{5}\) と四元数荷電共役の合成が反粒子を内部的に構成し、二スピノル運動学は局所ローター不変なコンカレンス、普遍一重項からの反復射線パウリ排他、厳密な無信号性、およびベル--CHSH 破れ \(2\sqrt{2}>2\) を固定する。
+
+重力・相互作用側では、\(\sinh^{2}(\beta/\sqrt{2})=U=\ell/r\) のもとで巻き戻された枠角 \(\beta\) を符号付き共役ノルム \(\Omega=\cos\beta\) として読むことにより、第二のパラメータなしにすべての古典一次ポストニュートン試験を満たし、固有時が負（\(\Omega<0\)）となるたびに引力を斥力へ滑らかに反転させ、多層ねじれ星・核力斥力ハードコア・有限球面電子殻溝を一つの有界ポテンシャルのもとへ統合する。コンパクトな双対角のみを \(\theta,\beta\in(2\pi/N)\mathbb{Z}\)（\(N>4\)）へ離散化するとあらゆるヌル障壁が除外され、時計も座標光速も至るところ厳密に非零に保たれて事象の地平線と特異点が消失し、非吸収捕獲光線の有限時間帰還とともに見かけの影半径 \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\)（シュワルツシルト比 \(+7.6\%\)）を予言し、弱場の地球内部時計で一般相対性理論と一致する一方超コンパクト内部で固有時を反転させ、単一・二ステップ横断スピノル遷移確率を厳密に固定する。
+
+この代数的枠組みは量子重力の完成された力学理論ではない。質量値、格子整数 \(N\)、宇宙定数 \(\Lambda\)、測定収縮、重力波力学、および空間変動する \(\Omega(\mathbf{x})\) へのディラック場の力学的結合は明示的な観測入力または開いた力学的境界として残る。それらの境界の内側で、量子力学と地平なき重力は対になった双四元数枠代数の二つの相補的な読みとして現れる。
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{dst-main}
+二重時空理論：符号付き時間と地平なき重力の代数的存在論（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/double-spacetime-theory-ja.pdf}.
+
+\bibitem{dst-electron-shell}
+符号付き静電力による電子殻の球面溝：共有結合、金属結合、および結晶（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-electron-shell-ja.pdf}.
+
+% --- Clifford / Geometric algebra ---
+\bibitem{lounesto2001}
+P.~Lounesto,
+\textit{Clifford Algebras and Spinors}, 2nd ed.,
+London Mathematical Society Lecture Note Series \textbf{286},
+Cambridge University Press, Cambridge (2001).
+
+\bibitem{doran-lasenby2003}
+C.~Doran and A.~Lasenby,
+\textit{Geometric Algebra for Physicists},
+Cambridge University Press, Cambridge (2003).
+
+% --- Dirac equation / spin-1/2 quantum mechanics ---
+\bibitem{dirac1928}
+P.~A.~M.~Dirac,
+``The quantum theory of the electron,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{117}, 610--624 (1928).
+
+\bibitem{weyl1929}
+H.~Weyl,
+``Elektron und Gravitation. I,''
+\textit{Z.\ Phys.} \textbf{56}, 330--352 (1929).
+
+\bibitem{wintner1947}
+A.~Wintner,
+``The unboundedness of quantum-mechanical matrices,''
+\textit{Phys.\ Rev.} \textbf{71}, 738--739 (1947).
+
+\bibitem{stueckelberg1941}
+E.~C.~G.~Stueckelberg,
+``Remarque \`a propos de la cr\'eation de paires de particules en th\'eorie de relativit\'e,''
+\textit{Helv.\ Phys.\ Acta} \textbf{14}, 588--594 (1941).
+
+\bibitem{feynman1949}
+R.~P.~Feynman,
+``The theory of positrons,''
+\textit{Phys.\ Rev.} \textbf{76}, 749--759 (1949).
+
+% --- Atomic and quantum foundations ---
+\bibitem{bohr1913}
+N.~Bohr,
+``On the constitution of atoms and molecules,''
+\textit{Philos.\ Mag.} \textbf{26}, 1--25 (1913).
+
+\bibitem{compton1923}
+A.~H.~Compton,
+``A quantum theory of the scattering of X-rays by light elements,''
+\textit{Phys.\ Rev.} \textbf{21}, 483--502 (1923).
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A suggested interpretation of the quantum theory in terms of ``hidden'' variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+
+\bibitem{bell1964}
+J.~S.~Bell,
+``On the Einstein Podolsky Rosen paradox,''
+\textit{Physics Physique Fizika} \textbf{1}, 195--200 (1964).
+
+\bibitem{chsh1969}
+J.~F.~Clauser, M.~A.~Horne, A.~Shimony, and R.~A.~Holt,
+``Proposed experiment to test local hidden-variable theories,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{23}, 880--884 (1969).
+
+\bibitem{epr1935}
+A.~Einstein, B.~Podolsky, and N.~Rosen,
+``Can quantum-mechanical description of physical reality be considered complete?''
+\textit{Phys.\ Rev.} \textbf{47}, 777--780 (1935).
+
+% --- Higgs mechanism ---
+\bibitem{higgs1964}
+P.~W.~Higgs,
+``Broken symmetries and the masses of gauge bosons,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{13}, 508--509 (1964).
+
+\bibitem{englert-brout1964}
+F.~Englert and R.~Brout,
+``Broken symmetry and the mass of gauge vector mesons,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{13}, 321--323 (1964).
+
+% --- Quantum gravity programs ---
+\bibitem{rovelli2004}
+C.~Rovelli,
+\textit{Quantum Gravity},
+Cambridge University Press, Cambridge (2004).
+
+\bibitem{ashtekar-lewandowski2004}
+A.~Ashtekar and J.~Lewandowski,
+``Background independent quantum gravity: a status report,''
+\textit{Class.\ Quantum Grav.} \textbf{21}, R53--R152 (2004).
+
+\bibitem{ashtekar1986}
+A.~Ashtekar,
+``New variables for classical and quantum gravity,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{57}, 2244--2247 (1986).
+
+\bibitem{dewitt1967}
+B.~S.~DeWitt,
+``Quantum theory of gravity. I. The canonical theory,''
+\textit{Phys.\ Rev.} \textbf{160}, 1113--1148 (1967).
+
+\bibitem{polchinski1998}
+J.~Polchinski,
+\textit{String Theory}, Vols.\ I and II,
+Cambridge University Press, Cambridge (1998).
+
+\bibitem{green-schwarz-witten1987}
+M.~B.~Green, J.~H.~Schwarz, and E.~Witten,
+\textit{Superstring Theory}, Vols.\ 1 and 2,
+Cambridge University Press, Cambridge (1987).
+
+\bibitem{bombelli-lee-meyer-sorkin1987}
+L.~Bombelli, J.~Lee, D.~Meyer, and R.~D.~Sorkin,
+``Space-time as a causal set,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{59}, 521--524 (1987).
+
+\bibitem{ambjorn-jurkiewicz-loll2005}
+J.~Ambj{\o}rn, J.~Jurkiewicz, and R.~Loll,
+``Reconstructing the universe,''
+\textit{Phys.\ Rev.\ D} \textbf{72}, 064014 (2005).
+
+\bibitem{niedermaier-reuter2006}
+M.~Niedermaier and M.~Reuter,
+``The asymptotic safety scenario in quantum gravity,''
+\textit{Living Rev.\ Relativ.} \textbf{9}, 5 (2006).
+
+\bibitem{jacobson1995}
+T.~Jacobson,
+``Thermodynamics of spacetime: the Einstein equation of state,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{75}, 1260--1263 (1995).
+
+\bibitem{verlinde2011}
+E.~P.~Verlinde,
+``On the origin of gravity and the laws of Newton,''
+\textit{J.\ High Energy Phys.} \textbf{04}, 029 (2011).
+
+% --- Strong-field gravity and black holes ---
+\bibitem{hawking1975}
+S.~W.~Hawking,
+``Particle creation by black holes,''
+\textit{Commun.\ Math.\ Phys.} \textbf{43}, 199--220 (1975).
+
+\bibitem{ampss2013}
+A.~Almheiri, D.~Marolf, J.~Polchinski, and J.~Sully,
+``Black holes: complementarity or firewalls?''
+\textit{J.\ High Energy Phys.} \textbf{02}, 062 (2013).
+
+\bibitem{cardoso-pani2019}
+V.~Cardoso and P.~Pani,
+``Testing the nature of dark compact objects: a status report,''
+\textit{Living Rev.\ Relativ.} \textbf{22}, 4 (2019).
+
+\bibitem{abedi-dykaar-afshordi2017}
+J.~Abedi, H.~Dykaar, and N.~Afshordi,
+``Echoes from the Abyss: Tentative evidence for Planck-scale structure at black hole horizons,''
+\textit{Phys.\ Rev.\ D} \textbf{96}, 082004 (2017).
+
+\bibitem{eht2019}
+The Event Horizon Telescope Collaboration,
+``First M87 Event Horizon Telescope results. I. The shadow of the supermassive black hole,''
+\textit{Astrophys.\ J.\ Lett.} \textbf{875}, L1 (2019).
+
+\bibitem{eht-sgra2022}
+The Event Horizon Telescope Collaboration,
+``First Sagittarius A* Event Horizon Telescope results. I. The shadow of the supermassive black hole in the center of the Milky Way,''
+\textit{Astrophys.\ J.\ Lett.} \textbf{930}, L12 (2022).
+
+\bibitem{ligo-gw150914}
+B.~P.~Abbott \textit{et~al.}\ (LIGO Scientific and Virgo Collaborations),
+``Observation of gravitational waves from a binary black hole merger,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{116}, 061102 (2016).
+
+\bibitem{lisa2017}
+P.~Amaro-Seoane \textit{et~al.},
+``Laser Interferometer Space Antenna,''
+arXiv:1702.00786 [astro-ph.IM] (2017).
+
+\bibitem{einstein-telescope2010}
+M.~Punturo \textit{et~al.},
+``The Einstein Telescope: a third-generation gravitational wave observatory,''
+\textit{Class.\ Quantum Grav.} \textbf{27}, 194002 (2010).
+
+% --- Cosmology ---
+\bibitem{guth1981}
+A.~H.~Guth,
+``Inflationary universe: a possible solution to the horizon and flatness problems,''
+\textit{Phys.\ Rev.\ D} \textbf{23}, 347--356 (1981).
+
+\bibitem{starobinsky1980}
+A.~A.~Starobinsky,
+``A new type of isotropic cosmological models without singularity,''
+\textit{Phys.\ Lett.\ B} \textbf{91}, 99--102 (1980).
+
+\bibitem{weinberg1989}
+S.~Weinberg,
+``The cosmological constant problem,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{61}, 1--23 (1989).
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1140 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+
+\geometry{margin=25mm}
+
+\title{Quantum Gravity in Biquaternion Double Spacetime:\\
+Dual-Spinor Kinematics, Signed Time, and Horizonless Layers}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+General relativity describes gravity as the curvature of a single spacetime continuum, yet its reconciliation with quantum mechanics remains open: singularities, event horizons, the continuum hypothesis, and the microscopic origin of spacetime geometry stand in the way. This paper develops the quantum sector and strong-field quantum-gravity interface of Double Spacetime Theory (DST) introduced in the companion work~\cite{dst-main}. Spacetime is not an autonomous shared manifold, but a pair of Minkowski frames carried intrinsically by every massive particle inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) of signature \((-,+,+,+)\). The usual sector is hyperbolic and non-compact; the dual sector is elliptic, compact, and time-reversed under the pseudoscalar map \(X\mapsto Xi\). Interactions are governed by an unwrapped scalar field angle \(\beta(\mathbf{x})\in[0,\infty)\) through the \emph{signed} conjugate norm \(\Omega=\cos\beta\) of the rest-frame field versor, obeying the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=U=\ell/r\). Across every time-reversal barrier \(\beta=(n+\tfrac12)\pi\), \(\Omega\) turns negative---proper time runs backward (\(d\tau/dt<0\))---and the branch-invariant universal release law \(a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega=-\partial_{i}\Phi_{\mathrm{eff}}\) smoothly flips attraction into repulsion without any divergence. Discretizing only the compact dual angle to \(\beta,\theta\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) excludes every null site \(\cos\beta=0\), preserving \(|\Omega|\ge\sin\delta_N>0\) and coordinate light speed \(|d\mathbf{x}/dt|=c\Omega^{2}\ge c\sin^{2}\delta_N>0\) everywhere and turning ultracompact masses into horizonless, singularity-free multilayer torsion stars.
+
+Quantum states reside natively in this compact dual sector. The dual generators \(\{I,J,K\}\) act on \(\mathbb{C}^{2}\) by \(-i\sigma_{a}\), and the dual rotors are exactly the unitary group \(\mathrm{SU}(2)\), carrying real character \(2\cos(\theta/2)\), complex diagonal amplitude, relative alignment trace, and universal \(4\pi\) spinor interference \(\|u+R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})u\|^{2}=4\cos^{2}(\theta/4)\|u\|^{2}\). A unit dual spinor is a point of the Bloch sphere \(S^{2}\): a dual rotor turns its spin vector by the full angle \(\theta\), and the Robertson--Schr\"odinger relation for any two unit spin axes is an exact equality. What the usual Minkowski chart receives from a single dual spinor is strictly the future light-cone filter \(m(u)=(\|u\|^{2},\mathbf{r}(u))\) obeying \(Q(m(u))=0\), invariant under \(\mathrm{U}(1)\) phase, non-additive under superposition, and obeying the exact parallelogram law. The grade-1 generators \(\gamma^{\mu}\) of \(\mathrm{Cl}(3,1)\) factor the Minkowski quadratic into the momentum-space Dirac equation \(\gamma(p)\Psi=im\Psi\), whose on-shell solutions are assembled from a dual spinor---the rest pair \((u,iu)\) whose spatial-mirror chiral images combine into the purely timelike probability current \((2\|u\|^{2},0,0,0)\). Total rotors in \(\mathrm{SL}(2,\mathbb{C})\) factor uniquely as \(M=V(\alpha)U(\beta)\): the dual sector is the little group fixing the rest momentum, the usual sector carries the momentum, and composing perpendicular boosts produces the Thomas--Wigner dual rotation. By Wintner's trace obstruction, canonical \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\) cannot reside on finite-dimensional \(\mathbb{C}^{2}\) and acts instead on differentiable fields over the usual chart (while the discrete dual circle \(\mathbb{Z}/N\mathbb{Z}\) carries a unitary finite Fourier transform, exact Weyl commutation, and discrete uncertainty \(AB\ge N\)). The spacetime Dirac equation carries the conserved nonnegative Born density \(\rho=\Psi^{\dagger}\Psi\), distinct from the signed gravitational field factor \(\Omega=\cos\beta\). Minimal electromagnetic coupling is gauge covariant, couples the magnetic field through the dual generators with gyromagnetic ratio \(g=2\) (driving spin precession as a dual rotation) and the electric field through the usual boost generators, and combines with the dual map \(\omega=i\gamma^{5}\) and quaternionic charge conjugation \(\Psi^{c}\) to yield the antiparticle \(\omega\Psi^{c}\) internally. Two dual spinors form a joint state in \(\mathbb{C}^{2}\otimes\mathbb{C}^{2}\cong M_{2}(\mathbb{C})\): local rotors preserve \(\det\Psi\) and the concurrence bound \(4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}\), the unique common-rotor-invariant singlet \(\varepsilon\) pairs every spinor with its spin-reversed partner \(Ju\), exchange splits the space into the spin-\(0\) singlet and spin-\(1\) triplet (excluding a repeated ray from the singlet), and the singlet correlation \(E(\hat{\mathbf{a}},\hat{\mathbf{b}})=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}\) carries no signal while reaching the Bell--CHSH value \(2\sqrt{2}>2\).
+
+The algebra does not determine all dynamics. In the electromagnetic channel, time-reversal barriers form bounded quartic spherical grooves marching inward as \(\mathrm{e}^{-\sqrt{2}\pi n}\) rather than the outward Bohr ladder \(n^{2}a_{0}\); at atomic radii in the outer well, the radial Bohm curvature force balances the signed Coulomb attraction at the restoring decay length \(a(a_{0})\approx 1.0296\,a_{0}\) while principal shell capacities \(2n^{2}\) count dual-spinor seats on directional modes. A candidate opposite-sign particle-rotor action frees the lag \(\delta=\phi-\theta\), accelerates the common angle cubically, and carries an indefinite Jacobi integral, supplying no Compton oscillator or Higgs-like mass derivation. Elementary discrete dual steps \(\Delta\theta=2\pi/N\) act transversely on computational eigenstates with Born flip error \(\sin^{2}(\pi/N)\), and two perpendicular transverse steps fail to commute while sharing an identical error equal to half that of two aligned steps. Strong-field predictions---including the exterior photon sphere \(r_{\mathrm{ph}}\approx 1.083\,r_{s}\), shadow radius \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\), finite-time return of captured rays, strong-field interior clock sign reversal alongside weak-field agreement with general relativity, and the galactic rotation transition \(1.31<\coth 1<1.32\)---are recorded together with an explicit ledger of observational inputs and framework boundaries.
+\end{abstract}
+
+\section{Introduction: An Algebraic Approach to Quantum Gravity}
+\label{sec:intro}
+
+The reconciliation of general relativity with quantum mechanics remains one of the most profound open problems in theoretical physics. Despite decades of effort, no consensus framework simultaneously reproduces the empirical successes of both theories while resolving their conceptual incompatibilities. Loop quantum gravity discretizes geometry via spin networks while retaining a background manifold and curvature constraints as fundamental~\cite{rovelli2004,ashtekar-lewandowski2004}; string theory embeds gravity in ten or eleven dimensions with spacetime supersymmetry and a vast landscape of vacua~\cite{polchinski1998,green-schwarz-witten1987}; asymptotic safety~\cite{niedermaier-reuter2006} and causal dynamical triangulations~\cite{ambjorn-jurkiewicz-loll2005} confront the continuum limit and the microscopic origin of spacetime itself. Nearly all conventional approaches retain a common foundational assumption: the \emph{spacetime continuum hypothesis}, according to which spacetime exists as a smooth, autonomous manifold independent of matter, with gravity arising from its curvature.
+
+This assumption, though extraordinarily effective at macroscopic scales, creates severe tensions at the quantum level: black-hole singularities, one-way event horizons and the information paradox~\cite{hawking1975,ampss2013}, ultraviolet divergences on curved backgrounds, the vacuum-energy catastrophe~\cite{weinberg1989}, and the absence of a microscopic reason why matter should curve an autonomous continuum or why inertial and gravitational mass coincide.
+
+In this paper we develop the quantum sector and quantum-gravity interface of Double Spacetime Theory (DST)~\cite{dst-main}. Rather than quantizing an a priori curved manifold, DST places spacetime degrees of freedom inside matter itself. Every massive particle carries an intrinsic pair of Minkowski frames encoded in the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) of signature \((-,+,+,+)\):
+\begin{itemize}
+  \item a \textbf{usual spacetime}, hyperbolic and non-compact, whose macroscopic bookkeeping stage is flat Euclidean space; and
+  \item a \textbf{dual spacetime}, elliptic and compact, time-reversed relative to the usual frame while preserving the exact Minkowski interval under right-multiplication by the pseudoscalar, \(X\mapsto Xi\).
+\end{itemize}
+Relational separation between particles is carried algebraically by unimodular motors in the 32-dimensional projective geometric algebra \(G(3,1,1)\) obtained by adjoining a single null generator \(e_{4}\) (\(e_{4}^{2}=0\)), without postulating a curved continuum stage~\cite{dst-main}.
+
+Two cleanly separated structures govern physics inside this algebra:
+\begin{enumerate}
+  \item \textbf{Gravitational and interaction channels via signed time \(\Omega=\cos\beta\).} Surrounding sources fix the unwrapped scalar angular difference \(\beta(\mathbf{x})\in[0,\infty)\) between the usual and dual frames, with \(\beta=0\) in empty space (Mach's principle as a boundary value). The fundamental field reading is the \emph{signed} Clifford reversion norm of the rest-frame field versor, \(\Omega=\cos\beta\), taken without an absolute value. It sets the signed static clock \(d\tau=\Omega\,dt=\cos\beta\,dt\) and acts on the usual-sector four-momentum to yield the quadratic mass shell \(H^{2}=\Omega^{2}(\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4})\) and two inertial-energy branches \(H_{\sigma_E}=\sigma_E\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) (\(\sigma_E=\pm 1\)). Both branches obey the exact same branch-invariant release law \(a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega=-\partial_{i}\Phi_{\mathrm{eff}}\) with bounded effective potential \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\), from which inertial mass \(m\) cancels identically. Under the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=U=-\Phi_{N}/c^{2}\), matching only the Newtonian limit fixes the unique scale factor \(1/\sqrt{2}\) and delivers \(\Omega=1-U+\frac12 U^{2}+O(U^{3})\), \(\gamma=1\), \(\beta_{\mathrm{PPN}}=1\), light deflection \(4GM/(c^{2}b)\), the Shapiro delay, and the Einstein perihelion advance without curving rods or adding a second parameter. Continued into strong fields, \(\beta\) crosses time-reversal barriers \(\beta=(n+\frac12)\pi\) at finite radii \(r_{n}^{\mathrm{null}}\) (\(r_{0}^{\mathrm{null}}\approx 0.273\,r_{s}\)): once \(\Omega=\cos\beta<0\), proper time runs backward and \(\Omega^{3}<0\) reverses inward attraction into outward repulsion. Discretizing only the compact dual angle to \(\beta,\theta\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) while keeping usual rapidity \(\phi\in\mathbb{R}\) continuous excludes every null site \(\cos\beta=0\), preserving \(|\Omega|\ge\sin\delta_{N}>0\) and coordinate light speed \(|d\mathbf{x}/dt|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) everywhere. Ultracompact masses with \(\beta(0)>\pi/2\) are therefore horizonless, singularity-free multilayer torsion stars~\cite{dst-main}.
+  \item \textbf{Quantum states in the compact \(\mathrm{SU}(2)\) dual sector.} The dual generators \(\{I,J,K\}\) act on \(\mathbb{C}^{2}\) by \(-i\sigma_{a}\), and the dual rotors are precisely the matrices of \(\mathrm{SU}(2)\) (Section~\ref{sec:quantumstates}). A unit dual spinor is a point of the Bloch sphere \(S^{2}\); a dual rotor rotates its spin vector by the full angle, universal \(4\pi\) interference has intensity \(4\cos^{2}(\theta/4)\|u\|^{2}\), and the Robertson--Schr\"odinger relation for any two spin axes is an exact equality. A single dual spinor enters the usual Minkowski chart strictly through the future light-cone filter \(m(u)=(\|u\|^{2},\mathbf{r}(u))\) (Section~\ref{sec:lightfilter}). The grade-1 generators \(\gamma^{\mu}\) of \(\mathrm{Cl}(3,1)\) factor the Minkowski quadratic into the momentum-space Dirac equation \(\gamma(p)\Psi=im\Psi\) (Section~\ref{sec:dirac}): the dual sector is the little group fixing the rest momentum, the usual sector carries the momentum, and chiral pairing lifts two spatial-mirror null images into a timelike rest-frame probability current \((2\|u\|^{2},0,0,0)\). On spacetime, the conserved Dirac current carries the nonnegative Born density \(\rho=\Psi^{\dagger}\Psi\), cleanly distinct from the signed gravitational factor \(\Omega=\cos\beta\). Minimal electromagnetic coupling is gauge covariant, couples the magnetic field through the dual generators with gyromagnetic ratio \(g=2\), and combines with the dual map \(\omega=i\gamma^{5}\) and quaternionic charge conjugation \(\Psi^{c}\) to yield the antiparticle \(\omega\Psi^{c}\) internally. For two particles, the same quaternionic structure builds the unique common-rotor-invariant singlet \(\varepsilon\), enforces Pauli exclusion of a repeated dual-spinor ray, preserves no-signalling under local rotors and axis choices, and reaches the Bell--CHSH value \(2\sqrt{2}>2\) (Section~\ref{sec:entanglement}).
+\end{enumerate}
+
+The remainder of the paper organizes these results and their explicit boundaries. Section~\ref{sec:spinor} constructs the square-\(+1\) projectors of \(\mathrm{Cl}(3,1)\) and \(G(3,1,1)\). Section~\ref{sec:quantumstates} develops the \(\mathrm{SU}(2)\) dual-spinor kinematics, Wintner's finite-dimensional obstruction, harmonic analysis on the discrete dual circle \(\mathbb{Z}/N\mathbb{Z}\), and the future light-cone filter. Section~\ref{sec:dirac} derives the Dirac equation from the Clifford square, its total-rotor covariance, little group, Thomas--Wigner rotation, Gordon identity, spacetime Born density, electromagnetic coupling, and internal antiparticle. Section~\ref{sec:entanglement} treats two-spinor entanglement, exchange, no-signalling, and the CHSH bound. Section~\ref{sec:orbit} connects the free electron to the bound electron shells and finite spherical grooves of the signed electrostatic channel~\cite{dst-electron-shell}. Sections~\ref{sec:mass} and~\ref{sec:dynamics} analyze frame-angle stiffness, candidate particle-rotor actions, the Pauli--Dirac spin bridge, and the gravitational mass shell. Section~\ref{sec:susy} examines intrinsic bivector duality and the cosmological-constant boundary. Section~\ref{sec:predictions} presents concrete predictions across discrete spinor steps, horizonless multilayer torsion stars, interior clocks, merger shadows, and galactic rotation curves. Section~\ref{sec:comparison} compares DST with other quantum gravity programmes, Section~\ref{sec:experiments} outlines experimental testability and electromagnetic boundaries, Section~\ref{sec:status} compiles the algebraic picture and summary ledger, and Section~\ref{sec:conclusions} concludes.
+
+Quantum gravity is not claimed to follow in full from \(\mathrm{Cl}(3,1)\) alone. Every algebraic theorem, constitutive deduction, observational input, and open dynamical boundary is distinguished explicitly throughout.
+
+\section{Biquaternion Spinors and Square-\texorpdfstring{\(+1\)}{+1} Projectors}
+\label{sec:spinor}
+
+The biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\) is generated by two mutually commuting copies of Hamilton's quaternions: primary generators \(i,j,k\) (\(i^{2}=j^{2}=k^{2}=-1\), \(ij=k\)) and secondary generators \(I,J,K\) (\(I^{2}=J^{2}=K^{2}=-1\), \(IJ=K\)). It is canonically isomorphic to the Clifford algebra \(\mathrm{Cl}(3,1)\) of Minkowski spacetime with signature \((-,+,+,+)\) under the grade-1 basis~\cite{dst-main,lounesto2001,doran-lasenby2003}
+\begin{equation}
+\label{eq:cl31-basis}
+e_{0}=j,
+\qquad
+e_{1}=kI,
+\qquad
+e_{2}=kJ,
+\qquad
+e_{3}=kK,
+\end{equation}
+satisfying \(e_{0}^{2}=-1\), \(e_{1}^{2}=e_{2}^{2}=e_{3}^{2}=+1\), and \(\{e_{\mu},e_{\nu}\}=0\) for \(\mu\neq\nu\). The six grade-2 bivectors partition into three hyperbolic boost generators and three elliptic dual-rotation generators:
+\begin{equation}
+\label{eq:bivectors}
+B_{1}^{+}=e_{0}e_{1}=iI,\quad
+B_{2}^{+}=e_{0}e_{2}=iJ,\quad
+B_{3}^{+}=e_{0}e_{3}=iK
+\qquad\bigl((B_{a}^{+})^{2}=+1\bigr),
+\end{equation}
+\begin{equation}
+\label{eq:dual-bivectors}
+B_{1}^{-}=e_{3}e_{2}=I,\quad
+B_{2}^{-}=e_{1}e_{3}=J,\quad
+B_{3}^{-}=e_{2}e_{1}=K
+\qquad\bigl((B_{a}^{-})^{2}=-1\bigr),
+\end{equation}
+with grade-4 pseudoscalar \(i=e_{0}e_{1}e_{2}e_{3}\) (\(i^{2}=-1\)). Note that the direct sum \(\mathbb{H}\oplus\mathbb{H}\) is eight-dimensional and is not this sixteen-real-dimensional algebra.
+
+An idempotent projector in \(\mathrm{Cl}(3,1)\) must be constructed from elements that square to \(+1\): if \(g^{2}=+1\), then
+\begin{equation}
+\label{eq:idemp}
+P_{g}=\frac{1+g}{2}
+\end{equation}
+satisfies \(P_{g}^{2}=P_{g}\). Using the hyperbolic boost bivector \(B_{1}^{+}=e_{0}e_{1}=iI\) (which squares to \(+1\), distinct from the timelike vector \(e_{0}=j\) whose square is \(-1\)), the basic working projectors are
+\begin{equation}
+\label{eq:working-projectors}
+P_{\mathrm{spin}}=\frac{1+e_{0}e_{1}}{2}=\frac{1+iI}{2},
+\qquad
+P_{L}=\frac{1-e_{1}}{2},
+\qquad
+P_{R}=\frac{1+e_{1}}{2},
+\end{equation}
+where \(P_{L}\) and \(P_{R}\) are complementary orthogonal idempotents: \(P_{L}^{2}=P_{L}\), \(P_{R}^{2}=P_{R}\), \(P_{L}P_{R}=P_{R}P_{L}=0\), and \(P_{L}+P_{R}=1\). Relative to \(e_{1}\), the stabilizer subalgebra preserving \(P_{L}\) and \(P_{R}\) is the three-dimensional Lie algebra \(\mathfrak{so}(2,1)=\mathrm{span}\{I,iJ,iK\}\), whereas \(\{iI,J,K\}\) anticommutes with \(e_{1}\) and exchanges \(P_{L}\leftrightarrow P_{R}\)~\cite{dst-main}. Thus \(P_{L}\) and \(P_{R}\) organize an algebraic chirality split in \(\mathrm{Cl}(3,1)\), without by themselves deriving the weak interaction of the Standard Model.
+
+Two algebraic constraints govern products of these projectors:
+\begin{enumerate}
+  \item \textbf{Non-idempotence of \(P_{\mathrm{spin}}P_{R}\) and commuting square-\(+1\) pairs.} Because \(e_{0}e_{1}\) and \(e_{1}\) anticommute (\((e_{0}e_{1})e_{1}=e_{0}=-e_{1}(e_{0}e_{1})\)), the factors \(P_{\mathrm{spin}}\) and \(P_{R}\) do not commute and their product \(P_{\mathrm{spin}}P_{R}\) is \emph{not} idempotent: \((P_{\mathrm{spin}}P_{R})^{2}=\frac12 P_{\mathrm{spin}}P_{R}\neq P_{\mathrm{spin}}P_{R}\). By contrast, the spatial vector \(e_{1}=kI\) and the off-axis boost bivector \(B_{2}^{+}=e_{0}e_{2}=iJ\) both square to \(+1\) and \emph{commute} (\(e_{1}(e_{0}e_{2})=jK=(e_{0}e_{2})e_{1}\)), so their product
+  \begin{equation}
+  \label{eq:commuting-proj}
+  P=\frac{1+e_{1}}{2}\,\frac{1+e_{0}e_{2}}{2}
+  \end{equation}
+  is a genuine idempotent (\(P^{2}=P\)) generating a four-real-dimensional minimal left ideal \(\mathrm{Cl}(3,1)\,P\). Extending \(\mathrm{Cl}(3,1)\) to the 32-dimensional projective geometric algebra \(G(3,1,1)=\mathrm{Cl}(3,1)\oplus\mathrm{Cl}(3,1)e_{4}\) by adjoining the null vector \(e_{4}\) (\(e_{4}^{2}=0\), \(\{e_{4},e_{\mu}\}=0\))~\cite{dst-main} lifts \(P\) to an eight-real-dimensional left ideal \(G(3,1,1)\,P=\mathrm{Cl}(3,1)\,P\oplus\mathrm{Cl}(3,1)\,P\,e_{4}\). Because \(\mathrm{Cl}(3,1)\,P\,e_{4}\) is a proper \(G(3,1,1)\)-submodule, that eight-dimensional ideal is reducible as a \(G(3,1,1)\)-module; its real dimension \(8\) reflects null doubling rather than an irreducible identification with the complex Dirac spinor space \(\mathbb{C}^{4}\).
+  \item \textbf{Inadmissibility of bare pseudoscalar projectors.} Because the pseudoscalar satisfies \(i^{2}=-1\), the naive combinations
+  \begin{equation}
+  \label{eq:bad-proj}
+  \frac{1\pm i}{2}
+  \end{equation}
+  are not idempotent: \(\bigl((1-i)/2\bigr)^{2}=-i/2\neq(1-i)/2\). Composites such as \(i e_{1}e_{2}\) that square to \(+1\) remain valid projector building blocks, whereas the bare pseudoscalar does not. The dual map \(X\mapsto Xi\) acts as a time-reversing internal automorphism (and as \(i\gamma^{5}\) on Dirac spinors, Section~\ref{subsec:antiparticle}), not as an idempotent chirality projector.
+\end{enumerate}
+
+A general element of the left ideal generated by a commuting square-\(+1\) projector \(P\) takes the explicit biquaternion form \(\psi=A\,P\) with \(A\in\mathrm{Cl}(3,1)\). Identifying the pseudoscalar \(i\) with the imaginary unit of quantum mechanics is a dictionary rather than a proof that a single left ideal carries the full Dirac representation; in Sections~\ref{sec:quantumstates} and~\ref{sec:dirac} we work directly in the faithful matrix representations on \(\mathbb{C}^{2}\) and \(\mathbb{C}^{4}\).
+
+Rotors act on algebra elements by left multiplication. Same-axis boost and dual generators commute (\([i\Gamma_{a},\Gamma_{a}]=0\)), whereas off-axis pairs do not (\([i\Gamma_{1},\Gamma_{2}]=2i\Gamma_{3}\)). Consequently, the order of factors in \(R_{\mathrm{total}}=R_{\mathrm{usual}}R_{\mathrm{dual}}\) matters off-axis. With the usual factor written first, polar decomposition in \(\mathrm{SL}(2,\mathbb{C})\) makes this factorization exact and unique for every total rotor (Section~\ref{sec:dirac}). Neither the full fermionic spectrum of the Standard Model nor a derivation of rest-mass values from the projector calculus is claimed here.
+
+\section{Quantum States as Dual-Spacetime Rotations}
+\label{sec:quantumstates}
+
+The dual rotor generated by the compact elliptic bivectors \(\Gamma_{1}=I\), \(\Gamma_{2}=J\), \(\Gamma_{3}=K\) (satisfying \(\Gamma_{a}^{2}=-1\) and \(IJ=K\)) takes the exponential form
+\begin{equation}
+\label{eq:dual-rotor-exp}
+R_{\mathrm{dual}}=\exp\!\left(\sum_{a=1}^{3}\frac{\theta_{a}}{2}\,\Gamma_{a}\right).
+\end{equation}
+Representing \(\Gamma_{a}\mapsto -i\sigma_{a}\) on \(\mathbb{C}^{2}\) preserves every quaternion relation, since \((-i\sigma_{1})(-i\sigma_{2})=-\sigma_{1}\sigma_{2}=-i\sigma_{3}\). (The opposite sign dictionary \(\Gamma_{a}\mapsto +i\sigma_{a}\) reverses the orientation to \(IJ=-K\).)
+
+For any dual rotation vector \(\boldsymbol{\theta}=\theta\hat{\mathbf{n}}\) (\(\|\hat{\mathbf{n}}\|=1\), \(\theta=\|\boldsymbol{\theta}\|\ge 0\)), the exponential evaluates in closed form to the Rodrigues matrix
+\begin{equation}
+\label{eq:su2-rodrigues}
+R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})
+=\cos\frac{\theta}{2}\,I_{2}-i\sin\frac{\theta}{2}\,(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma}),
+\end{equation}
+with \(R_{\mathrm{dual}}(0,\hat{\mathbf{n}})=I_{2}\). Every such matrix is unitary with determinant \(1\), and conversely every element of \(\mathrm{SU}(2)\) arises in this way: the dual rotors are exactly the compact group \(\mathrm{SU}(2)\)~\cite{dst-main}. Along any fixed axis \(\hat{\mathbf{n}}\), a \(2\pi\) dual rotation gives \(R_{\mathrm{dual}}(2\pi,\hat{\mathbf{n}})=-I_{2}\) and the full period is \(4\pi\): \(R_{\mathrm{dual}}(4\pi,\hat{\mathbf{n}})=I_{2}\).
+
+Three distinct invariants of~\eqref{eq:su2-rodrigues} separate real character, spinor phase, and relative alignment:
+\begin{enumerate}
+  \item \textbf{Real character.} The trace \(\operatorname{Tr}R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})=2\cos(\theta/2)\) is strictly real because it sums opposite half-angle phases on the two computational eigenstates.
+  \item \textbf{Complex diagonal amplitude.} On the computational eigenstate \(e_{\uparrow}=(1,0)^{\mathsf{T}}\), \(\langle e_{\uparrow},R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})e_{\uparrow}\rangle=\cos(\theta/2)-i n_{3}\sin(\theta/2)\), whose squared modulus \(1-(n_{1}^{2}+n_{2}^{2})\sin^{2}(\theta/2)\) equals \(1\) along \(\pm\hat{\mathbf{z}}\) (a pure phase) and \(\cos^{2}(\theta/2)\) in the equatorial plane \(n_{3}=0\).
+  \item \textbf{Relative alignment and universal \(4\pi\) interference.} For two dual rotors \(R_{1}=R_{\mathrm{dual}}(\theta_{1},\hat{\mathbf{a}})\) and \(R_{2}=R_{\mathrm{dual}}(\theta_{2},\hat{\mathbf{b}})\), the inverse is the reversed rotation and the relative rotor \(R_{1}^{\dagger}R_{2}\in\mathrm{SU}(2)\) has real half-trace
+  \begin{equation}
+  \label{eq:rel-rotor}
+  \frac12\operatorname{Tr}\bigl(R_{1}^{\dagger}R_{2}\bigr)
+  =\cos\frac{\theta_{1}}{2}\cos\frac{\theta_{2}}{2}
+  +(\hat{\mathbf{a}}\cdot\hat{\mathbf{b}})\sin\frac{\theta_{1}}{2}\sin\frac{\theta_{2}}{2},
+  \end{equation}
+  while its non-commuting residue is a traceless tilt. Because \(-i(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})\) is anti-Hermitian, \(\operatorname{Re}\langle u,R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})u\rangle=\cos(\theta/2)\|u\|^{2}\), yielding for \emph{every} dual spinor \(u\in\mathbb{C}^{2}\) the universal \(4\pi\) interference intensity
+  \begin{equation}
+  \label{eq:4pi-interf}
+  \bigl\|u+R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})\,u\bigr\|^{2}
+  =4\cos^{2}\!\left(\frac{\theta}{4}\right)\|u\|^{2}.
+  \end{equation}
+  At \(\theta=2\pi\) this vanishes identically because \(R_{\mathrm{dual}}(2\pi,\hat{\mathbf{n}})u=-u\); full constructive intensity \(4\|u\|^{2}\) returns only at \(\theta=4\pi\).
+\end{enumerate}
+
+A unit dual spinor (\(\|u\|^{2}=1\)) defines a point on the unit Bloch sphere \(S^{2}\) through its real spin vector \(r_{k}(u)=\langle u,\sigma_{k}u\rangle\), which satisfies \(\langle u,(\hat{\mathbf{a}}\cdot\boldsymbol{\sigma})u\rangle=\hat{\mathbf{a}}\cdot\mathbf{r}(u)\) and \(|\mathbf{r}(u)|=1\). Measurement along a unit axis \(\hat{\mathbf{a}}\) yields outcome \(s=\pm 1\) with Born probability \((1+s\,\hat{\mathbf{a}}\cdot\mathbf{r})/2\). Under \(u\mapsto R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})u\), the spin vector turns by the \emph{full} angle \(\theta\) about \(\hat{\mathbf{n}}\) via Rodrigues' formula:
+\begin{equation}
+\label{eq:rodrigues-bloch}
+\mathbf{r}\bigl(R_{\mathrm{dual}}(\theta,\hat{\mathbf{n}})\,u\bigr)
+=\cos\theta\,\mathbf{r}(u)+\sin\theta\,(\hat{\mathbf{n}}\times\mathbf{r}(u))
++(1-\cos\theta)\bigl(\hat{\mathbf{n}}\cdot\mathbf{r}(u)\bigr)\hat{\mathbf{n}},
+\end{equation}
+and two matrices of \(\mathrm{SU}(2)\) produce the same spatial rotation on \(S^{2}\) if and only if they differ by a sign \(\pm 1\).
+
+The dual generators supply the spin commutators \([\boldsymbol{\sigma}\cdot\hat{\mathbf{a}},\boldsymbol{\sigma}\cdot\hat{\mathbf{b}}]=2i\,\boldsymbol{\sigma}\cdot(\hat{\mathbf{a}}\times\hat{\mathbf{b}})\). On any unit dual spinor and any two unit axes \(\hat{\mathbf{a}},\hat{\mathbf{b}}\), the Robertson--Schr\"odinger relation is an \emph{exact equality},
+\begin{equation}
+\label{eq:rs-eq}
+\mathrm{Var}(\boldsymbol{\sigma}\cdot\hat{\mathbf{a}})\,\mathrm{Var}(\boldsymbol{\sigma}\cdot\hat{\mathbf{b}})
+=\bigl(\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}-(\hat{\mathbf{a}}\cdot\mathbf{r})(\hat{\mathbf{b}}\cdot\mathbf{r})\bigr)^{2}
++\bigl((\hat{\mathbf{a}}\times\hat{\mathbf{b}})\cdot\mathbf{r}\bigr)^{2},
+\end{equation}
+so the Heisenberg spin bound \(\tfrac14|\langle[\boldsymbol{\sigma}\cdot\hat{\mathbf{a}},\boldsymbol{\sigma}\cdot\hat{\mathbf{b}}]\rangle|^{2}\le\mathrm{Var}(\boldsymbol{\sigma}\cdot\hat{\mathbf{a}})\,\mathrm{Var}(\boldsymbol{\sigma}\cdot\hat{\mathbf{b}})\) holds with the squared covariance as the exact excess, and along any three mutually orthogonal axes the variances sum identically to \((1-r_{1}^{2})+(1-r_{2}^{2})+(1-r_{3}^{2})=2\).
+
+By contrast, canonical position--momentum commutation cannot reside inside \(\mathbb{C}^{2}\) or any finite-dimensional complex space. By Wintner's trace obstruction~\cite{wintner1947}, every commutator of \(n\times n\) matrices (\(n\ge 1\)) is traceless, \(\operatorname{Tr}(AB-BA)=0\), whereas \(\operatorname{Tr}(iI_{n})=ni\neq 0\); hence no finite-dimensional operators obey \([A,B]=iI_{n}\). Spin commutators live on \(\mathbb{C}^{2}\) precisely because Pauli matrices are traceless. Position and momentum operators live instead on differentiable fields over the usual Minkowski chart: \(X^{\nu}\Psi(x)=x^{\nu}\Psi(x)\) and \(P_{\mu}=-i\partial_{\mu}\) satisfy \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\) (Section~\ref{sec:dirac}).
+
+What the compact discrete dual circle \(\mathbb{Z}/N\mathbb{Z}\) (\(N\ge 1\)) \emph{does} carry is a canonical finite Hilbert space of dual-angle amplitudes \(f\colon\mathbb{Z}/N\mathbb{Z}\to\mathbb{C}\), distinct from \(\mathbb{C}^{2}\), with exact harmonic duality~\cite{dst-main}:
+\begin{itemize}
+  \item \textbf{Unitary finite Fourier transform.} Writing \(\hat{f}(k)=\sum_{j=0}^{N-1}f(j)\exp(-2\pi i\,kj/N)\), the transform inverts by conjugate averaging and satisfies Plancherel's identity \(\sum_{k}|\hat{f}(k)|^{2}=N\sum_{j}|f(j)|^{2}\) (factor \(N^{3}\) on the three dual angles \((\mathbb{Z}/N\mathbb{Z})^{3}\)), so \(N^{-1/2}\hat{f}\) is unitary.
+  \item \textbf{Finite-order Weyl pair and convolution.} Angle translation \((S_{s}f)(j)=f(j-s)\) and winding-character multiplication \((M_{r}f)(j)=\exp(-2\pi i\,rj/N)f(j)\) are both unitary of exact order \(N\), obey the exact finite Weyl commutation relation \(M_{r}S_{s}=\exp(-2\pi i\,rs/N)\,S_{s}M_{r}\), exchange shifts and phase multiplications under Fourier transform, and map circular convolution to pointwise products of transforms.
+  \item \textbf{Sampled chart evolution and discrete uncertainty.} Reading winding \(k\) as the chart plane wave \(\mathrm{e}^{ikx}\) at \(N\) points spaced by \(2\pi/N\) matches \(f\) on every sample: translation by one spacing implements the opposite shift of \(f\) and returns after \(N\) steps, whereas an integer momentum kick multiplies samples by the opposite winding character (and differs off the samples for \(N>1\)). For every nonzero amplitude, the support sizes \(A=|\operatorname{supp}(f)|\) and \(B=|\operatorname{supp}(\hat{f})|\) obey the exact discrete uncertainty bound \(AB\ge N\) (\(AB\ge N^{3}\) on three dual angles), attained by single-site and single-winding states.
+\end{itemize}
+
+Finally, the gravitational field reading and Born's rule belong to distinct layers of the theory. The gravitational field is the \emph{signed} conjugate norm \(\Omega=\cos\beta\in[-1,1]\) of the rest-frame field versor; it turns negative across time-reversal barriers (\(\beta>\pi/2\)) and is never a probability density. Born's rule belongs to the unitary Hilbert layer on \(\mathbb{C}^{2}\) (with light-cone weight \(\|u\|^{2}\) and outcome probability \((1+s\,\hat{\mathbf{a}}\cdot\mathbf{r})/2\)) and its Dirac lift on \(\mathbb{C}^{4}\), where the conserved probability density is the nonnegative time component \(\rho=\Psi^{\dagger}\Psi\) of the Dirac current (Section~\ref{sec:dirac}). Wave-function collapse remains an open dynamical question; two-particle entanglement kinematics is fixed in Section~\ref{sec:entanglement}.
+
+\subsection{The Light Cone as the Filter}
+\label{sec:lightfilter}
+
+The body of quantum information for a single spin-\(\tfrac12\) degree of freedom is a dual spinor \(u=(u_{0},u_{1})^{\mathsf{T}}\in\mathbb{C}^{2}\), on which dual rotors act unitarily as \(\mathrm{SU}(2)\). Two vectors differing by a unit complex phase \(z\in\mathrm{U}(1)\) (\(|z|=1\)) carry the same physical information: the phase cancels in the squared norm and in every spin expectation.
+
+What the usual Minkowski chart receives from \(u\) is the four-vector \(m(u)\in\mathbb{R}^{1,3}\) whose time component is the information weight \(\|u\|^{2}\) and whose spatial part is the spin vector \(\mathbf{r}(u)\):
+\begin{equation}
+\label{eq:lc-filter}
+m(u)=\Bigl(\,|u_{0}|^{2}+|u_{1}|^{2},\;\;2\operatorname{Re}(u_{0}^{*}u_{1}),\;\;2\operatorname{Im}(u_{0}^{*}u_{1}),\;\;|u_{0}|^{2}-|u_{1}|^{2}\,\Bigr)
+=\bigl(\|u\|^{2},\,\mathbf{r}(u)\bigr).
+\end{equation}
+Under the Minkowski quadratic form \(Q(v)=-(v^{0})^{2}+(v^{1})^{2}+(v^{2})^{2}+(v^{3})^{2}\) of signature \((-,+,+,+)\), the identity \(|\mathbf{r}(u)|^{2}=\|u\|^{4}\) reads
+\begin{equation}
+\label{eq:lc-null}
+Q\bigl(m(u)\bigr)=0,
+\qquad
+m^{0}(u)=\|u\|^{2}\ge 0,
+\qquad
+m(u)=0\iff u=0.
+\end{equation}
+A unit phase leaves \(m(zu)=m(u)\) fixed; a general complex rescaling \(c\in\mathbb{C}\) multiplies \(m(cu)=|c|^{2}m(u)\) along the same future null ray; and every dual rotor \(R_{\mathrm{dual}}\in\mathrm{SU}(2)\) preserves \(m^{0}\) while turning \(\mathbf{r}(u)\) by the full angle~\eqref{eq:rodrigues-bloch}. No timelike vector and no spacelike vector is written by \(m\). Conversely, every future lightlike four-vector (the origin included) arises as \(m(u)\) for some \(u\in\mathbb{C}^{2}\). The image of the filter is the entire future light cone.
+
+Superposition is formed in the dual sector \emph{before} the filter, and does not appear as vector addition on the usual chart. For the computational basis \(e_{\uparrow}=(1,0)^{\mathsf{T}}\) and \(e_{\downarrow}=(0,1)^{\mathsf{T}}\), the individual images are \(m(e_{\uparrow})=(1,0,0,1)\) and \(m(e_{\downarrow})=(1,0,0,-1)\). Their chart sum \(m(e_{\uparrow})+m(e_{\downarrow})=(2,0,0,0)\) is strictly \emph{timelike} (\(Q=-4\)), whereas the image of their superposition \(m(e_{\uparrow}+e_{\downarrow})=(2,2,0,0)\) is \emph{null} (\(Q=0\)), and the interference discrepancy \(m(e_{\uparrow}+e_{\downarrow})-\bigl(m(e_{\uparrow})+m(e_{\downarrow})\bigr)=(0,2,0,0)\) is strictly \emph{spacelike} (\(Q=+4\)). Multiplying \(e_{\downarrow}\) by the phase \(i\) leaves \(m(i e_{\downarrow})=m(e_{\downarrow})\) fixed, yet sends the superposition to the distinct null vector \(m(e_{\uparrow}+i e_{\downarrow})=(2,0,2,0)\). What remains of additivity after filtering is the exact parallelogram identity
+\begin{equation}
+\label{eq:parallelogram}
+m(u+v)+m(u-v)=2\bigl(m(u)+m(v)\bigr)
+\qquad(\forall\,u,v\in\mathbb{C}^{2}),
+\end{equation}
+in which the cross-interference term cancels between the two relative signs. Interference thus resides natively in the dual sector; the usual chart receives only the lightlike projection. In this reading, the constancy of the speed of light for a single dual spinor is the algebraic identity \(|\mathbf{r}(u)|=\|u\|^{2}\): the spin appearance cannot outrun its information weight.
+
+A four-component Dirac spinor \(\Psi=(u_{L},u_{R})\in\mathbb{C}^{2}\times\mathbb{C}^{2}\) carries two dual spinors, the upper (left-chiral) block \(u_{L}\) and the lower (right-chiral) block \(u_{R}\). Its probability current combines \(m(u_{R})\) with the spatially reversed image \(\overline{m}(u_{L})=(m^{0}(u_{L}),-\mathbf{r}(u_{L}))\):
+\begin{equation}
+\label{eq:dirac-curr-filter}
+J(u_{L},u_{R})=m(u_{R})+\overline{m}(u_{L})
+=\bigl(\|u_{L}\|^{2}+\|u_{R}\|^{2},\;\mathbf{r}(u_{R})-\mathbf{r}(u_{L})\bigr),
+\end{equation}
+which obeys the exact Minkowski-square identity~\cite{dst-main}
+\begin{equation}
+\label{eq:dirac-curr-sq}
+Q\bigl(J(u_{L},u_{R})\bigr)=-4\,\bigl|\langle u_{L},u_{R}\rangle\bigr|^{2}\le 0.
+\end{equation}
+When only one chirality is present (\(u_{L}=0\) or \(u_{R}=0\)), the overlap vanishes and the current stays strictly lightlike: the massless Weyl equation places the null momentum at \(m(u_{L})\) on the upper block and \(\overline{m}(u_{R})\) on the lower block (opposite to the spatial current, matching the sign convention of Section~\ref{sec:dirac}). By contrast, on the rest-frame Dirac pair \((u_{L},u_{R})=(u,iu)\) selected by nonzero mass \(m\neq 0\), the unit phase \(i\) satisfies \(m(iu)=m(u)\), so the two spatial spin vectors cancel identically and the weights add:
+\begin{equation}
+\label{eq:rest-curr-filter}
+J(u,iu)=\bigl(2\|u\|^{2},\,0,\,0,\,0\bigr),
+\qquad
+Q\bigl(J(u,iu)\bigr)=-4\|u\|^{4}<0 \quad(u\neq 0).
+\end{equation}
+The single-spinor filter never outputs a timelike vector; rest mass is the chiral coupling that feeds the probability current two spatial-mirror copies of one dual spinor, lifting null images off the light cone into a timelike worldline.
+
+\section{The Dirac Equation from the Clifford Square}
+\label{sec:dirac}
+
+\subsection{Clifford Relations and the Momentum-Space Equation}
+
+The Dirac matrices~\cite{dirac1928} of signature \((-,+,+,+)\) are the grade-1 generators \(\gamma^{\mu}\) of \(\mathrm{Cl}(3,1)\), obeying
+\begin{equation}
+\label{eq:clifford-rel}
+\{\gamma^{\mu},\gamma^{\nu}\}=2\eta^{\mu\nu}\,I_{4},
+\qquad
+\eta=\mathrm{diag}(-1,+1,+1,+1).
+\end{equation}
+In particular \((\gamma^{0})^{2}=-I_{4}\), cleanly separated from the square-\(+1\) hyperbolic boost bivectors \(B_{a}^{+}=e_{0}e_{a}\) used for \(P_{\mathrm{spin}}\) in Section~\ref{sec:spinor}. In the Weyl representation~\cite{weyl1929} on \(\mathbb{C}^{4}=\mathbb{C}^{2}\oplus\mathbb{C}^{2}\), for any four-momentum \(p=(p_{0},p_{1},p_{2},p_{3})\in\mathbb{R}^{4}\) the grade-1 slash matrix \(\gamma(p)=\sum_{\mu=0}^{3}p_{\mu}\gamma^{\mu}\) takes the block off-diagonal form
+\begin{equation}
+\label{eq:weyl-slash-mat}
+\gamma(p)=
+\begin{pmatrix}
+0 & \hat{p}\\
+\tilde{p} & 0
+\end{pmatrix},
+\qquad
+\hat{p}=p_{0}I_{2}+\mathbf{p}\cdot\boldsymbol{\sigma},
+\qquad
+\tilde{p}=-p_{0}I_{2}+\mathbf{p}\cdot\boldsymbol{\sigma}.
+\end{equation}
+Direct multiplication gives \(\hat{p}\tilde{p}=\tilde{p}\hat{p}=Q(p)I_{2}\) with \(Q(p)=-p_{0}^{2}+p_{1}^{2}+p_{2}^{2}+p_{3}^{2}\), realizing the Clifford square of \(\mathrm{Cl}(3,1)\) on \(\mathbb{C}^{4}\):
+\begin{equation}
+\label{eq:dirac-sq}
+\gamma(p)^{2}=Q(p)\,I_{4},
+\qquad
+\bigl(\gamma(p)-imI_{4}\bigr)\bigl(\gamma(p)+imI_{4}\bigr)=\bigl(Q(p)+m^{2}\bigr)I_{4}.
+\end{equation}
+Every nonzero spinor \(\Psi=(u_{L},u_{R})^{\mathsf{T}}\) obeying the momentum-space Dirac equation
+\begin{equation}
+\label{eq:dirac-mom}
+\gamma(p)\Psi=im\Psi
+\end{equation}
+therefore lies automatically on the mass shell \(Q(p)=-m^{2}\). Because \(\gamma(p)\) is block off-diagonal, vanishing mass \(m=0\) decouples the two chiral Weyl blocks, whereas \(m\neq 0\) mixes them. The chirality operator \(\gamma^{5}=\mathrm{diag}(I_{2},-I_{2})\) anticommutes with \(\gamma(p)\) and maps every solution of mass \(m\) to a solution of mass \(-m\).
+
+\subsection{On-Shell Solutions and the Longitudinal Boost}
+
+On the mass shell \(Q(p)=-m^{2}\) with \(m\neq 0\), an arbitrary upper dual spinor \(u\in\mathbb{C}^{2}\) determines a unique solution \(\Psi=(u,l)^{\mathsf{T}}\) of~\eqref{eq:dirac-mom} by setting \(l=\frac{1}{im}\tilde{p}\,u\), since \(\hat{p}l=\frac{1}{im}\hat{p}\tilde{p}\,u=\frac{-m^{2}}{im}u=im\,u\). At rest momentum \(p_{\mathrm{rest}}=(m,0,0,0)\), \(\tilde{p}_{\mathrm{rest}}=-mI_{2}\), giving the rest pair
+\begin{equation}
+\label{eq:rest-pair}
+\Psi_{\mathrm{rest}}(u)=\begin{pmatrix} u \\ iu \end{pmatrix}.
+\end{equation}
+Applying any dual rotor \(R_{\mathrm{dual}}\in\mathrm{SU}(2)\) internally to \(u\) leaves the rest momentum fixed and yields another rest-frame solution.
+
+A longitudinal boost of rapidity \(\alpha\in\mathbb{R}\) along the \(z\)-axis sends rest momentum to the on-shell momentum
+\begin{equation}
+\label{eq:long-p}
+p(\alpha)=(m\cosh\alpha,\,0,\,0,\,m\sinh\alpha),
+\end{equation}
+and acts on Dirac spinors by the hyperbolic Rodrigues factor
+\begin{equation}
+\label{eq:long-boost}
+V_{z}(\alpha)=\cosh\frac{\alpha}{2}\,I_{2}+\sinh\frac{\alpha}{2}\,\sigma_{z}
+\end{equation}
+on the upper Weyl block and by \(V_{z}(-\alpha)=V_{z}(\alpha)^{-1}\) on the lower block:
+\begin{equation}
+\label{eq:boosted-pair}
+\Psi_{\alpha}(u)=\begin{pmatrix} V_{z}(\alpha)\,u \\ i\,V_{z}(-\alpha)\,u \end{pmatrix}.
+\end{equation}
+One checks immediately that \(\tilde{p}(\alpha)V_{z}(\alpha)=-m\,V_{z}(-\alpha)\) and \(\hat{p}(\alpha)V_{z}(-\alpha)=m\,V_{z}(\alpha)\), so~\eqref{eq:boosted-pair} solves~\eqref{eq:dirac-mom} at \(p(\alpha)\) with Weyl parameter \(V_{z}(\alpha)u\). Dual rotation about the boost axis \(\hat{\mathbf{z}}\) commutes with \(V_{z}(\alpha)\), so axial dual rotation and longitudinal boost may be applied in either order, whereas a dual rotation about a perpendicular axis does not commute with \(V_{z}(\alpha)\).
+
+\subsection{Overlap, Mass Bilinear, and Current}
+
+The Euclidean \(\mathbb{C}^{4}\) inner product of two rest-frame solutions \(\Psi_{\mathrm{rest}}(u)\) and \(\Psi_{\mathrm{rest}}(v)\) equals \(2\langle u,v\rangle\), twice their dual-spinor overlap. Under the longitudinal boost~\eqref{eq:boosted-pair},
+\begin{equation}
+\label{eq:boost-overlap}
+\Psi_{\alpha}(u)^{\dagger}\Psi_{\alpha}(v)
+=\langle u,\bigl(V_{z}(\alpha)^{2}+V_{z}(-\alpha)^{2}\bigr)v\rangle
+=2\cosh\alpha\,\langle u,v\rangle,
+\end{equation}
+because \(V_{z}(\alpha)^{2}+V_{z}(-\alpha)^{2}=2\cosh\alpha\,I_{2}\). The Euclidean overlap agrees with its rest value only at \(\alpha=0\): it transforms as the time component of a four-vector, not as a Lorentz scalar.
+
+The Lorentz-invariant pairing is the Dirac mass bilinear built from the Hermitian adjoint matrix \(-i\gamma^{0}=\bigl(\begin{smallmatrix}0&-iI_{2}\\iI_{2}&0\end{smallmatrix}\bigr)\):
+\begin{equation}
+\label{eq:mass-bilinear}
+\bar{\Psi}\Phi\equiv\Psi^{\dagger}(-i\gamma^{0})\Phi
+=-i\langle u_{L},v_{R}\rangle+i\langle u_{R},v_{L}\rangle.
+\end{equation}
+On rest pairs \(\bar{\Psi}_{\mathrm{rest}}(u)\Psi_{\mathrm{rest}}(v)=2\langle u,v\rangle\), and because \(V_{z}(\alpha)^{\dagger}V_{z}(-\alpha)=I_{2}\), the longitudinal boost leaves \(\bar{\Psi}_{\alpha}(u)\Psi_{\alpha}(v)=2\langle u,v\rangle\) strictly unchanged. The associated Dirac current \(j^{\mu}=\bar{\Psi}\gamma^{\mu}\Phi=\Psi^{\dagger}(-i\gamma^{0})\gamma^{\mu}\Phi\) evaluates on two boosted solutions to
+\begin{equation}
+\label{eq:long-current}
+j^{\mu}=i\,\bar{\Psi}\Phi\,(\cosh\alpha,\,0,\,0,\,-\sinh\alpha).
+\end{equation}
+Because \((-i\gamma^{0})\gamma^{0}=iI_{4}\), the time component is \(j^{0}=i\,\Psi^{\dagger}\Phi=2i\cosh\alpha\,\langle u,v\rangle\), transverse components vanish, and the Clifford contraction \(p_{\mu}j^{\mu}\) equals \(-im\,\bar{\Psi}\Phi\).
+
+The computational eigenrays \(e_{\uparrow},e_{\downarrow}\) of \(\sigma_{z}\) label spin along the boost axis. The factor \(V_{z}(\alpha)\) multiplies \(e_{\uparrow}\) by \(\mathrm{e}^{\alpha/2}\) on the upper block and \(\mathrm{e}^{-\alpha/2}\) on the lower, and exchanges those factors on \(e_{\downarrow}\): at large positive rapidity, spin-up concentrates in the upper Weyl block and spin-down in the lower. Both the mass bilinear and every component of \(j^{\mu}\) between \(e_{\uparrow}\) and \(e_{\downarrow}\) vanish at every \(\alpha\). A dual rotation of angle \(\theta\) about \(\hat{\mathbf{z}}\) multiplies \(e_{\uparrow}\) by \(\mathrm{e}^{-i\theta/2}\) and \(e_{\downarrow}\) by \(\mathrm{e}^{i\theta/2}\), while a \(\pi\) dual rotation about a perpendicular axis exchanges the two rays.
+
+\subsection{Total-Rotor Covariance, the Little Group, and Thomas--Wigner Rotation}
+
+The longitudinal boost is one instance of covariance under the full total-rotor group \(\mathrm{SL}(2,\mathbb{C})\). Any complex \(2\times 2\) matrix \(M\) with \(\det M=1\) acts on Hermitian momentum matrices \(\hat{p}=p_{0}I_{2}+\mathbf{p}\cdot\boldsymbol{\sigma}\) (whose determinant is \(-Q(p)\)) by
+\begin{equation}
+\label{eq:lorentz-action}
+\hat{p}'=M\,\hat{p}\,M^{\dagger},
+\end{equation}
+defining the proper orthochronous Lorentz transformation \(p'=\Lambda(M)p\) preserving \(Q(p)\). On Dirac spinors, \(M\) acts block-diagonally via
+\begin{equation}
+\label{eq:spinor-action}
+S(M)=\begin{pmatrix} M & 0 \\ 0 & (M^{\dagger})^{-1} \end{pmatrix}.
+\end{equation}
+Because \(\det M=1\), the complementary slash transforms as \(\tilde{p}'=(M^{\dagger})^{-1}\tilde{p}\,M^{-1}\), so \(S(M)\,\gamma(p)\,S(M)^{-1}=\gamma(\Lambda(M)p)\): every solution of mass \(m\) at \(p\) maps to a solution of mass \(m\) at \(\Lambda(M)p\), the mass bilinear \(\bar{\Psi}\Phi\) is strictly invariant, and \(j^{\mu}\) transforms covariantly as a four-vector. A dual rotor \(U\in\mathrm{SU}(2)\) satisfies \((U^{\dagger})^{-1}=U\) and acts identically on both Weyl blocks; a usual boost rotor \(V(\boldsymbol{\alpha})=\exp(\boldsymbol{\alpha}\cdot\boldsymbol{\sigma}/2)\) is Hermitian positive-definite and acts on the lower block by \(V(\boldsymbol{\alpha})^{-1}=V(-\boldsymbol{\alpha})\).
+
+By polar decomposition in \(\mathrm{SL}(2,\mathbb{C})\), every total rotor factors \emph{uniquely} as a usual rotor followed by a dual rotor:
+\begin{equation}
+\label{eq:polar-decomp}
+M=V(\boldsymbol{\alpha})\,U(\boldsymbol{\theta}),
+\qquad
+V(\boldsymbol{\alpha})=\sqrt{MM^{\dagger}},
+\qquad
+U(\boldsymbol{\theta})=V(\boldsymbol{\alpha})^{-1}M\in\mathrm{SU}(2).
+\end{equation}
+A total rotor fixes the rest momentum \(\hat{p}_{\mathrm{rest}}=mI_{2}\) (\(m\neq 0\)) if and only if \(MM^{\dagger}=I_{2}\), i.e., if and only if \(M\in\mathrm{SU}(2)\) is a pure dual rotor. Thus:
+\begin{itemize}
+  \item the compact \textbf{dual sector} \(\mathrm{SU}(2)\) is the Wigner little group of a massive particle, carrying its intrinsic spin-\(\tfrac12\) degrees of freedom;
+  \item the non-compact \textbf{usual sector} carries the four-momentum, reaching every point on the forward mass shell from rest by a unique usual boost rotor \(V(\boldsymbol{\alpha})\); and
+  \item composing two perpendicular usual boost rotors, such as \(V_{x}(\alpha_{1})V_{z}(\alpha_{2})\), does not produce a Hermitian matrix and therefore factors uniquely via~\eqref{eq:polar-decomp} into a pure usual boost followed by a nontrivial dual rotation about the \(y\)-axis---the \textbf{Thomas--Wigner rotation}, realized inside double spacetime as an internal dual-spinor rotation induced by non-collinear usual boosts.
+\end{itemize}
+
+\subsection{Gordon Identity and the Born Density}
+
+Because \(-i\gamma^{0}\) is Hermitian and every \((-i\gamma^{0})\gamma^{\mu}\) is anti-Hermitian, substituting \(\gamma(p)\Phi=im\Phi\) and \(\Psi^{\dagger}\gamma(p)^{\dagger}(-i\gamma^{0})=-im\bar{\Psi}\) into the Clifford anticommutator \(\{\gamma(p),\gamma^{\mu}\}=2p^{\mu}I_{4}\) (where \(p^{\mu}=\eta^{\mu\nu}p_{\nu}=(-p_{0},p_{1},p_{2},p_{3})\)) yields the exact on-shell Gordon identity
+\begin{equation}
+\label{eq:gordon}
+m\,j^{\mu}=-i\,p^{\mu}\,\bar{\Psi}\Phi
+\end{equation}
+for any two solutions \(\Psi,\Phi\) of mass \(m\) at the same momentum \(p\). Its time component reads \(m\,\Psi^{\dagger}\Phi=p_{0}\,\bar{\Psi}\Phi\): at every on-shell momentum with \(m\neq 0\), the Euclidean overlap is \(p_{0}/m\) times the invariant mass bilinear (recovering the factor \(\cosh\alpha\) of~\eqref{eq:boost-overlap}).
+
+For a single spinor \(\Phi=\Psi\), the real probability four-current \(J^{\mu}\equiv -ij^{\mu}\) has time component \(J^{0}=\Psi^{\dagger}\Psi=\|u_{L}\|^{2}+\|u_{R}\|^{2}\ge 0\) and spatial part \(\mathbf{r}(u_{R})-\mathbf{r}(u_{L})\), coinciding with~\eqref{eq:dirac-curr-filter}. On any nonzero solution with \(m\neq 0\), \(p_{0}\neq 0\), \(\bar{\Psi}\Psi=(m/p_{0})\Psi^{\dagger}\Psi\) is real and nonzero, and \(Q(J)=-(\bar{\Psi}\Psi)^{2}<0\): the real current is strictly timelike, with invariant length \(|\bar{\Psi}\Psi|\). For \(m>0\) and \(p_{0}>0\), \(0<\bar{\Psi}\Psi\le\Psi^{\dagger}\Psi\). A total rotor mapping rest momentum to \(p\) scales the rest density \(\Psi^{\dagger}\Psi\) by \(p_{0}/m\), while every dual rotor leaves it invariant.
+
+\subsection{The Spacetime Equation and Chart Operators}
+
+Replacing \(p_{\mu}\mapsto -i\partial_{\mu}\) converts~\eqref{eq:dirac-mom} into the free spacetime Dirac equation
+\begin{equation}
+\label{eq:dirac-st}
+\gamma^{\mu}\partial_{\mu}\Psi=-m\Psi.
+\end{equation}
+A plane wave \(\Psi(x)=\mathrm{e}^{ip_{\mu}x^{\mu}}w\) solves~\eqref{eq:dirac-st} if and only if its constant amplitude \(w\in\mathbb{C}^{4}\) solves~\eqref{eq:dirac-mom} at \(p\). Solutions of fixed mass \(m\) form a complex vector space, so every finite superposition of on-shell plane waves of mass \(m\) is again a solution, carrying the de Broglie phase \(p_{\mu}x^{\mu}\). For any two differentiable solutions of the same real mass \(m\), the current \(j^{\mu}=\bar{\Psi}\gamma^{\mu}\Phi\) is locally conserved:
+\begin{equation}
+\label{eq:curr-cons}
+\partial_{\mu}j^{\mu}=0.
+\end{equation}
+Setting \(\Phi=\Psi\), the nonnegative density \(\rho=\Psi^{\dagger}\Psi\) vanishes only where \(\Psi=0\) and obeys the continuity equation \(\partial_{t}\rho+\nabla\cdot\mathbf{J}=0\) with \(\mathbf{J}=-i\mathbf{j}\). This \(\rho=\Psi^{\dagger}\Psi\) is the conserved nonnegative probability density required by Born's rule, living on the \(\mathbb{C}^{4}\) Hilbert layer rather than on the signed gravitational factor \(\Omega=\cos\beta\).
+
+The plane-wave phase immediately separates sharp momentum from chart localization:
+\begin{itemize}
+  \item A plane wave \(\mathrm{e}^{ip_{\mu}x^{\mu}}w\) (\(w\neq 0\)) has uniform density \(\|w\|^{2}\) everywhere and vanishes nowhere. For \(m\neq 0\), a nonzero on-shell amplitude \(w\) fixes its four-momentum uniquely, and a sum of two nonzero plane waves of distinct momenta is no longer a single-momentum eigenfield.
+  \item Momentum shift \(\Psi(x)\mapsto\mathrm{e}^{ik_{\mu}x^{\mu}}\Psi(x)\) and chart translation \(\Psi(x)\mapsto\Psi(x+a)\) fail to commute by the phase \(\mathrm{e}^{ik_{\mu}a^{\mu}}\).
+  \item On differentiable fields over the usual chart, the multiplication operator \((X^{\nu}\Psi)(x)=x^{\nu}\Psi(x)\) and differential operator \(P_{\mu}=-i\partial_{\mu}\) satisfy
+  \begin{equation}
+  \label{eq:chart-ccr}
+  [X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu},
+  \qquad
+  [X^{\nu},X^{\lambda}]=0,
+  \qquad
+  [P_{\mu},P_{\nu}]=0
+  \end{equation}
+  (the last on twice-differentiable fields). A differentiable field is a simultaneous eigenfield of every \(P_{\mu}\) with eigenvalues \(p_{\mu}\) iff translation by \(a\) multiplies it by \(\mathrm{e}^{ip_{\mu}a^{\mu}}\). Because any \(X^{\nu}\) eigenfield vanishes off a coordinate hyperplane (or everywhere if its eigenvalue is non-real), the only joint eigenfield of position and momentum is zero, and no continuous nonzero field is an eigenfield of \(X^{\nu}\).
+  \item Constant total rotors acting on the spinor value commute with \(X^{\nu}\), \(P_{\mu}\), and the orbital angular momentum \(L_{3}=X^{1}P_{2}-X^{2}P_{1}\), which rotates the transverse coordinates and momenta (\([L_{3},X^{1}]=iX^{2}\), \([L_{3},X^{2}]=-iX^{1}\), \([L_{3},P_{1}]=iP_{2}\), \([L_{3},P_{2}]=-iP_{1}\)) while commuting with \(X^{3}\), \(P_{3}\), and \(P_{0}\).
+\end{itemize}
+Spacetime covariance under \(M\in\mathrm{SL}(2,\mathbb{C})\) holds via \(\Psi'(x)=S(M)\,\Psi\bigl(\Lambda(M)^{\mathsf{T}}x\bigr)\), which preserves~\eqref{eq:dirac-st} and sends the plane wave of momentum \(p\) and amplitude \(w\) to the plane wave of momentum \(\Lambda(M)p\) and amplitude \(S(M)w\).
+
+\subsection{Electromagnetic Coupling and Gyromagnetic Ratio \texorpdfstring{\(2\)}{2}}
+
+Introducing an electromagnetic four-potential \(A_{\mu}\) through the minimal-coupling covariant derivative \(D_{\mu}=\partial_{\mu}-ieA_{\mu}\) yields
+\begin{equation}
+\label{eq:dirac-em}
+\gamma^{\mu}D_{\mu}\Psi=-m\Psi.
+\end{equation}
+This equation is locally \(\mathrm{U}(1)\) gauge covariant under \(\Psi\mapsto\mathrm{e}^{ie\chi}\Psi\), \(A_{\mu}\mapsto A_{\mu}+\partial_{\mu}\chi\) for every differentiable scalar \(\chi\). The scalar gauge factor \(\mathrm{e}^{ie\chi}\) commutes with every total rotor and is distinct from an \(\mathrm{SU}(2)\) dual rotor. In a constant potential \(a_{\mu}\), a plane wave \(\mathrm{e}^{ip_{\mu}x^{\mu}}w\) solves~\eqref{eq:dirac-em} iff \(w\) solves the momentum-space equation at the kinetic momentum \(p-ea\). For real \(m\), \(e\), and \(A_{\mu}\), the Dirac current \(\bar{\Psi}\gamma^{\mu}\Phi\) is gauge invariant and remains locally conserved on solutions of~\eqref{eq:dirac-em}, so the Born density \(\rho=\Psi^{\dagger}\Psi\) survives electromagnetic coupling.
+
+On twice-differentiable spinors, \([D_{\mu},D_{\nu}]\Psi=-ieF_{\mu\nu}\Psi\) with \(F_{\mu\nu}=\partial_{\mu}A_{\nu}-\partial_{\nu}A_{\mu}\). Acting on~\eqref{eq:dirac-em} with \(\gamma^{\nu}D_{\nu}\) and splitting \(\gamma^{\mu}\gamma^{\nu}=\eta^{\mu\nu}+\frac12[\gamma^{\mu},\gamma^{\nu}]\) yields the second-order Pauli--Dirac equation
+\begin{equation}
+\label{eq:pauli-dirac}
+\eta^{\mu\nu}D_{\mu}D_{\nu}\Psi-\frac{ie}{2}\,F_{\mu\nu}\gamma^{\mu}\gamma^{\nu}\Psi=m^{2}\Psi.
+\end{equation}
+At \(e=0\), each component obeys the free Klein--Gordon equation \(\eta^{\mu\nu}\partial_{\mu}\partial_{\nu}\Psi=m^{2}\Psi\). With magnetic field \(\mathbf{B}=(F_{23},F_{31},F_{12})\) and electric field \(E_{k}=F_{k0}\), the field-strength term is block diagonal in the Weyl representation:
+\begin{equation}
+\label{eq:weyl-em-blocks}
+-\frac{ie}{2}\,F_{\mu\nu}\gamma^{\mu}\gamma^{\nu}
+=\begin{pmatrix}
+e\,\boldsymbol{\sigma}\cdot(\mathbf{B}+i\mathbf{E}) & 0 \\
+0 & e\,\boldsymbol{\sigma}\cdot(\mathbf{B}-i\mathbf{E})
+\end{pmatrix}.
+\end{equation}
+This mirrors the bivector Faraday decomposition \(F=\mathbf{E}\cdot(i\boldsymbol{\Gamma})+\mathbf{B}\cdot\boldsymbol{\Gamma}\) of \(\mathrm{Cl}(3,1)\)~\cite{dst-main}:
+\begin{itemize}
+  \item The magnetic term \(e\,\boldsymbol{\sigma}\cdot\mathbf{B}=ie\sum_{a}B_{a}(-i\sigma_{a})\) acts \emph{identically} on both Weyl blocks through the dual generators \(-i\sigma_{a}\), coupling the magnetic field directly to the little-group spin.
+  \item The electric term \(\pm ie\,\boldsymbol{\sigma}\cdot\mathbf{E}\) changes sign between the two blocks, exactly as the usual boost generators \(V(\boldsymbol{\alpha})\) do.
+\end{itemize}
+Setting \(\Pi_{k}=-iD_{k}\), the spatial kinetic and magnetic terms combine via the exact Pauli square
+\begin{equation}
+\label{eq:pauli-sq}
+(\boldsymbol{\sigma}\cdot\boldsymbol{\Pi})^{2}=\boldsymbol{\Pi}^{2}-e\,\boldsymbol{\sigma}\cdot\mathbf{B},
+\end{equation}
+fixing the gyromagnetic ratio at \(g=2\) directly from the first-order Clifford equation (Section~\ref{sec:dynamics}).
+
+\subsection{The Dual Map, Charge Conjugation, and the Antiparticle}
+\label{subsec:antiparticle}
+
+The pseudoscalar dual map \(X\mapsto Xi\) acts on Dirac spinors through the matrix
+\begin{equation}
+\label{eq:omega-mat}
+\omega=\gamma^{0}\gamma^{1}\gamma^{2}\gamma^{3}=i\gamma^{5}
+=\begin{pmatrix} iI_{2} & 0 \\ 0 & -iI_{2} \end{pmatrix},
+\end{equation}
+which obeys \(\omega^{2}=-I_{4}\), anticommutes with every \(\gamma^{\mu}\), and commutes with every total rotor \(S(M)\). Therefore \(\Psi\mapsto\omega\Psi\) maps every solution of mass \(m\) at \(p\) to a solution of the same mass at \(-p\): on Dirac spinors, the dual map's reversal of time orientation is the reversal of four-momentum and energy sign. At rest, \(\omega(u,iu)=i(u,-iu)\) solves~\eqref{eq:dirac-mom} at \((-m,0,0,0)\); \(\omega\) preserves \(J^{\mu}\) and \(\rho=\Psi^{\dagger}\Psi\) while negating \(\bar{\Psi}\Psi\). On spacetime, \(\omega\Psi(-x)\) solves~\eqref{eq:dirac-em} of the same charge \(e\) in the point-reflected potential \(-A_{\mu}(-x)\).
+
+A second structure lives natively on the dual spinor space \(\mathbb{C}^{2}\). The antilinear quaternionic spin-flip
+\begin{equation}
+\label{eq:quat-J}
+J(u_{0},u_{1})=(u_{1}^{*},\,-u_{0}^{*})=i\sigma_{y}\,u^{*}
+\end{equation}
+satisfies \(J^{2}=-I\), preserves the norm \(\|Ju\|^{2}=\|u\|^{2}\), makes \(Ju\) strictly orthogonal to \(u\) (\(\langle u,Ju\rangle=0\)), commutes with every dual rotor \(U\in\mathrm{SU}(2)\), and reverses the spin vector along every axis: \(m(Ju)=\overline{m}(u)\), i.e., \(\mathbf{r}(Ju)=-\mathbf{r}(u)\)~\cite{dst-main}. For a general total rotor \(M\in\mathrm{SL}(2,\mathbb{C})\), \(J(Mu)=(M^{\dagger})^{-1}Ju\). Consequently, charge conjugation
+\begin{equation}
+\label{eq:charge-conj}
+\Psi^{c}=(-J u_{R},\,J u_{L})
+\qquad\text{for }\Psi=(u_{L},u_{R})
+\end{equation}
+is an antilinear involution (\((\Psi^{c})^{c}=\Psi\)) that commutes with every \(\gamma^{\mu}\) and every total rotor \(S(M)\). Because it is antilinear, it reverses the sign of \(im\) in~\eqref{eq:dirac-mom}, mapping solutions at \(p\) bijectively to solutions at \(-p\). In an electromagnetic potential \(A_{\mu}\), \(\Psi^{c}\) solves~\eqref{eq:dirac-em} with opposite charge \(-e\) in the same potential \(A_{\mu}\), sending \(\mathrm{e}^{ip_{\mu}x^{\mu}}w\) to the negative-frequency wave \(\mathrm{e}^{-ip_{\mu}x^{\mu}}w^{c}\); it preserves \(\rho\) and \(J^{\mu}\) while reversing the sign of \(\bar{\Psi}\Psi\).
+
+Neither operation alone produces a positive-energy state of opposite charge. Their composite, the antiparticle map
+\begin{equation}
+\label{eq:antiparticle}
+\Psi\longmapsto\omega\Psi^{c},
+\end{equation}
+commutes with every total rotor, maps every solution of mass \(m\) at \(p\) to a solution of the same mass at the \emph{same} momentum \(p\), and preserves \(\rho\), \(J^{\mu}\), and \(\bar{\Psi}\Psi\). On spacetime, \(\omega\Psi^{c}(-x)\) solves~\eqref{eq:dirac-em} with opposite charge \(-e\) in the reflected potential \(-A_{\mu}(-x)\) and carries the plane wave of momentum \(p\) to a plane wave of the same momentum \(p\) with amplitude \(\omega w^{c}\). At rest,
+\begin{equation}
+\label{eq:antiparticle-rest}
+\omega\bigl(\Psi_{\mathrm{rest}}(u)\bigr)^{c}=-\begin{pmatrix} Ju \\ iJu \end{pmatrix}=-\Psi_{\mathrm{rest}}(Ju),
+\end{equation}
+the rest solution of the spin-reversed dual spinor \(Ju\). This realizes the Stueckelberg--Feynman interpretation~\cite{stueckelberg1941,feynman1949} entirely inside the algebra: charge conjugation reverses the charge and energy, and the dual map \(X\mapsto Xi\) reverses time orientation, turning the backward-in-time charge conjugate into a forward-moving antiparticle at the same four-momentum.
+
+\section{Two Dual Spinors and Entanglement}
+\label{sec:entanglement}
+
+Because the spin of a massive particle is carried by its dual spinor \(u\in\mathbb{C}^{2}\), a joint spin state of two massive particles is a vector \(\Psi\in\mathbb{C}^{2}\otimes\mathbb{C}^{2}\), represented as the \(2\times 2\) complex matrix \(\Psi_{ij}\) of amplitudes of \(e_{i}\otimes e_{j}\). Independent local rotors \(A,B\in\mathrm{SL}(2,\mathbb{C})\) (in particular local dual rotors \(A,B\in\mathrm{SU}(2)\)) act via
+\begin{equation}
+\label{eq:local-rotor}
+\Psi\longmapsto A\,\Psi\,B^{\mathsf{T}},
+\end{equation}
+with separable product states \((u\otimes v)_{ij}=u_{i}v_{j}\) forming the rank-\(\le 1\) matrices.
+
+The determinant \(\det\Psi\) is the exact antisymmetric entanglement invariant~\cite{dst-main}:
+\begin{equation}
+\label{eq:concurrence}
+\det\bigl(A\,\Psi\,B^{\mathsf{T}}\bigr)=(\det A)(\det\Psi)(\det B)=\det\Psi,
+\qquad
+\det(u\otimes v)=0,
+\qquad
+4\,|\det\Psi|^{2}\le\|\Psi\|_{F}^{4},
+\end{equation}
+where \(\|\Psi\|_{F}^{2}=\sum_{i,j}|\Psi_{ij}|^{2}\). Because local dual rotors in \(\mathrm{SU}(2)\) preserve both \(\det\Psi\) and the Frobenius norm \(\|\Psi\|_{F}\), the concurrence \(C=2|\det\Psi|/\|\Psi\|_{F}^{2}\in[0,1]\) is strictly invariant under all independent local dual rotations: no local dual rotor creates or removes entanglement.
+
+The joint states fixed by every common dual rotor \(U\otimes U\) form a unique complex line spanned by the spin singlet
+\begin{equation}
+\label{eq:singlet-def}
+\varepsilon=e_{\uparrow}\otimes e_{\downarrow}-e_{\downarrow}\otimes e_{\uparrow}
+=\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix},
+\end{equation}
+which obeys \(M\varepsilon M^{\mathsf{T}}=(\det M)\varepsilon=\varepsilon\) for every common total rotor \(M\in\mathrm{SL}(2,\mathbb{C})\) and saturates~\eqref{eq:concurrence} with \(C=1\). It is constructed basis-independently from the quaternionic spin-flip \(J\) of~\eqref{eq:quat-J}: for every \(u\in\mathbb{C}^{2}\),
+\begin{equation}
+\label{eq:singlet-J}
+J(u)\otimes u-u\otimes J(u)=\|u\|^{2}\,\varepsilon.
+\end{equation}
+The overlap of \(\varepsilon\) with a product state \(u\otimes v\) is \(-\langle Ju,v\rangle\), vanishing when \(u\) and \(v\) share one ray (parallel spins) and attaining \(-\|u\|^{2}\) for the reversed partner \(v=Ju\).
+
+On any normalized joint state (\(\|\Psi\|_{F}=1\)), each particle's reduced Bloch vector has length \(\sqrt{1-C^{2}}\): a product state (\(C=0\)) leaves each particle a pure spin direction, while the singlet (\(C=1\)) leaves neither particle a spin direction of its own. Particle exchange \(\Psi\mapsto\Psi^{\mathsf{T}}\) commutes with every common rotor \(M\otimes M\) and splits \(\mathbb{C}^{2}\otimes\mathbb{C}^{2}\) into the antisymmetric singlet line (\(\varepsilon^{\mathsf{T}}=-\varepsilon\), total spin \(0\)) and the three-dimensional symmetric triplet (\(\Psi^{\mathsf{T}}=\Psi\), total spin \(1\)). For any nonzero \(u\in\mathbb{C}^{2}\), the orthogonal complement of the ray \(\mathbb{C}u\) is the unique spin-reversed ray \(\mathbb{C}Ju\), and these two rays exhaust \(\mathbb{C}^{2}\). Two dual spinors on the same ray produce the symmetric product \((u\otimes u)^{\mathsf{T}}=u\otimes u\), whose antisymmetrization vanishes identically: a repeated ray cannot occupy the spin-\(0\) singlet, and no third mutually orthogonal ray exists on one spatial seat. This dual-spinor orthogonality underlies Pauli exclusion on each spatial mode, reinforced at femtometer overlap by the bounded negative-time repulsive core of the mass channel~\cite{dst-electron-shell} (distinct from a relativistic proof of the spin--statistics theorem).
+
+For spin measurements along unit axes \(\hat{\mathbf{a}}\) on particle 1 and \(\hat{\mathbf{b}}\) on particle 2, each single-particle expectation in the normalized singlet \(\varepsilon/\sqrt{2}\) vanishes, while the joint correlation is~\cite{dst-main}
+\begin{equation}
+\label{eq:singlet-corr}
+E(\hat{\mathbf{a}},\hat{\mathbf{b}})
+=\frac12\operatorname{Tr}\!\bigl(\varepsilon^{\dagger}(\hat{\mathbf{a}}\cdot\boldsymbol{\sigma})\,\varepsilon\,(\hat{\mathbf{b}}\cdot\boldsymbol{\sigma})^{\mathsf{T}}\bigr)
+=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}.
+\end{equation}
+Outcomes \(s,t=\pm 1\) occur with probability \((1-st\,\hat{\mathbf{a}}\cdot\hat{\mathbf{b}})/4\), so along axes at angle \(\theta\) opposite outcomes occur with probability \(\cos^{2}(\theta/2)\).
+
+Two complementary boundary properties fix the operational status of entanglement in DST:
+\begin{enumerate}
+  \item \textbf{Exact no-signalling.} For any joint state \(\Psi\) and any local dual rotor \(U\in\mathrm{SU}(2)\) applied to particle 1 (\(\Psi\mapsto U\Psi\)), unitarity \(U^{\dagger}U=I_{2}\) ensures
+  \begin{equation}
+  \label{eq:no-signal}
+  \operatorname{Tr}\!\bigl((U\Psi)^{\dagger}(U\Psi)\,(\hat{\mathbf{b}}\cdot\boldsymbol{\sigma})^{\mathsf{T}}\bigr)
+  =\operatorname{Tr}\!\bigl(\Psi^{\dagger}\Psi\,(\hat{\mathbf{b}}\cdot\boldsymbol{\sigma})^{\mathsf{T}}\bigr).
+  \end{equation}
+  Likewise, summing over the two projective outcomes \((I_{2}\pm\hat{\mathbf{a}}\cdot\boldsymbol{\sigma})/2\) on particle 1 leaves particle 2's reduced statistics completely independent of \(\hat{\mathbf{a}}\). Entangled correlations transmit no signal; information still propagates through the usual sector along the light cone.
+  \item \textbf{Bell--CHSH violation beyond particle-local variables.} Any model in which measurement outcomes are fixed locally by variables carried separately on each particle (such as independent single-particle dual phases) obeys the Clauser--Horne--Shimony--Holt inequality \(|S|\le 2\)~\cite{bell1964,chsh1969}, where
+  \begin{equation}
+  \label{eq:chsh-def}
+  S=E(\hat{\mathbf{a}},\hat{\mathbf{b}})+E(\hat{\mathbf{a}},\hat{\mathbf{b}}')+E(\hat{\mathbf{a}}',\hat{\mathbf{b}})-E(\hat{\mathbf{a}}',\hat{\mathbf{b}}').
+  \end{equation}
+  For the singlet~\eqref{eq:singlet-corr}, taking \(\hat{\mathbf{a}}=(1,0,0)\), \(\hat{\mathbf{a}}'=(0,1,0)\), \(\hat{\mathbf{b}}=(-1,-1,0)/\sqrt{2}\), and \(\hat{\mathbf{b}}'=(-1,1,0)/\sqrt{2}\) yields
+  \begin{equation}
+  \label{eq:chsh-val}
+  S=2\sqrt{2}>2,
+  \end{equation}
+  the Tsirelson maximum of~\eqref{eq:singlet-corr}. The correlation questioned by Einstein, Podolsky, and Rosen~\cite{epr1935} is therefore a property of the non-separable joint dual state \(\Psi\in\mathbb{C}^{2}\otimes\mathbb{C}^{2}\), not a classical correlation of separate single-particle dual phases.
+\end{enumerate}
+
+\section{The Bound Electron and Spherical Grooves}
+\label{sec:orbit}
+
+The Dirac electron of Section~\ref{sec:dirac} is free: an on-shell spinor assembled from a dual spinor, \((u,iu)\) at rest, carrying the de Broglie phase \((Et-\mathbf{p}\cdot\mathbf{x})/\hbar\). Binding an electron to a nucleus does \emph{not} close that phase around a circular orbit \(pr=n\hbar\) and adds no centrifugal term \(L^{2}/(m_{e}r^{3})\). Instead, the electromagnetic interaction operates through the same signed-time dual-frame geometry that governs gravity~\cite{dst-main,dst-electron-shell}.
+
+In the electromagnetic channel, the unwrapped field angle \(\beta_{E}(r)\in(0,\infty)\) obeys the hyperbolic constitutive law
+\begin{equation}
+\label{eq:em-constitutive}
+\sinh^{2}\!\left(\frac{\beta_{E}(r)}{\sqrt{2}}\right)=\frac{\ell_{E}}{r},
+\qquad
+\Omega_{E}(r)=\cos\beta_{E}(r),
+\qquad
+\ell_{E}=\frac{\hbar}{m_{e}c},
+\end{equation}
+where \(\ell_{E}\) is the reduced Compton wavelength of the electron~\cite{compton1923}. The resulting pair potential for charges \(q_{1},q_{2}\) is smooth and strictly bounded everywhere on \((0,\infty)\):
+\begin{equation}
+\label{eq:em-potential}
+V_{E}(r)=\frac{k q_{1}q_{2}}{4\ell_{E}}\bigl(1-\cos^{4}\beta_{E}(r)\bigr),
+\qquad
+F_{E}(r)=-\frac{dV_{E}}{dr}=\kappa\bigl(\beta_{E}(r)\bigr)\,\frac{k q_{1}q_{2}}{r^{2}},
+\end{equation}
+with modulation factor
+\begin{equation}
+\label{eq:kappa-def}
+\kappa(\beta)=\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}.
+\end{equation}
+Outside the first time-reversal barrier \(r_{E,0}^{\mathrm{null}}=\ell_{E}/\sinh^{2}(\pi/(2\sqrt{2}))\approx 0.5458\,\ell_{E}\approx 210.8\,\mathrm{fm}\), \(\Omega_{E}=\cos\beta_{E}>0\) and \(0<\kappa(\beta_{E})<1\), so unlike charges attract and like charges repel. Inside the first negative-time reversed layer (\(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\), where \(\pi/2<\beta_{E}<\pi\) and \(\Omega_{E}<0\)), proper time runs backward and both charge parities invert: unlike charges \emph{repel} and like charges \emph{attract}. Every barrier \(r_{E,n}^{\mathrm{null}}=\ell_{E}/\sinh^{2}((n+\frac12)\pi/\sqrt{2})\) is therefore a finite, smooth, flat-bottomed quartic \emph{spherical groove} of depth \(-\frac{Z\alpha}{4}m_{e}c^{2}\) (\(\approx -932.2\,\mathrm{eV}\) for \(Z=1\)) where outer attraction meets inner negative-time repulsion without angular momentum or pole divergence~\cite{dst-electron-shell}.
+
+Four structural points distinguish these grooves from the classical Bohr model~\cite{bohr1913}:
+\begin{enumerate}
+  \item \textbf{Inward geometric barrier sequence vs.\ outward Bohr ladder.} The time-reversal barriers \(r_{E,n}^{\mathrm{null}}\) march \emph{inward} geometrically as \(r_{E,n+1}^{\mathrm{null}}/r_{E,n}^{\mathrm{null}}\to\mathrm{e}^{-\sqrt{2}\pi}\approx 0.0118\). They do not reproduce the outward Bohr radii \(r_{n}=n^{2}a_{0}\) (\(a_{0}=\ell_{E}/\alpha\approx 251.1\,r_{E,0}^{\mathrm{null}}\)), and \(pr=n\hbar\) does not select a shell. One \(2\pi\) revolution of the dual rotor leaves \(R_{\mathrm{dual}}(2\pi)=-I_{2}\) at every radius and contains no orbital momentum.
+  \item \textbf{Radial Bohm curvature balance at atomic scales.} Deep inside the outer positive-time well (\(r>r_{E,0}^{\mathrm{null}}\)), a purely radial real exponential amplitude \(\psi(r)=\mathrm{e}^{-r/a}\) (zero angular momentum) generates the outward Bohm quantum-curvature force \(F_{Q}(r)=+\hbar^{2}/(m_{e}ar^{2})\)~\cite{bohm1952}. Balancing \(F_{Q}(r)\) against the signed Coulomb attraction \(-\kappa(\beta_{E}(r))ke^{2}/r^{2}\) uniquely fixes the local decay length
+  \begin{equation}
+  \label{eq:bohr-decay-shift}
+  a(r_{*})=\frac{a_{0}}{\kappa\bigl(\beta_{E}(r_{*})\bigr)}>a_{0},
+  \qquad
+  \frac{a(a_{0})}{a_{0}}\approx 1.02960,
+  \end{equation}
+  an \(O(\alpha)\) outward lengthening of \(2.96\%\) at \(r_{*}=a_{0}\) (where \(\kappa(\beta_{E}(a_{0}))\approx 0.97125\)). Because \(d\kappa/dr>0\) throughout the outer well, every such curvature balance is \emph{radially restoring}: \(F_{\mathrm{net}}'(r_{*})=-(ke^{2}/r_{*}^{2})\,d\kappa/dr|_{r_{*}}<0\)~\cite{dst-electron-shell}.
+  \item \textbf{Principal shell capacities as dual-spinor angular seats.} The capacities \(2,8,18,32\) (\(2n^{2}\)) are not radial barrier numbers; they count the \(\mathrm{SU}(2)\) dual spinor and its unique orthogonal spin-reversed partner \(Ju\) across the \(2l+1=1,3,5,7\) directional modes of degrees \(l=0,1,2,3\) (carrying squared angular-momentum responses \(l(l+1)=0,2,6,12\)).
+  \item \textbf{Outer-well multi-electron and covalent equilibria.} Because \(\kappa(\beta_{E}(r))\) rises monotonically from \(0\) at \(r_{E,0}^{\mathrm{null}}\) toward \(1\) at infinity, short-range nuclear attraction is suppressed relative to longer inter-electron chords just outside \(r_{E,0}^{\mathrm{null}}\). Consequently, every symmetric one-center shell whose chords exceed the radius---starting with the two-electron diameter (\(Z\ge 1\)) and extending through the regular polyhedra---closes at a restoring radial equilibrium directly inside the outer positive-time well with finite binding energy, and two protons with two electrons form a full three-dimensional local minimum in the covalent square of side \(a_{\mathrm{sq}}\approx 1.2080\,\ell_{E}\approx 466.5\,\mathrm{fm}\)~\cite{dst-electron-shell}.
+\end{enumerate}
+The full atomic, covalent, metallic, and crystalline consequences of~\eqref{eq:em-constitutive}--\eqref{eq:kappa-def} are developed in the companion paper~\cite{dst-electron-shell}.
+
+\section{Frame-Angle Stiffness and the Mass Boundary}
+\label{sec:mass}
+
+In DST, rest mass \(m\) enters two exact structures without its numerical value being derived from the algebra:
+\begin{itemize}
+  \item In the \textbf{quantum Dirac sector} (Sections~\ref{sec:lightfilter} and~\ref{sec:dirac}), \(m\) is the chiral coupling between \(u_{L}\) and \(u_{R}\) in \(\gamma(p)\Psi=im\Psi\) that pairs two spatial-mirror null images \(m(u)\) and \(\overline{m}(u)\) into the timelike rest current \((2\|u\|^{2},0,0,0)\) with \(Q(J)=-4\|u\|^{4}\).
+  \item In the \textbf{gravitational channel}~\cite{dst-main}, \(m\) enters the mass shell \(H_{\sigma_E}=\sigma_E\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) and cancels identically from the universal release acceleration \(a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega\), accounting for the weak equivalence principle without deriving the spectrum of particle masses.
+\end{itemize}
+
+One may ask whether the numerical value of \(m\) can instead be generated dynamically as a stiffness between a particle's intrinsic usual boost rapidity \(\phi_{a}\) and dual rotation angle \(\theta_{a}\) via a modelling harmonic potential
+\begin{equation}
+\label{eq:v-stiff}
+V_{\mathrm{stiff}}=\frac12 m\sum_{a=1}^{3}\delta_{a}^{2},
+\qquad
+\delta_{a}=\phi_{a}-\theta_{a}.
+\end{equation}
+This candidate potential is strictly a particle-intrinsic hypothesis, completely distinct from the gravitational field potential \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) of~\cite{dst-main}. Moreover, it does \emph{not} provide a Higgs mechanism~\cite{higgs1964,englert-brout1964}:
+\begin{enumerate}
+  \item In the Standard Model, a quartic Higgs potential acquires a nonzero vacuum expectation value away from the symmetric point, and curvature around that vacuum generates boson masses and the Weinberg angle. Here~\eqref{eq:v-stiff} is minimized at alignment \(\delta_{a}=0\).
+  \item Under the opposite-sign kinetic terms of the candidate particle action analyzed in Section~\ref{sec:dynamics}, every constant lag \(\delta_{a}\) is free (\(\ddot{\delta}_{a}=0\)) rather than oscillating, and a nonzero harmonic lag accelerates the common angle \(\sigma_{a}=\phi_{a}+\theta_{a}\) indefinitely instead of relaxing to an equilibrium misalignment.
+  \item Replacing~\eqref{eq:v-stiff} by an off-origin quartic well can freeze a nonzero lag only if both kinetic signs are taken positive; even then, the common phase remains a flat direction whose velocity is arbitrary initial data, and neither \(W/Z\) masses nor the Weinberg angle follow.
+\end{enumerate}
+Accordingly, rest-mass values \(m_{e},m_{p},\dots\) remain observational inputs recorded in the ledger of Section~\ref{sec:status}, not algebraic deductions from frame-angle stiffness.
+
+\section{Quantum Kinematics, Rotor-Angle Actions, and Gravitational Coupling}
+\label{sec:dynamics}
+
+The algebraic kinematics of \(\mathrm{SU}(2)\) dual spinors (Sections~\ref{sec:quantumstates}--\ref{sec:entanglement}) and the signed-time gravitational mass shell~\cite{dst-main} are sharp. By contrast, a single dynamical action unifying both remains an open problem. To keep the boundary completely transparent, we analyze a natural candidate action for a single particle's six intrinsic rotor angles \((\phi_{a},\theta_{a})\) alongside the exact spin-precession dynamics already supplied by the Dirac equation.
+
+\subsection{Analysis of the Candidate Particle-Rotor Action}
+
+To reflect the hyperbolic (boost-like) character of usual rapidities \(\phi_{a}\) and the elliptic (rotation-like) character of dual angles \(\theta_{a}\), consider the opposite-sign effective particle action
+\begin{equation}
+\label{eq:s-particle}
+S_{\mathrm{particle}}=\int\left[\frac12\sum_{a=1}^{3}\dot{\phi}_{a}^{2}
+-\frac12\sum_{a=1}^{3}\dot{\theta}_{a}^{2}
+-\frac{m}{2}\sum_{a=1}^{3}(\phi_{a}-\theta_{a})^{2}\right]dt.
+\end{equation}
+These opposite kinetic signs are part of the written model rather than a deduction from rotor unitarity. Changing on each axis to the common angle \(\sigma_{a}=\phi_{a}+\theta_{a}\) and lag \(\delta_{a}=\phi_{a}-\theta_{a}\) converts the single-axis Lagrangian identically into
+\begin{equation}
+\label{eq:L-mixed}
+L=\frac12\dot{\sigma}\dot{\delta}-\frac{m}{2}\delta^{2}.
+\end{equation}
+The Euler--Lagrange equations are
+\begin{equation}
+\label{eq:el-opp}
+\ddot{\phi}_{a}=-m(\phi_{a}-\theta_{a}),
+\qquad
+\ddot{\theta}_{a}=-m(\phi_{a}-\theta_{a}),
+\end{equation}
+so both angles experience the exact same acceleration. Subtracting and adding gives \(\ddot{\delta}_{a}=0\) and \(\ddot{\sigma}_{a}=-2m\delta_{a}\): the lag is \emph{completely free}, while the stiffness term acts purely as a source driving the common angle. On one axis the exact general solution is
+\begin{equation}
+\label{eq:sol-opp}
+\delta(t)=\delta_{0}+\nu t,
+\qquad
+\sigma(t)=\sigma_{0}+\dot{\sigma}_{0}t-m\delta_{0}t^{2}-\frac{m\nu}{3}t^{3}.
+\end{equation}
+For \(m>0\), a nonzero frozen lag \(\delta_{0}\) drives \(\sigma(t)\) quadratically to \(-\operatorname{sgn}(\delta_{0})\infty\), and a nonzero lag rate \(\nu\) drives \(\sigma(t)\) cubically to \(\mp\infty\); the angles stay bounded for all time only when \(\delta_{0}=\nu=\dot{\sigma}_{0}=0\).
+
+The conserved Jacobi integral (canonical Hamiltonian) of~\eqref{eq:L-mixed} is
+\begin{equation}
+\label{eq:jacobi-opp}
+E=\frac12\dot{\phi}^{2}-\frac12\dot{\theta}^{2}+\frac{m}{2}\delta^{2}
+=\frac12\dot{\sigma}\dot{\delta}+\frac{m}{2}\delta^{2}.
+\end{equation}
+Along~\eqref{eq:sol-opp}, \(E(t)\) remains identically constant at its initial value \(\frac12\nu\dot{\sigma}_{0}+\frac{m}{2}\delta_{0}^{2}\)---the quadratic growth of \(\dot{\sigma}(t)\) cancels the quadratic growth of \(\frac{m}{2}\delta(t)^{2}\) identically---even while \(\sigma(t)\) runs away. The integral is indefinite already on exact solutions: \(\delta_{0}=0\), \(\dot{\phi}=0\), \(\dot{\theta}\neq 0\) gives \(E<0\), whereas a lag held at rest (\(\dot{\phi}=\dot{\theta}=0\), \(\delta_{0}\neq 0\)) gives \(E>0\). On each axis the kinetic Hessian has determinant \(-1\) in \((\dot{\phi},\dot{\theta})\) (and \(-\frac14\) in \((\dot{\sigma},\dot{\delta})\)), so the Legendre transform is globally invertible in the external evolution parameter \(t\).
+
+Two neighbouring sign choices clarify why~\eqref{eq:s-particle} supplies no Compton oscillator:
+\begin{itemize}
+  \item The runaway sign pattern \(\ddot{\phi}=m\delta\), \(-\ddot{\theta}=m\delta\) obeys \(\ddot{\delta}=2m\delta\), yielding unbounded hyperbolic growth \(\delta(t)=A\cosh(\sqrt{2m}\,t)+B\sinh(\sqrt{2m}\,t)\).
+  \item An oscillator appears only when \emph{both} kinetic terms carry the same positive sign, \(L_{+}=\frac12\dot{\phi}^{2}+\frac12\dot{\theta}^{2}-\frac{m}{2}(\phi-\theta)^{2}\), which yields \(\ddot{\delta}+2m\delta=0\) with free common angle \(\ddot{\sigma}=0\), positive-definite kinetic Hessian (determinant \(+1\)), and nonnegative Jacobi integral \(E_{+}=\frac14\dot{\sigma}_{0}^{2}+\frac{m}{2}(A^{2}+B^{2})\) for \(m\ge 0\). Even then, its oscillation frequency \(\sqrt{2m}\) (in units \(\hbar=c=1\)) meets the Compton frequency \(m\) only at the isolated values \(m=0\) and \(m=2\).
+\end{itemize}
+Thus~\eqref{eq:s-particle} does not derive the de Broglie phase \((Et-\mathbf{p}\cdot\mathbf{x})/\hbar\) or Compton interference from a harmonic lag; identifying a free lag rate \(\nu\) with \(E/\hbar\) remains a reading, whereas the de Broglie phase already enters directly via the spacetime Dirac plane waves of Section~\ref{sec:dirac}.
+
+\subsection{Dual-Rotor Spin Evolution, the Pauli--Dirac Bridge, and Gravitational Coupling}
+
+Where quantum dynamics \emph{is} algebraically fixed is in dual-rotor spin evolution and electromagnetic minimal coupling. A dual rotor \(R_{\mathrm{dual}}(t\boldsymbol{\omega})=\exp\bigl(-\frac{i}{2}t\,\boldsymbol{\omega}\cdot\boldsymbol{\sigma}\bigr)\) evolves a dual spinor \(u(t)=R_{\mathrm{dual}}(t\boldsymbol{\omega})u_{0}\) according to
+\begin{equation}
+\label{eq:spin-schrod}
+i\,\dot{u}=\frac12(\boldsymbol{\omega}\cdot\boldsymbol{\sigma})\,u,
+\end{equation}
+preserving the light-cone time weight \(m^{0}(u(t))=\|u_{0}\|^{2}\). This spin evolution is structurally distinct from a scalar chart phase \(\mathrm{e}^{-ip_{0}t}I_{2}\): a scalar phase \(\mathrm{e}^{i\alpha}I_{2}\) belongs to \(\mathrm{SU}(2)\) if and only if \(\mathrm{e}^{i\alpha}=\pm 1\). Consequently, a constant external potential \(V\) supplies a dual rotor \(\mathrm{e}^{-iVt}I_{2}\) for all \(t\) if and only if \(V=0\), whereas the traceless magnetic spin Hamiltonian \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\) is never a chart phase.
+
+From the Pauli square~\eqref{eq:pauli-sq} of Section~\ref{sec:dirac}, dividing \((\boldsymbol{\sigma}\cdot\boldsymbol{\Pi})^{2}=\boldsymbol{\Pi}^{2}-e\,\boldsymbol{\sigma}\cdot\mathbf{B}\) by \(2m\) (\(m\neq 0\)) separates the chart orbital kinetic term \(\boldsymbol{\Pi}^{2}/(2m)\) from the internal dual-sector spin Hamiltonian
+\begin{equation}
+\label{eq:spin-ham}
+H_{\mathrm{spin}}=-\frac{e}{2m}\,\boldsymbol{\sigma}\cdot\mathbf{B}
+=\frac12(\boldsymbol{\omega}\cdot\boldsymbol{\sigma}),
+\qquad
+\boldsymbol{\omega}=-\frac{e}{m}\,\mathbf{B},
+\end{equation}
+which drives spin precession as an exact \(\mathrm{SU}(2)\) dual rotation at the cyclotron angular speed \(|e|\|\mathbf{B}\|/m\) (gyromagnetic ratio \(g=2\)), identically on both Weyl blocks, while the chart argument \(x^{\mu}\) hosts the Schr\"odinger domain and canonical operators \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\).
+
+In the static gravitational channel~\cite{dst-main}, surrounding matter fixes the unwrapped field angle \(\beta(\mathbf{x})\) through \(\sinh^{2}(\beta/\sqrt{2})=-\Phi_{N}/c^{2}\) and the signed time factor \(\Omega=\cos\beta\), governing classical trajectories through the two-branch mass-shell Hamiltonian \(H_{\sigma_E}=\sigma_E\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) and the bounded release potential \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\). Coupling the spacetime Dirac equation dynamically to a spatially varying \(\Omega(\mathbf{x})\), formulating a rotor path integral \(\langle R_{f}|R_{i}\rangle=\int\mathcal{D}[\phi,\theta]\exp(\frac{i}{\hbar}S)\), and modelling wave-function collapse as collective dual-rotor synchronization remain open dynamical hypotheses. Any future collapse mechanism must respect the exact two-spinor kinematics of Section~\ref{sec:entanglement}: entanglement resides in the joint state \(\Psi\in\mathbb{C}^{2}\otimes\mathbb{C}^{2}\) (reaching \(S=2\sqrt{2}\)), not in separate single-particle phases, and obeys strict no-signalling.
+
+\section{Intrinsic Bivector Duality and the Vacuum-Energy Boundary}
+\label{sec:susy}
+
+The cosmological constant problem---the vacuum catastrophe~\cite{weinberg1989}---highlights the sharpest tension between quantum field theory and continuum gravity. Summing zero-point energies up to the Planck cutoff \(M_{\mathrm{Pl}}\) predicts a vacuum energy density of order \(M_{\mathrm{Pl}}^{4}\approx 10^{74}\,\mathrm{GeV}^{4}\approx 10^{113}\,\mathrm{J/m}^{3}\), whereas cosmological observations indicate \(\rho_{\mathrm{vac}}^{\mathrm{obs}}\approx 5.4\times 10^{-10}\,\mathrm{J/m}^{3}\) (\(\Lambda\sim 1.1\times 10^{-52}\,\mathrm{m}^{-2}\)), a discrepancy of
+\begin{equation}
+\label{eq:vac-ratio}
+\frac{\rho_{\mathrm{vac}}^{\mathrm{theory}}}{\rho_{\mathrm{vac}}^{\mathrm{obs}}}\sim 10^{120}.
+\end{equation}
+
+Inside the sixteen-real-dimensional algebra \(\mathrm{Cl}(3,1)\), an internal algebraic duality exists without introducing extra spacetime dimensions or new superpartner fields:
+\begin{enumerate}
+  \item \textbf{Opposite Clifford squares of the two bivector sectors.} The six generators of \(\mathfrak{so}(3,1)\) partition into the hyperbolic usual-boost sector \(\{B_{a}^{+}=i\Gamma_{a}\}\) satisfying \((B_{a}^{+})^{2}=+1\), and the elliptic dual-rotation sector \(\{B_{a}^{-}=\Gamma_{a}\}\) satisfying \((B_{a}^{-})^{2}=-1\).
+  \item \textbf{Internal complex structure and antiparticle map.} Right-multiplication by the pseudoscalar \(i=e_{0}e_{1}e_{2}e_{3}\) acts as an internal complex structure exchanging the two sectors (\(B_{a}^{-}i=B_{a}^{+}\), \(B_{a}^{+}i=-B_{a}^{-}\)) while preserving the Minkowski norm and reversing time orientation~\cite{dst-main}. On Dirac spinors it acts as \(\omega=i\gamma^{5}\), and combined with quaternionic charge conjugation yields the antiparticle \(\omega\Psi^{c}\) internally (Section~\ref{subsec:antiparticle}).
+  \item \textbf{Bounded gravitational reading and finite dual phase volume.} In the gravitational channel, empty space sets the Machian boundary value \(\beta=0\), \(\Omega=\cos 0=1\), and \(\Phi_{\mathrm{eff}}=0\); everywhere else the signed factor stays strictly bounded in \(\Omega\in[-1,1]\) with \(-c^{2}/4\le\Phi_{\mathrm{eff}}\le 0\). Moreover, compactness and discretization of the dual circle \(\mathbb{Z}/N\mathbb{Z}\) (Section~\ref{sec:quantumstates}) give the dual sector a finite \(N\)-dimensional (or \(N^{3}\)-dimensional) Hilbert space rather than an ultraviolet-divergent continuum of dual modes.
+\end{enumerate}
+
+At the same time, two firm algebraic boundaries must be recorded explicitly:
+\begin{itemize}
+  \item \textbf{Not ten-dimensional spacetime supersymmetry.} The Clifford algebras \(\mathrm{Cl}(3,1)\) and \(\mathrm{Cl}(9,1)\) are not isomorphic, \(\mathbb{C}^{2}\) is not the sixteen-real-dimensional Majorana--Weyl spinor module of \(\mathrm{Cl}(9,1)\), and the ten bivectors of \(G(3,1,1)\) close as the Poincar\'e Lie algebra \(\mathfrak{so}(3,1)\ltimes\mathbb{R}^{3,1}\) rather than a super-Poincar\'e algebra. The dual map \(X\mapsto Xi\) is an internal automorphism of four-dimensional \(\mathrm{Cl}(3,1)\).
+  \item \textbf{No derivation of \(\Lambda\).} Neither the opposite Clifford squares of \(\{i\Gamma_{a},\Gamma_{a}\}\), nor the boundedness of \(\Omega=\cos\beta\), nor the finite lattice integer \(N\) computes the observed cosmological constant \(\Lambda\sim 1.1\times 10^{-52}\,\mathrm{m}^{-2}\) or drives cosmological expansion. Vacuum energy cancellation and cosmic acceleration lie outside the static scalar angle and the finite-dimensional algebra.
+\end{itemize}
+
+\section{Concrete Predictions Across Scales}
+\label{sec:predictions}
+
+The combination of compact dual-angle discretization, the signed time factor \(\Omega=\cos\beta\), the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=U\), and \(S^{3}\) dual compactness produces sharp, falsifiable predictions across quantum, strong-field, terrestrial, and galactic regimes.
+
+\subsection{Discrete Dual Angle, Elementary Spinor Steps, and Singularity Resolution}
+\label{subsec:discrete-steps}
+
+Because only the dual generators square to \(-1\), only the dual angle is intrinsically periodic and discretized on the compact dual circle~\cite{dst-main}:
+\begin{equation}
+\label{eq:dual-lattice}
+\theta_{a},\,\beta\in\frac{2\pi}{N}\mathbb{Z}
+\qquad(N>4),
+\end{equation}
+while the hyperbolic usual rapidity remains continuous, \(\phi_{a}\in\mathbb{R}\), preserving exact macroscopic Lorentz invariance.
+
+On the gravitational and interaction side,~\eqref{eq:dual-lattice} does not cap \(\beta\) (the unwrapped angle grows without bound under \(\sinh^{2}(\beta/\sqrt{2})=U=\sum_{a}U_{a}\), obeying nonlinear angle superposition \(\sinh^{2}(\beta/\sqrt{2})=\sum_{a}\sinh^{2}(\beta_{a}/\sqrt{2})\)) and is not needed to cure a force divergence, since the release potential \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) and pair potential \(V(r)=\frac{k_{\mathrm{pair}}}{4\ell}(1-\cos^{4}\beta(r))\) are already smooth and bounded everywhere. Instead, because a massive particle at rest carries a timelike interval, null sites \(\cos\beta=0\) at the time-reversal barriers \(\beta=(n+\frac12)\pi\) are excluded. Letting \(\delta_{N}\) be the lattice distance from \(\pi/2+m\pi\) to the nearest occupied site,
+\begin{equation}
+\label{eq:deltaN}
+\delta_{N}=
+\begin{cases}
+2\pi/N & \text{if } 4\mid N,\\
+\pi/N & \text{if } N\equiv 2\pmod 4,\\
+\pi/(2N) & \text{if } N \text{ is odd,}
+\end{cases}
+\end{equation}
+every occupied site across all positive-time and negative-time layers obeys the uniform strict floor~\cite{dst-main}
+\begin{equation}
+\label{eq:lattice-floor}
+|\Omega|=|\cos\beta|\ge\sin\delta_{N}>0,
+\qquad
+\biggl|\frac{d\mathbf{x}}{dt}\biggr|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0,
+\qquad
+n=\Omega^{-2}\le\frac{1}{\sin^{2}\delta_{N}}.
+\end{equation}
+Across an excluded null barrier, \(\Omega\) flips discontinuously between positive and negative time (with signed crossing ratio \(-1\) for even \(N\), and \(-3+O(\delta_{N}^{2})\) or \(-1/3+O(\delta_{N}^{2})\) for odd \(N\)) without stalling clocks or light. At femtometer scale \(\ell_{\mathrm{nuc}}\), the exact same scale-invariant negative-time layer inside \(r_{\mathrm{nuc},0}^{\mathrm{null}}\approx 0.5458\,\ell_{\mathrm{nuc}}\) produces the repulsive nuclear hard core and nuclear density saturation, describing atomic nuclei as primordial torsion stars~\cite{dst-main}.
+
+On the quantum-spinor side, one elementary discrete dual step of angle \(\Delta\theta=2\pi/N\) acts on a dual spinor in \(\mathbb{C}^{2}\) as the \(\mathrm{SU}(2)\) rotor \(R_{\mathrm{dual}}(2\pi/N,\hat{\mathbf{n}})\). Applied to the computational eigenstate \(e_{\uparrow}=(1,0)^{\mathsf{T}}\), its operational imprint obeys four exact algebraic identities:
+\begin{enumerate}
+  \item \textbf{Axial vs.\ transverse single step.} Along the eigenaxis \(\hat{\mathbf{n}}=\pm\hat{\mathbf{z}}\), \(R_{\mathrm{dual}}(2\pi/N,\pm\hat{\mathbf{z}})e_{\uparrow}=\mathrm{e}^{\mp i\pi/N}e_{\uparrow}\) preserves the computational ray with Born weight \(1\) and orthogonal flip probability \(0\) (while differing from \(\pm I_{2}\) for \(N\ge 3\)). About any transverse axis \(\hat{\mathbf{n}}\perp\hat{\mathbf{z}}\) (e.g.\ \(\hat{\mathbf{x}}\) or \(\hat{\mathbf{y}}\)), the step replaces the computational weight \(1\) by \(\cos^{2}(\pi/N)\) and assigns the orthogonal outcome probability
+  \begin{equation}
+  \label{eq:single-step-err}
+  p_{\perp}(1)=\sin^{2}\!\left(\frac{\pi}{N}\right),
+  \end{equation}
+  which lies strictly in \((0,\frac12)\) for every \(N\ge 5\), placing the carrier on a third ray distinct from both \(e_{\uparrow}\) and \(e_{\downarrow}\). An axial step applied \emph{after} a transverse step changes the ray while leaving \(p_{\perp}(1)\) unchanged; applied \emph{before}, it leaves the ray determined by the transverse step.
+  \item \textbf{Aligned multi-step turns.} Because collinear dual rotors commute, \(n\) aligned transverse steps act as a single rotation of angle \(2\pi n/N\), with orthogonal flip probability
+  \begin{equation}
+  \label{eq:n-step-err}
+  p_{\perp}(n)=\sin^{2}\!\left(\frac{n\pi}{N}\right).
+  \end{equation}
+  For \(2\le n\) and \(4n\le N\), \(p_{\perp}(n)<n^{2}p_{\perp}(1)\) strictly. When \(4\mid N\), the quarter turn (\(n=N/4\)), half turn (\(n=N/2\)), three-quarter turn (\(n=3N/4\)), and full turn (\(n=N\)) yield orthogonal probabilities \(\frac12\), \(1\), \(\frac12\), and \(0\) respectively: only the half turn reaches the negation ray \(e_{\downarrow}\), the two probability-\(\frac12\) turns occupy distinct third rays, and the full turn restores the computational ray via \(-I_{2}\) (while \(4\pi\) interference~\eqref{eq:4pi-interf} vanishes at \(n=N\) and returns only at \(n=2N\)).
+  \item \textbf{Non-commuting perpendicular steps and exact half-error ratio.} Consider one elementary step of angle \(\theta=2\pi/N\) about \(\hat{\mathbf{x}}\) and one about \(\hat{\mathbf{y}}\). Direct matrix multiplication on \(e_{\uparrow}\) gives
+  \begin{equation}
+  \label{eq:perp-steps}
+  R_{x}(\theta)R_{y}(\theta)\,e_{\uparrow}
+  =\begin{pmatrix} c^{2}-is^{2} \\ cs(1-i) \end{pmatrix},
+  \qquad
+  R_{y}(\theta)R_{x}(\theta)\,e_{\uparrow}
+  =\begin{pmatrix} c^{2}+is^{2} \\ cs(1-i) \end{pmatrix},
+  \end{equation}
+  where \(c=\cos(\theta/2)\) and \(s=\sin(\theta/2)\). For every \(0<\theta<\pi\) (hence every lattice \(N\ge 3\)), the two orders do \emph{not} commute and land on distinct rays, yet both yield the \emph{identical} orthogonal flip probability
+  \begin{equation}
+  \label{eq:perp-err}
+  p_{\perp}(x,y)=p_{\perp}(y,x)=2c^{2}s^{2}=\frac12\sin^{2}\theta
+  =\frac12\,p_{\perp}(2)<2\,p_{\perp}(1),
+  \end{equation}
+  strictly equal to \emph{half} the error \(p_{\perp}(2)=\sin^{2}(2\pi/N)\) of two aligned transverse steps, and strictly less than twice the error of a single step.
+  \item \textbf{Scale of \(N\) as an input.} The lattice integer \(N\) is not derived by the algebra and remains an observational input. If \(N\) is set near the Planck-to-particle mass ratio (for instance \(N\gtrsim 10^{19}\) for the proton scale), then \(\sin^{2}(\pi/N)\lesssim 10^{-37}\), keeping discrete single-step spinor errors far below current quantum-device noise floors while strictly excluding null horizons via~\eqref{eq:lattice-floor}.
+\end{enumerate}
+
+\subsection{Horizonless Multilayer Torsion Stars and Optical Shadow}
+\label{subsec:no-horizon}
+
+In classical general relativity, gravitational collapse past the Schwarzschild radius \(r_{s}=2GM/c^{2}\) forms an event horizon and a central singularity. In DST, under \(\sinh^{2}(\beta/\sqrt{2})=U=r_{s}/(2r)\) and \(\Omega=\cos\beta\), \(\beta(r)\) crosses the first time-reversal barrier \(\pi/2\) at the finite exterior radius
+\begin{equation}
+\label{eq:r0-null}
+r_{0}^{\mathrm{null}}=\frac{r_{s}}{2\sinh^{2}\!\bigl(\pi/(2\sqrt{2})\bigr)}\approx 0.273\,r_{s},
+\qquad
+U_{0}^{\mathrm{null}}=\sinh^{2}\!\left(\frac{\pi}{2\sqrt{2}}\right)\approx 1.832,
+\end{equation}
+followed by nested equilibrium shells \(r_{n}^{\mathrm{eq}}\) (\(r_{0}^{\mathrm{eq}}\approx 0.0241\,r_{s}\)) and deeper barriers \(r_{n}^{\mathrm{null}}\) (\(r_{1}^{\mathrm{null}}\approx 0.00256\,r_{s}\)) contracting geometrically as \(\mathrm{e}^{-\sqrt{2}\pi}\approx 0.0118\)~\cite{dst-main}. Inside \((r_{0}^{\mathrm{eq}},r_{0}^{\mathrm{null}})\), \(\Omega<0\) turns gravity repulsive (\(a^{r}>0\)) and opposes collapse.
+
+For a uniform spherical mass \(M\) of physical radius \(R\), the interior potential \(U(r)=\frac{r_{s}}{4R}(3-r^{2}/R^{2})\) attains \(U(0)=3r_{s}/(4R)\) at the center. Whenever \(R<\frac{3}{4U_{0}^{\mathrm{null}}}r_{s}\approx 0.409\,r_{s}\), \(\beta(0)>\pi/2\) and the star develops an interior negative-time repulsive core; for \(R<0.0361\,r_{s}\) it becomes a three-layer star with an antiphase equilibrium shell (\(\Omega=-1\), \(d\tau=-dt\)), and in general it stratifies into \(\lfloor 2\beta(0)/\pi\rfloor+1\) alternating attractive and repulsive shells. On the occupied dual lattice (\(N>4\)),~\eqref{eq:lattice-floor} keeps \(|\Omega|\ge\sin\delta_{N}>0\), surface gravitational redshift \(1+z=1/|\cos\beta(R)|\le 1/\sin\delta_{N}\) finite, and coordinate light speed \(c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) strictly positive everywhere: no event horizon and no singularity ever form.
+
+Despite lacking a horizon, an ultracompact multilayer torsion star casts a dark optical shadow~\cite{dst-main}. Along a photon ray of impact parameter \(b=cL/|H|\), radial momentum obeys \(p_{r}^{2}=(L^{2}/b^{2}r^{2})(B(r)^{2}-b^{2})\) with optical profile \(B(r)=r/\Omega^{2}(r)=r/\cos^{2}\beta(r)\). In the exterior attractive layer (\(0<\beta<\pi/2\)), \(B(r)\) attains a unique minimum---an unstable circular photon sphere strictly outside \(r_{0}^{\mathrm{null}}\)---at the unique root of \(\sqrt{2}\tanh(\beta_{\mathrm{ph}}/\sqrt{2})\tan\beta_{\mathrm{ph}}=1\):
+\begin{equation}
+\label{eq:photon-sphere}
+\beta_{\mathrm{ph}}\approx 0.8992,
+\qquad
+r_{\mathrm{ph}}\approx 1.083\,r_{s}\approx 2.166\,\frac{GM}{c^{2}},
+\qquad
+b_{\mathrm{crit}}=B(r_{\mathrm{ph}})\approx 2.797\,r_{s}\approx 5.593\,\frac{GM}{c^{2}}.
+\end{equation}
+This apparent shadow radius exceeds the Schwarzschild shadow \(3\sqrt{3}\,GM/c^{2}\approx 5.196\,GM/c^{2}\) by \(7.6\%\). Every unabsorbed ray captured past the photon sphere (\(0<b<b_{\mathrm{crit}}\)) reaches a strictly nonzero inner turning point \(r_{\mathrm{turn}}\) satisfying \(b\sin^{2}\delta_{N}\le r_{\mathrm{turn}}\le b\) on the occupied lattice and returns to infinity in finite coordinate time bounded over Euclidean path length \(L\) by \(L/(c\sin^{2}\delta_{N})\). While the classical horizon-based loss surface is absent, the static scalar field \(\beta\) does not itself derive Hawking thermal radiation~\cite{hawking1975} or a dynamical resolution of the quantum information paradox.
+
+\subsection{Interior Clocks: Weak-Field Agreement and Strong-Field Time Reversal}
+\label{subsec:interior-clock}
+
+In DST, the field angle \(\beta(\mathbf{x})\) inside matter is determined by Poisson's equation \(\nabla^{2}\Phi_{N}=4\pi G\rho\) together with \(\sinh^{2}(\beta/\sqrt{2})=U=-\Phi_{N}/c^{2}\) and signed static clock \(d\tau/dt=\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\)~\cite{dst-main}. For a uniform sphere of mass \(M\) and radius \(R\), the interior potential is
+\begin{equation}
+\label{eq:uniform-int}
+U(r)=\frac{GM}{2Rc^{2}}\left(3-\frac{r^{2}}{R^{2}}\right),
+\qquad
+U(0)=\frac{3GM}{2Rc^{2}}=\frac32\,U(R),
+\end{equation}
+and the radial gradient vanishes at the center (\(\partial_{r}\Phi_{N}(0)=0\), hence \(a^{r}(0)=0\)) while the accumulated potential \(U(0)\) is maximized. Two sharply distinct regimes follow:
+\begin{itemize}
+  \item \textbf{Weak-field bodies (terrestrial and planetary interiors).} Whenever \(U(0)\ll 1\) (so \(\beta(r)\ll\pi/2\) everywhere inside the body), expanding \(\Omega(r)=1-U(r)+\frac12 U(r)^{2}+O(U^{3})\) yields the center-to-surface clock fractional difference
+  \begin{equation}
+  \label{eq:weak-center-clock}
+  \frac{\Omega(0)}{\Omega(R)}-1
+  =-\bigl(U(0)-U(R)\bigr)+O(U^{2})
+  =-\frac{GM}{2Rc^{2}}+O\!\left(\frac{G^{2}M^{2}}{R^{2}c^{4}}\right).
+  \end{equation}
+  For Earth (\(GM=3.986004418\times 10^{14}\,\mathrm{m^{3}s^{-2}}\), \(R=6.371\times 10^{6}\,\mathrm{m}\), \(GM/(Rc^{2})=6.96\times 10^{-10}\)), the uniform-density center clock runs slow relative to the surface by \(3.48\times 10^{-10}\) (deepened slightly by central condensation), matching general relativity through first post-Newtonian order because outer shells contribute to \(\Phi_{N}\) and therefore to \(\beta\). No Planck-scale \(\ell_{P}^{2}/r^{2}\sim 10^{-83}\) anomaly is predicted on planetary or neutron-star exteriors.
+  \item \textbf{Strong-field multilayer interiors (\(U(0)>U_{0}^{\mathrm{null}}\approx 1.832\)).} Once compactness exceeds \(r_{s}/R>4U_{0}^{\mathrm{null}}/3\approx 2.443\) (\(R<0.409\,r_{s}\) for a uniform sphere), DST diverges radically from general relativity. Rather than freezing monotonically to zero and forming a horizon, \(\Omega(r)=\cos\beta(r)\) crosses zero across the barrier \(r_{0}^{\mathrm{null}}\) (jumping cleanly via~\eqref{eq:lattice-floor} on the dual lattice) into \textbf{negative proper time} (\(d\tau/dt<0\)), and on every interior equilibrium shell \(\beta(r)=(n+1)\pi\) recovers the full vacuum clock rate magnitude \(|\Omega|=1\)---specifically the antiphase negative vacuum rate \(d\tau=-dt\) for odd \(n+1\) and the forward vacuum rate \(d\tau=+dt\) for even \(n+1\)---while staying bounded away from zero at the center.
+\end{itemize}
+
+\subsection{Compact-Object Shadows and Merger-Waveform Boundaries}
+
+Gravitational-wave echo searches look for delayed pulse trains following binary-merger ringdown from a hypothetical reflector placed a few Planck lengths outside a classical horizon~\cite{ligo-gw150914,cardoso-pani2019,abedi-dykaar-afshordi2017}. The multilayer torsion star of Section~\ref{subsec:no-horizon} is a different physical object: its outermost time-reversal barrier sits at \(r_{0}^{\mathrm{null}}\approx 0.273\,r_{s}\), well inside the exterior photon sphere \(r_{\mathrm{ph}}\approx 1.083\,r_{s}\), and its observable optical discriminator is the \(7.6\%\) shadow excess \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\) over the Schwarzschild value~\cite{eht2019,eht-sgra2022}. Because the static scalar angle \(\beta\) does not furnish dynamical gravitational-wave equations or a ringdown boundary condition~\cite{dst-main}, a non-detection of Planck-scale late echo trains in LIGO, LISA~\cite{lisa2017}, or the Einstein Telescope~\cite{einstein-telescope2010} does not constrain the multilayer torsion star, whereas precision shadow measurements directly test \(b_{\mathrm{crit}}\) (and a confirmed one-way horizon where light speed truly reaches zero would refute~\eqref{eq:lattice-floor}).
+
+\subsection{Galactic Rotation Curves and Cosmological Boundaries}
+
+At galactic scales, compactification of the dual three-sphere \(S^{3}\cong\mathrm{SU}(2)\) along the dual direction at patch radius \(R=\sqrt{GM/a_{0}}\) (where the universal galactic acceleration scale \(a_{0}\) is an observational input) lays periodic source images along the compact dual direction and yields the dark-matter-free rotation law~\cite{dst-main}
+\begin{equation}
+\label{eq:galactic-rot}
+v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x,
+\qquad
+x=\sqrt{\frac{a_{0}r}{v_{\mathrm{bar}}^{2}(r)}}.
+\end{equation}
+This obeys the exact two-sided sandwich \(\max\bigl(v_{\mathrm{bar}}^{2},\sqrt{a_{0}r\,v_{\mathrm{bar}}^{2}}\bigr)<v^{2}<v_{\mathrm{bar}}^{2}+\sqrt{a_{0}r\,v_{\mathrm{bar}}^{2}}\), recovers Newtonian dynamics as \(x\to 0^{+}\), flattens to within \(0.25\%\) beyond \(3R\) while approaching the exact baryonic Tully--Fisher asymptote \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\) from above, and predicts the falsifiable transition enhancement \(1.31<\coth 1<1.32\) at \(g_{N}=a_{0}\).
+
+By contrast, as recorded in Section~\ref{sec:susy}, neither the observed cosmological constant \(\Lambda\sim 1.1\times 10^{-52}\,\mathrm{m}^{-2}\) nor inflaton-free cosmic expansion and primordial perturbation spectra~\cite{guth1981,starobinsky1980} are derived from the static scalar angle \(\beta\) or the dual lattice.
+
+\section{Comparison with Other Quantum Gravity Approaches}
+\label{sec:comparison}
+
+Most quantum gravity programmes quantize or discretize an a priori spacetime manifold while retaining curvature as a primitive. DST instead records algebraic identities in \(\mathrm{Cl}(3,1)\) and \(G(3,1,1)\) together with the signed-time scalar field \(\Omega=\cos\beta\).
+
+\subsection{Loop Quantum Gravity}
+
+Loop quantum gravity (LQG)~\cite{rovelli2004,ashtekar-lewandowski2004} discretizes geometry via spin networks and area/volume spectra while retaining a background topological manifold and complicated Hamiltonian constraints; recovering the semiclassical continuum limit remains challenging. In DST, discreteness acts directly on the compact dual angle \(\theta,\beta\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) while the usual rapidity \(\phi\in\mathbb{R}\) stays continuous, preserving exact macroscopic Lorentz symmetry without a spin-network background. Curvature is absent; gravity is read through the signed conjugate norm \(\Omega=\cos\beta\) of the rest-frame field versor under \(\sinh^{2}(\beta/\sqrt{2})=U\).
+
+\subsection{String Theory}
+
+String theory~\cite{polchinski1998,green-schwarz-witten1987} embeds gravity in ten or eleven dimensions with spacetime supersymmetry and Calabi--Yau compactifications, facing a vast vacuum landscape. DST works strictly in four-dimensional \(\mathrm{Cl}(3,1)\): \(\mathrm{Cl}(3,1)\not\cong\mathrm{Cl}(9,1)\), the dual spinor space \(\mathbb{C}^{2}\) is not the sixteen-real-dimensional Majorana--Weyl module of \(\mathrm{Cl}(9,1)\), and the dual map \(X\mapsto Xi\) is an internal automorphism rather than spacetime supersymmetry. Compactness of the dual three-sphere \(S^{3}\cong\mathrm{SU}(2)\) is intrinsic to the elliptic bivectors of \(\mathrm{Cl}(3,1)\), requiring no Calabi--Yau manifold. Full unification of all Standard Model gauge interactions and particle spectra is not claimed from \(\mathrm{Cl}(3,1)\) alone, though minimal electromagnetic coupling in Section~\ref{sec:dirac} already separates dual-sector magnetic spin coupling from usual-sector electric boost coupling.
+
+\subsection{Canonical and Ashtekar Approaches}
+
+The Ashtekar reformulation~\cite{ashtekar1986} recasts general relativity in terms of self-dual connections, inheriting classical singularities and the Wheeler--DeWitt constraint~\cite{dewitt1967} with its factor-ordering and problem-of-time difficulties. In DST, the gravitational field variable is not a connection on a spatial 3-metric: for a one-parameter rotor, \(\omega=(dR)\widetilde{R}\) has constant bivector coefficient whose self-commutator vanishes, and the gravitational dynamics on the Euclidean chart is governed by the scalar field angle \(\beta\) and the two-branch mass-shell Hamiltonian \(H_{\sigma_E}=\sigma_E\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) in coordinate time \(t\) (with a pure boost keeping \(\beta=0,\Omega=1\) and zero release acceleration, cleanly separating kinematic rapidity from gravitational weight). Similarly, the candidate particle-rotor action of Section~\ref{sec:dynamics} has an invertible kinetic Hessian and standard Hamilton equations in external evolution time \(t\); no Wheeler--DeWitt annihilation of a metric wave functional arises.
+
+\subsection{Emergent Gravity and Causal Sets}
+
+Thermodynamic and entropic gravity~\cite{jacobson1995,verlinde2011} derive Einstein's equations from horizon entropy, while causal set theory~\cite{bombelli-lee-meyer-sorkin1987} discretizes Lorentzian order on random posets and confronts continuum recovery and fermion dynamics. DST invokes no thermodynamic horizon analogy (indeed, horizons are absent on the occupied dual lattice) and recovers all classical first post-Newtonian tests (\(\gamma=1\), \(\beta_{\mathrm{PPN}}=1\), light deflection \(4GM/(c^{2}b)\), Shapiro delay, and Einstein perihelion advance) directly from \(\Omega=\cos\beta\) and \(\sinh^{2}(\beta/\sqrt{2})=U\) with zero second parameters, while explicitly recording that Einstein's full tensor field equations and gravitational waves lie outside the static scalar angle \(\beta\)~\cite{dst-main}. Relational space between particles arises algebraically from unimodular motors \(\widetilde{M}_{a}M_{b}=T(b-a)\) in \(G(3,1,1)\) without a background manifold, and dual spinors enter the usual chart strictly along the future light cone via \(m(u)\).
+
+\section{Experimental Testability from the Quantum Perspective}
+\label{sec:experiments}
+
+DST separates sharp, algebraically grounded experimental tests from speculative dynamical couplings.
+
+\subsection{Electromagnetic Bivector Boundary and Minimal Spin Coupling}
+
+Inside \(\mathrm{Cl}(3,1)\), the Faraday bivector \(F=\mathbf{E}\cdot(i\boldsymbol{\Gamma})+\mathbf{B}\cdot\boldsymbol{\Gamma}\) satisfies the exact Clifford square \(F^{2}=(\mathbf{E}^{2}-\mathbf{B}^{2})-2(\mathbf{E}\cdot\mathbf{B})i\) and commutator Lorentz four-force \(\frac12(FX-XF)=(\mathbf{E}\cdot\mathbf{v})e_{0}+(\mathbf{E}-\mathbf{v}\times\mathbf{B})\cdot\mathbf{e}\)~\cite{dst-main}. On a circularly polarized electromagnetic plane wave, every Lorentz invariant vanishes everywhere (\(F^{2}=0\)), the four-phase mean of every linear Faraday component vanishes identically, and the Lorentz force is purely transverse to the beam axis. Consequently, circularly polarized radiation generates \emph{no} local helicity-switched thrust or direct gravitational shift from the Faraday bivector algebra alone.
+
+What the algebra \emph{does} establish is the gauge-invariant minimal coupling~\eqref{eq:dirac-em} of Section~\ref{sec:dirac}, in which a magnetic field couples directly to the dual-sector generators \(-i\sigma_{a}\) with gyromagnetic ratio \(g=2\) and drives spin precession as an \(\mathrm{SU}(2)\) dual rotation at rate \(\boldsymbol{\omega}=-(e/m)\mathbf{B}\), while an electric field couples to the usual boost generators.
+
+\subsection{Near-Term and Precision Empirical Tests}
+
+Four concrete observational windows test the framework directly:
+\begin{enumerate}
+  \item \textbf{Quantum dual-spinor and discrete-step bounds.} Neutron and matter-wave interferometry directly tests the universal \(4\pi\) interference law~\eqref{eq:4pi-interf}, Bell experiments test~\eqref{eq:chsh-val}, and ultra-high-coherence spin qubits place direct empirical upper bounds on the elementary transverse discrete-step error \(p_{\perp}(1)=\sin^{2}(\pi/N)\) of~\eqref{eq:single-step-err} and its perpendicular-to-aligned half-error signature~\eqref{eq:perp-err}.
+  \item \textbf{Atomic electromagnetic-channel tests.} In the signed electrostatic channel~\cite{dst-electron-shell}, the leading weak-field modulation \(\kappa(\beta_{E}(r))=1-4\ell_{E}/r+O(\ell_{E}^{2}/r^{2})\) softens short-range Coulomb attraction monotonically approaching \(r_{E,0}^{\mathrm{null}}\approx 210.8\,\mathrm{fm}\) and lengthens the radial Bohm curvature decay length at the Bohr radius by \(2.96\%\) (\(a(a_{0})\approx 1.0296\,a_{0}\)), offering precision spectroscopic and short-range scattering tests.
+  \item \textbf{Strong-field optical shadows.} Very-long-baseline interferometry of supermassive compact objects~\cite{eht2019,eht-sgra2022} directly tests the multilayer torsion-star shadow radius \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\) of~\eqref{eq:photon-sphere} against the Schwarzschild shadow \(5.196\,GM/c^{2}\) (a \(7.6\%\) excess).
+  \item \textbf{Galactic rotation transition.} High-resolution baryonic rotation curves directly test the falsifiable transition enhancement \(1.31<\coth 1<1.32\) at \(g_{N}=a_{0}\) predicted by~\eqref{eq:galactic-rot} without dark-matter halo fitting~\cite{dst-main}.
+\end{enumerate}
+
+\subsection{Status of Speculative Table-Top Dual-Phase Drive Proposals}
+
+It has occasionally been conjectured that macroscopic coherent matter---such as a microgram-scale superconductor or Bose--Einstein condensate (\(N_{\mathrm{part}}\sim 10^{26}\)) suspended on a precision torsion balance inside a circularly polarized THz resonator---might exhibit a helicity-reversible shift in apparent weight if an effective Poynting-bilinear coupling \(H_{\mathrm{int}}=\kappa_{\mathrm{lab}}\sigma E_{0}^{2}\sum_{a}\theta_{a}\Gamma_{a}\) drove the dual phase. In the present framework, this coupling is strictly an \emph{extra dynamical hypothesis}: neither the Faraday bivector algebra (where a circular plane wave satisfies \(F^{2}=0\) with zero four-phase mean) nor the static Poisson constitutive law \(\nabla^{2}\sinh^{2}(\beta/\sqrt{2})=-(4\pi G/c^{2})\rho\) generates a coupling constant \(\kappa_{\mathrm{lab}}\) or a helicity-dependent mass shift, and the nuclear repulsive core~\cite{dst-main} likewise derives no transmutation yield or radioactive neutralization rate. Accordingly, a null result in a table-top helicity-switched weight scan constrains only the extra coupling \(\kappa_{\mathrm{lab}}\) while leaving the algebraic quantum sector, signed-time gravitational channel, and multilayer torsion-star predictions intact; conversely, a reproducible helicity-odd shift would signal new dynamical coupling beyond the static scalar angle.
+
+\section{The Algebraic Picture and Summary Ledger}
+\label{sec:status}
+
+The quantum sector of Double Spacetime Theory is the kinematics of the compact elliptic dual sector inside the sixteen-real-dimensional algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\). Quantum information lives in the unitary \(\mathrm{SU}(2)\) dual spinor space \(\mathbb{C}^{2}\) and the discrete dual circle \(\mathbb{Z}/N\mathbb{Z}\), entering the usual Minkowski chart strictly through the future light-cone filter \(m(u)\). Chiral pairing in the Clifford-factored Dirac equation lifts two spatial-mirror null images into a timelike probability current with conserved nonnegative Born density \(\rho=\Psi^{\dagger}\Psi\); total rotors factor uniquely as \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\) with \(\mathrm{SU}(2)\) as the massive little group; minimal electromagnetic coupling enters with \(g=2\) dual-sector spin precession; the dual map \(\omega=i\gamma^{5}\) composed with quaternionic charge conjugation \(\Psi^{c}\) constructs the antiparticle internally; and two dual spinors carry local-rotor-invariant entanglement with unique singlet \(\varepsilon\), exact no-signalling, Pauli exclusion of repeated rays, and Bell--CHSH correlation \(2\sqrt{2}>2\).
+
+Gravity and proximity interactions are governed across scales by the unwrapped field angle \(\beta(\mathbf{x})\), the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=U=\ell/r\), and the signed conjugate norm \(\Omega=\cos\beta\), whose sign reversal past \(\pi/2\) turns proper time negative and flips attraction into repulsion without curvature or singularities. Discretizing only the compact dual angle \(\theta,\beta\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) excludes every null site \(\cos\beta=0\), preserving \(|\Omega|\ge\sin\delta_{N}>0\) and coordinate light speed \(c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) across every barrier and turning collapsed masses into horizonless multilayer torsion stars. Table~\ref{tab:qg-ledger} summarizes the exact boundary between algebraic theorems, constitutive deductions, observational inputs, and open dynamical hypotheses.
+
+\begin{table}[ht]
+\centering
+\caption{Summary ledger of algebraic theorems, signed-time deductions, observational inputs, and explicit boundaries in the quantum-gravity sector.}
+\label{tab:qg-ledger}
+\small
+\begin{tabular}{p{0.23\textwidth}p{0.43\textwidth}p{0.26\textwidth}}
+\hline
+\textbf{Sector} & \textbf{Derived from algebra / constitutive law} & \textbf{Inputs \& explicit boundaries} \\
+\hline
+Projectors \& \(\mathrm{SU}(2)\) dual spinors (\S\ref{sec:spinor}--\ref{sec:quantumstates}) &
+Commuting projector \(\frac{1+e_{1}}{2}\frac{1+e_{0}e_{2}}{2}\); \(\mathrm{SU}(2)\) Rodrigues dual rotors; \(4\pi\) interference \(4\cos^{2}(\theta/4)\|u\|^{2}\); full-angle Bloch rotation; Robertson--Schr\"odinger equality; future light-cone filter \(Q(m(u))=0\) \& parallelogram law; Wintner obstruction; \(\mathbb{Z}/N\mathbb{Z}\) unitary DFT, Weyl pair, \(AB\ge N\) &
+No finite-dimensional \([A,B]=iI\); \(N\) is an input; measurement/collapse remains open \\
+\hline
+Dirac equation, EM \& antiparticle (\S\ref{sec:dirac}) &
+\(\gamma(p)^{2}=Q(p)I_{4}\); rest pair \((u,iu)\) \& timelike current \((2\|u\|^{2},0,0,0)\); polar split \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\), little group \(\mathrm{SU}(2)\), Thomas--Wigner rotation; Gordon identity; conserved Born density \(\rho=\Psi^{\dagger}\Psi\); chart \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\); minimal EM coupling with \(g=2\) dual precession; internal antiparticle \(\omega\Psi^{c}\) &
+Inputs: \(m,e,c,\hbar\). Boundaries: \(m\) not derived from torsion/Higgs; no dynamical Maxwell equations \\
+\hline
+Two-spinor entanglement (\S\ref{sec:entanglement}) &
+Local \(\mathrm{SL}(2,\mathbb{C})\) invariance of \(\det\Psi\); concurrence \(4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}\); universal singlet \(\varepsilon=J(u)\otimes u-u\otimes J(u)\); exchange spin-\(0\)/spin-\(1\) split \& Pauli ray exclusion; exact no-signalling; singlet \(E=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}\) \& CHSH \(2\sqrt{2}>2\) &
+Not a proof of the relativistic spin--statistics theorem; collapse dynamics open \\
+\hline
+Bound electron \& dynamics (\S\ref{sec:orbit}--\ref{sec:dynamics}) &
+Bounded \(V_{E}=\frac{kq_{1}q_{2}}{4\ell_{E}}(1-\cos^{4}\beta_{E})\); quartic grooves at \(r_{E,n}^{\mathrm{null}}\); restoring Bohm shift \(a(a_{0})\approx 1.0296\,a_{0}\); shell seats \(2n^{2}\); outer-well covalent square; opposite-sign action frees lag \(\ddot{\delta}=0\) with indefinite Jacobi integral; Pauli spin Hamiltonian \(-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\) &
+Inputs: \(\alpha,\ell_{E},m_{e},m_{p}\). Boundaries: opposite-sign action gives no Compton oscillator; path integral \& dynamical gravity--Dirac coupling open \\
+\hline
+Discrete lattice, torsion stars \& cosmology (\S\ref{sec:susy}--\ref{sec:experiments}) &
+Occupied floor \(|\Omega|\ge\sin\delta_{N}>0\), \(c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\); single-step transverse error \(\sin^{2}(\pi/N)\) \& perpendicular half-error \(\frac12\sin^{2}(2\pi/N)\); multilayer torsion stars (\(r_{0}^{\mathrm{null}}\approx 0.273\,r_{s}\), \(r_{\mathrm{ph}}\approx 1.083\,r_{s}\), \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\)); weak-field GR interior clock match \& strong-field \(\Omega<0\) reversal; \(S^{3}\) rotation law \(x\coth x\) &
+Inputs: \(G,N,\ell_{\mathrm{nuc}},a_{0}\). Boundaries: no \(\Lambda\) derivation, no 10D SUSY, no GW waveforms/echoes, no Hawking flux, no Faraday circular-wave thrust \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Double Spacetime Theory provides a unified algebraic setting for quantum kinematics and horizonless strong-field gravity inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\), without assuming an autonomous curved spacetime continuum as a primitive.
+
+On the quantum side, the compact elliptic dual sector fixes the dual rotors as \(\mathrm{SU}(2)\), governs Bloch-sphere spin rotations, universal \(4\pi\) interference, and the exact Robertson--Schr\"odinger equality, and projects single dual spinors onto the usual Minkowski chart strictly along the future light cone via \(m(u)\) with non-additive superposition and exact parallelogram law. The Clifford square of grade-1 generators produces the Dirac equation, whose on-shell solutions lift paired spatial-mirror null images into timelike massive probability currents with conserved nonnegative Born density \(\rho=\Psi^{\dagger}\Psi\), while Wintner's trace theorem places canonical \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\) on differentiable chart fields and finite Weyl duality on the discrete dual circle \(\mathbb{Z}/N\mathbb{Z}\). Polar decomposition identifies the dual sector as the massive little group and Thomas--Wigner rotation; minimal electromagnetic coupling assigns gyromagnetic ratio \(g=2\) to dual-sector spin precession; the dual map \(\omega=i\gamma^{5}\) combined with quaternionic charge conjugation builds the antiparticle internally; and two-spinor kinematics fixes local-rotor-invariant concurrence, Pauli exclusion of repeated rays from the universal singlet, strict no-signalling, and Bell--CHSH violation \(2\sqrt{2}>2\).
+
+On the gravitational and interaction side, reading the unwrapped frame angle \(\beta\) through the signed conjugate norm \(\Omega=\cos\beta\) under \(\sinh^{2}(\beta/\sqrt{2})=U=\ell/r\) delivers all classical first post-Newtonian tests without a second parameter, smoothly reverses attraction into repulsion whenever proper time turns negative (\(\Omega<0\)), and unites multilayer torsion stars, the nuclear repulsive hard core, and finite spherical electron-shell grooves under one bounded potential. Discretizing only the compact dual angle \(\theta,\beta\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) excludes every null barrier, keeping clocks and coordinate light speed strictly nonzero everywhere, eliminating event horizons and singularities, predicting an apparent shadow radius \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\) (\(7.6\%\) above Schwarzschild) alongside finite-time return of unabsorbed captured rays, matching general relativity inside weak-field terrestrial clocks while reversing proper time in ultracompact interiors, and fixing exact single- and two-step transverse spinor transition probabilities.
+
+The algebraic framework does not complete a dynamical theory of quantum gravity: mass values, the lattice integer \(N\), the cosmological constant \(\Lambda\), measurement collapse, gravitational-wave dynamics, and dynamical coupling of Dirac fields to varying \(\Omega(\mathbf{x})\) remain explicit inputs or open dynamical boundaries. Within those boundaries, quantum mechanics and horizonless gravity appear as two complementary readings of one paired-frame biquaternion algebra.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-electron-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+% --- Clifford / Geometric algebra ---
+\bibitem{lounesto2001}
+P.~Lounesto,
+\textit{Clifford Algebras and Spinors}, 2nd ed.,
+London Mathematical Society Lecture Note Series \textbf{286},
+Cambridge University Press, Cambridge (2001).
+
+\bibitem{doran-lasenby2003}
+C.~Doran and A.~Lasenby,
+\textit{Geometric Algebra for Physicists},
+Cambridge University Press, Cambridge (2003).
+
+% --- Dirac equation / spin-1/2 quantum mechanics ---
+\bibitem{dirac1928}
+P.~A.~M.~Dirac,
+``The quantum theory of the electron,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{117}, 610--624 (1928).
+
+\bibitem{weyl1929}
+H.~Weyl,
+``Elektron und Gravitation. I,''
+\textit{Z.\ Phys.} \textbf{56}, 330--352 (1929).
+
+\bibitem{wintner1947}
+A.~Wintner,
+``The unboundedness of quantum-mechanical matrices,''
+\textit{Phys.\ Rev.} \textbf{71}, 738--739 (1947).
+
+\bibitem{stueckelberg1941}
+E.~C.~G.~Stueckelberg,
+``Remarque \`a propos de la cr\'eation de paires de particules en th\'eorie de relativit\'e,''
+\textit{Helv.\ Phys.\ Acta} \textbf{14}, 588--594 (1941).
+
+\bibitem{feynman1949}
+R.~P.~Feynman,
+``The theory of positrons,''
+\textit{Phys.\ Rev.} \textbf{76}, 749--759 (1949).
+
+% --- Atomic and quantum foundations ---
+\bibitem{bohr1913}
+N.~Bohr,
+``On the constitution of atoms and molecules,''
+\textit{Philos.\ Mag.} \textbf{26}, 1--25 (1913).
+
+\bibitem{compton1923}
+A.~H.~Compton,
+``A quantum theory of the scattering of X-rays by light elements,''
+\textit{Phys.\ Rev.} \textbf{21}, 483--502 (1923).
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A suggested interpretation of the quantum theory in terms of ``hidden'' variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+
+\bibitem{bell1964}
+J.~S.~Bell,
+``On the Einstein Podolsky Rosen paradox,''
+\textit{Physics Physique Fizika} \textbf{1}, 195--200 (1964).
+
+\bibitem{chsh1969}
+J.~F.~Clauser, M.~A.~Horne, A.~Shimony, and R.~A.~Holt,
+``Proposed experiment to test local hidden-variable theories,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{23}, 880--884 (1969).
+
+\bibitem{epr1935}
+A.~Einstein, B.~Podolsky, and N.~Rosen,
+``Can quantum-mechanical description of physical reality be considered complete?''
+\textit{Phys.\ Rev.} \textbf{47}, 777--780 (1935).
+
+% --- Higgs mechanism ---
+\bibitem{higgs1964}
+P.~W.~Higgs,
+``Broken symmetries and the masses of gauge bosons,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{13}, 508--509 (1964).
+
+\bibitem{englert-brout1964}
+F.~Englert and R.~Brout,
+``Broken symmetry and the mass of gauge vector mesons,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{13}, 321--323 (1964).
+
+% --- Quantum gravity programs ---
+\bibitem{rovelli2004}
+C.~Rovelli,
+\textit{Quantum Gravity},
+Cambridge University Press, Cambridge (2004).
+
+\bibitem{ashtekar-lewandowski2004}
+A.~Ashtekar and J.~Lewandowski,
+``Background independent quantum gravity: a status report,''
+\textit{Class.\ Quantum Grav.} \textbf{21}, R53--R152 (2004).
+
+\bibitem{ashtekar1986}
+A.~Ashtekar,
+``New variables for classical and quantum gravity,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{57}, 2244--2247 (1986).
+
+\bibitem{dewitt1967}
+B.~S.~DeWitt,
+``Quantum theory of gravity. I. The canonical theory,''
+\textit{Phys.\ Rev.} \textbf{160}, 1113--1148 (1967).
+
+\bibitem{polchinski1998}
+J.~Polchinski,
+\textit{String Theory}, Vols.\ I and II,
+Cambridge University Press, Cambridge (1998).
+
+\bibitem{green-schwarz-witten1987}
+M.~B.~Green, J.~H.~Schwarz, and E.~Witten,
+\textit{Superstring Theory}, Vols.\ 1 and 2,
+Cambridge University Press, Cambridge (1987).
+
+\bibitem{bombelli-lee-meyer-sorkin1987}
+L.~Bombelli, J.~Lee, D.~Meyer, and R.~D.~Sorkin,
+``Space-time as a causal set,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{59}, 521--524 (1987).
+
+\bibitem{ambjorn-jurkiewicz-loll2005}
+J.~Ambj{\o}rn, J.~Jurkiewicz, and R.~Loll,
+``Reconstructing the universe,''
+\textit{Phys.\ Rev.\ D} \textbf{72}, 064014 (2005).
+
+\bibitem{niedermaier-reuter2006}
+M.~Niedermaier and M.~Reuter,
+``The asymptotic safety scenario in quantum gravity,''
+\textit{Living Rev.\ Relativ.} \textbf{9}, 5 (2006).
+
+\bibitem{jacobson1995}
+T.~Jacobson,
+``Thermodynamics of spacetime: the Einstein equation of state,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{75}, 1260--1263 (1995).
+
+\bibitem{verlinde2011}
+E.~P.~Verlinde,
+``On the origin of gravity and the laws of Newton,''
+\textit{J.\ High Energy Phys.} \textbf{04}, 029 (2011).
+
+% --- Strong-field gravity and black holes ---
+\bibitem{hawking1975}
+S.~W.~Hawking,
+``Particle creation by black holes,''
+\textit{Commun.\ Math.\ Phys.} \textbf{43}, 199--220 (1975).
+
+\bibitem{ampss2013}
+A.~Almheiri, D.~Marolf, J.~Polchinski, and J.~Sully,
+``Black holes: complementarity or firewalls?''
+\textit{J.\ High Energy Phys.} \textbf{02}, 062 (2013).
+
+\bibitem{cardoso-pani2019}
+V.~Cardoso and P.~Pani,
+``Testing the nature of dark compact objects: a status report,''
+\textit{Living Rev.\ Relativ.} \textbf{22}, 4 (2019).
+
+\bibitem{abedi-dykaar-afshordi2017}
+J.~Abedi, H.~Dykaar, and N.~Afshordi,
+``Echoes from the Abyss: Tentative evidence for Planck-scale structure at black hole horizons,''
+\textit{Phys.\ Rev.\ D} \textbf{96}, 082004 (2017).
+
+\bibitem{eht2019}
+The Event Horizon Telescope Collaboration,
+``First M87 Event Horizon Telescope results. I. The shadow of the supermassive black hole,''
+\textit{Astrophys.\ J.\ Lett.} \textbf{875}, L1 (2019).
+
+\bibitem{eht-sgra2022}
+The Event Horizon Telescope Collaboration,
+``First Sagittarius A* Event Horizon Telescope results. I. The shadow of the supermassive black hole in the center of the Milky Way,''
+\textit{Astrophys.\ J.\ Lett.} \textbf{930}, L12 (2022).
+
+\bibitem{ligo-gw150914}
+B.~P.~Abbott \textit{et~al.}\ (LIGO Scientific and Virgo Collaborations),
+``Observation of gravitational waves from a binary black hole merger,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{116}, 061102 (2016).
+
+\bibitem{lisa2017}
+P.~Amaro-Seoane \textit{et~al.},
+``Laser Interferometer Space Antenna,''
+arXiv:1702.00786 [astro-ph.IM] (2017).
+
+\bibitem{einstein-telescope2010}
+M.~Punturo \textit{et~al.},
+``The Einstein Telescope: a third-generation gravitational wave observatory,''
+\textit{Class.\ Quantum Grav.} \textbf{27}, 194002 (2010).
+
+% --- Cosmology ---
+\bibitem{guth1981}
+A.~H.~Guth,
+``Inflationary universe: a possible solution to the horizon and flatness problems,''
+\textit{Phys.\ Rev.\ D} \textbf{23}, 347--356 (1981).
+
+\bibitem{starobinsky1980}
+A.~A.~Starobinsky,
+``A new type of isotropic cosmological models without singularity,''
+\textit{Phys.\ Lett.\ B} \textbf{91}, 99--102 (1980).
+
+\bibitem{weinberg1989}
+S.~Weinberg,
+``The cosmological constant problem,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{61}, 1--23 (1989).
+
+\end{thebibliography}
+
+\end{document}
