@@ -26,6 +26,7 @@ import DoubleSpacetimeTheory.Electromagnetism.Faraday
 import DoubleSpacetimeTheory.Quantum.Spinor
 import DoubleSpacetimeTheory.Quantum.Entanglement
 import DoubleSpacetimeTheory.Quantum.Dirac
+import DoubleSpacetimeTheory.Quantum.DiracGravity
 import DoubleSpacetimeTheory.Quantum.QuantumGravity
 import DoubleSpacetimeTheory.Quantum.PaperVerification
 import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
