@@ -1,0 +1,728 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{Galactic Rotation Curves Without Dark Matter, \(S^{3}\) Log-Chart Torques,\\
+and Rotational Instability:\\
+A Critical Test of Spontaneous Counter-Rotation in the Black Eye Galaxy (NGC~4826)}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In Double Spacetime Theory (DST)~\cite{dst-main}, every massive particle carries an intrinsic pair of Minkowski frames inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\): a non-compact hyperbolic usual sector charting laboratory trajectories and a compact elliptic dual sector \(S^{3}\cong\mathrm{SU}(2)\). While strong gravitational fields are governed by the signed conjugate norm \(\Omega=\cos\beta\) and horizonless negative-time layers, galactic dynamics is governed by the compactness of the dual three-sphere. Laying periodic gravitational images along the compact dual direction with patch radius \(R=\sqrt{GM/a_{0}}\) (where \(a_{0}\) is an observational acceleration scale) avoids the antipodal singularity \(\sin(\pi R/R)=0\) of usual-radius compactification and yields the exact partial-fraction enhancement \(g(r)=g_{N}(r)\,x\coth x\) and dark-matter-free rotation curve \(v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x\), with \(x=r/R=\sqrt{a_{0}/g_{N}(r)}\). This paper extends the galactic sector of DST in three directions. First, we establish exact global properties of the \(x\coth x\) law: the universal anomalous acceleration cap \(0<g(r)-g_{N}(r)<a_{0}/3\approx 4.0\times 10^{-11}\,\mathrm{m\,s^{-2}}\) (from \(0<x\coth x-1<x^{2}/3\)), strict positivity of the apparent (phantom) dark-halo density \(\rho_{\mathrm{ph}}(r)>0\) everywhere outside a source, and the exact epicyclic-to-orbital squared frequency ratio \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\), proving that planar circular orbits in \(x\coth x\) are strictly Rayleigh-stable everywhere. Second, we integrate and deepen the azimuthal equidistant logarithm chart of \(S^{3}\)---left-translation chart rotation \((\chi\cot\chi,0,\chi)\), the great-circle chord moment \(M(\chi,\alpha)=(1-\cos\alpha)\chi(\chi-\sin\chi\cos\chi)\sin\alpha\), mirror cancellation, triaxial inertia tensors, exact intermediate-axis (Dzhanibekov) separatrix reversal \(\omega_{2}=B\tanh(kt)\), waiting-time dominance for transverse residuals \(\varepsilon\in(0,1/6)\), and the canonical gap \(L^{2}-2EI_{2}\)---by proving four new galactic-dynamics theorems: (i)~universal quartic inner suppression \(0<\chi(\chi-\sin\chi\cos\chi)<\frac{2}{3}\chi^{4}\) with strict radial monotonicity and an exact angular peak at \(\alpha=120^{\circ}\); (ii)~linear stability of any oblate disk spinning about its normal axis \(I_{3}\); (iii)~the \emph{Hemisphere Lock Theorem} \(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}=2E=I_{2}B^{2}>0\), proving that torque-free intermediate-axis tumbling reverses body attitude rather than inertial angular momentum \(\mathbf{L}_{\mathrm{lab}}\); and (iv)~a two-zone mirror ensemble theorem in which independent inner and outer azimuthal asymmetries generate opposite net chart torques in exactly half (\(50\%\)) of sign assignments, feeding the symmetric prograde (\(\theta=0\)) and retrograde (\(\theta=\pi\)) equatorial settling basins. Third, we test the hypothesis that the nested inner--outer gas counter-rotation of the Black Eye Galaxy (NGC~4826 / M64) arose spontaneously rather than from a galactic merger. While DST reproduces NGC~4826's flat \(\approx 155\text{--}165\,\mathrm{km\,s^{-1}}\) rotation curve across both co-rotating inner gas and counter-rotating outer \(\mathrm{HI}\) with baryonic mass \(M_{\mathrm{b}}\approx 3.1\times 10^{10}\,M_{\odot}\) and zero dark matter, our five-criterion test finds that: (1)~planar \(x\coth x\) dynamics and torque-free Dzhanibekov flips cannot reverse an oblate disk's inertial spin; (2)~the co-spatial prograde old stellar disk (Rix et~al.~1995) rules out a post-formation gravitational flip of a co-evolving star--gas disk; and (3)~deep Subaru HSC halo shells at \(45\text{--}100\,\mathrm{kpc}\) (Smercina et~al.~2023) strongly disfavor a purely isolated origin for NGC~4826 itself, pointing instead to recent minor accretion of an SMC-mass satellite. Finally, we formulate four sharp observational discriminants to isolate genuinely merger-free spontaneous \(S^{3}\) counter-rotators in deep galaxy surveys, and record all proved theorems (machine-checked in Lean~4), observational inputs, and open dynamical boundaries in an explicit epistemic ledger.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: Dark-Matter-Free Galactic Dynamics and the Counter-Rotation Puzzle}
+\label{sec:intro}
+% ============================================================================
+
+Flat outer galactic rotation curves and the tight empirical Baryonic Tully--Fisher Relation (BTFR), \(v_{\infty}^{4}\propto M_{\mathrm{b}}\)~\cite{mcgaugh2016,lelli2016}, represent one of the sharpest macroscopic puzzles in modern astrophysics. The standard cosmological paradigm invokes cold dark-matter halos enveloping luminous baryons, adjusting halo mass and concentration to match each galaxy's kinematics. Phenomenological modified-inertia and modified-gravity proposals such as MOND~\cite{milgrom1983} instead tie the acceleration boost directly to a universal acceleration scale \(a_{0}\approx 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\), leaving the interpolating function and its geometric origin open.
+
+Double Spacetime Theory (DST)~\cite{dst-main} approaches galactic dynamics from an algebraic, matter-intrinsic ontology. Every massive particle carries two coupled Minkowski frames inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\): a non-compact hyperbolic \emph{usual} sector that charts macroscopic positions and momenta, and a compact elliptic \emph{dual} sector isomorphic to the unit-quaternion three-sphere \(S^{3}\cong\mathrm{SU}(2)\). At strong-field and atomic scales, the unwrapped frame-angle difference \(\beta(r)\) acts through the signed conjugate norm \(\Omega=\cos\beta\) and hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=\ell/r\), yielding first-order post-Newtonian gravity (\(\gamma=1\), \(\beta_{\mathrm{PPN}}=1\)), horizonless multilayer torsion stars with negative-time repulsive cores, and finite spherical grooves of the electron shell~\cite{dst-main}. At galactic scales, where the local Newtonian potential is weak (\(U=-\Phi_{N}/c^{2}\sim 10^{-6}\ll 1\), so \(\beta\ll 1\) and \(\Omega\to 1\)), a second geometric feature of the same dual sector becomes macroscopically visible: the \emph{compactness} of the dual three-sphere \(S^{3}\).
+
+As established in~\cite{dst-main}, organizing the dual \(S^{3}\) into patches of compactification radius \(R=\sqrt{GM/a_{0}}\) and laying the periodic gravitational images along the compact dual direction---rather than along the usual spatial radius---produces a zero-shape-parameter enhancement factor \(x\coth x\) (\(x=r/R=\sqrt{a_{0}/g_{N}}\)) and a dark-matter-free rotation curve \(v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x\). Yet radial force laws tell only half the story of disk galaxies. Equally fundamental is the origin and stability of galactic \emph{angular momentum}, dramatized most strikingly by galaxies exhibiting large-scale \emph{counter-rotation}, in which nested stellar or gaseous components orbit in opposite senses within the same plane~\cite{corsini2014}.
+
+The archetype of gaseous inner--outer counter-rotation is the nearby Sab spiral \textbf{NGC~4826} (Messier~64, the ``Black Eye'' or ``Evil Eye'' galaxy)~\cite{braun1992,braun1994,rubin1994,rix1995}. Inside \(r\approx 1.2\text{--}1.3\,\mathrm{kpc}\), dense atomic and molecular gas co-rotates with the bulge and stellar disk; across a dusty, star-forming shear zone at \(r\approx 1.3\text{--}2.0\,\mathrm{kpc}\), the gas velocity reverses completely; and from \(r\approx 2\,\mathrm{kpc}\) out to \(\approx 11\,\mathrm{kpc}\), an extended neutral-hydrogen (\(\mathrm{HI}\)) disk counter-rotates smoothly at virtually the same circular speed (\(|v|\approx 155\text{--}165\,\mathrm{km\,s^{-1}}\)). The canonical astrophysical interpretation attributes this split to a past retrograde minor merger or gas-rich satellite accretion~\cite{braun1994,rix1995,smercina2023}.
+
+In parallel with the radial \(x\coth x\) law, the azimuthal equidistant logarithm chart of the same dual three-sphere \(S^{3}\) exhibits two remarkable non-Euclidean rotational phenomena: (i)~an intrinsic great-circle \emph{chord moment} that assigns nonzero chart angular momentum to a mirror-asymmetric cloud initially at rest, and (ii)~the exact \emph{intermediate-axis (Dzhanibekov) separatrix reversal} of a torque-free triaxial cloud~\cite{ashbaugh1991,dst-main}. This immediately raises an ambitious theoretical question:
+
+\begin{quote}
+\emph{Can the rotational instabilities and \(S^{3}\) log-chart torques of Double Spacetime Theory explain inner--outer counter-rotation in the Black Eye Galaxy (NGC~4826) as a spontaneous, merger-free phenomenon---and if not, what exact physical obstructions and observational tests separate spontaneous \(S^{3}\) counter-rotation from minor-merger accretion?}
+\end{quote}
+
+The purpose of this specialized extension paper is to answer that question with complete mathematical rigor and empirical honesty. Rather than forcing a predetermined conclusion, we derive the exact analytical theorems governing both the \(x\coth x\) rotation law and \(S^{3}\) log-chart rotational instability---verifying every mathematical theorem in Lean~4 inside the companion module \texttt{GalacticInstability.lean} (in \texttt{DoubleSpacetimeTheory/Gravity/}, alongside \texttt{Galactic.lean} and \texttt{ThreeSphereLog.lean})---and then confront those theorems directly with the full multi-wavelength observational record of NGC~4826.
+
+The paper is organized as follows. Section~\ref{sec:rotation-law} extends the \(S^{3}\) dual-compactification rotation curve, deriving the partial-fraction dual-image sum, the universal anomalous acceleration cap \(0<g-g_{N}<a_{0}/3\), and a quantitative comparison with empirical Radial Acceleration Relation (RAR) fits and Solar System / wide-binary bounds. Section~\ref{sec:rayleigh} proves strict positivity of the apparent (phantom) dark-halo density and proves that planar circular orbits in \(x\coth x\) are strictly Rayleigh-stable everywhere (\(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\)), ruling out planar radial instabilities as a reversal source. Section~\ref{sec:log-chart} develops the \(S^{3}\) azimuthal equidistant log chart and proves quartic inner suppression (\(\propto \chi^{4}\)), strict radial monotonicity, the \(120^{\circ}\) angular peak of the chord moment, and the two-zone mirror ensemble theorem. Section~\ref{sec:instability} deepens the triaxial rotational-instability analysis, establishing oblate major-axis stability, the exact Dzhanibekov separatrix and waiting-time dominance, galactic timescales, the canonical gap weight, the \emph{Hemisphere Lock Theorem}, and the coupled chart-torque plus retrograde settling-basin mechanism. Section~\ref{sec:ngc4826} carries out the five-criterion quantitative verification on NGC~4826. Section~\ref{sec:discriminants} formulates four falsifiable observational discriminants for genuinely merger-free counter-rotators. Section~\ref{sec:ledger} provides the epistemic ledger separating proved theorems, observational inputs, and open dynamical problems, and Section~\ref{sec:conclusions} summarizes our findings.
+
+% ============================================================================
+\section{Dual-Direction Compactification and the \texorpdfstring{\(x\coth x\)}{x coth x} Rotation Law}
+\label{sec:rotation-law}
+% ============================================================================
+
+\subsection{Why Compactification Belongs Strictly to the Dual Sector}
+
+In the biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\), the usual spacetime sector is generated by hyperbolic boosts \(B_{a}^{+}=e_{0}e_{a}\) (\((B_{a}^{+})^{2}=+1\)) and is topologically non-compact, whereas the dual sector is generated by elliptic rotations \(\{I,J,K\}\) (\(I^{2}=J^{2}=K^{2}=-1\), \(IJ=K\)) whose unit exponentials form the compact three-sphere \(S^{3}\cong\mathrm{SU}(2)\)~\cite{dst-main}. At galactic radii far outside compact stellar cores, the signed-time gravitational field angle \(\beta(r)\) obeys \(\sinh^{2}(\beta/\sqrt{2})=GM/(c^{2}r)\ll 1\), so \(\Omega(r)=\cos\beta(r)=1-O(10^{-6})>0\) sits deep inside the positive-time Newtonian well. The macroscopic signature of the dual sector at galactic scales therefore arises not from negative-time inversion (\(\beta>\pi/2\)), but from the compact periodicity of \(S^{3}\).
+
+Let the gravitational channel organize the dual three-sphere into patches of compactification radius
+\begin{equation}
+\label{eq:R-def}
+R=\sqrt{\frac{GM}{a_{0}}},
+\end{equation}
+where \(G\) is Newton's constant and \(a_{0}\) is a universal galactic acceleration scale entered as an observational input (Section~\ref{sec:ledger}; the biquaternion algebra does not determine \(a_{0}\)). On a compact three-sphere of curvature radius \(R\), the radially harmonic Green's function of a point source obeys a cotangent law whose gradient sums periodic images spaced by \(\pi R\).
+
+Crucially, those periodic images \emph{cannot} be placed along the usual radial coordinate \(r\): a usual-radius image sum produces \(\cot(r/R)\), whose denominator \(\sin(r/R)\) vanishes identically at the finite antipode \(r=\pi R\) (\(\sin(\pi R/R)=\sin\pi=0\)), generating an unphysical divergence inside observed galactic disks and contradicting the non-compactness of usual space~\cite{dst-main}. Placing the periodic images strictly along the orthogonal compact dual direction instead Wick-rotates the displacement from \(r-n\pi R\) to \(\sqrt{r^{2}+(n\pi R)^{2}}\), giving the exact positive-definite image series
+\begin{equation}
+\label{eq:dual-image-sum}
+g(r)=GM\left(\frac{1}{r^{2}}+2\sum_{n=1}^{\infty}\frac{1}{r^{2}+n^{2}\pi^{2}R^{2}}\right)
+=\frac{GM}{rR}\coth\!\left(\frac{r}{R}\right),
+\end{equation}
+via Euler's partial-fraction identity \(\coth z = \frac{1}{z}+\sum_{n=1}^{\infty}\frac{2z}{z^{2}+n^{2}\pi^{2}}\) evaluated at \(z=r/R\). Every image \(n\ge 1\) contributes a strictly positive, pole-free inward acceleration \(GM/(r^{2}+n^{2}\pi^{2}R^{2})\) for all \(r>0\).
+
+Introducing the dimensionless compactification coordinate and Newtonian baryonic acceleration
+\begin{equation}
+\label{eq:x-def}
+g_{N}(r)=\frac{GM(r)}{r^{2}}=\frac{v_{\mathrm{bar}}^{2}(r)}{r},
+\qquad
+x(r)\equiv\frac{r}{R}=\sqrt{\frac{a_{0}}{g_{N}(r)}}=\sqrt{\frac{a_{0}\,r}{v_{\mathrm{bar}}^{2}(r)}},
+\end{equation}
+equation~\eqref{eq:dual-image-sum} takes the universal scale-free form
+\begin{equation}
+\label{eq:dst-accel-law}
+g(r)=g_{N}(r)\,x\coth x,
+\qquad
+v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x,
+\end{equation}
+with no dark-matter halo and zero free shape parameters once \(a_{0}\) is fixed.
+
+\subsection{Exact Global Bounds and the Universal Anomalous Acceleration Cap}
+
+The enhancement function \(E(x)\equiv x\coth x\) satisfies five exact analytical properties (all formally verified in Lean~4):
+
+\begin{enumerate}
+  \item \textbf{Double-sided sandwich bound.} For every \(x>0\), \(\max(1,x)<x\coth x<1+x\), yielding at every radius \(r>0\)
+  \begin{equation}
+  \label{eq:sandwich}
+  \max\!\Bigl(v_{\mathrm{bar}}^{2},\,\sqrt{a_{0}\,r\,v_{\mathrm{bar}}^{2}}\Bigr)
+  <v^{2}(r)
+  <v_{\mathrm{bar}}^{2}+\sqrt{a_{0}\,r\,v_{\mathrm{bar}}^{2}}.
+  \end{equation}
+
+  \item \textbf{Universal anomalous acceleration cap (Theorem).} Consider \(f(x)=(1+\tfrac{1}{3}x^{2})\sinh x - x\cosh x\). One has \(f(0)=0\) and \(f'(x)=\frac{x}{3}(x\cosh x-\sinh x)>0\) for all \(x>0\) (since \(x\cosh x>\sinh x\)), hence \(f(x)>0\) on \((0,\infty)\). Dividing by \(\sinh x>0\) proves the exact global bound
+  \begin{equation}
+  \label{eq:cap-x}
+  0<x\coth x-1<\frac{x^{2}}{3}
+  \qquad (\forall x>0),
+  \end{equation}
+  which also follows term-by-term from~\eqref{eq:dual-image-sum} via \(\frac{x\coth x-1}{x^{2}}=\sum_{n=1}^{\infty}\frac{2}{x^{2}+n^{2}\pi^{2}}<\sum_{n=1}^{\infty}\frac{2}{n^{2}\pi^{2}}=\frac{1}{3}\). Multiplying~\eqref{eq:cap-x} by \(g_{N}=a_{0}/x^{2}\) yields the \emph{universal anomalous acceleration cap}:
+  \begin{equation}
+  \label{eq:accel-cap}
+  0<g(r)-g_{N}(r)<\frac{a_{0}}{3}\approx 4.0\times 10^{-11}\,\mathrm{m\,s^{-2}}
+  \qquad (\forall r>0),
+  \end{equation}
+  with \(g(r)-g_{N}(r)\) strictly decreasing in \(x\) from \(a_{0}/3\) as \(x\to 0^{+}\) to \(0\) as \(x\to\infty\).
+
+  \item \textbf{Newtonian limit and weak-field series.} For \(0<x<\pi\),
+  \begin{equation}
+  \label{eq:series-coth}
+  x\coth x=1+\frac{x^{2}}{3}-\frac{x^{4}}{45}+\frac{2x^{6}}{945}-\cdots,
+  \qquad
+  g(r)=g_{N}(r)+\frac{a_{0}}{3}-\frac{a_{0}^{2}}{45\,g_{N}(r)}+O\!\left(\frac{a_{0}^{3}}{g_{N}^{2}}\right).
+  \end{equation}
+  Thus \(g(r)/g_{N}(r)\to 1\) as \(g_{N}\gg a_{0}\), while the absolute excess acceleration approaches the constant plateau \(a_{0}/3\).
+
+  \item \textbf{Exact Baryonic Tully--Fisher asymptote from above.} Outside the baryonic core (\(v_{\mathrm{bar}}^{2}=GM_{\mathrm{b}}/r\)),~\eqref{eq:dst-accel-law} simplifies to
+  \begin{equation}
+  \label{eq:btfr}
+  v^{2}(r)=\sqrt{GM_{\mathrm{b}}a_{0}}\,\coth\!\left(\frac{r}{R}\right)
+  >\sqrt{GM_{\mathrm{b}}a_{0}}\equiv v_{\infty}^{2},
+  \qquad
+  v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}.
+  \end{equation}
+  Because \(\coth x\) decreases strictly to \(1\), the outer rotation curve approaches the exact BTFR asymptote strictly \emph{from above}. Past three compactification radii (\(r\ge 3R\)), \(1<\coth x\le\coth 3<1.005\), so \(v(r)/v_{\infty}<1.0025\): the curve is flat to better than \(0.25\%\).
+
+  \item \textbf{Zero-parameter transition enhancement.} At the characteristic acceleration \(g_{N}=a_{0}\) (\(x=1\)), DST fixes the enhancement with no tunable interpolation exponent at
+  \begin{equation}
+  \label{eq:coth1}
+  1.31<\left.\frac{g}{g_{N}}\right|_{g_{N}=a_{0}}=\coth 1<1.32
+  \qquad (\coth 1\approx 1.31304).
+  \end{equation}
+\end{enumerate}
+
+\subsection{Comparison with Empirical RAR Fits and Embedded-System Screening}
+
+Writing \(y=g_{N}/a_{0}=x^{-2}\), the DST Radial Acceleration Relation (RAR) is \(\nu_{\mathrm{DST}}(y)=y^{-1/2}\coth(y^{-1/2})\). Table~\ref{tab:rar-compare} compares \(\nu_{\mathrm{DST}}(y)\) against the empirical McGaugh--Lelli--Schombert (MLS) fit \(\nu_{\mathrm{MLS}}(y)=(1-\mathrm{e}^{-\sqrt{y}})^{-1}\)~\cite{mcgaugh2016}, the simple MOND interpolation \(\nu_{\mathrm{simp}}(y)=\frac{1}{2}(1+\sqrt{1+4/y})\), and the standard MOND interpolation \(\nu_{\mathrm{std}}(y)=\sqrt{\frac{1}{2}(1+\sqrt{1+4/y^{2}})}\)~\cite{milgrom1983}.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of the DST enhancement \(\nu_{\mathrm{DST}}(y)=x\coth x\) (\(x=y^{-1/2}\)) against empirical RAR and MOND interpolating functions across acceleration regimes \(y=g_{N}/a_{0}\).}
+\label{tab:rar-compare}
+\small
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+\(y=g_{N}/a_{0}\) & \(x=y^{-1/2}\) & \(\nu_{\mathrm{DST}}(y)\) & \(\nu_{\mathrm{MLS}}(y)\) & \(\nu_{\mathrm{simp}}(y)\) & \(\nu_{\mathrm{std}}(y)\) \\
+\midrule
+\(0.01\)  & \(10.00\) & \(10.0000\) & \(10.5083\) & \(10.5125\) & \(10.0250\) \\
+\(0.10\)  & \(3.16\)  & \(3.1736\)  & \(3.6886\)  & \(3.7016\)  & \(3.2423\)  \\
+\(0.50\)  & \(1.41\)  & \(1.5919\)  & \(1.9727\)  & \(2.0000\)  & \(1.6005\)  \\
+\(1.00\)  & \(1.00\)  & \(1.3130\)  & \(1.5820\)  & \(1.6180\)  & \(1.2720\)  \\
+\(2.00\)  & \(0.71\)  & \(1.1614\)  & \(1.3212\)  & \(1.3660\)  & \(1.0987\)  \\
+\(5.00\)  & \(0.45\)  & \(1.0658\)  & \(1.1197\)  & \(1.1708\)  & \(1.0191\)  \\
+\(10.00\) & \(0.32\)  & \(1.0331\)  & \(1.0442\)  & \(1.0916\)  & \(1.0049\)  \\
+\(100.00\)& \(0.10\)  & \(1.0033\)  & \(1.00005\) & \(1.0099\)  & \(1.00005\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two sharp observational diagnostics emerge immediately from Table~\ref{tab:rar-compare} and~\eqref{eq:accel-cap}:
+\begin{itemize}
+  \item \textbf{The transition knee (\(y\approx 0.5\text{--}2\)).} At \(y=1\), \(\nu_{\mathrm{DST}}(1)=\coth 1\approx 1.313\) sits strictly between standard MOND (\(1.272\)) and the empirical MLS fit (\(1.582\)), approaching the deep-MOND asymptote \(\sqrt{1/y}\) exponentially faster than MLS (\(x\coth x - x = O(x\,\mathrm{e}^{-2x})\)). Gas-dominated dwarf galaxies whose baryonic profiles are fixed directly by \(21\,\mathrm{cm}\) \(\mathrm{HI}\) observations therefore sharply test~\eqref{eq:coth1}~\cite{lelli2016}.
+  \item \textbf{High-acceleration plateau and Solar System / wide-binary boundary.} If~\eqref{eq:dst-accel-law} were applied literally to an isolated solar-mass point source (\(R_{\odot}=\sqrt{GM_{\odot}/a_{0}}\approx 7030\,\mathrm{AU}\)), equation~\eqref{eq:accel-cap} would predict an inward excess \(\Delta g\approx a_{0}/3\approx 4.0\times 10^{-11}\,\mathrm{m\,s^{-2}}\) across planetary orbits (at Saturn, \(r\approx 9.58\,\mathrm{AU}\), \(x\approx 1.36\times 10^{-3}\), \(\Delta g/g_{N}\approx 6.2\times 10^{-7}\)) and a \(60\%\) boost at \(10\,\mathrm{kAU}\) wide binaries (\(x\approx 1.42\)). Because planetary ephemerides constrain a constant radial anomaly at Saturn to \(\lesssim 10^{-11}\,\mathrm{m\,s^{-2}}\), this reveals a decisive physical boundary: \emph{compactification patches belong to the self-gravitating galactic mass scale \(R_{\mathrm{gal}}=\sqrt{GM_{\mathrm{gal}}/a_{0}}\sim 5\text{--}10\,\mathrm{kpc}\) (or experience external-field screening from the host galaxy's \(g_{\mathrm{MW}}\approx 1.8\,a_{0}\)) rather than resetting independently around embedded stars.} On the galactic patch scale, Saturn sits at \(x_{\mathrm{gal}}=r/R_{\mathrm{gal}}\sim 10^{-8}\), where \(x_{\mathrm{gal}}\coth x_{\mathrm{gal}}-1\sim 10^{-16}\) is completely invisible to planetary ranging. Determining the exact nonlinear multi-patch / external-field law from a field action remains an explicit open boundary (Section~\ref{sec:ledger}).
+\end{itemize}
+
+% ============================================================================
+\section{Apparent Dark-Halo Density and Planar Rayleigh Stability}
+\label{sec:rayleigh}
+% ============================================================================
+
+Before invoking three-dimensional \(S^{3}\) log-chart effects to analyze counter-rotation, we must ask a prior question: \emph{could the radial \(x\coth x\) potential itself harbor an axisymmetric instability that destabilizes circular disk orbits?} We now prove that the answer is strictly \textbf{no}.
+
+\subsection{Positivity of the Apparent (Phantom) Dark-Halo Density}
+
+A Newtonian observer interpreting~\eqref{eq:dual-image-sum} outside a baryonic mass \(M\) infers a phantom dark-matter enclosed mass
+\begin{equation}
+\label{eq:phantom-mass}
+M_{\mathrm{ph}}(r)=\frac{r^{2}}{G}\bigl(g(r)-g_{N}(r)\bigr)=M\bigl(x\coth x-1\bigr),
+\qquad x=\frac{r}{R}.
+\end{equation}
+Differentiating with respect to \(x>0\) gives the exact identity
+\begin{equation}
+\label{eq:phantom-deriv}
+\frac{d}{dx}\bigl(x\coth x-1\bigr)=\coth x-\frac{x}{\sinh^{2}x}=\frac{\sinh(2x)-2x}{2\sinh^{2}x}>0
+\qquad (\forall x>0),
+\end{equation}
+since \(\sinh u>u\) for every \(u>0\). Consequently, the inferred spherical phantom density
+\begin{equation}
+\label{eq:phantom-rho}
+\rho_{\mathrm{ph}}(r)=\frac{1}{4\pi r^{2}}\frac{dM_{\mathrm{ph}}}{dr}
+=\frac{M}{4\pi R^{3}}\,\frac{\sinh(2x)-2x}{2x^{2}\sinh^{2}x}>0
+\end{equation}
+is \emph{strictly positive everywhere}. It interpolates smoothly from a mild inner cusp \(\rho_{\mathrm{ph}}(r)\sim \frac{a_{0}}{6\pi G r}\) for \(x\ll 1\) to an exact pseudo-isothermal halo \(\rho_{\mathrm{ph}}(r)\sim \frac{v_{\infty}^{2}}{4\pi G r^{2}}\) for \(x\gg 1\), mimicking a non-negative cold-dark-matter halo at all radii without containing any dark particles.
+
+\subsection{Exact Epicyclic Frequency and Planar Rayleigh Stability Theorem}
+
+Consider circular orbits of angular speed \(\Omega_{\mathrm{circ}}(r)=v(r)/r\) in the exterior DST rotation curve~\eqref{eq:btfr}, \(v^{2}(r)=v_{\infty}^{2}\coth x\) (\(x=r/R\)). The squared specific angular momentum is
+\begin{equation}
+\label{eq:Lz-sq}
+L_{z}^{2}(r)=r^{2}v^{2}(r)=R^{2}v_{\infty}^{2}\,x^{2}\coth x.
+\end{equation}
+Its radial derivative is exact:
+\begin{equation}
+\label{eq:dLz-dr}
+\frac{d(L_{z}^{2})}{dr}=R v_{\infty}^{2}\,\frac{d}{dx}\bigl(x^{2}\coth x\bigr)
+=R v_{\infty}^{2}\,\frac{x\bigl(\sinh(2x)-x\bigr)}{\sinh^{2}x}>0
+\qquad (\forall x>0),
+\end{equation}
+because \(\sinh(2x)>2x>x\) for all \(x>0\). The squared radial epicyclic frequency \(\kappa_{\mathrm{ep}}^{2}(r)=r^{-3}\,d(L_{z}^{2})/dr\) therefore obeys the exact closed-form ratio
+\begin{equation}
+\label{eq:epicyclic-ratio}
+\frac{\kappa_{\mathrm{ep}}^{2}(r)}{\Omega_{\mathrm{circ}}^{2}(r)}
+=\frac{\frac{d}{dx}(x^{2}\coth x)}{x\coth x}
+=2-\frac{2x}{\sinh(2x)}
+\in (1,\; 2)
+\qquad (\forall x>0).
+\end{equation}
+As \(x\to 0^{+}\), \(2x/\sinh(2x)\to 1\) and~\eqref{eq:epicyclic-ratio} recovers exact Keplerian epicycles (\(\kappa_{\mathrm{ep}}=\Omega_{\mathrm{circ}}\)); as \(x\to\infty\), \(2x/\sinh(2x)\to 0\) and~\eqref{eq:epicyclic-ratio} approaches the exact flat-curve limit (\(\kappa_{\mathrm{ep}}=\sqrt{2}\,\Omega_{\mathrm{circ}}\)). At \(x=1\) (\(g_{N}=a_{0}\)), \(\kappa_{\mathrm{ep}}/\Omega_{\mathrm{circ}}\approx 1.204\); at \(x=2\), \(\kappa_{\mathrm{ep}}/\Omega_{\mathrm{circ}}\approx 1.361\); at \(x=3\), \(\kappa_{\mathrm{ep}}/\Omega_{\mathrm{circ}}\approx 1.404\).
+
+Two immediate dynamical theorems follow from~\eqref{eq:dst-accel-law} and~\eqref{eq:epicyclic-ratio}:
+\begin{enumerate}
+  \item \textbf{Strict planar Rayleigh stability.} Because \(\kappa_{\mathrm{ep}}^{2}(r)>\Omega_{\mathrm{circ}}^{2}(r)>0\) everywhere, circular orbits in the DST \(x\coth x\) potential are \emph{more} stable against radial perturbations than Keplerian orbits. The radial \(x\coth x\) force law alone cannot trigger an axisymmetric instability or flip the rotation sense of a planar disk.
+  \item \textbf{Exact velocity-sign symmetry.} Equation~\eqref{eq:dst-accel-law} fixes \(v^{2}(r)\) and is strictly invariant under \(v\mapsto -v\). Thus prograde (\(+v(r)\)) and retrograde (\(-v(r)\)) circular gas or stellar streams at the same radius obey the exact same circular speed curve.
+\end{enumerate}
+
+Any spontaneous mechanism for galactic rotational reversal in DST must therefore come from \emph{three-dimensional non-axisymmetric kinematics} of the dual three-sphere---precisely the domain of the \(S^{3}\) azimuthal equidistant log chart.
+
+% ============================================================================
+\section{The \texorpdfstring{\(S^{3}\)}{S³} Azimuthal Equidistant Log Chart and Non-Axisymmetric Torques}
+\label{sec:log-chart}
+% ============================================================================
+
+We now integrate the geometric framework of the \(S^{3}\) azimuthal equidistant log chart~\cite{dst-main} and establish its radial scaling and multi-zone torque statistics at galactic scales.
+
+\subsection{Relative Rotors, Left-Translation Chart Rotation, and the Chord Moment}
+
+On the compact dual three-sphere of unit quaternions \(S^{3}\cong\mathrm{SU}(2)\), the relative position of two massive particles \(a,b\in S^{3}\) is the unit-quaternion rotor
+\begin{equation}
+\label{eq:rel-rotor}
+\rho(a,b)=a^{-1}b=a^{*}b.
+\end{equation}
+For every global left translation \(g\in S^{3}\) (\(\|g\|^{2}=1\)), every relative rotor is strictly invariant:
+\begin{equation}
+\label{eq:left-inv}
+\rho(ga,gb)=(ga)^{*}(gb)=a^{*}g^{*}gb=\rho(a,b).
+\end{equation}
+Laboratory observers, however, read positions on the flat tangent Euclidean chart \(\mathbb{R}^{3}\) via the azimuthal equidistant logarithm,
+\begin{equation}
+\label{eq:s3-log}
+\log(\cos\chi+\hat{\mathbf{n}}\sin\chi)=\chi\,\hat{\mathbf{n}}\in\mathbb{R}^{3},
+\qquad 0<\chi<\pi,
+\qquad \|\hat{\mathbf{n}}\|=1,
+\end{equation}
+where \(\chi=r/R\) is the dimensionless geodesic radius on the galactic compactification patch~\eqref{eq:R-def}. The chart~\eqref{eq:s3-log} is faithful at the origin (\(\chi=0\)), singular at the antipode (\(\chi=\pi\)), and equivariant under pole-fixing rotations and reflections through planes through the origin.
+
+Although left multiplication by \(g(t)=\cos t+I\sin t\) leaves every relative rotor~\eqref{eq:rel-rotor} unchanged, it acts non-trivially on the chart~\eqref{eq:s3-log}. Evaluating the chart curve \(\mathbf{x}(t)=\log\bigl((\cos t+I\sin t)(\cos\chi+J\sin\chi)\bigr)\) at \(t=0\) (where \(\mathbf{x}(0)=(0,\chi,0)\)) yields the exact chart velocity
+\begin{equation}
+\label{eq:chart-velocity}
+\dot{\mathbf{x}}(0)=\bigl(\chi\cot\chi,\;0,\;\chi\bigr)
+=\chi\cot\chi\,\mathbf{e}_{1}+\mathbf{e}_{1}\times(0,\chi,0).
+\end{equation}
+The second summand is a rigid-body cross product about the generator \(\mathbf{e}_{1}\). At the equator \(\chi=\pi/2\), \(\cot(\pi/2)=0\) and \(\dot{\mathbf{x}}(0)=(0,0,\pi/2)\) is \emph{purely} a rigid rotation. By contrast, the logarithm of the relative rotor from the point to its left translate equals \(t(\cos 2\chi,\,0,\,\sin 2\chi)\) for \(0<t<\pi\), which never equals \(\dot{\mathbf{x}}(0)\) on \((0,\pi)\) (at \(\chi=\pi/2\) its unit direction is \((-1,0,0)\)). A common left translation, invisible to all relative rotors, therefore manifests on the flat tangent chart as a genuine rotational velocity field.
+
+Pushing the initial velocity of the connecting great circle between two bodies at equal chart distance \(\chi\in(0,\pi)\) and oriented separation angle \(\alpha\) onto the chart yields the exact great-circle \emph{chord moment}~\cite{dst-main}:
+\begin{equation}
+\label{eq:chord-moment}
+M(\chi,\alpha)=(1-\cos\alpha)\,\chi\,(\chi-\sin\chi\cos\chi)\sin\alpha.
+\end{equation}
+Three baseline symmetries hold identically:
+\begin{enumerate}
+  \item \(M(\chi,0)=M(\chi,\pi)=0\) (pairs on a common ray through the origin exert zero chart moment) and \(M(0,\alpha)=0\) (sources at the origin lie along straight rays of the chart).
+  \item \(M(\chi,\alpha)>0\) throughout \((0,\pi)\times(0,\pi)\) (because \(2\chi>\sin(2\chi)\)).
+  \item \(M(\chi,-\alpha)=-M(\chi,\alpha)\) (oddness in \(\alpha\)): every mirror-symmetric pair cancels identically, \(M(\chi,\alpha)+M(\chi,-\alpha)=0\).
+\end{enumerate}
+Consequently, an isolated cloud initially at rest with broken mirror symmetry (one partner displaced off a ray without its mirror counterpart) acquires nonzero chart angular momentum directly from the spherical geometry read through the logarithm, without any external couple.
+
+\subsection{Quartic Inner Suppression, Strict Monotonicity, and the \texorpdfstring{\(120^{\circ}\)}{120°} Peak}
+
+To apply~\eqref{eq:chord-moment} to radially stratified disk galaxies, we separate its radial factor \(h(\chi)\equiv\chi(\chi-\sin\chi\cos\chi)\) and angular factor \(g(\alpha)\equiv(1-\cos\alpha)\sin\alpha\), and prove two exact global bounds (verified in Lean~4):
+
+\begin{itemize}
+  \item \textbf{Quartic inner suppression and strict radial growth.} Define \(\delta(\chi)=\frac{2}{3}\chi^{3}-(\chi-\sin\chi\cos\chi)\). Then \(\delta(0)=0\) and \(\delta'(\chi)=2(\chi^{2}-\sin^{2}\chi)>0\) for all \(\chi>0\), establishing the global bound
+  \begin{equation}
+  \label{eq:quartic-bound}
+  0<\chi-\sin\chi\cos\chi<\frac{2}{3}\chi^{3},
+  \qquad
+  0<h(\chi)=\chi(\chi-\sin\chi\cos\chi)<\frac{2}{3}\chi^{4}
+  \qquad (\forall\chi>0),
+  \end{equation}
+  with asymptotic equivalence \(h(\chi)=\frac{2}{3}\chi^{4}-\frac{4}{15}\chi^{6}+O(\chi^{8})\) as \(\chi\to 0^{+}\). Furthermore, its exact derivative
+  \begin{equation}
+  \label{eq:h-mono}
+  h'(\chi)=2\chi\sin^{2}\chi+(\chi-\sin\chi\cos\chi)>0
+  \qquad (\forall\chi>0)
+  \end{equation}
+  shows that \(h(\chi)\) grows strictly monotonically throughout the chart.
+
+  \item \textbf{Exact \(120^{\circ}\) angular peak.} Writing \(c=\cos\alpha\in[-1,1]\), we have the exact algebraic identity
+  \begin{equation}
+  \label{eq:angle-peak}
+  \frac{27}{16}-\bigl((1-\cos\alpha)\sin\alpha\bigr)^{2}
+  =\frac{(2c+1)^{2}\bigl((2c-3)^{2}+2\bigr)}{16}\ge 0,
+  \end{equation}
+  with equality if and only if \(c=-1/2\), i.e., \(\alpha=2\pi/3=120^{\circ}\) (where \(g(2\pi/3)=3\sqrt{3}/4\approx 1.2990\)). Thus non-axisymmetric \(m=1\) or \(m=3\) asymmetries separated by \(\sim 120^{\circ}\) maximize the \(S^{3}\) chart torque.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Radial growth of the \(S^{3}\) chord-moment factor \(h(\chi)=\chi(\chi-\sin\chi\cos\chi)\) across galactic compactification radii \(\chi=r/R\).}
+\label{tab:chord-scaling}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Galactic zone & \(\chi=r/R\) & \(h(\chi)\) & \(\frac{2}{3}\chi^{4}\) & \(h(\chi)/h(0.1)\) & Physical regime \\
+\midrule
+Inner core          & \(0.10\)   & \(6.65\times 10^{-5}\) & \(6.67\times 10^{-5}\) & \(1\)       & Deep Newtonian (\(g_{N}=100\,a_{0}\)) \\
+Inner disk          & \(0.20\)   & \(1.06\times 10^{-3}\) & \(1.07\times 10^{-3}\) & \(16\)      & Newtonian (\(g_{N}=25\,a_{0}\)) \\
+NGC~4826 shear zone & \(0.45\)   & \(2.63\times 10^{-2}\) & \(2.73\times 10^{-2}\) & \(395\)     & Baryon-dominated (\(g_{N}\approx 4.9\,a_{0}\)) \\
+Transition knee     & \(1.00\)   & \(0.545\)              & \(0.667\)              & \(8.2\times 10^{3}\) & \(g_{N}=a_{0}\) (\(\coth 1\approx 1.313\)) \\
+\(S^{3}\) equator   & \(\pi/2\)  & \(2.467\)              & \(4.059\)              & \(3.7\times 10^{4}\) & Pure cross-product chart rotation \\
+Outer \(\mathrm{HI}\) envelope & \(2.00\) & \(4.757\)       & \(10.67\)              & \(7.2\times 10^{4}\) & Flat BTFR regime (\(g_{N}=0.25\,a_{0}\)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:chord-scaling} reveals a striking galactic hierarchy: because \(h(\chi)\) grows as \(\frac{2}{3}\chi^{4}\) for \(\chi\ll 1\) and rises monotonically to \(2.467\) at the equator \(\chi=\pi/2\), the chart chord moment per unit mass is suppressed by nearly four orders of magnitude in the inner core (\(\chi\approx 0.1\)) relative to the outer \(\mathrm{HI}\) disk (\(\chi\approx 1.0\text{--}1.6\)). The \(S^{3}\) log-chart torque is therefore naturally an \emph{outer-galaxy} effect operating preferentially at \(r\gtrsim R\) (\(g_{N}\lesssim a_{0}\)).
+
+\subsection{The Two-Zone Mirror Ensemble Theorem}
+
+For a single cloud of \(n\) mirror-broken partners with moment amplitudes \(m_{j}\) and independent signs \(\sigma_{j}\in\{+1,-1\}\), the uniform average over the \(2^{n}\) sign assignments satisfies
+\begin{equation}
+\label{eq:single-mirror}
+\mathbb{E}\!\left[\sum_{j=1}^{n}\sigma_{j}m_{j}\right]=0,
+\qquad
+\mathbb{E}\!\left[\left(\sum_{j=1}^{n}\sigma_{j}m_{j}\right)^{2}\right]=\sum_{j=1}^{n}m_{j}^{2}>0.
+\end{equation}
+Now partition a collapsing proto-galactic cloud into two radially nested zones---an inner zone (\(I\), \(\chi_{\mathrm{in}}<1\)) and an outer zone (\(O\), \(\chi_{\mathrm{out}}\gtrsim 1\))---with nonzero net moment magnitudes \(m_{I}>0\) and \(m_{O}>0\) and independent mirror-breaking signs \((\sigma_{I},\sigma_{O})\in\{+1,-1\}^{2}\). Averaging uniformly over the four sign assignments gives (verified in Lean~4):
+\begin{equation}
+\label{eq:two-zone}
+\mathbb{E}[\sigma_{I}m_{I}+\sigma_{O}m_{O}]=0,
+\qquad
+\mathbb{E}\bigl[(\sigma_{I}m_{I}+\sigma_{O}m_{O})^{2}\bigr]=m_{I}^{2}+m_{O}^{2}>0,
+\qquad
+\mathbb{E}[(\sigma_{I}m_{I})(\sigma_{O}m_{O})]=0,
+\end{equation}
+and strictly \textbf{two of the four assignments (\(50\%\))} satisfy \((\sigma_{I}m_{I})(\sigma_{O}m_{O})<0\). In contrast to Newtonian gravity---where pairwise internal forces satisfy Newton's third law with identically zero net torque on an isolated system, forcing \(\mathbf{L}_{\mathrm{in}}=-\mathbf{L}_{\mathrm{out}}\) of equal magnitude if starting from rest---the \(S^{3}\) log-chart chord moment does not vanish upon summing over a non-mirror-symmetric cloud. Consequently, an isolated collapsing cloud with independent inner and outer azimuthal asymmetries naturally acquires net inner and outer chart torques that need neither balance in magnitude nor share the same sign.
+
+% ============================================================================
+\section{Deepened Theory of Triaxial Rotational Instability and Reversal}
+\label{sec:instability}
+% ============================================================================
+
+We now examine the second mechanism emphasized in the \(S^{3}\) log-chart analysis: the torque-free intermediate-axis (Dzhanibekov) instability of a triaxial body~\cite{ashbaugh1991,dst-main}. Deepening this analysis for disk galaxies exposes both an astrophysically viable timescale and two \emph{exact geometric obstructions} that any spontaneous counter-rotation hypothesis must confront.
+
+\subsection{Triaxial Inertia Hierarchy and the Oblate Disk Stability Obstruction}
+
+Place six unit masses at the coordinate intercepts \((\pm a,0,0)\), \((0,\pm b,0)\), \((0,0,\pm c)\) inside the log chart. In each coordinate plane, the four right-angle chord moments---two of each sign---cancel identically, so the balanced six-intercept configuration is strictly torque-free. Its products of inertia vanish, and its Euclidean principal moments are
+\begin{equation}
+\label{eq:intercept-I}
+I_{x}=2(b^{2}+c^{2}),
+\qquad
+I_{y}=2(a^{2}+c^{2}),
+\qquad
+I_{z}=2(a^{2}+b^{2}).
+\end{equation}
+For \(a,b,c>0\), two principal moments coincide if and only if the two corresponding intercept lengths coincide (a closed, measure-zero degeneracy condition). Specifically:
+\begin{itemize}
+  \item If \(0<a<b<c\) (prolate along \(z\)), then \(I_{z}<I_{y}<I_{x}\).
+  \item If \(0<c<b\le a\) (a flattened or oblate galactic disk lying in the \(xy\)-plane with semi-axes \(a\ge b\) and thickness \(c\)), then
+  \begin{equation}
+  \label{eq:oblate-order}
+  I_{x}\le I_{y}<I_{z},
+  \end{equation}
+  with \(I_{x}=I_{y}\) if and only if the disk is axisymmetric (\(a=b\)).
+\end{itemize}
+
+When the chart torque vanishes and a single rigid rotation carries the triaxial shape with principal moments \(0<I_{1}<I_{2}<I_{3}\), the body-frame angular velocity obeys Euler's equations:
+\begin{equation}
+\label{eq:euler}
+I_{1}\dot{\omega}_{1}=(I_{2}-I_{3})\omega_{2}\omega_{3},
+\qquad
+I_{2}\dot{\omega}_{2}=(I_{3}-I_{1})\omega_{3}\omega_{1},
+\qquad
+I_{3}\dot{\omega}_{3}=(I_{1}-I_{2})\omega_{1}\omega_{2}.
+\end{equation}
+Linearizing about a steady spin \(\Omega\neq 0\) along each principal axis yields squared transverse growth rates
+\begin{equation}
+\label{eq:euler-eigs}
+\lambda_{1}^{2}=-\frac{(I_{3}-I_{1})(I_{2}-I_{1})}{I_{2}I_{3}}\Omega^{2}<0,
+\quad
+\lambda_{2}^{2}=+\frac{(I_{3}-I_{2})(I_{2}-I_{1})}{I_{1}I_{3}}\Omega^{2}>0,
+\quad
+\lambda_{3}^{2}=\frac{(I_{2}-I_{3})(I_{3}-I_{1})}{I_{1}I_{2}}\Omega^{2}<0.
+\end{equation}
+
+This yields the \textbf{Oblate Disk Stability Obstruction}: for any flattened galactic disk (\(0<c<b\le a\)), the disk normal \(z\) carries the \emph{maximum} moment of inertia \(I_{3}=I_{z}\), whose linear eigenvalue squared \(\lambda_{3}^{2}\) is strictly negative. Furthermore, for an axisymmetric disk (\(a=b\)), \(I_{1}=I_{2}\) and even the intermediate rate \(\lambda_{2}^{2}\) vanishes identically. Therefore, \emph{a settled flat disk rotating about its normal axis is strictly linearly stable under Euler's equations}. The intermediate-axis instability acts \emph{only} on a genuinely triaxial component (\(I_{1}<I_{2}<I_{3}\)) whose spin vector is aligned near its intermediate principal axis \(I_{2}\)---such as a tumbling triaxial proto-cloud, barred bulge, or warped outer gas envelope tumbling end-over-end in the plane.
+
+\subsection{Exact Dzhanibekov Separatrix, Waiting-Time Dominance, and Galactic Timescales}
+
+For a triaxial component (\(0<I_{1}<I_{2}<I_{3}\)) spinning near \(I_{2}\) with amplitude \(B>0\), setting
+\begin{equation}
+\label{eq:sep-params}
+k=B\sqrt{\frac{(I_{2}-I_{1})(I_{3}-I_{2})}{I_{1}I_{3}}},
+\qquad
+A=B\sqrt{\frac{I_{2}(I_{3}-I_{2})}{I_{1}(I_{3}-I_{1})}},
+\qquad
+C=B\sqrt{\frac{I_{2}(I_{2}-I_{1})}{I_{3}(I_{3}-I_{1})}},
+\end{equation}
+produces the exact separatrix orbit solving~\eqref{eq:euler} for all \(t\in\mathbb{R}\)~\cite{ashbaugh1991,dst-main}:
+\begin{equation}
+\label{eq:separatrix}
+\omega_{1}(t)=A\operatorname{sech}(kt),
+\qquad
+\omega_{2}(t)=B\tanh(kt),
+\qquad
+\omega_{3}(t)=C\operatorname{sech}(kt),
+\end{equation}
+which conserves exact kinetic energy \(E=\tfrac{1}{2}I_{2}B^{2}\) and squared angular momentum \(L^{2}=I_{2}^{2}B^{2}=2EI_{2}\), vanishes at \(t=0\), and crosses cleanly from \(\omega_{2}\to -B\) (\(t\to -\infty\)) to \(\omega_{2}\to +B\) (\(t\to +\infty\)).
+
+Because \(\tanh((\log 3)/2)=1/2\), the transit between the two half-amplitude states \(\omega_{2}=\pm B/2\) occupies the fixed crossing time
+\begin{equation}
+\label{eq:t-cross}
+t_{\mathrm{cross}}=\frac{\log 3}{k},
+\end{equation}
+whereas a small transverse residual of relative amplitude \(\varepsilon=\sqrt{(I_{1}\omega_{1}^{2}+I_{3}\omega_{3}^{2})/(I_{2}B^{2})}\in(0,1/2)\) growing at the linear rate \(k\) requires the waiting time
+\begin{equation}
+\label{eq:t-wait}
+t_{\mathrm{wait}}(\varepsilon)=\frac{1}{k}\log\!\left(\frac{1}{2\varepsilon}\right).
+\end{equation}
+Whenever \(0<\varepsilon<1/6\), we have \(\log(1/(2\varepsilon))>\log 3\) and strictly \(t_{\mathrm{wait}}(\varepsilon)>t_{\mathrm{cross}}\), with \(t_{\mathrm{wait}}(\varepsilon)\to\infty\) as \(\varepsilon\to 0^{+}\) while \(t_{\mathrm{cross}}\) stays fixed. Under the canonical weight \(e^{-\beta E}\) (the product of three centered Gaussians of variances \(1/(\beta I_{i})\)), the critical-surface gap
+\begin{equation}
+\label{eq:gap}
+L^{2}-2EI_{2}=I_{1}(I_{1}-I_{2})\omega_{1}^{2}+I_{3}(I_{3}-I_{2})\omega_{3}^{2}
+\end{equation}
+is independent of \(\omega_{2}\), takes negative values on \((1,0,0)\) and positive values on \((0,0,1)\), has canonical mean \((I_{1}+I_{3}-2I_{2})/\beta\) (which takes both signs across triaxial intercept geometries, e.g., negative for \((a,b,c)=(1,2,3)\) and positive for \((1,2,5/2)\)), and assigns strictly positive measure to the open lingering band \(\varepsilon\in(0,1/6)\).
+
+Evaluating~\eqref{eq:t-cross}--\eqref{eq:t-wait} at galactic orbital frequencies \(B=\Omega_{\mathrm{circ}}=v/r\) shows that the instability operates on \emph{astrophysically fast} timescales. For mild triaxiality \(I_{1}:I_{2}:I_{3}=1:1.3:1.8\) (giving \(k/B=\sqrt{0.3\times 0.5/1.8}\approx 0.289\)) and a flat rotation speed \(v\approx 155\text{--}160\,\mathrm{km\,s^{-1}}\):
+\begin{itemize}
+  \item at \(r=1.5\,\mathrm{kpc}\) (\(T_{\mathrm{orb}}\approx 58\,\mathrm{Myr}\)): \(t_{\mathrm{cross}}\approx 35\,\mathrm{Myr}\), \(t_{\mathrm{wait}}(\varepsilon=0.05)\approx 73\,\mathrm{Myr}\), \(t_{\mathrm{wait}}(\varepsilon=0.005)\approx 146\,\mathrm{Myr}\);
+  \item at \(r=5.0\,\mathrm{kpc}\) (\(T_{\mathrm{orb}}\approx 198\,\mathrm{Myr}\)): \(t_{\mathrm{cross}}\approx 120\,\mathrm{Myr}\), \(t_{\mathrm{wait}}(\varepsilon=0.05)\approx 252\,\mathrm{Myr}\), \(t_{\mathrm{wait}}(\varepsilon=0.005)\approx 503\,\mathrm{Myr}\);
+  \item at \(r=10.0\,\mathrm{kpc}\) (\(T_{\mathrm{orb}}\approx 396\,\mathrm{Myr}\)): \(t_{\mathrm{cross}}\approx 240\,\mathrm{Myr}\), \(t_{\mathrm{wait}}(\varepsilon=0.05)\approx 503\,\mathrm{Myr}\), \(t_{\mathrm{wait}}(\varepsilon=0.005)\approx 1.0\,\mathrm{Gyr}\).
+\end{itemize}
+Every lingering and crossing timescale lies comfortably within a Hubble time (\(13.8\,\mathrm{Gyr}\)): a triaxial outer structure can linger quiescently for \(\sim 0.5\text{--}1\,\mathrm{Gyr}\) and then flip abruptly within \(\sim 0.1\text{--}0.25\,\mathrm{Gyr}\).
+
+\subsection{The Hemisphere Lock Theorem: Body-Frame Flip vs.\ Inertial Counter-Rotation}
+
+Despite these attractive timescales, there is a second, even deeper geometric distinction that is frequently conflated in informal discussions of the Dzhanibekov effect.
+
+\paragraph{Theorem (Hemisphere Lock of Torque-Free Motion).}
+\emph{Along every torque-free rigid-body trajectory with \(I_{1},I_{2},I_{3}>0\) and \(\boldsymbol{\omega}\neq\mathbf{0}\)---and in particular along the exact Dzhanibekov separatrix~\eqref{eq:separatrix}---the inertial angular momentum \(\mathbf{L}_{\mathrm{lab}}\) is strictly constant and its inner product with the instantaneous angular velocity satisfies}
+\begin{equation}
+\label{eq:hemisphere-lock}
+\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}(t)
+=I_{1}\omega_{1}(t)^{2}+I_{2}\omega_{2}(t)^{2}+I_{3}\omega_{3}(t)^{2}
+=2E=I_{2}B^{2}>0
+\qquad (\forall t\in\mathbb{R}).
+\end{equation}
+
+The physical meaning of~\eqref{eq:hemisphere-lock} (verified in Lean~4 as \texttt{separatrix\_hemisphere\_lock}) is decisive. During a torque-free Dzhanibekov flip, the body-frame component \(\omega_{2}=\boldsymbol{\omega}\cdot\mathbf{e}_{2}\) reverses sign from \(-B\) to \(+B\) because the body \emph{flips upside-down by \(180^{\circ}\)} relative to the fixed vector \(\mathbf{L}_{\mathrm{lab}}\). The inertial angular momentum \(\mathbf{L}_{\mathrm{lab}}\) never changes direction, and \(\boldsymbol{\omega}_{\mathrm{lab}}(t)\) remains locked strictly inside the northern hemisphere \(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}>0\), never crossing the equatorial plane \(\mathbf{L}_{\mathrm{lab}}^{\perp}\).
+
+\textbf{Therefore, a torque-free intermediate-axis flip of a single rigid body cannot by itself produce inertial counter-rotation (\(\mathbf{L}_{\mathrm{out}}\cdot\mathbf{L}_{\mathrm{in}}<0\)).}
+
+\subsection{The Viable Spontaneous DST Pathway: Chart Torque Plus Retrograde Settling}
+
+How, then, \emph{can} DST produce genuine inertial inner--outer counter-rotation without a galaxy merger? Combining Sections~\ref{sec:log-chart} and~\ref{sec:instability} yields a clean, mathematically consistent two-stage mechanism:
+\begin{enumerate}
+  \item \textbf{Stage 1: Differential \(S^{3}\) log-chart torque in the outer zone (\(\chi\gtrsim 1\)).} Because the \(S^{3}\) chord moment~\eqref{eq:chord-moment} violates flat-chart angular-momentum conservation whenever mirror symmetry is broken, and scales as \(\chi^{4}\) in the interior before rising by \(10^{3}\text{--}10^{4}\times\) at \(\chi\sim 1\text{--}\pi/2\) (Table~\ref{tab:chord-scaling}), an isolated proto-galactic cloud whose inner core (\(\chi\ll 1\)) and outer clumpy envelope (\(\chi\gtrsim 1\)) carry independent azimuthal asymmetries receives opposite-sign net chart torques in \(50\%\) of sign assignments~\eqref{eq:two-zone}. Alternatively, a triaxial outer gas envelope tumbling near \(I_{2}\) while subject to a weak non-axisymmetric chart torque \(\boldsymbol{\tau}_{\mathrm{chart}}\) has its inertial spin vector \(\mathbf{L}_{\mathrm{out}}\) pushed across the polar plane \(\theta=\pi/2\) relative to the inner disk axis \(\mathbf{L}_{\mathrm{in}}\).
+  \item \textbf{Stage 2: Dissipative quadrupole settling into the retrograde basin (\(\theta=\pi\)).} Once an outer gas ring sits at inclination \(\theta\) relative to an already-flattened axisymmetric inner stellar disk, differential precession and gas-on-gas dissipation relax its orientation in the quadrupole settling potential~\cite{tohline1982}
+  \begin{equation}
+  \label{eq:settling-pot}
+  U_{\mathrm{quad}}(\theta)=-U_{0}\cos^{2}\theta
+  \qquad (U_{0}>0).
+  \end{equation}
+  As formally verified in Lean~4 (\texttt{retrograde\_symmetry\_and\_settling\_basins}), \(U_{\mathrm{quad}}(\theta)\) has two symmetric global minima at \(\theta=0\) (coplanar prograde) and \(\theta=\pi\) (coplanar retrograde), separated by an unstable polar ridge at \(\theta=\pi/2\). Any outer gas whose angular momentum enters the retrograde hemisphere \(\theta>\pi/2\) via Stage~1 settles dissipatively into a flat, thin, \emph{exact coplanar counter-rotating disk} orbiting at the exact same DST speed \(|v(r)|=\sqrt{v_{\mathrm{bar}}^{2}\,x\coth x}\) as prograde gas.
+\end{enumerate}
+
+This establishes a genuine, merger-free spontaneous counter-rotation channel inside DST---and sets the stage for testing whether the Black Eye Galaxy (NGC~4826) actually exemplifies it.
+
+% ============================================================================
+\section{Quantitative Test on the Black Eye Galaxy (NGC~4826 / M64)}
+\label{sec:ngc4826}
+% ============================================================================
+
+\subsection{Observational Profile of NGC~4826}
+
+NGC~4826 (M64) is a nearby early-type spiral (Sab) famous for its dark inner dust band and nested counter-rotating gaseous disks~\cite{braun1992,braun1994,rubin1994,rix1995,garciaburillo2003,walter2008,deblok2008,leroy2008,smercina2023}. Modern tip-of-the-red-giant-branch (TRGB) measurements place it at \(D\approx 4.4\,\mathrm{Mpc}\) (whereas earlier THINGS modeling adopted \(D=7.5\,\mathrm{Mpc}\); we note distance scaling where relevant). Five observational facts define its kinematic state:
+\begin{enumerate}
+  \item \textbf{Inner co-rotating gas disk (\(r\lesssim 1.2\text{--}1.3\,\mathrm{kpc}\), \(\lesssim 50''\text{--}60''\)):} High-column-density atomic and molecular gas (\(M_{\mathrm{gas,in}}\sim 10^{8}\,M_{\odot}\)) rotating rapidly in the prograde sense, rising steeply in the inner \(100\,\mathrm{pc}\) and reaching \(v\approx 160\text{--}190\,\mathrm{km\,s^{-1}}\)~\cite{garciaburillo2003,braun1994}.
+  \item \textbf{Transition / shear zone (\(r\approx 1.3\text{--}2.0\,\mathrm{kpc}\), \(50''\text{--}80''\)):} Coincident with the prominent dark dust lane, where opposing gas streams collide, producing non-circular radial inflow, elevated velocity dispersion, and vigorous star formation~\cite{braun1994,rubin1994}.
+  \item \textbf{Outer counter-rotating \(\mathrm{HI}\) disk (\(r\approx 2\text{--}11\,\mathrm{kpc}\)):} Low-surface-density atomic hydrogen (\(M_{\mathrm{HI,out}}\sim 1\text{--}3\times 10^{8}\,M_{\odot}\) at \(4.4\,\mathrm{Mpc}\); up to \(\sim 10^{9}\,M_{\odot}\) at \(7.5\,\mathrm{Mpc}\)) orbiting in the \emph{exact opposite} sense at a nearly flat circular speed \(|v|\approx 155\text{--}165\,\mathrm{km\,s^{-1}}\)~\cite{braun1994,deblok2008}.
+  \item \textbf{Undisturbed prograde stellar disk (Rix et~al.~1995):} Optical absorption-line spectroscopy demonstrates that the old stellar disk rotates uniformly in the \emph{prograde} sense (matching the inner gas) all the way out across the counter-rotating outer gas disk, with an upper limit of \(<5\%\) retrograde stars~\cite{rix1995}.
+  \item \textbf{Resolved metal-poor stellar halo debris (Smercina et~al.~2023):} Deep Subaru Hyper Suprime-Cam imaging resolving individual halo stars discovered a sharp southeast radial stellar shell at \(r\approx 45\,\mathrm{kpc}\) (\(M_{\star}=(1.80\pm 0.54)\times 10^{8}\,M_{\odot}\), \([\mathrm{M}/\mathrm{H}]\approx -1.0\)) and a diffuse northern plume extending \(>100\,\mathrm{kpc}\) (\(M_{\star}=(1.42\pm 0.71)\times 10^{8}\,M_{\odot}\)), implying a total progenitor satellite stellar mass \(M_{\star,\mathrm{prog}}\approx 5\times 10^{8}\,M_{\odot}\)---closely matching a Small Magellanic Cloud (SMC)-mass gas-rich dwarf~\cite{smercina2023}.
+\end{enumerate}
+
+\subsection{Dark-Matter-Free DST Rotation Curve of NGC~4826}
+
+Before testing the origin of the reversal, we evaluate the DST rotation law~\eqref{eq:dst-accel-law} across NGC~4826 using \(a_{0}=1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\). At any observed radius \(r\) and circular speed \(|v_{\mathrm{obs}}|\), inverting \(g_{\mathrm{obs}}/a_{0}=v_{\mathrm{obs}}^{2}/(a_{0}r)=\coth(x)/x\) fixes the local compactification coordinate \(x\), Newtonian baryonic acceleration \(g_{N}=a_{0}/x^{2}\), enhancement factor \(x\coth x\), and required enclosed baryonic mass \(M_{\mathrm{enc}}=g_{N}r^{2}/G\). Table~\ref{tab:ngc4826-rc} displays the resulting profile.
+
+\begin{table}[ht]
+\centering
+\caption{Dark-matter-free DST kinematic profile of NGC~4826 across the inner shear zone and outer counter-rotating \(\mathrm{HI}\) disk (\(a_{0}=1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\)).}
+\label{tab:ngc4826-rc}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+\(r\) (kpc) & \(|v_{\mathrm{obs}}|\) (\(\mathrm{km\,s^{-1}}\)) & \(g_{\mathrm{obs}}/a_{0}\) & \(x=\sqrt{a_{0}/g_{N}}\) & \(g_{N}/a_{0}\) & \(x\coth x\) & \(M_{\mathrm{enc}}\) (\(10^{10}\,M_{\odot}\)) & Gas sense \\
+\midrule
+\(1.2\)  & \(165\) & \(6.13\) & \(0.415\) & \(5.80\) & \(1.057\) & \(0.72\) & Prograde (inner edge) \\
+\(1.5\)  & \(160\) & \(4.61\) & \(0.483\) & \(4.28\) & \(1.077\) & \(0.83\) & Reversal / shear zone \\
+\(2.0\)  & \(155\) & \(3.24\) & \(0.585\) & \(2.92\) & \(1.112\) & \(1.00\) & Retrograde onset \\
+\(5.0\)  & \(155\) & \(1.30\) & \(1.008\) & \(0.98\) & \(1.318\) & \(2.12\) & Retrograde (transition knee) \\
+\(10.0\) & \(155\) & \(0.65\) & \(1.657\) & \(0.36\) & \(1.782\) & \(3.13\) & Retrograde (outer \(\mathrm{HI}\)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ngc4826-rc} demonstrates a strong positive success for DST's radial law:
+\begin{itemize}
+  \item At the outer \(\mathrm{HI}\) edge (\(r=10\,\mathrm{kpc}\)), the flat speed \(|v|\approx 155\,\mathrm{km\,s^{-1}}\) is reproduced with \emph{zero dark matter} by a total baryonic mass \(M_{\mathrm{b}}\approx 3.1\times 10^{10}\,M_{\odot}\) (compactification radius \(R=\sqrt{GM_{\mathrm{b}}/a_{0}}\approx 6.0\,\mathrm{kpc}\)), directly consistent with Spitzer \(3.6\,\mu\mathrm{m}\) stellar-mass estimates \(\log(M_{\star}/M_{\odot})\approx 10.3\text{--}10.5\) (\(\sim 2\text{--}3.2\times 10^{10}\,M_{\odot}\))~\cite{leroy2008}.
+  \item At \(r=5.0\,\mathrm{kpc}\), NGC~4826 passes directly across the zero-parameter DST transition knee (\(x=1.008\), \(g_{N}\approx a_{0}\), enhancement \(1.318\approx\coth 1\)).
+  \item Because~\eqref{eq:dst-accel-law} fixes \(v^{2}(r)\), the \emph{exact same} baryon-only potential simultaneously supports the prograde inner disk, the prograde outer stellar disk, and the retrograde outer \(\mathrm{HI}\) disk.
+\end{itemize}
+
+\subsection{Five-Criterion Verification of the Spontaneous Counter-Rotation Hypothesis}
+
+We now subject the hypothesis that NGC~4826's inner--outer counter-rotation arose \emph{spontaneously} (without a galactic merger) to five independent theoretical and observational tests, summarized in Table~\ref{tab:five-tests}.
+
+\begin{table}[ht]
+\centering
+\caption{Five-criterion test of the spontaneous (merger-free) DST counter-rotation hypothesis for the Black Eye Galaxy (NGC~4826 / M64).}
+\label{tab:five-tests}
+\small
+\begin{tabular}{@{}L{0.23\textwidth}L{0.34\textwidth}L{0.14\textwidth}L{0.21\textwidth}@{}}
+\toprule
+\textbf{Diagnostic Test} & \textbf{DST Theoretical / Observational Finding} & \textbf{Verdict for NGC~4826} & \textbf{Decisive Mechanism} \\
+\midrule
+1. Planar \(x\coth x\) instability & \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\) everywhere & \textbf{Ruled out} & Strict planar Rayleigh stability \\
+2. Torque-free Dzhanibekov flip & Disk normal \(I_{3}\) is linearly stable (\(\lambda_{3}^{2}<0\)); \(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}=2E>0\) locks \(\mathbf{L}_{\mathrm{lab}}\) & \textbf{Ruled out alone} & Oblate stability \& Hemisphere Lock \\
+3. Differential \(S^{3}\) chart torque + settling & \(h(\chi)\) rises \(20\text{--}100\times\) from \(1.2\,\mathrm{kpc}\) (\(\chi\approx 0.4\)) to \(5\text{--}10\,\mathrm{kpc}\) (\(\chi\approx 1.0\text{--}1.66\)); \(50\%\) opposite-sign ensemble; \(\theta=\pi\) basin & \textbf{Structurally viable in general} & Mirror-broken outer \(S^{3}\) chord torque \\
+4. Stellar-disk selectivity (Rix et~al.~1995) & Old stars at \(2\text{--}6\,\mathrm{kpc}\) rotate prograde (\(<5\%\) retrograde) co-spatially with retrograde \(\mathrm{HI}\) & \textbf{Strongly constrained} & Equivalence principle excludes co-evolving flip; requires two-epoch gas infall \\
+5. Deep halo debris (Smercina et~al.~2023) & Metal-poor (\([\mathrm{M}/\mathrm{H}]\approx -1.0\)) SE shell at \(45\,\mathrm{kpc}\) and N plume \(>100\,\mathrm{kpc}\) (\(M_{\star,\mathrm{prog}}\approx 5\times 10^{8}\,M_{\odot}\)) & \textbf{Disfavors isolated origin} & Direct SMC-mass minor-merger tidal debris \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Examining Tests~3, 4, and~5 in detail yields a crystal-clear scientific verdict:
+\begin{itemize}
+  \item \textbf{Why Test~3 is genuinely promising in principle.} In NGC~4826, the shear zone sits at \(r_{\mathrm{rev}}\approx 1.5\,\mathrm{kpc}\) (\(x\approx 0.48\), \(h(\chi)\approx 0.03\)), while the counter-rotating \(\mathrm{HI}\) disk spans \(r\approx 5\text{--}10\,\mathrm{kpc}\) (\(x\approx 1.0\text{--}1.66\), \(h(\chi)\approx 0.55\text{--}2.9\)). Thus the \(S^{3}\) chord-moment strength per unit mass is \(20\text{--}100\times\) larger in the outer \(\mathrm{HI}\) zone than at the shear zone, and \(10^{3}\text{--}10^{4}\times\) larger than in the inner core. Moreover, once retrograde outer gas forms at \(r\gtrsim R\approx 6\,\mathrm{kpc}\), gas-on-gas dissipation with prograde gas naturally drives the counter-streaming shock front inward toward \(r_{\mathrm{rev}}\approx 1.5\,\mathrm{kpc}\).
+  \item \textbf{Why Test~4 severely restricts spontaneous scenarios.} In DST, gravitational acceleration and the \(S^{3}\) log-chart geometry couple universally to mass (the weak equivalence principle holds identically in both~\eqref{eq:dst-accel-law} and~\eqref{eq:chord-moment}). Co-spatial old stars and outer \(\mathrm{HI}\) gas at \(r\in[2,6]\,\mathrm{kpc}\) experience identical gravitational forces per unit mass. Consequently, a purely spontaneous gravitational flip of an already-formed co-evolving star--gas disk would reverse stars and gas together, contradicting Rix et~al.~\cite{rix1995}. The only spontaneous DST route consistent with Test~4 is a \emph{two-epoch decoupled-reservoir} history: the old stellar disk settled first into an axisymmetric, mirror-symmetric prograde disk (net chart torque zero, major axis \(I_{3}\) stable), while a later-infalling, clumpy, mirror-asymmetric outer primordial gas cloud at \(\chi\gtrsim 1\) acquired retrograde chart torque and settled into the \(\theta=\pi\) basin.
+  \item \textbf{Why Test~5 is empirically decisive for NGC~4826 itself.} A purely isolated two-epoch infall of native primordial gas does \emph{not} produce a coherent, metal-poor (\([\mathrm{M}/\mathrm{H}]\approx -1.0\)) radial stellar shell of mass \(1.8\times 10^{8}\,M_{\odot}\) at \(45\,\mathrm{kpc}\) paired with a \(>100\,\mathrm{kpc}\) stellar plume totaling \(\sim 5\times 10^{8}\,M_{\odot}\)~\cite{smercina2023}. Those resolved halo structures are classic phase-wrapped tidal caustics of a disrupted SMC-mass satellite.
+\end{itemize}
+
+\subsection{Honest Scientific Verdict on NGC~4826}
+
+Our verification therefore reaches a nuanced, empirically disciplined conclusion:
+\begin{enumerate}
+  \item \textbf{For the Black Eye Galaxy (NGC~4826) specifically}, the purely spontaneous (zero-merger) counter-rotation hypothesis is \textbf{disfavored by current observations}: while DST explains NGC~4826's flat rotation curve without dark matter (Table~\ref{tab:ngc4826-rc}), the combination of an undisturbed prograde stellar disk (Test~4) and resolved \(45\text{--}100\,\mathrm{kpc}\) metal-poor SMC-mass tidal shells (Test~5) establishes a recent retrograde minor merger as the primary trigger of NGC~4826's counter-rotating outer gas disk.
+  \item \textbf{Even within NGC~4826's merger history, DST makes a distinct dynamical prediction:} because DST contains no cold dark-matter halo, the SMC-mass satellite fell into NGC~4826 under baryon-only \(x\coth x\) gravity \emph{without dark-matter dynamical friction}. In dark-matter-free gravity, satellite orbital decay proceeds more slowly (relying solely on baryonic tidal coupling and gaseous drag), altering the number of pericenter passages and the shell-radius spacing compared with \(\Lambda\)CDM merger simulations. Testing whether the \(45\,\mathrm{kpc}\) shell and \(>100\,\mathrm{kpc}\) plume of M64 can be reproduced in a baryon-only \(x\coth x\) simulation is an immediate, falsifiable numerical target.
+  \item \textbf{For galactic dynamics more broadly}, the spontaneous \(S^{3}\) chart-torque plus retrograde settling mechanism of Sections~\ref{sec:log-chart}--\ref{sec:instability} remains mathematically sound and astrophysically viable---and makes sharp predictions for \emph{isolated} counter-rotating galaxies lacking tidal debris.
+\end{enumerate}
+
+% ============================================================================
+\section{Falsifiable Discriminants for True Spontaneous \texorpdfstring{\(S^{3}\)}{S³} Counter-Rotators}
+\label{sec:discriminants}
+% ============================================================================
+
+Because NGC~4826 proves to be contaminated by a recent SMC-mass minor merger, a fair test of the spontaneous \(S^{3}\) counter-rotation mechanism requires examining the wider census of counter-rotating disk galaxies---including isolated S0/Sa and spiral counter-rotators such as NGC~4550 (two co-spatial counter-rotating stellar disks of comparable mass~\cite{rubin1992}), NGC~7217 (isolated Sab with \(\sim 30\%\) retrograde stars and no clear companions~\cite{merrifield1994}), NGC~3593, and large integral-field spectroscopic samples (MaNGA, SAMI~\cite{corsini2014}).
+
+Our theoretical derivation yields four concrete observational discriminants separating \textbf{spontaneous \(S^{3}\) counter-rotation} from \textbf{retrograde minor-merger accretion}:
+
+\begin{description}
+  \item[(D1) Deep stellar-halo quiescence.] A retrograde minor merger capable of supplying \(\gtrsim 10^{8}\,M_{\odot}\) of counter-rotating gas leaves metal-poor stellar shells, streams, or plumes at \(30\text{--}100\,\mathrm{kpc}\) visible in deep imaging down to \(\mu_{V}\sim 30\,\mathrm{mag\,arcsec^{-2}}\) (as observed in NGC~4826~\cite{smercina2023}). A genuinely spontaneous \(S^{3}\) counter-rotator should display a smooth, undisturbed stellar halo with no coherent tidal shells or plumes.
+  \item[(D2) Chemical continuity across the reversal radius.] Accretion of a low-mass, gas-rich dwarf satellite (SMC-mass) produces a sharp downward step in gas-phase metallicity (\([\mathrm{M}/\mathrm{H}]\sim -0.8\) to \(-1.0\)) in the counter-rotating outer gas relative to the host's inner disk. Spontaneous \(S^{3}\) reversal of native circumgalactic or outer-disk gas predicts a smooth, continuous radial metallicity gradient with no foreign low-metallicity plateau.
+  \item[(D3) Acceleration-scale onset relative to \(R=\sqrt{GM_{\mathrm{b}}/a_{0}}\).] Because the \(S^{3}\) chord moment is suppressed as \(\chi^{4}=(r/R)^{4}\) inside \(R\) (Table~\ref{tab:chord-scaling}), spontaneous \(S^{3}\) counter-rotation must originate preferentially in the low-acceleration regime \(r\gtrsim R\) (\(g_{N}\lesssim a_{0}\)), shifting inward only through subsequent gas-on-gas dissipation. By contrast, retrograde satellite mergers can deposit counter-rotating material at arbitrary impact parameters, including deep inside the high-acceleration Newtonian core (\(g_{N}\gg a_{0}\)).
+  \item[(D4) Stellar participation and environmental isolation.] In a galaxy where stars and gas co-evolved from a single mirror-asymmetric outer reservoir at \(\chi\gtrsim 1\), spontaneous \(S^{3}\) torque naturally yields co-spatial \emph{stellar} counter-rotation (resembling isolated stellar counter-rotators like NGC~4550 or NGC~7217) rather than gas-only counter-rotation inside a pristine prograde stellar disk. Statistically, the fraction of isolated counter-rotators should remain nonzero even in the lowest-density void environments where retrograde merger rates are minimal.
+\end{description}
+
+Alongside these four counter-rotation tests, two radial-curve tests remain directly falsifiable: (i)~the exact transition enhancement \(1.31<\coth 1<1.32\) at \(g_{N}=a_{0}\) in gas-dominated dwarfs~\cite{lelli2016}, and (ii)~the external-field / patch-scale screening boundary revealed by the universal anomalous acceleration cap \(0<g-g_{N}<a_{0}/3\) in Solar System ephemerides and Gaia wide binaries.
+
+% ============================================================================
+\section{Epistemic Ledger: Proved Theorems, Inputs, and Open Boundaries}
+\label{sec:ledger}
+% ============================================================================
+
+To maintain strict transparency between mathematics, phenomenology, and open dynamics, Table~\ref{tab:ledger} classifies every result in this paper alongside its Lean~4 verification module.
+
+\begin{table}[ht]
+\centering
+\caption{Epistemic classification of theorems, constitutive deductions, observational inputs, and open dynamical boundaries in the DST galactic sector.}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.18\textwidth}L{0.48\textwidth}L{0.26\textwidth}@{}}
+\toprule
+\textbf{Category} & \textbf{Statement / Parameter} & \textbf{Status / Lean~4 Module} \\
+\midrule
+Exact theorems (\(x\coth x\) law) & Sandwich bound \(\max(1,x)<x\coth x<1+x\); BTFR \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\) from above; \(0.25\%\) flatness past \(3R\); \(1.31<\coth 1<1.32\); radial antipode pole \(\sin(\pi R/R)=0\) & Proved (\texttt{Galactic.lean}) \\
+Exact theorems (new radial bounds) & Universal cap \(0<g-g_{N}<a_{0}/3\); phantom density positivity \(\sinh(2x)>2x\); planar Rayleigh stability \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\) & Proved (\texttt{GalacticInstability.lean}) \\
+Exact theorems (\(S^{3}\) log chart) & Left-translation invariance \(\rho(ga,gb)=\rho(a,b)\); chart velocity \((\chi\cot\chi,0,\chi)\); chord moment \(M(\chi,\alpha)\) positivity and mirror cancellation; exact Dzhanibekov separatrix & Proved (\texttt{ThreeSphereLog.lean}) \\
+Exact theorems (new instability) & Quartic inner bound \(0<h(\chi)<\frac{2}{3}\chi^{4}\), monotonicity \(h'(\chi)>0\), \(120^{\circ}\) peak; oblate major-axis stability; Hemisphere Lock \(\mathbf{L}\cdot\boldsymbol{\omega}=2E>0\); waiting-time dominance (\(\varepsilon<1/6\)); canonical gap signs; two-zone \(50\%\) mirror ensemble; symmetric \(\theta=0,\pi\) settling basins & Proved (\texttt{GalacticInstability.lean}) \\
+Observational inputs & Newton's constant \(G\); universal acceleration scale \(a_{0}\approx 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\); NGC~4826 distance, baryonic mass, rotation speeds, stellar kinematics, and halo shells & Empirical input (not derived from \(\mathrm{Cl}(3,1)\)) \\
+Open dynamical boundaries & Microscopic derivation of \(a_{0}\); self-consistent multi-patch / external-field-effect action for embedded subsystems (Solar System, wide binaries); full \(N\)-body + hydrodynamic simulation of \(S^{3}\) chart torques and baryon-only \(x\coth x\) minor mergers; demographic rate of void counter-rotators & Open research problem \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+% ============================================================================
+
+This paper has developed a specialized extension of Double Spacetime Theory's dark-matter-free galactic dynamics by uniting the \(x\coth x\) dual-compactification rotation law with the non-Euclidean rotational mechanics of the \(S^{3}\) azimuthal equidistant logarithm chart, and by testing the resulting theory quantitatively against the Black Eye Galaxy (NGC~4826 / M64).
+
+Our principal findings are fourfold:
+\begin{enumerate}
+  \item \textbf{Global structure of the \(x\coth x\) rotation law.} Laying periodic gravitational images along the compact dual three-sphere yields the pole-free series \(\frac{1}{rR}\coth(r/R)=\frac{1}{r^{2}}+2\sum_{n\ge 1}(r^{2}+n^{2}\pi^{2}R^{2})^{-1}\), enforcing the universal anomalous acceleration cap \(0<g-g_{N}<a_{0}/3\), strictly positive apparent dark-halo density \(\rho_{\mathrm{ph}}>0\), exact Baryonic Tully--Fisher convergence from above, and strict planar Rayleigh stability \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\) everywhere.
+  \item \textbf{Exact boundaries of rotational instability on the \(S^{3}\) log chart.} Planar \(x\coth x\) dynamics cannot spontaneously invert disk rotation. On the \(S^{3}\) log chart, the torque-free intermediate-axis (Dzhanibekov) instability operates on fast galactic timescales (\(t_{\mathrm{cross}}\sim 35\text{--}240\,\mathrm{Myr}\), \(t_{\mathrm{wait}}\sim 0.1\text{--}1\,\mathrm{Gyr}\)), yet is doubly obstructed as a standalone reversal mechanism: flattened disks spin about their linearly stable major axis \(I_{3}\), and the Hemisphere Lock Theorem (\(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}=2E>0\)) confines torque-free flips to body-attitude inversions at fixed \(\mathbf{L}_{\mathrm{lab}}\). Genuine merger-free inertial counter-rotation arises instead from combining the mirror-broken \(S^{3}\) chord torque---which grows steeply from \(\frac{2}{3}\chi^{4}\) in the inner core to \(O(1)\) at \(\chi\gtrsim 1\), peaks at \(120^{\circ}\), and yields opposite inner/outer torques in \(50\%\) of independent two-zone sign assignments---with dissipative settling into the symmetric retrograde equatorial basin \(\theta=\pi\).
+  \item \textbf{Critical verdict on the Black Eye Galaxy (NGC~4826).} DST reproduces NGC~4826's flat \(\approx 155\text{--}165\,\mathrm{km\,s^{-1}}\) rotation curve across both prograde inner gas and retrograde outer \(\mathrm{HI}\) with zero dark matter (\(M_{\mathrm{b}}\approx 3.1\times 10^{10}\,M_{\odot}\), transition knee \(x\approx 1\) at \(r\approx 5\,\mathrm{kpc}\)). However, a purely isolated spontaneous origin for NGC~4826's counter-rotation is \textbf{disfavored}: co-spatial prograde old stars (Rix et~al.~1995) forbid a post-formation gravitational flip of a co-evolving disk, and deep Subaru HSC imaging (Smercina et~al.~2023) directly reveals \(45\text{--}100\,\mathrm{kpc}\) metal-poor stellar shells of a disrupted SMC-mass satellite. NGC~4826 is thus best understood as a recent retrograde minor merger occurring inside a dark-matter-free \(x\coth x\) potential.
+  \item \textbf{Path forward.} The spontaneous \(S^{3}\) counter-rotation channel remains a rigorous, falsifiable prediction for \emph{isolated} counter-rotating galaxies devoid of deep tidal shells and metallicity jumps, and should be tested directly via discriminants~(D1)--(D4) alongside baryon-only \(x\coth x\) merger simulations without dark-matter dynamical friction.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory Collaboration,
+``Double Spacetime Theory: Biquaternion Frames, Signed Time, and Horizonless Multilayer Gravity'' (2025).
+\url{https://github.com/hypernumbernet/double-spacetime-theory}.
+
+\bibitem{ashbaugh1991}
+M.~S. Ashbaugh, C.~C. Chicone, and R.~H. Cushman,
+``The twisting tennis racket,''
+\textit{J.\ Dynam.\ Differential Equations} \textbf{3}, 67--85 (1991).
+
+\bibitem{milgrom1983}
+M.~Milgrom,
+``A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis,''
+\textit{Astrophys.\ J.} \textbf{270}, 365--370 (1983).
+
+\bibitem{mcgaugh2016}
+S.~S. McGaugh, F.~Lelli, and J.~M. Schombert,
+``Radial acceleration relation in rotationally supported galaxies,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{117}, 201101 (2016).
+
+\bibitem{lelli2016}
+F.~Lelli, S.~S. McGaugh, and J.~M. Schombert,
+``SPARC: Mass models for 175 disk galaxies with Spitzer photometry and accurate rotation curves,''
+\textit{Astron.\ J.} \textbf{152}, 157 (2016).
+
+\bibitem{braun1992}
+R.~Braun, R.~A.~M. Walterbos, and R.~C. Kennicutt, Jr.,
+``Counter-rotating gaseous disks in the `Evil Eye' galaxy NGC~4826,''
+\textit{Nature} \textbf{360}, 442--444 (1992).
+
+\bibitem{braun1994}
+R.~Braun, R.~A.~M. Walterbos, R.~C. Kennicutt, Jr., and L.~J. Tacconi,
+``Counter-rotating gaseous disks in NGC~4826,''
+\textit{Astrophys.\ J.} \textbf{420}, 558--569 (1994).
+
+\bibitem{rubin1994}
+V.~C. Rubin,
+``Kinematics of NGC~4826: A sleeping beauty galaxy, not an evil eye,''
+\textit{Astron.\ J.} \textbf{107}, 173--183 (1994).
+
+\bibitem{rix1995}
+H.-W. Rix, R.~C. Kennicutt, Jr., R.~Braun, and R.~A.~M. Walterbos,
+``Placid stars and excited gas in NGC~4826,''
+\textit{Astrophys.\ J.} \textbf{438}, 155--169 (1995).
+
+\bibitem{garciaburillo2003}
+S.~Garc\'ia-Burillo, F.~Combes, A.~Eckart, L.~J. Tacconi, L.~K. Hunt, S.~Leon, A.~J. Baker, and P.~P. Englmaier,
+``Molecular gas in NUclei of GAlaxies (NUGA): I.\ The counter-rotating LINER NGC~4826,''
+\textit{Astron.\ Astrophys.} \textbf{407}, 485--502 (2003).
+
+\bibitem{walter2008}
+F.~Walter, E.~Brinks, W.~J.~G. de~Blok, F.~Bigiel, R.~C. Kennicutt, Jr., M.~D. Thornley, and A.~Leroy,
+``THINGS: The H\,\textsc{i} Nearby Galaxy Survey,''
+\textit{Astron.\ J.} \textbf{136}, 2563--2647 (2008).
+
+\bibitem{deblok2008}
+W.~J.~G. de~Blok, F.~Walter, E.~Brinks, C.~Trachternach, S.-H. Oh, and R.~C. Kennicutt, Jr.,
+``High-resolution rotation curves and galaxy mass models from THINGS,''
+\textit{Astron.\ J.} \textbf{136}, 2648--2719 (2008).
+
+\bibitem{leroy2008}
+A.~K. Leroy, F.~Walter, E.~Brinks, F.~Bigiel, W.~J.~G. de~Blok, B.~Madore, and M.~D. Thornley,
+``The star formation efficiency in nearby galaxies: Measuring where gas forms stars effectively,''
+\textit{Astron.\ J.} \textbf{136}, 2782--2845 (2008).
+
+\bibitem{smercina2023}
+A.~Smercina, E.~F. Bell, P.~A. Price, R.~D'Souza, C.~T. Slater, J.~Bailin, A.~Monachesi, and D.~Nidever,
+``Origins of the Evil Eye: M64's stellar halo reveals the recent accretion of an SMC-mass satellite,''
+\textit{Astrophys.\ J.\ Lett.} \textbf{950}, L18 (2023).
+
+\bibitem{tohline1982}
+J.~E. Tohline, G.~F. Simonson, and N.~Caldwell,
+``Using gaseous disks to probe the geometric structure of elliptical galaxies,''
+\textit{Astrophys.\ J.} \textbf{252}, 92--101 (1982).
+
+\bibitem{rubin1992}
+V.~C. Rubin, J.~A. Graham, and J.~D.~P. Kenney,
+``Cospatial counterrotating stellar disks in the Virgo E7/S0 galaxy NGC~4550,''
+\textit{Astrophys.\ J.\ Lett.} \textbf{394}, L9--L12 (1992).
+
+\bibitem{merrifield1994}
+M.~R. Merrifield and K.~Kuijken,
+``Counterrotating stars in the disk of the Sab galaxy NGC~7217,''
+\textit{Astrophys.\ J.} \textbf{432}, 575--589 (1994).
+
+\bibitem{corsini2014}
+E.~M. Corsini,
+``Counter-rotation in disk galaxies,''
+in \textit{Multi-Spin Galaxies}, ASP Conf.\ Ser.\ \textbf{486}, 51--80 (2014).
+
+\end{thebibliography}
+
+\end{document}
