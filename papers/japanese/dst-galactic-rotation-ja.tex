@@ -22,7 +22,7 @@
 \maketitle
 
 \begin{abstract}
-二重時空理論（DST）~\cite{dst-main}では、すべての質量粒子は十六実次元の双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部に一対のミンコフスキー枠を内在的に運ぶ。すなわち、実験室軌道を記帳する非コンパクトな双曲的通常セクターと、コンパクトな楕円的双対セクター \(S^{3}\cong\mathrm{SU}(2)\) である。強重力場が符号付き共役ノルム \(\Omega=\cos\beta\) と地平なき負時間層によって支配される一方、銀河力学は双対三次元球面のコンパクト性によって支配される。パッチ半径 \(R=\sqrt{GM/a_{0}}\)（\(a_{0}\) は観測入力としての普遍的加速度尺度）を持つコンパクト双対方向へ周期重力像を並べることで、通常動径方向のコンパクト化が招く対蹠特異点 \(\sin(\pi R/R)=0\) を回避し、厳密な部分分数和から暗黒物質なしの加速度則 \(g(r)=g_{N}(r)\,x\coth x\) および銀河回転曲線 \(v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x\)（\(x=r/R=\sqrt{a_{0}/g_{N}(r)}\)）が得られる。本稿は DST の銀河セクターを四つの方向へ専門的に拡張する。第一に、\(x\coth x\) 則の厳密な大域定理を確立する。すなわち、普遍的異常加速度上限 \(0<g(r)-g_{N}(r)<a_{0}/3\approx 4.0\times 10^{-11}\,\mathrm{m\,s^{-2}}\)（\(0<x\coth x-1<x^{2}/3\) より）、源の外側至るところで見かけの（ファントム）暗黒ハロー密度 \(\rho_{\mathrm{ph}}(r)>0\) が厳密に正であること、および厳密な周転円振動数比 \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\) を証明し、\(x\coth x\) ポテンシャル内の平面円軌道が至るところで厳密にレイリー安定であり \(v\mapsto -v\) 対称性を持つことを示す。第二に、\(S^{3}\) の方位正距対数図の枠組み――左並進が誘起する図回転 \((\chi\cot\chi,0,\chi)\)、大円弦モーメント \(M(\chi,\alpha)=(1-\cos\alpha)\chi(\chi-\sin\chi\cos\chi)\sin\alpha\)、鏡像打消し、三軸慣性テンソル、厳密な中間軸（ジャニベコフ）セパラトリクス反転 \(\omega_{2}=B\tanh(kt)\)、横残差 \(\varepsilon\in(0,1/6)\) に対する待ち時間支配、および正準重みとギャップ \(L^{2}-2EI_{2}\)――を統合・深化し、銀河力学に関する四つの定理を Lean~4 で機械検証する：(i)~普遍的四次内側抑制 \(0<\chi(\chi-\sin\chi\cos\chi)<\frac{2}{3}\chi^{4}\)、厳密動径単調増加性、および \(\alpha=120^{\circ}\) における厳密な角度ピーク；(ii)~扁平円盤の法線軸 \(I_{3}\) まわりの線形安定性障害；(iii)~無トルク運動における\emph{半球ロック定理} \(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}=2E=I_{2}B^{2}>0\)（無トルク中間軸反転が逆転させるのは剛体姿勢であり慣性角運動量 \(\mathbf{L}_{\mathrm{lab}}\) ではないことの厳密証明）；および (iv)~独立な内側・外側非対称帯が符号割当てのちょうど半数（\(50\%\)）で逆符号の図トルクを生成し、対称な順行（\(\theta=0\)）・逆行（\(\theta=\pi\)）赤道沈降盆地へ供給する二帯鏡像アンサンブル定理。第三に、\textbf{不規則銀河}（矮小不規則銀河 dIrr、マゼラン型 Im/Sm、低表面輝度矮小銀河）の一般 DST 力学を構築し、低バリオン表面密度（\(\Sigma_{\mathrm{b}}\ll a_{0}/(2\pi G)\)）によって可視本体および \(\mathrm{HI}\) ガス全体が \(\chi\gtrsim 1\) 領域へ置かれることで、\(\coth 1\approx 1.313\) 遷移屈曲点とコア型見かけハローの最も純粋な零パラメータ検証場となること、四次抑制と鏡像打消しの双方が解除されて孤立環境でも持続的な \(m=1\)/\(m=3\) 片寄り（lopsidedness）と不整合な外側 \(\mathrm{HI}\) 外層が駆動されること、さらに厚い三軸形状が \(0.15\text{--}1.4\,\mathrm{Gyr}\) 尺度のジャニベコフ姿勢転倒を解放することを明らかにする。第四に、四つの観測分類（恒星・恒星同空間逆回転、ガス・恒星大域逆回転、内外ガス逆回転、運動学的分離核および極回転系）全体にわたる\textbf{逆回転（逆転）銀河}の統一一般理論を定式化し、厳密な排除則、等価原理に基づく恒星選択則、S0・渦巻・不規則銀河を貫く形態別発現率の相図、暗黒物質力学摩擦のないバリオンのみの合体力学、七つの反証可能な観測判別子、および明示的な認識論的台帳を与える。
+二重時空理論（DST）~\cite{dst-main}では、すべての質量粒子は十六実次元の双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部に一対のミンコフスキー枠を内在的に運ぶ。すなわち、実験室軌道を記帳する非コンパクトな双曲的通常セクターと、コンパクトな楕円的双対セクター \(S^{3}\cong\mathrm{SU}(2)\) である。強重力場が符号付き共役ノルム \(\Omega=\cos\beta\) と地平なき負時間層によって支配される一方、銀河力学は双対三次元球面のコンパクト性によって支配される。パッチ半径 \(R=\sqrt{GM/a_{0}}\)（\(a_{0}\) は観測入力としての普遍的加速度尺度）を持つコンパクト双対方向へ周期重力像を並べることで、通常動径方向のコンパクト化が招く対蹠特異点 \(\sin(\pi R/R)=0\) を回避し、厳密な部分分数和から暗黒物質なしの加速度則 \(g(r)=g_{N}(r)\,x\coth x\) および銀河回転曲線 \(v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x\)（\(x=r/R=\sqrt{a_{0}/g_{N}(r)}\)）が得られる。本稿は DST の銀河セクターを四つの方向へ専門的に拡張する。第一に、\(x\coth x\) 則の厳密な大域定理を確立する。すなわち、普遍的異常加速度上限 \(0<g(r)-g_{N}(r)<a_{0}/3\approx 4.0\times 10^{-11}\,\mathrm{m\,s^{-2}}\)（\(x\) とともに \(a_{0}/3\) から \(0\) へ厳密に単調減少）と銀河共有パッチ遮蔽上限 \((m/M_{\mathrm{gal}})(a_{0}/3)\)、任意の単調非減少な球対称バリオン質量分布の外部および内部の至るところで見かけの（ファントム）暗黒ハロー密度 \(\rho_{\mathrm{ph}}(r)>0\) が厳密に正であること、および外部で \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\)（任意の内部プロファイルでも厳密に \(>1\)）となる厳密な周転円振動数比を証明し、\(x\coth x\) ポテンシャル内の平面円軌道が至るところで厳密にレイリー安定であり \(v\mapsto -v\) 対称性を持つことを示す。第二に、\(S^{3}\) の方位正距対数図の枠組み――左並進が誘起する図回転 \((\chi\cot\chi,0,\chi)\)、第一原理から導かれる大円弦モーメント \(M(\chi,\alpha)=(1-\cos\alpha)\chi(\chi-\sin\chi\cos\chi)\sin\alpha\)、鏡像打消しおよび不等質量・不等距離トルク、三軸慣性テンソル、厳密な中間軸（ジャニベコフ）セパラトリクス反転 \(\omega_{2}=B\tanh(kt)\)、横残差 \(\varepsilon\in(0,1/6)\) に対する待ち時間支配、および正準重みとギャップ \(L^{2}-2EI_{2}\)――を統合・深化し、銀河力学に関する四つの定理を確立する：(i)~普遍的四次内側抑制 \(\frac{2}{3}\chi^{4}-\frac{2}{15}\chi^{6}<\chi(\chi-\sin\chi\cos\chi)<\frac{2}{3}\chi^{4}\)、厳密動径単調増加性、および \(\alpha=120^{\circ}\) における厳密な角度ピーク；(ii)~扁平円盤の法線軸 \(I_{3}\) まわりの線形安定性障害；(iii)~任意の無トルク剛体運動に対する\emph{半球ロック定理} \(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}=2E>0\)（無トルク中間軸反転が逆転させるのは剛体姿勢であり慣性角運動量 \(\mathbf{L}_{\mathrm{lab}}\) ではないことの厳密証明）；および (iv)~独立な内側・外側非対称帯が符号割当てのちょうど半数（\(50\%\)）で逆符号の図トルクを生成し、対称な順行（\(\theta=0\)）・逆行（\(\theta=\pi\)）赤道沈降盆地へ供給する二帯鏡像アンサンブル定理。第三に、\textbf{不規則銀河}（矮小不規則銀河 dIrr、マゼラン型 Im/Sm、低表面輝度矮小銀河）の一般 DST 力学を構築し、低バリオン表面密度（\(\Sigma_{\mathrm{b}}\ll a_{0}/(2\pi G)\)）によって可視本体および \(\mathrm{HI}\) ガス全体が \(\chi\gtrsim 1\) 領域へ置かれることで、\(\coth 1\approx 1.313\) 遷移屈曲点と浅くコア様の見かけハロー（一様バリオンコア内部で \(\rho_{\mathrm{ph}}\propto r^{-1/2}\) かつ中心異常加速度が零へ収束）の最も純粋な零パラメータ検証場となること、四次抑制と鏡像打消しの双方が解除されて孤立環境でも持続的な \(m=1\)/\(m=3\) 片寄り（lopsidedness）と不整合な外側 \(\mathrm{HI}\) 外層が駆動されること、さらに厚い三軸形状が \(0.15\text{--}1.4\,\mathrm{Gyr}\) 尺度のジャニベコフ姿勢転倒を解放することを明らかにする。第四に、四つの観測分類（恒星・恒星同空間逆回転、ガス・恒星大域逆回転、内外ガス逆回転、運動学的分離核および極回転系）全体にわたる\textbf{逆回転（逆転）銀河}の統一一般理論を定式化し、厳密な排除則、等価原理に基づく恒星選択則、S0・渦巻・不規則銀河を貫く形態別発現率の相図、暗黒物質力学摩擦のないバリオンのみの合体力学、七つの反証可能な観測判別子、および明示的な認識論的台帳を与える。
 \end{abstract}
 
 % ============================================================================
@@ -46,9 +46,9 @@
 \emph{暗黒物質なしの \(x\coth x\) ポテンシャル、\(S^{3}\) 方位正距対数図の弦トルク、および三軸中間軸回転不安定性は、不規則銀河と逆回転（逆転）銀河の力学をどのように統一的に支配するのか――そして、いかなる厳密な数学的障害、形態スケーリング則、および観測判別子が、合体を伴わない自発的 \(S^{3}\) 力学と外部降着・小規模合体とを明確に分離するのか。}
 \end{quote}
 
-本専門拡張論文の目的は、この問いに対して完全な数学的厳密さと経験的誠実さをもって答えることにある。\(x\coth x\) 回転則、\(S^{3}\) 対数図トルク、三軸安定性、および二盆地沈降を支配するすべての解析定理は、Lean~4 モジュール \texttt{GalacticInstability.lean}（\texttt{DoubleSpacetimeTheory/Gravity/} 内、既存の \texttt{Galactic.lean}・\texttt{ThreeSphereLog.lean} と併設）で形式検証されており、それらをハッブル系列全体にわたる不規則銀河および逆回転銀河の一般力学枠組みへと体系化する。
+本専門拡張論文の目的は、この問いに対して完全な数学的厳密さと経験的誠実さをもって答えることにある。\(x\coth x\) 回転則、\(S^{3}\) 対数図トルク、三軸安定性、および二盆地沈降を支配するすべての解析定理を第一原理から確立し、それらをハッブル系列全体にわたる不規則銀河および逆回転銀河の一般力学枠組みへと体系化する。
 
-本稿の構成は以下の通りである。第~\ref{sec:rotation-law}~節では \(S^{3}\) 双対コンパクト化回転曲線を拡張し、部分分数双対像和、普遍的異常加速度上限 \(0<g-g_{N}<a_{0}/3\)、経験的動径加速度関係（RAR）および太陽系・広連星境界との比較を与える。第~\ref{sec:rayleigh}~節では見かけの暗黒ハロー密度の厳密正値性と、\(x\coth x\) 内の平面円軌道が至るところ厳密にレイリー安定（\(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\)）であり \(v\mapsto -v\) 対称であることを証明する。第~\ref{sec:log-chart}~節では \(S^{3}\) 方位正距対数図を展開し、弦モーメントの四次内側抑制（\(\propto \chi^{4}\)）、厳密動径単調性、\(120^{\circ}\) 角度ピーク、および二帯鏡像アンサンブル定理を証明する。第~\ref{sec:instability}~節では三軸回転不安定性論を深化し、扁平円盤主軸安定性、厳密ジャニベコフ・セパラトリクスと待ち時間支配、質量尺度別の銀河時間尺度、正準ギャップ重み、\emph{半球ロック定理}、および結合した図トルク＋逆行沈降盆地機構を確立する。第~\ref{sec:irregular}~節では不規則銀河の一般 DST 力学を展開し、低加速度回転曲線、コア型見かけハロー、持続的な \(m=1\)/\(m=3\) 片寄り、および三軸ジャニベコフ姿勢転倒を統一的に説明する。第~\ref{sec:counter-rotation}~節では四つの観測分類全体にわたる逆回転（逆転）銀河の一般 DST 理論を構築し、厳密な排除則、等価原理に基づく恒星選択則、S0・渦巻・不規則銀河にわたる形態別発現率の相図、および暗黒物質力学摩擦のないバリオンのみの合体力学を論じる。第~\ref{sec:discriminants}~節では逆回転銀河および不規則銀河種族に対する七つの反証可能な観測判別子を定式化する。第~\ref{sec:ledger}~節で証明済み定理・観測入力・開いた力学的境界を認識論的台帳にまとめ、第~\ref{sec:conclusions}~節で結論を述べる。
+本稿の構成は以下の通りである。第~\ref{sec:rotation-law}~節では \(S^{3}\) 双対コンパクト化回転曲線を拡張し、部分分数双対像和、普遍的異常加速度上限 \(0<g-g_{N}<a_{0}/3\)、経験的動径加速度関係（RAR）および太陽系・広連星境界との比較を与える。第~\ref{sec:rayleigh}~節では見かけの暗黒ハロー密度の厳密正値性と、\(x\coth x\) 内の平面円軌道が至るところ厳密にレイリー安定（\(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\)）であり \(v\mapsto -v\) 対称であることを証明する。第~\ref{sec:log-chart}~節では \(S^{3}\) 方位正距対数図を展開し、弦モーメントの四次内側抑制（\(\propto \chi^{4}\)）、厳密動径単調性、\(120^{\circ}\) 角度ピーク、および二帯鏡像アンサンブル定理を証明する。第~\ref{sec:instability}~節では三軸回転不安定性論を深化し、扁平円盤主軸安定性、厳密ジャニベコフ・セパラトリクスと待ち時間支配、質量尺度別の銀河時間尺度、正準ギャップ重み、\emph{半球ロック定理}、および結合した図トルク＋逆行沈降盆地機構を確立する。第~\ref{sec:irregular}~節では不規則銀河の一般 DST 力学を展開し、低加速度回転曲線、浅い見かけハロー、持続的な \(m=1\)/\(m=3\) 片寄り、および三軸ジャニベコフ姿勢転倒を統一的に説明する。第~\ref{sec:counter-rotation}~節では四つの観測分類全体にわたる逆回転（逆転）銀河の一般 DST 理論を構築し、厳密な排除則、等価原理に基づく恒星選択則、S0・渦巻・不規則銀河にわたる形態別発現率の相図、および暗黒物質力学摩擦のないバリオンのみの合体力学を論じる。第~\ref{sec:discriminants}~節では逆回転銀河および不規則銀河種族に対する七つの反証可能な観測判別子を定式化する。第~\ref{sec:ledger}~節で証明済み定理・観測入力・開いた力学的境界を認識論的台帳にまとめ、第~\ref{sec:conclusions}~節で結論を述べる。
 
 % ============================================================================
 \section{双対方向コンパクト化と \texorpdfstring{\(x\coth x\)}{x coth x} 回転則}
@@ -92,7 +92,7 @@ v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x
 
 \subsection{厳密な大域評価と普遍的異常加速度上限}
 
-増強関数 \(E(x)\equiv x\coth x\) は次の五つの厳密解析的性質を満たす（すべて Lean~4 で形式検証済み）：
+増強関数 \(E(x)\equiv x\coth x\) は次の五つの厳密解析的性質を満たす：
 
 \begin{enumerate}
   \item \textbf{両側サンドイッチ不等式。} すべての \(x>0\) に対し \(\max(1,x)<x\coth x<1+x\) が成り立ち、すべての半径 \(r>0\) で
@@ -123,9 +123,9 @@ v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x
   \label{eq:series-coth}
   x\coth x=1+\frac{x^{2}}{3}-\frac{x^{4}}{45}+\frac{2x^{6}}{945}-\cdots,
   \qquad
-  g(r)=g_{N}(r)+\frac{a_{0}}{3}-\frac{a_{0}^{2}}{45\,g_{N}(r)}+O\!\left(\frac{a_{0}^{3}}{g_{N}^{2}}\right)。
+  g(r)=g_{N}(r)+\frac{a_{0}}{3}-\frac{a_{0}^{2}}{45\,g_{N}(r)}+O\!\left(\frac{a_{0}^{3}}{g_{N}^{2}}\right)
   \end{equation}
-  したがって \(g_{N}\gg a_{0}\) で比 \(g(r)/g_{N}(r)\to 1\) となる一方、絶対超過加速度は定数プラトー \(a_{0}/3\) へ漸近する。
+  であり、すべての \(x>0\) にわたり大域交代評価 \(1+\frac{x^{2}}{3}-\frac{x^{4}}{45}<x\coth x<1+\frac{x^{2}}{3}-\frac{x^{4}}{45}+\frac{2x^{6}}{945}\) が成り立つ。したがって \(g_{N}\gg a_{0}\) で比 \(g(r)/g_{N}(r)\to 1\) となる一方、絶対超過加速度は定数プラトー \(a_{0}/3\) へ漸近する。
 
   \item \textbf{上側からの厳密なバリオン的タリー--フィッシャー漸近。} バリオン核の外側（\(v_{\mathrm{bar}}^{2}=GM_{\mathrm{b}}/r\)）では~\eqref{eq:dst-accel-law} は
   \begin{equation}
@@ -148,7 +148,7 @@ v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x
 
 \subsection{経験的 RAR フィットとの比較および埋込系遮蔽境界}
 
-\(y=g_{N}/a_{0}=x^{-2}\) と書くと、DST の動径加速度関係（RAR）は \(\nu_{\mathrm{DST}}(y)=y^{-1/2}\coth(y^{-1/2})\) である。表~\ref{tab:rar-compare} に、\(\nu_{\mathrm{DST}}(y)\) を経験的 McGaugh--Lelli--Schombert（MLS）フィット \(\nu_{\mathrm{MLS}}(y)=(1-\mathrm{e}^{-\sqrt{y}})^{-1}\)~\cite{mcgaugh2016}、単純 MOND 補間 \(\nu_{\mathrm{simp}}(y)=\frac{1}{2}(1+\sqrt{1+4/y})\)、および標準 MOND 補間 \(\nu_{\mathrm{std}}(y)=\sqrt{\frac{1}{2}(1+\sqrt{1+4/y^{2}})}\)~\cite{milgrom1983} と比較する。
+\(y=g_{N}/a_{0}=x^{-2}\) と書くと、DST の動径加速度関係（RAR）は \(\nu_{\mathrm{DST}}(y)=y^{-1/2}\coth(y^{-1/2})\) である。表~\ref{tab:rar-compare} に、\(\nu_{\mathrm{DST}}(y)\) を経験的マッゴー--レリ--ションバート（MLS）フィット \(\nu_{\mathrm{MLS}}(y)=(1-\mathrm{e}^{-\sqrt{y}})^{-1}\)~\cite{mcgaugh2016}、単純 MOND 補間 \(\nu_{\mathrm{simp}}(y)=\frac{1}{2}(1+\sqrt{1+4/y})\)、および標準 MOND 補間 \(\nu_{\mathrm{std}}(y)=\sqrt{\frac{1}{2}(1+\sqrt{1+4/y^{2}})}\)~\cite{milgrom1983} と比較する。
 
 \begin{table}[ht]
 \centering
@@ -173,8 +173,12 @@ v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x
 
 表~\ref{tab:rar-compare} と式~\eqref{eq:accel-cap} から直ちに二つの鋭い観測診断が浮かび上がる：
 \begin{itemize}
-  \item \textbf{遷移の屈曲点（\(y\approx 0.5\text{--}2\)）。} \(y=1\) において \(\nu_{\mathrm{DST}}(1)=\coth 1\approx 1.313\) は標準 MOND（\(1.272\)）と経験的 MLS フィット（\(1.582\)）の厳密に中間に位置し、深 MOND 漸近線 \(\sqrt{1/y}\) へ MLS より指数的に速く収束する（\(x\coth x - x = O(x\,\mathrm{e}^{-2x})\)）。バリオン分布が \(21\,\mathrm{cm}\) \(\mathrm{HI}\) 観測から直接定まるガス優勢矮小不規則銀河は、式~\eqref{eq:coth1} の最も鋭敏な検証場となる（第~\ref{sec:irregular}~節）~\cite{lelli2016,oh2015}。
-  \item \textbf{高加速度プラトーと太陽系・広連星境界。} 仮に式~\eqref{eq:dst-accel-law} を孤立した太陽質量点源（\(R_{\odot}=\sqrt{GM_{\odot}/a_{0}}\approx 7030\,\mathrm{AU}\)）へ文字通り適用すれば、式~\eqref{eq:accel-cap} は惑星軌道全域にわたる内向き超過加速度 \(\Delta g\approx a_{0}/3\approx 4.0\times 10^{-11}\,\mathrm{m\,s^{-2}}\)（土星 \(r\approx 9.58\,\mathrm{AU}\) で \(x\approx 1.36\times 10^{-3}\)、\(\Delta g/g_{N}\approx 6.2\times 10^{-7}\)）および \(10\,\mathrm{kAU}\) 広連星での \(60\%\) 増強（\(x\approx 1.42\)）を予言することになる。惑星暦は土星軌道での定数動径異常を \(\lesssim 10^{-11}\,\mathrm{m\,s^{-2}}\) に制限しているため、ここに決定的な物理境界が露呈する：\emph{コンパクト化パッチは銀河内部に埋め込まれた個々の恒星ごとに独立リセットされるのではなく、自己重力銀河質量尺度 \(R_{\mathrm{gal}}=\sqrt{GM_{\mathrm{gal}}/a_{0}}\sim 0.3\text{--}10\,\mathrm{kpc}\) に属する（あるいは母銀河の外部場 \(g_{\mathrm{MW}}\approx 1.8\,a_{0}\) による外部場遮蔽を受ける）。} 銀河パッチ尺度上では土星は \(x_{\mathrm{gal}}=r/R_{\mathrm{gal}}\sim 10^{-8}\) に位置し、\(x_{\mathrm{gal}}\coth x_{\mathrm{gal}}-1\sim 10^{-16}\) となって惑星測距から完全に不可視となる。場の作用から厳密な非線形多パッチ・外部場法則を導くことは明示的な開いた境界として残される（第~\ref{sec:ledger}~節）。
+  \item \textbf{遷移の屈曲点（\(y\approx 0.5\text{--}2\)）。} \(y=1\) において四つの遷移値は厳密な順序 \(\nu_{\mathrm{std}}(1)<\nu_{\mathrm{DST}}(1)<\nu_{\mathrm{MLS}}(1)<\nu_{\mathrm{simp}}(1)\) を満たし、\(\nu_{\mathrm{DST}}(1)=\coth 1\approx 1.313\) は標準 MOND（\(1.272\)）と経験的 MLS フィット（\(1.582\)）の厳密に中間に位置する。深低加速度極限（\(x=y^{-1/2}\to\infty\)）では、DST が \(x\coth x-x=2x/(\mathrm{e}^{2x}-1)\to 0\) として漸近線 \(x=\sqrt{1/y}\) へ指数的に収束するのに対し、経験的 MLS 曲線は有限な加法的超過 \(\nu_{\mathrm{MLS}}(x^{-2})-x\to 1/2\) を残す。バリオン分布が \(21\,\mathrm{cm}\) \(\mathrm{HI}\) 観測から直接定まるガス優勢矮小不規則銀河は、式~\eqref{eq:coth1} の最も鋭敏な検証場となる（第~\ref{sec:irregular}~節）~\cite{lelli2016,oh2015}。
+  \item \textbf{高加速度プラトーと太陽系・広連星境界。} 仮に式~\eqref{eq:dst-accel-law} を孤立した太陽質量点源（\(R_{\odot}=\sqrt{GM_{\odot}/a_{0}}\approx 7030\,\mathrm{AU}\)）へ文字通り適用すれば、式~\eqref{eq:accel-cap} は惑星軌道全域にわたる内向き超過加速度 \(\Delta g\approx a_{0}/3\approx 4.0\times 10^{-11}\,\mathrm{m\,s^{-2}}\)（土星 \(r\approx 9.58\,\mathrm{AU}\) で \(x\approx 1.36\times 10^{-3}\)、\(\Delta g/g_{N}\approx 6.2\times 10^{-7}\)）および \(10\,\mathrm{kAU}\) 広連星での \(60\%\) 増強（\(x\approx 1.42\)）を予言することになる。惑星暦は土星軌道での定数動径異常を \(\lesssim 10^{-11}\,\mathrm{m\,s^{-2}}\) に制限しているため、ここに決定的な物理境界が露呈する：\emph{コンパクト化パッチは銀河内部に埋め込まれた個々の恒星ごとに独立リセットされるのではなく、自己重力銀河質量尺度 \(R_{\mathrm{gal}}=\sqrt{GM_{\mathrm{gal}}/a_{0}}\sim 0.3\text{--}10\,\mathrm{kpc}\) に属する（あるいは母銀河の外部場 \(g_{\mathrm{MW}}\approx 1.8\,a_{0}\) による外部場遮蔽を受ける）。} 実際、埋め込まれた質量 \(m\) が母銀河のパッチ半径 \(R_{\mathrm{gal}}\) を共有するとき、大域上限~\eqref{eq:cap-x} から厳密な遮蔽上限
+  \[
+  0<\frac{Gm}{r^{2}}\!\left(\frac{r}{R_{\mathrm{gal}}}\coth\frac{r}{R_{\mathrm{gal}}}-1\right)<\frac{m}{M_{\mathrm{gal}}}\,\frac{a_{0}}{3}
+  \]
+  が従う。天の川銀河パッチ（\(M_{\mathrm{gal}}=6\times 10^{10}\,M_{\odot}\)、\(R_{\mathrm{gal}}\approx 8.35\,\mathrm{kpc}\)）上では、土星は \(x_{\mathrm{gal}}=r/R_{\mathrm{gal}}\approx 5.6\times 10^{-9}\) に位置し、\(x_{\mathrm{gal}}\coth x_{\mathrm{gal}}-1\approx 1.0\times 10^{-17}\)、\(\Delta g_{\odot}<6.7\times 10^{-22}\,\mathrm{m\,s^{-2}}\) となって惑星測距から完全に不可視となる。場の作用から厳密な非線形多パッチ・外部場法則を導くことは明示的な開いた境界として残される（第~\ref{sec:ledger}~節）。
 \end{itemize}
 
 % ============================================================================
@@ -204,7 +208,14 @@ M_{\mathrm{ph}}(r)=\frac{r^{2}}{G}\bigl(g(r)-g_{N}(r)\bigr)=M\bigl(x\coth x-1\bi
 \rho_{\mathrm{ph}}(r)=\frac{1}{4\pi r^{2}}\frac{dM_{\mathrm{ph}}}{dr}
 =\frac{M}{4\pi R^{3}}\,\frac{\sinh(2x)-2x}{2x^{2}\sinh^{2}x}>0
 \end{equation}
-は\emph{至るところ厳密に正}である。\(\rho_{\mathrm{ph}}(r)\) は \(x\ll 1\) の緩やかな内側プロファイル \(\frac{a_{0}}{6\pi G r}\)（点源外側；広がったバリオン円盤内部では有限コアへさらに緩和される、第~\ref{sec:irregular}~節）から \(x\gg 1\) の厳密な擬等温ハロー \(\frac{v_{\infty}^{2}}{4\pi G r^{2}}\) へと滑らかに補間し、暗黒粒子を一つも含むことなく全半径で非負の冷たい暗黒物質ハローを模倣する。
+は源の外側で\emph{至るところ厳密に正}であり、\(x\ll 1\) の内側プロファイル \(\frac{a_{0}}{6\pi G r}\) から \(x\gg 1\) の厳密な擬等温ハロー \(\frac{v_{\infty}^{2}}{4\pi G r^{2}}\) へと滑らかに補間する。
+
+さらに重要なことに、正値性は外部の真空領域だけに限られない。任意の正かつ微分可能な単調非減少球対称バリオン質量分布 \(M(r)>0, M'(r)\ge 0\) に対して、局所コンパクト化座標 \(x(r)=r\sqrt{a_{0}/(GM(r))}\) と \(F(x)\equiv x\coth x-1\) を用い \(M_{\mathrm{ph}}(r)=M(r)F(x(r))\) を微分すると、厳密恒等式
+\begin{equation}
+\label{eq:phantom-general}
+\frac{dM_{\mathrm{ph}}}{dr}=\frac{M(r)}{r}\,xF'(x)+M'(r)\!\left(F(x)-\frac{1}{2}xF'(x)\right)>0
+\end{equation}
+が成り立つ。すべての \(x>0\) に対して \(xF'(x)>0\) かつ \(F(x)-\frac{1}{2}xF'(x)=-(2\sinh^{2}x-x\sinh x\cosh x-x^{2})/(2\sinh^{2}x)>0\)（後者は \(g-g_{N}\) が \(x\) とともに厳密に単調減少することと同値）だからである。したがって \(\rho_{\mathrm{ph}}(r)>0\) は任意の球対称バリオン分布の外部および内部の全域で成立し、一様バリオンコア \(M(r)=\frac{4}{3}\pi\rho_{\mathrm{b}}r^{3}\) 内部では浅い内側勾配 \(\rho_{\mathrm{ph}}(r)\propto r^{-1/2}\) へ緩和され（第~\ref{sec:irregular}~節）、暗黒粒子を一つも含むことなく全半径で非負の暗黒ハローを模倣する。
 
 \subsection{厳密な周転円振動数と平面レイリー安定性定理}
 
@@ -229,7 +240,13 @@ L_{z}^{2}(r)=r^{2}v^{2}(r)=R^{2}v_{\infty}^{2}\,x^{2}\coth x
 \in (1,\; 2)
 \qquad (\forall x>0)
 \end{equation}
-を満たす。\(x\to 0^{+}\) で \(2x/\sinh(2x)\to 1\) となって厳密なケプラー周転円（\(\kappa_{\mathrm{ep}}=\Omega_{\mathrm{circ}}\)）を回復し、\(x\to\infty\) で \(2x/\sinh(2x)\to 0\) となって厳密な平坦曲線極限（\(\kappa_{\mathrm{ep}}=\sqrt{2}\,\Omega_{\mathrm{circ}}\)）へ漸近する。\(x=1\)（\(g_{N}=a_{0}\)）で \(\kappa_{\mathrm{ep}}/\Omega_{\mathrm{circ}}\approx 1.204\)、\(x=2\) で \(1.361\)、\(x=3\) で \(1.404\) である。
+を満たす。この比は \(x>0\) で厳密に単調増加し、\(x\to 0^{+}\) で厳密なケプラー周転円（\(\kappa_{\mathrm{ep}}=\Omega_{\mathrm{circ}}\)）を回復し、\(x\to\infty\) で厳密な平坦曲線極限（\(\kappa_{\mathrm{ep}}=\sqrt{2}\,\Omega_{\mathrm{circ}}\)）へ漸近する。\(x=1\)（\(g_{N}=a_{0}\)）で \(\kappa_{\mathrm{ep}}/\Omega_{\mathrm{circ}}\approx 1.204\)、\(x=2\) で \(1.361\)、\(x=3\) で \(1.404\) である。さらに局所対数質量勾配 \(\alpha(r)=rM'(r)/M(r)\ge 0\) を持つ広がった単調非減少球対称質量分布 \(M(r)\) の内部では、厳密な周転円比は
+\begin{equation}
+\label{eq:epicyclic-general}
+\frac{\kappa_{\mathrm{ep}}^{2}(r)}{\Omega_{\mathrm{circ}}^{2}(r)}
+=\left(2-\frac{2x}{\sinh(2x)}\right)+\frac{\alpha(r)}{2}\left(1+\frac{2x}{\sinh(2x)}\right)>1
+\end{equation}
+へさらに引き上げられ、一様バリオンコア（\(\alpha=3\)）内部では \((\frac{7}{2},4)\) の範囲にある。
 
 式~\eqref{eq:dst-accel-law} と~\eqref{eq:epicyclic-ratio} から二つの力学的定理が直ちに従う：
 \begin{enumerate}
@@ -273,24 +290,37 @@ L_{z}^{2}(r)=r^{2}v^{2}(r)=R^{2}v_{\infty}^{2}\,x^{2}\coth x
 \dot{\mathbf{x}}(0)=\bigl(\chi\cot\chi,\;0,\;\chi\bigr)
 =\chi\cot\chi\,\mathbf{e}_{1}+\mathbf{e}_{1}\times(0,\chi,0)
 \end{equation}
-を得る。第二項は生成子 \(\mathbf{e}_{1}\) まわりの剛体回転外積である。赤道 \(\chi=\pi/2\) では \(\cot(\pi/2)=0\) となり、\(\dot{\mathbf{x}}(0)=(0,0,\pi/2)\) は\emph{純粋な}剛体回転へ帰着する。これに対し、元の点から左並進像への相対ローターの対数は \(0<t<\pi\) で \(t(\cos 2\chi,\,0,\,\sin 2\chi)\) となり、\((0,\pi)\) 上で決して \(\dot{\mathbf{x}}(0)\) に一致しない（\(\chi=\pi/2\) でその単位方向は \((-1,0,0)\)）。したがってすべての相対ローターから不可視な共通左並進が、平坦接図上では正真正銘の回転速度場として現れる。
+を得る。第二項は生成子 \(\mathbf{e}_{1}\) まわりの剛体回転外積である。赤道 \(\chi=\pi/2\) では \(\cot(\pi/2)=0\) となり、\(\dot{\mathbf{x}}(0)=(0,0,\pi/2)\) は\emph{純粋な}剛体回転へ帰着する。これに対し、点 \(a=\cos\chi+J\sin\chi\) から左並進像 \(g(t)a\) への相対ローターは \(\cos t+\sin t(\cos 2\chi\,I+\sin 2\chi\,K)\) であり、その対数 \(t(\cos 2\chi,\,0,\,\sin 2\chi)\)（\(0<t<\pi\)）が持つ単位初期接速度 \((\cos 2\chi,\,0,\,\sin 2\chi)\)（\(\chi=\pi/2\) で \((-1,0,0)\)）は、\((0,\pi)\) 上で \(\dot{\mathbf{x}}(0)\) に一致しないばかりか平行にすらならない。実際、\(\|\dot{\mathbf{x}}(0)\|=\chi/\sin\chi>1\) であり、面内行列式は \(\cos(2\chi)\,\chi-\sin(2\chi)\,\chi\cot\chi=-\chi<0\) となる。したがってすべての相対ローターから不可視な共通左並進が、平坦接図上では正真正銘の回転速度場として現れる。
 
-等しい図距離 \(\chi\in(0,\pi)\) と向き付き分離角 \(\alpha\) にある二体を結ぶ大円の初期速度を図へ押し出すと、厳密な大円\emph{弦モーメント}~\cite{dst-main}
+次に、等しい図距離 \(\chi\in(0,\pi)\) と向き付き分離角 \(\alpha\) にある二体 \(a,b\in S^{3}\)（図位置 \(\mathbf{x}_{a}=(\chi,0,0)\)、\(\mathbf{x}_{b}=(\chi\cos\alpha,\chi\sin\alpha,0)\)）を考える。両者を結ぶ大円の初期接ベクトル \(v_{a}=b-\langle a,b\rangle a\in T_{a}S^{3}\) を対数図へ押し出すと、厳密な図接ベクトル
+\begin{equation}
+\label{eq:chord-pushforward}
+\mathbf{v}_{a}^{\mathrm{chart}}=d(\log)_{a}(v_{a})
+=\bigl(-\sin\chi\cos\chi\,(1-\cos\alpha),\;\chi\sin\alpha,\;0\bigr)
+\end{equation}
+が得られ、平坦図上のユークリッド弦 \(\mathbf{x}_{b}-\mathbf{x}_{a}\) から外側へ湾曲する。平坦図弦 \(\mathbf{x}_{a}-\mathbf{x}_{b}\) との外積モーメントが、厳密な大円\emph{弦モーメント}~\cite{dst-main}を定める：
 \begin{equation}
 \label{eq:chord-moment}
-M(\chi,\alpha)=(1-\cos\alpha)\,\chi\,(\chi-\sin\chi\cos\chi)\sin\alpha
+\bigl((\mathbf{x}_{a}-\mathbf{x}_{b})\times\mathbf{v}_{a}^{\mathrm{chart}}\bigr)_{z}
+=M(\chi,\alpha)=(1-\cos\alpha)\,\chi\,(\chi-\sin\chi\cos\chi)\sin\alpha。
 \end{equation}
-が得られる。三つの基本対称性が恒等的に成り立つ：
+三つの基本対称性が恒等的に成り立つ：
 \begin{enumerate}
   \item \(M(\chi,0)=M(\chi,\pi)=0\)（原点を通る共通半直線上の対は零モーメント）および \(M(0,\alpha)=0\)（原点の源は図の直線半直線上に乗る）。
   \item \((0,\pi)\times(0,\pi)\) 全域で \(M(\chi,\alpha)>0\)（\(2\chi>\sin(2\chi)\) より）。
   \item \(M(\chi,-\alpha)=-M(\chi,\alpha)\)（\(\alpha\) の奇関数）：すべての鏡像対称対は恒等的に打ち消し合う（\(M(\chi,\alpha)+M(\chi,-\alpha)=0\)）。
 \end{enumerate}
-その結果、鏡像対称性の破れた孤立静止雲（半直線から外れた相方に鏡像対が欠けている配置）は、いかなる外部偶力もなしに、対数を通じて読み取られる球面幾何学そのものから非零の図角運動量を獲得する。
+重要な点として、等しい図距離 \(\chi\) にある等質量の二体組自体は角二等分線に関して鏡映対称であるため、図原点まわり（\(\mathbf{x}_{a}\times\mathbf{v}_{a}^{\mathrm{chart}}+\mathbf{x}_{b}\times\mathbf{v}_{b}^{\mathrm{chart}}=\mathbf{0}\)）および中点まわりの正味図トルクはいずれも恒等的に零となる。鏡像対称性を破ると直ちに外部偶力なしの非零正味図トルクが現れる。すなわち、等距離 \(\chi\) にある不等質量 \(m_{a},m_{b}>0\) に対して等結合の大円力は図重心 \(\mathbf{x}_{\mathrm{cm}}=(m_{a}\mathbf{x}_{a}+m_{b}\mathbf{x}_{b})/(m_{a}+m_{b})\) まわりに厳密な正味トルク \(\tau_{\mathrm{cm}}=\frac{m_{b}-m_{a}}{m_{a}+m_{b}}\,M(\chi,\alpha)\) を生じ、不等距離 \(\chi_{a},\chi_{b}\in(0,\pi)\) に対して原点まわりの正味図トルクは
+\begin{equation}
+\label{eq:unequal-dist-torque}
+\bigl(\mathbf{x}_{a}\times\mathbf{v}_{a}^{\mathrm{chart}}+\mathbf{x}_{b}\times\mathbf{v}_{b}^{\mathrm{chart}}\bigr)_{z}
+=\sin\chi_{a}\sin\chi_{b}\!\left(\frac{\chi_{a}^{2}}{\sin^{2}\chi_{a}}-\frac{\chi_{b}^{2}}{\sin^{2}\chi_{b}}\right)\sin\alpha
+\end{equation}
+となる。これは \(\chi/\sin\chi\) が \((0,\pi)\) で厳密に単調増加することから \(\chi_{a}\neq\chi_{b}\) かつ \(\alpha\in(0,\pi)\) で厳密に非零でありながら、なお \(\alpha\) の奇関数であるため鏡像対は恒等的に打ち消し合う。その結果、鏡像対称性の破れた孤立静止雲は、対数を通じて読み取られる球面幾何学そのものから非零の図角運動量を獲得する。
 
 \subsection{四次内側抑制、厳密動径単調性、および \texorpdfstring{\(120^{\circ}\)}{120°} 角度ピーク}
 
-式~\eqref{eq:chord-moment} を動径成層した円盤銀河および広がった不規則銀河へ適用するため、動径因子 \(h(\chi)\equiv\chi(\chi-\sin\chi\cos\chi)\) と角度因子 \(g(\alpha)\equiv(1-\cos\alpha)\sin\alpha\) を分離し、二つの厳密大域評価を証明する（Lean~4 で検証済み）：
+式~\eqref{eq:chord-moment} を動径成層した円盤銀河および広がった不規則銀河へ適用するため、動径因子 \(h(\chi)\equiv\chi(\chi-\sin\chi\cos\chi)\) と角度因子 \(g(\alpha)\equiv(1-\cos\alpha)\sin\alpha\) を分離し、二つの厳密大域評価を確立する：
 
 \begin{itemize}
   \item \textbf{四次内側抑制と厳密動径増加性。} \(\delta(\chi)=\frac{2}{3}\chi^{3}-(\chi-\sin\chi\cos\chi)\) とおくと、\(\delta(0)=0\) かつすべての \(\chi>0\) で \(\delta'(\chi)=2(\chi^{2}-\sin^{2}\chi)>0\) となり、大域評価
@@ -298,10 +328,10 @@ M(\chi,\alpha)=(1-\cos\alpha)\,\chi\,(\chi-\sin\chi\cos\chi)\sin\alpha
   \label{eq:quartic-bound}
   0<\chi-\sin\chi\cos\chi<\frac{2}{3}\chi^{3},
   \qquad
-  0<h(\chi)=\chi(\chi-\sin\chi\cos\chi)<\frac{2}{3}\chi^{4}
+  \frac{2}{3}\chi^{4}-\frac{2}{15}\chi^{6}<h(\chi)=\chi(\chi-\sin\chi\cos\chi)<\frac{2}{3}\chi^{4}
   \qquad (\forall\chi>0)
   \end{equation}
-  と \(\chi\to 0^{+}\) での漸近形 \(h(\chi)=\frac{2}{3}\chi^{4}-\frac{4}{15}\chi^{6}+O(\chi^{8})\) が確立される。さらに厳密導関数
+  ならびに \(\chi\to 0^{+}\) での交代小角展開 \(h(\chi)=\frac{2}{3}\chi^{4}-\frac{2}{15}\chi^{6}+\frac{4}{315}\chi^{8}-\cdots\)（および大域上界 \(h(\chi)<\frac{2}{3}\chi^{4}-\frac{2}{15}\chi^{6}+\frac{4}{315}\chi^{8}\)）が確立される。さらに厳密導関数
   \begin{equation}
   \label{eq:h-mono}
   h'(\chi)=2\chi\sin^{2}\chi+(\chi-\sin\chi\cos\chi)>0
@@ -349,7 +379,7 @@ dIrr 可視部／外側 \(\mathrm{HI}\) & \(2.00\) & \(4.757\)        & \(10.67\
 \qquad
 \mathbb{E}\!\left[\left(\sum_{j=1}^{n}\sigma_{j}m_{j}\right)^{2}\right]=\sum_{j=1}^{n}m_{j}^{2}>0
 \end{equation}
-を満たす。いま収縮する原始銀河雲を動径方向に二つの入れ子帯――内側帯（\(I\), \(\chi_{\mathrm{in}}<1\)）と外側帯（\(O\), \(\chi_{\mathrm{out}}\gtrsim 1\)）――へ分割し、非零の正味モーメント大きさ \(m_{I}>0,m_{O}>0\) と独立な鏡像破れ符号 \((\sigma_{I},\sigma_{O})\in\{+1,-1\}^{2}\) を与える。四通りの符号割当てについて一様平均をとれば（Lean~4 で検証済み）：
+を満たす。いま収縮する原始銀河雲を動径方向に二つの入れ子帯――内側帯（\(I\), \(\chi_{\mathrm{in}}<1\)）と外側帯（\(O\), \(\chi_{\mathrm{out}}\gtrsim 1\)）――へ分割し、非零の正味モーメント大きさ \(m_{I}>0,m_{O}>0\) と独立な鏡像破れ符号 \((\sigma_{I},\sigma_{O})\in\{+1,-1\}^{2}\) を与える。四通りの符号割当てについて一様平均をとれば：
 \begin{equation}
 \label{eq:two-zone}
 \mathbb{E}[\sigma_{I}m_{I}+\sigma_{O}m_{O}]=0,
@@ -409,7 +439,7 @@ I_{3}\dot{\omega}_{3}=(I_{1}-I_{2})\omega_{1}\omega_{2}
 \end{equation}
 となる。
 
-ここから\textbf{扁平円盤安定性障害（Oblate Disk Stability Obstruction）}が導かれる：いかなる扁平銀河円盤（\(0<c<b\le a\)）においても、円盤法線 \(z\) は\emph{最大}主慣性モーメント \(I_{3}=I_{z}\) を担い、その線形固有値二乗 \(\lambda_{3}^{2}\) は厳密に負である。さらに軸対称円盤（\(a=b\)）では \(I_{1}=I_{2}\) となり中間成長率 \(\lambda_{2}^{2}\) すら恒等的に消える。したがって\emph{法線軸まわりに落ち着いて回転する平坦円盤は、オイラー方程式の下で厳密に線形安定である。} 中間軸不安定性が作用し得るのは、スピン軸が中間主軸 \(I_{2}\) 近傍を向いた真の三軸成分（\(I_{1}<I_{2}<I_{3}\)）――すなわち厚い三軸矮小不規則銀河、中心からずれた棒構造、転倒する三軸原始銀河雲、あるいは大きく歪んだ外側ガス外層――に限られる。
+ここから\textbf{扁平円盤安定性障害（Oblate Disk Stability Obstruction）}が導かれる：いかなる扁平銀河円盤（\(0<c<b\le a\)）においても、円盤法線 \(z\) は\emph{最大}主慣性モーメント \(I_{3}=I_{z}\) を担い、その線形固有値二乗 \(\lambda_{3}^{2}\) は厳密に負である。さらに軸対称円盤（\(a=b\)、すなわち \(0<I_{1}=I_{2}<I_{3}\)）では、\(\lambda_{3}^{2}=-((I_{3}-I_{1})/I_{1})^{2}\Omega^{2}<0\) が厳密に負のまま保たれる一方、二つの赤道成長率はいずれも恒等的に消える（\(\lambda_{1}^{2}=\lambda_{2}^{2}=0\)）。したがって\emph{法線軸まわりに落ち着いて回転する平坦円盤は、オイラー方程式の下で厳密に線形安定である。} 中間軸不安定性が作用し得るのは、スピン軸が中間主軸 \(I_{2}\) 近傍を向いた真の三軸成分（\(I_{1}<I_{2}<I_{3}\)）――すなわち厚い三軸矮小不規則銀河、中心からずれた棒構造、転倒する三軸原始銀河雲、あるいは大きく歪んだ外側ガス外層――に限られる。
 
 \subsection{厳密ジャニベコフ・セパラトリクス、待ち時間支配、および銀河時間尺度}
 
@@ -438,17 +468,17 @@ C=B\sqrt{\frac{I_{2}(I_{2}-I_{1})}{I_{3}(I_{3}-I_{1})}}
 \label{eq:t-cross}
 t_{\mathrm{cross}}=\frac{\log 3}{k}
 \end{equation}
-を要するのに対し、線形率 \(k\) で成長する相対振幅 \(\varepsilon=\sqrt{(I_{1}\omega_{1}^{2}+I_{3}\omega_{3}^{2})/(I_{2}B^{2})}\in(0,1/2)\) の微小横残差が反転に達するまでの待ち時間は
+を要するのに対し、線形率 \(k\) で振幅 \(1/2\) まで指数成長する相対振幅 \(\varepsilon=\sqrt{(I_{1}\omega_{1}^{2}+I_{3}\omega_{3}^{2})/(I_{2}B^{2})}\in(0,1/2)\)（厳密セパラトリクス上では恒等的に \(\operatorname{sech}(kt)\) に等しい）の微小横残差が要する待ち時間は
 \begin{equation}
 \label{eq:t-wait}
 t_{\mathrm{wait}}(\varepsilon)=\frac{1}{k}\log\!\left(\frac{1}{2\varepsilon}\right)
 \end{equation}
-である。\(0<\varepsilon<1/6\) のとき常に \(\log(1/(2\varepsilon))>\log 3\) ゆえ厳密に \(t_{\mathrm{wait}}(\varepsilon)>t_{\mathrm{cross}}\) であり、\(t_{\mathrm{cross}}\) が固定されたまま \(\varepsilon\to 0^{+}\) で \(t_{\mathrm{wait}}(\varepsilon)\to\infty\) となる。正準重み \(e^{-\beta E}\)（分散 \(1/(\beta I_{i})\) の三つの中心化ガウス分布の積）の下で、臨界曲面ギャップ
+である。\(0<\varepsilon<1/6\) のとき常に \(\log(1/(2\varepsilon))>\log 3\) ゆえ厳密に \(t_{\mathrm{wait}}(\varepsilon)>t_{\mathrm{cross}}\) であり、\(t_{\mathrm{cross}}\) が固定されたまま \(\varepsilon\to 0^{+}\) で \(t_{\mathrm{wait}}(\varepsilon)\to\infty\) となる。さらに厳密セパラトリクス上で \(\operatorname{sech}(kt_{0})=\varepsilon\)（\(t_{0}<0\)）から半振幅通過入口 \(t_{-}=-(\log 3)/(2k)\) までに要する実際の遷移時間は \(T_{\mathrm{exact}}(\varepsilon)=\frac{1}{k}\log\bigl((1+\sqrt{1-\varepsilon^{2}})/(\sqrt{3}\,\varepsilon)\bigr)\) であり、すべての \(\varepsilon\in(0,1/2)\) で厳密に \(t_{\mathrm{wait}}(\varepsilon)<T_{\mathrm{exact}}(\varepsilon)\) を満たす（\(T_{\mathrm{exact}}(\varepsilon)>t_{\mathrm{cross}}\) はより広い範囲 \(0<\varepsilon<3\sqrt{3}/14\approx 0.371\) で成立する）。したがって式~\eqref{eq:t-wait} は実際の滞留時間に対する厳密な保守的下界を与える。正準重み \(e^{-\beta E}\)（分散 \(1/(\beta I_{i})\) の三つの中心化ガウス分布の積）の下で、臨界曲面ギャップ
 \begin{equation}
 \label{eq:gap}
 L^{2}-2EI_{2}=I_{1}(I_{1}-I_{2})\omega_{1}^{2}+I_{3}(I_{3}-I_{2})\omega_{3}^{2}
 \end{equation}
-は \(\omega_{2}\) に依存せず、\((1,0,0)\) で負、\((0,0,1)\) で正をとり、正準平均 \((I_{1}+I_{3}-2I_{2})/\beta\) は三軸切片幾何にわたって両符号をとり（例：\((a,b,c)=(1,2,3)\) で負、\((1,2,5/2)\) で正）、滞留帯 \(\varepsilon\in(0,1/6)\) に厳密に正の測度を割り当てる。
+は \(\omega_{2}\) に依存せず、\((1,0,0)\) で負、\((0,0,1)\) で正をとり、正準平均 \((I_{1}+I_{3}-2I_{2})/\beta\) は六切片三軸幾何 \(0<a<b<c\) にわたって \(2(2b^{2}-a^{2}-c^{2})/\beta\) に等しく両符号をとり（例：\((a,b,c)=(1,2,3)\) で負、\((1,2,5/2)\) で正）、非空な開滞留帯 \(\varepsilon\in(0,1/6)\) に厳密に正の測度を割り当てる。
 
 穏やかな三軸性 \(I_{1}:I_{2}:I_{3}=1:1.3:1.8\)（\(k/B=\sqrt{0.3\times 0.5/1.8}\approx 0.289\)）に対して銀河公転振動数 \(B=\Omega_{\mathrm{circ}}=v/r\) で式~\eqref{eq:t-cross}--\eqref{eq:t-wait}を評価すると、銀河質量スペクトル全体にわたって不安定性が\emph{天体物理学的に速い}時間尺度で働くことがわかる：
 \begin{itemize}
@@ -464,17 +494,18 @@ L^{2}-2EI_{2}=I_{1}(I_{1}-I_{2})\omega_{1}^{2}+I_{3}(I_{3}-I_{2})\omega_{3}^{2}
 これらの速い銀河時間尺度にもかかわらず、ジャニベコフ効果の非公式な議論でしばしば混同される、さらに深い第二の幾何学的区別が存在する。
 
 \paragraph{定理（無トルク運動の半球ロック）。}
-\emph{\(I_{1},I_{2},I_{3}>0\) かつ \(\boldsymbol{\omega}\neq\mathbf{0}\) を満たすすべての無トルク剛体軌道――とりわけ厳密ジャニベコフ・セパラトリクス~\eqref{eq:separatrix}――に沿って、慣性角運動量 \(\mathbf{L}_{\mathrm{lab}}\) は厳密に一定であり、瞬間角速度との内積は}
+\emph{\(I_{1},I_{2},I_{3}>0\) かつ \(\boldsymbol{\omega}(t_{0})\neq\mathbf{0}\) を満たし、\(\dot{R}=R\widehat{\boldsymbol{\omega}}\) に従う任意の直交姿勢写像 \(R(t)\in\mathrm{O}(3)\) の下でオイラー方程式~\eqref{eq:euler}を解くすべての微分可能な無トルク剛体軌道――とりわけ厳密ジャニベコフ・セパラトリクス~\eqref{eq:separatrix}――に沿って、慣性角運動量 \(\mathbf{L}_{\mathrm{lab}}=R(t)\mathbf{L}_{\mathrm{body}}(t)\) は厳密に一定（\(\dot{\mathbf{L}}_{\mathrm{lab}}=\mathbf{0}\)）であり、瞬間角速度との内積は}
 \begin{equation}
 \label{eq:hemisphere-lock}
 \mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}(t)
+=\mathbf{L}_{\mathrm{body}}(t)\cdot\boldsymbol{\omega}_{\mathrm{body}}(t)
 =I_{1}\omega_{1}(t)^{2}+I_{2}\omega_{2}(t)^{2}+I_{3}\omega_{3}(t)^{2}
-=2E=I_{2}B^{2}>0
+=2E>0
 \qquad (\forall t\in\mathbb{R})
 \end{equation}
-\emph{を満たす。}
+\emph{を満たす（セパラトリクス上では \(2E=I_{2}B^{2}\)）。}
 
-式~\eqref{eq:hemisphere-lock}（Lean~4 にて \texttt{separatrix\_hemisphere\_lock} として検証済み）の物理的意味は決定的である。無トルク・ジャニベコフ反転のあいだ、剛体固定座標成分 \(\omega_{2}=\boldsymbol{\omega}\cdot\mathbf{e}_{2}\) が \(-B\) から \(+B\) へ符号を変えるのは、剛体そのものが固定ベクトル \(\mathbf{L}_{\mathrm{lab}}\) に対して\emph{\(180^{\circ}\) 上下転倒する}からである。慣性角運動量 \(\mathbf{L}_{\mathrm{lab}}\) の向きは一度も変わらず、\(\boldsymbol{\omega}_{\mathrm{lab}}(t)\) は北半球 \(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}>0\) の内部に厳密に閉じ込められたまま赤道面 \(\mathbf{L}_{\mathrm{lab}}^{\perp}\) を決して横切らない。
+式~\eqref{eq:hemisphere-lock}の物理的意味は決定的である。無トルク・ジャニベコフ反転のあいだ、剛体固定座標成分 \(\omega_{2}=\boldsymbol{\omega}\cdot\mathbf{e}_{2}\) が \(-B\) から \(+B\) へ符号を変えるのは、剛体そのものが固定ベクトル \(\mathbf{L}_{\mathrm{lab}}\) に対して\emph{\(180^{\circ}\) 上下転倒する}からである。慣性角運動量 \(\mathbf{L}_{\mathrm{lab}}\) の向きは一度も変わらず、\(\boldsymbol{\omega}_{\mathrm{lab}}(t)\) は北半球 \(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}>0\) の内部に厳密に閉じ込められたまま赤道面 \(\mathbf{L}_{\mathrm{lab}}^{\perp}\) を決して横切らない。
 
 \textbf{したがって、単一剛体の無トルク中間軸反転だけでは慣性逆回転（\(\mathbf{L}_{\mathrm{out}}\cdot\mathbf{L}_{\mathrm{in}}<0\)）を生み出すことはできない。} 代わりにそれは三軸構造の正真正銘の\emph{三次元姿勢反転}（第~\ref{sec:irregular}~節）を駆動し、慣性スピン反転には真に非零のトルクが必要となる。
 
@@ -489,7 +520,7 @@ L^{2}-2EI_{2}=I_{1}(I_{1}-I_{2})\omega_{1}^{2}+I_{3}(I_{3}-I_{2})\omega_{3}^{2}
   U_{\mathrm{quad}}(\theta)=-U_{0}\cos^{2}\theta
   \qquad (U_{0}>0)
   \end{equation}
-  の中で向きを緩和する。Lean~4（\texttt{retrograde\_symmetry\_and\_settling\_basins}）で形式検証された通り、\(U_{\mathrm{quad}}(\theta)\) は不安定な極尾根 \(\theta=\pi/2\) で隔てられた二つの対称な大域極小 \(\theta=0\)（共平面順行）と \(\theta=\pi\)（共平面逆行）を持つ。第~1~段階によって角運動量が逆行半球 \(\theta>\pi/2\) へ入った外側ガスは、散逸的に平坦で薄い\emph{厳密共平面逆回転円盤}へと沈降し、順行ガスとまったく同じ DST 速度 \(|v(r)|=\sqrt{v_{\mathrm{bar}}^{2}\,x\coth x}\) で公転する。逆に低質量で厚い三軸不規則銀河のように \(U_{0}\) が弱い場合、この緩和は宇宙年齢内に完了せず、銀河は歪み・不整合・転倒状態にとどまる。
+  の中で向きを緩和する。厳密導関数 \(U_{\mathrm{quad}}'(\theta)=U_{0}\sin(2\theta)\) および \(U_{\mathrm{quad}}''(\theta)=2U_{0}\cos(2\theta)\) から明らかな通り、\(U_{\mathrm{quad}}(\theta)\) は不安定な極尾根 \(\theta=\pi/2\)（\(U_{\mathrm{quad}}''=-2U_{0}<0\)）で隔てられた二つの対称かつ厳密に安定な大域極小 \(\theta=0\)（共平面順行）と \(\theta=\pi\)（共平面逆行、\(U_{\mathrm{quad}}''=2U_{0}>0\)）を持ち、\((0,\pi/2)\) 全域で \(\theta=0\) へ向かう復元勾配、\((\pi/2,\pi)\) 全域で \(\theta=\pi\) へ向かう復元勾配を与える。第~1~段階によって角運動量が逆行半球 \(\theta>\pi/2\) へ入った外側ガスは、散逸的に平坦で薄い\emph{厳密共平面逆回転円盤}へと沈降し、順行ガスとまったく同じ DST 速度 \(|v(r)|=\sqrt{v_{\mathrm{bar}}^{2}\,x\coth x}\) で公転する。逆に低質量で厚い三軸不規則銀河のように \(U_{0}\) が弱い場合、この緩和は宇宙年齢内に完了せず、銀河は歪み・不整合・転倒状態にとどまる。
 \end{enumerate}
 
 以下ではこの統一的な数学装置を、それが自然に照らし出す二大銀河種族――不規則銀河（第~\ref{sec:irregular}~節）および逆回転（逆転）銀河（第~\ref{sec:counter-rotation}~節）――へ体系的に適用する。
@@ -541,14 +572,16 @@ L^{2}-2EI_{2}=I_{1}(I_{1}-I_{2})\omega_{1}^{2}+I_{3}(I_{3}-I_{2})\omega_{3}^{2}
 ガス優勢な矮小不規則銀河（SPARC、THINGS、LITTLE THINGS の高分解能矮小銀河標本~\cite{walter2008,deblok2008,hunter2012,oh2015,lelli2016}）は、動径 DST 則 \(v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x\) に対する最も純粋な経験的検証場を提供する：
 \begin{enumerate}
   \item \textbf{恒星質量光度比の不確定性の最小化。} dIrr では中性水素（\(\mathrm{HI}\) と原始ヘリウム）が全バリオン質量の \(50\text{--}90\%\) を占めることが多く、バルジ優勢渦巻銀河に比べて恒星質量光度比 \(\Upsilon_{\star}\) の不定性が極めて小さいまま、\(21\,\mathrm{cm}\) 電波干渉観測から \(v_{\mathrm{bar}}(r)\) が直接定まる。
-  \item \textbf{カスプ--コア問題の自然な解消。} 内包バリオン質量がほぼ剛体的に \(M(r)\propto r^{3}\) と増える（したがって \(g_{N}(r)\propto r\)、\(x(r)=\sqrt{a_{0}/g_{N}(r)}\propto r^{-1/2}\)）緩やかな上昇コアにおいて、DST 則~\eqref{eq:dst-accel-law}は
+  \item \textbf{カスプ--コア問題の自然な緩和。} 一様密度 \(\rho_{\mathrm{b}}\) の緩やかな上昇バリオンコアにおいて内包バリオン質量が \(M(r)=\frac{4}{3}\pi\rho_{\mathrm{b}}r^{3}\) と増える（したがって \(g_{N}(r)=Cr\)（\(C=\frac{4}{3}\pi G\rho_{\mathrm{b}}\)）、\(x(r)=\sqrt{a_{0}/(Cr)}\propto r^{-1/2}\to\infty\)（\(r\to 0^{+}\)））とき、DST 則~\eqref{eq:dst-accel-law}と一般ファントム密度恒等式~\eqref{eq:phantom-general}は厳密な内側漸近形
   \begin{equation}
   \label{eq:dirr-core}
-  g(r)=g_{N}(r)\,x(r)\coth x(r)\xrightarrow{\;x\gg 1\;}\sqrt{a_{0}\,g_{N}(r)}\propto r^{1/2},
+  g(r)\sim\sqrt{a_{0}C}\,r^{1/2},
   \qquad
-  v(r)=\sqrt{r\,g(r)}\propto r^{3/4}
+  v(r)\sim (a_{0}C)^{1/4}\,r^{3/4},
+  \qquad
+  \rho_{\mathrm{ph}}(r)\sim\frac{5\sqrt{a_{0}C}}{8\pi G}\,r^{-1/2}
   \end{equation}
-  を与える。ニュートン観測者が \(g_{N}(r)\) を差し引いて \(g(r)-g_{N}(r)\) に球対称暗黒ハローを当てはめるとき、普遍的異常加速度上限 \(0<g(r)-g_{N}(r)<a_{0}/3\)~\eqref{eq:accel-cap} と厳密正値性~\eqref{eq:phantom-rho}は中心発散するカスプ型加速度を禁止し、THINGS や LITTLE THINGS 矮小銀河で観測される経験的擬等温コア~\cite{deblok2008,oh2015}を密接に模倣する滑らかで浅い見かけ内側ハロー勾配を――暗黒粒子も超新星フィードバック調整も一切なしに――生み出す。
+  を与え、異常加速度 \(g(r)-g_{N}(r)\) は大域上限 \(a_{0}/3\)~\eqref{eq:accel-cap} の下に保たれたまま \(r\to 0^{+}\) で連続的に零へ収束する。対照的に NFW \(r^{-1}\) カスプは中心で有限正定数の加速度 \(g_{\mathrm{NFW}}(0^{+})=2\pi G\rho_{s}r_{s}>0\) と二倍の内側密度勾配指数を維持する。したがって DST は、暗黒粒子も超新星フィードバック調整もなしに、急峻な NFW カスプを厳密に正で緩やかに上昇する回転曲線と浅い見かけ内側ハロー勾配（\(\gamma_{\mathrm{ph}}=1/2\)）へ置き換え、THINGS や LITTLE THINGS 矮小銀河で観測される経験的な浅い内側プロファイル~\cite{deblok2008,oh2015}とよく整合する。
   \item \textbf{\(\coth 1\approx 1.313\) および漸近 BTFR の鋭い検証。} 外側半径 \(r\ge 3R\)（\(3\times 10^{8}\,M_{\odot}\) の dIrr ではすでに \(r\approx 1.8\,\mathrm{kpc}\) で到達）では式~\eqref{eq:btfr}が \(0.25\%\) 以上の精度で \(v_{\infty}=(GM_{\mathrm{b}}a_{0})^{1/4}\) への収束を保証する。一方、明るい不規則銀河やマゼラン型渦巻銀河（\(M_{\mathrm{b}}\sim 10^{9}\text{--}5\times 10^{9}\,M_{\odot}\)）は十分に分解された内側円盤で遷移屈曲点 \(g_{N}=a_{0}\)（\(x=1\)）を直接またぐ。ここでは DST の厳格な零パラメータ予言 \(\nu_{\mathrm{DST}}(1)=\coth 1\approx 1.313\) が経験的 MLS フィット \(\nu_{\mathrm{MLS}}(1)\approx 1.582\) より \(17\%\) 低く（表~\ref{tab:rar-compare}）、鋭敏な反証テストを与える。
 \end{enumerate}
 
@@ -656,7 +689,7 @@ DST では、この形態相図全体が三つの物理パラメータ――(1)~
 ガス欠乏 S0／早期型円盤 & \(\chi_{\mathrm{in}}\ll 1\), \(\chi_{\mathrm{out}}\gtrsim 1\) & 扁平（\(I_{3}\) 安定）、強い \(U_{0}\) & 極めて少ない（\(f_{\mathrm{gas}}\ll 1\)） & \textbf{高い逆回転発現率}（20--40\%）：外側逆行流が衝撃を生き延び \(\theta=\pi\) へ綺麗に沈降（クラス~I, II, IV） \\
 大質量 HSB 渦巻銀河 & \(\chi_{\mathrm{in}}\ll 1\), \(\chi_{\mathrm{out}}\gtrsim 1\) & 扁平（\(I_{3}\) 安定）、強い \(U_{0}\) & 中〜多量 & \textbf{秩序ある順行円盤；低い逆回転率（\(<10\%\)）}：内側ガスが小規模逆行流入を打消し、稀な生存分は外側 \(\mathrm{HI}\) へ隔離（クラス~III） \\
 マゼラン型不規則銀河（Im/Sm） & \(\chi\sim 1\text{--}2\), \(h\sim 1\text{--}4\) & やや厚い／三軸、中程度 \(U_{0}\) & 多い & \textbf{強い \(m=1,3\) 片寄り}、中心ずれ棒、歪んだまたは部分逆回転外側 \(\mathrm{HI}\) 外層 \\
-矮小不規則銀河（dIrr / LSB） & \(\chi\gtrsim 1.5\text{--}3\), \(h\gg 1\) & 厚い三軸（\(I_{1}<I_{2}<I_{3}\)）、弱い \(U_{0}\) & ガス優勢 & \textbf{コア型見かけハロー}、持続的な非円片寄り、間欠的ジャニベコフ姿勢転倒、未緩和 \(\mathrm{HI}\) ワープおよび極・逆行外層 \\
+矮小不規則銀河（dIrr / LSB） & \(\chi\gtrsim 1.5\text{--}3\), \(h\gg 1\) & 厚い三軸（\(I_{1}<I_{2}<I_{3}\)）、弱い \(U_{0}\) & ガス優勢 & \textbf{浅い見かけハロー（\(\rho_{\mathrm{ph}}\propto r^{-1/2}\)）}、持続的な非円片寄り、間欠的ジャニベコフ姿勢転倒、未緩和 \(\mathrm{HI}\) ワープおよび極・逆行外層 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -703,21 +736,21 @@ DST には\emph{冷たい暗黒物質ハローが存在しない}ため、暗黒
 \label{sec:ledger}
 % ============================================================================
 
-機械検証された数学、天体物理学的統合、観測入力、および開いた力学的課題の間の透明性を厳格に保つため、表~\ref{tab:ledger} に本稿のすべての結果を対応する Lean~4 検証モジュールとともに分類する。
+厳密な数学定理、天体物理学的統合、観測入力、および開いた力学的課題の間の透明性を厳格に保つため、表~\ref{tab:ledger} に本稿で確立したすべての結果を分類する。
 
 \begin{table}[ht]
 \centering
-\caption{DST 銀河セクターにおける証明済み定理、天体物理学的推論、観測入力、および開いた力学的境界の認識論的分類。}
+\caption{DST 銀河セクターにおける厳密定理、観測入力、および開いた力学的境界の認識論的分類。}
 \label{tab:ledger}
 \footnotesize
-\begin{tabular}{@{}L{0.18\textwidth}L{0.48\textwidth}L{0.26\textwidth}@{}}
+\begin{tabular}{@{}L{0.20\textwidth}L{0.56\textwidth}L{0.18\textwidth}@{}}
 \toprule
-\textbf{分類} & \textbf{命題／パラメータ} & \textbf{状態／Lean~4 モジュール} \\
+\textbf{分類} & \textbf{命題／パラメータ} & \textbf{認識論的位置づけ} \\
 \midrule
-厳密定理（\(x\coth x\) 則） & サンドイッチ評価 \(\max(1,x)<x\coth x<1+x\)；上側からの BTFR \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\)；\(3R\) 以遠の \(0.25\%\) 平坦性；\(1.31<\coth 1<1.32\)；通常動径対蹠極 \(\sin(\pi R/R)=0\) & 証明済み（\texttt{Galactic.lean}） \\
-厳密定理（新動径評価） & 普遍上限 \(0<g-g_{N}<a_{0}/3\)；ファントム密度正値性 \(\sinh(2x)>2x\)；平面レイリー安定性 \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\) & 証明済み（\texttt{GalacticInstability.lean}） \\
-厳密定理（\(S^{3}\) 対数図） & 左並進不変性 \(\rho(ga,gb)=\rho(a,b)\)；図速度 \((\chi\cot\chi,0,\chi)\)；弦モーメント \(M(\chi,\alpha)\) の正値性と鏡像打消し；厳密ジャニベコフ・セパラトリクス & 証明済み（\texttt{ThreeSphereLog.lean}） \\
-厳密定理（新不安定性） & 四次内側上限 \(0<h(\chi)<\frac{2}{3}\chi^{4}\)、単調性 \(h'(\chi)>0\)、\(120^{\circ}\) ピーク；扁平主軸安定性；半球ロック \(\mathbf{L}\cdot\boldsymbol{\omega}=2E>0\)；待ち時間支配（\(\varepsilon<1/6\)）；正準ギャップ両符号；二帯 \(50\%\) 鏡像アンサンブル；対称 \(\theta=0,\pi\) 沈降盆地 & 証明済み（\texttt{GalacticInstability.lean}） \\
+厳密定理（\(x\coth x\) 則） & 双対像部分分数恒等式~\eqref{eq:dual-image-sum}；サンドイッチ評価 \(\max(1,x)<x\coth x<1+x\)；大域弱場交代評価 \(1+\frac{x^{2}}{3}-\frac{x^{4}}{45}<x\coth x<1+\frac{x^{2}}{3}-\frac{x^{4}}{45}+\frac{2x^{6}}{945}\)；上側からの BTFR \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\)；\(3R\) 以遠の \(0.25\%\) 平坦性；\(1.31<\coth 1<1.32\) および \(\nu_{\mathrm{std}}(1)<\nu_{\mathrm{DST}}(1)<\nu_{\mathrm{MLS}}(1)<\nu_{\mathrm{simp}}(1)\)；通常動径対蹠極 \(\sin(\pi R/R)=0\)；共有パッチ遮蔽上限 \((m/M_{\mathrm{gal}})(a_{0}/3)\) & 厳密定理 \\
+厳密定理（動径安定性・ハロー） & \(a_{0}/3\) から \(0\) へ厳密減少する普遍上限 \(0<g-g_{N}<a_{0}/3\)；任意の単調非減少球対称 \(M(r)\) の外部・内部全域でのファントム密度正値性 \(\rho_{\mathrm{ph}}>0\) と一様コア勾配 \(\rho_{\mathrm{ph}}\propto r^{-1/2}\)；平面レイリー安定性 \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\)（広がった \(M(r)\) 内部全域でも \(>1\)）および \(v\mapsto -v\) 対称性 & 厳密定理 \\
+厳密定理（\(S^{3}\) 対数図） & 左並進不変性 \(\rho(ga,gb)=\rho(a,b)\)；相対ローター接ベクトルと非平行な図速度 \((\chi\cot\chi,0,\chi)\)；弦モーメント \(M(\chi,\alpha)\) の幾何学的導出、不等質量・不等距離トルク、および鏡像打消し；厳密ジャニベコフ・セパラトリクス & 厳密定理 \\
+厳密定理（三軸不安定性・沈降） & 四次〜六次評価 \(\frac{2}{3}\chi^{4}-\frac{2}{15}\chi^{6}<h(\chi)<\frac{2}{3}\chi^{4}\)、単調性 \(h'(\chi)>0\)、厳密 \(120^{\circ}\) ピーク；扁平および軸対称主軸安定性；一般の無トルク半球ロック \(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}=2E>0\)；待ち時間支配（\(t_{\mathrm{wait}}<T_{\mathrm{exact}}\)）；正準ギャップ符号判定式；一般 \(n\) 相方および二帯 \(50\%\) 鏡像アンサンブル；対称 \(\theta=0,\pi\) 沈降盆地と不安定極尾根 \(\theta=\pi/2\) & 厳密定理 \\
 観測入力 & 万有引力定数 \(G\)；普遍加速度尺度 \(a_{0}\approx 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\)；経験的銀河サーベイデータ（SPARC、THINGS、LITTLE THINGS、ATLAS\(^{3\mathrm{D}}\)、MaNGA、SAMI の回転曲線・軸比・片寄り・逆回転人口統計） & 経験的入力（\(\mathrm{Cl}(3,1)\) から非導出） \\
 開いた力学的境界 & \(a_{0}\) の微視的導出；埋込部分系（太陽系・広連星）および超広域 LSB 矮小銀河（\(r/R>\pi\)）に対する自己整合的多パッチ／外部場作用；\(S^{3}\) 弦トルク・不規則片寄り・バリオンのみ \(x\coth x\) 小規模合体の完全 \(N\) 体＋流体シミュレーション；ボイド逆回転銀河の人口統計ベースライン & 未解決研究課題 \\
 \bottomrule
@@ -735,7 +768,7 @@ DST には\emph{冷たい暗黒物質ハローが存在しない}ため、暗黒
 \begin{enumerate}
   \item \textbf{\(x\coth x\) 回転則の厳密大域構造。} コンパクト双対三次元球面方向に周期重力像を並べることで、極のない級数 \(\frac{1}{rR}\coth(r/R)=\frac{1}{r^{2}}+2\sum_{n\ge 1}(r^{2}+n^{2}\pi^{2}R^{2})^{-1}\) が得られ、普遍的異常加速度上限 \(0<g-g_{N}<a_{0}/3\)、厳密に正の見かけ暗黒ハロー密度 \(\rho_{\mathrm{ph}}>0\)、上側からの厳密な BTFR 収束、および至るところでの厳密な平面レイリー安定性 \(\kappa_{\mathrm{ep}}^{2}/\Omega_{\mathrm{circ}}^{2}=2-2x/\sinh(2x)\in(1,2)\) と \(v\mapsto -v\) 符号対称性が強制される。
   \item \textbf{\(S^{3}\) 対数図トルクと三軸回転不安定性の厳密境界。} 平面 \(x\coth x\) 力学は円軌道を不安定化することも円盤スピンを反転することもできない。\(S^{3}\) 対数図上で無トルク中間軸（ジャニベコフ）不安定性は速い銀河時間尺度（\(t_{\mathrm{cross}}\sim 50\text{--}330\,\mathrm{Myr}\)、\(t_{\mathrm{wait}}\sim 0.1\text{--}1.4\,\mathrm{Gyr}\)）で作動するものの、扁平円盤の慣性角運動量を反転する機構としては二重に妨げられている：扁平円盤は線形安定な最大主軸 \(I_{3}\) まわりに回転しており、半球ロック定理（\(\mathbf{L}_{\mathrm{lab}}\cdot\boldsymbol{\omega}_{\mathrm{lab}}=2E>0\)）が無トルク反転を固定 \(\mathbf{L}_{\mathrm{lab}}\) での剛体姿勢転倒へ制限する。無合体の正真正銘の慣性スピン再配向は、ニュートン核での \(\frac{2}{3}\chi^{4}\) 抑制から \(\chi\gtrsim 1\) で \(O(1\text{--}7)\) へ急上昇し、\(120^{\circ}\)（\(m=1,3\)）で最大値をとり、独立二帯符号割当ての \(50\%\) で内外逆符号トルクを生む鏡像破れ \(S^{3}\) 弦トルクと、対称赤道盆地 \(\theta=0,\pi\) への散逸四重極沈降との結合から生じる。
-  \item \textbf{不規則銀河の統一 DST 力学。} 不規則銀河は低いバリオン表面密度（\(\Sigma_{\mathrm{b}}\lesssim a_{0}/(2\pi G)\)）を持つため、可視本体および \(\mathrm{HI}\) 外層全体が \(\chi\gtrsim 1\) 領域に位置する。これにより、暗黒物質なしでの見かけのコア型ハロー（\(0<g-g_{N}<a_{0}/3\) および \(\rho_{\mathrm{ph}}>0\) より）が自然に説明され、ガス優勢 dIrr が \(\coth 1\approx 1.313\) の最も鋭い零パラメータ検証場となり、四次抑制と鏡像打消しの同時解除が孤立環境でも持続的な \(m=1\)/\(m=3\) 片寄りを駆動し、さらに厚い三軸形状と弱い四重極沈降 \(U_{0}\) が間欠的なジャニベコフ姿勢転倒および未緩和なワープ・極回転・逆回転外側 \(\mathrm{HI}\) 外層を解放する。
+  \item \textbf{不規則銀河の統一 DST 力学。} 不規則銀河は低いバリオン表面密度（\(\Sigma_{\mathrm{b}}\lesssim a_{0}/(2\pi G)\)）を持つため、可視本体および \(\mathrm{HI}\) 外層全体が \(\chi\gtrsim 1\) 領域に位置する。これにより、暗黒物質なしでの浅くコア様の見かけハロー（\(0<g-g_{N}<a_{0}/3\)、大域的な \(\rho_{\mathrm{ph}}>0\)、および中心異常加速度が零へ収束する一様コア内側プロファイル \(\rho_{\mathrm{ph}}\propto r^{-1/2}\) より）が自然に説明され、ガス優勢 dIrr が \(\coth 1\approx 1.313\) の最も鋭い零パラメータ検証場となり、四次抑制と鏡像打消しの同時解除が孤立環境でも持続的な \(m=1\)/\(m=3\) 片寄りを駆動し、さらに厚い三軸形状と弱い四重極沈降 \(U_{0}\) が間欠的なジャニベコフ姿勢転倒および未緩和なワープ・極回転・逆回転外側 \(\mathrm{HI}\) 外層を解放する。
   \item \textbf{逆回転銀河の一般 DST 理論と反証可能な検証。} 四つの観測分類（恒星・恒星、ガス・恒星、内外ガス・ガス、および KDC／極環系）全体にわたって、DST は等価原理に基づく恒星選択則を通じて無合体の自発的 \(S^{3}\) チャンネル（共進化二帯分裂および二時代分離ガス降着）と外部逆行降着とを識別し、ガス欠乏 S0（約 \(20\text{--}40\%\)）からガス豊富晩期渦巻（\(<10\%\)）および未緩和不規則銀河に至る形態別発現率の階層を統一的に説明する。合体起源の逆回転銀河であっても DST では暗黒物質力学摩擦なしで進化するため、七つの反証可能な判別子~(D1)--(D7) と並び明確な数値検証目標を提供する。
 \end{enumerate}
 
