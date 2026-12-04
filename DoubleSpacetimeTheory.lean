@@ -25,6 +25,7 @@ import DoubleSpacetimeTheory.Gravity.Galactic
 import DoubleSpacetimeTheory.Gravity.GalacticInstability
 import DoubleSpacetimeTheory.Gravity.GalacticPaperVerification
 import DoubleSpacetimeTheory.Gravity.CosmologicalRepulsion
+import DoubleSpacetimeTheory.Gravity.CosmologicalDynamics
 import DoubleSpacetimeTheory.Electromagnetism.Faraday
 import DoubleSpacetimeTheory.Quantum.Spinor
 import DoubleSpacetimeTheory.Quantum.Entanglement
