@@ -1,0 +1,700 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{Ultra-Long-Range Weak Repulsion in Double Spacetime Theory:\\
+Positive-Time Frame-Angle Gradients, Cosmological Time-Reversal Grooves,\\
+and Compact \(S^{3}\) Neutralization}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In Double Spacetime Theory (DST)~\cite{dst-main,dst-galactic}, every massive particle carries an intrinsic pair of Minkowski frames inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\): a non-compact hyperbolic usual sector charting macroscopic positions and momenta, and a compact elliptic dual sector \(S^{3}\cong\mathrm{SU}(2)\). While strong gravitational fields generate horizonless multilayer torsion stars through negative-time sign reversal (\(\Omega=\cos\beta<0\) beyond \(\beta=\pi/2\)), galactic dynamics is governed by dual-direction compactification, yielding the strictly attractive, pole-free rotation law \(g(r)=g_{N}(r)\,x\coth x\) (\(x=r/R=\sqrt{a_{0}/g_{N}}\)). Because \(x\coth x>1\) everywhere and its potential grows logarithmically without bound (\(\Phi_{\mathrm{DST}}\sim v_{\infty}^{2}\ln(r/R)\)), an isolated galactic patch possesses neither an intrinsic distance cutoff nor a negative-time repulsion boundary at galactic radii (where \(U_{N}\sim 3.4\times 10^{-7}\ll U_{0}^{\mathrm{null}}=\sinh^{2}(\pi/(2\sqrt{2}))\approx 1.832\)). This paper investigates how an \emph{ultra-long-range, ultra-weak repulsive force}---completely independent of galactic scale---can arise natively within the algebraic and geometric structure of DST. First, we identify a second repulsion route already embedded in the exact signed-time release law \(a^{r}=-\partial_{r}\Phi_{\mathrm{eff}}=+\cos^{3}\beta\,\sin\beta\,c^{2}\,\partial_{r}\beta\) (with bounded potential \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\)): whereas strong-field repulsion reverses the factor \(\cos\beta\) into negative time while \(\partial_{r}\beta<0\), a global frame-angle component growing slowly with distance (\(\partial_{r}\beta>0\)) produces outward repulsion \emph{inside the positive-time domain} (\(0<\beta<\pi/2\), \(\Omega>0\)). By translational invariance of a homogeneous isotropic space (the Newton--Hooke / Milne--McCrea theorem), the unique central long-range repulsion consistent with the cosmological principle is linear, \(\mathbf{a}_{\mathrm{rep}}(\mathbf{r})=+K\mathbf{r}\) (\(\nabla^{2}U_{\mathrm{global}}=\mathrm{const}\)). Second, we prove a \emph{Cross-Term Obstruction} for naive angle addition \(\beta=\beta_{\mathrm{loc}}+r/L_{U}\) (which leaks an unwanted \(\sqrt{GM/r}\,(c/L_{U})\) cross-acceleration into planetary and galactic orbits) and show that DST's native hyperbolic constitutive superposition \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\) cleanly eliminates cross terms through first post-Newtonian order, turning the field equation into \(\nabla^{2}\sinh^{2}(\beta/\sqrt{2})=-\frac{4\pi G}{c^{2}}\rho+3/L_{U}^{2}\) with effective cosmological constant \(\Lambda_{\mathrm{eff}}=3/L_{U}^{2}\). Matching observed cosmic acceleration fixes \(L_{U}=c/(\sqrt{\Omega_{\Lambda}}H_{0})\approx 5.12\,\mathrm{Gpc}\), yielding negligible repulsion across the Solar System (\(5.2\times 10^{-24}\,\mathrm{m\,s^{-2}}\) at Saturn) and galactic edges (\(1.7\times 10^{-15}\,\mathrm{m\,s^{-2}}\) at \(15\,\mathrm{kpc}\)), while matching the static de~Sitter clock factor \(\Omega\approx 1-r^{2}/(2L_{U}^{2})\) through \(O(r^{2}/L_{U}^{2})\). Third, we analyze the exact nonlinear cosmological regime for both the geodesic-angle variant (\(U_{\mathrm{global}}=\sinh^{2}(r/(\sqrt{2}L_{U}))\), \(\beta=r/L_{U}\)) and the constant-Laplacian quadratic variant (\(U_{\mathrm{global}}=r^{2}/(2L_{U}^{2})\)): in stark contrast to an unbounded linear \(\Lambda\) force, DST repulsion attains a finite global maximum \(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\) near \(r_{\max}\approx 2.58\text{--}2.68\,\mathrm{Gpc}\), vanishes smoothly at a \emph{cosmological time-reversal groove} (\(r_{0}^{\mathrm{null}}=\frac{\pi}{2}L_{U}\approx 8.04\,\mathrm{Gpc}\) or \(\sqrt{2U_{0}^{\mathrm{null}}}\,L_{U}\approx 9.80\,\mathrm{Gpc}\)) that is the exact large-scale dual of a torsion-star barrier, and reverses into inward negative-time restoration beyond \(r_{0}^{\mathrm{null}}\) while discrete dual quantization (\(\beta\in(2\pi/N)\mathbb{Z}\)) prevents horizon freezing (\(|\Omega|\ge\sin\delta_{N}>0\)). Fourth, we compute exact static zero-gravity (turnaround) radii \(r_{\mathrm{ZG}}^{\mathrm{DST}}\approx (GM_{\mathrm{b}}a_{0})^{1/4}/(\sqrt{\Omega_{\Lambda}}H_{0})\propto M_{\mathrm{b}}^{1/4}\) across dwarf galaxies to rich clusters (\(0.8\text{--}22.8\,\mathrm{Mpc}\)), examine single-scale unification between \(a_{0}\) and \(L_{U}\) (noting \(c^{2}/(L_{U}a_{0})\approx 4.74\)), and compare four physical origins and rejected mechanisms---including topological Gauss-law neutralization on compact \(S^{3}\) (which naturally generates the constant source \(+3/L_{U}^{2}\) yet falls short by \(\sim 29\times\) from bare baryons alone), multiplicative \(\cot/\cos\) modulation of \(x\coth x\), analytic continuation to \(U<0\) (which remains strictly attractive), and uniform constant repulsion. All proved theorems, constitutive deductions, empirical inputs, and open dynamical problems are separated in an explicit epistemic ledger.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: The Long-Range Problem in Double Spacetime Theory}
+\label{sec:intro}
+% ============================================================================
+
+Double Spacetime Theory (DST)~\cite{dst-main} formulates gravity, electromagnetism, and quantum kinematics from a matter-intrinsic algebraic ontology inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\). Every massive particle carries two coupled Minkowski frames: a non-compact hyperbolic \emph{usual sector} providing the flat Euclidean macroscopic bookkeeping chart, and a compact elliptic \emph{dual sector} isomorphic to the unit-quaternion three-sphere \(S^{3}\cong\mathrm{SU}(2)\).
+
+Across previously developed gravitational regimes, DST employs two complementary aspects of this dual sector:
+\begin{enumerate}
+  \item \textbf{Strong-field and compact scales (signed-time stratification).} Surrounding mass fixes an unwrapped scalar frame-angle difference \(\beta(\mathbf{x})\in[0,\infty)\) through the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=U=-\Phi_{N}/c^{2}\) and the signed Clifford reversion norm \(\Omega=\cos\beta\). Through first post-Newtonian order this delivers \(\gamma=1\), \(\beta_{\mathrm{PPN}}=1\), light deflection \(4GM/(c^{2}b)\), the Shapiro delay, and the Einstein perihelion advance without curving rods~\cite{dst-main}. At ultracompact radii where \(U\) exceeds \(U_{0}^{\mathrm{null}}=\sinh^{2}(\pi/(2\sqrt{2}))\approx 1.83227\), \(\beta\) crosses \(\pi/2\), proper time turns negative (\(d\tau=\Omega\,dt<0\)), and the universal release acceleration reverses from attraction into repulsion, replacing black-hole singularities with horizonless multilayer torsion stars~\cite{dst-main,dst-qg}.
+  \item \textbf{Galactic scales (dual-direction \(S^{3}\) compactification).} Far outside compact cores (\(U\sim 10^{-6}\ll 1\), \(\Omega\to 1\)), organizing the dual three-sphere into patches of compactification radius \(R=\sqrt{GM/a_{0}}\) and laying periodic gravitational images along the orthogonal compact dual direction yields the exact partial-fraction acceleration law~\cite{dst-main,dst-galactic}
+  \begin{equation}
+  \label{eq:dst-galactic-law}
+  g(r)=GM\left(\frac{1}{r^{2}}+2\sum_{n=1}^{\infty}\frac{1}{r^{2}+n^{2}\pi^{2}R^{2}}\right)
+  =\frac{GM}{rR}\coth\!\left(\frac{r}{R}\right)
+  =g_{N}(r)\,x\coth x,
+  \qquad x=\frac{r}{R}=\sqrt{\frac{a_{0}}{g_{N}(r)}},
+  \end{equation}
+  reproducing flat galactic rotation curves and the exact Baryonic Tully--Fisher Relation \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\) without cold dark matter.
+\end{enumerate}
+
+A sharp structural question immediately arises at scales far beyond individual galaxies. Consider the asymptotic behavior of~\eqref{eq:dst-galactic-law} as \(r\to\infty\):
+\begin{itemize}
+  \item Every image term \(n\ge 1\) in~\eqref{eq:dst-galactic-law} is strictly positive, so \(g(r)>0\) for every \(r>0\); the isolated \(x\coth x\) law never vanishes and never turns repulsive.
+  \item Although the \emph{absolute} excess acceleration \(\Delta g(r)=g(r)-g_{N}(r)\) obeys the universal cap \(0<\Delta g<a_{0}/3\) and decays as \(v_{\infty}^{2}/r\to 0\), the \emph{relative} enhancement \(E(x)=g/g_{N}=x\coth x\sim r/R\) and apparent phantom halo mass \(M_{\mathrm{ph}}(r)=M_{\mathrm{b}}(x\coth x-1)\sim M_{\mathrm{b}}(r/R)\) grow without bound, while the gravitational potential diverges logarithmically:
+  \begin{equation}
+  \label{eq:phi-dst-log}
+  \Phi_{\mathrm{DST}}(r)-\Phi_{\mathrm{DST}}(R)
+  =v_{\infty}^{2}\int_{1}^{r/R}\frac{\coth u}{u}\,du
+  \;\sim\; v_{\infty}^{2}\ln\!\left(\frac{r}{R}\right)
+  \qquad (r\gg R).
+  \end{equation}
+  \item Nor can strong-field negative-time reversal (\(\beta>\pi/2\)) truncate an isolated galaxy at galactic radii. For a Milky-Way-scale baryon mass \(M_{\mathrm{b}}=6\times 10^{10}\,M_{\odot}\) (\(R\approx 8.35\,\mathrm{kpc}\), \(v_{\infty}\approx 176\,\mathrm{km\,s^{-1}}\)), the Newtonian potential depth at \(r=R\) is \(U_{N}(R)=GM_{\mathrm{b}}/(Rc^{2})=(v_{\infty}/c)^{2}\approx 3.44\times 10^{-7}\), more than six orders of magnitude below \(U_{0}^{\mathrm{null}}\approx 1.832\). Moreover, moving outward increases \(\Phi\) (reducing \(U=-\Phi/c^{2}\)), moving \emph{away} from the \(\beta=\pi/2\) barrier; even ignoring the sign, a logarithmic potential change of \(U_{0}^{\mathrm{null}}c^{2}\) would require \(\ln(r/R)\approx 5.33\times 10^{6}\) (\(r\sim R\,\mathrm{e}^{5.33\times 10^{6}}\)), unimaginably beyond the observable Universe.
+\end{itemize}
+
+Meanwhile, cosmological observations---Type~Ia supernovae, the cosmic microwave background, and baryon acoustic oscillations---establish that the Universe undergoes late-time accelerated expansion governed by an ultra-weak long-range repulsive acceleration \(\mathbf{a}_{\Lambda}=+\frac{1}{3}\Lambda c^{2}\mathbf{r}=+\Omega_{\Lambda}H_{0}^{2}\mathbf{r}\) (\(\Lambda\approx 1.1\text{--}1.2\times 10^{-52}\,\mathrm{m^{-2}}\))~\cite{riess1998,perlmutter1999,planck2020}, while weak galaxy--galaxy lensing confirms attractive gravity around isolated galaxies out to \(\sim 0.1\text{--}1\,\mathrm{Mpc}\)~\cite{brouwer2021}. Thus any viable long-range repulsion must be \emph{independent of galactic radii}, utterly negligible across the Solar System and galactic disks, and emerge only on megaparsec-to-gigaparsec scales.
+
+This paper addresses that question directly within DST without invoking extraneous scalar fields or dark-energy fluids:
+\begin{quote}
+\emph{How can an ultra-long-range, ultra-weak repulsive force arise from DST's existing signed-time and compact-\(S^{3}\) machinery---what exact theorems govern its superposition, translational invariance, nonlinear cosmological horizon structure, and interplay with galactic \(x\coth x\) gravity---and which candidate mechanisms fail?}
+\end{quote}
+
+The paper is organized as follows. Section~\ref{sec:second-route} isolates the \emph{positive-time gradient repulsion route} (\(\partial_{r}\beta>0\) at \(0<\beta<\pi/2\)) inside DST's exact release law and proves the linear-force uniqueness theorem for homogeneous isotropic space. Section~\ref{sec:superposition} proves the \emph{Cross-Term Obstruction} against naive angle addition, establishes clean separation under DST's hyperbolic constitutive superposition \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\), and maps the acceleration hierarchy from Saturn to gigaparsec scales. Section~\ref{sec:nonlinear} solves the exact nonlinear cosmological regime for both geodesic-angle and constant-Laplacian realizations, proving the universal repulsion ceiling \(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\) and the exact duality between \emph{cosmological time-reversal grooves} and ultracompact torsion stars. Section~\ref{sec:galactic-interplay} computes static zero-gravity (turnaround) radii \(r_{\mathrm{ZG}}^{\mathrm{DST}}\propto M_{\mathrm{b}}^{1/4}\) from dwarf irregulars to rich clusters and analyzes single-scale unification between \(a_{0}\) and \(L_{U}\). Section~\ref{sec:origins} systematically compares physical origins---especially Gauss-law topological neutralization on compact \(S^{3}\)---against multiplicative \(\cot/\cos\) modulations, \(U<0\) analytic continuation, and uniform constant repulsion. Section~\ref{sec:observables} synthesizes falsifiable signatures and presents the explicit epistemic ledger separating exact deductions from open dynamical boundaries, and Section~\ref{sec:conclusions} concludes.
+
+% ============================================================================
+\section{The Second Repulsion Route in Signed-Time Mechanics}
+\label{sec:second-route}
+% ============================================================================
+
+\subsection{Two Distinct Sign Mechanisms in the Exact Release Law}
+
+In DST~\cite{dst-main}, a slow test particle of mass \(m\) on either inertial-energy branch \(\sigma_{E}\in\{+1,-1\}\) obeys the mass-shell Hamiltonian \(H_{\sigma_{E}}=\sigma_{E}\Omega mc^{2}+\frac{\sigma_{E}\Omega^{3}\mathbf{p}^{2}}{2m}+O(p^{4})\) with \(\Omega=\cos\beta\). Hamilton's equations yield the exact, mass-independent and branch-invariant rest-release acceleration
+\begin{equation}
+\label{eq:release-law}
+\mathbf{a}=\frac{d^{2}\mathbf{x}}{dt^{2}}
+=-\Omega^{3}c^{2}\,\nabla\Omega
+=-\nabla\Phi_{\mathrm{eff}},
+\qquad
+\Phi_{\mathrm{eff}}(\mathbf{x})\equiv -\frac{c^{2}}{4}\bigl(1-\Omega^{4}\bigr)
+=-\frac{c^{2}}{4}\bigl(1-\cos^{4}\beta(\mathbf{x})\bigr),
+\end{equation}
+which for a radial profile \(\beta=\beta(r)\) reads identically
+\begin{equation}
+\label{eq:radial-release}
+a^{r}(r)=-\frac{d\Phi_{\mathrm{eff}}}{dr}
+=+\cos^{3}\beta(r)\,\sin\beta(r)\;c^{2}\,\frac{d\beta}{dr}
+=+\frac{1}{2}\cos^{2}\beta(r)\,\sin\bigl(2\beta(r)\bigr)\;c^{2}\,\frac{d\beta}{dr}.
+\end{equation}
+
+Equation~\eqref{eq:radial-release} exposes a fundamental structural symmetry that has not previously been exploited at cosmological scales. The sign of the radial acceleration \(a^{r}\) is the product of \emph{two independent factors}:
+\begin{enumerate}
+  \item \textbf{Route 1 (Strong-field negative-time repulsion: \(\partial_{r}\beta<0\), \(\cos\beta<0\)).} Around a localized mass, the field angle decreases monotonically outward (\(\partial_{r}\beta<0\)). In the exterior weak field (\(0<\beta<\pi/2\)), \(\cos^{3}\beta\sin\beta>0\) multiplies \(\partial_{r}\beta<0\) to give inward attraction (\(a^{r}<0\)). When the potential deepens past \(\beta=\pi/2\) into \((\pi/2,\pi)\), proper time runs backward (\(\Omega=\cos\beta<0\)), flipping \(\cos^{3}\beta\sin\beta<0\) and converting inward attraction into outward repulsion (\(a^{r}>0\)) inside a torsion star or atomic groove~\cite{dst-main,dst-electron}.
+  \item \textbf{Route 2 (Ultra-long-range positive-time gradient repulsion: \(\partial_{r}\beta>0\), \(\cos\beta>0\)).} If a global background component causes the frame angle \(\beta(r)\) to \emph{increase} slowly with radial separation (\(\partial_{r}\beta>0\)), then throughout the entire positive-time domain \(0<\beta<\pi/2\) (where \(\Omega=\cos\beta>0\) and \(\cos^{3}\beta\sin\beta>0\)), equation~\eqref{eq:radial-release} automatically produces an \emph{outward repulsive acceleration}
+  \begin{equation}
+  \label{eq:pos-time-rep}
+  a^{r}(r)=+\cos^{3}\beta\,\sin\beta\;c^{2}\,\frac{d\beta}{dr}>0
+  \qquad \left(0<\beta<\frac{\pi}{2},\;\frac{d\beta}{dr}>0\right),
+  \end{equation}
+  without ever entering negative time or modifying the clock sign locally.
+\end{enumerate}
+
+The physical meaning is transparent from \(\Phi_{\mathrm{eff}}(\beta)=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\): on \((0,\pi/2)\), \(\Phi_{\mathrm{eff}}\) is a strictly decreasing function of \(\beta\), sliding smoothly down from \(0\) at \(\beta=0\) to its global minimum \(-c^{2}/4\) at \(\beta=\pi/2\). Matter always rolls down \(\Phi_{\mathrm{eff}}\), i.e., toward \emph{larger} \(\beta\) on \((0,\pi/2)\). Near a compact mass, \(\beta\) is largest at the center (\(r\to 0\)), so matter falls inward; when a global dual-frame tilt makes \(\beta\) grow with distance (\(r\to\infty\)), matter rolls outward.
+
+\subsection{Translational-Invariance Uniqueness of Linear Long-Range Repulsion}
+
+Before specifying the radial profile of a global angle \(\beta_{\mathrm{global}}(r)\), a classical symmetry theorem---the Newton--Hooke / Milne--McCrea constraint~\cite{milne1934}---sharply restricts the weak-field functional form of any universal background repulsion in a homogeneous, isotropic Euclidean chart \(\mathbb{R}^{3}\).
+
+\medskip
+\noindent\textbf{Theorem 1 (Uniqueness of Linear Homogeneous Repulsion).} \emph{Let \(\mathbf{a}:\mathbb{R}^{3}\to\mathbb{R}^{3}\) be any radial acceleration field (i.e., \(\forall\mathbf{r}\in\mathbb{R}^{3},\;\exists s(\mathbf{r})\in\mathbb{R}\) with \(\mathbf{a}(\mathbf{r})=s(\mathbf{r})\,\mathbf{r}\)) defined relative to an arbitrary origin in \(\mathbb{R}^{3}\). Suppose the relative acceleration between any two free test particles depends solely on their separation via the same law, i.e., \(\mathbf{a}(\mathbf{r}_{1}+\mathbf{r}_{2})=\mathbf{a}(\mathbf{r}_{1})+\mathbf{a}(\mathbf{r}_{2})\) for all \(\mathbf{r}_{1},\mathbf{r}_{2}\in\mathbb{R}^{3}\). Then---even without assuming continuity---there exists a unique constant \(K\in\mathbb{R}\) such that}
+\begin{equation}
+\label{eq:linear-unique}
+\mathbf{a}(\mathbf{r})=K\,\mathbf{r},
+\qquad
+\Phi_{\mathrm{global}}(\mathbf{r})=-\frac{1}{2}K r^{2},
+\qquad
+\nabla^{2}\Phi_{\mathrm{global}}=-3K=\mathrm{const}.
+\end{equation}
+
+\noindent\emph{Proof.} For the standard basis vectors \(\mathbf{e}_{1},\mathbf{e}_{2},\mathbf{e}_{3}\), radiality gives \(\mathbf{a}(\mathbf{e}_{i})=K_{i}\mathbf{e}_{i}\) and \(\mathbf{a}(\mathbf{e}_{1}+\mathbf{e}_{i})=s\,(\mathbf{e}_{1}+\mathbf{e}_{i})\) (\(i=2,3\)). Additivity equates \(s(\mathbf{e}_{1}+\mathbf{e}_{i})=K_{1}\mathbf{e}_{1}+K_{i}\mathbf{e}_{i}\), forcing \(K_{1}=K_{2}=K_{3}\equiv K\). For any nonzero \(\mathbf{r}\in\mathbb{R}^{3}\) with \(\mathbf{a}(\mathbf{r})=s\mathbf{r}\), picking coordinates \(i\neq k\) with \(r_{i}\neq 0\) and comparing \(\mathbf{a}(\mathbf{r}+\mathbf{e}_{k})=t(\mathbf{r}+\mathbf{e}_{k})=s\mathbf{r}+K\mathbf{e}_{k}\) (or shifting by \(\mathbf{e}_{i}\) when \(r_{k}=-1\)) forces \(t=s\) on coordinate \(i\) and hence \(s=K\) on coordinate \(k\). Thus \(\mathbf{a}(\mathbf{r})=K\mathbf{r}\) globally, with potential \(-\frac{1}{2}Kr^{2}\) and constant 3D Laplacian \(-3K\). \(\square\)
+
+\medskip
+Theorem~1 immediately explains why a \emph{uniform constant-magnitude} outward repulsion \(\mathbf{a}(\mathbf{r})=+\epsilon\,\hat{\mathbf{r}}\) (\(\epsilon>0\)) cannot represent a homogeneous cosmological background: its potential \(\Phi=-\epsilon r\) obeys \(\nabla^{2}\Phi=-2\epsilon/r\), singling out \(r=0\) as a privileged center of the Universe and violating translational invariance. Conversely, linear repulsion \(K=c^{2}/L_{U}^{2}>0\) requires \(\Phi_{\mathrm{global}}=-\frac{c^{2}}{2L_{U}^{2}}r^{2}\), which in weak-field DST (\(\Phi_{\mathrm{eff}}\approx -\frac{c^{2}}{2}\beta^{2}\)) corresponds uniquely to a linear leading frame angle
+\begin{equation}
+\label{eq:beta-linear-leading}
+\beta_{\mathrm{global}}(r)=\frac{r}{L_{U}}+O\!\left(\frac{r^{3}}{L_{U}^{3}}\right),
+\qquad
+U_{\mathrm{global}}(r)=-\frac{\Phi_{\mathrm{global}}}{c^{2}}=\frac{r^{2}}{2L_{U}^{2}}+O\!\left(\frac{r^{4}}{L_{U}^{4}}\right),
+\end{equation}
+governed by a single macroscopic length scale \(L_{U}\gg R_{\mathrm{gal}}\).
+
+% ============================================================================
+\section{Constitutive Superposition, Cross-Term Elimination, and the Scale Hierarchy}
+\label{sec:superposition}
+% ============================================================================
+
+\subsection{The Cross-Term Obstruction for Naive Angle Addition}
+
+To combine a localized gravitational source (a star or galaxy with local field angle \(\beta_{\mathrm{loc}}(r)\approx\sqrt{2GM/(rc^{2})}\)) with the global gradient \(\beta_{\mathrm{global}}(r)\approx r/L_{U}\), one might naively attempt linear addition of the angles themselves: \(\beta_{\mathrm{sum}}(r)=\beta_{\mathrm{loc}}(r)+r/L_{U}\). In DST, however, the effective potential is quadratic in \(\beta\) at weak fields, \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{2}\beta^{2}+O(\beta^{4})\). Expanding \(\beta_{\mathrm{sum}}^{2}\) generates an unavoidable interference cross term:
+\begin{equation}
+\label{eq:angle-sum-cross}
+\Phi_{\mathrm{eff}}^{\mathrm{sum}}(r)
+\approx -\frac{c^{2}}{2}\left(\beta_{\mathrm{loc}}^{2}+2\beta_{\mathrm{loc}}\frac{r}{L_{U}}+\frac{r^{2}}{L_{U}^{2}}\right)
+\approx -\frac{GM}{r}-\frac{\sqrt{2GM}\,c}{L_{U}}\,r^{1/2}-\frac{c^{2}}{2L_{U}^{2}}\,r^{2}.
+\end{equation}
+Differentiating~\eqref{eq:angle-sum-cross} produces a spurious anomalous outward acceleration
+\begin{equation}
+\label{eq:cross-accel}
+a_{\mathrm{cross}}(r)=+\sqrt{\frac{GM}{2r}}\,\frac{c}{L_{U}}
+=+\sqrt{\frac{g_{N}(r)}{2}\cdot\frac{c^{2}}{L_{U}^{2}}r},
+\end{equation}
+which equals the geometric mean of the local Newtonian gravity and the cosmological repulsion.
+
+Table~\ref{tab:cross-term} evaluates~\eqref{eq:cross-accel} for \(L_{U}=5.12\,\mathrm{Gpc}\) (Section~\ref{sec:hierarchy}). Although tiny in absolute units at Saturn (\(1.29\times 10^{-14}\,\mathrm{m\,s^{-2}}\)), \(a_{\mathrm{cross}}\) exceeds the true linear repulsion \(a_{\mathrm{lin}}=(c^{2}/L_{U}^{2})r\) by nearly ten orders of magnitude in the outer Solar System, reaches \(0.47\%\) of Newtonian gravity at \(15\,\mathrm{kpc}\) inside a Milky-Way-mass galaxy, rises to \(8.2\%\) at \(100\,\mathrm{kpc}\), and exceeds \(g_{N}\) by \(2.58\times\) at \(1\,\mathrm{Mpc}\)---destroying clean local/cosmological separation and contradicting the empirically established superposition rule of DST~\cite{dst-main}.
+
+\begin{table}[ht]
+\centering
+\caption{Cross-term leakage \(a_{\mathrm{cross}}=\sqrt{GM/(2r)}\,(c/L_{U})\) under rejected naive angle addition \(\beta=\beta_{\mathrm{loc}}+r/L_{U}\) versus clean linear repulsion \(a_{\mathrm{lin}}=(c^{2}/L_{U}^{2})r\) under DST constitutive superposition (\(L_{U}=5.119\,\mathrm{Gpc}\)).}
+\label{tab:cross-term}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System / radius & \(g_{N}(r)\) (\(\mathrm{m\,s^{-2}}\)) & \(a_{\mathrm{cross}}\) (\(\mathrm{m\,s^{-2}}\)) & \(a_{\mathrm{cross}}/g_{N}\) & \(a_{\mathrm{lin}}\) (\(\mathrm{m\,s^{-2}}\)) \\
+\midrule
+Saturn (\(9.58\,\mathrm{AU}\), Sun)          & \(6.46\times 10^{-5}\)  & \(1.29\times 10^{-14}\) & \(2.00\times 10^{-10}\) & \(5.16\times 10^{-24}\) \\
+Pioneer (\(70\,\mathrm{AU}\), Sun)           & \(1.21\times 10^{-6}\)  & \(4.78\times 10^{-15}\) & \(3.95\times 10^{-9}\)  & \(3.77\times 10^{-23}\) \\
+Milky Way (\(15\,\mathrm{kpc}\), \(6\times 10^{10}\,M_{\odot}\)) & \(3.72\times 10^{-11}\) & \(1.76\times 10^{-13}\) & \(4.74\times 10^{-3}\)  & \(1.67\times 10^{-15}\) \\
+Milky Way (\(100\,\mathrm{kpc}\))            & \(8.36\times 10^{-13}\) & \(6.82\times 10^{-14}\) & \(8.15\times 10^{-2}\)  & \(1.11\times 10^{-14}\) \\
+Milky Way (\(1\,\mathrm{Mpc}\))              & \(8.36\times 10^{-15}\) & \(2.16\times 10^{-14}\) & \(2.58\)                & \(1.11\times 10^{-13}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Clean Separation Under Hyperbolic Constitutive Superposition}
+
+In DST~\cite{dst-main}, overlapping sources do \emph{not} add their angles \(\beta_{a}\); instead they add their hyperbolic constitutive potentials \(\sinh^{2}(\beta_{a}/\sqrt{2})=U_{a}\). Applying that exact same native rule to a localized source \(U_{\mathrm{loc}}\ge 0\) and a global background \(U_{\mathrm{global}}\ge 0\) gives
+\begin{equation}
+\label{eq:const-super}
+\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)=U_{\mathrm{tot}}(\mathbf{x})\equiv U_{\mathrm{loc}}(\mathbf{x})+U_{\mathrm{global}}(\mathbf{x}).
+\end{equation}
+Because \(\sinh^{2}(\beta/\sqrt{2})=\frac{1}{2}\beta^{2}+\frac{1}{12}\beta^{4}+O(\beta^{6})\) inverts to \(\frac{1}{2}\beta^{2}=U_{\mathrm{tot}}-\frac{1}{3}U_{\mathrm{tot}}^{2}+O(U_{\mathrm{tot}}^{3})\), substituting~\eqref{eq:const-super} into \(\Omega=\cos\beta\) and \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) gives the exact weak-field expansion
+\begin{align}
+\Omega(\mathbf{x})
+&=1-\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr)+\frac{1}{2}\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr)^{2}+O(U_{\mathrm{tot}}^{3}),
+\label{eq:omega-weak-super}\\
+\Phi_{\mathrm{eff}}(\mathbf{x})
+&=-c^{2}\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr)+2c^{2}\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr)^{2}+O(c^{2}U_{\mathrm{tot}}^{3}),
+\label{eq:phi-weak-super}\\
+\mathbf{a}(\mathbf{x})
+&=\kappa\bigl(\beta(\mathbf{x})\bigr)\,c^{2}\nabla\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr),
+\qquad
+\kappa(\beta)\equiv\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}
+=1-4U_{\mathrm{tot}}+O(U_{\mathrm{tot}}^{2}).
+\label{eq:accel-exact-super}
+\end{align}
+
+\medskip
+\noindent\textbf{Theorem 2 (Clean Local/Cosmological Separation).} \emph{Under DST's hyperbolic constitutive superposition~\eqref{eq:const-super} with \(U_{\mathrm{global}}(r)=\frac{r^{2}}{2L_{U}^{2}}+O(r^{4}/L_{U}^{4})\):}
+\begin{enumerate}
+  \item \emph{The \(O(\sqrt{U_{\mathrm{loc}}U_{\mathrm{global}}})\) cross term~\eqref{eq:cross-accel} vanishes identically. Local attraction and global repulsion separate linearly through leading order, with cross-coupling suppressed to the post-Newtonian \(O(U_{\mathrm{loc}}U_{\mathrm{global}})\) level:}
+  \begin{equation}
+  \label{eq:clean-accel}
+  a^{r}(r)=\bigl(1-4U_{\mathrm{loc}}-2r^{2}/L_{U}^{2}+\cdots\bigr)\left(-\frac{GM}{r^{2}}+\frac{c^{2}}{L_{U}^{2}}\,r\right).
+  \end{equation}
+  \item \emph{For the exact quadratic background \(U_{\mathrm{global}}(r)=r^{2}/(2L_{U}^{2})\), the constitutive field equation~\cite{dst-main} acquires a strictly constant geometric source term identical in form to a cosmological constant \(\Lambda_{\mathrm{eff}}=3/L_{U}^{2}\):}
+  \begin{equation}
+  \label{eq:const-field-lambda}
+  \nabla^{2}\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)=-\frac{4\pi G}{c^{2}}\rho+\frac{3}{L_{U}^{2}}
+  =-\frac{4\pi G}{c^{2}}\rho+\Lambda_{\mathrm{eff}}.
+  \end{equation}
+  \item \emph{In empty space (\(\rho=0\), \(U_{\mathrm{loc}}=0\)), the static clock factor \(\Omega(r)=1-\frac{r^{2}}{2L_{U}^{2}}+O(r^{4}/L_{U}^{4})\) matches the static de~Sitter clock factor \(\sqrt{1-r^{2}/L_{\mathrm{dS}}^{2}}=1-\frac{r^{2}}{2L_{\mathrm{dS}}^{2}}-\frac{r^{4}}{8L_{\mathrm{dS}}^{4}}-\cdots\) through order \(r^{2}/L_{U}^{2}\) upon identifying \(L_{U}=L_{\mathrm{dS}}=\sqrt{3/\Lambda_{\mathrm{eff}}}\).}
+\end{enumerate}
+
+\noindent\emph{Proof.} Equations~\eqref{eq:omega-weak-super}--\eqref{eq:clean-accel} follow by direct substitution of~\eqref{eq:const-super} into \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) and \(\partial_{r}\sinh^{2}(\beta/\sqrt{2})=\frac{1}{\sqrt{2}}\sinh(\sqrt{2}\,\beta)\,\partial_{r}\beta\). Since \(\nabla^{2}(r^{2}/(2L_{U}^{2}))=3/L_{U}^{2}\) identically on \(\mathbb{R}^{3}\), adding \(U_{\mathrm{global}}\) to the Newtonian solution \(\nabla^{2}U_{\mathrm{loc}}=-\frac{4\pi G}{c^{2}}\rho\) yields~\eqref{eq:const-field-lambda}. Matching the \(r^{2}\) coefficient of~\eqref{eq:omega-weak-super} with \(\sqrt{1-r^{2}/L_{\mathrm{dS}}^{2}}\) fixes \(L_{U}=L_{\mathrm{dS}}\). \(\square\)
+
+\subsection{Acceleration Hierarchy Across Astrophysical and Cosmological Scales}
+\label{sec:hierarchy}
+
+To calibrate the quantitative magnitude of~\eqref{eq:clean-accel}, match the weak-field linear coefficient \(c^{2}/L_{U}^{2}\) to the observed late-time cosmic acceleration parameter \(\Omega_{\Lambda}H_{0}^{2}\) using reference cosmological inputs \(H_{0}=70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}\approx 2.2685\times 10^{-18}\,\mathrm{s^{-1}}\) and \(\Omega_{\Lambda}=0.7\)~\cite{planck2020}:
+\begin{equation}
+\label{eq:LU-val}
+L_{U}=\frac{c}{\sqrt{\Omega_{\Lambda}}\,H_{0}}\approx 5.119\,\mathrm{Gpc},
+\quad
+\Lambda_{\mathrm{eff}}=\frac{3}{L_{U}^{2}}\approx 1.203\times 10^{-52}\,\mathrm{m^{-2}},
+\quad
+\frac{c^{2}}{L_{U}}=\sqrt{\Omega_{\Lambda}}\,c H_{0}\approx 5.690\times 10^{-10}\,\mathrm{m\,s^{-2}}.
+\end{equation}
+
+Table~\ref{tab:scale-hierarchy} charts the resulting ultra-weak repulsive acceleration across fifteen orders of magnitude in distance, comparing the linear approximation \(a_{\mathrm{lin}}=(c^{2}/L_{U}^{2})r\) against the exact nonlinear DST geodesic-angle law \(a_{\mathrm{exact}}=\cos^{3}(r/L_{U})\sin(r/L_{U})(c^{2}/L_{U})\) developed in Section~\ref{sec:nonlinear}.
+
+\begin{table}[ht]
+\centering
+\caption{Scale hierarchy of DST positive-time gradient repulsion for \(L_{U}=5.119\,\mathrm{Gpc}\) (\(c^{2}/L_{U}=5.690\times 10^{-10}\,\mathrm{m\,s^{-2}}\), \(a_{0}=1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\)). Here \(\chi=r/L_{U}\), \(a_{\mathrm{lin}}=(c^{2}/L_{U}^{2})r\), and \(a_{\mathrm{exact}}=\cos^{3}\chi\,\sin\chi\,(c^{2}/L_{U})\).}
+\label{tab:scale-hierarchy}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Physical scale (\(r\)) & \(\chi=r/L_{U}\) & \(a_{\mathrm{lin}}\) (\(\mathrm{m\,s^{-2}}\)) & \(a_{\mathrm{exact}}\) (\(\mathrm{m\,s^{-2}}\)) & \(a_{\mathrm{exact}}/a_{0}\) & \(\Omega=\cos\chi\) \\
+\midrule
+Saturn orbit (\(9.58\,\mathrm{AU}\))         & \(9.07\times 10^{-15}\) & \(5.16\times 10^{-24}\) & \(5.16\times 10^{-24}\) & \(4.30\times 10^{-14}\) & \(1.000000\) \\
+Pioneer tracking (\(70\,\mathrm{AU}\))       & \(6.63\times 10^{-14}\) & \(3.77\times 10^{-23}\) & \(3.77\times 10^{-23}\) & \(3.14\times 10^{-13}\) & \(1.000000\) \\
+Milky Way optical edge (\(15\,\mathrm{kpc}\)) & \(2.93\times 10^{-6}\)  & \(1.67\times 10^{-15}\) & \(1.67\times 10^{-15}\) & \(1.39\times 10^{-5}\)  & \(1.000000\) \\
+Milky Way \(\mathrm{HI}\) edge (\(30\,\mathrm{kpc}\)) & \(5.86\times 10^{-6}\)  & \(3.33\times 10^{-15}\) & \(3.33\times 10^{-15}\) & \(2.78\times 10^{-5}\)  & \(1.000000\) \\
+Large Magellanic Cloud (\(50\,\mathrm{kpc}\)) & \(9.77\times 10^{-6}\)  & \(5.56\times 10^{-15}\) & \(5.56\times 10^{-15}\) & \(4.63\times 10^{-5}\)  & \(1.000000\) \\
+MW--M31 midpoint (\(390\,\mathrm{kpc}\))     & \(7.62\times 10^{-5}\)  & \(4.34\times 10^{-14}\) & \(4.34\times 10^{-14}\) & \(3.61\times 10^{-4}\)  & \(1.000000\) \\
+Intergalactic scale (\(1\,\mathrm{Mpc}\))    & \(1.95\times 10^{-4}\)  & \(1.11\times 10^{-13}\) & \(1.11\times 10^{-13}\) & \(9.26\times 10^{-4}\)  & \(1.000000\) \\
+MW zero-gravity radius (\(3.0\,\mathrm{Mpc}\)) & \(5.86\times 10^{-4}\)  & \(3.33\times 10^{-13}\) & \(3.33\times 10^{-13}\) & \(2.78\times 10^{-3}\)  & \(1.000000\) \\
+Cosmic void / cluster (\(10\,\mathrm{Mpc}\)) & \(1.95\times 10^{-3}\)  & \(1.11\times 10^{-12}\) & \(1.11\times 10^{-12}\) & \(9.26\times 10^{-3}\)  & \(0.999998\) \\
+Supercluster scale (\(100\,\mathrm{Mpc}\))   & \(1.95\times 10^{-2}\)  & \(1.11\times 10^{-11}\) & \(1.11\times 10^{-11}\) & \(9.26\times 10^{-2}\)  & \(0.999809\) \\
+Deep cosmological (\(1\,\mathrm{Gpc}\))      & \(1.95\times 10^{-1}\)  & \(1.11\times 10^{-10}\) & \(1.04\times 10^{-10}\) & \(8.69\times 10^{-1}\)  & \(0.980979\) \\
+Peak repulsion (\(\frac{\pi}{6}L_{U}=2.68\,\mathrm{Gpc}\)) & \(0.5236\) & \(2.98\times 10^{-10}\) & \(1.85\times 10^{-10}\) & \(1.540\) & \(0.866025\) \\
+Time-reversal groove (\(\frac{\pi}{2}L_{U}=8.04\,\mathrm{Gpc}\)) & \(1.5708\) & \(8.94\times 10^{-10}\) & \(0\) & \(0\) & \(0\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:scale-hierarchy} confirms complete scale decoupling: at Saturn, the global repulsion is \(13\) orders of magnitude below planetary ephemeris constraints (\(\sim 10^{-11}\,\mathrm{m\,s^{-2}}\)); at the edge of the Milky Way disk (\(15\text{--}30\,\mathrm{kpc}\)), it sits at \((1.4\text{--}2.8)\times 10^{-5}\,a_{0}\), leaving galactic rotation curves and \(S^{3}\) log-chart dynamics completely intact; only past megaparsec scales does it overtake galactic attraction.
+
+% ============================================================================
+\section{Exact Nonlinear Cosmological Structure: Bounded Repulsion, Horizonless Grooves, and Torsion-Star Duality}
+\label{sec:nonlinear}
+% ============================================================================
+
+At distances \(r\sim L_{U}\) (gigaparsec scales), the trigonometric nonlinearity of \(\Omega=\cos\beta\) and \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) departs dramatically from a standard linear cosmological constant \(a_{\Lambda}=+\frac{1}{3}\Lambda c^{2}r\). Two canonical nonlinear continuations of~\eqref{eq:beta-linear-leading} naturally arise inside DST; both share the exact same weak-field limit and qualitative topology, while differing slightly in their gigaparsec numerical constants.
+
+\subsection{Variant I: Exact Geodesic-Angle Continuation (\texorpdfstring{\(\beta(r)=r/L_{U}\)}{beta(r) = r/L\_U})}
+
+If the global background angle is literally the geodesic arc length \(\chi\equiv r/L_{U}\) along a cosmic-scale dual \(S^{3}\), then
+\begin{equation}
+\label{eq:var1-def}
+U_{\mathrm{global}}^{(\mathrm{I})}(r)=\sinh^{2}\!\left(\frac{r}{\sqrt{2}\,L_{U}}\right),
+\qquad
+\beta(r)=\frac{r}{L_{U}}=\chi,
+\qquad
+\Omega(r)=\cos\chi.
+\end{equation}
+Its exact 3D Laplacian is \(\nabla^{2}U_{\mathrm{global}}^{(\mathrm{I})}=L_{U}^{-2}\bigl(\cosh(\sqrt{2}\,\chi)+2\sinh(\sqrt{2}\,\chi)/(\sqrt{2}\,\chi)\bigr)\), approaching \(3/L_{U}^{2}\) smoothly as \(\chi\to 0^{+}\). Substituting~\eqref{eq:var1-def} into~\eqref{eq:radial-release} yields the exact closed-form acceleration
+\begin{equation}
+\label{eq:var1-accel}
+a_{(\mathrm{I})}^{r}(r)=\frac{c^{2}}{L_{U}}\,\cos^{3}\chi\,\sin\chi
+=\frac{c^{2}}{L_{U}}\left(\chi-\frac{5}{3}\chi^{3}+O(\chi^{5})\right).
+\end{equation}
+
+Four exact global properties follow immediately from~\eqref{eq:var1-accel}:
+\begin{enumerate}
+  \item \textbf{Strict upper bound and unique repulsion peak.} Writing \(s=\sin^{2}\chi\in[0,1]\), the exact sum-of-squares algebraic identity
+  \begin{equation}
+  \label{eq:var1-sos}
+  \frac{27}{256}-\bigl(\cos^{3}\chi\,\sin\chi\bigr)^{2}
+  =\frac{27}{256}-s(1-s)^{3}
+  =\frac{(4s-1)^{2}\bigl((4s-5)^{2}+2\bigr)}{256}\ge 0
+  \end{equation}
+  proves globally that \(|\cos^{3}\chi\,\sin\chi|\le 3\sqrt{3}/16\) for every \(\chi\in\mathbb{R}\), with equality if and only if \(s=1/4\) (in \((0,\pi/2)\), uniquely at \(\chi_{\max}=\pi/6=30^{\circ}\)). Thus the outward repulsive acceleration is globally bounded and peaks at
+  \begin{equation}
+  \label{eq:var1-peak}
+  r_{\max}^{(\mathrm{I})}=\frac{\pi}{6}\,L_{U}\approx 2.680\,\mathrm{Gpc},
+  \qquad
+  a_{\max}^{(\mathrm{I})}=\frac{3\sqrt{3}}{16}\,\frac{c^{2}}{L_{U}}\approx 0.32476\,\frac{c^{2}}{L_{U}}
+  \approx 1.848\times 10^{-10}\,\mathrm{m\,s^{-2}}\approx 1.540\,a_{0}.
+  \end{equation}
+  \item \textbf{Cosmological time-reversal groove (horizonless boundary).} At \(\chi_{0}^{\mathrm{null}}=\pi/2\) (\(r_{0}^{\mathrm{null}}=\frac{\pi}{2}L_{U}\approx 8.041\,\mathrm{Gpc}\)), \(\Omega=\cos(\pi/2)=0\) and \(a_{(\mathrm{I})}^{r}=0\) smoothly (a triple zero of \(\cos^{3}\chi\sin\chi\)), while \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\chi)\) attains its global minimum \(-c^{2}/4\).
+  \item \textbf{Outer negative-time restoring shell.} For \(\pi/2<\chi<\pi\) (\(8.04\text{--}16.08\,\mathrm{Gpc}\)), proper time runs backward (\(\Omega=\cos\chi<0\)) and \(a_{(\mathrm{I})}^{r}<0\): outward repulsion \emph{reverses into inward restoring attraction}, pulling receding matter back toward the spherical groove \(r_{0}^{\mathrm{null}}\) with peak inward acceleration \(-a_{\max}^{(\mathrm{I})}\) at \(\chi=5\pi/6\), before reaching the unstable antiphase equilibrium shell \(\chi_{0}^{\mathrm{eq}}=\pi\) (\(r_{0}^{\mathrm{eq}}\approx 16.08\,\mathrm{Gpc}\), \(\Omega=-1\), \(a^{r}=0\)).
+  \item \textbf{Quartic clock comparison with static de~Sitter space.} Expanding \(\Omega(\chi)=\cos\chi=1-\frac{1}{2}\chi^{2}+\frac{1}{24}\chi^{4}+O(\chi^{6})\) against static de~Sitter \(\sqrt{1-\chi^{2}}=1-\frac{1}{2}\chi^{2}-\frac{1}{8}\chi^{4}+O(\chi^{6})\) reveals a strictly positive quartic excess \(\Delta\Omega_{(\mathrm{I})}=+\frac{1}{6}\chi^{4}+O(\chi^{6})\)---the DST clock slows more gently than de~Sitter and reaches zero at \(\frac{\pi}{2}L_{U}\) rather than \(L_{U}\).
+\end{enumerate}
+
+\subsection{Variant II: Exact Constant-Laplacian Continuation (\texorpdfstring{\(U_{\mathrm{global}}(r)=r^{2}/(2L_{U}^{2})\)}{U\_global(r) = r²/(2 L\_U²)})}
+
+If instead~\eqref{eq:const-field-lambda} holds strictly with constant Laplacian \(\nabla^{2}U_{\mathrm{global}}=3/L_{U}^{2}\) at all radii, then
+\begin{equation}
+\label{eq:var2-def}
+U_{\mathrm{global}}^{(\mathrm{II})}(r)=\frac{r^{2}}{2L_{U}^{2}}=\frac{\chi^{2}}{2},
+\qquad
+\beta(r)=\sqrt{2}\,\operatorname{arsinh}\!\left(\frac{\chi}{\sqrt{2}}\right),
+\qquad
+\Omega(r)=\cos\beta(r).
+\end{equation}
+By~\eqref{eq:accel-exact-super}, the exact acceleration is modulated by the \emph{same} function \(\kappa(\beta)\) that governs strong-field torsion stars and signed Coulomb shells~\cite{dst-main,dst-electron}:
+\begin{equation}
+\label{eq:var2-accel}
+a_{(\mathrm{II})}^{r}(r)=\kappa\bigl(\beta(r)\bigr)\,\frac{c^{2}}{L_{U}^{2}}\,r
+=\frac{c^{2}}{L_{U}}\left(\chi-2\chi^{3}+O(\chi^{5})\right),
+\qquad
+\Omega(r)=1-\frac{1}{2}\chi^{2}+\frac{1}{8}\chi^{4}+O(\chi^{6}).
+\end{equation}
+Numerically optimizing~\eqref{eq:var2-accel} and solving \(\beta(r)=(n+\frac{1}{2})\pi\), \((n+1)\pi\) yields:
+\begin{itemize}
+  \item \textbf{Repulsion peak:} \(\chi_{\max}^{(\mathrm{II})}\approx 0.50457\) (\(\beta\approx 0.49444\), \(r_{\max}^{(\mathrm{II})}\approx 2.583\,\mathrm{Gpc}\)) with maximum acceleration \(a_{\max}^{(\mathrm{II})}\approx 0.30482\,(c^{2}/L_{U})\approx 1.735\times 10^{-10}\,\mathrm{m\,s^{-2}}\approx 1.445\,a_{0}\).
+  \item \textbf{Cosmological time-reversal grooves and equilibrium shells:}
+  \begin{equation}
+  \label{eq:var2-radii}
+  r_{n}^{\mathrm{null}}=\sqrt{2}\,\sinh\!\left(\frac{(n+\tfrac{1}{2})\pi}{\sqrt{2}}\right)L_{U},
+  \qquad
+  r_{n}^{\mathrm{eq}}=\sqrt{2}\,\sinh\!\left(\frac{(n+1)\pi}{\sqrt{2}}\right)L_{U}
+  \qquad (n=0,1,2,\dots).
+  \end{equation}
+  For \(n=0\), \(\chi_{0}^{\mathrm{null}}=\sqrt{2U_{0}^{\mathrm{null}}}\approx 1.91430\) (\(r_{0}^{\mathrm{null}}\approx 9.799\,\mathrm{Gpc}\)) and \(\chi_{0}^{\mathrm{eq}}=\sqrt{2U_{0}^{\mathrm{eq}}}\approx 6.44327\) (\(r_{0}^{\mathrm{eq}}\approx 32.98\,\mathrm{Gpc}\)), with peak negative-time inward restoration \(a_{\min}^{(\mathrm{II})}\approx -0.10247\,(c^{2}/L_{U})\) at \(r\approx 21.07\,\mathrm{Gpc}\).
+  \item \textbf{Quartic clock comparison with static de~Sitter:} \(\Delta\Omega_{(\mathrm{II})}=+\frac{1}{4}\chi^{4}+O(\chi^{6})\).
+\end{itemize}
+
+\subsection{Exact Duality Between Torsion Stars and Cosmological Time-Reversal Grooves}
+
+Both Variant~I and Variant~II reveal an unexpected, mathematically exact duality between the ultraviolet (ultracompact) and infrared (cosmological) boundaries of DST. In particular, comparing the Variant~II cosmological layer radii~\eqref{eq:var2-radii} against the ultracompact torsion-star radii \(r_{n}^{\mathrm{null,TS}}=r_{s}/(2U_{n}^{\mathrm{null}})\) and \(r_{n}^{\mathrm{eq,TS}}=r_{s}/(2U_{n}^{\mathrm{eq}})\)~\cite{dst-main} yields an exact, \emph{layer-independent UV--IR duality invariant} valid for every \(n=0,1,2,\dots\):
+\begin{equation}
+\label{eq:uv-ir-invariant}
+\bigl(r_{n}^{\mathrm{null,cosmo}}\bigr)^{2}\,r_{n}^{\mathrm{null,TS}}=r_{s}\,L_{U}^{2},
+\qquad
+\bigl(r_{n}^{\mathrm{eq,cosmo}}\bigr)^{2}\,r_{n}^{\mathrm{eq,TS}}=r_{s}\,L_{U}^{2},
+\end{equation}
+because the hyperbolic factor \(2U_{n}\) cancels identically across every shell index \(n\). In addition, placing the dual field angle on DST's discrete lattice \(\beta\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) excludes every continuum null site \(\cos\beta=0\)~\cite{dst-main,dst-qg}, enforcing the identical uniform floor
+\begin{equation}
+\label{eq:cosmo-floor}
+|\Omega|=|\cos\beta|\ge\sin\delta_{N}>0,
+\qquad
+\left|\frac{d\mathbf{x}}{dt}\right|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0
+\end{equation}
+across the cosmological groove \(r_{0}^{\mathrm{null}}\) just as across a torsion-star barrier. Neither a black-hole event horizon nor a cosmological de~Sitter horizon freezes coordinate light propagation or creates a metric singularity. Table~\ref{tab:duality} summarizes this complete UV--IR correspondence.
+
+\begin{table}[ht]
+\centering
+\caption{Exact structural duality between ultracompact strong-field torsion stars~\cite{dst-main} and ultra-long-range cosmological repulsion in Double Spacetime Theory.}
+\label{tab:duality}
+\footnotesize
+\begin{tabular}{@{}L{0.22\textwidth}L{0.35\textwidth}L{0.35\textwidth}@{}}
+\toprule
+\textbf{Structural Feature} & \textbf{Ultracompact Torsion Star (UV)} & \textbf{Cosmological Repulsion (IR)} \\
+\midrule
+Potential drive \(U(r)\) & \(U_{\mathrm{loc}}=r_{s}/(2r)\) (grows as \(r\to 0\)) & \(U_{\mathrm{global}}=r^{2}/(2L_{U}^{2})\) or \(\sinh^{2}(r/(\sqrt{2}L_{U}))\) (grows as \(r\to\infty\)) \\
+Frame-angle gradient & \(\partial_{r}\beta<0\) & \(\partial_{r}\beta>0\) \\
+Positive-time domain (\(0<\beta<\pi/2\)) & Inward attraction (\(a^{r}<0\)) & Outward ultra-weak repulsion (\(a^{r}>0\)) \\
+Peak acceleration in outer layer & Inward peak near \(r\approx 1.004\,r_{s}\) & Outward peak \(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\) at \(r\approx 2.58\text{--}2.68\,\mathrm{Gpc}\) \\
+First time-reversal groove (\(\beta=\pi/2\)) & \(r_{0}^{\mathrm{null}}\approx 0.273\,r_{s}\) (\(\Phi_{\mathrm{eff}}=-c^{2}/4\)) & \(r_{0}^{\mathrm{null}}\approx 8.04\,\mathrm{Gpc}\) (Var.~I) or \(9.80\,\mathrm{Gpc}\) (Var.~II) \\
+Negative-time layer (\(\pi/2<\beta<\pi\)) & Outward repulsive core (\(a^{r}>0\)) & Inward restoring shell (\(a^{r}<0\)) \\
+Discrete-lattice floor (\(\beta\in\frac{2\pi}{N}\mathbb{Z}\)) & Horizonless: \(|\Omega|\ge\sin\delta_{N}\), \(|d\mathbf{x}/dt|\ge c\sin^{2}\delta_{N}\) & Horizonless: identical floor across \(r_{0}^{\mathrm{null}}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Interplay with Galactic \texorpdfstring{\(x\coth x\)}{x coth x} Gravity, Zero-Gravity Radii, and Scale Unification}
+\label{sec:galactic-interplay}
+% ============================================================================
+
+\subsection{Static Zero-Gravity (Turnaround) Radii Across Cosmic Structures}
+
+Combining the dark-matter-free galactic acceleration law~\eqref{eq:dst-galactic-law} with the weak-field global repulsion \(a_{\mathrm{rep}}(r)=(c^{2}/L_{U}^{2})r\) (valid to better than \(10^{-4}\) across all radii \(r\lesssim 50\,\mathrm{Mpc}\ll L_{U}\)), the net radial acceleration outside an isolated baryonic structure of mass \(M_{\mathrm{b}}\) is
+\begin{equation}
+\label{eq:net-accel}
+a_{\mathrm{net}}^{r}(r)=-\frac{GM_{\mathrm{b}}}{rR}\coth\!\left(\frac{r}{R}\right)+\frac{c^{2}}{L_{U}^{2}}\,r
+=-\frac{v_{\infty}^{2}}{r}\coth\!\left(\frac{r}{R}\right)+\Omega_{\Lambda}H_{0}^{2}\,r,
+\end{equation}
+with \(R=\sqrt{GM_{\mathrm{b}}/a_{0}}\) and \(v_{\infty}=(GM_{\mathrm{b}}a_{0})^{1/4}\). Because the first term increases strictly monotonically from \(-\infty\) to \(0\) while the second increases strictly from \(0\) to \(+\infty\),~\eqref{eq:net-accel} is strictly increasing on \((0,\infty)\) and possesses a \emph{unique static zero-gravity (turnaround) radius} \(r_{\mathrm{ZG}}^{\mathrm{DST}}\) where attraction gives way smoothly to repulsion. Because \(\coth(r/R)>1\) and \(x\coth x>1\) for all \(r>0\), the exact root satisfies the strict global ordering \(r_{\mathrm{ZG}}^{\mathrm{asym}}<r_{\mathrm{ZG}}^{\mathrm{DST}}\) and \(r_{\mathrm{ZG}}^{\mathrm{Newt}}<r_{\mathrm{ZG}}^{\mathrm{DST}}\).
+
+Since \(r_{\mathrm{ZG}}^{\mathrm{DST}}\gg R\) across all astrophysical masses (ensuring \(\coth(r_{\mathrm{ZG}}^{\mathrm{DST}}/R)=1+O(\mathrm{e}^{-2r_{\mathrm{ZG}}/R})\) to exponentially high precision), equation~\eqref{eq:net-accel} admits the exact closed-form asymptotic solution
+\begin{equation}
+\label{eq:rzg-dst}
+r_{\mathrm{ZG}}^{\mathrm{DST}}
+=\frac{v_{\infty}}{c/L_{U}}
+=\frac{(GM_{\mathrm{b}}a_{0})^{1/4}}{\sqrt{\Omega_{\Lambda}}\,H_{0}}
+\;\propto\; M_{\mathrm{b}}^{1/4},
+\end{equation}
+in sharp contrast to the baryon-only Newtonian zero-gravity radius
+\begin{equation}
+\label{eq:rzg-newt}
+r_{\mathrm{ZG}}^{\mathrm{Newt}}
+=\left(\frac{GM_{\mathrm{b}}L_{U}^{2}}{c^{2}}\right)^{1/3}
+=\left(\frac{GM_{\mathrm{b}}}{\Omega_{\Lambda}H_{0}^{2}}\right)^{1/3}
+\;\propto\; M_{\mathrm{b}}^{1/3}.
+\end{equation}
+
+Table~\ref{tab:rzg} evaluates both radii from dwarf irregular galaxies up to rich galaxy clusters using \(a_{0}=1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\) and \(L_{U}=5.119\,\mathrm{Gpc}\).
+
+\begin{table}[ht]
+\centering
+\caption{Exact static zero-gravity (repulsion-crossover) radii \(r_{\mathrm{ZG}}^{\mathrm{DST}}\) under \(x\coth x\) gravity plus ultra-weak global repulsion (\(L_{U}=5.119\,\mathrm{Gpc}\)) versus baryon-only Newtonian gravity \(r_{\mathrm{ZG}}^{\mathrm{Newt}}\).}
+\label{tab:rzg}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Cosmic structure & \(M_{\mathrm{b}}\) (\(M_{\odot}\)) & \(R\) (kpc) & \(r_{\mathrm{ZG}}^{\mathrm{Newt}}\) (Mpc) & \(r_{\mathrm{ZG}}^{\mathrm{DST}}\) (Mpc) & \(r_{\mathrm{ZG}}^{\mathrm{DST}}/r_{\mathrm{ZG}}^{\mathrm{Newt}}\) \\
+\midrule
+Dwarf irregular (dIrr)            & \(3\times 10^{8}\)  & \(0.59\)   & \(0.072\) & \(0.798\)  & \(11.06\) \\
+Magellanic irregular (Im/Sm)      & \(2\times 10^{9}\)  & \(1.52\)   & \(0.136\) & \(1.283\)  & \(9.44\)  \\
+Intermediate spiral               & \(1\times 10^{10}\) & \(3.41\)   & \(0.232\) & \(1.918\)  & \(8.26\)  \\
+Massive HSB spiral (MW-like)      & \(6\times 10^{10}\) & \(8.35\)   & \(0.422\) & \(3.002\)  & \(7.11\)  \\
+Massive elliptical / small group  & \(3\times 10^{11}\) & \(18.67\)  & \(0.722\) & \(4.489\)  & \(6.22\)  \\
+Poor cluster (baryons)            & \(1\times 10^{13}\) & \(107.8\)  & \(2.323\) & \(10.786\) & \(4.64\)  \\
+Rich cluster (Coma-like baryons)  & \(2\times 10^{14}\) & \(482.0\)  & \(6.306\) & \(22.811\) & \(3.62\)  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two sharp physical results emerge from Table~\ref{tab:rzg}:
+\begin{itemize}
+  \item Dual-compactification strengthening pushes the repulsion-crossover boundary outward by a factor of \(3.6\text{--}11\times\) relative to baryon-only Newtonian gravity, keeping isolated galaxies strictly attractive throughout the \(0.1\text{--}1\,\mathrm{Mpc}\) weak-lensing zone~\cite{brouwer2021} and across the \(780\,\mathrm{kpc}\) Milky Way--M31 separation (whose mutual Lagrange balance point sits at \(r_{1}\approx 323\,\mathrm{kpc}\), where \(g_{1}\approx 0.026\,a_{0}\) still outweighs global repulsion by \(\sim 70\times\)).
+  \item Because \(r_{\mathrm{ZG}}^{\mathrm{DST}}\propto M_{\mathrm{b}}^{1/4}\) whereas \(r_{\mathrm{ZG}}^{\mathrm{Newt}}\propto M_{\mathrm{b}}^{1/3}\) (and in \(\Lambda\)CDM \(r_{\mathrm{ZG}}\propto M_{\mathrm{vir}}^{1/3}\)), the DST zero-gravity scaling is shallower in baryonic mass, providing a concrete observational target across groups and clusters (Section~\ref{sec:observables}).
+\end{itemize}
+
+\subsection{Can One Scale Unify Galactic \texorpdfstring{\(a_{0}\)}{a₀} and Cosmological \texorpdfstring{\(L_{U}\)}{L\_U}?}
+
+A well-known empirical coincidence links the galactic acceleration scale \(a_{0}\approx 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\) to the Hubble acceleration \(c H_{0}\approx 6.80\times 10^{-10}\,\mathrm{m\,s^{-2}}\)~\cite{milgrom1983,mcgaugh2016}. In our DST parameterization~\eqref{eq:LU-val}, the dimensionless ratio between the cosmological acceleration scale \(c^{2}/L_{U}\) and \(a_{0}\) is
+\begin{equation}
+\label{eq:scale-ratio}
+\frac{c^{2}/L_{U}}{a_{0}}=\frac{\sqrt{\Omega_{\Lambda}}\,c H_{0}}{a_{0}}\approx 4.742,
+\qquad
+\frac{a_{0}}{c^{2}/L_{U}}\approx 0.2109.
+\end{equation}
+Notably, this ratio sits within a modest \(O(1)\) geometric factor of \(2\pi\approx 6.283\), \(\sqrt{3}\,\pi\approx 5.441\), and \(4\). Table~\ref{tab:unification} shows the effective \(\Omega_{\Lambda,\mathrm{eff}}=(c/(L_{U}H_{0}))^{2}\) and Milky Way zero-gravity radius obtained if \(L_{U}\) is fixed directly by \(a_{0}\) through a single geometric proportionality \(L_{U}=\alpha_{U}\,c^{2}/a_{0}\).
+
+\begin{table}[ht]
+\centering
+\caption{Single-scale unification benchmarks \(L_{U}=\alpha_{U}\,c^{2}/a_{0}\) linking galactic \(a_{0}=1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\) to cosmological repulsion (\(H_{0}=70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}\)).}
+\label{tab:unification}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Candidate scale relation & \(\alpha_{U}\) & \(L_{U}\) (Gpc) & \(\Omega_{\Lambda,\mathrm{eff}}\) & MW \(r_{\mathrm{ZG}}^{\mathrm{DST}}\) (Mpc) \\
+\midrule
+\(L_{U}=c^{2}/a_{0}\)                    & \(1\)                   & \(24.272\) & \(0.031\) & \(14.23\) \\
+\(L_{U}=c^{2}/(4a_{0})\)                 & \(1/4\)                 & \(6.068\)  & \(0.498\) & \(3.56\)  \\
+Empirical match (\(\Omega_{\Lambda}=0.70\)) & \(0.2109\)           & \(5.119\)  & \(0.700\) & \(3.00\)  \\
+\(L_{U}=c^{2}/(\sqrt{3}\,\pi a_{0})\)    & \(1/(\sqrt{3}\,\pi)\)   & \(4.461\)  & \(0.922\) & \(2.62\)  \\
+\(L_{U}=c^{2}/(2\pi a_{0})\)             & \(1/(2\pi)\)            & \(3.863\)  & \(1.229\) & \(2.27\)  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus, \(a_{0}\) and \(L_{U}\) belong to the \emph{same} infrared physical scale within a factor of \(\sim 1.3\text{--}1.5\) of natural spherical factors (\(2\pi\), \(4\)). In keeping with DST's epistemic discipline (Section~\ref{sec:observables}), however, we emphasize that the biquaternion algebra \(\mathrm{Cl}(3,1)\) does not yet derive either \(a_{0}\), \(L_{U}\), or the exact geometric coefficient \(\alpha_{U}\); establishing whether a single compact-\(S^{3}\) action fixes both remains an open problem.
+
+% ============================================================================
+\section{Physical Origins and Systematic Comparison of Candidate Mechanisms}
+\label{sec:origins}
+% ============================================================================
+
+Equation~\eqref{eq:const-field-lambda} shows \emph{how} a constant source \(+3/L_{U}^{2}\) inside DST's constitutive law generates clean ultra-long-range weak repulsion. A deeper question is \emph{why} such a term should exist in DST, and how it compares against other candidate long-range mechanisms. We evaluate four distinct candidates.
+
+\subsection{Mechanism A: Topological Gauss-Law Neutralization on Compact \texorpdfstring{\(S^{3}\)}{S³}}
+
+On any compact Riemannian manifold without boundary---in particular on DST's compact dual three-sphere \(S^{3}\) of global curvature radius \(R_{U}\) and volume \(\mathrm{Vol}(S^{3})=2\pi^{2}R_{U}^{3}\)---the divergence theorem imposes an exact topological integrability condition on Poisson's equation:
+\begin{equation}
+\label{eq:s3-gauss}
+\int_{S^{3}}\Delta_{S^{3}}\Phi\,dV = 0.
+\end{equation}
+Consequently, a strictly positive mass distribution \(\rho>0\) \emph{cannot} source a regular global potential on compact \(S^{3}\) unless accompanied by a compensating uniform negative background density \(-\bar{\rho}_{\mathrm{eff}}\) (with \(\bar{\rho}_{\mathrm{eff}}=\mathrm{Vol}(S^{3})^{-1}\int_{S^{3}}\rho\,dV\)) or an antipodal sink:
+\begin{equation}
+\label{eq:s3-poisson-neutral}
+\Delta_{S^{3}}\Phi = 4\pi G\bigl(\rho - \bar{\rho}_{\mathrm{eff}}\bigr).
+\end{equation}
+Transferred directly into DST's constitutive equation~\eqref{eq:const-field-lambda}, the topological neutralization term \(-\bar{\rho}_{\mathrm{eff}}\) automatically supplies a \emph{strictly constant} positive source on the right-hand side:
+\begin{equation}
+\label{eq:s3-const-source}
+\nabla^{2}\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)
+=-\frac{4\pi G}{c^{2}}\rho+\frac{4\pi G}{c^{2}}\bar{\rho}_{\mathrm{eff}},
+\qquad
+\frac{3}{L_{U,\mathrm{comp}}^{2}}\equiv\frac{4\pi G}{c^{2}}\bar{\rho}_{\mathrm{eff}},
+\qquad
+a_{\mathrm{comp}}^{r}(r)=+\frac{4\pi G}{3}\bar{\rho}_{\mathrm{eff}}\,r.
+\end{equation}
+
+This mechanism is remarkably economical: it introduces no new fields and derives the exact functional form of~\eqref{eq:const-field-lambda} directly from the compactness of \(S^{3}\). However, quantitative scrutiny exposes two concrete limitations that must be stated transparently:
+\begin{enumerate}
+  \item \textbf{Amplitude gap for bare baryons.} For the observed cosmic baryon density \(\bar{\rho}_{\mathrm{b}}=\Omega_{\mathrm{b}}\frac{3H_{0}^{2}}{8\pi G}\) (\(\Omega_{\mathrm{b}}\approx 0.049\)), equation~\eqref{eq:s3-const-source} yields \(\frac{4\pi G}{3}\bar{\rho}_{\mathrm{b}}=\frac{1}{2}\Omega_{\mathrm{b}}H_{0}^{2}\approx 0.0245\,H_{0}^{2}\), which falls short of the observed \(\Omega_{\Lambda}H_{0}^{2}\approx 0.70\,H_{0}^{2}\) by a factor of \(\approx 28.6\) (and even for total \(\Lambda\)CDM matter \(\Omega_{m}\approx 0.30\), \(\frac{1}{2}\Omega_{m}H_{0}^{2}\approx 0.15\,H_{0}^{2}\) still falls short by a factor of \(\approx 4.67\)). Matching \(\Omega_{\Lambda}=0.70\) via Gauss-law compensation therefore requires either an enhanced effective source density (e.g., accounting for \(x\coth x\) apparent gravitational flux integrated over cosmic scales) or an intrinsic geometric curvature contribution beyond matter neutralization alone.
+  \item \textbf{Net cancellation in mean-density regions and void dominance.} In any spherical region of local mean density \(\rho_{\mathrm{loc}}\), the local matter attraction \(-\frac{4\pi G}{3}\rho_{\mathrm{loc}}r\) and the compensation repulsion \(+\frac{4\pi G}{3}\bar{\rho}_{\mathrm{eff}}r\) combine as \(a_{\mathrm{net}}^{r}=\frac{4\pi G}{3}(\bar{\rho}_{\mathrm{eff}}-\rho_{\mathrm{loc}})r\). At exact mean density (\(\rho_{\mathrm{loc}}=\bar{\rho}_{\mathrm{eff}}\)), the two cancel identically, whereas underdense cosmic voids (\(\rho_{\mathrm{loc}}<\bar{\rho}_{\mathrm{eff}}\)) experience net outward repulsion and overdense clusters experience net inward collapse.
+\end{enumerate}
+
+\subsection{Mechanism B: Multiplicative Ultra-Long-Period Modulation of \texorpdfstring{\(x\coth x\)}{x coth x}}
+
+Because the dual sector \(S^{3}\cong\mathrm{SU}(2)\) carries a \(4\pi\) spinor periodicity whose antipode \(-1\) flips \(\Omega=+1\mapsto -1\), one might instead keep the galactic dual-image sum \(x\coth x\) at short/intermediate distances and multiply it by an ultra-long-wavelength spherical or cosine modulation of scale \(L\gg R\):
+\begin{equation}
+\label{eq:mult-mod}
+g_{\mathrm{cot}}(r)=\frac{GM}{rR}\coth\!\left(\frac{r}{R}\right)\cdot\frac{r}{L}\cot\!\left(\frac{r}{L}\right)
+\qquad\text{or}\qquad
+g_{\mathrm{cos}}(r)=\frac{GM}{rR}\coth\!\left(\frac{r}{R}\right)\cdot\cos\!\left(\frac{r}{L}\right).
+\end{equation}
+For \(R\ll r\ll L\), since \(\frac{GM}{rR}\coth(r/R)\approx\sqrt{GM a_{0}}/r\) and \(\frac{r}{L}\cot\frac{r}{L}=1-\frac{r^{2}}{3L^{2}}-\cdots\) (or \(\cos\frac{r}{L}=1-\frac{r^{2}}{2L^{2}}+\cdots\)), the leading repulsive correction is linear in \(r\):
+\begin{equation}
+\label{eq:mult-lead}
+\Delta g_{\mathrm{cot}}(r)\approx -\frac{\sqrt{GM a_{0}}}{3L^{2}}\,r,
+\qquad
+\Delta g_{\mathrm{cos}}(r)\approx -\frac{\sqrt{GM a_{0}}}{2L^{2}}\,r,
+\end{equation}
+and the total force crosses zero cleanly into repulsion at \(r=\frac{\pi}{2}L\) (with \(g_{\mathrm{cos}}\) remaining pole-free everywhere, whereas \(g_{\mathrm{cot}}\) diverges at \(r=\pi L\)).
+
+Despite this attractive feature for a single isolated mass, Mechanism~B fails as a universal cosmological repulsion for two quantitative reasons:
+\begin{enumerate}
+  \item \textbf{Mass-dependent repulsion and mass-independent crossover.} In~\eqref{eq:mult-lead}, the repulsive coefficient scales as \(\sqrt{M}\) while the crossover radius \(r=\frac{\pi}{2}L\) is completely independent of \(M\). This violates the mass-independence of cosmic acceleration (\(\Omega_{\Lambda}H_{0}^{2}r\)) and breaks translational invariance (Theorem~1).
+  \item \textbf{Scale mismatch.} Setting \(L=L_{U}\approx 5.12\,\mathrm{Gpc}\) leaves the correction at \(r=3\,\mathrm{Mpc}\) around a Milky-Way galaxy at \(|\Delta g_{\mathrm{cot}}|/g_{\mathrm{DST}}\approx 1.1\times 10^{-7}\)---far too weak to produce megaparsec-scale turnaround. Conversely, shrinking \(L\) to \(\sim 2\,\mathrm{Mpc}\) to force megaparsec turnaround makes the force around rich clusters (\(M_{\mathrm{b}}\sim 10^{14}\,M_{\odot}\)) turn repulsive inside \(3\,\mathrm{Mpc}\), well inside observed bound cluster halos.
+\end{enumerate}
+
+\subsection{Mechanism C: \texorpdfstring{\(S^{3}\)}{S³} Log-Chart Off-Center Geodesic Inversion}
+
+For completeness, we note a purely geometric inversion already present in DST's \(S^{3}\) azimuthal equidistant log chart~\cite{dst-galactic}. For two off-center masses at equal chart radius \(\chi=r/R_{c}\) separated by azimuth \(\alpha\), the great-circle pushforward tangent has radial component
+\begin{equation}
+\label{eq:log-chart-rad}
+\bigl(\mathbf{v}_{a}^{\mathrm{chart}}\bigr)_{r}=-\sin\chi\cos\chi\,(1-\cos\alpha)
+=-\frac{1}{2}\sin(2\chi)\,(1-\cos\alpha),
+\end{equation}
+which points inward for \(0<\chi<\pi/2\), vanishes at the equator \(\chi=\pi/2\), and reverses \emph{outward} for \(\pi/2<\chi<\pi\) because great circles in the southern hemisphere of \(S^{3}\) bow toward the antipode rather than the north pole. If applied to a cosmic curvature radius \(R_{c}=L_{U}\), however, this inversion acts only on off-center mutual chords and only beyond \(r>\frac{\pi}{2}L_{U}\approx 8\,\mathrm{Gpc}\); it never reverses the radial pull of a central source (\(\chi_{b}=0\), where \(\langle v_{a},\hat{e}_{\chi}\rangle=-\sin\chi_{a}<0\) on all of \((0,\pi)\)) and does not generate weak linear repulsion at megaparsec scales.
+
+\subsection{Mechanism D: Two Rejected Proposals (\texorpdfstring{\(U<0\)}{U < 0} Continuation and Constant Repulsion)}
+
+Two seemingly natural shortcuts can be ruled out analytically:
+\begin{enumerate}
+  \item \textbf{Analytic continuation of \(\sinh^{2}(\beta/\sqrt{2})=U\) to \(U<0\).} Because the galactic \(x\coth x\) potential~\eqref{eq:phi-dst-log} grows unboundedly toward \(+\infty\) at large \(r\), choosing a finite zero-point makes \(U=-\Phi_{\mathrm{DST}}/c^{2}\) cross zero into \(U<0\). Solving \(\sinh^{2}(\beta/\sqrt{2})=U<0\) yields a purely imaginary angle \(\beta=i\tilde{\beta}\) satisfying \(\sin^{2}(\tilde{\beta}/\sqrt{2})=-U\) and \(\Omega=\cos(i\tilde{\beta})=\cosh\tilde{\beta}>1\). Substituting into~\eqref{eq:release-law} gives
+  \begin{equation}
+  \label{eq:imag-beta}
+  a^{r}=-\Omega^{3}c^{2}\,\partial_{r}\Omega
+  =-\cosh^{3}\tilde{\beta}\,\sinh\tilde{\beta}\;c^{2}\,\frac{d\tilde{\beta}}{dr}.
+  \end{equation}
+  As \(r\) increases, \(-U\) increases, so \(d\tilde{\beta}/dr>0\) throughout \(0<\tilde{\beta}/\sqrt{2}<\pi/2\) (\(-U\in(0,1)\)). Hence \(a^{r}<0\): \emph{analytic continuation into \(U<0\) remains strictly attractive} (even strengthening via \(\cosh^{3}\tilde{\beta}\)) rather than turning repulsive, until \(|U|=1\) at the unphysical distance \(\ln(r/R)\sim c^{2}/v_{\infty}^{2}\sim 3\times 10^{6}\).
+  \item \textbf{Uniform constant-magnitude outward repulsion \(a_{\mathrm{rep}}^{r}=+\epsilon\).} Setting \(\epsilon=10^{-13}\,\mathrm{m\,s^{-2}}\ll a_{0}\) would evade Solar-System bounds while giving a Milky Way zero-gravity radius \(r_{\mathrm{ZG}}=v_{\infty}^{2}/\epsilon\approx 10.0\,\mathrm{Mpc}\). However, as proved in Theorem~1, \(\mathbf{a}=+\epsilon\,\hat{\mathbf{r}}\) has \(\nabla^{2}\Phi=-2\epsilon/r\), violating translational invariance and requiring a privileged cosmic origin.
+\end{enumerate}
+
+Table~\ref{tab:mechanisms} synthesizes all five candidate mechanisms side by side.
+
+\begin{table}[ht]
+\centering
+\caption{Systematic comparison of candidate ultra-long-range repulsion mechanisms in Double Spacetime Theory.}
+\label{tab:mechanisms}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{0.19\textwidth}L{0.18\textwidth}L{0.17\textwidth}L{0.14\textwidth}L{0.24\textwidth}@{}}
+\toprule
+\textbf{Mechanism} & \textbf{Weak-field form (\(r\ll L_{U}\))} & \textbf{Solar / Galactic impact} & \textbf{Translational invariance} & \textbf{Verdict \& Key Limitation} \\
+\midrule
+1. Constitutive superposition + \(\beta_{\mathrm{global}}\approx r/L_{U}\) & \(+\frac{c^{2}}{L_{U}^{2}}r\) & Negligible (\(10^{-24}\text{--}10^{-15}\,\mathrm{m\,s^{-2}}\)) & Satisfied (\(\nabla^{2}U=\mathrm{const}\)) & \textbf{Primary viable mechanism}; UV--IR duality with torsion stars; relational frame formulation open \\
+2. Compact \(S^{3}\) Gauss-law neutralization & \(+\frac{4\pi G}{3}\bar{\rho}_{\mathrm{eff}}r\) & Negligible & Satisfied (voids repulsive) & \textbf{Natural physical origin} of \(+3/L_{U}^{2}\); bare baryons \(\bar{\rho}_{\mathrm{b}}\) fall short by \(\sim 29\times\) \\
+3. Multiplicative \(\cot/\cos\) modulation of \(x\coth x\) & \(-\frac{\sqrt{GM a_{0}}}{3L^{2}}r\) & Negligible & Violated (\(\propto\sqrt{M}\)) & Isolated-source cutoff only; fails mass-independent cosmic expansion \\
+4. \(U<0\) analytic continuation (\(\beta=i\tilde{\beta}\)) & Attractive (\(\Omega=\cosh\tilde{\beta}>1\)) & None & N/A & \textbf{Rejected}: remains strictly attractive throughout \(|U|<1\) \\
+5. Constant repulsion \(+\epsilon\,\hat{\mathbf{r}}\) & \(+\epsilon\) & \(\epsilon\)-dependent & Violated (\(\nabla^{2}\Phi=-2\epsilon/r\)) & \textbf{Rejected}: requires privileged origin \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Observational Signatures, Redshift Boundary, and Epistemic Ledger}
+\label{sec:observables}
+% ============================================================================
+
+\subsection{Falsifiable Signatures and Critical Cosmological Boundaries}
+
+Four concrete observational diagnostics test the positive-time gradient repulsion framework (Mechanism~1 + Mechanism~2) against standard \(\Lambda\)CDM cosmology:
+\begin{enumerate}
+  \item \textbf{Turnaround scaling \(r_{\mathrm{ZG}}^{\mathrm{DST}}\propto M_{\mathrm{b}}^{1/4}\) vs.\ \(M^{1/3}\).} Across galaxy groups and clusters, measuring the zero-velocity turnaround shell as a function of total baryonic mass separates DST's \(M_{\mathrm{b}}^{1/4}\) scaling~\eqref{eq:rzg-dst} from Newtonian / \(\Lambda\)CDM \(M^{1/3}\) scaling~\eqref{eq:rzg-newt}. In particular, Table~\ref{tab:rzg} predicts systematically larger turnaround radii for isolated dwarf and spiral galaxies (\(0.8\text{--}3.0\,\mathrm{Mpc}\)) than bare-baryon Newtonian estimates, testable via Hubble-flow velocity fields around nearby isolated galaxies and groups.
+  \item \textbf{Bounded gigaparsec repulsion ceiling (\(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\)).} Unlike a strictly linear \(\Lambda\) acceleration that grows without limit, both nonlinear DST variants turn over near \(r_{\max}\approx 2.6\text{--}2.7\,\mathrm{Gpc}\) (corresponding to \(z\sim 0.7\text{--}0.8\)) and vanish at \(r_{0}^{\mathrm{null}}\approx 8.0\text{--}9.8\,\mathrm{Gpc}\). High-redshift cosmic expansion and structure-growth data directly probe whether late-time repulsion exhibits nonlinear softening relative to pure \(\Lambda\) at gigaparsec distances.
+  \item \textbf{Void-enhanced repulsion under \(S^{3}\) neutralization.} If the constant source in~\eqref{eq:const-field-lambda} originates partly or wholly from topological \(S^{3}\) background compensation~\eqref{eq:s3-const-source}, underdense cosmic voids (\(\rho_{\mathrm{loc}}<\bar{\rho}_{\mathrm{eff}}\)) experience stronger net outward acceleration than mean-density environments, offering a sharp test in void outflow kinematics and integrated Sachs--Wolfe signals.
+  \item \textbf{Static clock redshift vs.\ dynamical Hubble redshift (explicit boundary).} A vital honesty check separates \emph{static} clock slowing from \emph{dynamical} cosmological expansion. Evaluating DST's static clock ratio on the pure global field~\eqref{eq:var1-def} or~\eqref{eq:var2-def} gives
+  \begin{equation}
+  \label{eq:static-redshift}
+  1+z_{\mathrm{static}}(r)=\frac{\Omega(0)}{\Omega(r)}=\frac{1}{\cos\beta(r)}=1+\frac{r^{2}}{2L_{U}^{2}}+O\!\left(\frac{r^{4}}{L_{U}^{4}}\right),
+  \end{equation}
+  which is \emph{quadratic} in distance (\(z_{\mathrm{static}}\propto r^{2}\))---precisely as in static de~Sitter coordinates without recessional velocity---whereas the observed Hubble--Lema\^{i}tre law is \emph{linear} (\(z\approx H_{0}r/c\)) because receding galaxies carry radial velocity \(v\approx H_{0}r\) driven by the outward acceleration \(a^{r}=+(c^{2}/L_{U}^{2})r\). Just as in general relativity, reproducing the full linear Hubble diagram and cosmic thermal history therefore requires a \emph{dynamical} cosmological evolution driven by~\eqref{eq:clean-accel} rather than a static clock reading alone.
+\end{enumerate}
+
+\subsection{Epistemic Ledger}
+
+Consistent with the epistemic discipline of~\cite{dst-main,dst-galactic,dst-qg}, Table~\ref{tab:ledger} separates proved mathematical theorems (machine-verified in Lean~4 in \texttt{DoubleSpacetimeTheory/Gravity/CosmologicalRepulsion.lean} with zero \texttt{sorry}s and zero custom axioms), constitutive deductions, empirical inputs, and open dynamical problems.
+
+\begin{table}[ht]
+\centering
+\caption{Epistemic classification of results, inputs, and open boundaries for ultra-long-range weak repulsion in Double Spacetime Theory.}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.21\textwidth}L{0.55\textwidth}L{0.18\textwidth}@{}}
+\toprule
+\textbf{Category} & \textbf{Statement / Parameter} & \textbf{Epistemic Status} \\
+\midrule
+Exact mathematical theorems & Positive-time gradient repulsion \(a^{r}=+\cos^{3}\beta\sin\beta\,c^{2}\partial_{r}\beta>0\) on \((0,\pi/2)\) for \(\partial_{r}\beta>0\); purely algebraic translational-invariance uniqueness \(\mathbf{a}=K\mathbf{r}\) (Theorem~1); Cross-Term Obstruction \(a_{\mathrm{cross}}=\sqrt{GM/(2r)}(c/L_{U})\) vs.\ clean separation under \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\) (Theorem~2); global Variant~I sum-of-squares bound \(|\cos^{3}\chi\sin\chi|\le 3\sqrt{3}/16\), groove \(\chi_{0}^{\mathrm{null}}=\pi/2\), Variant~II radii~\eqref{eq:var2-radii}, and exact UV--IR invariant \((r_{n}^{\mathrm{cosmo}})^{2}r_{n}^{\mathrm{TS}}=r_{s}L_{U}^{2}\)~\eqref{eq:uv-ir-invariant}; existence, uniqueness, and strict ordering \(r_{\mathrm{ZG}}^{\mathrm{asym}},r_{\mathrm{ZG}}^{\mathrm{Newt}}<r_{\mathrm{ZG}}^{\mathrm{DST}}\); rejection of \(U<0\) analytic continuation (\(\Omega=\cosh\tilde{\beta}>1\)); quadratic static redshift \(z_{\mathrm{static}}/\chi^{2}\to 1/2\); topological Gauss-law integrability \(\int_{S^{3}}\Delta_{S^{3}}\Phi\,dV=0\) & Exact theorem (Lean~4 verified) \\
+Constitutive deductions & Modified constitutive field equation \(\nabla^{2}\sinh^{2}(\beta/\sqrt{2})=-\frac{4\pi G}{c^{2}}\rho+3/L_{U}^{2}\) (\(\Lambda_{\mathrm{eff}}=3/L_{U}^{2}\)); de~Sitter clock match through \(O(r^{2}/L_{U}^{2})\) and quartic excesses (\(+\frac{1}{6}\chi^{4}\), \(+\frac{1}{4}\chi^{4}\)); UV--IR duality between torsion-star barriers and cosmological grooves with discrete lattice floor \(|\Omega|\ge\sin\delta_{N}\); galactic turnaround scaling \(r_{\mathrm{ZG}}^{\mathrm{DST}}=(GM_{\mathrm{b}}a_{0})^{1/4}/(\sqrt{\Omega_{\Lambda}}H_{0})\propto M_{\mathrm{b}}^{1/4}\) & Constitutive deduction \\
+Observational inputs & Newton's constant \(G\); galactic acceleration scale \(a_{0}\approx 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\); cosmological expansion inputs \(H_{0}\approx 70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}\), \(\Omega_{\Lambda}\approx 0.70\) (fixing \(L_{U}\approx 5.12\,\mathrm{Gpc}\)), \(\Omega_{\mathrm{b}}\approx 0.049\); weak-lensing and turnaround constraints & Empirical input (not derived from \(\mathrm{Cl}(3,1)\)) \\
+Open theoretical boundaries & Relational, origin-independent formulation of \(\beta_{\mathrm{global}}\) via PGA motors \(\widetilde{M}_{a}M_{b}\)~\cite{dst-main}; full dynamical cosmological expansion (FLRW-analog evolution, linear Hubble redshift, CMB acoustic peaks, and BBN); microscopic derivation of \(L_{U}\), \(a_{0}\), and their ratio \(c^{2}/(L_{U}a_{0})\approx 4.74\); resolution of the \(\sim 29\times\) baryon amplitude gap in \(S^{3}\) Gauss-law neutralization; nonlinear coupling between \(x\coth x\) external-field screening and global repulsion & Open research problem \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+% ============================================================================
+
+We have examined how an ultra-long-range, ultra-weak repulsive force---completely decoupled from galactic radii---can emerge within the algebraic and geometric framework of Double Spacetime Theory. Our analysis establishes five principal conclusions:
+
+\begin{enumerate}
+  \item \textbf{A native positive-time repulsion route exists inside DST's exact release law.} Because \(a^{r}=+\cos^{3}\beta\,\sin\beta\,c^{2}\,\partial_{r}\beta\), outward repulsion does not require negative proper time (\(\beta>\pi/2\)). Any global frame-angle background satisfying \(\partial_{r}\beta>0\) produces weak repulsion throughout the positive-time domain \(0<\beta<\pi/2\) while preserving local forward clocks (\(\Omega>0\)).
+  \item \textbf{Hyperbolic constitutive superposition uniquely preserves local physics and translational invariance.} Homogeneous isotropy selects linear weak-field repulsion \(\mathbf{a}_{\mathrm{rep}}=+(c^{2}/L_{U}^{2})\mathbf{r}\) (\(\nabla^{2}U_{\mathrm{global}}=3/L_{U}^{2}\)). Whereas naive angle addition \(\beta=\beta_{\mathrm{loc}}+r/L_{U}\) leaks a damaging cross acceleration \(\sqrt{GM/(2r)}\,(c/L_{U})\) into Solar-System and galactic dynamics, DST's native superposition \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\) eliminates cross terms through first post-Newtonian order, reduces repulsion to \(5.2\times 10^{-24}\,\mathrm{m\,s^{-2}}\) at Saturn and \(1.7\times 10^{-15}\,\mathrm{m\,s^{-2}}\) at \(15\,\mathrm{kpc}\), and matches the static de~Sitter clock factor through \(O(r^{2}/L_{U}^{2})\).
+  \item \textbf{Exact UV--IR duality with horizonless torsion stars.} In the nonlinear gigaparsec regime, DST replaces an unbounded linear \(\Lambda\) force with a strictly bounded repulsion peaking at \(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\) near \(r_{\max}\approx 2.58\text{--}2.68\,\mathrm{Gpc}\), followed by a smooth \emph{cosmological time-reversal groove} at \(r_{0}^{\mathrm{null}}\approx 8.04\text{--}9.80\,\mathrm{Gpc}\) (\(\Omega=0\), \(\Phi_{\mathrm{eff}}=-c^{2}/4\)) and an outer negative-time restoring shell. Under discrete dual quantization \(\beta\in(2\pi/N)\mathbb{Z}\), the exact same positive floor \(|\Omega|\ge\sin\delta_{N}>0\) prevents both black-hole and cosmological horizon freezing.
+  \item \textbf{Megaparsec turnaround boundaries and scale proximity.} Combined with galactic \(x\coth x\) attraction, global repulsion yields unique static zero-gravity radii \(r_{\mathrm{ZG}}^{\mathrm{DST}}\approx (GM_{\mathrm{b}}a_{0})^{1/4}/(\sqrt{\Omega_{\Lambda}}H_{0})\propto M_{\mathrm{b}}^{1/4}\) ranging from \(0.8\,\mathrm{Mpc}\) (dIrr) and \(3.0\,\mathrm{Mpc}\) (Milky Way) to \(22.8\,\mathrm{Mpc}\) (rich clusters), preserving attractive galaxy lensing out to \(\sim 1\,\mathrm{Mpc}\). Moreover, the cosmological acceleration scale \(c^{2}/L_{U}\approx 4.74\,a_{0}\) lies within an \(O(1)\) geometric factor of \(a_{0}\), hinting at a possible single-scale infrared unification.
+  \item \textbf{Clear separation of physical origins and rejected mechanisms.} Topological Gauss-law neutralization on compact \(S^{3}\) (\(\int_{S^{3}}\Delta_{S^{3}}\Phi\,dV=0\)) supplies the exact constant-source structure \(+3/L_{U}^{2}\) from DST's existing compactness axiom, though bare baryons alone underestimate the observed amplitude by \(\sim 29\times\). By contrast, multiplicative \(\cot/\cos\) modulations of \(x\coth x\) violate mass-independent cosmic expansion, uniform constant repulsion breaks translational invariance, and analytic continuation of the logarithmic \(x\coth x\) potential to \(U<0\) remains strictly attractive. Formulating a fully relational, dynamical cosmological evolution in DST remains the decisive next step.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory Collaboration,
+``Double Spacetime Theory: Biquaternion Frames, Signed Time, and Horizonless Multilayer Gravity'' (2025).
+\url{https://github.com/hypernumbernet/double-spacetime-theory}.
+
+\bibitem{dst-galactic}
+Double Spacetime Theory Collaboration,
+``Galactic Rotation Curves Without Dark Matter, \(S^{3}\) Log-Chart Torques, and Rotational Instability: A General Framework for Irregular and Counter-Rotating Galaxies'' (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory}.
+
+\bibitem{dst-electron}
+Double Spacetime Theory Collaboration,
+``Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals'' (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory}.
+
+\bibitem{dst-qg}
+Double Spacetime Theory Collaboration,
+``Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers'' (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory}.
+
+\bibitem{riess1998}
+A.~G. Riess et~al.,
+``Observational evidence from supernovae for an accelerating universe and a cosmological constant,''
+\textit{Astron.\ J.} \textbf{116}, 1009--1038 (1998).
+
+\bibitem{perlmutter1999}
+S.~Perlmutter et~al.,
+``Measurements of \(\Omega\) and \(\Lambda\) from 42 high-redshift supernovae,''
+\textit{Astrophys.\ J.} \textbf{517}, 565--586 (1999).
+
+\bibitem{planck2020}
+Planck Collaboration (N.~Aghanim et~al.),
+``Planck 2018 results.\ VI.\ Cosmological parameters,''
+\textit{Astron.\ Astrophys.} \textbf{641}, A6 (2020).
+
+\bibitem{milne1934}
+E.~A. Milne,
+``A Newtonian expanding universe,''
+\textit{Quart.\ J.\ Math.\ Oxford} \textbf{5}, 64--72 (1934);
+W.~H. McCrea and E.~A. Milne,
+``Newtonian universes and the curvature of space,''
+\textit{Quart.\ J.\ Math.\ Oxford} \textbf{5}, 73--80 (1934).
+
+\bibitem{milgrom1983}
+M.~Milgrom,
+``A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis,''
+\textit{Astrophys.\ J.} \textbf{270}, 365--370 (1983).
+
+\bibitem{mcgaugh2016}
+S.~S. McGaugh, F.~Lelli, and J.~M. Schombert,
+``Radial acceleration relation in rotationally supported galaxies,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{117}, 201101 (2016).
+
+\bibitem{brouwer2021}
+M.~M. Brouwer et~al.,
+``The weak lensing radial acceleration relation: Constraining modified gravity and cold dark matter theories with KiDS-1000,''
+\textit{Astron.\ Astrophys.} \textbf{650}, A113 (2021).
+
+\end{thebibliography}
+
+\end{document}

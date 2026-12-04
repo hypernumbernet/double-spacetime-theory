@@ -1,0 +1,705 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{二重時空理論における超長距離の弱い斥力：\\
+正時間の枠角勾配、宇宙論的時間反転溝、\\
+およびコンパクト \(S^{3}\) 中和}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）~\cite{dst-main,dst-galactic}では、すべての質量粒子は十六実次元の双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部に一対のミンコフスキー枠を内在的に運ぶ。すなわち、巨視的な位置と運動量を記帳する非コンパクトな双曲的通常セクターと、コンパクトな楕円的双対セクター \(S^{3}\cong\mathrm{SU}(2)\) である。強重力場は負時間の符号反転（\(\beta=\pi/2\) を越えて \(\Omega=\cos\beta<0\)）を通じて地平なき多層ねじれ星を生む一方、銀河力学は双対方向のコンパクト化に支配され、厳密に引力的で極のない回転則 \(g(r)=g_{N}(r)\,x\coth x\)（\(x=r/R=\sqrt{a_{0}/g_{N}}\)）を与える。\(x\coth x>1\) が至るところで成り立ち、そのポテンシャルは対数的に際限なく増大する（\(\Phi_{\mathrm{DST}}\sim v_{\infty}^{2}\ln(r/R)\)）ため、孤立した銀河パッチは内在的な距離切断を持たず、銀河半径において負時間斥力の境界も持たない（そこでは \(U_{N}\sim 3.4\times 10^{-7}\ll U_{0}^{\mathrm{null}}=\sinh^{2}(\pi/(2\sqrt{2}))\approx 1.832\)）。本稿は、銀河尺度から完全に独立した\emph{超長距離かつ超弱な斥力}が、DST の代数的・幾何学的構造の内部からいかにして生じうるかを調べる。第一に、厳密な符号付き時間の放出法則 \(a^{r}=-\partial_{r}\Phi_{\mathrm{eff}}=+\cos^{3}\beta\,\sin\beta\,c^{2}\,\partial_{r}\beta\)（有界なポテンシャル \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\)）にすでに埋め込まれた第二の斥力経路を同定する。強場の斥力は \(\partial_{r}\beta<0\) のまま因子 \(\cos\beta\) を負時間へ反転させるのに対し、距離とともに緩やかに増大する大域的な枠角成分（\(\partial_{r}\beta>0\)）は、\emph{正時間領域の内部}（\(0<\beta<\pi/2\)、\(\Omega>0\)）で外向き斥力を生む。一様等方な空間の並進不変性（ニュートン--フック／ミルン--マクレーの定理）により、宇宙原理と両立する一意の中心力的長距離斥力は線形 \(\mathbf{a}_{\mathrm{rep}}(\mathbf{r})=+K\mathbf{r}\)（\(\nabla^{2}U_{\mathrm{global}}=\mathrm{const}\)）である。第二に、素朴な角度加算 \(\beta=\beta_{\mathrm{loc}}+r/L_{U}\) に対する\emph{交差項障害}を証明する。これは惑星軌道と銀河軌道へ望ましくない交差加速度 \(\sqrt{GM/r}\,(c/L_{U})\) を漏らす。これに対し、DST に本来備わる双曲構成的重ね合わせ \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\) は、一次ポストニュートン次数まで交差項をきれいに消去し、場の方程式を実効宇宙定数 \(\Lambda_{\mathrm{eff}}=3/L_{U}^{2}\) を持つ \(\nabla^{2}\sinh^{2}(\beta/\sqrt{2})=-\frac{4\pi G}{c^{2}}\rho+3/L_{U}^{2}\) へ変える。観測される宇宙加速に合わせると \(L_{U}=c/(\sqrt{\Omega_{\Lambda}}H_{0})\approx 5.12\,\mathrm{Gpc}\) が定まり、太陽系（土星で \(5.2\times 10^{-24}\,\mathrm{m\,s^{-2}}\)）と銀河外縁（\(15\,\mathrm{kpc}\) で \(1.7\times 10^{-15}\,\mathrm{m\,s^{-2}}\)）では斥力が無視できる一方、\(O(r^{2}/L_{U}^{2})\) まで静的ド・ジッター時計因子 \(\Omega\approx 1-r^{2}/(2L_{U}^{2})\) と一致する。第三に、測地角変種（\(U_{\mathrm{global}}=\sinh^{2}(r/(\sqrt{2}L_{U}))\)、\(\beta=r/L_{U}\)）と定ラプラシアンの二次変種（\(U_{\mathrm{global}}=r^{2}/(2L_{U}^{2})\)）の双方について、厳密な非線形宇宙論領域を解析する。非有界な線形 \(\Lambda\) 力とは著しく異なり、DST の斥力は \(r_{\max}\approx 2.58\text{--}2.68\,\mathrm{Gpc}\) の近傍で有限な大域最大値 \(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\) に達し、ねじれ星障壁の厳密な大尺度双対である\emph{宇宙論的時間反転溝}（\(r_{0}^{\mathrm{null}}=\frac{\pi}{2}L_{U}\approx 8.04\,\mathrm{Gpc}\) または \(\sqrt{2U_{0}^{\mathrm{null}}}\,L_{U}\approx 9.80\,\mathrm{Gpc}\)）において滑らかに零へ消え、\(r_{0}^{\mathrm{null}}\) の外側では内向きの負時間復元へと反転する。同時に離散的双対量子化（\(\beta\in(2\pi/N)\mathbb{Z}\)）が地平の凍結を防ぐ（\(|\Omega|\ge\sin\delta_{N}>0\)）。第四に、矮小銀河から密集銀河団（\(0.8\text{--}22.8\,\mathrm{Mpc}\)）にわたる厳密な静的零重力（転回）半径 \(r_{\mathrm{ZG}}^{\mathrm{DST}}\approx (GM_{\mathrm{b}}a_{0})^{1/4}/(\sqrt{\Omega_{\Lambda}}H_{0})\propto M_{\mathrm{b}}^{1/4}\) を計算し、\(a_{0}\) と \(L_{U}\) の単一尺度統一を検討し（\(c^{2}/(L_{U}a_{0})\approx 4.74\) に注意）、四つの物理的起源および却下された機構を比較する。それには、コンパクト \(S^{3}\) 上の位相的ガウス則中和（定数源 \(+3/L_{U}^{2}\) を自然に生成するが、裸のバリオンだけでは約 \(29\) 倍不足する）、\(x\coth x\) の \(\cot/\cos\) 乗法的変調、\(U<0\) への解析接続（厳密に引力のままである）、および一様な定数斥力が含まれる。証明済み定理、構成的演繹、経験的入力、および開いた力学的問題は、明示的な認識論的台帳において分離される。
+\end{abstract}
+
+% ============================================================================
+\section{はじめに：二重時空理論における長距離問題}
+\label{sec:intro}
+% ============================================================================
+
+二重時空理論（DST）~\cite{dst-main}は、十六実次元の双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部にある物質内在的な代数的存在論から、重力、電磁気学、および量子運動学を定式化する。すべての質量粒子は、結合した二つのミンコフスキー枠を運ぶ。巨視的な記帳を行う平坦なユークリッド図を与える非コンパクトな双曲的\emph{通常セクター}と、単位四元数の三次元球面 \(S^{3}\cong\mathrm{SU}(2)\) に同型なコンパクトな楕円的\emph{双対セクター}である。
+
+これまでに展開された重力領域にわたって、DST はこの双対セクターの相補的な二つの側面を用いる。
+\begin{enumerate}
+  \item \textbf{強場およびコンパクト尺度（符号付き時間の成層）。} 周囲の質量は、双曲構成則 \(\sinh^{2}(\beta/\sqrt{2})=U=-\Phi_{N}/c^{2}\) と符号付きクリフォード逆転ノルム \(\Omega=\cos\beta\) を通じて、巻き戻されたスカラー枠角差 \(\beta(\mathbf{x})\in[0,\infty)\) を定める。一次ポストニュートン次数まで、これは棒を曲げることなく \(\gamma=1\)、\(\beta_{\mathrm{PPN}}=1\)、光屈曲 \(4GM/(c^{2}b)\)、シャピロ遅延、およびアインシュタイン近日点移動を与える~\cite{dst-main}。\(U\) が \(U_{0}^{\mathrm{null}}=\sinh^{2}(\pi/(2\sqrt{2}))\approx 1.83227\) を超える超コンパクト半径では \(\beta\) が \(\pi/2\) を横切り、固有時は負となる（\(d\tau=\Omega\,dt<0\)）。普遍的放出加速度は引力から斥力へ反転し、ブラックホール特異点は地平なき多層ねじれ星へと置き換わる~\cite{dst-main,dst-qg}。
+  \item \textbf{銀河尺度（双対方向の \(S^{3}\) コンパクト化）。} コンパクトな核から遠く離れたところ（\(U\sim 10^{-6}\ll 1\)、\(\Omega\to 1\)）では、双対三次元球面をコンパクト化半径 \(R=\sqrt{GM/a_{0}}\) のパッチへ組織化し、直交するコンパクト双対方向に沿って周期重力像を並べることで、厳密な部分分数の加速度則~\cite{dst-main,dst-galactic}
+  \begin{equation}
+  \label{eq:dst-galactic-law}
+  g(r)=GM\left(\frac{1}{r^{2}}+2\sum_{n=1}^{\infty}\frac{1}{r^{2}+n^{2}\pi^{2}R^{2}}\right)
+  =\frac{GM}{rR}\coth\!\left(\frac{r}{R}\right)
+  =g_{N}(r)\,x\coth x,
+  \qquad x=\frac{r}{R}=\sqrt{\frac{a_{0}}{g_{N}(r)}},
+  \end{equation}
+  が得られる。これは平坦な銀河回転曲線と、冷たい暗黒物質を用いない厳密なバリオン的タリー--フィッシャー関係 \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\) を再現する。
+\end{enumerate}
+
+個々の銀河をはるかに超える尺度では、鋭い構造的問いが直ちに立ち上がる。\(r\to\infty\) における~\eqref{eq:dst-galactic-law} の漸近挙動を考える。
+\begin{itemize}
+  \item \eqref{eq:dst-galactic-law} のすべての像項 \(n\ge 1\) は厳密に正であるから、あらゆる \(r>0\) に対して \(g(r)>0\) である。孤立した \(x\coth x\) 則は零になることも、斥力へ転じることもない。
+  \item \emph{絶対}超過加速度 \(\Delta g(r)=g(r)-g_{N}(r)\) は普遍的上限 \(0<\Delta g<a_{0}/3\) に従い \(v_{\infty}^{2}/r\to 0\) と減衰する。一方、\emph{相対}増強 \(E(x)=g/g_{N}=x\coth x\sim r/R\) と見かけのファントムハロー質量 \(M_{\mathrm{ph}}(r)=M_{\mathrm{b}}(x\coth x-1)\sim M_{\mathrm{b}}(r/R)\) は際限なく増大し、重力ポテンシャルは対数的に発散する。
+  \begin{equation}
+  \label{eq:phi-dst-log}
+  \Phi_{\mathrm{DST}}(r)-\Phi_{\mathrm{DST}}(R)
+  =v_{\infty}^{2}\int_{1}^{r/R}\frac{\coth u}{u}\,du
+  \;\sim\; v_{\infty}^{2}\ln\!\left(\frac{r}{R}\right)
+  \qquad (r\gg R).
+  \end{equation}
+  \item 強場の負時間反転（\(\beta>\pi/2\)）も、孤立銀河を銀河半径で打ち切ることはできない。天の川規模のバリオン質量 \(M_{\mathrm{b}}=6\times 10^{10}\,M_{\odot}\)（\(R\approx 8.35\,\mathrm{kpc}\)、\(v_{\infty}\approx 176\,\mathrm{km\,s^{-1}}\)）に対し、\(r=R\) におけるニュートン・ポテンシャルの深さは \(U_{N}(R)=GM_{\mathrm{b}}/(Rc^{2})=(v_{\infty}/c)^{2}\approx 3.44\times 10^{-7}\) であり、\(U_{0}^{\mathrm{null}}\approx 1.832\) を六桁以上下回る。さらに外へ進むと \(\Phi\) は増大し（\(U=-\Phi/c^{2}\) は減少し）、\(\beta=\pi/2\) の障壁から\emph{遠ざかる}。符号を無視したとしても、\(U_{0}^{\mathrm{null}}c^{2}\) に相当する対数的ポテンシャル変化には \(\ln(r/R)\approx 5.33\times 10^{6}\)（\(r\sim R\,\mathrm{e}^{5.33\times 10^{6}}\)）が必要であり、これは観測可能な宇宙を想像を絶して超える。
+\end{itemize}
+
+一方、宇宙論的観測――Ia型超新星、宇宙マイクロ波背景放射、およびバリオン音響振動――は、宇宙が晩期に加速膨張しており、それが超弱な長距離斥力加速度 \(\mathbf{a}_{\Lambda}=+\frac{1}{3}\Lambda c^{2}\mathbf{r}=+\Omega_{\Lambda}H_{0}^{2}\mathbf{r}\)（\(\Lambda\approx 1.1\text{--}1.2\times 10^{-52}\,\mathrm{m^{-2}}\)）に支配されることを確立している~\cite{riess1998,perlmutter1999,planck2020}。同時に、弱い銀河--銀河レンズは、孤立銀河の周囲で \(\sim 0.1\text{--}1\,\mathrm{Mpc}\) まで引力が続くことを確認している~\cite{brouwer2021}。したがって、成立しうる長距離斥力は\emph{銀河半径から独立}であり、太陽系と銀河円盤の全域でまったく無視でき、メガパーセクからギガパーセクの尺度において初めて現れなければならない。
+
+本稿は、余分なスカラー場や暗黒エネルギー流体を持ち込むことなく、この問いを DST の内部で直接扱う。
+\begin{quote}
+\emph{超長距離かつ超弱な斥力は、DST に既存の符号付き時間とコンパクト \(S^{3}\) の機構からいかにして生じうるのか。その重ね合わせ、並進不変性、非線形な宇宙論的地平構造、および銀河 \(x\coth x\) 重力との相互関係をいかなる厳密な定理が支配し、いかなる候補機構が失敗するのか。}
+\end{quote}
+
+本稿の構成は以下の通りである。第~\ref{sec:second-route}~節は、DST の厳密な放出法則の内部にある\emph{正時間勾配斥力経路}（\(0<\beta<\pi/2\) で \(\partial_{r}\beta>0\)）を分離し、一様等方空間に対する線形力の一意性定理を証明する。第~\ref{sec:superposition}~節は、素朴な角度加算に対する\emph{交差項障害}を証明し、DST の双曲構成的重ね合わせ \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\) のもとでの無交差な分離を確立し、土星からギガパーセク尺度までの加速度階層を描く。第~\ref{sec:nonlinear}~節は、測地角と定ラプラシアンの双方の実現について厳密な非線形宇宙論領域を解き、普遍的斥力天井 \(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\) と、\emph{宇宙論的時間反転溝}と超コンパクトねじれ星との厳密な双対性を証明する。第~\ref{sec:galactic-interplay}~節は、矮小不規則銀河から密集銀河団までの静的零重力（転回）半径 \(r_{\mathrm{ZG}}^{\mathrm{DST}}\propto M_{\mathrm{b}}^{1/4}\) を計算し、\(a_{0}\) と \(L_{U}\) の単一尺度統一を解析する。第~\ref{sec:origins}~節は、物理的起源――とりわけコンパクト \(S^{3}\) 上のガウス則による位相的中和――を、\(\cot/\cos\) の乗法的変調、\(U<0\) への解析接続、および一様な定数斥力と系統的に比較する。第~\ref{sec:observables}~節は反証可能な署名を総合し、厳密な演繹と開いた力学的境界とを分ける明示的な認識論的台帳を提示し、第~\ref{sec:conclusions}~節で結論を述べる。
+
+% ============================================================================
+\section{符号付き時間力学における第二の斥力経路}
+\label{sec:second-route}
+% ============================================================================
+
+\subsection{厳密な放出法則における二つの異なる符号機構}
+
+DST~\cite{dst-main}において、いずれの慣性エネルギー分枝 \(\sigma_{E}\in\{+1,-1\}\) 上にある質量 \(m\) の遅い試験粒子も、\(\Omega=\cos\beta\) を持つ質量殻ハミルトニアン \(H_{\sigma_{E}}=\sigma_{E}\Omega mc^{2}+\frac{\sigma_{E}\Omega^{3}\mathbf{p}^{2}}{2m}+O(p^{4})\) に従う。ハミルトン方程式は、質量にも分枝にも依らない厳密な静止放出加速度
+\begin{equation}
+\label{eq:release-law}
+\mathbf{a}=\frac{d^{2}\mathbf{x}}{dt^{2}}
+=-\Omega^{3}c^{2}\,\nabla\Omega
+=-\nabla\Phi_{\mathrm{eff}},
+\qquad
+\Phi_{\mathrm{eff}}(\mathbf{x})\equiv -\frac{c^{2}}{4}\bigl(1-\Omega^{4}\bigr)
+=-\frac{c^{2}}{4}\bigl(1-\cos^{4}\beta(\mathbf{x})\bigr),
+\end{equation}
+を与える。動径プロファイル \(\beta=\beta(r)\) に対しては、これは恒等的に
+\begin{equation}
+\label{eq:radial-release}
+a^{r}(r)=-\frac{d\Phi_{\mathrm{eff}}}{dr}
+=+\cos^{3}\beta(r)\,\sin\beta(r)\;c^{2}\,\frac{d\beta}{dr}
+=+\frac{1}{2}\cos^{2}\beta(r)\,\sin\bigl(2\beta(r)\bigr)\;c^{2}\,\frac{d\beta}{dr}.
+\end{equation}
+と書ける。
+
+式~\eqref{eq:radial-release} は、宇宙論尺度ではこれまで利用されてこなかった基本的な構造対称性を露わにする。動径加速度 \(a^{r}\) の符号は、\emph{互いに独立な二つの因子}の積である。
+\begin{enumerate}
+  \item \textbf{経路 1（強場の負時間斥力：\(\partial_{r}\beta<0\)、\(\cos\beta<0\)）。} 局在した質量の周囲では、場の角は外向きに単調減少する（\(\partial_{r}\beta<0\)）。外部弱場（\(0<\beta<\pi/2\)）では、\(\cos^{3}\beta\sin\beta>0\) が \(\partial_{r}\beta<0\) に掛かり、内向きの引力（\(a^{r}<0\)）を与える。ポテンシャルが \(\beta=\pi/2\) を越えて \((\pi/2,\pi)\) へ深まると、固有時は後ろ向きに進み（\(\Omega=\cos\beta<0\)）、\(\cos^{3}\beta\sin\beta<0\) へ反転して、内向きの引力をねじれ星または原子溝の内部の外向き斥力（\(a^{r}>0\)）へと変える~\cite{dst-main,dst-electron}。
+  \item \textbf{経路 2（超長距離の正時間勾配斥力：\(\partial_{r}\beta>0\)、\(\cos\beta>0\)）。} 大域的な背景成分が枠角 \(\beta(r)\) を動径距離とともに緩やかに\emph{増大}させる（\(\partial_{r}\beta>0\)）ならば、正時間領域 \(0<\beta<\pi/2\) の全体（そこでは \(\Omega=\cos\beta>0\) かつ \(\cos^{3}\beta\sin\beta>0\)）にわたって、式~\eqref{eq:radial-release} は自動的に\emph{外向きの斥力加速度}
+  \begin{equation}
+  \label{eq:pos-time-rep}
+  a^{r}(r)=+\cos^{3}\beta\,\sin\beta\;c^{2}\,\frac{d\beta}{dr}>0
+  \qquad \left(0<\beta<\frac{\pi}{2},\;\frac{d\beta}{dr}>0\right),
+  \end{equation}
+  を生む。負時間へ入ることも、局所的に時計の符号を変えることもない。
+\end{enumerate}
+
+物理的意味は \(\Phi_{\mathrm{eff}}(\beta)=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) から明瞭である。区間 \((0,\pi/2)\) 上で \(\Phi_{\mathrm{eff}}\) は \(\beta\) の厳密な減少関数であり、\(\beta=0\) での \(0\) から \(\beta=\pi/2\) での大域最小値 \(-c^{2}/4\) まで滑らかに下りる。物質は常に \(\Phi_{\mathrm{eff}}\) を下り、すなわち \((0,\pi/2)\) 上では\emph{より大きな} \(\beta\) へ向かう。コンパクトな質量の近傍では \(\beta\) は中心（\(r\to 0\)）で最大であるから物質は内へ落ち、大域的な双対枠の傾きが \(\beta\) を距離とともに増大させる（\(r\to\infty\)）とき、物質は外へ転がり出す。
+
+\subsection{長距離線形斥力の並進不変な一意性}
+
+大域角 \(\beta_{\mathrm{global}}(r)\) の動径プロファイルを指定する前に、古典的な対称性定理――ニュートン--フック／ミルン--マクレーの制約~\cite{milne1934}――が、一様等方なユークリッド図 \(\mathbb{R}^{3}\) における任意の普遍的背景斥力の弱場関数形を鋭く制限する。
+
+\medskip
+\noindent\textbf{定理 1（一様な線形斥力の一意性）。} \emph{\(\mathbf{a}:\mathbb{R}^{3}\to\mathbb{R}^{3}\) を、\(\mathbb{R}^{3}\) の任意の原点に相対して定義された任意の動径加速度場とする（すなわち \(\forall\mathbf{r}\in\mathbb{R}^{3}\) に対し \(\exists s(\mathbf{r})\in\mathbb{R}\) が存在して \(\mathbf{a}(\mathbf{r})=s(\mathbf{r})\,\mathbf{r}\)）。任意の二つの自由試験粒子の間の相対加速度が、同一の法則を通じてそれらの隔たりだけに依存するとする。すなわちすべての \(\mathbf{r}_{1},\mathbf{r}_{2}\in\mathbb{R}^{3}\) に対して \(\mathbf{a}(\mathbf{r}_{1}+\mathbf{r}_{2})=\mathbf{a}(\mathbf{r}_{1})+\mathbf{a}(\mathbf{r}_{2})\) である。このとき、連続性を仮定しなくても、一意な定数 \(K\in\mathbb{R}\) が存在して}
+\begin{equation}
+\label{eq:linear-unique}
+\mathbf{a}(\mathbf{r})=K\,\mathbf{r},
+\qquad
+\Phi_{\mathrm{global}}(\mathbf{r})=-\frac{1}{2}K r^{2},
+\qquad
+\nabla^{2}\Phi_{\mathrm{global}}=-3K=\mathrm{const}.
+\end{equation}
+
+\noindent\emph{証明。} 標準基底ベクトル \(\mathbf{e}_{1},\mathbf{e}_{2},\mathbf{e}_{3}\) に対し、動径性は \(\mathbf{a}(\mathbf{e}_{i})=K_{i}\mathbf{e}_{i}\) および \(\mathbf{a}(\mathbf{e}_{1}+\mathbf{e}_{i})=s\,(\mathbf{e}_{1}+\mathbf{e}_{i})\)（\(i=2,3\)）を与える。加法性は \(s(\mathbf{e}_{1}+\mathbf{e}_{i})=K_{1}\mathbf{e}_{1}+K_{i}\mathbf{e}_{i}\) を等置し、\(K_{1}=K_{2}=K_{3}\equiv K\) を強制する。\(\mathbf{a}(\mathbf{r})=s\mathbf{r}\) を満たす任意の非零 \(\mathbf{r}\in\mathbb{R}^{3}\) に対し、\(r_{i}\neq 0\) なる座標 \(i\neq k\) を選んで \(\mathbf{a}(\mathbf{r}+\mathbf{e}_{k})=t(\mathbf{r}+\mathbf{e}_{k})=s\mathbf{r}+K\mathbf{e}_{k}\) を比較する（\(r_{k}=-1\) のときは \(\mathbf{e}_{i}\) だけずらす）と、座標 \(i\) 上で \(t=s\)、したがって座標 \(k\) 上で \(s=K\) が強制される。ゆえに大域的に \(\mathbf{a}(\mathbf{r})=K\mathbf{r}\) であり、ポテンシャルは \(-\frac{1}{2}Kr^{2}\)、三次元ラプラシアンは定数 \(-3K\) である。\(\square\)
+
+\medskip
+定理~1 は、\emph{一様で大きさ一定}の外向き斥力 \(\mathbf{a}(\mathbf{r})=+\epsilon\,\hat{\mathbf{r}}\)（\(\epsilon>0\)）が、なぜ一様な宇宙論的背景を表せないのかを直ちに説明する。そのポテンシャル \(\Phi=-\epsilon r\) は \(\nabla^{2}\Phi=-2\epsilon/r\) を満たし、\(r=0\) を宇宙の特権的中心として特別扱いし、並進不変性を破る。逆に、線形斥力 \(K=c^{2}/L_{U}^{2}>0\) は \(\Phi_{\mathrm{global}}=-\frac{c^{2}}{2L_{U}^{2}}r^{2}\) を要求し、弱場の DST（\(\Phi_{\mathrm{eff}}\approx -\frac{c^{2}}{2}\beta^{2}\)）では、これは単一の巨視的長さ尺度 \(L_{U}\gg R_{\mathrm{gal}}\) に支配される線形の主要枠角
+\begin{equation}
+\label{eq:beta-linear-leading}
+\beta_{\mathrm{global}}(r)=\frac{r}{L_{U}}+O\!\left(\frac{r^{3}}{L_{U}^{3}}\right),
+\qquad
+U_{\mathrm{global}}(r)=-\frac{\Phi_{\mathrm{global}}}{c^{2}}=\frac{r^{2}}{2L_{U}^{2}}+O\!\left(\frac{r^{4}}{L_{U}^{4}}\right),
+\end{equation}
+へ一意に対応する。
+
+% ============================================================================
+\section{構成的重ね合わせ、交差項の消去、および尺度階層}
+\label{sec:superposition}
+% ============================================================================
+
+\subsection{素朴な角度加算に対する交差項障害}
+
+局在した重力源（局所場角 \(\beta_{\mathrm{loc}}(r)\approx\sqrt{2GM/(rc^{2})}\) を持つ恒星または銀河）を大域勾配 \(\beta_{\mathrm{global}}(r)\approx r/L_{U}\) と組み合わせるとき、角そのものを線形に足す \(\beta_{\mathrm{sum}}(r)=\beta_{\mathrm{loc}}(r)+r/L_{U}\) という素朴な試みがありうる。しかし DST では、弱場の有効ポテンシャルは \(\beta\) について二次であり、\(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{2}\beta^{2}+O(\beta^{4})\) である。\(\beta_{\mathrm{sum}}^{2}\) を展開すると、避けられない干渉の交差項が現れる。
+\begin{equation}
+\label{eq:angle-sum-cross}
+\Phi_{\mathrm{eff}}^{\mathrm{sum}}(r)
+\approx -\frac{c^{2}}{2}\left(\beta_{\mathrm{loc}}^{2}+2\beta_{\mathrm{loc}}\frac{r}{L_{U}}+\frac{r^{2}}{L_{U}^{2}}\right)
+\approx -\frac{GM}{r}-\frac{\sqrt{2GM}\,c}{L_{U}}\,r^{1/2}-\frac{c^{2}}{2L_{U}^{2}}\,r^{2}.
+\end{equation}
+式~\eqref{eq:angle-sum-cross} を微分すると、偽の異常な外向き加速度
+\begin{equation}
+\label{eq:cross-accel}
+a_{\mathrm{cross}}(r)=+\sqrt{\frac{GM}{2r}}\,\frac{c}{L_{U}}
+=+\sqrt{\frac{g_{N}(r)}{2}\cdot\frac{c^{2}}{L_{U}^{2}}r},
+\end{equation}
+が生まれる。これは局所ニュートン重力と宇宙論的斥力の幾何平均に等しい。
+
+表~\ref{tab:cross-term} は、\(L_{U}=5.12\,\mathrm{Gpc}\)（第~\ref{sec:hierarchy}~節）に対して~\eqref{eq:cross-accel} を評価する。絶対単位では土星において微小（\(1.29\times 10^{-14}\,\mathrm{m\,s^{-2}}\)）であるにもかかわらず、\(a_{\mathrm{cross}}\) は外太陽系において真の線形斥力 \(a_{\mathrm{lin}}=(c^{2}/L_{U}^{2})r\) を十桁近く上回り、天の川質量の銀河の内部 \(15\,\mathrm{kpc}\) ではニュートン重力の \(0.47\%\) に達し、\(100\,\mathrm{kpc}\) では \(8.2\%\)、\(1\,\mathrm{Mpc}\) では \(g_{N}\) の \(2.58\) 倍を超える。これは局所項と宇宙論項の清浄な分離を破壊し、DST において経験的に確立された重ね合わせ規則~\cite{dst-main}と矛盾する。
+
+\begin{table}[ht]
+\centering
+\caption{却下された素朴な角度加算 \(\beta=\beta_{\mathrm{loc}}+r/L_{U}\) のもとでの交差項の漏れ \(a_{\mathrm{cross}}=\sqrt{GM/(2r)}\,(c/L_{U})\) と、DST の構成的重ね合わせのもとでの清浄な線形斥力 \(a_{\mathrm{lin}}=(c^{2}/L_{U}^{2})r\) の比較（\(L_{U}=5.119\,\mathrm{Gpc}\)）。}
+\label{tab:cross-term}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+系／半径 & \(g_{N}(r)\)（\(\mathrm{m\,s^{-2}}\)） & \(a_{\mathrm{cross}}\)（\(\mathrm{m\,s^{-2}}\)） & \(a_{\mathrm{cross}}/g_{N}\) & \(a_{\mathrm{lin}}\)（\(\mathrm{m\,s^{-2}}\)） \\
+\midrule
+土星（\(9.58\,\mathrm{AU}\)、太陽） & \(6.46\times 10^{-5}\) & \(1.29\times 10^{-14}\) & \(2.00\times 10^{-10}\) & \(5.16\times 10^{-24}\) \\
+パイオニア（\(70\,\mathrm{AU}\)、太陽） & \(1.21\times 10^{-6}\) & \(4.78\times 10^{-15}\) & \(3.95\times 10^{-9}\) & \(3.77\times 10^{-23}\) \\
+天の川（\(15\,\mathrm{kpc}\)、\(6\times 10^{10}\,M_{\odot}\)） & \(3.72\times 10^{-11}\) & \(1.76\times 10^{-13}\) & \(4.74\times 10^{-3}\) & \(1.67\times 10^{-15}\) \\
+天の川（\(100\,\mathrm{kpc}\)） & \(8.36\times 10^{-13}\) & \(6.82\times 10^{-14}\) & \(8.15\times 10^{-2}\) & \(1.11\times 10^{-14}\) \\
+天の川（\(1\,\mathrm{Mpc}\)） & \(8.36\times 10^{-15}\) & \(2.16\times 10^{-14}\) & \(2.58\) & \(1.11\times 10^{-13}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{双曲構成則による重ね合わせのもとでの無交差な分離}
+
+DST~\cite{dst-main}において、重なり合う源は角 \(\beta_{a}\) を足し合わせる\emph{のではない}。足し合わされるのは双曲構成ポテンシャル \(\sinh^{2}(\beta_{a}/\sqrt{2})=U_{a}\) である。局在源 \(U_{\mathrm{loc}}\ge 0\) と大域背景 \(U_{\mathrm{global}}\ge 0\) へ同じ本来の規則を適用すると
+\begin{equation}
+\label{eq:const-super}
+\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)=U_{\mathrm{tot}}(\mathbf{x})\equiv U_{\mathrm{loc}}(\mathbf{x})+U_{\mathrm{global}}(\mathbf{x}).
+\end{equation}
+が得られる。\(\sinh^{2}(\beta/\sqrt{2})=\frac{1}{2}\beta^{2}+\frac{1}{12}\beta^{4}+O(\beta^{6})\) は \(\frac{1}{2}\beta^{2}=U_{\mathrm{tot}}-\frac{1}{3}U_{\mathrm{tot}}^{2}+O(U_{\mathrm{tot}}^{3})\) へ反転するので、\eqref{eq:const-super} を \(\Omega=\cos\beta\) と \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) へ代入すると、厳密な弱場展開
+\begin{align}
+\Omega(\mathbf{x})
+&=1-\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr)+\frac{1}{2}\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr)^{2}+O(U_{\mathrm{tot}}^{3}),
+\label{eq:omega-weak-super}\\
+\Phi_{\mathrm{eff}}(\mathbf{x})
+&=-c^{2}\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr)+2c^{2}\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr)^{2}+O(c^{2}U_{\mathrm{tot}}^{3}),
+\label{eq:phi-weak-super}\\
+\mathbf{a}(\mathbf{x})
+&=\kappa\bigl(\beta(\mathbf{x})\bigr)\,c^{2}\nabla\bigl(U_{\mathrm{loc}}+U_{\mathrm{global}}\bigr),
+\qquad
+\kappa(\beta)\equiv\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}
+=1-4U_{\mathrm{tot}}+O(U_{\mathrm{tot}}^{2}).
+\label{eq:accel-exact-super}
+\end{align}
+が従う。
+
+\medskip
+\noindent\textbf{定理 2（局所項と宇宙論項の無交差分離）。} \emph{\(U_{\mathrm{global}}(r)=\frac{r^{2}}{2L_{U}^{2}}+O(r^{4}/L_{U}^{4})\) を持つ DST の双曲構成的重ね合わせ~\eqref{eq:const-super} のもとで、次が成り立つ。}
+\begin{enumerate}
+  \item \emph{\(O(\sqrt{U_{\mathrm{loc}}U_{\mathrm{global}}})\) の交差項~\eqref{eq:cross-accel} は恒等的に消える。局所引力と大域斥力は主要次数まで線形に分離し、交差結合はポストニュートンの \(O(U_{\mathrm{loc}}U_{\mathrm{global}})\) の水準まで抑制される。}
+  \begin{equation}
+  \label{eq:clean-accel}
+  a^{r}(r)=\bigl(1-4U_{\mathrm{loc}}-2r^{2}/L_{U}^{2}+\cdots\bigr)\left(-\frac{GM}{r^{2}}+\frac{c^{2}}{L_{U}^{2}}\,r\right).
+  \end{equation}
+  \item \emph{厳密な二次背景 \(U_{\mathrm{global}}(r)=r^{2}/(2L_{U}^{2})\) に対し、構成的場の方程式~\cite{dst-main} は宇宙定数 \(\Lambda_{\mathrm{eff}}=3/L_{U}^{2}\) と同一の形を持つ厳密に定数の幾何学的源項を獲得する。}
+  \begin{equation}
+  \label{eq:const-field-lambda}
+  \nabla^{2}\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)=-\frac{4\pi G}{c^{2}}\rho+\frac{3}{L_{U}^{2}}
+  =-\frac{4\pi G}{c^{2}}\rho+\Lambda_{\mathrm{eff}}.
+  \end{equation}
+  \item \emph{空虚（\(\rho=0\)、\(U_{\mathrm{loc}}=0\)）において、静的時計因子 \(\Omega(r)=1-\frac{r^{2}}{2L_{U}^{2}}+O(r^{4}/L_{U}^{4})\) は、\(L_{U}=L_{\mathrm{dS}}=\sqrt{3/\Lambda_{\mathrm{eff}}}\) と同定するとき、次数 \(r^{2}/L_{U}^{2}\) まで静的ド・ジッター時計因子 \(\sqrt{1-r^{2}/L_{\mathrm{dS}}^{2}}=1-\frac{r^{2}}{2L_{\mathrm{dS}}^{2}}-\frac{r^{4}}{8L_{\mathrm{dS}}^{4}}-\cdots\) と一致する。}
+\end{enumerate}
+
+\noindent\emph{証明。} 式~\eqref{eq:omega-weak-super}--\eqref{eq:clean-accel} は、\eqref{eq:const-super} を \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) および \(\partial_{r}\sinh^{2}(\beta/\sqrt{2})=\frac{1}{\sqrt{2}}\sinh(\sqrt{2}\,\beta)\,\partial_{r}\beta\) へ直接代入することで従う。\(\nabla^{2}(r^{2}/(2L_{U}^{2}))=3/L_{U}^{2}\) は \(\mathbb{R}^{3}\) 上で恒等的に成り立つので、ニュートン解 \(\nabla^{2}U_{\mathrm{loc}}=-\frac{4\pi G}{c^{2}}\rho\) へ \(U_{\mathrm{global}}\) を加えると~\eqref{eq:const-field-lambda} が得られる。\eqref{eq:omega-weak-super} の \(r^{2}\) 係数を \(\sqrt{1-r^{2}/L_{\mathrm{dS}}^{2}}\) と合わせると \(L_{U}=L_{\mathrm{dS}}\) が定まる。\(\square\)
+
+\subsection{天体物理尺度から宇宙論尺度にわたる加速度階層}
+\label{sec:hierarchy}
+
+式~\eqref{eq:clean-accel} の定量的大きさを較正するため、弱場の線形係数 \(c^{2}/L_{U}^{2}\) を、参照宇宙論入力 \(H_{0}=70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}\approx 2.2685\times 10^{-18}\,\mathrm{s^{-1}}\) および \(\Omega_{\Lambda}=0.7\)~\cite{planck2020} を用いて、観測される晩期宇宙加速パラメータ \(\Omega_{\Lambda}H_{0}^{2}\) に合わせる。
+\begin{equation}
+\label{eq:LU-val}
+L_{U}=\frac{c}{\sqrt{\Omega_{\Lambda}}\,H_{0}}\approx 5.119\,\mathrm{Gpc},
+\quad
+\Lambda_{\mathrm{eff}}=\frac{3}{L_{U}^{2}}\approx 1.203\times 10^{-52}\,\mathrm{m^{-2}},
+\quad
+\frac{c^{2}}{L_{U}}=\sqrt{\Omega_{\Lambda}}\,c H_{0}\approx 5.690\times 10^{-10}\,\mathrm{m\,s^{-2}}.
+\end{equation}
+
+表~\ref{tab:scale-hierarchy} は、距離の十五桁にわたって得られる超弱な斥力加速度を示し、線形近似 \(a_{\mathrm{lin}}=(c^{2}/L_{U}^{2})r\) を、第~\ref{sec:nonlinear}~節で展開する厳密な非線形 DST 測地角則 \(a_{\mathrm{exact}}=\cos^{3}(r/L_{U})\sin(r/L_{U})(c^{2}/L_{U})\) と比較する。
+
+\begin{table}[ht]
+\centering
+\caption{\(L_{U}=5.119\,\mathrm{Gpc}\)（\(c^{2}/L_{U}=5.690\times 10^{-10}\,\mathrm{m\,s^{-2}}\)、\(a_{0}=1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\)）に対する DST 正時間勾配斥力の尺度階層。ここで \(\chi=r/L_{U}\)、\(a_{\mathrm{lin}}=(c^{2}/L_{U}^{2})r\)、\(a_{\mathrm{exact}}=\cos^{3}\chi\,\sin\chi\,(c^{2}/L_{U})\) である。}
+\label{tab:scale-hierarchy}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+物理尺度（\(r\)） & \(\chi=r/L_{U}\) & \(a_{\mathrm{lin}}\)（\(\mathrm{m\,s^{-2}}\)） & \(a_{\mathrm{exact}}\)（\(\mathrm{m\,s^{-2}}\)） & \(a_{\mathrm{exact}}/a_{0}\) & \(\Omega=\cos\chi\) \\
+\midrule
+土星軌道（\(9.58\,\mathrm{AU}\)） & \(9.07\times 10^{-15}\) & \(5.16\times 10^{-24}\) & \(5.16\times 10^{-24}\) & \(4.30\times 10^{-14}\) & \(1.000000\) \\
+パイオニア追跡（\(70\,\mathrm{AU}\)） & \(6.63\times 10^{-14}\) & \(3.77\times 10^{-23}\) & \(3.77\times 10^{-23}\) & \(3.14\times 10^{-13}\) & \(1.000000\) \\
+天の川の光学端（\(15\,\mathrm{kpc}\)） & \(2.93\times 10^{-6}\) & \(1.67\times 10^{-15}\) & \(1.67\times 10^{-15}\) & \(1.39\times 10^{-5}\) & \(1.000000\) \\
+天の川の \(\mathrm{HI}\) 端（\(30\,\mathrm{kpc}\)） & \(5.86\times 10^{-6}\) & \(3.33\times 10^{-15}\) & \(3.33\times 10^{-15}\) & \(2.78\times 10^{-5}\) & \(1.000000\) \\
+大マゼラン雲（\(50\,\mathrm{kpc}\)） & \(9.77\times 10^{-6}\) & \(5.56\times 10^{-15}\) & \(5.56\times 10^{-15}\) & \(4.63\times 10^{-5}\) & \(1.000000\) \\
+天の川--M31 中点（\(390\,\mathrm{kpc}\)） & \(7.62\times 10^{-5}\) & \(4.34\times 10^{-14}\) & \(4.34\times 10^{-14}\) & \(3.61\times 10^{-4}\) & \(1.000000\) \\
+銀河間尺度（\(1\,\mathrm{Mpc}\)） & \(1.95\times 10^{-4}\) & \(1.11\times 10^{-13}\) & \(1.11\times 10^{-13}\) & \(9.26\times 10^{-4}\) & \(1.000000\) \\
+天の川の零重力半径（\(3.0\,\mathrm{Mpc}\)） & \(5.86\times 10^{-4}\) & \(3.33\times 10^{-13}\) & \(3.33\times 10^{-13}\) & \(2.78\times 10^{-3}\) & \(1.000000\) \\
+宇宙ボイド／銀河団（\(10\,\mathrm{Mpc}\)） & \(1.95\times 10^{-3}\) & \(1.11\times 10^{-12}\) & \(1.11\times 10^{-12}\) & \(9.26\times 10^{-3}\) & \(0.999998\) \\
+超銀河団尺度（\(100\,\mathrm{Mpc}\)） & \(1.95\times 10^{-2}\) & \(1.11\times 10^{-11}\) & \(1.11\times 10^{-11}\) & \(9.26\times 10^{-2}\) & \(0.999809\) \\
+深宇宙論領域（\(1\,\mathrm{Gpc}\)） & \(1.95\times 10^{-1}\) & \(1.11\times 10^{-10}\) & \(1.04\times 10^{-10}\) & \(8.69\times 10^{-1}\) & \(0.980979\) \\
+斥力のピーク（\(\frac{\pi}{6}L_{U}=2.68\,\mathrm{Gpc}\)） & \(0.5236\) & \(2.98\times 10^{-10}\) & \(1.85\times 10^{-10}\) & \(1.540\) & \(0.866025\) \\
+時間反転溝（\(\frac{\pi}{2}L_{U}=8.04\,\mathrm{Gpc}\)） & \(1.5708\) & \(8.94\times 10^{-10}\) & \(0\) & \(0\) & \(0\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:scale-hierarchy} は、尺度の完全な分離を確認する。土星では大域斥力は惑星暦の制約（\(\sim 10^{-11}\,\mathrm{m\,s^{-2}}\)）を \(13\) 桁下回り、天の川円盤の外縁（\(15\text{--}30\,\mathrm{kpc}\)）では \((1.4\text{--}2.8)\times 10^{-5}\,a_{0}\) に位置して、銀河回転曲線と \(S^{3}\) 対数図の力学を完全に無傷のまま残す。メガパーセク尺度を越えて初めて、それは銀河の引力を上回る。
+
+% ============================================================================
+\section{厳密な非線形宇宙論構造：有界な斥力、地平なき溝、およびねじれ星との双対性}
+\label{sec:nonlinear}
+% ============================================================================
+
+距離 \(r\sim L_{U}\)（ギガパーセク尺度）では、\(\Omega=\cos\beta\) と \(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\beta)\) の三角関数的非線形性は、標準的な線形宇宙定数 \(a_{\Lambda}=+\frac{1}{3}\Lambda c^{2}r\) から劇的に離れる。\eqref{eq:beta-linear-leading} の二つの標準的な非線形接続が DST の内部に自然に現れる。両者は同一の弱場極限と定性的位相を共有し、ギガパーセクの数値定数においてのみわずかに異なる。
+
+\subsection{変種 I：厳密な測地角接続（\texorpdfstring{\(\beta(r)=r/L_{U}\)}{beta(r) = r/L\_U}）}
+
+大域背景角が宇宙尺度の双対 \(S^{3}\) に沿う測地弧長 \(\chi\equiv r/L_{U}\) そのものであるならば、
+\begin{equation}
+\label{eq:var1-def}
+U_{\mathrm{global}}^{(\mathrm{I})}(r)=\sinh^{2}\!\left(\frac{r}{\sqrt{2}\,L_{U}}\right),
+\qquad
+\beta(r)=\frac{r}{L_{U}}=\chi,
+\qquad
+\Omega(r)=\cos\chi.
+\end{equation}
+その厳密な三次元ラプラシアンは \(\nabla^{2}U_{\mathrm{global}}^{(\mathrm{I})}=L_{U}^{-2}\bigl(\cosh(\sqrt{2}\,\chi)+2\sinh(\sqrt{2}\,\chi)/(\sqrt{2}\,\chi)\bigr)\) であり、\(\chi\to 0^{+}\) で \(3/L_{U}^{2}\) へ滑らかに近づく。\eqref{eq:var1-def} を~\eqref{eq:radial-release} へ代入すると、厳密な閉形式の加速度
+\begin{equation}
+\label{eq:var1-accel}
+a_{(\mathrm{I})}^{r}(r)=\frac{c^{2}}{L_{U}}\,\cos^{3}\chi\,\sin\chi
+=\frac{c^{2}}{L_{U}}\left(\chi-\frac{5}{3}\chi^{3}+O(\chi^{5})\right).
+\end{equation}
+が得られる。
+
+\eqref{eq:var1-accel} から四つの厳密な大域的性質が直ちに従う。
+\begin{enumerate}
+  \item \textbf{厳密な上界と一意な斥力ピーク。} \(s=\sin^{2}\chi\in[0,1]\) と書くと、厳密な平方和の代数恒等式
+  \begin{equation}
+  \label{eq:var1-sos}
+  \frac{27}{256}-\bigl(\cos^{3}\chi\,\sin\chi\bigr)^{2}
+  =\frac{27}{256}-s(1-s)^{3}
+  =\frac{(4s-1)^{2}\bigl((4s-5)^{2}+2\bigr)}{256}\ge 0
+  \end{equation}
+  は、あらゆる \(\chi\in\mathbb{R}\) に対して \(|\cos^{3}\chi\,\sin\chi|\le 3\sqrt{3}/16\) であることを大域的に証明し、等号は \(s=1/4\) のときに限り成り立つ（\((0,\pi/2)\) では \(\chi_{\max}=\pi/6=30^{\circ}\) において一意）。したがって外向き斥力加速度は大域的に有界であり、
+  \begin{equation}
+  \label{eq:var1-peak}
+  r_{\max}^{(\mathrm{I})}=\frac{\pi}{6}\,L_{U}\approx 2.680\,\mathrm{Gpc},
+  \qquad
+  a_{\max}^{(\mathrm{I})}=\frac{3\sqrt{3}}{16}\,\frac{c^{2}}{L_{U}}\approx 0.32476\,\frac{c^{2}}{L_{U}}
+  \approx 1.848\times 10^{-10}\,\mathrm{m\,s^{-2}}\approx 1.540\,a_{0}.
+  \end{equation}
+  でピークに達する。
+  \item \textbf{宇宙論的時間反転溝（地平なき境界）。} \(\chi_{0}^{\mathrm{null}}=\pi/2\)（\(r_{0}^{\mathrm{null}}=\frac{\pi}{2}L_{U}\approx 8.041\,\mathrm{Gpc}\)）において \(\Omega=\cos(\pi/2)=0\) かつ \(a_{(\mathrm{I})}^{r}=0\) が滑らかに成り立ち（\(\cos^{3}\chi\sin\chi\) の三重零）、\(\Phi_{\mathrm{eff}}=-\frac{c^{2}}{4}(1-\cos^{4}\chi)\) は大域最小値 \(-c^{2}/4\) に達する。
+  \item \textbf{外側の負時間復元殻。} \(\pi/2<\chi<\pi\)（\(8.04\text{--}16.08\,\mathrm{Gpc}\)）では固有時が後ろ向きに進み（\(\Omega=\cos\chi<0\)）、\(a_{(\mathrm{I})}^{r}<0\) となる。外向き斥力は\emph{内向きの復元引力へと反転}し、後退する物質を球面溝 \(r_{0}^{\mathrm{null}}\) へ引き戻す。内向き加速度は \(\chi=5\pi/6\) でピーク \(-a_{\max}^{(\mathrm{I})}\) をとり、その後、不安定な逆位相均衡殻 \(\chi_{0}^{\mathrm{eq}}=\pi\)（\(r_{0}^{\mathrm{eq}}\approx 16.08\,\mathrm{Gpc}\)、\(\Omega=-1\)、\(a^{r}=0\)）へ達する。
+  \item \textbf{静的ド・ジッター空間との四次の時計比較。} \(\Omega(\chi)=\cos\chi=1-\frac{1}{2}\chi^{2}+\frac{1}{24}\chi^{4}+O(\chi^{6})\) を静的ド・ジッター \(\sqrt{1-\chi^{2}}=1-\frac{1}{2}\chi^{2}-\frac{1}{8}\chi^{4}+O(\chi^{6})\) と比較すると、厳密に正の四次超過 \(\Delta\Omega_{(\mathrm{I})}=+\frac{1}{6}\chi^{4}+O(\chi^{6})\) が現れる。DST の時計はド・ジッターよりも緩やかに遅れ、零に達するのは \(L_{U}\) においてではなく \(\frac{\pi}{2}L_{U}\) においてである。
+\end{enumerate}
+
+\subsection{変種 II：厳密な定ラプラシアン接続（\texorpdfstring{\(U_{\mathrm{global}}(r)=r^{2}/(2L_{U}^{2})\)}{U\_global(r) = r²/(2 L\_U²)}）}
+
+代わりに~\eqref{eq:const-field-lambda} がすべての半径で定数ラプラシアン \(\nabla^{2}U_{\mathrm{global}}=3/L_{U}^{2}\) を厳密に保つならば、
+\begin{equation}
+\label{eq:var2-def}
+U_{\mathrm{global}}^{(\mathrm{II})}(r)=\frac{r^{2}}{2L_{U}^{2}}=\frac{\chi^{2}}{2},
+\qquad
+\beta(r)=\sqrt{2}\,\operatorname{arsinh}\!\left(\frac{\chi}{\sqrt{2}}\right),
+\qquad
+\Omega(r)=\cos\beta(r).
+\end{equation}
+式~\eqref{eq:accel-exact-super} により、厳密な加速度は、強場のねじれ星と符号付きクーロン殻を支配するのと\emph{同一}の関数 \(\kappa(\beta)\) によって変調される~\cite{dst-main,dst-electron}。
+\begin{equation}
+\label{eq:var2-accel}
+a_{(\mathrm{II})}^{r}(r)=\kappa\bigl(\beta(r)\bigr)\,\frac{c^{2}}{L_{U}^{2}}\,r
+=\frac{c^{2}}{L_{U}}\left(\chi-2\chi^{3}+O(\chi^{5})\right),
+\qquad
+\Omega(r)=1-\frac{1}{2}\chi^{2}+\frac{1}{8}\chi^{4}+O(\chi^{6}).
+\end{equation}
+\eqref{eq:var2-accel} を数値的に最適化し、\(\beta(r)=(n+\frac{1}{2})\pi\) および \((n+1)\pi\) を解くと、次が得られる。
+\begin{itemize}
+  \item \textbf{斥力のピーク。} \(\chi_{\max}^{(\mathrm{II})}\approx 0.50457\)（\(\beta\approx 0.49444\)、\(r_{\max}^{(\mathrm{II})}\approx 2.583\,\mathrm{Gpc}\)）。\newline
+  最大加速度は \(a_{\max}^{(\mathrm{II})}\approx 0.30482\,(c^{2}/L_{U})\)、すなわち \(1.735\times 10^{-10}\,\mathrm{m\,s^{-2}}\approx 1.445\,a_{0}\) である。
+  \item \textbf{宇宙論的時間反転溝と均衡殻：}
+  \begin{equation}
+  \label{eq:var2-radii}
+  r_{n}^{\mathrm{null}}=\sqrt{2}\,\sinh\!\left(\frac{(n+\tfrac{1}{2})\pi}{\sqrt{2}}\right)L_{U},
+  \qquad
+  r_{n}^{\mathrm{eq}}=\sqrt{2}\,\sinh\!\left(\frac{(n+1)\pi}{\sqrt{2}}\right)L_{U}
+  \qquad (n=0,1,2,\dots).
+  \end{equation}
+  \(n=0\) では \(\chi_{0}^{\mathrm{null}}=\sqrt{2U_{0}^{\mathrm{null}}}\approx 1.91430\)（\(r_{0}^{\mathrm{null}}\approx 9.799\,\mathrm{Gpc}\)）および \(\chi_{0}^{\mathrm{eq}}=\sqrt{2U_{0}^{\mathrm{eq}}}\approx 6.44327\)（\(r_{0}^{\mathrm{eq}}\approx 32.98\,\mathrm{Gpc}\)）であり、負時間の内向き復元のピークは \(r\approx 21.07\,\mathrm{Gpc}\) における \(a_{\min}^{(\mathrm{II})}\approx -0.10247\,(c^{2}/L_{U})\) である。
+  \item \textbf{静的ド・ジッターとの四次の時計比較：} \(\Delta\Omega_{(\mathrm{II})}=+\frac{1}{4}\chi^{4}+O(\chi^{6})\)。
+\end{itemize}
+
+\subsection{ねじれ星と宇宙論的時間反転溝の厳密な双対性}
+
+変種~I と変種~II はいずれも、DST の紫外（超コンパクト）境界と赤外（宇宙論）境界の間に、予期されていなかった数学的に厳密な双対性を明らかにする。特に、変種~II の宇宙論的層半径~\eqref{eq:var2-radii} を超コンパクトねじれ星の半径 \(r_{n}^{\mathrm{null,TS}}=r_{s}/(2U_{n}^{\mathrm{null}})\) および \(r_{n}^{\mathrm{eq,TS}}=r_{s}/(2U_{n}^{\mathrm{eq}})\)~\cite{dst-main} と比較すると、すべての \(n=0,1,2,\dots\) に対して成り立つ、厳密で\emph{層指数に依存しない紫外--赤外双対不変量}
+\begin{equation}
+\label{eq:uv-ir-invariant}
+\bigl(r_{n}^{\mathrm{null,cosmo}}\bigr)^{2}\,r_{n}^{\mathrm{null,TS}}=r_{s}\,L_{U}^{2},
+\qquad
+\bigl(r_{n}^{\mathrm{eq,cosmo}}\bigr)^{2}\,r_{n}^{\mathrm{eq,TS}}=r_{s}\,L_{U}^{2},
+\end{equation}
+が得られる。双曲因子 \(2U_{n}\) がすべての殻指数 \(n\) にわたって恒等的に消えるからである。さらに、双対場角を DST の離散格子 \(\beta\in(2\pi/N)\mathbb{Z}\)（\(N>4\)）の上に置くと、連続体のすべてのヌル点 \(\cos\beta=0\) が除外され~\cite{dst-main,dst-qg}、ねじれ星の障壁をまたぐのと同一の一様な下限
+\begin{equation}
+\label{eq:cosmo-floor}
+|\Omega|=|\cos\beta|\ge\sin\delta_{N}>0,
+\qquad
+\left|\frac{d\mathbf{x}}{dt}\right|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0
+\end{equation}
+が、宇宙論的溝 \(r_{0}^{\mathrm{null}}\) をまたいでも強制される。ブラックホールの事象の地平も、宇宙論的なド・ジッター地平も、座標光速の伝播を凍らせることも、計量特異点を生むこともない。表~\ref{tab:duality} は、この完全な紫外--赤外対応をまとめる。
+
+\begin{table}[ht]
+\centering
+\caption{二重時空理論における、超コンパクト強場ねじれ星~\cite{dst-main}と超長距離宇宙論的斥力との厳密な構造双対性。}
+\label{tab:duality}
+\footnotesize
+\begin{tabular}{@{}L{0.22\textwidth}L{0.35\textwidth}L{0.35\textwidth}@{}}
+\toprule
+\textbf{構造的特徴} & \textbf{超コンパクトねじれ星（紫外）} & \textbf{宇宙論的斥力（赤外）} \\
+\midrule
+ポテンシャル駆動 \(U(r)\) & \(U_{\mathrm{loc}}=r_{s}/(2r)\)（\(r\to 0\) で増大） & \(U_{\mathrm{global}}=r^{2}/(2L_{U}^{2})\) または \(\sinh^{2}(r/(\sqrt{2}L_{U}))\)（\(r\to\infty\) で増大） \\
+枠角勾配 & \(\partial_{r}\beta<0\) & \(\partial_{r}\beta>0\) \\
+正時間領域（\(0<\beta<\pi/2\)） & 内向き引力（\(a^{r}<0\)） & 外向きの超弱斥力（\(a^{r}>0\)） \\
+外層における加速度ピーク & \(r\approx 1.004\,r_{s}\) 近傍の内向きピーク & \(r\approx 2.58\text{--}2.68\,\mathrm{Gpc}\) における外向きピーク \(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\) \\
+最初の時間反転溝（\(\beta=\pi/2\)） & \(r_{0}^{\mathrm{null}}\approx 0.273\,r_{s}\)（\(\Phi_{\mathrm{eff}}=-c^{2}/4\)） & \(r_{0}^{\mathrm{null}}\approx 8.04\,\mathrm{Gpc}\)（変種~I）または \(9.80\,\mathrm{Gpc}\)（変種~II） \\
+負時間層（\(\pi/2<\beta<\pi\)） & 外向き斥力核（\(a^{r}>0\)） & 内向き復元殻（\(a^{r}<0\)） \\
+離散格子の下限（\(\beta\in\frac{2\pi}{N}\mathbb{Z}\)） & 地平なし：\(|\Omega|\ge\sin\delta_{N}\)、\(|d\mathbf{x}/dt|\ge c\sin^{2}\delta_{N}\) & 地平なし：\(r_{0}^{\mathrm{null}}\) をまたぐ同一の下限 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{銀河 \texorpdfstring{\(x\coth x\)}{x coth x} 重力との相互関係、零重力半径、および尺度統一}
+\label{sec:galactic-interplay}
+% ============================================================================
+
+\subsection{宇宙構造にわたる静的零重力（転回）半径}
+
+暗黒物質なしの銀河加速度則~\eqref{eq:dst-galactic-law} を、弱場の大域斥力 \(a_{\mathrm{rep}}(r)=(c^{2}/L_{U}^{2})r\)（すべての半径 \(r\lesssim 50\,\mathrm{Mpc}\ll L_{U}\) で \(10^{-4}\) より良い精度で妥当）と組み合わせると、質量 \(M_{\mathrm{b}}\) の孤立したバリオン構造の外部における正味の動径加速度は
+\begin{equation}
+\label{eq:net-accel}
+a_{\mathrm{net}}^{r}(r)=-\frac{GM_{\mathrm{b}}}{rR}\coth\!\left(\frac{r}{R}\right)+\frac{c^{2}}{L_{U}^{2}}\,r
+=-\frac{v_{\infty}^{2}}{r}\coth\!\left(\frac{r}{R}\right)+\Omega_{\Lambda}H_{0}^{2}\,r,
+\end{equation}
+となる。ここで \(R=\sqrt{GM_{\mathrm{b}}/a_{0}}\)、\(v_{\infty}=(GM_{\mathrm{b}}a_{0})^{1/4}\) である。第一項は \(-\infty\) から \(0\) まで厳密に単調増加し、第二項は \(0\) から \(+\infty\) まで厳密に増加するので、\eqref{eq:net-accel} は \((0,\infty)\) 上で厳密に増加し、引力が斥力へ滑らかに移り変わる\emph{一意な静的零重力（転回）半径} \(r_{\mathrm{ZG}}^{\mathrm{DST}}\) を持つ。すべての \(r>0\) に対して \(\coth(r/R)>1\) かつ \(x\coth x>1\) であるから、厳密な根は大域的な厳密順序 \(r_{\mathrm{ZG}}^{\mathrm{asym}}<r_{\mathrm{ZG}}^{\mathrm{DST}}\) および \(r_{\mathrm{ZG}}^{\mathrm{Newt}}<r_{\mathrm{ZG}}^{\mathrm{DST}}\) を満たす。
+
+すべての天体物理学的質量にわたって \(r_{\mathrm{ZG}}^{\mathrm{DST}}\gg R\) である（したがって \(\coth(r_{\mathrm{ZG}}^{\mathrm{DST}}/R)=1+O(\mathrm{e}^{-2r_{\mathrm{ZG}}/R})\) が指数的に高い精度で成り立つ）ため、式~\eqref{eq:net-accel} は厳密な閉形式の漸近解
+\begin{equation}
+\label{eq:rzg-dst}
+r_{\mathrm{ZG}}^{\mathrm{DST}}
+=\frac{v_{\infty}}{c/L_{U}}
+=\frac{(GM_{\mathrm{b}}a_{0})^{1/4}}{\sqrt{\Omega_{\Lambda}}\,H_{0}}
+\;\propto\; M_{\mathrm{b}}^{1/4},
+\end{equation}
+を許す。これは、バリオンのみのニュートン零重力半径
+\begin{equation}
+\label{eq:rzg-newt}
+r_{\mathrm{ZG}}^{\mathrm{Newt}}
+=\left(\frac{GM_{\mathrm{b}}L_{U}^{2}}{c^{2}}\right)^{1/3}
+=\left(\frac{GM_{\mathrm{b}}}{\Omega_{\Lambda}H_{0}^{2}}\right)^{1/3}
+\;\propto\; M_{\mathrm{b}}^{1/3}.
+\end{equation}
+とは著しく異なる。
+
+表~\ref{tab:rzg} は、\(a_{0}=1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\) および \(L_{U}=5.119\,\mathrm{Gpc}\) を用いて、矮小不規則銀河から密集銀河団までの両半径を評価する。
+
+\begin{table}[ht]
+\centering
+\caption{\(x\coth x\) 重力に超弱な大域斥力を加えたもとでの厳密な静的零重力（斥力への交差）半径 \(r_{\mathrm{ZG}}^{\mathrm{DST}}\)（\(L_{U}=5.119\,\mathrm{Gpc}\)）と、バリオンのみのニュートン重力 \(r_{\mathrm{ZG}}^{\mathrm{Newt}}\) との比較。}
+\label{tab:rzg}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+宇宙構造 & \(M_{\mathrm{b}}\)（\(M_{\odot}\)） & \(R\)（kpc） & \(r_{\mathrm{ZG}}^{\mathrm{Newt}}\)（Mpc） & \(r_{\mathrm{ZG}}^{\mathrm{DST}}\)（Mpc） & \(r_{\mathrm{ZG}}^{\mathrm{DST}}/r_{\mathrm{ZG}}^{\mathrm{Newt}}\) \\
+\midrule
+矮小不規則銀河（dIrr） & \(3\times 10^{8}\) & \(0.59\) & \(0.072\) & \(0.798\) & \(11.06\) \\
+マゼラン型不規則銀河（Im/Sm） & \(2\times 10^{9}\) & \(1.52\) & \(0.136\) & \(1.283\) & \(9.44\) \\
+中間渦巻銀河 & \(1\times 10^{10}\) & \(3.41\) & \(0.232\) & \(1.918\) & \(8.26\) \\
+大質量高表面輝度渦巻銀河（天の川型） & \(6\times 10^{10}\) & \(8.35\) & \(0.422\) & \(3.002\) & \(7.11\) \\
+大質量楕円銀河／小銀河群 & \(3\times 10^{11}\) & \(18.67\) & \(0.722\) & \(4.489\) & \(6.22\) \\
+疎な銀河団（バリオン） & \(1\times 10^{13}\) & \(107.8\) & \(2.323\) & \(10.786\) & \(4.64\) \\
+密集銀河団（かみのけ座型バリオン） & \(2\times 10^{14}\) & \(482.0\) & \(6.306\) & \(22.811\) & \(3.62\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:rzg} から二つの鋭い物理的結果が現れる。
+\begin{itemize}
+  \item 双対コンパクト化による増強は、斥力が引力を上回る境界を、バリオンのみのニュートン重力に比べ \(3.6\text{--}11\) 倍外へ押し出し、孤立銀河を \(0.1\text{--}1\,\mathrm{Mpc}\) の弱レンズ領域~\cite{brouwer2021}の全体、および天の川と M31 の隔たり \(780\,\mathrm{kpc}\) の全体で厳密に引力的に保つ（相互のラグランジュ均衡点は \(r_{1}\approx 323\,\mathrm{kpc}\) にあり、そこでは \(g_{1}\approx 0.026\,a_{0}\) が大域斥力をなお \(\sim 70\) 倍上回る）。
+  \item \(r_{\mathrm{ZG}}^{\mathrm{DST}}\propto M_{\mathrm{b}}^{1/4}\) であるのに対し \(r_{\mathrm{ZG}}^{\mathrm{Newt}}\propto M_{\mathrm{b}}^{1/3}\)（\(\Lambda\)CDM では \(r_{\mathrm{ZG}}\propto M_{\mathrm{vir}}^{1/3}\)）であるから、DST の零重力スケーリングはバリオン質量に対してより浅い。これは銀河群と銀河団にわたる具体的な観測目標を与える（第~\ref{sec:observables}~節）。
+\end{itemize}
+
+\subsection{単一の尺度は銀河 \texorpdfstring{\(a_{0}\)}{a₀} と宇宙論的 \texorpdfstring{\(L_{U}\)}{L\_U} を統一できるか}
+
+よく知られた経験的符合は、銀河加速度尺度 \(a_{0}\approx 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\) をハッブル加速度 \(c H_{0}\approx 6.80\times 10^{-10}\,\mathrm{m\,s^{-2}}\) と結びつける~\cite{milgrom1983,mcgaugh2016}。本稿の DST パラメータ化~\eqref{eq:LU-val} では、宇宙論的加速度尺度 \(c^{2}/L_{U}\) と \(a_{0}\) の無次元比は
+\begin{equation}
+\label{eq:scale-ratio}
+\frac{c^{2}/L_{U}}{a_{0}}=\frac{\sqrt{\Omega_{\Lambda}}\,c H_{0}}{a_{0}}\approx 4.742,
+\qquad
+\frac{a_{0}}{c^{2}/L_{U}}\approx 0.2109.
+\end{equation}
+である。注目すべきことに、この比は \(2\pi\approx 6.283\)、\(\sqrt{3}\,\pi\approx 5.441\)、および \(4\) から控えめな \(O(1)\) の幾何学的因子の範囲に収まる。表~\ref{tab:unification} は、単一の幾何学的比例 \(L_{U}=\alpha_{U}\,c^{2}/a_{0}\) を通じて \(L_{U}\) を \(a_{0}\) から直接固定したときに得られる実効 \(\Omega_{\Lambda,\mathrm{eff}}=(c/(L_{U}H_{0}))^{2}\) と、天の川の零重力半径を示す。
+
+\begin{table}[ht]
+\centering
+\caption{銀河 \(a_{0}=1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\) を宇宙論的斥力へ結ぶ単一尺度統一の基準 \(L_{U}=\alpha_{U}\,c^{2}/a_{0}\)（\(H_{0}=70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}\)）。}
+\label{tab:unification}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+候補となる尺度関係 & \(\alpha_{U}\) & \(L_{U}\)（Gpc） & \(\Omega_{\Lambda,\mathrm{eff}}\) & 天の川 \(r_{\mathrm{ZG}}^{\mathrm{DST}}\)（Mpc） \\
+\midrule
+\(L_{U}=c^{2}/a_{0}\) & \(1\) & \(24.272\) & \(0.031\) & \(14.23\) \\
+\(L_{U}=c^{2}/(4a_{0})\) & \(1/4\) & \(6.068\) & \(0.498\) & \(3.56\) \\
+経験的一致（\(\Omega_{\Lambda}=0.70\)） & \(0.2109\) & \(5.119\) & \(0.700\) & \(3.00\) \\
+\(L_{U}=c^{2}/(\sqrt{3}\,\pi a_{0})\) & \(1/(\sqrt{3}\,\pi)\) & \(4.461\) & \(0.922\) & \(2.62\) \\
+\(L_{U}=c^{2}/(2\pi a_{0})\) & \(1/(2\pi)\) & \(3.863\) & \(1.229\) & \(2.27\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+したがって \(a_{0}\) と \(L_{U}\) は、自然な球面因子（\(2\pi\)、\(4\)）から因子 \(\sim 1.3\text{--}1.5\) の範囲で、\emph{同一の}赤外物理尺度に属する。ただし DST の認識論的規律（第~\ref{sec:observables}~節）に従い、双四元数代数 \(\mathrm{Cl}(3,1)\) は \(a_{0}\) も \(L_{U}\) も厳密な幾何学的係数 \(\alpha_{U}\) も、いまだ導出していないことを強調する。単一のコンパクト \(S^{3}\) 作用が両者を固定するかどうかの確立は、開いた問題として残される。
+
+% ============================================================================
+\section{物理的起源と候補機構の系統的比較}
+\label{sec:origins}
+% ============================================================================
+
+式~\eqref{eq:const-field-lambda} は、DST の構成則の内部にある定数源 \(+3/L_{U}^{2}\) が、いかにして清浄な超長距離の弱い斥力を生むかを示している。より深い問いは、そのような項が DST においてなぜ存在すべきなのか、そして他の長距離候補機構とどのように比較されるのかである。四つの異なる候補を評価する。
+
+\subsection{機構 A：コンパクト \texorpdfstring{\(S^{3}\)}{S³} 上の位相的ガウス則中和}
+
+境界のない任意のコンパクト・リーマン多様体の上では――特に、大域曲率半径 \(R_{U}\) と体積 \(\mathrm{Vol}(S^{3})=2\pi^{2}R_{U}^{3}\) を持つ DST のコンパクト双対三次元球面 \(S^{3}\) の上では――発散定理がポアソン方程式に厳密な位相的可積分条件を課す。
+\begin{equation}
+\label{eq:s3-gauss}
+\int_{S^{3}}\Delta_{S^{3}}\Phi\,dV = 0.
+\end{equation}
+したがって、厳密に正の質量分布 \(\rho>0\) は、補償する一様な負の背景密度 \(-\bar{\rho}_{\mathrm{eff}}\)（\(\bar{\rho}_{\mathrm{eff}}=\mathrm{Vol}(S^{3})^{-1}\int_{S^{3}}\rho\,dV\)）または対蹠の吸い込みを伴わなければ、コンパクト \(S^{3}\) 上の正則な大域ポテンシャルを源とすることは\emph{できない}。
+\begin{equation}
+\label{eq:s3-poisson-neutral}
+\Delta_{S^{3}}\Phi = 4\pi G\bigl(\rho - \bar{\rho}_{\mathrm{eff}}\bigr).
+\end{equation}
+DST の構成方程式~\eqref{eq:const-field-lambda} へ直接移すと、位相的中和項 \(-\bar{\rho}_{\mathrm{eff}}\) は右辺に\emph{厳密に定数}の正の源を自動的に供給する。
+\begin{equation}
+\label{eq:s3-const-source}
+\nabla^{2}\sinh^{2}\!\left(\frac{\beta}{\sqrt{2}}\right)
+=-\frac{4\pi G}{c^{2}}\rho+\frac{4\pi G}{c^{2}}\bar{\rho}_{\mathrm{eff}},
+\qquad
+\frac{3}{L_{U,\mathrm{comp}}^{2}}\equiv\frac{4\pi G}{c^{2}}\bar{\rho}_{\mathrm{eff}},
+\qquad
+a_{\mathrm{comp}}^{r}(r)=+\frac{4\pi G}{3}\bar{\rho}_{\mathrm{eff}}\,r.
+\end{equation}
+
+この機構は著しく節約的である。新しい場を導入せず、\(S^{3}\) のコンパクト性から~\eqref{eq:const-field-lambda} の厳密な関数形を直接導く。しかし定量的な吟味は、透明に述べなければならない二つの具体的限界を露わにする。
+\begin{enumerate}
+  \item \textbf{裸のバリオンに対する振幅ギャップ。} 観測される宇宙バリオン密度 \(\bar{\rho}_{\mathrm{b}}=\Omega_{\mathrm{b}}\frac{3H_{0}^{2}}{8\pi G}\)（\(\Omega_{\mathrm{b}}\approx 0.049\)）に対し、式~\eqref{eq:s3-const-source} は \(\frac{4\pi G}{3}\bar{\rho}_{\mathrm{b}}=\frac{1}{2}\Omega_{\mathrm{b}}H_{0}^{2}\approx 0.0245\,H_{0}^{2}\) を与える。これは観測される \(\Omega_{\Lambda}H_{0}^{2}\approx 0.70\,H_{0}^{2}\) に対して約 \(28.6\) 倍不足する（全 \(\Lambda\)CDM 物質 \(\Omega_{m}\approx 0.30\) に対してさえ、\(\frac{1}{2}\Omega_{m}H_{0}^{2}\approx 0.15\,H_{0}^{2}\) はなお約 \(4.67\) 倍不足する）。ガウス則の補償を通じて \(\Omega_{\Lambda}=0.70\) に合わせるには、増強された実効源密度（例えば、宇宙尺度で積分された \(x\coth x\) の見かけの重力流束を考慮すること）か、物質の中和だけを超える内在的な幾何学的曲率の寄与か、のいずれかが必要である。
+  \item \textbf{平均密度領域での正味の打消しと、ボイドの優勢。} 局所平均密度 \(\rho_{\mathrm{loc}}\) を持つ任意の球状領域において、局所物質の引力 \(-\frac{4\pi G}{3}\rho_{\mathrm{loc}}r\) と補償斥力 \(+\frac{4\pi G}{3}\bar{\rho}_{\mathrm{eff}}r\) は \(a_{\mathrm{net}}^{r}=\frac{4\pi G}{3}(\bar{\rho}_{\mathrm{eff}}-\rho_{\mathrm{loc}})r\) として結合する。厳密な平均密度（\(\rho_{\mathrm{loc}}=\bar{\rho}_{\mathrm{eff}}\)）では両者は恒等的に打消し、低密度の宇宙ボイド（\(\rho_{\mathrm{loc}}<\bar{\rho}_{\mathrm{eff}}\)）は正味の外向き斥力を受け、過密度の銀河団は正味の内向き崩壊を受ける。
+\end{enumerate}
+
+\subsection{機構 B：\texorpdfstring{\(x\coth x\)}{x coth x} の乗法的超長周期変調}
+
+双対セクター \(S^{3}\cong\mathrm{SU}(2)\) は \(4\pi\) のスピノル周期性を運び、その対蹠点 \(-1\) は \(\Omega=+1\mapsto -1\) と反転させる。そこで代わりに、短距離および中距離では銀河の双対像和 \(x\coth x\) を保ち、尺度 \(L\gg R\) の超長波長の球面変調または余弦変調を掛け合わせることが考えられる。
+\begin{equation}
+\label{eq:mult-mod}
+g_{\mathrm{cot}}(r)=\frac{GM}{rR}\coth\!\left(\frac{r}{R}\right)\cdot\frac{r}{L}\cot\!\left(\frac{r}{L}\right)
+\qquad\text{または}\qquad
+g_{\mathrm{cos}}(r)=\frac{GM}{rR}\coth\!\left(\frac{r}{R}\right)\cdot\cos\!\left(\frac{r}{L}\right).
+\end{equation}
+\(R\ll r\ll L\) では \(\frac{GM}{rR}\coth(r/R)\approx\sqrt{GM a_{0}}/r\) かつ \(\frac{r}{L}\cot\frac{r}{L}=1-\frac{r^{2}}{3L^{2}}-\cdots\)（または \(\cos\frac{r}{L}=1-\frac{r^{2}}{2L^{2}}+\cdots\)）であるから、主要の斥力補正は \(r\) について線形である。
+\begin{equation}
+\label{eq:mult-lead}
+\Delta g_{\mathrm{cot}}(r)\approx -\frac{\sqrt{GM a_{0}}}{3L^{2}}\,r,
+\qquad
+\Delta g_{\mathrm{cos}}(r)\approx -\frac{\sqrt{GM a_{0}}}{2L^{2}}\,r,
+\end{equation}
+そして全合力は \(r=\frac{\pi}{2}L\) で斥力へきれいに零を横切る（\(g_{\mathrm{cos}}\) は至るところで極を持たない一方、\(g_{\mathrm{cot}}\) は \(r=\pi L\) で発散する）。
+
+単一の孤立質量に対するこの魅力的な特徴にもかかわらず、機構~B は二つの定量的理由により普遍的な宇宙論的斥力としては失敗する。
+\begin{enumerate}
+  \item \textbf{質量に依存する斥力と、質量に依存しない交差。} \eqref{eq:mult-lead} において斥力係数は \(\sqrt{M}\) に比例する一方、交差半径 \(r=\frac{\pi}{2}L\) は \(M\) にまったく依存しない。これは宇宙加速の質量非依存性（\(\Omega_{\Lambda}H_{0}^{2}r\)）に反し、並進不変性を破る（定理~1）。
+  \item \textbf{尺度の不一致。} \(L=L_{U}\approx 5.12\,\mathrm{Gpc}\) と置くと、天の川銀河の周囲 \(r=3\,\mathrm{Mpc}\) における補正は \(|\Delta g_{\mathrm{cot}}|/g_{\mathrm{DST}}\approx 1.1\times 10^{-7}\) に留まり、メガパーセク尺度の転回を生むにははるかに弱すぎる。逆に、メガパーセクの転回を強制するために \(L\) を \(\sim 2\,\mathrm{Mpc}\) まで縮めると、密集銀河団（\(M_{\mathrm{b}}\sim 10^{14}\,M_{\odot}\)）の周囲の力は \(3\,\mathrm{Mpc}\) 以内で斥力へ転じ、観測される束縛銀河団ハローの十分内側に入る。
+\end{enumerate}
+
+\subsection{機構 C：\texorpdfstring{\(S^{3}\)}{S³} 対数図における中心外測地反転}
+
+完全性のため、DST の \(S^{3}\) 方位正距対数図~\cite{dst-galactic}にすでに存在する純粋に幾何学的な反転を記す。方位角 \(\alpha\) だけ隔たり、等しい図半径 \(\chi=r/R_{c}\) にある二つの中心外質量に対し、大円の押し出し接ベクトルの動径成分は
+\begin{equation}
+\label{eq:log-chart-rad}
+\bigl(\mathbf{v}_{a}^{\mathrm{chart}}\bigr)_{r}=-\sin\chi\cos\chi\,(1-\cos\alpha)
+=-\frac{1}{2}\sin(2\chi)\,(1-\cos\alpha),
+\end{equation}
+である。これは \(0<\chi<\pi/2\) で内向きを指し、赤道 \(\chi=\pi/2\) で消え、\(\pi/2<\chi<\pi\) では\emph{外向き}へ反転する。\(S^{3}\) の南半球にある大円は北極へではなく対蹠点へ向かって弓なりになるからである。しかしこれを宇宙曲率半径 \(R_{c}=L_{U}\) へ適用しても、この反転は中心外の相互弦に対してのみ、かつ \(r>\frac{\pi}{2}L_{U}\approx 8\,\mathrm{Gpc}\) の向こう側でのみ作用する。中心源の動径引力を反転させることはなく（\(\chi_{b}=0\) では \((0,\pi)\) の全体で \(\langle v_{a},\hat{e}_{\chi}\rangle=-\sin\chi_{a}<0\)）、メガパーセク尺度の弱い線形斥力を生成もしない。
+
+\subsection{機構 D：二つの却下された提案（\texorpdfstring{\(U<0\)}{U < 0} への解析接続と定数斥力）}
+
+一見自然な二つの近道は、解析的に排除できる。
+\begin{enumerate}
+  \item \textbf{\(\sinh^{2}(\beta/\sqrt{2})=U\) の \(U<0\) への解析接続。} 銀河の \(x\coth x\) ポテンシャル~\eqref{eq:phi-dst-log} は大きな \(r\) で \(+\infty\) へ際限なく増大するので、有限の零点を選ぶと \(U=-\Phi_{\mathrm{DST}}/c^{2}\) は零を横切って \(U<0\) へ入る。\(\sinh^{2}(\beta/\sqrt{2})=U<0\) を解くと、\(\sin^{2}(\tilde{\beta}/\sqrt{2})=-U\) および \(\Omega=\cos(i\tilde{\beta})=\cosh\tilde{\beta}>1\) を満たす純虚角 \(\beta=i\tilde{\beta}\) が得られる。\eqref{eq:release-law} へ代入すると
+  \begin{equation}
+  \label{eq:imag-beta}
+  a^{r}=-\Omega^{3}c^{2}\,\partial_{r}\Omega
+  =-\cosh^{3}\tilde{\beta}\,\sinh\tilde{\beta}\;c^{2}\,\frac{d\tilde{\beta}}{dr}.
+  \end{equation}
+  \(r\) が増すと \(-U\) が増すので、\(0<\tilde{\beta}/\sqrt{2}<\pi/2\)（\(-U\in(0,1)\)）の全体で \(d\tilde{\beta}/dr>0\) である。ゆえに \(a^{r}<0\) である。すなわち\emph{\(U<0\) への解析接続は厳密に引力のまま}であり（\(\cosh^{3}\tilde{\beta}\) を通じてむしろ強まり）、斥力へは転じない。\(|U|=1\) に達するのは非物理的距離 \(\ln(r/R)\sim c^{2}/v_{\infty}^{2}\sim 3\times 10^{6}\) においてである。
+  \item \textbf{一様で大きさ一定の外向き斥力 \(a_{\mathrm{rep}}^{r}=+\epsilon\)。} \(\epsilon=10^{-13}\,\mathrm{m\,s^{-2}}\ll a_{0}\) と置けば太陽系の上限を避けつつ、天の川の零重力半径 \(r_{\mathrm{ZG}}=v_{\infty}^{2}/\epsilon\approx 10.0\,\mathrm{Mpc}\) が得られる。しかし定理~1 で証明したとおり、\(\mathbf{a}=+\epsilon\,\hat{\mathbf{r}}\) は \(\nabla^{2}\Phi=-2\epsilon/r\) を持ち、並進不変性を破り、特権的な宇宙原点を要求する。
+\end{enumerate}
+
+表~\ref{tab:mechanisms} は、五つの候補機構を並べて総合する。
+
+\begin{table}[ht]
+\centering
+\caption{二重時空理論における超長距離斥力の候補機構の系統的比較。}
+\label{tab:mechanisms}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}L{0.18\textwidth}L{0.18\textwidth}L{0.16\textwidth}L{0.16\textwidth}L{0.24\textwidth}@{}}
+\toprule
+\textbf{機構} & \textbf{弱場の形（\(r\ll L_{U}\)）} & \textbf{太陽系／銀河への影響} & \textbf{並進不変性} & \textbf{判定と主要な限界} \\
+\midrule
+1. 構成的重ね合わせ＋\(\beta_{\mathrm{global}}\approx r/L_{U}\) & \(+\frac{c^{2}}{L_{U}^{2}}r\) & 無視できる\newline（\(10^{-24}\)--\(10^{-15}\) \(\mathrm{m\,s^{-2}}\)） & 満たす（\(\nabla^{2}U=\mathrm{const}\)） & \textbf{主要な可能な機構}。ねじれ星との紫外--赤外双対。関係的な枠の定式化は開いている \\
+2. コンパクト \(S^{3}\) のガウス則中和 & \(+\frac{4\pi G}{3}\bar{\rho}_{\mathrm{eff}}r\) & 無視できる & 満たす（ボイドは斥力） & \(+3/L_{U}^{2}\) の\textbf{自然な物理的起源}。裸のバリオン \(\bar{\rho}_{\mathrm{b}}\) は約 \(29\) 倍不足する \\
+3. \(x\coth x\) の \(\cot/\cos\) 乗法変調 & \(-\frac{\sqrt{GM a_{0}}}{3L^{2}}r\) & 無視できる & 破る（\(\propto\sqrt{M}\)） & 孤立源の切断のみ。質量非依存の宇宙膨張に失敗する \\
+4. \(U<0\) への解析接続（\(\beta=i\tilde{\beta}\)） & 引力（\(\Omega=\cosh\tilde{\beta}>1\)） & なし & 該当なし & \textbf{却下}：\(|U|<1\) の全体で厳密に引力のまま \\
+5. 定数斥力 \(+\epsilon\,\hat{\mathbf{r}}\) & \(+\epsilon\) & \(\epsilon\) に依存 & 破る（\(\nabla^{2}\Phi=-2\epsilon/r\)） & \textbf{却下}：特権的原点を要求する \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{観測的署名、赤方偏移の境界、および認識論的台帳}
+\label{sec:observables}
+% ============================================================================
+
+\subsection{反証可能な署名と臨界的な宇宙論的境界}
+
+四つの具体的な観測診断が、正時間勾配斥力の枠組み（機構~1 ＋機構~2）を標準 \(\Lambda\)CDM 宇宙論に対して検証する。
+\begin{enumerate}
+  \item \textbf{転回のスケーリング \(r_{\mathrm{ZG}}^{\mathrm{DST}}\propto M_{\mathrm{b}}^{1/4}\) と \(M^{1/3}\) との対比。} 銀河群と銀河団にわたって、零速度の転回殻を全バリオン質量の関数として測ることは、DST の \(M_{\mathrm{b}}^{1/4}\) スケーリング~\eqref{eq:rzg-dst} を、ニュートン／\(\Lambda\)CDM の \(M^{1/3}\) スケーリング~\eqref{eq:rzg-newt} から分離する。特に表~\ref{tab:rzg} は、孤立した矮小銀河と渦巻銀河に対して、裸バリオンのニュートン推定より系統的に大きい転回半径（\(0.8\text{--}3.0\,\mathrm{Mpc}\)）を予言する。これは近傍の孤立銀河と銀河群の周囲のハッブル流の速度場を通じて検証できる。
+  \item \textbf{有界なギガパーセク斥力の天井（\(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\)）。} 際限なく増大する厳密に線形な \(\Lambda\) 加速度とは異なり、両方の非線形 DST 変種は \(r_{\max}\approx 2.6\text{--}2.7\,\mathrm{Gpc}\)（\(z\sim 0.7\text{--}0.8\) に対応）の近傍で折り返し、\(r_{0}^{\mathrm{null}}\approx 8.0\text{--}9.8\,\mathrm{Gpc}\) で消える。高赤方偏移の宇宙膨張と構造成長のデータは、晩期斥力がギガパーセク距離で純粋な \(\Lambda\) に比べて非線形な軟化を示すかどうかを直接探る。
+  \item \textbf{\(S^{3}\) 中和のもとでのボイド増強斥力。} \eqref{eq:const-field-lambda} の定数源が、位相的 \(S^{3}\) 背景補償~\eqref{eq:s3-const-source} から部分的または全体として生じるならば、低密度の宇宙ボイド（\(\rho_{\mathrm{loc}}<\bar{\rho}_{\mathrm{eff}}\)）は平均密度環境より強い正味の外向き加速度を受ける。これはボイド流出の運動学と積分サックス--ウォルフ信号における鋭い検証を与える。
+  \item \textbf{静的時計の赤方偏移と動力学的ハッブル赤方偏移（明示的境界）。} 不可欠な誠実性の点検は、\emph{静的}な時計の遅れを\emph{動力学的}な宇宙論的膨張から分離する。純粋な大域場~\eqref{eq:var1-def} または~\eqref{eq:var2-def} の上で DST の静的時計比を評価すると
+  \begin{equation}
+  \label{eq:static-redshift}
+  1+z_{\mathrm{static}}(r)=\frac{\Omega(0)}{\Omega(r)}=\frac{1}{\cos\beta(r)}=1+\frac{r^{2}}{2L_{U}^{2}}+O\!\left(\frac{r^{4}}{L_{U}^{4}}\right),
+  \end{equation}
+  が得られる。これは距離について\emph{二次}（\(z_{\mathrm{static}}\propto r^{2}\)）であり、後退速度を持たない静的ド・ジッター座標とまさに同じである。一方、観測されるハッブル--ルメートル則は\emph{線形}（\(z\approx H_{0}r/c\)）である。後退する銀河が、外向き加速度 \(a^{r}=+(c^{2}/L_{U}^{2})r\) に駆動された動径速度 \(v\approx H_{0}r\) を運ぶからである。一般相対論と同じく、完全な線形ハッブル図と宇宙の熱史を再現するには、静的な時計の読みだけに頼るのではなく、\eqref{eq:clean-accel} に駆動される\emph{動力学的}な宇宙論的進化が必要である。
+\end{enumerate}
+
+\subsection{認識論的台帳}
+
+\cite{dst-main,dst-galactic,dst-qg} の認識論的規律に一致させ、表~\ref{tab:ledger} は、証明済みの数学的定理（\path{DoubleSpacetimeTheory/Gravity/CosmologicalRepulsion.lean} において Lean~4 で機械検証され、\texttt{sorry} は零、独自公理も零）、構成的演繹、経験的入力、および開いた力学的問題を分離する。
+
+\begin{table}[ht]
+\centering
+\caption{二重時空理論における超長距離の弱い斥力に関する結果、入力、および開いた境界の認識論的分類。}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.20\textwidth}L{0.56\textwidth}L{0.18\textwidth}@{}}
+\toprule
+\textbf{分類} & \textbf{命題／パラメータ} & \textbf{認識論的位置づけ} \\
+\midrule
+厳密な数学的定理 & 正時間勾配斥力 \(a^{r}=+\cos^{3}\beta\sin\beta\,c^{2}\partial_{r}\beta>0\)（\((0,\pi/2)\) 上で \(\partial_{r}\beta>0\)）；純代数的な並進不変性の一意性 \(\mathbf{a}=K\mathbf{r}\)（定理~1）；交差項障害 \(a_{\mathrm{cross}}=\sqrt{GM/(2r)}(c/L_{U})\) と \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\) のもとでの無交差分離（定理~2）；変種~I の大域平方和評価 \(|\cos^{3}\chi\sin\chi|\le 3\sqrt{3}/16\)、溝 \(\chi_{0}^{\mathrm{null}}=\pi/2\)、変種~II の半径~\eqref{eq:var2-radii}、および厳密な紫外--赤外不変量 \((r_{n}^{\mathrm{cosmo}})^{2}r_{n}^{\mathrm{TS}}=r_{s}L_{U}^{2}\)~\eqref{eq:uv-ir-invariant}；存在・一意性と厳密な順序 \(r_{\mathrm{ZG}}^{\mathrm{asym}},r_{\mathrm{ZG}}^{\mathrm{Newt}}<r_{\mathrm{ZG}}^{\mathrm{DST}}\)；\(U<0\) への解析接続の却下（\(\Omega=\cosh\tilde{\beta}>1\)）；二次の静的赤方偏移 \(z_{\mathrm{static}}/\chi^{2}\to 1/2\)；位相的ガウス則の可積分性 \(\int_{S^{3}}\Delta_{S^{3}}\Phi\,dV=0\) & 厳密定理（Lean~4 で検証済み） \\
+構成的演繹 & 修正された構成的場の方程式 \(\nabla^{2}\sinh^{2}(\beta/\sqrt{2})=-\frac{4\pi G}{c^{2}}\rho+3/L_{U}^{2}\)（\(\Lambda_{\mathrm{eff}}=3/L_{U}^{2}\)）；\(O(r^{2}/L_{U}^{2})\) までのド・ジッター時計の一致と四次超過（\(+\frac{1}{6}\chi^{4}\)、\(+\frac{1}{4}\chi^{4}\)）；離散格子下限 \(|\Omega|\ge\sin\delta_{N}\) を伴う、ねじれ星障壁と宇宙論的溝との紫外--赤外双対；銀河転回のスケーリング \(r_{\mathrm{ZG}}^{\mathrm{DST}}=(GM_{\mathrm{b}}a_{0})^{1/4}/(\sqrt{\Omega_{\Lambda}}H_{0})\propto M_{\mathrm{b}}^{1/4}\) & 構成的演繹 \\
+観測入力 & 万有引力定数 \(G\)；銀河加速度尺度 \(a_{0}\approx 1.2\times 10^{-10}\,\mathrm{m\,s^{-2}}\)；宇宙膨張の入力 \(H_{0}\approx 70\,\mathrm{km\,s^{-1}\,Mpc^{-1}}\)、\(\Omega_{\Lambda}\approx 0.70\)（\(L_{U}\approx 5.12\,\mathrm{Gpc}\) を固定）、\(\Omega_{\mathrm{b}}\approx 0.049\)；弱レンズおよび転回の制約 & 経験的入力（\(\mathrm{Cl}(3,1)\) から非導出） \\
+開いた理論的境界 & 射影幾何代数（PGA）のモーター \(\widetilde{M}_{a}M_{b}\) による \(\beta_{\mathrm{global}}\) の関係的で原点非依存な定式化~\cite{dst-main}；完全な動力学的宇宙論的膨張（フリードマン--ルメートル--ロバートソン--ウォーカー類似の進化、線形ハッブル赤方偏移、宇宙マイクロ波背景放射の音響ピーク、およびビッグバン元素合成）；\(L_{U}\)、\(a_{0}\)、およびその比 \(c^{2}/(L_{U}a_{0})\approx 4.74\) の微視的導出；\(S^{3}\) ガウス則中和における約 \(29\) 倍のバリオン振幅ギャップの解決；\(x\coth x\) の外部場遮蔽と大域斥力との非線形結合 & 未解決研究課題 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{結論}
+\label{sec:conclusions}
+% ============================================================================
+
+銀河半径から完全に分離された超長距離かつ超弱な斥力が、二重時空理論の代数的・幾何学的枠組みの内部からいかにして現れうるかを調べた。解析は五つの主要な結論を確立する。
+
+\begin{enumerate}
+  \item \textbf{DST の厳密な放出法則の内部に、本来の正時間斥力経路が存在する。} \(a^{r}=+\cos^{3}\beta\,\sin\beta\,c^{2}\,\partial_{r}\beta\) であるから、外向き斥力は負の固有時（\(\beta>\pi/2\)）を必要としない。\(\partial_{r}\beta>0\) を満たす任意の大域的枠角背景は、局所的な順行時計（\(\Omega>0\)）を保ったまま、正時間領域 \(0<\beta<\pi/2\) の全体で弱い斥力を生む。
+  \item \textbf{双曲構成的重ね合わせは、局所物理と並進不変性を一意に保つ。} 一様等方性は弱場の線形斥力 \(\mathbf{a}_{\mathrm{rep}}=+(c^{2}/L_{U}^{2})\mathbf{r}\)（\(\nabla^{2}U_{\mathrm{global}}=3/L_{U}^{2}\)）を選ぶ。素朴な角度加算 \(\beta=\beta_{\mathrm{loc}}+r/L_{U}\) は太陽系と銀河の力学へ損傷的な交差加速度 \(\sqrt{GM/(2r)}\,(c/L_{U})\) を漏らすのに対し、DST に本来備わる重ね合わせ \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\) は一次ポストニュートン次数まで交差項を消去し、斥力を土星で \(5.2\times 10^{-24}\,\mathrm{m\,s^{-2}}\)、\(15\,\mathrm{kpc}\) で \(1.7\times 10^{-15}\,\mathrm{m\,s^{-2}}\) まで下げ、\(O(r^{2}/L_{U}^{2})\) まで静的ド・ジッター時計因子と一致する。
+  \item \textbf{地平なきねじれ星との厳密な紫外--赤外双対。} 非線形なギガパーセク領域において、DST は非有界な線形 \(\Lambda\) 力を、\(r_{\max}\approx 2.58\text{--}2.68\,\mathrm{Gpc}\) の近傍で \(a_{\max}\approx 1.45\text{--}1.54\,a_{0}\) にピークを持つ厳密に有界な斥力へ置き換える。続いて \(r_{0}^{\mathrm{null}}\approx 8.04\text{--}9.80\,\mathrm{Gpc}\) に滑らかな\emph{宇宙論的時間反転溝}（\(\Omega=0\)、\(\Phi_{\mathrm{eff}}=-c^{2}/4\)）と、外側の負時間復元殻が現れる。離散的双対量子化 \(\beta\in(2\pi/N)\mathbb{Z}\) のもとでは、同一の正の下限 \(|\Omega|\ge\sin\delta_{N}>0\) が、ブラックホールの地平と宇宙論的地平の双方の凍結を防ぐ。
+  \item \textbf{メガパーセクの転回境界と尺度の近接。} 銀河の \(x\coth x\) 引力と組み合わせると、大域斥力は一意な静的零重力半径 \(r_{\mathrm{ZG}}^{\mathrm{DST}}\approx (GM_{\mathrm{b}}a_{0})^{1/4}/(\sqrt{\Omega_{\Lambda}}H_{0})\propto M_{\mathrm{b}}^{1/4}\) を与える。その範囲は \(0.8\,\mathrm{Mpc}\)（dIrr）および \(3.0\,\mathrm{Mpc}\)（天の川）から \(22.8\,\mathrm{Mpc}\)（密集銀河団）までであり、\(\sim 1\,\mathrm{Mpc}\) までの銀河レンズの引力を保つ。さらに宇宙論的加速度尺度 \(c^{2}/L_{U}\approx 4.74\,a_{0}\) は \(a_{0}\) から \(O(1)\) の幾何学的因子の範囲にあり、単一尺度の赤外統一の可能性を示唆する。
+  \item \textbf{物理的起源と却下された機構の明確な分離。} コンパクト \(S^{3}\) 上の位相的ガウス則中和（\(\int_{S^{3}}\Delta_{S^{3}}\Phi\,dV=0\)）は、DST に既存のコンパクト性の公理から定数源の構造 \(+3/L_{U}^{2}\) を供給する。ただし裸のバリオンだけでは観測振幅を約 \(29\) 倍過小評価する。これに対し、\(x\coth x\) の \(\cot/\cos\) 乗法的変調は質量非依存の宇宙膨張に反し、一様な定数斥力は並進不変性を破り、対数的 \(x\coth x\) ポテンシャルの \(U<0\) への解析接続は厳密に引力のままである。DST において完全に関係的で動力学的な宇宙論的進化を定式化することが、決定的な次の段階として残される。
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{dst-main}
+二重時空理論：符号付き時間と地平なき重力の代数的存在論（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/double-spacetime-theory-ja.pdf}.
+
+\bibitem{dst-galactic}
+暗黒物質なしの銀河回転曲線、\(S^{3}\) 対数図トルク、および回転不安定性：不規則銀河と逆転銀河の一般力学枠組み（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-galactic-rotation-ja.pdf}.
+
+\bibitem{dst-electron}
+符号付き静電力による電子殻の球面溝：共有結合、金属結合、および結晶（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-electron-shell-ja.pdf}.
+
+\bibitem{dst-qg}
+双四元数二重時空における量子重力：双対スピノル存在論、符号付き時間、および地平なき多層重力（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-quantum-gravity-ja.pdf}.
+
+\bibitem{riess1998}
+A.~G. Riess et~al.,
+``Observational evidence from supernovae for an accelerating universe and a cosmological constant,''
+\textit{Astron.\ J.} \textbf{116}, 1009--1038 (1998).
+
+\bibitem{perlmutter1999}
+S.~Perlmutter et~al.,
+``Measurements of \(\Omega\) and \(\Lambda\) from 42 high-redshift supernovae,''
+\textit{Astrophys.\ J.} \textbf{517}, 565--586 (1999).
+
+\bibitem{planck2020}
+Planck Collaboration (N.~Aghanim et~al.),
+``Planck 2018 results.\ VI.\ Cosmological parameters,''
+\textit{Astron.\ Astrophys.} \textbf{641}, A6 (2020).
+
+\bibitem{milne1934}
+E.~A. Milne,
+``A Newtonian expanding universe,''
+\textit{Quart.\ J.\ Math.\ Oxford} \textbf{5}, 64--72 (1934);
+W.~H. McCrea and E.~A. Milne,
+``Newtonian universes and the curvature of space,''
+\textit{Quart.\ J.\ Math.\ Oxford} \textbf{5}, 73--80 (1934).
+
+\bibitem{milgrom1983}
+M.~Milgrom,
+``A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis,''
+\textit{Astrophys.\ J.} \textbf{270}, 365--370 (1983).
+
+\bibitem{mcgaugh2016}
+S.~S. McGaugh, F.~Lelli, and J.~M. Schombert,
+``Radial acceleration relation in rotationally supported galaxies,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{117}, 201101 (2016).
+
+\bibitem{brouwer2021}
+M.~M. Brouwer et~al.,
+``The weak lensing radial acceleration relation: Constraining modified gravity and cold dark matter theories with KiDS-1000,''
+\textit{Astron.\ Astrophys.} \textbf{650}, A113 (2021).
+
+\end{thebibliography}
+
+\end{document}
+
