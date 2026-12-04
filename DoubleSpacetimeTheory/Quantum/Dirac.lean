@@ -7,6 +7,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # Full Dirac sector verification: Weyl matrices, SL(2,ℂ) covariance, polar decomposition,
@@ -172,10 +173,10 @@ theorem momHat_momTilde_identities (p₀ p₁ p₂ p₃ : ℝ) :
   refine ⟨?_, ?_, ?_⟩
   · ext i j; fin_cases i <;> fin_cases j <;>
       simp [momHat, momTilde, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      ring_nf <;> simp [Complex.I_sq] <;> ring
+      ring_nf <;> simp [Complex.I_sq]
   · ext i j; fin_cases i <;> fin_cases j <;>
       simp [momHat, momTilde, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      ring_nf <;> simp [Complex.I_sq] <;> ring
+      ring_nf <;> simp [Complex.I_sq]
   · simp [momHat, Matrix.det_fin_two]
     ring_nf; simp [Complex.I_sq]; ring
 
@@ -348,20 +349,15 @@ def sl2Inv (M : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![M 1 1, -M 0 1;
      -M 1 0, M 0 0]
 
+lemma sl2Inv_eq_adjugate (M : Matrix (Fin 2) (Fin 2) ℂ) : sl2Inv M = adjugate M := by
+  simp [sl2Inv, adjugate_fin_two]
+
 lemma sl2Inv_mul {M : Matrix (Fin 2) (Fin 2) ℂ} (hM : Matrix.det M = 1) :
     M * sl2Inv M = 1 ∧ sl2Inv M * M = 1 := by
-  have hd : M 0 0 * M 1 1 - M 0 1 * M 1 0 = 1 := by simpa [Matrix.det_fin_two] using hM
+  rw [sl2Inv_eq_adjugate]
   constructor
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [sl2Inv, Matrix.mul_apply, Fin.sum_univ_two]
-    · linear_combination hd
-    · ring
-    · ring
-    · linear_combination hd
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [sl2Inv, Matrix.mul_apply, Fin.sum_univ_two]
-    · linear_combination hd
-    · ring
-    · ring
-    · linear_combination hd
+  · rw [mul_adjugate, hM, one_smul]
+  · rw [adjugate_mul, hM, one_smul]
 
 /-- For any `2 × 2` unitary matrix (`Uᴴ U = 1`), also `U Uᴴ = 1`. -/
 lemma unitary2_mul_conjTranspose {U : Matrix (Fin 2) (Fin 2) ℂ} (hU : Uᴴ * U = 1) :
@@ -371,19 +367,9 @@ lemma unitary2_mul_conjTranspose {U : Matrix (Fin 2) (Fin 2) ℂ} (hU : Uᴴ * U
     have h1 : Matrix.det (Uᴴ * U) = 1 := by rw [hU, Matrix.det_one]
     rw [Matrix.det_mul, h0, mul_zero] at h1
     exact zero_ne_one h1
-  let Uinv : Matrix (Fin 2) (Fin 2) ℂ := (Matrix.det U)⁻¹ • sl2Inv U
+  let Uinv : Matrix (Fin 2) (Fin 2) ℂ := (Matrix.det U)⁻¹ • adjugate U
   have hright : U * Uinv = 1 := by
-    have hd : Matrix.det U = U 0 0 * U 1 1 - U 0 1 * U 1 0 := Matrix.det_fin_two U
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Uinv, sl2Inv, Matrix.mul_apply, Fin.sum_univ_two]
-    · rw [hd]; field_simp [show U 0 0 * U 1 1 - U 0 1 * U 1 0 ≠ 0 by rwa [← hd]]; ring
-    · ring
-    · ring
-    · rw [hd]
-      rw [show -(U 1 0 * ((U 0 0 * U 1 1 - U 0 1 * U 1 0)⁻¹ * U 0 1)) +
-          U 1 1 * ((U 0 0 * U 1 1 - U 0 1 * U 1 0)⁻¹ * U 0 0) =
-          (U 0 0 * U 1 1 - U 0 1 * U 1 0) * (U 0 0 * U 1 1 - U 0 1 * U 1 0)⁻¹ by ring]
-      exact mul_inv_cancel₀ (by rwa [← hd])
+    simp only [Uinv, Matrix.mul_smul, mul_adjugate, smul_smul, inv_mul_cancel₀ hdet_ne, one_smul]
   have hUH : Uᴴ = Uinv := by
     calc Uᴴ = Uᴴ * 1 := (Matrix.mul_one _).symm
       _ = Uᴴ * (U * Uinv) := by rw [hright]
@@ -472,9 +458,15 @@ theorem sl2_dirac_covariance {M : Matrix (Fin 2) (Fin 2) ℂ} (hM : Matrix.det M
     have hmt : ∀ q₀ q₁ q₂ q₃ : ℝ,
         momTilde q₀ q₁ q₂ q₃ = singlet * (momHat q₀ q₁ q₂ q₃)ᵀ * singlet := by
       intro q₀ q₁ q₂ q₃
-      ext i j; fin_cases i <;> fin_cases j <;>
-        (simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two];
-         simp [momTilde, momHat, singlet] <;> ring)
+      ext i j
+      match i, j with
+      | 0, 0 | 1, 1 =>
+        simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two]
+        simp [momTilde, momHat, singlet]
+        ring
+      | 0, 1 | 1, 0 =>
+        simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two]
+        simp [momTilde, momHat, singlet]
     have hsing_sq : singlet * singlet = -(1 : Matrix (Fin 2) (Fin 2) ℂ) := by
       ext i j; fin_cases i <;> fin_cases j <;>
         simp [singlet, Matrix.mul_apply, Fin.sum_univ_two]
@@ -521,10 +513,16 @@ theorem sl2_dirac_covariance {M : Matrix (Fin 2) (Fin 2) ℂ} (hM : Matrix.det M
     have ht01 := congrFun (congrFun htilde 0) 1
     have ht10 := congrFun (congrFun htilde 1) 0
     have ht11 := congrFun (congrFun htilde 1) 1
-    simp [momHat, momTilde, sl2Inv, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two] at hh00 hh01 hh10 hh11 ht00 ht01 ht10 ht11
+    simp only [momHat, Fin.isValue, Matrix.mul_apply, of_apply, cons_val', cons_val_zero,
+      cons_val_fin_one, Fin.sum_univ_two, cons_val_one, sl2Inv, conjTranspose_apply,
+      RCLike.star_def, map_neg, mul_neg, momTilde, neg_mul]
+      at hh00 hh01 hh10 hh11 ht00 ht01 ht10 ht11
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [spinorRep, weylSlash, Matrix.mul_apply, Fin.sum_univ_four]
+      simp only [spinorRep, Fin.isValue, RCLike.star_def, weylSlash, Fin.zero_eta, Fin.mk_one,
+        Fin.reduceFinMk, Matrix.mul_apply, of_apply, cons_val', cons_val_fin_one, cons_val_zero,
+        cons_val_one, cons_val, Fin.sum_univ_four, mul_zero, add_zero, zero_mul, zero_add, mul_neg,
+        neg_mul, neg_zero]
     · exact hh00
     · exact hh01
     · exact hh10
@@ -624,7 +622,7 @@ theorem sl2_polar_decomposition_exists_unique {M : Matrix (Fin 2) (Fin 2) ℂ} (
         have h1 : (P + 1) * (P + 1) = P * P + P + P + 1 := by
           rw [add_mul, mul_add, mul_add, Matrix.one_mul, Matrix.mul_one, Matrix.mul_one]; abel
         rw [h1, hCH P, hP_det, htrP_eq]
-        ext i j; fin_cases i <;> fin_cases j <;> simp <;> push_cast <;> ring
+        ext i j; fin_cases i <;> fin_cases j <;> simp <;> ring
       rw [hP1sq, smul_smul]
       have hinv : (↑τ : ℂ)⁻¹ * (↑τ : ℂ)⁻¹ * ↑(frobNormSq M + 2) = 1 := by
         have hsqC : (↑τ : ℂ) * (↑τ : ℂ) = ↑(frobNormSq M + 2) := by
@@ -1112,24 +1110,40 @@ theorem pauli_square_gyromagnetic_two {R : Type*} [Ring R] [Algebra ℂ R]
   have hI2_3 : (Complex.I * (Complex.I * ↑(e * B₁))) • (1 : R) = -((↑(e * B₁) : ℂ) • 1) := by
     rw [← mul_assoc, Complex.I_mul_I]; simp [neg_smul]
   ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, smul_mul_assoc, mul_smul_comm, mul_add, add_mul,
-      mul_sub, sub_mul, smul_add, smul_sub, smul_neg, hI2]
-  · have hstep : P₃ * P₃ + (P₁ * P₁ - Complex.I • (P₂ * P₁) + (Complex.I • (P₁ * P₂) + P₂ * P₂)) =
+  fin_cases i <;> fin_cases j
+  · simp only [Fin.zero_eta, Fin.isValue, Matrix.mul_apply, of_apply, cons_val', cons_val_fin_one,
+      cons_val_zero, Fin.sum_univ_two, cons_val_one, mul_add, sub_mul, Algebra.smul_mul_assoc,
+      Algebra.mul_smul_comm, smul_sub, hI2, sub_neg_eq_add, ofReal_mul, neg_smul, Matrix.sub_apply,
+      Matrix.smul_apply, one_apply_eq, smul_eq_mul, mul_one]
+    have hstep : P₃ * P₃ + (P₁ * P₁ - Complex.I • (P₂ * P₁) + (Complex.I • (P₁ * P₂) + P₂ * P₂)) =
         P₁ * P₁ + P₂ * P₂ + P₃ * P₃ + Complex.I • (P₁ * P₂ - P₂ * P₁) := by
       rw [smul_sub]; abel
     rw [hstep, h12, smul_smul, hI2_1, sub_eq_add_neg]; push_cast; rfl
-  · have hstep : P₃ * P₁ - Complex.I • (P₃ * P₂) + (Complex.I • (P₂ * P₃) - P₁ * P₃) =
+  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.mul_apply, of_apply, cons_val',
+      cons_val_fin_one, cons_val_zero, cons_val_one, Fin.sum_univ_two, mul_sub, Algebra.mul_smul_comm,
+      mul_neg, sub_mul, Algebra.smul_mul_assoc, neg_sub, ofReal_mul, neg_smul, Matrix.sub_apply,
+      Matrix.smul_apply, Nat.reduceAdd, ne_eq, zero_ne_one, not_false_eq_true, one_apply_ne,
+      smul_eq_mul, mul_zero, zero_sub]
+    have hstep : P₃ * P₁ - Complex.I • (P₃ * P₂) + (Complex.I • (P₂ * P₃) - P₁ * P₃) =
         (P₃ * P₁ - P₁ * P₃) + Complex.I • (P₂ * P₃ - P₃ * P₂) := by
       rw [smul_sub]; abel
     rw [hstep, h31, h23, smul_smul, hI2_3, sub_smul, neg_sub]
     push_cast; abel
-  · have hstep : P₁ * P₃ + Complex.I • (P₂ * P₃) + (-(P₃ * P₁) + -(Complex.I • (P₃ * P₂))) =
+  · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.mul_apply, of_apply, cons_val',
+      cons_val_fin_one, cons_val_one, cons_val_zero, Fin.sum_univ_two, add_mul, Algebra.smul_mul_assoc,
+      mul_add, neg_mul, Algebra.mul_smul_comm, smul_neg, ofReal_mul, neg_smul, Matrix.sub_apply,
+      Matrix.smul_apply, Nat.reduceAdd, ne_eq, one_ne_zero, not_false_eq_true, one_apply_ne,
+      smul_eq_mul, mul_zero, zero_sub]
+    have hstep : P₁ * P₃ + Complex.I • (P₂ * P₃) + (-(P₃ * P₁) + -(Complex.I • (P₃ * P₂))) =
         -(P₃ * P₁ - P₁ * P₃) + Complex.I • (P₂ * P₃ - P₃ * P₂) := by
       rw [smul_sub]; abel
     rw [hstep, h31, h23, smul_smul, hI2_3, add_smul, neg_add]
     push_cast; abel
-  · have hstep : P₁ * P₁ + Complex.I • (P₂ * P₁) - (Complex.I • (P₁ * P₂) + -(P₂ * P₂)) + P₃ * P₃ =
+  · simp only [Fin.mk_one, Fin.isValue, Matrix.mul_apply, of_apply, cons_val', cons_val_fin_one,
+      cons_val_one, Fin.sum_univ_two, cons_val_zero, mul_sub, add_mul, Algebra.smul_mul_assoc,
+      Algebra.mul_smul_comm, smul_add, hI2, mul_neg, neg_mul, neg_neg, ofReal_mul, neg_smul,
+      Matrix.sub_apply, Matrix.smul_apply, one_apply_eq, smul_eq_mul, mul_one, sub_neg_eq_add]
+    have hstep : P₁ * P₁ + Complex.I • (P₂ * P₁) - (Complex.I • (P₁ * P₂) + -(P₂ * P₂)) + P₃ * P₃ =
         P₁ * P₁ + P₂ * P₂ + P₃ * P₃ - Complex.I • (P₁ * P₂ - P₂ * P₁) := by
       rw [smul_sub]; abel
     rw [hstep, h12, smul_smul, hI2_1, sub_neg_eq_add]; push_cast; rfl
@@ -1177,7 +1191,7 @@ theorem spinFlip_sl2_and_su2 {M : Matrix (Fin 2) (Fin 2) ℂ} (hM : Matrix.det M
   have h1 : spinFlip (M *ᵥ u) = (sl2Inv M)ᴴ *ᵥ spinFlip u := by
     ext k; fin_cases k <;>
       simp [spinFlip, sl2Inv, Matrix.mulVec, dotProduct, Matrix.conjTranspose_apply,
-        Fin.sum_univ_two] <;> ring
+        Fin.sum_univ_two]; ring
   refine ⟨h1, ?_⟩
   intro hU
   have hMH : Mᴴ = sl2Inv M := by
@@ -1195,7 +1209,7 @@ def diracChargeConjVec (Ψ : Fin 4 → ℂ) : Fin 4 → ℂ :=
 reverses `p ↦ -p`, preserves `ρ` and `J^μ`, and negates `Ψ̄ Ψ`; the antiparticle `ω Ψ^c`
 commutes with `S(M)` and preserves `p`, `ρ`, `J^μ`, and `Ψ̄ Ψ`. -/
 theorem chargeConj_and_antiparticle_full (p₀ p₁ p₂ p₃ m : ℝ)
-    {M : Matrix (Fin 2) (Fin 2) ℂ} (hM : Matrix.det M = 1) (uL uR : DualSpinor) :
+    (M : Matrix (Fin 2) (Fin 2) ℂ) (uL uR : DualSpinor) :
     let Ψ := mkDirac uL uR
     let Ψc := diracChargeConj uL uR
     let Ψa := weylOmega *ᵥ Ψc
@@ -1217,7 +1231,7 @@ theorem chargeConj_and_antiparticle_full (p₀ p₁ p₂ p₃ m : ℝ)
     fin_cases μ <;>
       (ext k; fin_cases k <;>
         simp [weylGamma, diracChargeConj, diracChargeConjVec, mkDirac, spinFlip, Matrix.mulVec,
-          dotProduct, Fin.sum_univ_four, Complex.star_def] <;> ring)
+          dotProduct, Fin.sum_univ_four, Complex.star_def])
   have hSM : spinorRep M *ᵥ diracChargeConj uL uR =
       diracChargeConj (M *ᵥ uL) ((sl2Inv M)ᴴ *ᵥ uR) := by
     ext k; fin_cases k <;>
@@ -1370,7 +1384,7 @@ theorem chart_ccr_exact (Ψ : (Fin 4 → ℝ) → (Fin 4 → ℂ)) (ν μ : Fin 
     have hfun : (fun t : ℝ => (↑(Function.update x ν t ν) : ℂ) • Ψ (Function.update x ν t)) =
         (fun t : ℝ => (↑t : ℂ) • Ψ (Function.update x ν t)) := by
       funext t; simp
-    rw [hfun, if_pos rfl]
+    rw [hfun, ite_eq_left rfl]
     have hc : HasDerivAt (fun t : ℝ => (↑t : ℂ)) (1 : ℂ) (x ν) :=
       Complex.ofRealCLM.hasDerivAt (x := x ν)
     have hpi : HasDerivAt (fun t : ℝ => (↑t : ℂ) • Ψ (Function.update x ν t))
@@ -1385,7 +1399,7 @@ theorem chart_ccr_exact (Ψ : (Fin 4 → ℝ) → (Fin 4 → ℂ)) (ν μ : Fin 
       exact hmul
     rw [hpi.deriv, Function.update_eq_self]
     ext k; simp; ring
-  · rw [if_neg hνμ, zero_smul]
+  · rw [ite_eq_right hνμ, zero_smul]
     have hfun : (fun t : ℝ => (↑(Function.update x μ t ν) : ℂ) • Ψ (Function.update x μ t)) =
         (fun t : ℝ => (↑(x ν) : ℂ) • Ψ (Function.update x μ t)) := by
       funext t; simp [Function.update_of_ne hνμ]
@@ -1636,13 +1650,13 @@ theorem orbital_L3_commutators {A : Type*} [Ring A] [Algebra ℂ A]
   have hcmX : ∀ a b, X a * X b = X b * X a := fun a b => sub_eq_zero.mp (hXX a b)
   have hcmP : ∀ a b, P a * P b = P b * P a := fun a b => sub_eq_zero.mp (hPP a b)
   have hcmXP_ne : ∀ a b, a ≠ b → X a * P b = P b * X a := fun a b h => by
-    have := hXP a b; rw [if_neg h] at this; exact sub_eq_zero.mp this
+    have := hXP a b; rw [ite_eq_right h] at this; exact sub_eq_zero.mp this
   have hcmXP_eq : ∀ a, P a * X a = X a * P a - algebraMap ℂ A Complex.I := fun a => by
-    have := hXP a a; rw [if_pos rfl] at this
+    have := hXP a a; rw [ite_eq_left rfl] at this
     calc P a * X a = X a * P a - (X a * P a - P a * X a) := by abel
       _ = X a * P a - algebraMap ℂ A Complex.I := by rw [this]
   have hPX_eq : ∀ a, X a * P a = P a * X a + algebraMap ℂ A Complex.I := fun a => by
-    have := hXP a a; rw [if_pos rfl] at this
+    have := hXP a a; rw [ite_eq_left rfl] at this
     calc X a * P a = (X a * P a - P a * X a) + P a * X a := by abel
       _ = P a * X a + algebraMap ℂ A Complex.I := by rw [this, add_comm]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

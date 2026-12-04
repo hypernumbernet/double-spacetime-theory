@@ -209,36 +209,29 @@ theorem su2Rotor_adjoint_eq_neg (θ n₁ n₂ n₃ : ℝ) :
     (su2Rotor θ n₁ n₂ n₃)ᴴ = su2Rotor (-θ) n₁ n₂ n₃ := by
   ext i j
   match i, j with
-  | 0, 0 =>
+  | 0, 0 | 1, 1 =>
     simp only [su2Rotor, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.cons_val',
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one,
       neg_div, Real.cos_neg, Real.sin_neg, mul_neg, neg_mul, Complex.ofReal_neg, Complex.star_def,
-      map_add, map_sub, map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I] <;> ring
-  | 0, 1 =>
+      map_add, map_sub, map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I]
+  | 0, 1 | 1, 0 =>
     simp only [su2Rotor, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.cons_val',
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one,
       neg_div, Real.cos_neg, Real.sin_neg, mul_neg, neg_mul, Complex.ofReal_neg, Complex.star_def,
-      map_add, map_sub, map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I] <;> ring
-  | 1, 0 =>
-    simp only [su2Rotor, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one,
-      neg_div, Real.cos_neg, Real.sin_neg, mul_neg, neg_mul, Complex.ofReal_neg, Complex.star_def,
-      map_add, map_sub, map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I] <;> ring
-  | 1, 1 =>
-    simp only [su2Rotor, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one,
-      neg_div, Real.cos_neg, Real.sin_neg, mul_neg, neg_mul, Complex.ofReal_neg, Complex.star_def,
-      map_add, map_sub, map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I] <;> ring
+      map_add, map_sub, map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I]; ring
+
+/-- For `U ∈ SU(2)`, the conjugate transpose equals the adjugate inverse. -/
+private lemma su2_conjTranspose_eq_sl2Inv {U : Matrix (Fin 2) (Fin 2) ℂ}
+    (hunit : Uᴴ * U = 1) (hdet : Matrix.det U = 1) : Uᴴ = sl2Inv U := by
+  calc Uᴴ = Uᴴ * 1 := (Matrix.mul_one _).symm
+    _ = Uᴴ * (U * sl2Inv U) := by rw [(sl2Inv_mul hdet).1]
+    _ = (Uᴴ * U) * sl2Inv U := (Matrix.mul_assoc _ _ _).symm
+    _ = sl2Inv U := by rw [hunit, Matrix.one_mul]
 
 /-- Helper: for `U ∈ SU(2)` (`Uᴴ U = 1` and `det U = 1`), also `U Uᴴ = 1`. -/
 private lemma su2_mul_conjTranspose {U : Matrix (Fin 2) (Fin 2) ℂ}
     (hunit : Uᴴ * U = 1) (hdet : Matrix.det U = 1) : U * Uᴴ = 1 := by
-  have hUH : Uᴴ = sl2Inv U := by
-    calc Uᴴ = Uᴴ * 1 := (Matrix.mul_one _).symm
-      _ = Uᴴ * (U * sl2Inv U) := by rw [(sl2Inv_mul hdet).1]
-      _ = (Uᴴ * U) * sl2Inv U := (Matrix.mul_assoc _ _ _).symm
-      _ = sl2Inv U := by rw [hunit, Matrix.one_mul]
-  rw [hUH]
+  rw [su2_conjTranspose_eq_sl2Inv hunit hdet]
   exact (sl2Inv_mul hdet).1
 
 /-- Surjectivity of `su2Rotor` onto `SU(2)`: every `2 × 2` complex matrix with `Uᴴ U = 1`
@@ -247,11 +240,7 @@ theorem su2Rotor_surjective (U : Matrix (Fin 2) (Fin 2) ℂ)
     (hunit : Uᴴ * U = 1) (hdet : Matrix.det U = 1) :
     ∃ θ n₁ n₂ n₃ : ℝ, n₁ ^ 2 + n₂ ^ 2 + n₃ ^ 2 = 1 ∧ U = su2Rotor θ n₁ n₂ n₃ := by
   -- Since Uᴴ U = 1 and det U = 1, Uᴴ = sl2Inv U, so U₁₁ = star U₀₀ and U₁₀ = -star U₀₁
-  have hUH : Uᴴ = sl2Inv U := by
-    calc Uᴴ = Uᴴ * 1 := (Matrix.mul_one _).symm
-      _ = Uᴴ * (U * sl2Inv U) := by rw [(sl2Inv_mul hdet).1]
-      _ = (Uᴴ * U) * sl2Inv U := (Matrix.mul_assoc _ _ _).symm
-      _ = sl2Inv U := by rw [hunit, Matrix.one_mul]
+  have hUH : Uᴴ = sl2Inv U := su2_conjTranspose_eq_sl2Inv hunit hdet
   have h11 : U 1 1 = star (U 0 0) := by
     have := congrFun (congrFun hUH 0) 0
     simpa [sl2Inv, Matrix.conjTranspose_apply] using this.symm
@@ -292,7 +281,8 @@ theorem su2Rotor_surjective (U : Matrix (Fin 2) (Fin 2) ℂ)
     have hd : d = 0 := by nlinarith
     ext i j; fin_cases i <;> fin_cases j <;>
       apply Complex.ext <;>
-      simp [su2Rotor, hcos, hsin, hr, h11, h10] <;> dsimp only [a, b, c, d] at hb hc hd ⊢ <;> linarith
+      simp [su2Rotor, hcos, hsin, hr, h11, h10] <;>
+      dsimp only [a, b, c, d] at hb hc hd ⊢ <;> linarith
   · have hr_pos : 0 < r := lt_of_le_of_ne (Real.sqrt_nonneg _) (Ne.symm hr)
     refine ⟨θ, d / r, c / r, b / r, ?_, ?_⟩
     · have hr2 : r ^ 2 = b ^ 2 + c ^ 2 + d ^ 2 := Real.sq_sqrt (by positivity)
@@ -357,15 +347,10 @@ theorem su2_same_bloch_rotation_iff (U V : Matrix (Fin 2) (Fin 2) ℂ)
         Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, mul_one, mul_zero,
         add_zero, Complex.normSq_one, Complex.normSq_zero, sub_zero] at hW_eup
       exact Complex.normSq_eq_zero.mp (by linarith)
-    have hWH : Wᴴ = sl2Inv W := by
-      calc Wᴴ = Wᴴ * 1 := (Matrix.mul_one _).symm
-        _ = Wᴴ * (W * sl2Inv W) := by rw [(sl2Inv_mul hW_det).1]
-        _ = (Wᴴ * W) * sl2Inv W := (Matrix.mul_assoc _ _ _).symm
-        _ = sl2Inv W := by rw [hW_unit, Matrix.one_mul]
+    have hWH : Wᴴ = sl2Inv W := su2_conjTranspose_eq_sl2Inv hW_unit hW_det
     have hW_01 : W 0 1 = 0 := by
       have := congrFun (congrFun hWH 1) 0
-      simp [sl2Inv, Matrix.conjTranspose_apply, hW_10] at this
-      exact this
+      simpa [sl2Inv, Matrix.conjTranspose_apply, hW_10] using this
     have hW_11 : W 1 1 = star (W 0 0) := by
       have := congrFun (congrFun hWH 0) 0
       simpa [sl2Inv, Matrix.conjTranspose_apply] using this.symm
@@ -409,7 +394,8 @@ theorem su2_same_bloch_rotation_iff (U V : Matrix (Fin 2) (Fin 2) ℂ)
           (lightConeFilter_phase_invariant (-1) (by simp) (V *ᵥ u)) _
 
 /-- Spin commutator `[σ·a, σ·b] = 2 i σ·(a × b)`, spin expectation `⟨u, (σ·a) u⟩ = a · r(u)`,
-and Born outcome weight `‖((I + s σ·a)/2) u‖² = (1 + s (a · r(u))) / 2` for unit `u`, `a`, `s = ±1`. -/
+and Born outcome weight `‖((I + s σ·a)/2) u‖² = (1 + s (a · r(u))) / 2`
+for unit `u`, `a`, and `s = ±1`. -/
 theorem pauli_commutator_and_born_prob (a₁ a₂ a₃ b₁ b₂ b₃ s : ℝ) (u : DualSpinor) :
     pauliDot a₁ a₂ a₃ * pauliDot b₁ b₂ b₃ - pauliDot b₁ b₂ b₃ * pauliDot a₁ a₂ a₃ =
       (2 * Complex.I) • pauliDot (a₂ * b₃ - a₃ * b₂) (a₃ * b₁ - a₁ * b₃) (a₁ * b₂ - a₂ * b₁) ∧
@@ -417,7 +403,8 @@ theorem pauli_commutator_and_born_prob (a₁ a₂ a₃ b₁ b₂ b₃ s : ℝ) (
       ↑(a₁ * spinVec u 0 + a₂ * spinVec u 1 + a₃ * spinVec u 2) ∧
     (spinorNormSq u = 1 → a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2 = 1 → s ^ 2 = 1 →
       let Ps := (1 / 2 : ℂ) • ((1 : Matrix (Fin 2) (Fin 2) ℂ) + (↑s : ℂ) • pauliDot a₁ a₂ a₃)
-      spinorNormSq (Ps *ᵥ u) = (1 + s * (a₁ * spinVec u 0 + a₂ * spinVec u 1 + a₃ * spinVec u 2)) / 2) := by
+      spinorNormSq (Ps *ᵥ u) =
+        (1 + s * (a₁ * spinVec u 0 + a₂ * spinVec u 1 + a₃ * spinVec u 2)) / 2) := by
   refine ⟨?_, ?_, ?_⟩
   · ext i j; fin_cases i <;> fin_cases j <;>
       simp [pauliDot, Matrix.mul_apply, Fin.sum_univ_two] <;>
@@ -484,7 +471,7 @@ theorem pauli_commutator_and_born_prob (a₁ a₂ a₃ b₁ b₂ b₃ s : ℝ) (
     set Ps := (1 / 2 : ℂ) • ((1 : Matrix (Fin 2) (Fin 2) ℂ) + (↑s : ℂ) • pauliDot a₁ a₂ a₃)
     have hnormC : (↑(spinorNormSq (Ps *ᵥ u)) : ℂ) = spinorInner (Ps *ᵥ u) (Ps *ᵥ u) := by
       apply Complex.ext <;>
-        simp [spinorNormSq, spinorInner, Complex.normSq_apply, Complex.star_def] <;> ring
+        simp [spinorNormSq, spinorInner, Complex.normSq_apply, Complex.star_def]; ring
     have hinner : spinorInner (Ps *ᵥ u) (Ps *ᵥ u) = spinorInner u ((Psᴴ * Ps) *ᵥ u) := by
       simp only [spinorInner, Matrix.mulVec, dotProduct, Matrix.mul_apply,
         Matrix.conjTranspose_apply, Fin.sum_univ_two, star_add, star_mul, star_star]; ring
@@ -492,7 +479,7 @@ theorem pauli_commutator_and_born_prob (a₁ a₂ a₃ b₁ b₂ b₃ s : ℝ) (
     have hnormU : spinorInner u u = (1 : ℂ) := by
       have : spinorInner u u = ↑(spinorNormSq u) := by
         apply Complex.ext <;>
-          simp [spinorNormSq, spinorInner, Complex.normSq_apply, Complex.star_def] <;> ring
+          simp [spinorNormSq, spinorInner, Complex.normSq_apply, Complex.star_def]; ring
       rw [this, hu]; simp
     have hpauli_exp : spinorInner u (pauliDot a₁ a₂ a₃ *ᵥ u) =
         ↑(a₁ * spinVec u 0 + a₂ * spinVec u 1 + a₃ * spinVec u 2) := by
@@ -526,7 +513,7 @@ theorem lightConeFilter_scaling_surjective_and_weyl (c : ℂ) (u uL uR : DualSpi
   · ext k; fin_cases k <;>
       simp [lightConeFilter, Complex.normSq_apply, Complex.star_def] <;> ring
   · ext k; fin_cases k <;>
-      simp [lightConeFilter, spinUp, spinDown, Complex.normSq_apply, Complex.star_def] <;> norm_num
+      simp [lightConeFilter, spinUp, spinDown, Complex.normSq_apply, Complex.star_def]; norm_num
   · intro hQ hv0
     rw [Q31_expand] at hQ
     have hsum : v 1 ^ 2 + v 2 ^ 2 + v 3 ^ 2 = v 0 ^ 2 := by linarith
@@ -549,7 +536,8 @@ theorem lightConeFilter_scaling_surjective_and_weyl (c : ℂ) (u uL uR : DualSpi
       have h2r : (2 * r) ≠ 0 := by linarith
       have h2rC : (2 * (↑r : ℂ)) ≠ 0 := by
         exact_mod_cast h2r
-      have hnorm1 : Complex.normSq ((↑(v 1) + Complex.I * ↑(v 2)) / (2 * ↑r)) = (v 0 - v 3) / 2 := by
+      have hnorm1 : Complex.normSq ((↑(v 1) + Complex.I * ↑(v 2)) / (2 * ↑r)) =
+          (v 0 - v 3) / 2 := by
         rw [map_div₀, Complex.normSq_apply, Complex.normSq_apply]
         simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
           Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
@@ -586,7 +574,8 @@ theorem lightConeFilter_scaling_surjective_and_weyl (c : ℂ) (u uL uR : DualSpi
       simp [weylSlash, spaceReverse, lightConeFilter, mkDirac, Matrix.mulVec, dotProduct,
         Fin.sum_univ_four, Complex.normSq_apply, Complex.star_def] <;> ring
 
-/-! ### Section 5: Singlet uniqueness, overlap, reduced Bloch length, projective no-signalling, CHSH -/
+/-! ### Section 5: Singlet uniqueness, overlap, reduced Bloch length,
+projective no-signalling, and CHSH -/
 
 /-- Uniqueness of the common-`SU(2)`-invariant singlet line, overlap `tr(εᴴ(u ⊗ v)) = -⟨Ju, v⟩`,
 reduced Bloch vector length `|r₁|² = |r₂|² = 1 - 4 |det Ψ|²` on normalized states, exchange
@@ -693,7 +682,7 @@ theorem entanglement_complete_verification (Ψ M : TwoSpinor) (u v : DualSpinor)
     refine ⟨spinorInner (spinFlip u) v / ↑(spinorNormSq u), ?_⟩
     have hnorm_eq : star (u 0) * u 0 + star (u 1) * u 1 = ↑(spinorNormSq u) := by
       apply Complex.ext <;>
-        simp [spinorNormSq, Complex.normSq_apply, Complex.star_def] <;> ring
+        simp [spinorNormSq, Complex.normSq_apply, Complex.star_def]; ring
     have horth' : star (u 0) * v 0 + star (u 1) * v 1 = 0 := horth
     ext k
     match k with
@@ -856,7 +845,8 @@ theorem spin_schrodinger_and_chart_phase_separation (ω₁ ω₂ ω₃ e m V α 
     match k with
     | 0 =>
       have hfn : (fun s : ℝ => (su2Rotor (ω * s) ω₁ ω₂ ω₃ *ᵥ u₀) 0) =
-          fun s => ((↑(Real.cos (ω * s / 2)) : ℂ) - Complex.I * ↑ω₃ * ↑(Real.sin (ω * s / 2))) * u₀ 0 +
+          fun s =>
+            ((↑(Real.cos (ω * s / 2)) : ℂ) - Complex.I * ↑ω₃ * ↑(Real.sin (ω * s / 2))) * u₀ 0 +
             ((-Complex.I * ↑ω₁ - ↑ω₂) * ↑(Real.sin (ω * s / 2))) * u₀ 1 := by
         funext s
         simp [su2Rotor, Matrix.mulVec, dotProduct, Fin.sum_univ_two]; ring
@@ -942,8 +932,11 @@ theorem spin_schrodinger_and_chart_phase_separation (ω₁ ω₂ ω₃ e m V α 
       have h1 : e * ω₁ = 0 := by
         have := congrArg Complex.re h12; simpa using this
       have h2 : e * ω₂ = 0 := by
-        have := congrArg Complex.im h12; simp at this
-        exact mul_eq_zero.mpr this
+        have him := congrArg Complex.im h12
+        simp only [Complex.mul_im, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im,
+          Complex.I_re, Complex.I_im, Complex.zero_im, mul_zero, zero_mul, add_zero, sub_zero,
+          one_mul, zero_add, zero_sub, mul_neg, neg_eq_zero] at him
+        exact him
       exact ⟨h1, h2, h3, hV0⟩
     · rintro ⟨h1, h2, h3, hV0⟩
       rw [hV0, Complex.ofReal_zero, zero_smul]
@@ -962,14 +955,16 @@ theorem spin_schrodinger_and_chart_phase_separation (ω₁ ω₂ ω₃ e m V α 
           Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.head_cons, Matrix.cons_val_fin_one]
         rw [neg_mul, mul_sub, div_mul_eq_mul_div, h1C, zero_div, zero_sub,
-          show (↑e / (2 * ↑m) : ℂ) * (Complex.I * ↑ω₂) = Complex.I * ((↑e * ↑ω₂) / (2 * ↑m)) by ring,
+          show (↑e / (2 * ↑m) : ℂ) * (Complex.I * ↑ω₂) =
+              Complex.I * ((↑e * ↑ω₂) / (2 * ↑m)) by ring,
           h2C, zero_div, mul_zero, neg_zero, neg_zero]
       | 1, 0 =>
         simp only [pauliDot, Matrix.smul_apply, Matrix.zero_apply, smul_eq_mul,
           Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.head_cons, Matrix.cons_val_fin_one]
         rw [neg_mul, mul_add, div_mul_eq_mul_div, h1C, zero_div, zero_add,
-          show (↑e / (2 * ↑m) : ℂ) * (Complex.I * ↑ω₂) = Complex.I * ((↑e * ↑ω₂) / (2 * ↑m)) by ring,
+          show (↑e / (2 * ↑m) : ℂ) * (Complex.I * ↑ω₂) =
+              Complex.I * ((↑e * ↑ω₂) / (2 * ↑m)) by ring,
           h2C, zero_div, mul_zero, neg_zero]
       | 1, 1 =>
         simp only [pauliDot, Matrix.smul_apply, Matrix.zero_apply, smul_eq_mul,
@@ -977,11 +972,13 @@ theorem spin_schrodinger_and_chart_phase_separation (ω₁ ω₂ ω₃ e m V α 
           Matrix.head_cons, Matrix.cons_val_fin_one]
         rw [neg_mul, mul_neg, neg_neg, div_mul_eq_mul_div, h3C, zero_div]
 
-/-! ### Section 10: Discrete spinor step rays, exact multilayer shell count, and captured-ray return -/
+/-! ### Section 10: Discrete spinor step rays, exact multilayer shell count,
+and captured-ray return -/
 
 /-- Elementary discrete dual-step ray properties:
 1. For `N ≥ 5`, `0 < sin²(π/N) < 1/2`.
-2. Aligned `n`-step sub-quadratic bound: for `2 ≤ n` and `4 n ≤ N`, `sin²(n π / N) < n² sin²(π / N)`.
+2. Aligned `n`-step sub-quadratic bound: for `2 ≤ n` and `4 n ≤ N`,
+   `sin²(n π / N) < n² sin²(π / N)`.
 3. For every `0 < θ < π`, the two perpendicular-step outcomes `R_x(θ) R_y(θ) e_↑` and
    `R_y(θ) R_x(θ) e_↑` lie on strictly distinct complex RAYS (not merely distinct vectors). -/
 theorem discreteStep_rays_and_subquadratic :
@@ -1002,7 +999,8 @@ theorem discreteStep_rays_and_subquadratic :
     have hpos : 0 < Real.sin (π / N) :=
       Real.sin_pos_of_pos_of_lt_pi hpiN_pos (by linarith [Real.pi_pos])
     have hlt : Real.sin (π / N) < Real.sin (π / 4) :=
-      Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]) hlt_pi4
+      Real.sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [Real.pi_pos])
+        (by linarith [Real.pi_pos]) hlt_pi4
     rw [Real.sin_pi_div_four] at hlt
     have hsq : (√2 / 2) ^ 2 = 1 / 2 := by
       rw [div_pow, Real.sq_sqrt (by norm_num)]; norm_num
@@ -1077,7 +1075,8 @@ theorem discreteStep_rays_and_subquadratic :
     have hcomp1 := congrFun heq 1
     simp only [spinUp, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply, smul_eq_mul,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val_fin_one, mul_one, mul_zero, add_zero, zero_add] at hcomp0 hcomp1
+      Matrix.head_cons, Matrix.cons_val_fin_one,
+      mul_one, mul_zero, add_zero, zero_add] at hcomp0 hcomp1
     -- Second components are both nonzero and equal: cs(1-i) = lam * cs(1-i) ⟹ lam = 1!
     have hcs1i : ((↑c : ℂ) * ↑s * (1 - Complex.I)) ≠ 0 := by
       refine mul_ne_zero (mul_ne_zero (Complex.ofReal_ne_zero.mpr hc.ne')
@@ -1113,7 +1112,7 @@ theorem torsion_star_exact_shell_count :
       refine ⟨hk1, ?_⟩
       rw [hiff] at hlt
       by_contra hgt
-      push_neg at hgt
+      push Not at hgt
       have hle : Nat.ceil (2 * β₀ / π) ≤ k - 1 := by omega
       have hceil : 2 * β₀ / π ≤ (Nat.ceil (2 * β₀ / π) : ℝ) := Nat.le_ceil _
       have hcast : (Nat.ceil (2 * β₀ / π) : ℝ) ≤ ((k - 1 : ℕ) : ℝ) := by exact_mod_cast hle
