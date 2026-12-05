@@ -24,18 +24,20 @@ electron. On the whole outer positive-time well it records six facts used by
    the minimum to that asymptote equals `Δ(r_*)`.
 4. **Shallower than Coulomb.** On the same outer well,
    `-k e² / r < V_E(r)`. The signed well binds less deeply than `-k e² / r`.
-5. **No single scale cancels the first-order line shift.** The fractional
-   correction `4 λ / (n (ℓ + 1/2))` cannot be absorbed by one length ratio `λ`
-   and one factor `ε` common to every level, once two levels have different
-   weights `n (2 ℓ + 1)`. The weights of `1s`, `2s`, and `2p` are `1`, `2`,
-   and `6`.
-6. **Monopole response.** The half-turns about the first and third axes are
-   rotations. The only vector fixed by both is zero, so every spatial vector
-   locked to the monopole vanishes. `(σ · a)² = |a|² I`, every eigenvalue of
-   `σ · a` has that square, and both signs are attained on a coordinate axis.
-   The cyclic frequency of the resulting interval `2 μ_B |B|`, per tesla, lies
-   strictly between `27.992486 GHz` and `27.992496 GHz` at the CODATA 2018
-   electron mass.
+5. **No single scale cancels the first-order line shift.** `firstOrderCancel`
+   is the condition that one factor `ε` absorb the fractional correction
+   `4 λ / (n (ℓ + 1/2))` at a single level. `levelWeight` is the weight
+   `n (2 ℓ + 1)`. Two levels of unequal weight force `λ = 0` and `ε = 0`.
+   The weights of `1s`, `2s`, and `2p` are `1`, `2`, and `6`.
+6. **Monopole response.** A half-turn about any coordinate axis is the diagonal
+   of signs `+1` on that axis and `-1` on the other two, and every such matrix
+   is a rotation. The half-turns about the first and third axes are the cases
+   used in the paper. The only vector fixed by both is zero, so every spatial
+   vector locked to the monopole vanishes. `(σ · a)² = |a|² I`, every
+   eigenvalue of `σ · a` has that square, and both signs are attained on a
+   coordinate axis. The cyclic frequency of the resulting interval `2 μ_B |B|`,
+   per tesla, lies strictly between `27.992486 GHz` and `27.992496 GHz` at the
+   CODATA 2018 electron mass.
 -/
 
 open Real Filter Topology Matrix
@@ -489,59 +491,69 @@ private lemma coulomb_poly_gap {z : ℝ} (hz : 0 < z) (hz1 : z ≤ 1 / 4) :
     exact (mul_pos_iff_of_pos_left (by norm_num : (0 : ℝ) < 9)).mp hprod
   exact mul_pos hz2 hquad
 
+/-- For `0 < x ≤ 1/2`, the quartic cosine bound sits below the cubic hyperbolic bound. -/
+private lemma one_sub_cos_pow_lt_four_sinh_sq_small {x : ℝ} (hx : 0 < x) (hxle : x ≤ 1 / 2) :
+    1 - cos (√2 * x) ^ 4 < 4 * sinh x ^ 2 := by
+  have hθ : 0 < √2 * x := mul_pos sqrt_two_pos hx
+  have hcos_base : 1 - x ^ 2 < cos (√2 * x) := by
+    have hcos := cos_gt_one_sub_sq hθ
+    have hsq : (√2 * x) ^ 2 / 2 = x ^ 2 := by
+      rw [mul_pow, sqrt_two_sq]
+      ring
+    simpa [hsq] using hcos
+  have hone : 0 < 1 - x ^ 2 := by nlinarith [sq_nonneg x, hxle]
+  have hpow : (1 - x ^ 2) ^ 4 < cos (√2 * x) ^ 4 :=
+    pow_lt_pow_left₀ hcos_base hone.le (by decide : (4 : ℕ) ≠ 0)
+  have hupper : 1 - cos (√2 * x) ^ 4 < 1 - (1 - x ^ 2) ^ 4 := by linarith
+  have hlower : x + x ^ 3 / 6 < sinh x := sinh_gt_taylor_cubic hx
+  have hlow_pos : 0 < x + x ^ 3 / 6 := by positivity
+  have hsinh_pos : 0 < sinh x := (sinh_pos_iff).mpr hx
+  have hsq : (x + x ^ 3 / 6) ^ 2 < sinh x ^ 2 :=
+    (sq_lt_sq₀ hlow_pos.le hsinh_pos.le).mpr hlower
+  have h4 : 4 * (x + x ^ 3 / 6) ^ 2 < 4 * sinh x ^ 2 :=
+    mul_lt_mul_of_pos_left hsq (by norm_num)
+  have hpoly : 1 - (1 - x ^ 2) ^ 4 < 4 * (x + x ^ 3 / 6) ^ 2 := by
+    have hgap : 0 < 4 * (x + x ^ 3 / 6) ^ 2 - (1 - (1 - x ^ 2) ^ 4) := by
+      have hid : 4 * (x + x ^ 3 / 6) ^ 2 - (1 - (1 - x ^ 2) ^ 4)
+          = (22 / 3) * x ^ 4 - (35 / 9) * x ^ 6 + x ^ 8 := by ring
+      rw [hid]
+      have hz : 0 < x ^ 2 := pow_pos hx 2
+      have hz1 : x ^ 2 ≤ 1 / 4 := by nlinarith
+      have hpoly_z := coulomb_poly_gap hz hz1
+      have hrewrite : (22 / 3) * (x ^ 2) ^ 2 - (35 / 9) * (x ^ 2) ^ 3 + (x ^ 2) ^ 4
+          = (22 / 3) * x ^ 4 - (35 / 9) * x ^ 6 + x ^ 8 := by ring
+      rw [← hrewrite]
+      exact hpoly_z
+    linarith
+  linarith
+
+/-- For `x > 1/2`, `1 - cos⁴(√2 x) ≤ 1` sits below `4 sinh² x` by the cubic bound at `1/2`. -/
+private lemma one_sub_cos_pow_lt_four_sinh_sq_large {x : ℝ} (hx : 1 / 2 < x) :
+    1 - cos (√2 * x) ^ 4 < 4 * sinh x ^ 2 := by
+  have hx0 : 0 < x := lt_trans (by norm_num : (0 : ℝ) < 1 / 2) hx
+  have hhalf : (25 : ℝ) / 48 < sinh (1 / 2) := by
+    have h := sinh_gt_taylor_cubic (by norm_num : (0 : ℝ) < 1 / 2)
+    have heq : (1 : ℝ) / 2 + ((1 / 2) ^ 3) / 6 = 25 / 48 := by norm_num
+    linarith
+  have hsinh : 25 / 48 < sinh x := lt_trans hhalf (sinh_strictMono hx)
+  have hsinh_pos : 0 < sinh x := (sinh_pos_iff).mpr hx0
+  have hsq : (25 / 48) ^ 2 < sinh x ^ 2 :=
+    (sq_lt_sq₀ (by norm_num : (0 : ℝ) ≤ 25 / 48) hsinh_pos.le).mpr hsinh
+  have h4 : 4 * ((25 : ℝ) / 48) ^ 2 < 4 * sinh x ^ 2 :=
+    mul_lt_mul_of_pos_left hsq (by norm_num)
+  have hnum : (1 : ℝ) < 4 * (25 / 48) ^ 2 := by norm_num
+  have hle : 1 - cos (√2 * x) ^ 4 ≤ 1 := by
+    have hnn : 0 ≤ (cos (√2 * x) ^ 2) ^ 2 := sq_nonneg _
+    have hid : cos (√2 * x) ^ 4 = (cos (√2 * x) ^ 2) ^ 2 := by ring
+    linarith
+  linarith
+
 /-- For every `x > 0`, `4 sinh² x > 1 - cos⁴(√2 x)`. -/
 private lemma one_sub_cos_pow_lt_four_sinh_sq {x : ℝ} (hx : 0 < x) :
     1 - cos (√2 * x) ^ 4 < 4 * sinh x ^ 2 := by
   by_cases hxle : x ≤ 1 / 2
-  · have hθ : 0 < √2 * x := mul_pos sqrt_two_pos hx
-    have hcos_base : 1 - x ^ 2 < cos (√2 * x) := by
-      have hcos := cos_gt_one_sub_sq hθ
-      have hsq : (√2 * x) ^ 2 / 2 = x ^ 2 := by
-        rw [mul_pow, sqrt_two_sq]
-        ring
-      simpa [hsq] using hcos
-    have hone : 0 < 1 - x ^ 2 := by nlinarith [sq_nonneg x, hxle]
-    have hpow : (1 - x ^ 2) ^ 4 < cos (√2 * x) ^ 4 :=
-      pow_lt_pow_left₀ hcos_base hone.le (by decide : (4 : ℕ) ≠ 0)
-    have hupper : 1 - cos (√2 * x) ^ 4 < 1 - (1 - x ^ 2) ^ 4 := by linarith
-    have hlower : x + x ^ 3 / 6 < sinh x := sinh_gt_taylor_cubic hx
-    have hlow_pos : 0 < x + x ^ 3 / 6 := by positivity
-    have hsinh_pos : 0 < sinh x := (sinh_pos_iff).mpr hx
-    have hsq : (x + x ^ 3 / 6) ^ 2 < sinh x ^ 2 :=
-      (sq_lt_sq₀ hlow_pos.le hsinh_pos.le).mpr hlower
-    have h4 : 4 * (x + x ^ 3 / 6) ^ 2 < 4 * sinh x ^ 2 :=
-      mul_lt_mul_of_pos_left hsq (by norm_num)
-    have hpoly : 1 - (1 - x ^ 2) ^ 4 < 4 * (x + x ^ 3 / 6) ^ 2 := by
-      have hgap : 0 < 4 * (x + x ^ 3 / 6) ^ 2 - (1 - (1 - x ^ 2) ^ 4) := by
-        have hid : 4 * (x + x ^ 3 / 6) ^ 2 - (1 - (1 - x ^ 2) ^ 4)
-            = (22 / 3) * x ^ 4 - (35 / 9) * x ^ 6 + x ^ 8 := by ring
-        rw [hid]
-        have hz : 0 < x ^ 2 := pow_pos hx 2
-        have hz1 : x ^ 2 ≤ 1 / 4 := by nlinarith
-        have hpoly_z := coulomb_poly_gap hz hz1
-        have hrewrite : (22 / 3) * (x ^ 2) ^ 2 - (35 / 9) * (x ^ 2) ^ 3 + (x ^ 2) ^ 4
-            = (22 / 3) * x ^ 4 - (35 / 9) * x ^ 6 + x ^ 8 := by ring
-        rw [← hrewrite]
-        exact hpoly_z
-      linarith
-    linarith
-  · have hxgt : 1 / 2 < x := lt_of_not_ge hxle
-    have hhalf : (25 : ℝ) / 48 < sinh (1 / 2) := by
-      have h := sinh_gt_taylor_cubic (by norm_num : (0 : ℝ) < 1 / 2)
-      have heq : (1 : ℝ) / 2 + ((1 / 2) ^ 3) / 6 = 25 / 48 := by norm_num
-      linarith
-    have hsinh : 25 / 48 < sinh x := lt_trans hhalf (sinh_strictMono hxgt)
-    have hsinh_pos : 0 < sinh x := (sinh_pos_iff).mpr hx
-    have hsq : (25 / 48) ^ 2 < sinh x ^ 2 :=
-      (sq_lt_sq₀ (by norm_num : (0 : ℝ) ≤ 25 / 48) hsinh_pos.le).mpr hsinh
-    have h4 : 4 * ((25 : ℝ) / 48) ^ 2 < 4 * sinh x ^ 2 :=
-      mul_lt_mul_of_pos_left hsq (by norm_num)
-    have hnum : (1 : ℝ) < 4 * (25 / 48) ^ 2 := by norm_num
-    have hle : 1 - cos (√2 * x) ^ 4 ≤ 1 := by
-      have hnn : 0 ≤ (cos (√2 * x) ^ 2) ^ 2 := sq_nonneg _
-      have hid : cos (√2 * x) ^ 4 = (cos (√2 * x) ^ 2) ^ 2 := by ring
-      linarith
-    linarith
+  · exact one_sub_cos_pow_lt_four_sinh_sq_small hx hxle
+  · exact one_sub_cos_pow_lt_four_sinh_sq_large (lt_of_not_ge hxle)
 
 /-- On the outer positive-time well the signed potential is strictly shallower than
 the attractive Coulomb potential: `-k e² / r < V_E(r) < 0`. The comparison is the
@@ -600,16 +612,23 @@ theorem hydrogen_outer_shallower_than_coulomb {k_e2 ℓ r : ℝ}
 
 /-! ### One length ratio and one overall factor -/
 
-/-- Clearing denominators in the first-order cancellation condition
-`ε / n² = 4 λ / (n³ (ℓ + 1/2))`. -/
+/-- Weight `n (2 ℓ + 1)` of the level `(n, ℓ)` in the cleared first-order condition. -/
+abbrev levelWeight (n ℓ : ℕ) : ℕ := n * (2 * ℓ + 1)
+
+/-- The condition that one common factor `ε` absorb the fractional shift
+`4 λ / (n (ℓ + 1/2))` at the single level `(n, ℓ)`. -/
+abbrev firstOrderCancel (n ℓ : ℕ) (lam eps : ℚ) : Prop :=
+  eps / (n : ℚ) ^ 2 = 4 * lam / ((n : ℚ) ^ 3 * ((ℓ : ℚ) + 1 / 2))
+
+/-- Clearing denominators in `firstOrderCancel`. -/
 private lemma shift_equation_cleared {n ℓ : ℕ} {lam eps : ℚ} (hn : 0 < n) :
-    (eps / (n : ℚ) ^ 2 = 4 * lam / ((n : ℚ) ^ 3 * ((ℓ : ℚ) + 1 / 2)))
-      ↔ eps * (n : ℚ) * (2 * (ℓ : ℚ) + 1) = 8 * lam := by
+    firstOrderCancel n ℓ lam eps ↔ eps * (n : ℚ) * (2 * (ℓ : ℚ) + 1) = 8 * lam := by
   have hn' : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.pos_iff_ne_zero.mp hn)
   have hw : (2 * (ℓ : ℚ) + 1) ≠ 0 := by
     have : (0 : ℚ) < 2 * (ℓ : ℚ) + 1 := by positivity
     exact this.ne'
   have hhalf : (ℓ : ℚ) + 1 / 2 = (2 * (ℓ : ℚ) + 1) / 2 := by ring
+  unfold firstOrderCancel
   rw [hhalf]
   constructor
   · intro h
@@ -619,38 +638,40 @@ private lemma shift_equation_cleared {n ℓ : ℕ} {lam eps : ℚ} (hn : 0 < n) 
     field_simp [hn', hw]
     linarith
 
+private lemma levelWeight_cast (n ℓ : ℕ) :
+    (levelWeight n ℓ : ℚ) = (n : ℚ) * (2 * (ℓ : ℚ) + 1) := by
+  unfold levelWeight
+  push_cast
+  ring
+
 /-- A single ratio `λ` and a single factor `ε` cannot cancel the first-order
-fractional shift on two levels whose weights `n (2 ℓ + 1)` differ. The only
+fractional shift on two levels whose weights `levelWeight` differ. The only
 solution of the pair of conditions is the Coulomb limit `λ = 0`, `ε = 0`.
 A reduced-mass factor is one such common `ε`: it moves every Coulomb term
 `-Ry / n²` by the same fraction, while `4 λ / (n (ℓ + 1/2))` does not. -/
 theorem no_uniform_factor_cancels_fractional_shift
     {n₁ ℓ₁ n₂ ℓ₂ : ℕ} {lam eps : ℚ}
     (hn₁ : 0 < n₁) (hn₂ : 0 < n₂)
-    (hw : n₁ * (2 * ℓ₁ + 1) ≠ n₂ * (2 * ℓ₂ + 1))
-    (h₁ : eps / (n₁ : ℚ) ^ 2 = 4 * lam / ((n₁ : ℚ) ^ 3 * ((ℓ₁ : ℚ) + 1 / 2)))
-    (h₂ : eps / (n₂ : ℚ) ^ 2 = 4 * lam / ((n₂ : ℚ) ^ 3 * ((ℓ₂ : ℚ) + 1 / 2))) :
+    (hw : levelWeight n₁ ℓ₁ ≠ levelWeight n₂ ℓ₂)
+    (h₁ : firstOrderCancel n₁ ℓ₁ lam eps)
+    (h₂ : firstOrderCancel n₂ ℓ₂ lam eps) :
     lam = 0 ∧ eps = 0 := by
   have h₁' : eps * (n₁ : ℚ) * (2 * (ℓ₁ : ℚ) + 1) = 8 * lam :=
     (shift_equation_cleared hn₁).mp h₁
   have h₂' : eps * (n₂ : ℚ) * (2 * (ℓ₂ : ℚ) + 1) = 8 * lam :=
     (shift_equation_cleared hn₂).mp h₂
-  have hrew₁ : (n₁ * (2 * ℓ₁ + 1) : ℚ) = (n₁ : ℚ) * (2 * (ℓ₁ : ℚ) + 1) := by
-    ring
-  have hrew₂ : (n₂ * (2 * ℓ₂ + 1) : ℚ) = (n₂ : ℚ) * (2 * (ℓ₂ : ℚ) + 1) := by
-    ring
-  have h1m : eps * (n₁ * (2 * ℓ₁ + 1) : ℚ) = 8 * lam := by
-    rw [hrew₁, ← mul_assoc]
+  have h1m : eps * (levelWeight n₁ ℓ₁ : ℚ) = 8 * lam := by
+    rw [levelWeight_cast, ← mul_assoc]
     exact h₁'
-  have h2m : eps * (n₂ * (2 * ℓ₂ + 1) : ℚ) = 8 * lam := by
-    rw [hrew₂, ← mul_assoc]
+  have h2m : eps * (levelWeight n₂ ℓ₂ : ℚ) = 8 * lam := by
+    rw [levelWeight_cast, ← mul_assoc]
     exact h₂'
-  have hw' : (n₁ * (2 * ℓ₁ + 1) : ℚ) ≠ n₂ * (2 * ℓ₂ + 1) := by
+  have hw' : (levelWeight n₁ ℓ₁ : ℚ) ≠ levelWeight n₂ ℓ₂ := by
     exact_mod_cast hw
-  have hsub : eps * ((n₁ * (2 * ℓ₁ + 1) : ℚ) - (n₂ * (2 * ℓ₂ + 1) : ℚ)) = 0 := by
+  have hsub : eps * ((levelWeight n₁ ℓ₁ : ℚ) - (levelWeight n₂ ℓ₂ : ℚ)) = 0 := by
     calc
-      eps * ((n₁ * (2 * ℓ₁ + 1) : ℚ) - (n₂ * (2 * ℓ₂ + 1) : ℚ))
-          = eps * (n₁ * (2 * ℓ₁ + 1) : ℚ) - eps * (n₂ * (2 * ℓ₂ + 1) : ℚ) := by ring
+      eps * ((levelWeight n₁ ℓ₁ : ℚ) - (levelWeight n₂ ℓ₂ : ℚ))
+          = eps * (levelWeight n₁ ℓ₁ : ℚ) - eps * (levelWeight n₂ ℓ₂ : ℚ) := by ring
       _ = 8 * lam - 8 * lam := by rw [h1m, h2m]
       _ = 0 := by ring
   have heps : eps = 0 := by
@@ -664,24 +685,18 @@ theorem no_uniform_factor_cancels_fractional_shift
 
 /-- The weights `n (2 ℓ + 1)` of `1s`, `2s`, and `2p` are `1`, `2`, and `6`. -/
 theorem hydrogen_1s_2s_2p_weights :
-    (1 * (2 * 0 + 1) = 1 ∧ 2 * (2 * 0 + 1) = 2 ∧ 2 * (2 * 1 + 1) = 6) ∧
-    (1 * (2 * 0 + 1) ≠ 2 * (2 * 0 + 1) ∧
-      1 * (2 * 0 + 1) ≠ 2 * (2 * 1 + 1) ∧
-      2 * (2 * 0 + 1) ≠ 2 * (2 * 1 + 1)) := by
+    (levelWeight 1 0 = 1 ∧ levelWeight 2 0 = 2 ∧ levelWeight 2 1 = 6) ∧
+    (levelWeight 1 0 ≠ levelWeight 2 0 ∧
+      levelWeight 1 0 ≠ levelWeight 2 1 ∧
+      levelWeight 2 0 ≠ levelWeight 2 1) := by
   decide
 
-/-- No single `(λ, ε)` meets the first-order cancellation condition on any two of
+/-- No single `(λ, ε)` meets `firstOrderCancel` on any two of
 `1s` `(n, ℓ) = (1, 0)`, `2s` `(2, 0)`, and `2p` `(2, 1)`. -/
 theorem hydrogen_1s_2s_2p_shift_obstruction {lam eps : ℚ} :
-    ((eps / (1 : ℚ) ^ 2 = 4 * lam / ((1 : ℚ) ^ 3 * ((0 : ℚ) + 1 / 2)) →
-      eps / (2 : ℚ) ^ 2 = 4 * lam / ((2 : ℚ) ^ 3 * ((0 : ℚ) + 1 / 2)) →
-        lam = 0 ∧ eps = 0) ∧
-    (eps / (1 : ℚ) ^ 2 = 4 * lam / ((1 : ℚ) ^ 3 * ((0 : ℚ) + 1 / 2)) →
-      eps / (2 : ℚ) ^ 2 = 4 * lam / ((2 : ℚ) ^ 3 * ((1 : ℚ) + 1 / 2)) →
-        lam = 0 ∧ eps = 0) ∧
-    (eps / (2 : ℚ) ^ 2 = 4 * lam / ((2 : ℚ) ^ 3 * ((0 : ℚ) + 1 / 2)) →
-      eps / (2 : ℚ) ^ 2 = 4 * lam / ((2 : ℚ) ^ 3 * ((1 : ℚ) + 1 / 2)) →
-        lam = 0 ∧ eps = 0)) := by
+    (firstOrderCancel 1 0 lam eps → firstOrderCancel 2 0 lam eps → lam = 0 ∧ eps = 0) ∧
+    (firstOrderCancel 1 0 lam eps → firstOrderCancel 2 1 lam eps → lam = 0 ∧ eps = 0) ∧
+    (firstOrderCancel 2 0 lam eps → firstOrderCancel 2 1 lam eps → lam = 0 ∧ eps = 0) := by
   refine ⟨?_, ?_, ?_⟩
   · intro h1 h2
     exact no_uniform_factor_cancels_fractional_shift (n₁ := 1) (ℓ₁ := 0) (n₂ := 2) (ℓ₂ := 0)
@@ -695,53 +710,77 @@ theorem hydrogen_1s_2s_2p_shift_obstruction {lam eps : ℚ} :
 
 /-! ### Vectors locked to the monopole -/
 
+/-- Signs of a half-turn about one coordinate axis: `+1` on that axis and `-1` on the other two.
+Axis `0` is `(x, y, z) ↦ (x, -y, -z)`. Axis `2` is `(x, y, z) ↦ (-x, -y, z)`. -/
+def halfTurnSigns (axis : Fin 3) : Fin 3 → ℝ :=
+  fun i => if i = axis then 1 else -1
+
+/-- The diagonal matrix of `halfTurnSigns`. -/
+def monopoleHalfTurn (axis : Fin 3) : Matrix (Fin 3) (Fin 3) ℝ :=
+  diagonal (halfTurnSigns axis)
+
 /-- Half-turn about the third axis, `(x, y, z) ↦ (-x, -y, z)`. -/
 def halfTurnAxis3 : Matrix (Fin 3) (Fin 3) ℝ :=
-  !![(-1 : ℝ), 0, 0; 0, -1, 0; 0, 0, 1]
+  monopoleHalfTurn 2
 
 /-- Half-turn about the first axis, `(x, y, z) ↦ (x, -y, -z)`. -/
 def halfTurnAxis1 : Matrix (Fin 3) (Fin 3) ℝ :=
-  !![1, 0, 0; 0, (-1 : ℝ), 0; 0, 0, -1]
+  monopoleHalfTurn 0
 
-private lemma halfTurn_rotation (M : Matrix (Fin 3) (Fin 3) ℝ)
-    (hM : M = !![(-1 : ℝ), 0, 0; 0, -1, 0; 0, 0, 1] ∨
-      M = !![1, 0, 0; 0, (-1 : ℝ), 0; 0, 0, -1]) :
-    M.transpose * M = 1 ∧ M.det = 1 := by
-  rcases hM with rfl | rfl
-  · refine ⟨?_, ?_⟩
-    · ext i j
-      fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_three]
-    · simp [Matrix.det_fin_three]
-  · refine ⟨?_, ?_⟩
-    · ext i j
-      fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_three]
-    · simp [Matrix.det_fin_three]
+private lemma halfTurnSigns_sq (axis : Fin 3) (i : Fin 3) : halfTurnSigns axis i ^ 2 = 1 := by
+  simp only [halfTurnSigns]
+  split_ifs <;> norm_num
 
-/-- Both monopole half-turns are rotations: each squares to the identity through
-`Mᵀ M = 1`, and each has determinant `1`. -/
+private lemma halfTurnSigns_prod (axis : Fin 3) :
+    halfTurnSigns axis 0 * halfTurnSigns axis 1 * halfTurnSigns axis 2 = 1 := by
+  fin_cases axis <;> simp [halfTurnSigns]
+
+/-- A half-turn about any coordinate axis is a rotation: `Mᵀ M = 1` and `det M = 1`. -/
+theorem monopoleHalfTurn_rotation (axis : Fin 3) :
+    (monopoleHalfTurn axis).transpose * monopoleHalfTurn axis = 1 ∧
+      (monopoleHalfTurn axis).det = 1 := by
+  constructor
+  · unfold monopoleHalfTurn
+    rw [diagonal_transpose, diagonal_mul_diagonal]
+    have hs : (fun i => halfTurnSigns axis i * halfTurnSigns axis i) = fun _ => (1 : ℝ) := by
+      ext i
+      simpa [sq] using halfTurnSigns_sq axis i
+    rw [hs, diagonal_one]
+  · unfold monopoleHalfTurn
+    rw [det_diagonal, Fin.prod_univ_three]
+    exact halfTurnSigns_prod axis
+
+/-- Both monopole half-turns named in the hydrogen account are rotations. -/
 theorem hydrogen_monopole_halfTurns_are_rotations :
     halfTurnAxis3.transpose * halfTurnAxis3 = 1 ∧ halfTurnAxis3.det = 1 ∧
       halfTurnAxis1.transpose * halfTurnAxis1 = 1 ∧ halfTurnAxis1.det = 1 := by
-  obtain ⟨h3s, h3d⟩ := halfTurn_rotation halfTurnAxis3 (Or.inl rfl)
-  obtain ⟨h1s, h1d⟩ := halfTurn_rotation halfTurnAxis1 (Or.inr rfl)
-  exact ⟨h3s, h3d, h1s, h1d⟩
+  unfold halfTurnAxis3 halfTurnAxis1
+  exact ⟨(monopoleHalfTurn_rotation 2).1, (monopoleHalfTurn_rotation 2).2,
+    (monopoleHalfTurn_rotation 0).1, (monopoleHalfTurn_rotation 0).2⟩
 
 /-- A spatial vector fixed by both monopole half-turns is zero. The permanent
 electric dipole, the orbital magnetic moment, and the electric-dipole amplitude
 between two monopole seats are vectors of this kind. -/
 theorem hydrogen_monopole_vector_vanishes (v : Fin 3 → ℝ)
     (h3 : halfTurnAxis3 *ᵥ v = v) (h1 : halfTurnAxis1 *ᵥ v = v) : v = 0 := by
-  have h30 : -v 0 = v 0 := by
-    simpa [halfTurnAxis3, mulVec, dotProduct, Fin.sum_univ_three] using congrFun h3 0
-  have h31 : -v 1 = v 1 := by
-    simpa [halfTurnAxis3, mulVec, dotProduct, Fin.sum_univ_three] using congrFun h3 1
-  have h12 : -v 2 = v 2 := by
-    simpa [halfTurnAxis1, mulVec, dotProduct, Fin.sum_univ_three] using congrFun h1 2
-  have hv0 : v 0 = 0 := by linarith
-  have hv1 : v 1 = 0 := by linarith
-  have hv2 : v 2 = 0 := by linarith
+  have h3' : ∀ i, halfTurnSigns 2 i * v i = v i := by
+    intro i
+    simpa [halfTurnAxis3, monopoleHalfTurn, mulVec_diagonal] using congrFun h3 i
+  have h1' : ∀ i, halfTurnSigns 0 i * v i = v i := by
+    intro i
+    simpa [halfTurnAxis1, monopoleHalfTurn, mulVec_diagonal] using congrFun h1 i
+  have hv0 : v 0 = 0 := by
+    have h := h3' 0
+    simp [halfTurnSigns] at h
+    linarith
+  have hv1 : v 1 = 0 := by
+    have h := h3' 1
+    simp [halfTurnSigns] at h
+    linarith
+  have hv2 : v 2 = 0 := by
+    have h := h1' 2
+    simp [halfTurnSigns] at h
+    linarith
   ext i
   fin_cases i <;> simp [hv0, hv1, hv2]
 
@@ -807,6 +846,14 @@ theorem hydrogen_zeeman_frequency_eq (e ℏ m : ℝ) (hm : m ≠ 0) (hℏ : ℏ 
     2 * (e * ℏ / (2 * m)) / (2 * π * ℏ) = e / (2 * π * m) := by
   field_simp [hm, hℏ]
 
+/-- The quotient `e / (2 π m)` decreases as the stand-in for `π` increases. -/
+private lemma zeeman_quot_anti {e m π₀ π₁ : ℝ}
+    (he : 0 < e) (hm : 0 < m) (hπ₀ : 0 < π₀) (hπ : π₀ < π₁) :
+    e / (2 * π₁ * m) < e / (2 * π₀ * m) := by
+  have hden : 0 < 2 * π₀ * m := by positivity
+  exact div_lt_div_of_pos_left he hden
+    (mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hπ (by norm_num)) hm)
+
 /-- At the CODATA 2018 electron mass, the cyclic frequency per tesla of the
 interval `2 μ_B |B|` lies strictly between `27.992486 GHz` and `27.992496 GHz`.
 The quotient is `e / (2 π m_e)`. -/
@@ -818,19 +865,11 @@ theorem hydrogen_zeeman_frequency_bracket :
   have he : (0 : ℝ) < e := by norm_num
   have hme : (0 : ℝ) < me := by norm_num
   refine ⟨?_, ?_⟩
-  · have hπ : π < 3.141593 := pi_lt_d6
-    have hdenπ : 0 < 2 * π * me := by positivity
-    have hden : 0 < 2 * 3.141593 * me := by positivity
-    have hcmp : e / (2 * 3.141593 * me) < e / (2 * π * me) :=
-      div_lt_div_of_pos_left he hdenπ
-        (mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hπ (by norm_num)) hme)
+  · have hcmp := zeeman_quot_anti he hme pi_pos (pi_lt_d6 : π < 3.141593)
     have hrat : 27.992486e9 < e / (2 * 3.141593 * me) := by norm_num
     exact lt_trans hrat hcmp
-  · have hπ : 3.141592 < π := pi_gt_d6
-    have hden : 0 < 2 * 3.141592 * me := by positivity
-    have hcmp : e / (2 * π * me) < e / (2 * 3.141592 * me) :=
-      div_lt_div_of_pos_left he hden
-        (mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hπ (by norm_num)) hme)
+  · have hπ₀ : (0 : ℝ) < 3.141592 := by norm_num
+    have hcmp := zeeman_quot_anti he hme hπ₀ (pi_gt_d6 : 3.141592 < π)
     have hrat : e / (2 * 3.141592 * me) < 27.992496e9 := by norm_num
     exact lt_trans hcmp hrat
 
