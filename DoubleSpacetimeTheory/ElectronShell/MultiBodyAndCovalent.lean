@@ -1,28 +1,28 @@
-import DoubleSpacetimeTheory.Gravity.Channels
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
+import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
 
 /-!
 # Multi-electron polyhedral equilibria, covalent square 3D Hessian, helium, and metallic bonds
 
-This module formalizes the results of Sections 5, 7, and 10 of
-`papers/dst-electron-shell.tex`:
+This module formalizes the one-center polyhedral equilibria, midplane two-nucleus family,
+full 12-coordinate 3D covalent-square Hessian, charge-2 helium no-square theorem, and
+metallic coordination scaling of `papers/dst-electron-shell.tex` and
+`papers/japanese/dst-electron-shell-ja.tex`:
 
-1. **General symmetric one-center polyhedral equilibria** (Section 5):
+1. **General symmetric one-center polyhedral equilibria**:
    exact dichotomy for any symmetric figure whose chords exceed the radius (`c_i > 1`):
    - `Z > C_far` guarantees an outer-well radial equilibrium `R > r_0^null`,
    - `Z ≤ C_far` implies `F_out(R) > 0` across the entire outer well (no binding).
    Exact closed-form geometric coefficients `C_far` for the diameter, tetrahedron,
    octahedron, cube, and icosahedron, plus the dodecahedron's short chord `c_min < 1`.
-2. **Midplane two-nucleus, two-lump family** (Sections 7 & 10):
+2. **Midplane two-nucleus, two-lump family**:
    exact partial derivatives `-∂V/∂R = F_z` and `-(1/2)∂V/∂ρ = F_ρ`; exact reduction to
-   `g(r_ep) = (2Z/ν) g(R)` and `g(r_ee) = (2Z/ν) g(r_ep)` covering:
-   - covalent hydrogen (`Z = 1, ν = 2`): `g(R) = g(r_ee) = g(r_ep)` and exhaustive classification
-     into the covalent square and two non-square saddles whenever `g` is at most two-to-one,
-   - charge-2 helium (`Z = 2, ν = 2`): `g(r_ep) = 2 g(R)`, `g(r_ee) = 4 g(R)` (no square),
-   - metallic coordination (`Z = 1, ν = 2/z`): `g(r_ep) = z g(R)`, `g(r_ee) = z² g(R)`.
-3. **Exact 2D and full 12-coordinate 3D spectral decomposition of the covalent square Hessian**
-   (Section 7):
+   `g(r_ep) = λ g(R)` and `g(r_ee) = λ g(r_ep)` with `λ = 2 Z / ν`, unifying:
+   - covalent hydrogen (`Z = 1, ν = 2`, `λ = 1`): `g(R) = g(r_ee) = g(r_ep)` and exhaustive
+     classification into the covalent square and two non-square saddles whenever `g` is at most
+     two-to-one,
+   - charge-2 helium (`Z = 2, ν = 2`, `λ = 2`) and metallic coordination (`Z = 1, ν = 2/z`,
+     `λ = z`): unified non-existence of any square equilibrium whenever `λ ≠ 1` and `κ ≠ 0`.
+3. **Exact 2D and full 12-coordinate 3D spectral decomposition of the covalent square Hessian**:
    exact orthonormal decomposition of the full 4-particle 3D Hessian into 6 zero rigid-body
    modes (3 translations + 3 rotations) and 6 internal modes with closed-form eigenvalues
    `4g`, `2(g - A_a)` (multiplicity 2), `-2(A_a + g)`, `2(A_R - A_a)`, and `2(A_R + g)`—all
@@ -31,13 +31,11 @@ This module formalizes the results of Sections 5, 7, and 10 of
    and `κ_diag = (A_R - A_a)(A_R + g) / V_RR`.
 -/
 
-set_option linter.unusedSimpArgs false
-
 open Real
 
 namespace DoubleSpacetimeTheory
 
-/-! ### 1. General symmetric one-center polyhedral equilibria (Section 5) -/
+/-! ### 1. General symmetric one-center polyhedral equilibria -/
 
 /-- Pure geometric far-field repulsion coefficient `C_far = ∑ m_i / (2 c_i)` of a symmetric
 one-center shell with chord distribution `chords = [(m_i, c_i)]`. -/
@@ -52,24 +50,105 @@ noncomputable def polyhedronOutwardForce (chords : List (ℝ × ℝ)) (Z ℓ R :
     (-Z * releaseFactor (channelBeta ℓ R) +
       (chords.map (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * R)))).sum)
 
-/-- Helper: strict monotonicity of `r ↦ κ(β(r))` on `[r_0^null, ∞)`. -/
-lemma channelKappa_strictMonoOn {ℓ : ℝ} (hℓ : 0 < ℓ) :
-    StrictMonoOn (fun r => releaseFactor (channelBeta ℓ r))
-      (Set.Ici (channelNullRadius ℓ 0)) := by
+private lemma polyhedronCfar_pos {chords : List (ℝ × ℝ)} (hne : chords ≠ [])
+    (hch : ∀ p ∈ chords, 0 < p.1 ∧ 1 < p.2) : 0 < polyhedronCfar chords := by
+  unfold polyhedronCfar
+  rcases List.exists_mem_of_ne_nil chords hne with ⟨p0, hp0⟩
+  have hnn : ∀ x ∈ chords.map (fun p => p.1 / (2 * p.2)), (0 : ℝ) ≤ x := by
+    intro x hx
+    rcases List.mem_map.mp hx with ⟨p, hp, rfl⟩
+    have ⟨_, _⟩ := hch p hp; positivity
+  have hpos0 : 0 < p0.1 / (2 * p0.2) := by have ⟨_, _⟩ := hch p0 hp0; positivity
+  exact lt_of_lt_of_le hpos0 (List.single_le_sum hnn _ (List.mem_map.mpr ⟨p0, hp0, rfl⟩))
+
+private lemma polyhedron_sum_pos_at_null {chords : List (ℝ × ℝ)} {ℓ : ℝ}
+    (hℓ : 0 < ℓ) (hne : chords ≠ []) (hch : ∀ p ∈ chords, 0 < p.1 ∧ 1 < p.2) :
+    0 < (chords.map (fun p =>
+      (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * channelNullRadius ℓ 0)))).sum := by
+  set r0 := channelNullRadius ℓ 0
+  have hr0_pos : 0 < r0 := channelNullRadius_pos hℓ 0
+  have hterm_pos : ∀ p ∈ chords,
+      0 < (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * r0)) := fun p hp => by
+    have ⟨_, _⟩ := hch p hp
+    have hcr : r0 < p.2 * r0 := by nlinarith
+    have hκp : 0 < releaseFactor (channelBeta ℓ (p.2 * r0)) :=
+      releaseFactor_pos_outer (channelBeta_pos_of_pos hℓ (lt_trans hr0_pos hcr))
+        (channelBeta_lt_pi_div_two hℓ hcr)
+    positivity
+  rcases List.exists_mem_of_ne_nil chords hne with ⟨p0, hp0⟩
+  have hnn : ∀ x ∈ chords.map
+      (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * r0))), (0 : ℝ) ≤ x := by
+    intro x hx
+    rcases List.mem_map.mp hx with ⟨p, hp, rfl⟩
+    exact (hterm_pos p hp).le
+  exact lt_of_lt_of_le (hterm_pos p0 hp0)
+    (List.single_le_sum hnn _ (List.mem_map.mpr ⟨p0, hp0, rfl⟩))
+
+private lemma polyhedron_sum_le_Cfar {chords : List (ℝ × ℝ)} {ℓ R : ℝ}
+    (hℓ : 0 < ℓ) (hR : channelNullRadius ℓ 0 < R) (hch : ∀ p ∈ chords, 0 < p.1 ∧ 1 < p.2) :
+    (chords.map (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * R)))).sum ≤
+      polyhedronCfar chords := by
   have hr0_pos : 0 < channelNullRadius ℓ 0 := channelNullRadius_pos hℓ 0
-  have hcont : ContinuousOn (fun r => releaseFactor (channelBeta ℓ r))
-      (Set.Ici (channelNullRadius ℓ 0)) := by
-    intro r hr
-    have hr_pos : 0 < r := lt_of_lt_of_le hr0_pos hr
-    have hβ_pos : 0 < channelBeta ℓ r := channelBeta_pos_of_pos hℓ hr_pos
-    exact ((hasDerivAt_releaseFactor hβ_pos).comp r
-      (hasDerivAt_channelBeta hℓ hr_pos)).continuousAt.continuousWithinAt
-  refine strictMonoOn_of_deriv_pos (convex_Ici _) hcont ?_
-  intro r hr
-  rw [interior_Ici] at hr
-  have ⟨hd, hpos⟩ := deriv_channelKappa_pos_outer hℓ hr
-  rw [hd.deriv]
-  exact hpos
+  have hR_pos : 0 < R := lt_trans hr0_pos hR
+  unfold polyhedronCfar
+  induction chords with
+  | nil => simp
+  | cons a tl ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have ⟨_, _⟩ := hch a List.mem_cons_self
+    have hcr : channelNullRadius ℓ 0 < a.2 * R := lt_trans hR (by nlinarith)
+    have hκa : releaseFactor (channelBeta ℓ (a.2 * R)) ≤ 1 :=
+      releaseFactor_le_one_outer (channelBeta_pos_of_pos hℓ (lt_trans hr0_pos hcr))
+        (channelBeta_lt_pi_div_two hℓ hcr)
+    have hterm : (a.1 / (2 * a.2)) * releaseFactor (channelBeta ℓ (a.2 * R)) ≤ a.1 / (2 * a.2) :=
+      mul_le_of_le_one_right (by positivity) hκa
+    linarith [ih (fun p hp => hch p (List.mem_cons_of_mem a hp))]
+
+private lemma polyhedron_sum_gt_Cfar_mul {chords : List (ℝ × ℝ)} {ℓ R : ℝ}
+    (hℓ : 0 < ℓ) (hR : channelNullRadius ℓ 0 < R) (hne : chords ≠ [])
+    (hch : ∀ p ∈ chords, 0 < p.1 ∧ 1 < p.2) :
+    polyhedronCfar chords * releaseFactor (channelBeta ℓ R) <
+      (chords.map (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * R)))).sum := by
+  have hmono := channelKappa_strictMonoOn hℓ
+  have hR_pos : 0 < R := lt_trans (channelNullRadius_pos hℓ 0) hR
+  unfold polyhedronCfar
+  induction chords with
+  | nil => exact absurd rfl hne
+  | cons a tl ih =>
+    simp only [List.map_cons, List.sum_cons, add_mul]
+    have ⟨_, _⟩ := hch a List.mem_cons_self
+    have hκ_lt : releaseFactor (channelBeta ℓ R) < releaseFactor (channelBeta ℓ (a.2 * R)) :=
+      hmono (Set.mem_Ici.mpr hR.le) (Set.mem_Ici.mpr (by nlinarith)) (by nlinarith)
+    have hterm_lt : (a.1 / (2 * a.2)) * releaseFactor (channelBeta ℓ R) <
+        (a.1 / (2 * a.2)) * releaseFactor (channelBeta ℓ (a.2 * R)) :=
+      mul_lt_mul_of_pos_left hκ_lt (by positivity)
+    cases tl with
+    | nil => simpa using hterm_lt
+    | cons b tl' =>
+      linarith [ih (List.cons_ne_nil b tl') (fun p hp => hch p (List.mem_cons_of_mem a hp))]
+
+private lemma polyhedronOutwardForce_continuousAt {chords : List (ℝ × ℝ)} {Z ℓ r : ℝ}
+    (hℓ : 0 < ℓ) (hr : 0 < r) (hch : ∀ p ∈ chords, 0 < p.1 ∧ 1 < p.2) :
+    ContinuousAt (polyhedronOutwardForce chords Z ℓ) r := by
+  unfold polyhedronOutwardForce
+  have hinv : ContinuousAt (fun t : ℝ => 1 / t ^ 2) r :=
+    continuousAt_const.div (continuousAt_id.pow 2) (pow_ne_zero 2 hr.ne')
+  have hκ : ContinuousAt (fun t => -Z * releaseFactor (channelBeta ℓ t)) r :=
+    continuousAt_const.mul (channelKappa_continuousAt hℓ hr)
+  have hsum : ContinuousAt
+      (fun t => (chords.map
+        (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * t)))).sum) r := by
+    induction chords with
+    | nil => simpa using continuousAt_const
+    | cons a tl ih =>
+      simp only [List.map_cons, List.sum_cons]
+      have ⟨_, hc⟩ := hch a List.mem_cons_self
+      have hcr : 0 < a.2 * r := mul_pos (by linarith) hr
+      have hscale : ContinuousAt (fun t => releaseFactor (channelBeta ℓ (a.2 * t))) r :=
+        (channelKappa_continuousAt hℓ hcr).comp (continuousAt_const.mul continuousAt_id)
+      exact (continuousAt_const.mul hscale).add
+        (ih (fun p hp => hch p (List.mem_cons_of_mem a hp)))
+  exact hinv.mul (hκ.add hsum)
 
 /-- Complete outer-well existence/non-existence dichotomy for any symmetric one-center figure
 whose chords strictly exceed the radius (`c_i > 1` and `m_i > 0` for all `i`, nonempty):
@@ -83,162 +162,41 @@ theorem polyhedron_outer_well_dichotomy {chords : List (ℝ × ℝ)} {Z ℓ : �
     (Z ≤ polyhedronCfar chords →
       ∀ R > channelNullRadius ℓ 0, 0 < polyhedronOutwardForce chords Z ℓ R) := by
   have hr0_pos : 0 < channelNullRadius ℓ 0 := channelNullRadius_pos hℓ 0
-  have hmono := channelKappa_strictMonoOn hℓ
-  have hCfar_pos : 0 < polyhedronCfar chords := by
-    unfold polyhedronCfar
-    rcases List.exists_mem_of_ne_nil chords hne with ⟨p0, hp0⟩
-    have hnn : ∀ x ∈ chords.map (fun p => p.1 / (2 * p.2)), (0 : ℝ) ≤ x := by
-      intro x hx
-      rcases List.mem_map.mp hx with ⟨p, hp, rfl⟩
-      have ⟨hm, hc⟩ := hch p hp
-      positivity
-    have hpos0 : 0 < p0.1 / (2 * p0.2) := by
-      have ⟨hm, hc⟩ := hch p0 hp0; positivity
-    exact lt_of_lt_of_le hpos0 (List.single_le_sum hnn _ (List.mem_map.mpr ⟨p0, hp0, rfl⟩))
+  have hCfar_pos : 0 < polyhedronCfar chords := polyhedronCfar_pos hne hch
   constructor
   · intro hZ
-    -- At R = r0, nuclear term vanishes while every chord lies strictly in the outer well
     let r0 := channelNullRadius ℓ 0
     have hF0_pos : 0 < polyhedronOutwardForce chords Z ℓ r0 := by
       unfold polyhedronOutwardForce
-      have hκ0 : releaseFactor (channelBeta ℓ r0) = 0 := by
-        rw [channelBeta_at_firstNull hℓ, releaseFactor_pi_div_two]
-      rw [hκ0, mul_zero, zero_add]
-      rcases List.exists_mem_of_ne_nil chords hne with ⟨p0, hp0⟩
-      have hnn : ∀ x ∈ chords.map
-          (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * r0))), (0 : ℝ) ≤ x := by
-        intro x hx
-        rcases List.mem_map.mp hx with ⟨p, hp, rfl⟩
-        have ⟨hm, hc⟩ := hch p hp
-        have hcr : r0 < p.2 * r0 := by nlinarith
-        have hκp : 0 < releaseFactor (channelBeta ℓ (p.2 * r0)) :=
-          releaseFactor_pos_outer (channelBeta_pos_of_pos hℓ (lt_trans hr0_pos hcr))
-            (channelBeta_lt_pi_div_two hℓ hcr)
-        positivity
-      have hpos0 : 0 < (p0.1 / (2 * p0.2)) * releaseFactor (channelBeta ℓ (p0.2 * r0)) := by
-        have ⟨hm, hc⟩ := hch p0 hp0
-        have hcr : r0 < p0.2 * r0 := by nlinarith
-        have hκp : 0 < releaseFactor (channelBeta ℓ (p0.2 * r0)) :=
-          releaseFactor_pos_outer (channelBeta_pos_of_pos hℓ (lt_trans hr0_pos hcr))
-            (channelBeta_lt_pi_div_two hℓ hcr)
-        positivity
-      have hsum_pos : 0 < (chords.map
-          (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * r0)))).sum :=
-        lt_of_lt_of_le hpos0 (List.single_le_sum hnn _ (List.mem_map.mpr ⟨p0, hp0, rfl⟩))
-      exact mul_pos (div_pos zero_lt_one (sq_pos_of_pos hr0_pos)) hsum_pos
-    -- At sufficiently large R, κ(R) > (C_far + Z) / (2 Z) while each κ(c_i R) ≤ 1
+      rw [channelBeta_at_firstNull hℓ, releaseFactor_pi_div_two, mul_zero, zero_add]
+      exact mul_pos (div_pos zero_lt_one (sq_pos_of_pos hr0_pos))
+        (polyhedron_sum_pos_at_null hℓ hne hch)
     have hZ_pos : 0 < Z := lt_trans hCfar_pos hZ
-    have hε_pos : 0 < (Z - polyhedronCfar chords) / (2 * Z) := by positivity
-    obtain ⟨R, hR_gt, hR_κ⟩ := releaseFactor_channelBeta_large hℓ hε_pos
+    have hε : 0 < (Z - polyhedronCfar chords) / (2 * Z) := by positivity
+    obtain ⟨R, hR_gt, hR_κ⟩ := releaseFactor_channelBeta_large hℓ hε
     have hR_pos : 0 < R := lt_trans hr0_pos hR_gt
     have hκR : 1 - (Z - polyhedronCfar chords) / (2 * Z) < releaseFactor (channelBeta ℓ R) :=
       hR_κ R le_rfl
-    have hsum_le : (chords.map
-        (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * R)))).sum ≤
-        polyhedronCfar chords := by
-      unfold polyhedronCfar
-      have hle_map : ∀ (l : List (ℝ × ℝ)), (∀ p ∈ l, 0 < p.1 ∧ 1 < p.2) →
-          (l.map (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * R)))).sum ≤
-            (l.map (fun p => p.1 / (2 * p.2))).sum := by
-        intro l hl
-        induction l with
-        | nil => simp
-        | cons a tl ih =>
-          simp only [List.map_cons, List.sum_cons]
-          have ⟨hm, hc⟩ := hl a List.mem_cons_self
-          have hcr : r0 < a.2 * R := lt_trans hR_gt (by nlinarith)
-          have hκa : releaseFactor (channelBeta ℓ (a.2 * R)) ≤ 1 :=
-            releaseFactor_le_one_outer (channelBeta_pos_of_pos hℓ (lt_trans hr0_pos hcr))
-              (channelBeta_lt_pi_div_two hℓ hcr)
-          have hterm : (a.1 / (2 * a.2)) * releaseFactor (channelBeta ℓ (a.2 * R)) ≤
-              a.1 / (2 * a.2) :=
-            mul_le_of_le_one_right (by positivity) hκa
-          have htl := ih (fun p hp => hl p (List.mem_cons_of_mem a hp))
-          linarith
-      exact hle_map chords hch
+    have hsum_le := polyhedron_sum_le_Cfar hℓ hR_gt hch
     have hFR_neg : polyhedronOutwardForce chords Z ℓ R < 0 := by
       unfold polyhedronOutwardForce
       have hZκ : (Z + polyhedronCfar chords) / 2 < Z * releaseFactor (channelBeta ℓ R) := by
-        have h1 : (Z + polyhedronCfar chords) / (2 * Z) =
-            1 - (Z - polyhedronCfar chords) / (2 * Z) := by
-          field_simp [hZ_pos.ne']; ring
-        rw [← h1] at hκR
-        have := mul_lt_mul_of_pos_left hκR hZ_pos
-        have h2 : Z * ((Z + polyhedronCfar chords) / (2 * Z)) =
-            (Z + polyhedronCfar chords) / 2 := by
-          field_simp [hZ_pos.ne']
+        have hmul := mul_lt_mul_of_pos_left hκR hZ_pos
+        have hid : Z * (1 - (Z - polyhedronCfar chords) / (2 * Z)) =
+            (Z + polyhedronCfar chords) / 2 := by field_simp [hZ_pos.ne']; ring
         linarith
       exact mul_neg_of_pos_of_neg (div_pos zero_lt_one (sq_pos_of_pos hR_pos)) (by linarith)
-    -- Continuity on [r0, R]
-    have hcont : ContinuousOn (polyhedronOutwardForce chords Z ℓ) (Set.Icc r0 R) := by
-      intro r hr
-      have hr_pos : 0 < r := lt_of_lt_of_le hr0_pos hr.1
-      have hinv : ContinuousAt (fun t : ℝ => 1 / t ^ 2) r :=
-        continuousAt_const.div (continuousAt_id.pow 2) (pow_ne_zero 2 hr_pos.ne')
-      have hκ_c : ContinuousAt (fun t => -Z * releaseFactor (channelBeta ℓ t)) r := by
-        have hβ := channelBeta_pos_of_pos hℓ hr_pos
-        exact continuousAt_const.mul
-          ((hasDerivAt_releaseFactor hβ).comp r (hasDerivAt_channelBeta hℓ hr_pos)).continuousAt
-      have hsum_c : ContinuousAt
-          (fun t => (chords.map
-            (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * t)))).sum) r := by
-        have aux : ∀ (l : List (ℝ × ℝ)), (∀ p ∈ l, 0 < p.1 ∧ 1 < p.2) →
-            ContinuousAt (fun t => (l.map
-              (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * t)))).sum) r := by
-          intro l hl
-          induction l with
-          | nil => simpa using continuousAt_const
-          | cons a tl ih =>
-            simp only [List.map_cons, List.sum_cons]
-            have ⟨_, hc⟩ := hl a List.mem_cons_self
-            have hcr : 0 < a.2 * r := mul_pos (by linarith) hr_pos
-            have hlin : HasDerivAt (fun t : ℝ => a.2 * t) a.2 r := by
-              simpa using (hasDerivAt_id r).const_mul a.2
-            have ha_c : ContinuousAt
-                (fun t => (a.1 / (2 * a.2)) * releaseFactor (channelBeta ℓ (a.2 * t))) r :=
-              continuousAt_const.mul
-                ((((hasDerivAt_releaseFactor (channelBeta_pos_of_pos hℓ hcr)).comp (a.2 * r)
-                  (hasDerivAt_channelBeta hℓ hcr)).comp r hlin).continuousAt)
-            exact ha_c.add (ih (fun p hp => hl p (List.mem_cons_of_mem a hp)))
-        exact aux chords hch
-      exact (hinv.mul (hκ_c.add hsum_c)).continuousWithinAt
+    have hcont : ContinuousOn (polyhedronOutwardForce chords Z ℓ) (Set.Icc r0 R) := fun r hr =>
+      (polyhedronOutwardForce_continuousAt hℓ (lt_of_lt_of_le hr0_pos hr.1) hch).continuousWithinAt
     rcases intermediate_value_Ioo' hR_gt.le hcont ⟨hFR_neg, hF0_pos⟩ with ⟨R_eq, hmem, heq⟩
     exact ⟨R_eq, hmem.1, heq⟩
   · intro hZ R hR
     have hR_pos : 0 < R := lt_trans hr0_pos hR
     have hκR_pos : 0 < releaseFactor (channelBeta ℓ R) :=
       releaseFactor_pos_outer (channelBeta_pos_of_pos hℓ hR_pos) (channelBeta_lt_pi_div_two hℓ hR)
-    -- Every chord satisfies κ(c_i R) > κ(R), so the sum strictly exceeds C_far * κ(R)
-    have hsum_gt : polyhedronCfar chords * releaseFactor (channelBeta ℓ R) <
-        (chords.map
-          (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * R)))).sum := by
-      unfold polyhedronCfar
-      have aux : ∀ (l : List (ℝ × ℝ)), l ≠ [] → (∀ p ∈ l, 0 < p.1 ∧ 1 < p.2) →
-          (l.map (fun p => p.1 / (2 * p.2))).sum * releaseFactor (channelBeta ℓ R) <
-            (l.map (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * R)))).sum := by
-        intro l hlne hl
-        induction l with
-        | nil => exact absurd rfl hlne
-        | cons a tl ih =>
-          simp only [List.map_cons, List.sum_cons, add_mul]
-          have ⟨hm, hc⟩ := hl a List.mem_cons_self
-          have hκ_lt : releaseFactor (channelBeta ℓ R) < releaseFactor (channelBeta ℓ (a.2 * R)) :=
-            hmono (Set.mem_Ici.mpr hR.le) (Set.mem_Ici.mpr (by nlinarith)) (by nlinarith)
-          have hterm_lt : (a.1 / (2 * a.2)) * releaseFactor (channelBeta ℓ R) <
-              (a.1 / (2 * a.2)) * releaseFactor (channelBeta ℓ (a.2 * R)) :=
-            mul_lt_mul_of_pos_left hκ_lt (by positivity)
-          cases tl with
-          | nil => simpa using hterm_lt
-          | cons b tl' =>
-            have htl := ih (List.cons_ne_nil b tl') (fun p hp => hl p (List.mem_cons_of_mem a hp))
-            linarith
-      exact aux chords hne hch
+    have hsum_gt := polyhedron_sum_gt_Cfar_mul hℓ hR hne hch
     unfold polyhedronOutwardForce
-    have hdiff : 0 < -Z * releaseFactor (channelBeta ℓ R) +
-        (chords.map
-          (fun p => (p.1 / (2 * p.2)) * releaseFactor (channelBeta ℓ (p.2 * R)))).sum := by
-      nlinarith
-    exact mul_pos (div_pos zero_lt_one (sq_pos_of_pos hR_pos)) hdiff
+    exact mul_pos (div_pos zero_lt_one (sq_pos_of_pos hR_pos)) (by nlinarith)
 
 /-- Exact geometric `C_far` coefficients and chord bounds for the diameter, regular tetrahedron,
 regular octahedron, cube, regular icosahedron, and regular dodecahedron's short edge. -/
@@ -265,21 +223,17 @@ theorem platonic_geometric_coefficients :
   have h5 : (0 : ℝ) < √5 := sqrt_pos.mpr (by norm_num)
   have h6 : (0 : ℝ) < √6 := sqrt_pos.mpr (by norm_num)
   have hs2 : √2 ^ 2 = 2 := sq_sqrt (by norm_num)
-  have hs3 : √3 ^ 2 = 3 := sq_sqrt (by norm_num)
   have hs5 : √5 ^ 2 = 5 := sq_sqrt (by norm_num)
   have hs6 : √6 ^ 2 = 6 := sq_sqrt (by norm_num)
   have h5_gt2 : (2 : ℝ) < √5 := by rw [lt_sqrt (by norm_num)]; norm_num
-  have h5_lt3 : √5 < (3 : ℝ) := by rw [sqrt_lt' (by norm_num)]; norm_num
+  have h15_lt : 1 / √5 < 1 / 2 := div_lt_div_of_pos_left zero_lt_one (by norm_num) h5_gt2
   refine ⟨?_, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_⟩
   · simp [polyhedronCfar]; ring
   · rw [lt_sqrt (by norm_num)]; norm_num
   · simp only [polyhedronCfar, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-    have h83 : √(8 / 3 : ℝ) > 0 := sqrt_pos.mpr (by norm_num)
-    have hsq : (3 / (2 * √(8 / 3 : ℝ))) ^ 2 = (3 * √6 / 8) ^ 2 := by
-      rw [div_pow, mul_pow, sq_sqrt (by norm_num), div_pow, mul_pow, hs6]; norm_num
-    have hpos1 : 0 < 3 / (2 * √(8 / 3 : ℝ)) := by positivity
-    have hpos2 : 0 < 3 * √6 / 8 := by positivity
-    nlinarith
+    have h83 : (0 : ℝ) < √(8 / 3) := sqrt_pos.mpr (by norm_num)
+    refine eq_of_sq_eq_of_pos (by positivity) (by positivity) ?_
+    rw [div_pow, mul_pow, sq_sqrt (by norm_num), div_pow, mul_pow, hs6]; norm_num
   · rw [lt_sqrt (by norm_num)]; norm_num
   · simp only [polyhedronCfar, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
     field_simp [h2.ne']; nlinarith [hs2]
@@ -290,39 +244,29 @@ theorem platonic_geometric_coefficients :
     have h23 : (0 : ℝ) < √(2 / 3) := sqrt_pos.mpr (by norm_num)
     have ht1 : 3 / (2 * (2 / √3)) = 3 * √3 / 4 := by field_simp [h3.ne']; ring
     have ht2 : 3 / (2 * (2 * √(2 / 3))) = 3 * √6 / 8 := by
-      have hsq : (3 / (2 * (2 * √(2 / 3)))) ^ 2 = (3 * √6 / 8) ^ 2 := by
-        rw [div_pow, mul_pow, mul_pow, sq_sqrt (by norm_num), div_pow, mul_pow, hs6]; norm_num
-      have hp1 : 0 < 3 / (2 * (2 * √(2 / 3))) := by positivity
-      have hp2 : 0 < 3 * √6 / 8 := by positivity
-      nlinarith
+      refine eq_of_sq_eq_of_pos (by positivity) (by positivity) ?_
+      rw [div_pow, mul_pow, mul_pow, sq_sqrt (by norm_num), div_pow, mul_pow, hs6]; norm_num
     rw [ht1, ht2]; ring
-  · rw [lt_sqrt (by norm_num)]
-    have : 1 / √5 < 1 / 2 := div_lt_div_of_pos_left zero_lt_one (by norm_num) h5_gt2
-    linarith
+  · rw [lt_sqrt (by norm_num)]; linarith
   · rw [lt_sqrt (by norm_num)]
     have : 0 < 1 / √5 := by positivity
     linarith
   · simp only [polyhedronCfar, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
     set c1 : ℝ := √(2 * (1 - 1 / √5))
     set c2 : ℝ := √(2 * (1 + 1 / √5))
-    have hc1_inner : 0 < 2 * (1 - 1 / √5) := by
-      have : 1 / √5 < 1 / 2 := div_lt_div_of_pos_left zero_lt_one (by norm_num) h5_gt2
-      linarith
+    have hc1_inner : 0 < 2 * (1 - 1 / √5) := by linarith
     have hc2_inner : 0 < 2 * (1 + 1 / √5) := by positivity
     have hc1_pos : 0 < c1 := sqrt_pos.mpr hc1_inner
     have hc2_pos : 0 < c2 := sqrt_pos.mpr hc2_inner
     have hc1_sq : c1 ^ 2 = 2 * (1 - 1 / √5) := sq_sqrt hc1_inner.le
     have hc2_sq : c2 ^ 2 = 2 * (1 + 1 / √5) := sq_sqrt hc2_inner.le
     have hprod_sq : (c1 * c2) ^ 2 = 16 / 5 := by
-      rw [mul_pow, hc1_sq, hc2_sq]
-      field_simp [h5.ne']
-      nlinarith [hs5]
-    have hprod : c1 * c2 = 4 / √5 := by
-      have h2 : (4 / √5) ^ 2 = 16 / 5 := by rw [div_pow, hs5]; norm_num
-      have hp1 : 0 < c1 * c2 := mul_pos hc1_pos hc2_pos
-      have hp2 : 0 < 4 / √5 := by positivity
-      nlinarith
-    have hsum_sq : (5 / (2 * c1) + 5 / (2 * c2)) ^ 2 = (5 / 4 * √(5 + 2 * √5)) ^ 2 := by
+      rw [mul_pow, hc1_sq, hc2_sq]; field_simp [h5.ne']; nlinarith [hs5]
+    have hprod : c1 * c2 = 4 / √5 :=
+      eq_of_sq_eq_of_pos (mul_pos hc1_pos hc2_pos) (by positivity)
+        (by rw [hprod_sq, div_pow, hs5]; norm_num)
+    have hsum_eq : 5 / (2 * c1) + 5 / (2 * c2) = 5 / 4 * √(5 + 2 * √5) := by
+      refine eq_of_sq_eq_of_pos (by positivity) (by positivity) ?_
       have h1 : 5 / (2 * c1) + 5 / (2 * c2) = 5 * (c1 + c2) / (2 * (c1 * c2)) := by
         field_simp [hc1_pos.ne', hc2_pos.ne']; ring
       have hrhs : (5 / 4 * √(5 + 2 * √5)) ^ 2 = 25 / 16 * (5 + 2 * √5) := by
@@ -330,16 +274,11 @@ theorem platonic_geometric_coefficients :
       rw [h1, hrhs, div_pow, mul_pow, mul_pow,
         show (c1 + c2) ^ 2 = c1 ^ 2 + c2 ^ 2 + 2 * (c1 * c2) by ring,
         hc1_sq, hc2_sq, hprod_sq, hprod]
-      field_simp [h5.ne']
-      nlinarith [hs5]
-    have hp1 : 0 < 5 / (2 * c1) + 5 / (2 * c2) := by positivity
-    have hp2 : 0 < 5 / 4 * √(5 + 2 * √5) := by positivity
-    have hsum_eq : 5 / (2 * c1) + 5 / (2 * c2) = 5 / 4 * √(5 + 2 * √5) := by nlinarith
+      field_simp [h5.ne']; nlinarith [hs5]
     linarith
-  · rw [sqrt_lt' (by norm_num)]
-    linarith [h5_gt2]
+  · rw [sqrt_lt' (by norm_num)]; linarith
 
-/-! ### 2. Two-nucleus, two-lump midplane family (Sections 7 & 10) -/
+/-! ### 2. Two-nucleus, two-lump midplane family -/
 
 /-- Cubic-scaled modulation `g(r) = κ(β(r)) / r³`. -/
 noncomputable def cubicModulation (ℓ r : ℝ) : ℝ :=
@@ -369,6 +308,12 @@ noncomputable def midplaneCylForce (Z ν ℓ R ρ : ℝ) : ℝ :=
   (ν / 2) ^ 2 * (releaseFactor (channelBeta ℓ (2 * ρ)) / (2 * ρ) ^ 2) -
     Z * ν * (ρ * releaseFactor (channelBeta ℓ rep) / rep ^ 3)
 
+private lemma hasDerivAt_unitPairPotential {ℓ r : ℝ} (hℓ : 0 < ℓ) (hr : 0 < r) :
+    HasDerivAt (unitPairPotential ℓ) (-(releaseFactor (channelBeta ℓ r) / r ^ 2)) r := by
+  unfold unitPairPotential
+  refine (hasDerivAt_channelPotential 1 hℓ hr).congr_deriv ?_
+  unfold channelForce; ring
+
 /-- Exact partial derivatives of the midplane potential:
 `∂V/∂R = -F_z` and `∂V/∂ρ = -2 F_ρ` for all `ℓ, R, ρ > 0`. -/
 theorem hasDerivAt_midplanePotential {Z ν ℓ R ρ : ℝ}
@@ -378,82 +323,57 @@ theorem hasDerivAt_midplanePotential {Z ν ℓ R ρ : ℝ}
   set rep : ℝ := √((R / 2) ^ 2 + ρ ^ 2)
   have hrad_pos : 0 < (R / 2) ^ 2 + ρ ^ 2 := by positivity
   have hrep_pos : 0 < rep := sqrt_pos.mpr hrad_pos
-  have hV1_deriv : ∀ r > 0, HasDerivAt (unitPairPotential ℓ)
-      (-(releaseFactor (channelBeta ℓ r) / r ^ 2)) r := fun r hr => by
-    unfold unitPairPotential
-    have h := hasDerivAt_channelPotential 1 hℓ hr
-    refine h.congr_deriv ?_
-    unfold channelForce; ring
   constructor
-  · -- ∂V/∂R
-    have h1 : HasDerivAt (fun t => Z ^ 2 * unitPairPotential ℓ t)
-        (Z ^ 2 * (-(releaseFactor (channelBeta ℓ R) / R ^ 2))) R :=
-      (hV1_deriv R hR).const_mul (Z ^ 2)
+  · have h1 := (hasDerivAt_unitPairPotential hℓ hR).const_mul (Z ^ 2)
     have h2 : HasDerivAt (fun _ : ℝ => (ν / 2) ^ 2 * unitPairPotential ℓ (2 * ρ)) 0 R :=
       hasDerivAt_const R _
     have hrep_R : HasDerivAt (fun t => √((t / 2) ^ 2 + ρ ^ 2)) (R / (4 * rep)) R := by
-      have ha : HasDerivAt (fun t : ℝ => (t / 2) ^ 2 + ρ ^ 2) (R / 2) R := by
-        have hdiv : HasDerivAt (fun t : ℝ => t / 2) (1 / 2) R :=
-          (hasDerivAt_id R).div_const 2
-        exact ((hdiv.pow 2).add_const (ρ ^ 2)).congr_deriv (by simp; ring)
+      have ha : HasDerivAt (fun t : ℝ => (t / 2) ^ 2 + ρ ^ 2) (R / 2) R :=
+        ((((hasDerivAt_id R).div_const 2).pow 2).add_const (ρ ^ 2)).congr_deriv (by simp; ring)
       exact (ha.sqrt hrad_pos.ne').congr_deriv (by
-        change R / 2 / (2 * rep) = R / (4 * rep)
-        field_simp [hrep_pos.ne']; ring)
+        change R / 2 / (2 * rep) = R / (4 * rep); field_simp [hrep_pos.ne']; ring)
     have h3 : HasDerivAt (fun t => 2 * Z * ν * unitPairPotential ℓ √((t / 2) ^ 2 + ρ ^ 2))
-        (2 * Z * ν * (-(releaseFactor (channelBeta ℓ rep) / rep ^ 2) * (R / (4 * rep)))) R := by
-      have hc : HasDerivAt (unitPairPotential ℓ ∘ fun t => √((t / 2) ^ 2 + ρ ^ 2))
-          (-(releaseFactor (channelBeta ℓ rep) / rep ^ 2) * (R / (4 * rep))) R :=
-        (hV1_deriv rep hrep_pos).comp R hrep_R
-      exact hc.const_mul (2 * Z * ν)
+        (2 * Z * ν * (-(releaseFactor (channelBeta ℓ rep) / rep ^ 2) * (R / (4 * rep)))) R :=
+      ((hasDerivAt_unitPairPotential hℓ hrep_pos).comp R hrep_R).const_mul (2 * Z * ν)
     refine ((h1.add h2).sub h3).congr_deriv ?_
     unfold midplaneAxialForce
     change Z ^ 2 * -(releaseFactor (channelBeta ℓ R) / R ^ 2) + 0 -
         2 * Z * ν * (-(releaseFactor (channelBeta ℓ rep) / rep ^ 2) * (R / (4 * rep))) =
       -(Z ^ 2 * (releaseFactor (channelBeta ℓ R) / R ^ 2) -
         Z * ν / 2 * (R * releaseFactor (channelBeta ℓ rep) / rep ^ 3))
-    field_simp [hR.ne', hrep_pos.ne']
-    ring
-  · -- ∂V/∂ρ
-    have h1 : HasDerivAt (fun _ : ℝ => Z ^ 2 * unitPairPotential ℓ R) 0 ρ :=
+    field_simp [hR.ne', hrep_pos.ne']; ring
+  · have h1 : HasDerivAt (fun _ : ℝ => Z ^ 2 * unitPairPotential ℓ R) 0 ρ :=
       hasDerivAt_const ρ _
     have h2 : HasDerivAt (fun t => (ν / 2) ^ 2 * unitPairPotential ℓ (2 * t))
         ((ν / 2) ^ 2 * (-(releaseFactor (channelBeta ℓ (2 * ρ)) / (2 * ρ) ^ 2) * 2)) ρ := by
       have hlin : HasDerivAt (fun t : ℝ => 2 * t) 2 ρ := by
         simpa using (hasDerivAt_id ρ).const_mul 2
-      have hc : HasDerivAt (unitPairPotential ℓ ∘ fun t => 2 * t)
-          (-(releaseFactor (channelBeta ℓ (2 * ρ)) / (2 * ρ) ^ 2) * 2) ρ :=
-        (hV1_deriv (2 * ρ) (by positivity)).comp ρ hlin
-      exact hc.const_mul ((ν / 2) ^ 2)
+      exact ((hasDerivAt_unitPairPotential hℓ (by positivity)).comp ρ hlin).const_mul ((ν / 2) ^ 2)
     have hrep_ρ : HasDerivAt (fun t => √((R / 2) ^ 2 + t ^ 2)) (ρ / rep) ρ := by
-      have ha : HasDerivAt (fun t : ℝ => (R / 2) ^ 2 + t ^ 2) (2 * ρ) ρ := by
-        have hsq : HasDerivAt (fun t : ℝ => t ^ 2) (2 * ρ) ρ :=
-          ((hasDerivAt_id ρ).pow 2).congr_deriv (by simp [mul_comm])
-        exact ((hasDerivAt_const ρ ((R / 2) ^ 2)).add hsq).congr_deriv (by ring)
+      have hsq : HasDerivAt (fun t : ℝ => t ^ 2) (2 * ρ) ρ :=
+        ((hasDerivAt_id ρ).pow 2).congr_deriv (by simp [mul_comm])
+      have ha : HasDerivAt (fun t : ℝ => (R / 2) ^ 2 + t ^ 2) (2 * ρ) ρ :=
+        ((hasDerivAt_const ρ ((R / 2) ^ 2)).add hsq).congr_deriv (by ring)
       exact (ha.sqrt hrad_pos.ne').congr_deriv (by
-        change 2 * ρ / (2 * rep) = ρ / rep
-        field_simp [hrep_pos.ne'])
+        change 2 * ρ / (2 * rep) = ρ / rep; field_simp [hrep_pos.ne'])
     have h3 : HasDerivAt (fun t => 2 * Z * ν * unitPairPotential ℓ √((R / 2) ^ 2 + t ^ 2))
-        (2 * Z * ν * (-(releaseFactor (channelBeta ℓ rep) / rep ^ 2) * (ρ / rep))) ρ := by
-      have hc : HasDerivAt (unitPairPotential ℓ ∘ fun t => √((R / 2) ^ 2 + t ^ 2))
-          (-(releaseFactor (channelBeta ℓ rep) / rep ^ 2) * (ρ / rep)) ρ :=
-        (hV1_deriv rep hrep_pos).comp ρ hrep_ρ
-      exact hc.const_mul (2 * Z * ν)
+        (2 * Z * ν * (-(releaseFactor (channelBeta ℓ rep) / rep ^ 2) * (ρ / rep))) ρ :=
+      ((hasDerivAt_unitPairPotential hℓ hrep_pos).comp ρ hrep_ρ).const_mul (2 * Z * ν)
     refine ((h1.add h2).sub h3).congr_deriv ?_
     unfold midplaneCylForce
     change 0 + (ν / 2) ^ 2 * (-(releaseFactor (channelBeta ℓ (2 * ρ)) / (2 * ρ) ^ 2) * 2) -
         2 * Z * ν * (-(releaseFactor (channelBeta ℓ rep) / rep ^ 2) * (ρ / rep)) =
       -2 * ((ν / 2) ^ 2 * (releaseFactor (channelBeta ℓ (2 * ρ)) / (2 * ρ) ^ 2) -
         Z * ν * (ρ * releaseFactor (channelBeta ℓ rep) / rep ^ 3))
-    field_simp [hρ.ne', hrep_pos.ne']
-    ring
+    field_simp [hρ.ne', hrep_pos.ne']; ring
 
-/-- Unified midplane equilibrium reduction via `g(r) = κ(β(r)) / r³`:
+/-- Unified midplane equilibrium reduction via `g(r) = κ(β(r)) / r³` and scale factor `λ = 2 Z / ν`:
 for any `Z ≠ 0, ν ≠ 0, R > 0, ρ > 0`,
 `F_z = 0 ∧ F_ρ = 0 ↔ g(r_ep) = (2 Z / ν) g(R) ∧ g(r_ee) = (2 Z / ν) g(r_ep)`.
 This simultaneously yields:
-- Covalent `H₂` (`Z = 1, ν = 2`): `g(R) = g(r_ee) = g(r_ep)`.
-- Charge-2 helium (`Z = 2, ν = 2`): `g(r_ep) = 2 g(R)` and `g(r_ee) = 4 g(R)`.
-- Metallic coordination (`Z = 1, ν = 2/z`): `g(r_ep) = z g(R)` and `g(r_ee) = z² g(R)`. -/
+- Covalent `H₂` (`Z = 1, ν = 2`, `λ = 1`): `g(R) = g(r_ee) = g(r_ep)`.
+- Charge-2 helium (`Z = 2, ν = 2`, `λ = 2`): `g(r_ep) = 2 g(R)` and `g(r_ee) = 4 g(R)`.
+- Metallic coordination (`Z = 1, ν = 2/z`, `λ = z`): `g(r_ep) = z g(R)` and `g(r_ee) = z² g(R)`. -/
 theorem midplane_equilibrium_iff_g {Z ν ℓ R ρ : ℝ}
     (hZ : Z ≠ 0) (hν : ν ≠ 0) (hR : 0 < R) (hρ : 0 < ρ) :
     let rep := √((R / 2) ^ 2 + ρ ^ 2)
@@ -477,24 +397,42 @@ theorem midplane_equilibrium_iff_g {Z ν ℓ R ρ : ℝ}
       ν ^ 2 * ρ / 2 * (releaseFactor (channelBeta ℓ (2 * ρ)) / (2 * ρ) ^ 3 -
         2 * Z / ν * (releaseFactor (channelBeta ℓ rep) / rep ^ 3))
     field_simp [hν, hρ.ne', hrep.ne']
-  have hc1 : Z * ν * R / 2 ≠ 0 := by
-    have : Z * ν * R ≠ 0 := mul_ne_zero (mul_ne_zero hZ hν) hR.ne'
-    exact div_ne_zero this (by norm_num)
-  have hc2 : ν ^ 2 * ρ / 2 ≠ 0 := by
-    have : ν ^ 2 * ρ ≠ 0 := mul_ne_zero (pow_ne_zero 2 hν) hρ.ne'
-    exact div_ne_zero this (by norm_num)
+  have hc1 : Z * ν * R / 2 ≠ 0 :=
+    div_ne_zero (mul_ne_zero (mul_ne_zero hZ hν) hR.ne') (by norm_num)
+  have hc2 : ν ^ 2 * ρ / 2 ≠ 0 :=
+    div_ne_zero (mul_ne_zero (pow_ne_zero 2 hν) hρ.ne') (by norm_num)
   rw [hFz_eq, hFρ_eq]
   constructor
   · rintro ⟨h1, h2⟩
-    have h1' : (2 * Z / ν) * cubicModulation ℓ R - cubicModulation ℓ rep = 0 :=
-      (mul_eq_zero.mp h1).resolve_left hc1
-    have h2' : cubicModulation ℓ (2 * ρ) - (2 * Z / ν) * cubicModulation ℓ rep = 0 :=
-      (mul_eq_zero.mp h2).resolve_left hc2
+    have h1' := (mul_eq_zero.mp h1).resolve_left hc1
+    have h2' := (mul_eq_zero.mp h2).resolve_left hc2
     exact ⟨by linarith, by linarith⟩
   · rintro ⟨h1, h2⟩
-    constructor
-    · rw [h1, sub_self, mul_zero]
-    · rw [h2, sub_self, mul_zero]
+    exact ⟨by rw [h1, sub_self, mul_zero], by rw [h2, sub_self, mul_zero]⟩
+
+/-- Unified no-square theorem for any midplane system with `2 Z / ν ≠ 1` (covering both charge-2
+helium `Z = 2, ν = 2` and fractional metallic coordination `Z = 1, ν = 2 / z` for `z > 1`):
+on a square (`R = 2 ρ`), equilibrium forces `g(R) = (2 Z / ν)² g(R)`, hence `κ(β(R)) = 0`. -/
+theorem midplane_no_square_of_scale_ne_one {Z ν ℓ R ρ : ℝ}
+    (hZ : 0 < Z) (hν : 0 < ν) (hne : 2 * Z / ν ≠ 1) (hR : 0 < R) (hsq : R = 2 * ρ)
+    (heq : midplaneAxialForce Z ν ℓ R ρ = 0 ∧ midplaneCylForce Z ν ℓ R ρ = 0) :
+    releaseFactor (channelBeta ℓ R) = 0 := by
+  have hρ : 0 < ρ := by linarith
+  obtain ⟨h1, h2⟩ := (midplane_equilibrium_iff_g hZ.ne' hν.ne' hR hρ).mp heq
+  rw [← hsq, h1] at h2
+  set lam : ℝ := 2 * Z / ν
+  have hlam_pos : 0 < lam := by positivity
+  have hlam2_ne : lam ^ 2 - 1 ≠ 0 := by
+    have hfac : lam ^ 2 - 1 = (lam - 1) * (lam + 1) := by ring
+    rw [hfac]
+    exact mul_ne_zero (sub_ne_zero.mpr hne) (by linarith)
+  have hg_zero : cubicModulation ℓ R = 0 := by
+    have hfac : (lam ^ 2 - 1) * cubicModulation ℓ R = 0 := by
+      have : lam * (lam * cubicModulation ℓ R) = lam ^ 2 * cubicModulation ℓ R := by ring
+      linarith
+    exact (mul_eq_zero.mp hfac).resolve_left hlam2_ne
+  unfold cubicModulation at hg_zero
+  exact (div_eq_zero_iff.mp hg_zero).resolve_right (pow_ne_zero 3 hR.ne')
 
 /-- Exhaustive geometric classification of covalent (`Z = 1, ν = 2`) midplane equilibria whenever
 `g` attains each value at most twice: from `r_ep² = (R² + r_ee²)/4` and `{R, r_ee, r_ep}` having
@@ -513,23 +451,14 @@ theorem covalent_three_branch_classification {R ree rep : ℝ}
   have hs3 : √3 ^ 2 = 3 := sq_sqrt (by norm_num)
   rcases htwo with h1 | h2 | h3
   · left
-    refine ⟨h1, ?_⟩
-    have hsq : R ^ 2 = (√2 * rep) ^ 2 := by
-      rw [mul_pow, hs2]; rw [← h1] at hgeom; linarith
-    have hp : 0 < √2 * rep := mul_pos sqrt_two_pos hrep
-    nlinarith
+    exact ⟨h1, eq_of_sq_eq_of_pos hR (mul_pos sqrt_two_pos hrep)
+      (by rw [mul_pow, hs2]; rw [← h1] at hgeom; linarith)⟩
   · right; left
-    refine ⟨h2, ?_⟩
-    have hsq : ree ^ 2 = (√3 * R) ^ 2 := by
-      rw [mul_pow, hs3]; rw [← h2] at hgeom; linarith
-    have hp : 0 < √3 * R := mul_pos (sqrt_pos.mpr (by norm_num)) hR
-    nlinarith
+    exact ⟨h2, eq_of_sq_eq_of_pos hree (mul_pos (sqrt_pos.mpr (by norm_num)) hR)
+      (by rw [mul_pow, hs3]; rw [← h2] at hgeom; linarith)⟩
   · right; right
-    refine ⟨h3, ?_⟩
-    have hsq : R ^ 2 = (√3 * ree) ^ 2 := by
-      rw [mul_pow, hs3]; rw [← h3] at hgeom; linarith
-    have hp : 0 < √3 * ree := mul_pos (sqrt_pos.mpr (by norm_num)) hree
-    nlinarith
+    exact ⟨h3, eq_of_sq_eq_of_pos hR (mul_pos (sqrt_pos.mpr (by norm_num)) hree)
+      (by rw [mul_pow, hs3]; rw [← h3] at hgeom; linarith)⟩
 
 /-- On the covalent square (`R = √2 a`), `g(√2 a) = g(a) ↔ κ(β(√2 a)) = 2√2 κ(β(a))`. -/
 theorem covalent_square_g_iff_kappa {ℓ a : ℝ} (ha : 0 < a) :
@@ -537,10 +466,7 @@ theorem covalent_square_g_iff_kappa {ℓ a : ℝ} (ha : 0 < a) :
       releaseFactor (channelBeta ℓ (√2 * a)) = 2 * √2 * releaseFactor (channelBeta ℓ a) := by
   unfold cubicModulation
   have h2a : (√2 * a) ^ 3 = 2 * √2 * a ^ 3 := by
-    have : (√2) ^ 3 = 2 * √2 := by
-      calc (√2) ^ 3 = (√2) ^ 2 * √2 := by ring
-        _ = 2 * √2 := by rw [sqrt_two_sq]
-    rw [mul_pow, this]
+    rw [mul_pow, show (√2 : ℝ) ^ 3 = √2 ^ 2 * √2 by ring, sqrt_two_sq]
   rw [h2a]
   have hne1 : 2 * √2 * a ^ 3 ≠ 0 := by positivity
   have hne2 : a ^ 3 ≠ 0 := pow_ne_zero 3 ha.ne'
@@ -548,8 +474,7 @@ theorem covalent_square_g_iff_kappa {ℓ a : ℝ} (ha : 0 < a) :
   constructor <;> intro h
   · have hmul : (releaseFactor (channelBeta ℓ (√2 * a)) -
         2 * √2 * releaseFactor (channelBeta ℓ a)) * a ^ 3 = 0 := by linarith
-    have := (mul_eq_zero.mp hmul).resolve_right hne2
-    linarith
+    linarith [(mul_eq_zero.mp hmul).resolve_right hne2]
   · rw [h]; ring
 
 /-! ### 3. Exact 2D and full 12D 3D spectral decomposition of the covalent square Hessian -/
@@ -578,19 +503,13 @@ theorem covalent_square_hessian_2d_exact {A_a A_R g : ℝ} :
   refine ⟨by ring, by ring, by ring, fun hg h1 h2 => ?_⟩
   have hVRR : 0 < A_R - (A_a - g) / 2 := by linarith
   have hVρρ : 0 < 4 * A_R - 2 * (A_a - g) := by linarith
-  have hdet : 0 < 4 * (A_R - A_a) * (A_R + g) := by
-    have : 0 < A_R - A_a := by linarith
-    have : 0 < A_R + g := by linarith
-    positivity
   have hdet_eq : (A_R - (A_a - g) / 2) * (4 * A_R - 2 * (A_a - g)) - (-(A_a + g)) ^ 2 =
       4 * (A_R - A_a) * (A_R + g) := by ring
   have hkdiag : (A_R - (A_a - g) / 2) - (-(A_a + g)) ^ 2 / (4 * A_R - 2 * (A_a - g)) =
       (A_R - A_a) * (A_R + g) / (A_R - (A_a - g) / 2) := by
-    have h4 : 4 * A_R - 2 * (A_a - g) = 4 * (A_R - (A_a - g) / 2) := by ring
-    rw [h4]
-    field_simp [hVRR.ne']
-    ring
-  refine ⟨hVRR, hVρρ, by linarith, hkdiag, ?_⟩
+    rw [show 4 * A_R - 2 * (A_a - g) = 4 * (A_R - (A_a - g) / 2) by ring]
+    field_simp [hVRR.ne']; ring
+  refine ⟨hVRR, hVρρ, by nlinarith, hkdiag, ?_⟩
   rw [hkdiag]
   exact div_pos (by nlinarith) hVRR
 
@@ -667,16 +586,12 @@ theorem covalent_square_3d_hessian_spectral (A_a A_R g : ℝ) (dp1 dp2 de1 de2 :
       0 < 4 * g ∧ 0 < 2 * (g - A_a) ∧ 0 < -2 * (A_a + g) ∧
       0 < 2 * (A_R - A_a) ∧ 0 < 2 * (A_R + g)) := by
   have hs2 : (1 / √2 : ℝ) ^ 2 = 1 / 2 := by rw [div_pow, one_pow, sqrt_two_sq]
-  have hs2' : √2 ^ 2 = 2 := sqrt_two_sq
   refine ⟨?_, ?_, fun hg h1 h2 => ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩⟩
   · field_simp [sqrt_two_ne_zero]
-    nlinarith [hs2']
+    nlinarith [sqrt_two_sq]
   · unfold squareHessianQuad12 pairQuad
     simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
-    have hsq_inv : (1 / √2 : ℝ) * (1 / √2) = 1 / 2 := by
-      rw [← pow_two]; exact hs2
-    -- Eliminate `1 / √2` squares purely by `ring` after substituting `(1/√2)^2 = 1/2`
     linear_combination
       (2 * (A_a + g) * ((dp1 0 - de1 0) * (dp1 2 - de1 2) - (dp1 0 - de2 0) * (dp1 2 - de2 2)
         - (dp2 0 - de1 0) * (dp2 2 - de1 2) + (dp2 0 - de2 0) * (dp2 2 - de2 2))
@@ -708,12 +623,8 @@ theorem covalent_square_fixed_proton_hessian (A_a A_R g : ℝ) (de1 de2 : Fin 3 
       (-(A_a + g)) * etilt ^ 2 +
       (2 * A_R - A_a + g) * erad ^ 2) := by
   have hspec := covalent_square_3d_hessian_spectral A_a A_R g 0 0 de1 de2
-  have hs2' : √2 ^ 2 = 2 := sqrt_two_sq
   constructor
-  · simp only [div_pow, hs2']
-    ring
-  · rw [hspec.2.1]
-    simp only [Pi.zero_apply, div_pow, hs2']
-    ring
+  · simp only [div_pow, sqrt_two_sq]; ring
+  · rw [hspec.2.1]; simp only [Pi.zero_apply, div_pow, sqrt_two_sq]; ring
 
 end DoubleSpacetimeTheory

@@ -1,44 +1,98 @@
 import DoubleSpacetimeTheory.Gravity.Channels
-import DoubleSpacetimeTheory.Discrete.Lattice
 import DoubleSpacetimeTheory.Quantum.Entanglement
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
 # Electron-shell force channel, grooves, curvature balance, shell counts, and Pauli exclusion
 
-This module formalizes the results of Sections 2, 3, 4, and 6 of
-`papers/dst-electron-shell.tex`:
+This module formalizes the single-center force, barrier-groove, Bohm curvature-balance,
+angular-seat, and dual-spinor Pauli exclusion results of `papers/dst-electron-shell.tex`
+and `papers/japanese/dst-electron-shell-ja.tex`:
 
-1. **Weak-field series algebra** (Section 2): exact rational coefficients for
+1. **Weak-field series algebra**: exact rational coefficients for
    `Ω_E(U) = 1 - U + (1/2) U² - (3/10) U³ + (57/280) U⁴`,
    `V_E / (k q₁ q₂ / r) = 1 - 2 U + (14/5) U² - (113/35) U³`,
    `κ(U) = 1 - 4 U + (42/5) U² - (452/35) U³`, and
    `S(r) = 4 ℓ / r⁴ - (84/5) ℓ² / r⁵`.
-2. **Asymptotic geometric layer contraction** (Section 2):
+2. **Asymptotic geometric layer contraction**:
    `r_{E, n+1}^null / r_{E, n}^null → exp(-√2 π)` as `n → ∞`.
-3. **Mass + charge channel non-cancellation and CODATA coupling bounds** (Sections 2 & 6):
+3. **Mass + charge channel non-cancellation and CODATA coupling bounds**:
    same-sign forces cannot cancel; bare and modulated `G m_e m_p / (k e²)` and `G m_e² / (k e²)`
    bounds; Bohr cap `ℓ_E < U_0^null a₀`.
-4. **Quartic spherical groove at every time-reversal barrier** (Section 3):
+4. **Quartic spherical groove at every time-reversal barrier**:
    exact quartic leading-order behavior
    `(V_E(r) - V_E(r_n^null)) / (r - r_n^null)⁴ → (k e² / (4 ℓ_E)) (β'(r_n^null))⁴`.
-5. **Global radial stability and uniqueness of the Bohm curvature balance** (Section 3):
+5. **Global radial stability and uniqueness of the Bohm curvature balance**:
    no outer-well root for `a ≤ a₀`; unique strictly restoring outer-well root for every `a > a₀`.
-6. **Angular modes, principal shell capacities, and two-electron angular stability** (Section 4):
+6. **Angular modes, principal shell capacities, and two-electron angular stability**:
    `2 n² = 2, 8, 18, 32`, `l(l+1) = 0, 2, 6, 12`, and antipodal minimum vs maximum on a sphere.
-7. **Pauli exclusion from dual-spinor orthogonality on `ℂ²`** (Section 6):
+7. **Pauli exclusion from dual-spinor orthogonality on `ℂ²`**:
    spin-reversed partner `u_⊥ = (-u₁*, u₀*)` is orthogonal to `u`, reverses the Bloch vector,
    no third mutually orthogonal nonzero spinor exists in `ℂ²`, and a repeated ray `u ⊗ u` is
    symmetric and never a scalar multiple of the antisymmetric singlet `u ⊗ u_⊥ - u_⊥ ⊗ u`.
 -/
 
-set_option linter.unusedSimpArgs false
-
 open Real Filter Topology Matrix
 
 namespace DoubleSpacetimeTheory
 
-/-! ### 1. Exact weak-field series algebra (Section 2) -/
+/-! ### Shared channel helpers -/
+
+/-- Two positive reals with equal squares are equal. -/
+lemma eq_of_sq_eq_of_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (h : a ^ 2 = b ^ 2) : a = b := by
+  nlinarith
+
+/-- Continuity of the radial modulation `r ↦ κ(β(r))` at every positive radius `r > 0`. -/
+lemma channelKappa_continuousAt {ℓ r : ℝ} (hℓ : 0 < ℓ) (hr : 0 < r) :
+    ContinuousAt (fun t => releaseFactor (channelBeta ℓ t)) r :=
+  ((hasDerivAt_releaseFactor (channelBeta_pos_of_pos hℓ hr)).comp r
+    (hasDerivAt_channelBeta hℓ hr)).continuousAt
+
+/-- Strict monotonicity of `r ↦ κ(β(r))` across the closed outer positive-time well
+`[r_0^null, ∞)`. -/
+lemma channelKappa_strictMonoOn {ℓ : ℝ} (hℓ : 0 < ℓ) :
+    StrictMonoOn (fun r => releaseFactor (channelBeta ℓ r))
+      (Set.Ici (channelNullRadius ℓ 0)) := by
+  have hr0_pos : 0 < channelNullRadius ℓ 0 := channelNullRadius_pos hℓ 0
+  have hcont : ContinuousOn (fun r => releaseFactor (channelBeta ℓ r))
+      (Set.Ici (channelNullRadius ℓ 0)) := fun r hr =>
+    (channelKappa_continuousAt hℓ (lt_of_lt_of_le hr0_pos hr)).continuousWithinAt
+  refine strictMonoOn_of_deriv_pos (convex_Ici _) hcont ?_
+  intro r hr
+  rw [interior_Ici] at hr
+  have ⟨hd, hpos⟩ := deriv_channelKappa_pos_outer hℓ hr
+  rwa [hd.deriv]
+
+/-- Any radius inside the first negative-time reversed layer `(r_0^eq, r_0^null)` has field angle
+strictly in `(π/2, π)`. -/
+lemma channelBeta_in_firstReversed {ℓ r : ℝ} (hℓ : 0 < ℓ)
+    (hlo : channelEqRadius ℓ 0 < r) (hhi : r < channelNullRadius ℓ 0) :
+    π / 2 < channelBeta ℓ r ∧ channelBeta ℓ r < π := by
+  have hU_null : 0 < fieldPotential (π / 2) := fieldPotential_pos (by positivity)
+  have hU_eq : 0 < fieldPotential π := fieldPotential_pos (by positivity)
+  have hreq_pos : 0 < channelEqRadius ℓ 0 := by
+    rw [channelEqRadius_zero]; exact div_pos hℓ hU_eq
+  have hr_pos : 0 < r := lt_trans hreq_pos hlo
+  have hU_gt : fieldPotential (π / 2) < ℓ / r := by
+    rw [channelNullRadius_zero] at hhi
+    rw [lt_div_iff₀ hr_pos]
+    have := (lt_div_iff₀ hU_null).mp hhi
+    linarith
+  have hU_lt : ℓ / r < fieldPotential π := by
+    rw [channelEqRadius_zero] at hlo
+    rw [div_lt_iff₀ hr_pos]
+    have := (div_lt_iff₀ hU_eq).mp hlo
+    linarith
+  constructor
+  · unfold channelBeta
+    have hst := fieldAngle_strictMono (Set.mem_Ici.mpr hU_null.le)
+      (Set.mem_Ici.mpr (div_pos hℓ hr_pos).le) hU_gt
+    rwa [fieldAngle_fieldPotential (by positivity : (0 : ℝ) ≤ π / 2)] at hst
+  · unfold channelBeta
+    have hst := fieldAngle_strictMono (Set.mem_Ici.mpr (div_pos hℓ hr_pos).le)
+      (Set.mem_Ici.mpr hU_eq.le) hU_lt
+    rwa [fieldAngle_fieldPotential (by positivity : (0 : ℝ) ≤ π)] at hst
+
+/-! ### 1. Exact weak-field series algebra -/
 
 /-- Truncated degree-4 rational power series multiplication (mod `U⁵`). -/
 def psMul4 (a b : Fin 5 → ℚ) : Fin 5 → ℚ
@@ -85,96 +139,71 @@ theorem weak_field_series_exact :
     (-(1 : ℚ) * (-4) = 4 ∧ -(2 : ℚ) * (42 / 5) = -(84 / 5)) := by
   dsimp only
   simp only [psMul4, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
-    Matrix.head_cons, Matrix.tail_cons, Fin.isValue, Fin.reduceEq, ite_true, ite_false]
+    Fin.isValue, Fin.reduceEq, ite_true, ite_false]
   norm_num
 
-/-! ### 2. Geometric layer contraction ratio `exp(-√2 π)` (Section 2) -/
+/-! ### 2. Geometric layer contraction ratio `exp(-√2 π)` -/
+
+private lemma sinh_eq_exp_mul_one_sub (x : ℝ) :
+    Real.sinh x = (Real.exp x / 2) * (1 - Real.exp (-2 * x)) := by
+  rw [Real.sinh_eq]
+  have h : Real.exp x * Real.exp (-2 * x) = Real.exp (-x) := by
+    rw [← Real.exp_add]; congr 1; ring
+  linarith
 
 /-- Exact asymptotic ratio of successive time-reversal barriers:
 `r_{E, n+1}^null / r_{E, n}^null = sinh²((n + 1/2)π/√2) / sinh²((n + 3/2)π/√2) → exp(-√2 π)`. -/
 theorem layer_contraction_limit {ℓ : ℝ} (hℓ : 0 < ℓ) :
     Tendsto (fun n : ℕ => channelNullRadius ℓ (n + 1) / channelNullRadius ℓ n)
       atTop (nhds (Real.exp (-(√2 * π)))) := by
+  let x : ℕ → ℝ := fun n => (((n : ℝ) + 1 / 2) * π) / √2
+  set δ : ℝ := π / √2
+  have hδ_pos : 0 < δ := div_pos pi_pos sqrt_two_pos
+  have hstep : ∀ n : ℕ, x (n + 1) = x n + δ := fun n => by
+    dsimp [x, δ]; push_cast; ring
+  have hx_pos : ∀ n : ℕ, 0 < x n := fun n => div_pos (by positivity) sqrt_two_pos
   have hrew : ∀ n : ℕ,
       channelNullRadius ℓ (n + 1) / channelNullRadius ℓ n =
-        (sinh ((((n : ℝ) + 1 / 2) * π) / √2) /
-          sinh (((((n + 1 : ℕ) : ℝ) + 1 / 2) * π) / √2)) ^ 2 := by
+        (sinh (x n) / sinh (x (n + 1))) ^ 2 := by
     intro n
     unfold channelNullRadius fieldPotential
-    have h1 : 0 < sinh ((((n : ℝ) + 1 / 2) * π) / √2) :=
-      sinh_pos_iff.mpr (div_pos (by positivity) sqrt_two_pos)
-    have h2 : 0 < sinh (((((n + 1 : ℕ) : ℝ) + 1 / 2) * π) / √2) :=
-      sinh_pos_iff.mpr (div_pos (by positivity) sqrt_two_pos)
+    have h1 : 0 < sinh (x n) := sinh_pos_iff.mpr (hx_pos n)
+    have h2 : 0 < sinh (x (n + 1)) := sinh_pos_iff.mpr (hx_pos (n + 1))
+    dsimp [x] at h1 h2 ⊢
     field_simp [hℓ.ne', h1.ne', h2.ne']
   simp_rw [hrew]
-  set δ : ℝ := π / √2
-  have h2δ : 2 * δ = √2 * π := by
-    dsimp [δ]
-    field_simp [sqrt_two_ne_zero]
-    rw [sqrt_two_sq]
   have htarget : (Real.exp (-δ)) ^ 2 = Real.exp (-(√2 * π)) := by
     rw [← Real.exp_nat_mul]
     congr 1
-    push_cast
-    linarith [h2δ]
+    dsimp [δ]
+    field_simp [sqrt_two_ne_zero]
+    nlinarith [sqrt_two_sq]
   rw [← htarget]
   refine Filter.Tendsto.pow ?_ 2
-  have hstep : ∀ n : ℕ,
-      (((((n + 1 : ℕ) : ℝ) + 1 / 2) * π) / √2) =
-        ((((n : ℝ) + 1 / 2) * π) / √2) + δ := by
-    intro n; push_cast; dsimp [δ]; ring
   have hratio : ∀ n : ℕ,
-      sinh ((((n : ℝ) + 1 / 2) * π) / √2) /
-        sinh (((((n + 1 : ℕ) : ℝ) + 1 / 2) * π) / √2) =
-      Real.exp (-δ) *
-        ((1 - Real.exp (-2 * ((((n : ℝ) + 1 / 2) * π) / √2))) /
-         (1 - Real.exp (-2 * (((((n + 1 : ℕ) : ℝ) + 1 / 2) * π) / √2)))) := by
+      sinh (x n) / sinh (x (n + 1)) =
+        Real.exp (-δ) * ((1 - Real.exp (-2 * x n)) / (1 - Real.exp (-2 * x (n + 1)))) := by
     intro n
-    set x : ℝ := (((n : ℝ) + 1 / 2) * π) / √2
-    rw [hstep n]
-    have hx : 0 < x := div_pos (by positivity) sqrt_two_pos
-    have hδ : 0 < δ := div_pos pi_pos sqrt_two_pos
-    have h1 : Real.sinh x = (Real.exp x / 2) * (1 - Real.exp (-2 * x)) := by
-      rw [Real.sinh_eq]
-      have : Real.exp x * Real.exp (-2 * x) = Real.exp (-x) := by
-        rw [← Real.exp_add]; congr 1; ring
-      linarith
-    have h2 : Real.sinh (x + δ) = (Real.exp (x + δ) / 2) * (1 - Real.exp (-2 * (x + δ))) := by
-      rw [Real.sinh_eq]
-      have : Real.exp (x + δ) * Real.exp (-2 * (x + δ)) = Real.exp (-(x + δ)) := by
-        rw [← Real.exp_add]; congr 1; ring
-      linarith
-    have hden_pos : 0 < 1 - Real.exp (-2 * (x + δ)) := by
-      have : Real.exp (-2 * (x + δ)) < Real.exp 0 := Real.exp_lt_exp.mpr (by linarith)
+    rw [sinh_eq_exp_mul_one_sub (x n), sinh_eq_exp_mul_one_sub (x (n + 1)), hstep n,
+      Real.exp_add, Real.exp_neg]
+    have hden_pos : 0 < 1 - Real.exp (-2 * (x n + δ)) := by
+      have : Real.exp (-2 * (x n + δ)) < Real.exp 0 :=
+        Real.exp_lt_exp.mpr (by linarith [hx_pos n])
       simpa using this
-    rw [h1, h2, Real.exp_add, Real.exp_neg]
-    have hexp_x : Real.exp x ≠ 0 := (Real.exp_pos x).ne'
-    have hexp_δ : Real.exp δ ≠ 0 := (Real.exp_pos δ).ne'
-    have hmul : (Real.exp x / 2 * (1 - Real.exp (-2 * x))) /
-        (Real.exp x * Real.exp δ / 2 * (1 - Real.exp (-2 * (x + δ)))) =
-        (Real.exp δ)⁻¹ * ((1 - Real.exp (-2 * x)) / (1 - Real.exp (-2 * (x + δ)))) := by
-      field_simp [hexp_x, hexp_δ, hden_pos.ne']
-    exact hmul
+    field_simp [(Real.exp_pos (x n)).ne', (Real.exp_pos δ).ne', hden_pos.ne']
   simp_rw [hratio]
-  have hlin : Tendsto (fun n : ℕ => -2 * ((((n : ℝ) + 1 / 2) * π) / √2)) atTop atBot := by
-    have h1 : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-    have h2 : Tendsto (fun n : ℕ => (n : ℝ) + 1 / 2) atTop atTop :=
-      h1.atTop_add tendsto_const_nhds
-    have h3 : Tendsto (fun n : ℕ => ((n : ℝ) + 1 / 2) * (π / √2)) atTop atTop :=
-      h2.atTop_mul_const (div_pos pi_pos sqrt_two_pos)
-    have h4 : Tendsto (fun n : ℕ => -(2 * (((n : ℝ) + 1 / 2) * (π / √2)))) atTop atBot :=
-      tendsto_neg_atTop_atBot.comp (h3.const_mul_atTop (by norm_num : (0 : ℝ) < 2))
-    refine h4.congr fun n => by ring
-  have hexp1 : Tendsto (fun n : ℕ => 1 - Real.exp (-2 * ((((n : ℝ) + 1 / 2) * π) / √2)))
-      atTop (nhds 1) := by
+  have hlin : Tendsto (fun n : ℕ => -2 * x n) atTop atBot := by
+    have h1 : Tendsto (fun n : ℕ => ((n : ℝ) + 1 / 2) * δ) atTop atTop :=
+      (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds).atTop_mul_const hδ_pos
+    exact (tendsto_neg_atTop_atBot.comp (h1.const_mul_atTop (by norm_num : (0 : ℝ) < 2))).congr
+      fun n => by dsimp [x, δ]; ring
+  have hexp1 : Tendsto (fun n : ℕ => 1 - Real.exp (-2 * x n)) atTop (nhds 1) := by
     simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub (Real.tendsto_exp_atBot.comp hlin)
-  have hexp2 : Tendsto
-      (fun n : ℕ => 1 - Real.exp (-2 * (((((n + 1 : ℕ) : ℝ) + 1 / 2) * π) / √2)))
-      atTop (nhds 1) :=
-    (hexp1.comp (tendsto_add_atTop_nat 1)).congr fun _ => rfl
+  have hexp2 : Tendsto (fun n : ℕ => 1 - Real.exp (-2 * x (n + 1))) atTop (nhds 1) :=
+    hexp1.comp (tendsto_add_atTop_nat 1)
   simpa using (tendsto_const_nhds (x := Real.exp (-δ))).mul (hexp1.div hexp2 one_ne_zero)
 
-/-! ### 3. Mass + charge non-cancellation and CODATA coupling bounds (Sections 2 & 6) -/
+/-! ### 3. Mass + charge non-cancellation and CODATA coupling bounds -/
 
 /-- Wherever the mass and charge channels share the same sign (`κ_G > 0` and `κ_E > 0`,
 or both `< 0`), the gravitational and electrostatic forces on an electron--proton pair point
@@ -185,12 +214,10 @@ theorem electron_proton_same_sign_no_cancel {κG κE G me mp ke2 r : ℝ}
     (κG < 0 → κE < 0 → 0 < -(κG * (G * me * mp / r ^ 2)) - κE * (ke2 / r ^ 2)) := by
   have h1 : 0 < G * me * mp / r ^ 2 := by positivity
   have h2 : 0 < ke2 / r ^ 2 := by positivity
-  constructor
-  · intro hκG hκE; nlinarith
-  · intro hκG hκE; nlinarith
+  exact ⟨fun _ _ => by nlinarith, fun _ _ => by nlinarith⟩
 
 /-- CODATA 2018 bare and modulated mass-to-charge coupling ratio bounds for both `e⁻ p⁺`
-(Section 2) and `e⁻ e⁻` (Section 6), together with the Bohr attraction cap `ℓ_E < U_0^null a₀`. -/
+and `e⁻ e⁻`, together with the Bohr attraction cap `ℓ_E < U_0^null a₀`. -/
 theorem codata_coupling_and_bohr_cap :
     let G : ℝ := 6.67430e-11
     let me : ℝ := 9.1093837015e-31
@@ -227,9 +254,9 @@ theorem codata_coupling_and_bohr_cap :
     · rw [← mul_div_assoc, lt_div_iff₀ hEpos]; nlinarith
     · rw [← mul_div_assoc, div_lt_iff₀ hEpos]; nlinarith
   · intro U0 h1 h2
-    refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
+    exact ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
-/-! ### 4. Quartic spherical groove at every time-reversal barrier (Section 3) -/
+/-! ### 4. Quartic spherical groove at every time-reversal barrier -/
 
 /-- Exact quartic groove limit at any time-reversal barrier `r_n^null`:
 as `r → r_n^null` (`r ≠ r_n^null`),
@@ -249,40 +276,29 @@ theorem quartic_barrier_groove_limit (k_e2 : ℝ) {ℓ : ℝ} (hℓ : 0 < ℓ) (
   have hcos0 : cos (channelBeta ℓ r0) = 0 := by
     rw [hβ0, show ((n : ℝ) + 1 / 2) * π = (n : ℝ) * π + π / 2 by ring,
       cos_add_pi_div_two, sin_nat_mul_pi, neg_zero]
-  have hderiv_β : HasDerivAt (channelBeta ℓ) β' r0 := hasDerivAt_channelBeta hℓ hr0_pos
   have hderiv_cos : HasDerivAt (fun r => cos (channelBeta ℓ r))
       (-sin (channelBeta ℓ r0) * β') r0 := by
     change HasDerivAt (cos ∘ channelBeta ℓ) _ r0
-    exact (hasDerivAt_cos (channelBeta ℓ r0)).comp r0 hderiv_β
+    exact (hasDerivAt_cos (channelBeta ℓ r0)).comp r0 (hasDerivAt_channelBeta hℓ hr0_pos)
   have hslope : Tendsto
       (fun r => (cos (channelBeta ℓ r) - cos (channelBeta ℓ r0)) / (r - r0))
       (nhdsWithin r0 {r0}ᶜ) (nhds (-sin (channelBeta ℓ r0) * β')) := by
-    have h := hderiv_cos.tendsto_slope
-    refine h.congr' ?_
+    refine hderiv_cos.tendsto_slope.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with r _
     simp [slope_def_field]
-  have hpow4 : Tendsto
-      (fun r => ((cos (channelBeta ℓ r) - cos (channelBeta ℓ r0)) / (r - r0)) ^ 4)
-      (nhdsWithin r0 {r0}ᶜ) (nhds ((-sin (channelBeta ℓ r0) * β') ^ 4)) :=
-    hslope.pow 4
   have hsin_sq : sin (channelBeta ℓ r0) ^ 2 = 1 := by
     have := sin_sq_add_cos_sq (channelBeta ℓ r0)
-    rw [hcos0] at this
-    linarith
-  have hpow_val : (-sin (channelBeta ℓ r0) * β') ^ 4 = β' ^ 4 := by
-    calc (-sin (channelBeta ℓ r0) * β') ^ 4
-        = (sin (channelBeta ℓ r0) ^ 2) ^ 2 * β' ^ 4 := by ring
-      _ = 1 ^ 2 * β' ^ 4 := by rw [hsin_sq]
-      _ = β' ^ 4 := by ring
-  rw [hpow_val] at hpow4
-  have hscaled := hpow4.const_mul (k_e2 / (4 * ℓ))
-  refine hscaled.congr' ?_
+    rw [hcos0] at this; linarith
+  have hpow4 := hslope.pow 4
+  rw [show (-sin (channelBeta ℓ r0) * β') ^ 4 = (sin (channelBeta ℓ r0) ^ 2) ^ 2 * β' ^ 4 by ring,
+    hsin_sq, one_pow, one_mul] at hpow4
+  refine (hpow4.const_mul (k_e2 / (4 * ℓ))).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with r _
   unfold channelPotential
   rw [hcos0, sub_zero, zero_pow (by norm_num : 4 ≠ 0), div_pow]
   ring
 
-/-! ### 5. Global uniqueness and stability of the Bohm curvature balance (Section 3) -/
+/-! ### 5. Global uniqueness and stability of the Bohm curvature balance -/
 
 /-- Exact Bohm curvature-balance classification on the outer positive-time well `(r_0^null, ∞)`:
 1. For `0 < a ≤ a₀`, `F_net(r) = (k_e2 / r²)(a₀/a - κ(β(r))) > 0` everywhere on `(r_0^null, ∞)`
@@ -302,21 +318,7 @@ theorem bohr_curvature_balance_classification {k_e2 ℓ a₀ : ℝ}
         (∀ r, r_star < r →
           (k_e2 / r ^ 2) * (a₀ / a - releaseFactor (channelBeta ℓ r)) < 0)) := by
   have hr0_pos : 0 < channelNullRadius ℓ 0 := channelNullRadius_pos hℓ 0
-  have hκ_strictMono : StrictMonoOn (fun r => releaseFactor (channelBeta ℓ r))
-      (Set.Ici (channelNullRadius ℓ 0)) := by
-    have hcont : ContinuousOn (fun r => releaseFactor (channelBeta ℓ r))
-        (Set.Ici (channelNullRadius ℓ 0)) := by
-      intro r hr
-      have hr_pos : 0 < r := lt_of_lt_of_le hr0_pos hr
-      have hβ_pos : 0 < channelBeta ℓ r := channelBeta_pos_of_pos hℓ hr_pos
-      exact ((hasDerivAt_releaseFactor hβ_pos).comp r
-        (hasDerivAt_channelBeta hℓ hr_pos)).continuousAt.continuousWithinAt
-    refine strictMonoOn_of_deriv_pos (convex_Ici _) hcont ?_
-    intro r hr
-    rw [interior_Ici] at hr
-    have ⟨hd, hpos⟩ := deriv_channelKappa_pos_outer hℓ hr
-    rw [hd.deriv]
-    exact hpos
+  have hκ_strictMono := channelKappa_strictMonoOn hℓ
   constructor
   · intro a ha ha_le r hr
     have hr_pos : 0 < r := lt_trans hr0_pos hr
@@ -334,12 +336,8 @@ theorem bohr_curvature_balance_classification {k_e2 ℓ a₀ : ℝ}
     have hκ_r0 : releaseFactor (channelBeta ℓ (channelNullRadius ℓ 0)) = 0 := by
       rw [channelBeta_at_firstNull hℓ, releaseFactor_pi_div_two]
     have hcont : ContinuousOn (fun r => releaseFactor (channelBeta ℓ r))
-        (Set.Icc (channelNullRadius ℓ 0) R) := by
-      intro r hr
-      have hr_pos : 0 < r := lt_of_lt_of_le hr0_pos hr.1
-      have hβ_pos : 0 < channelBeta ℓ r := channelBeta_pos_of_pos hℓ hr_pos
-      exact ((hasDerivAt_releaseFactor hβ_pos).comp r
-        (hasDerivAt_channelBeta hℓ hr_pos)).continuousAt.continuousWithinAt
+        (Set.Icc (channelNullRadius ℓ 0) R) := fun r hr =>
+      (channelKappa_continuousAt hℓ (lt_of_lt_of_le hr0_pos hr.1)).continuousWithinAt
     have hmem : a₀ / a ∈ Set.Ioo
         (releaseFactor (channelBeta ℓ (channelNullRadius ℓ 0)))
         (releaseFactor (channelBeta ℓ R)) := ⟨by linarith, hκ_R⟩
@@ -348,36 +346,30 @@ theorem bohr_curvature_balance_classification {k_e2 ℓ a₀ : ℝ}
     refine ⟨r_star, ⟨hr_star_mem.1, ?_, ?_, ?_⟩, ?_⟩
     · rw [hr_star_eq, sub_self, mul_zero]
     · intro r hr1 hr2
-      have hr_pos : 0 < r := lt_trans hr0_pos hr1
       have hlt : releaseFactor (channelBeta ℓ r) < releaseFactor (channelBeta ℓ r_star) :=
         hκ_strictMono (Set.mem_Ici.mpr hr1.le) (Set.mem_Ici.mpr hr_star_mem.1.le) hr2
       rw [hr_star_eq] at hlt
-      exact mul_pos (div_pos hke2 (sq_pos_of_pos hr_pos)) (by linarith)
+      exact mul_pos (div_pos hke2 (sq_pos_of_pos (lt_trans hr0_pos hr1))) (by linarith)
     · intro r hr
-      have hr_pos : 0 < r := lt_trans (lt_trans hr0_pos hr_star_mem.1) hr
       have hlt : releaseFactor (channelBeta ℓ r_star) < releaseFactor (channelBeta ℓ r) :=
         hκ_strictMono (Set.mem_Ici.mpr hr_star_mem.1.le)
           (Set.mem_Ici.mpr (lt_trans hr_star_mem.1 hr).le) hr
       rw [hr_star_eq] at hlt
-      exact mul_neg_of_pos_of_neg (div_pos hke2 (sq_pos_of_pos hr_pos)) (by linarith)
+      exact mul_neg_of_pos_of_neg
+        (div_pos hke2 (sq_pos_of_pos (lt_trans (lt_trans hr0_pos hr_star_mem.1) hr))) (by linarith)
     · intro r' ⟨hr'_gt, hr'_zero, _, _⟩
-      have hr'_pos : 0 < r' := lt_trans hr0_pos hr'_gt
-      have hfac_ne : k_e2 / r' ^ 2 ≠ 0 := (div_pos hke2 (sq_pos_of_pos hr'_pos)).ne'
+      have hfac_ne : k_e2 / r' ^ 2 ≠ 0 :=
+        (div_pos hke2 (sq_pos_of_pos (lt_trans hr0_pos hr'_gt))).ne'
       have hκ_eq : releaseFactor (channelBeta ℓ r') = a₀ / a := by
-        rcases mul_eq_zero.mp hr'_zero with h | h
-        · exact absurd h hfac_ne
-        · linarith
-      rcases lt_trichotomy r' r_star with hlt | rfl | hgt
-      · have := hκ_strictMono (Set.mem_Ici.mpr hr'_gt.le) (Set.mem_Ici.mpr hr_star_mem.1.le) hlt
+        have := (mul_eq_zero.mp hr'_zero).resolve_left hfac_ne
         linarith
-      · rfl
-      · have := hκ_strictMono (Set.mem_Ici.mpr hr_star_mem.1.le) (Set.mem_Ici.mpr hr'_gt.le) hgt
-        linarith
+      exact hκ_strictMono.injOn (Set.mem_Ici.mpr hr'_gt.le) (Set.mem_Ici.mpr hr_star_mem.1.le)
+        (hκ_eq.trans hr_star_eq.symm)
 
-/-! ### 6. Angular modes, shell counts, and two-electron angular stability (Section 4) -/
+/-! ### 6. Angular modes, shell counts, and two-electron angular stability -/
 
-/-- The four principal shell counts `2, 8, 18, 32` and angular-momentum squared eigenvalues
-`l(l + 1) = 0, 2, 6, 12` on degrees `l = 0, 1, 2, 3`. -/
+/-- The four principal shell counts `2, 8, 18, 32`, angular-momentum squared eigenvalues
+`l(l + 1) = 0, 2, 6, 12`, and per-degree seat counts `2(2l + 1) = 2, 6, 10, 14` on `l = 0,1,2,3`. -/
 theorem shell_counts_and_angular_eigenvalues :
     (2 * 1 ^ 2 = 2 ∧ 2 * 2 ^ 2 = 8 ∧ 2 * 3 ^ 2 = 18 ∧ 2 * 4 ^ 2 = 32) ∧
     (0 * (0 + 1) = 0 ∧ 1 * (1 + 1) = 2 ∧ 2 * (2 + 1) = 6 ∧ 3 * (3 + 1) = 12) ∧
@@ -398,9 +390,8 @@ theorem two_electron_angular_stability {k_pair ℓ : ℝ} (hk : 0 < k_pair) (h�
   have hreq_pos : 0 < channelEqRadius ℓ 0 := by
     rw [channelEqRadius_zero]; exact div_pos hℓ (fieldPotential_pos (by positivity))
   constructor
-  · have hcont : ContinuousOn (channelPotential k_pair ℓ) (Set.Ioi (channelNullRadius ℓ 0)) := by
-      intro d hd
-      exact (hasDerivAt_channelPotential k_pair hℓ
+  · have hcont : ContinuousOn (channelPotential k_pair ℓ) (Set.Ioi (channelNullRadius ℓ 0)) :=
+      fun d hd => (hasDerivAt_channelPotential k_pair hℓ
         (lt_trans hr0_pos hd)).continuousAt.continuousWithinAt
     refine strictAntiOn_of_deriv_neg (convex_Ioi _) hcont ?_
     intro d hd
@@ -414,37 +405,19 @@ theorem two_electron_angular_stability {k_pair ℓ : ℝ} (hk : 0 < k_pair) (h�
       mul_pos hκ (div_pos hk (sq_pos_of_pos hd_pos))
     linarith
   · have hcont : ContinuousOn (channelPotential k_pair ℓ)
-        (Set.Ioo (channelEqRadius ℓ 0) (channelNullRadius ℓ 0)) := by
-      intro d hd
-      exact (hasDerivAt_channelPotential k_pair hℓ
+        (Set.Ioo (channelEqRadius ℓ 0) (channelNullRadius ℓ 0)) :=
+      fun d hd => (hasDerivAt_channelPotential k_pair hℓ
         (lt_trans hreq_pos hd.1)).continuousAt.continuousWithinAt
     refine strictMonoOn_of_deriv_pos (convex_Ioo _ _) hcont ?_
     intro d hd
     rw [interior_Ioo] at hd
     have hd_pos : 0 < d := lt_trans hreq_pos hd.1
     rw [(hasDerivAt_channelPotential k_pair hℓ hd_pos).deriv]
-    have hU_null : 0 < fieldPotential (π / 2) := fieldPotential_pos (by positivity)
-    have hU_eq : 0 < fieldPotential π := fieldPotential_pos (by positivity)
-    have hU_gt : fieldPotential (π / 2) < ℓ / d := by
-      have h1 := hd.2; rw [channelNullRadius_zero] at h1
-      rw [lt_div_iff₀ hd_pos]; have := (lt_div_iff₀ hU_null).mp h1; linarith
-    have hU_lt : ℓ / d < fieldPotential π := by
-      have h1 := hd.1; rw [channelEqRadius_zero] at h1
-      rw [div_lt_iff₀ hd_pos]; have := (div_lt_iff₀ hU_eq).mp h1; linarith
-    have hβ_gt : π / 2 < channelBeta ℓ d := by
-      unfold channelBeta
-      have hst := fieldAngle_strictMono (Set.mem_Ici.mpr hU_null.le)
-        (Set.mem_Ici.mpr (div_pos hℓ hd_pos).le) hU_gt
-      rwa [fieldAngle_fieldPotential (by positivity : (0 : ℝ) ≤ π / 2)] at hst
-    have hβ_lt : channelBeta ℓ d < π := by
-      unfold channelBeta
-      have hst := fieldAngle_strictMono (Set.mem_Ici.mpr (div_pos hℓ hd_pos).le)
-        (Set.mem_Ici.mpr hU_eq.le) hU_lt
-      rwa [fieldAngle_fieldPotential (by positivity : (0 : ℝ) ≤ π)] at hst
+    obtain ⟨hβ_gt, hβ_lt⟩ := channelBeta_in_firstReversed hℓ hd.1 hd.2
     have hF_neg := (channel_negative_time_reversal hd_pos hβ_gt hβ_lt).2.2 hk
     linarith
 
-/-! ### 7. Pauli exclusion from dual-spinor orthogonality on `ℂ²` (Section 6) -/
+/-! ### 7. Pauli exclusion from dual-spinor orthogonality on `ℂ²` -/
 
 /-- Spin-reversed partner `u_⊥ = (-u₁*, u₀*)` of a dual spinor `u = (u₀, u₁) ∈ ℂ²`. -/
 def spinReversed (u : DualSpinor) : DualSpinor :=
@@ -470,36 +443,32 @@ theorem pauli_dual_spinor_exclusion (u : DualSpinor) :
         fun i j => u i * spinReversed u j - spinReversed u i * u j
       repᵀ = rep ∧ singᵀ = -sing ∧ ∀ c : ℂ, rep ≠ c • sing) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · simp [spinorInner, spinReversed]
-    ring
-  · simp [spinorNormSq, spinReversed]
-    ring
+  · simp [spinorInner, spinReversed]; ring
+  · simp [spinorNormSq, spinReversed]; ring
   · ext k
     fin_cases k <;>
-      simp [lightConeFilter, spaceReverse, spinReversed, Complex.star_def, Complex.normSq_apply] <;>
+      simp [lightConeFilter, spaceReverse, spinReversed, Complex.normSq_apply] <;>
       ring
   · intro hu w hw1 hw2
-    have hnorm : spinorNormSq u ≠ 0 := by
-      intro h0
-      apply hu
-      ext i
-      have h00 : Complex.normSq (u 0) = 0 := by
-        have := Complex.normSq_nonneg (u 0); have := Complex.normSq_nonneg (u 1)
-        unfold spinorNormSq at h0; linarith
-      have h11 : Complex.normSq (u 1) = 0 := by
-        have := Complex.normSq_nonneg (u 0); have := Complex.normSq_nonneg (u 1)
-        unfold spinorNormSq at h0; linarith
-      fin_cases i
-      · exact Complex.normSq_eq_zero.mp h00
-      · exact Complex.normSq_eq_zero.mp h11
     have hdet_ne : star (u 0) * u 0 + star (u 1) * u 1 ≠ 0 := by
       intro h
-      apply hnorm
-      have hre := congrArg Complex.re h
-      simp [Complex.star_def, Complex.mul_re, spinorNormSq, Complex.normSq_apply] at hre ⊢
-      linarith
+      have hre : Complex.normSq (u 0) + Complex.normSq (u 1) = 0 := by
+        have := congrArg Complex.re h
+        simp only [Complex.add_re, Complex.mul_re, Complex.star_def, Complex.conj_re,
+          Complex.conj_im, Complex.zero_re] at this
+        simp only [Complex.normSq_apply]
+        linarith
+      have h0 : Complex.normSq (u 0) = 0 := by
+        linarith [Complex.normSq_nonneg (u 0), Complex.normSq_nonneg (u 1)]
+      have h1 : Complex.normSq (u 1) = 0 := by
+        linarith [Complex.normSq_nonneg (u 0), Complex.normSq_nonneg (u 1)]
+      apply hu
+      ext i
+      fin_cases i
+      · exact Complex.normSq_eq_zero.mp h0
+      · exact Complex.normSq_eq_zero.mp h1
     simp only [spinorInner, spinReversed, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, star_neg, star_star] at hw1 hw2
+      star_neg, star_star] at hw1 hw2
     have hw0 : (star (u 0) * u 0 + star (u 1) * u 1) * w 0 = 0 := by
       linear_combination u 0 * hw1 - star (u 1) * hw2
     have hw1' : (star (u 0) * u 0 + star (u 1) * u 1) * w 1 = 0 := by
@@ -517,16 +486,18 @@ theorem pauli_dual_spinor_exclusion (u : DualSpinor) :
         -(u i * spinReversed u j - spinReversed u i * u j)
       ring
     · intro c heq
-      have h00 : u 0 * u 0 = c * (u 0 * spinReversed u 0 - spinReversed u 0 * u 0) :=
-        congrFun (congrFun heq 0) 0
-      have h11 : u 1 * u 1 = c * (u 1 * spinReversed u 1 - spinReversed u 1 * u 1) :=
-        congrFun (congrFun heq 1) 1
-      have h00' : u 0 * u 0 = 0 := by linear_combination h00
-      have h11' : u 1 * u 1 = 0 := by linear_combination h11
+      have h00 : u 0 * u 0 = 0 := by
+        have h := congrFun (congrFun heq 0) 0
+        change u 0 * u 0 = c * (u 0 * spinReversed u 0 - spinReversed u 0 * u 0) at h
+        linear_combination h
+      have h11 : u 1 * u 1 = 0 := by
+        have h := congrFun (congrFun heq 1) 1
+        change u 1 * u 1 = c * (u 1 * spinReversed u 1 - spinReversed u 1 * u 1) at h
+        linear_combination h
       apply hu
       ext i
       fin_cases i
-      · exact mul_self_eq_zero.mp h00'
-      · exact mul_self_eq_zero.mp h11'
+      · exact mul_self_eq_zero.mp h00
+      · exact mul_self_eq_zero.mp h11
 
 end DoubleSpacetimeTheory
