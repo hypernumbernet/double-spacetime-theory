@@ -1,10 +1,11 @@
 import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
 # Neutral hydrogen: virial defect and the trial well
 
 This module specializes the signed electron-shell channel to one proton and one
-electron. On the whole outer positive-time well it records three facts used by
+electron. On the whole outer positive-time well it records five facts used by
 `papers/atoms/dst-hydrogen.tex`:
 
 1. **Strict energy ordering.** At every radius `r > r_{E,0}^null`,
@@ -19,6 +20,13 @@ electron. On the whole outer positive-time well it records three facts used by
    `W(r) = V_E(r) + κ(β_E(r_*)) k e² / r` decreases strictly up to `r_*`,
    increases strictly beyond it, and tends to `0` at infinity. The rise from
    the minimum to that asymptote equals `Δ(r_*)`.
+4. **Shallower than Coulomb.** On the same outer well,
+   `-k e² / r < V_E(r)`. The signed well binds less deeply than `-k e² / r`.
+5. **No single scale cancels the first-order line shift.** The fractional
+   correction `4 λ / (n (ℓ + 1/2))` cannot be absorbed by one length ratio `λ`
+   and one factor `ε` common to every level, once two levels have different
+   weights `n (2 ℓ + 1)`. The weights of `1s`, `2s`, and `2p` are `1`, `2`,
+   and `6`.
 -/
 
 open Real Filter Topology
@@ -353,4 +361,328 @@ theorem hydrogen_trial_minimum {k_e2 ℓ r_star : ℝ}
     simpa [hΔeq] using hsub
   exact ⟨hΔ, hleft, hright, hW, hrise⟩
 
+/-! ### The signed well is strictly shallower than Coulomb -/
+
+/-- A continuous function that vanishes at `0` and has positive derivative on `(0, y)`
+is positive at `y`. -/
+private lemma pos_of_strictMono_from_zero {g : ℝ → ℝ} {y : ℝ} (hy : 0 < y)
+    (hcont : ContinuousOn g (Set.Icc 0 y))
+    (hderiv : ∀ t, 0 < t → t < y → 0 < deriv g t) (h0 : g 0 = 0) : 0 < g y := by
+  have hmono : StrictMonoOn g (Set.Icc 0 y) :=
+    strictMonoOn_of_deriv_pos (convex_Icc 0 y) hcont fun t ht => by
+      rw [interior_Icc] at ht
+      exact hderiv t ht.1 ht.2
+  have hlt := hmono (Set.left_mem_Icc.mpr hy.le) (Set.right_mem_Icc.mpr hy.le) hy
+  simpa [h0] using hlt
+
+private lemma hasDerivAt_sinh_sub_id (t : ℝ) :
+    HasDerivAt (fun s => sinh s - s) (cosh t - 1) t := by
+  have h := (hasDerivAt_sinh t).sub (hasDerivAt_id t)
+  have hfun : (fun s => sinh s - s) = sinh - id := by
+    funext s
+    rfl
+  rw [hfun]
+  simpa using h
+
+private lemma hasDerivAt_sq_div_two (t : ℝ) :
+    HasDerivAt (fun s => s ^ 2 / 2) t t := by
+  have h := (hasDerivAt_pow 2 t).div_const 2
+  simpa using h.congr_deriv (by ring)
+
+private lemma hasDerivAt_cube_div_six (t : ℝ) :
+    HasDerivAt (fun s => s ^ 3 / 6) (t ^ 2 / 2) t := by
+  have h := (hasDerivAt_pow 3 t).div_const 6
+  simpa using h.congr_deriv (by ring)
+
+private lemma hasDerivAt_cosh_minus_sq (t : ℝ) :
+    HasDerivAt (fun s => cosh s - 1 - s ^ 2 / 2) (sinh t - t) t := by
+  have h := ((hasDerivAt_cosh t).sub (hasDerivAt_const t (1 : ℝ))).sub (hasDerivAt_sq_div_two t)
+  convert h using 1
+  ring
+
+private lemma hasDerivAt_sinh_cubic (t : ℝ) :
+    HasDerivAt (fun s => sinh s - s - s ^ 3 / 6) (cosh t - 1 - t ^ 2 / 2) t := by
+  have h := (hasDerivAt_sinh_sub_id t).sub (hasDerivAt_cube_div_six t)
+  convert h using 1
+
+private lemma hasDerivAt_cos_plus_sq (t : ℝ) :
+    HasDerivAt (fun s => cos s - 1 + s ^ 2 / 2) (-sin t + t) t := by
+  have hcos := (hasDerivAt_cos t).sub (hasDerivAt_const t (1 : ℝ))
+  have h := hcos.add (hasDerivAt_sq_div_two t)
+  convert h using 1
+  ring
+
+/-- `sinh y > y` for `y > 0`. -/
+private lemma sinh_gt_id {y : ℝ} (hy : 0 < y) : y < sinh y := by
+  have hpos : 0 < sinh y - y :=
+    pos_of_strictMono_from_zero (g := fun t => sinh t - t) hy
+      (continuous_sinh.continuousOn.sub continuousOn_id)
+      (fun t ht _ => by
+        rw [(hasDerivAt_sinh_sub_id t).deriv]
+        exact sub_pos.mpr ((one_lt_cosh).mpr ht.ne'))
+      (by simp [sinh_zero])
+  linarith
+
+/-- `cosh y > 1 + y²/2` for `y > 0`. -/
+private lemma cosh_gt_one_add_sq {y : ℝ} (hy : 0 < y) : 1 + y ^ 2 / 2 < cosh y := by
+  have hpos : 0 < cosh y - 1 - y ^ 2 / 2 :=
+    pos_of_strictMono_from_zero (g := fun t => cosh t - 1 - t ^ 2 / 2) hy
+      ((continuous_cosh.continuousOn.sub continuousOn_const).sub
+        ((continuous_pow 2).continuousOn.div_const 2))
+      (fun t ht _ => by
+        rw [(hasDerivAt_cosh_minus_sq t).deriv]
+        exact sub_pos.mpr (sinh_gt_id ht))
+      (by simp [cosh_zero])
+  linarith
+
+/-- The cubic Taylor lower bound `sinh y > y + y³/6` for `y > 0`. -/
+private lemma sinh_gt_taylor_cubic {y : ℝ} (hy : 0 < y) : y + y ^ 3 / 6 < sinh y := by
+  have hpos : 0 < sinh y - y - y ^ 3 / 6 :=
+    pos_of_strictMono_from_zero (g := fun t => sinh t - t - t ^ 3 / 6) hy
+      ((continuous_sinh.continuousOn.sub continuousOn_id).sub
+        ((continuous_pow 3).continuousOn.div_const 6))
+      (fun t ht _ => by
+        rw [(hasDerivAt_sinh_cubic t).deriv]
+        linarith [cosh_gt_one_add_sq ht])
+      (by simp [sinh_zero])
+  linarith
+
+/-- `cos θ > 1 - θ²/2` for `θ > 0`. -/
+private lemma cos_gt_one_sub_sq {θ : ℝ} (hθ : 0 < θ) : 1 - θ ^ 2 / 2 < cos θ := by
+  have hpos : 0 < cos θ - 1 + θ ^ 2 / 2 :=
+    pos_of_strictMono_from_zero (g := fun t => cos t - 1 + t ^ 2 / 2) hθ
+      ((continuous_cos.continuousOn.sub continuousOn_const).add
+        ((continuous_pow 2).continuousOn.div_const 2))
+      (fun t ht _ => by
+        rw [(hasDerivAt_cos_plus_sq t).deriv]
+        linarith [sin_lt ht])
+      (by simp [cos_zero])
+  linarith
+
+/-- On `(0, 1/4]` the polynomial gap between the cubic hyperbolic bound and the
+quartic cosine bound is positive. -/
+private lemma coulomb_poly_gap {z : ℝ} (hz : 0 < z) (hz1 : z ≤ 1 / 4) :
+    0 < (22 / 3) * z ^ 2 - (35 / 9) * z ^ 3 + z ^ 4 := by
+  have hfac : (22 / 3) * z ^ 2 - (35 / 9) * z ^ 3 + z ^ 4
+      = z ^ 2 * ((22 / 3) - (35 / 9) * z + z ^ 2) := by ring
+  rw [hfac]
+  have hz2 : 0 < z ^ 2 := pow_pos hz 2
+  have hquad : 0 < 22 / 3 - (35 / 9) * z + z ^ 2 := by
+    have hclear : (9 : ℝ) * (22 / 3 - (35 / 9) * z + z ^ 2)
+        = 66 - 35 * z + 9 * z ^ 2 := by ring
+    have hlow : 0 < 66 - 35 * (1 / 4 : ℝ) := by norm_num
+    have hge : 66 - 35 * (1 / 4 : ℝ) ≤ 66 - 35 * z + 9 * z ^ 2 := by
+      have hz2_nonneg : 0 ≤ z ^ 2 := sq_nonneg z
+      nlinarith
+    have hprod : 0 < 9 * (22 / 3 - (35 / 9) * z + z ^ 2) := by
+      rw [hclear]
+      linarith
+    exact (mul_pos_iff_of_pos_left (by norm_num : (0 : ℝ) < 9)).mp hprod
+  exact mul_pos hz2 hquad
+
+/-- For every `x > 0`, `4 sinh² x > 1 - cos⁴(√2 x)`. -/
+private lemma one_sub_cos_pow_lt_four_sinh_sq {x : ℝ} (hx : 0 < x) :
+    1 - cos (√2 * x) ^ 4 < 4 * sinh x ^ 2 := by
+  by_cases hxle : x ≤ 1 / 2
+  · have hθ : 0 < √2 * x := mul_pos sqrt_two_pos hx
+    have hcos_base : 1 - x ^ 2 < cos (√2 * x) := by
+      have hcos := cos_gt_one_sub_sq hθ
+      have hsq : (√2 * x) ^ 2 / 2 = x ^ 2 := by
+        rw [mul_pow, sqrt_two_sq]
+        ring
+      simpa [hsq] using hcos
+    have hone : 0 < 1 - x ^ 2 := by nlinarith [sq_nonneg x, hxle]
+    have hpow : (1 - x ^ 2) ^ 4 < cos (√2 * x) ^ 4 :=
+      pow_lt_pow_left₀ hcos_base hone.le (by decide : (4 : ℕ) ≠ 0)
+    have hupper : 1 - cos (√2 * x) ^ 4 < 1 - (1 - x ^ 2) ^ 4 := by linarith
+    have hlower : x + x ^ 3 / 6 < sinh x := sinh_gt_taylor_cubic hx
+    have hlow_pos : 0 < x + x ^ 3 / 6 := by positivity
+    have hsinh_pos : 0 < sinh x := (sinh_pos_iff).mpr hx
+    have hsq : (x + x ^ 3 / 6) ^ 2 < sinh x ^ 2 :=
+      (sq_lt_sq₀ hlow_pos.le hsinh_pos.le).mpr hlower
+    have h4 : 4 * (x + x ^ 3 / 6) ^ 2 < 4 * sinh x ^ 2 :=
+      mul_lt_mul_of_pos_left hsq (by norm_num)
+    have hpoly : 1 - (1 - x ^ 2) ^ 4 < 4 * (x + x ^ 3 / 6) ^ 2 := by
+      have hgap : 0 < 4 * (x + x ^ 3 / 6) ^ 2 - (1 - (1 - x ^ 2) ^ 4) := by
+        have hid : 4 * (x + x ^ 3 / 6) ^ 2 - (1 - (1 - x ^ 2) ^ 4)
+            = (22 / 3) * x ^ 4 - (35 / 9) * x ^ 6 + x ^ 8 := by ring
+        rw [hid]
+        have hz : 0 < x ^ 2 := pow_pos hx 2
+        have hz1 : x ^ 2 ≤ 1 / 4 := by nlinarith
+        have hpoly_z := coulomb_poly_gap hz hz1
+        have hrewrite : (22 / 3) * (x ^ 2) ^ 2 - (35 / 9) * (x ^ 2) ^ 3 + (x ^ 2) ^ 4
+            = (22 / 3) * x ^ 4 - (35 / 9) * x ^ 6 + x ^ 8 := by ring
+        rw [← hrewrite]
+        exact hpoly_z
+      linarith
+    linarith
+  · have hxgt : 1 / 2 < x := lt_of_not_ge hxle
+    have hhalf : (25 : ℝ) / 48 < sinh (1 / 2) := by
+      have h := sinh_gt_taylor_cubic (by norm_num : (0 : ℝ) < 1 / 2)
+      have heq : (1 : ℝ) / 2 + ((1 / 2) ^ 3) / 6 = 25 / 48 := by norm_num
+      linarith
+    have hsinh : 25 / 48 < sinh x := lt_trans hhalf (sinh_strictMono hxgt)
+    have hsinh_pos : 0 < sinh x := (sinh_pos_iff).mpr hx
+    have hsq : (25 / 48) ^ 2 < sinh x ^ 2 :=
+      (sq_lt_sq₀ (by norm_num : (0 : ℝ) ≤ 25 / 48) hsinh_pos.le).mpr hsinh
+    have h4 : 4 * ((25 : ℝ) / 48) ^ 2 < 4 * sinh x ^ 2 :=
+      mul_lt_mul_of_pos_left hsq (by norm_num)
+    have hnum : (1 : ℝ) < 4 * (25 / 48) ^ 2 := by norm_num
+    have hle : 1 - cos (√2 * x) ^ 4 ≤ 1 := by
+      have hnn : 0 ≤ (cos (√2 * x) ^ 2) ^ 2 := sq_nonneg _
+      have hid : cos (√2 * x) ^ 4 = (cos (√2 * x) ^ 2) ^ 2 := by ring
+      linarith
+    linarith
+
+/-- On the outer positive-time well the signed potential is strictly shallower than
+the attractive Coulomb potential: `-k e² / r < V_E(r) < 0`. The comparison is the
+strict inequality `(1 - cos⁴ β) / (4 sinh²(β / √2)) < 1`. -/
+theorem hydrogen_outer_shallower_than_coulomb {k_e2 ℓ r : ℝ}
+    (hke2 : 0 < k_e2) (hℓ : 0 < ℓ) (hr : channelNullRadius ℓ 0 < r) :
+    -k_e2 / r < channelPotential (-k_e2) ℓ r ∧ channelPotential (-k_e2) ℓ r < 0 := by
+  have hr0 : 0 < channelNullRadius ℓ 0 := channelNullRadius_pos hℓ 0
+  have hr_pos : 0 < r := lt_trans hr0 hr
+  have hβ0 : 0 < channelBeta ℓ r := channelBeta_pos_of_pos hℓ hr_pos
+  have hβ1 : channelBeta ℓ r < π / 2 := channelBeta_lt_pi_div_two hℓ hr
+  set β := channelBeta ℓ r
+  have hU : fieldPotential β = ℓ / r := by
+    unfold β channelBeta
+    exact fieldPotential_fieldAngle (div_pos hℓ hr_pos).le
+  have hx : 0 < β / √2 := div_pos hβ0 sqrt_two_pos
+  have hcmp : 1 - cos β ^ 4 < 4 * sinh (β / √2) ^ 2 := by
+    have h := one_sub_cos_pow_lt_four_sinh_sq hx
+    simpa [mul_div_cancel₀ β sqrt_two_ne_zero] using h
+  have hcos_pos : 0 < cos β := cos_pos_of_mem_Ioo ⟨by linarith [pi_pos], hβ1⟩
+  have hone : 0 < 1 - cos β ^ 4 := by
+    have hcos4 : 0 < cos β ^ 4 := pow_pos hcos_pos 4
+    have hlt : cos β ^ 4 < 1 := by
+      have hsq : cos β ^ 2 < 1 := by
+        have hsin : 0 < sin β := sin_pos_of_pos_of_lt_pi hβ0 (by linarith [pi_pos])
+        have hsc : sin β ^ 2 + cos β ^ 2 = 1 := sin_sq_add_cos_sq β
+        nlinarith [sq_nonneg (sin β)]
+      have hcos2_pos : 0 < cos β ^ 2 := pow_pos hcos_pos 2
+      nlinarith [sq_nonneg (cos β)]
+    linarith
+  have hmag : (k_e2 / (4 * ℓ)) * (1 - cos β ^ 4) < k_e2 / r := by
+    have hcoe : 0 < k_e2 / (4 * ℓ) := by positivity
+    have hstep : (k_e2 / (4 * ℓ)) * (1 - cos β ^ 4)
+        < (k_e2 / (4 * ℓ)) * (4 * sinh (β / √2) ^ 2) :=
+      mul_lt_mul_of_pos_left hcmp hcoe
+    have hrewrite : (k_e2 / (4 * ℓ)) * (4 * sinh (β / √2) ^ 2)
+        = (k_e2 / ℓ) * fieldPotential β := by
+      unfold fieldPotential
+      ring
+    rw [hrewrite] at hstep
+    rw [hU] at hstep
+    have hid : (k_e2 / ℓ) * (ℓ / r) = k_e2 / r := by field_simp [hℓ.ne']
+    simpa [hid] using hstep
+  have hV : channelPotential (-k_e2) ℓ r = -((k_e2 / (4 * ℓ)) * (1 - cos β ^ 4)) := by
+    unfold channelPotential β
+    ring
+  have hcoe : 0 < k_e2 / (4 * ℓ) := by positivity
+  have hprod : 0 < (k_e2 / (4 * ℓ)) * (1 - cos β ^ 4) := mul_pos hcoe hone
+  have hneg : channelPotential (-k_e2) ℓ r < 0 := by
+    rw [hV]
+    linarith
+  have hshallow : -k_e2 / r < channelPotential (-k_e2) ℓ r := by
+    rw [hV, neg_div]
+    exact neg_lt_neg hmag
+  exact ⟨hshallow, hneg⟩
+
+/-! ### One length ratio and one overall factor -/
+
+/-- Clearing denominators in the first-order cancellation condition
+`ε / n² = 4 λ / (n³ (ℓ + 1/2))`. -/
+private lemma shift_equation_cleared {n ℓ : ℕ} {lam eps : ℚ} (hn : 0 < n) :
+    (eps / (n : ℚ) ^ 2 = 4 * lam / ((n : ℚ) ^ 3 * ((ℓ : ℚ) + 1 / 2)))
+      ↔ eps * (n : ℚ) * (2 * (ℓ : ℚ) + 1) = 8 * lam := by
+  have hn' : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.pos_iff_ne_zero.mp hn)
+  have hw : (2 * (ℓ : ℚ) + 1) ≠ 0 := by
+    have : (0 : ℚ) < 2 * (ℓ : ℚ) + 1 := by positivity
+    exact this.ne'
+  have hhalf : (ℓ : ℚ) + 1 / 2 = (2 * (ℓ : ℚ) + 1) / 2 := by ring
+  rw [hhalf]
+  constructor
+  · intro h
+    field_simp [hn', hw] at h
+    linarith
+  · intro h
+    field_simp [hn', hw]
+    linarith
+
+/-- A single ratio `λ` and a single factor `ε` cannot cancel the first-order
+fractional shift on two levels whose weights `n (2 ℓ + 1)` differ. The only
+solution of the pair of conditions is the Coulomb limit `λ = 0`, `ε = 0`.
+A reduced-mass factor is one such common `ε`: it moves every Coulomb term
+`-Ry / n²` by the same fraction, while `4 λ / (n (ℓ + 1/2))` does not. -/
+theorem no_uniform_factor_cancels_fractional_shift
+    {n₁ ℓ₁ n₂ ℓ₂ : ℕ} {lam eps : ℚ}
+    (hn₁ : 0 < n₁) (hn₂ : 0 < n₂)
+    (hw : n₁ * (2 * ℓ₁ + 1) ≠ n₂ * (2 * ℓ₂ + 1))
+    (h₁ : eps / (n₁ : ℚ) ^ 2 = 4 * lam / ((n₁ : ℚ) ^ 3 * ((ℓ₁ : ℚ) + 1 / 2)))
+    (h₂ : eps / (n₂ : ℚ) ^ 2 = 4 * lam / ((n₂ : ℚ) ^ 3 * ((ℓ₂ : ℚ) + 1 / 2))) :
+    lam = 0 ∧ eps = 0 := by
+  have h₁' : eps * (n₁ : ℚ) * (2 * (ℓ₁ : ℚ) + 1) = 8 * lam :=
+    (shift_equation_cleared hn₁).mp h₁
+  have h₂' : eps * (n₂ : ℚ) * (2 * (ℓ₂ : ℚ) + 1) = 8 * lam :=
+    (shift_equation_cleared hn₂).mp h₂
+  have hrew₁ : (n₁ * (2 * ℓ₁ + 1) : ℚ) = (n₁ : ℚ) * (2 * (ℓ₁ : ℚ) + 1) := by
+    ring
+  have hrew₂ : (n₂ * (2 * ℓ₂ + 1) : ℚ) = (n₂ : ℚ) * (2 * (ℓ₂ : ℚ) + 1) := by
+    ring
+  have h1m : eps * (n₁ * (2 * ℓ₁ + 1) : ℚ) = 8 * lam := by
+    rw [hrew₁, ← mul_assoc]
+    exact h₁'
+  have h2m : eps * (n₂ * (2 * ℓ₂ + 1) : ℚ) = 8 * lam := by
+    rw [hrew₂, ← mul_assoc]
+    exact h₂'
+  have hw' : (n₁ * (2 * ℓ₁ + 1) : ℚ) ≠ n₂ * (2 * ℓ₂ + 1) := by
+    exact_mod_cast hw
+  have hsub : eps * ((n₁ * (2 * ℓ₁ + 1) : ℚ) - (n₂ * (2 * ℓ₂ + 1) : ℚ)) = 0 := by
+    calc
+      eps * ((n₁ * (2 * ℓ₁ + 1) : ℚ) - (n₂ * (2 * ℓ₂ + 1) : ℚ))
+          = eps * (n₁ * (2 * ℓ₁ + 1) : ℚ) - eps * (n₂ * (2 * ℓ₂ + 1) : ℚ) := by ring
+      _ = 8 * lam - 8 * lam := by rw [h1m, h2m]
+      _ = 0 := by ring
+  have heps : eps = 0 := by
+    rcases mul_eq_zero.mp hsub with h | h
+    · exact h
+    · exact absurd (sub_eq_zero.mp h) hw'
+  have hlam : lam = 0 := by
+    rw [heps, zero_mul] at h1m
+    linarith
+  exact ⟨hlam, heps⟩
+
+/-- The weights `n (2 ℓ + 1)` of `1s`, `2s`, and `2p` are `1`, `2`, and `6`. -/
+theorem hydrogen_1s_2s_2p_weights :
+    (1 * (2 * 0 + 1) = 1 ∧ 2 * (2 * 0 + 1) = 2 ∧ 2 * (2 * 1 + 1) = 6) ∧
+    (1 * (2 * 0 + 1) ≠ 2 * (2 * 0 + 1) ∧
+      1 * (2 * 0 + 1) ≠ 2 * (2 * 1 + 1) ∧
+      2 * (2 * 0 + 1) ≠ 2 * (2 * 1 + 1)) := by
+  decide
+
+/-- No single `(λ, ε)` meets the first-order cancellation condition on any two of
+`1s` `(n, ℓ) = (1, 0)`, `2s` `(2, 0)`, and `2p` `(2, 1)`. -/
+theorem hydrogen_1s_2s_2p_shift_obstruction {lam eps : ℚ} :
+    ((eps / (1 : ℚ) ^ 2 = 4 * lam / ((1 : ℚ) ^ 3 * ((0 : ℚ) + 1 / 2)) →
+      eps / (2 : ℚ) ^ 2 = 4 * lam / ((2 : ℚ) ^ 3 * ((0 : ℚ) + 1 / 2)) →
+        lam = 0 ∧ eps = 0) ∧
+    (eps / (1 : ℚ) ^ 2 = 4 * lam / ((1 : ℚ) ^ 3 * ((0 : ℚ) + 1 / 2)) →
+      eps / (2 : ℚ) ^ 2 = 4 * lam / ((2 : ℚ) ^ 3 * ((1 : ℚ) + 1 / 2)) →
+        lam = 0 ∧ eps = 0) ∧
+    (eps / (2 : ℚ) ^ 2 = 4 * lam / ((2 : ℚ) ^ 3 * ((0 : ℚ) + 1 / 2)) →
+      eps / (2 : ℚ) ^ 2 = 4 * lam / ((2 : ℚ) ^ 3 * ((1 : ℚ) + 1 / 2)) →
+        lam = 0 ∧ eps = 0)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro h1 h2
+    exact no_uniform_factor_cancels_fractional_shift (n₁ := 1) (ℓ₁ := 0) (n₂ := 2) (ℓ₂ := 0)
+      (by decide) (by decide) (by decide) h1 h2
+  · intro h1 h2
+    exact no_uniform_factor_cancels_fractional_shift (n₁ := 1) (ℓ₁ := 0) (n₂ := 2) (ℓ₂ := 1)
+      (by decide) (by decide) (by decide) h1 h2
+  · intro h1 h2
+    exact no_uniform_factor_cancels_fractional_shift (n₁ := 2) (ℓ₁ := 0) (n₂ := 2) (ℓ₂ := 1)
+      (by decide) (by decide) (by decide) h1 h2
+
 end DoubleSpacetimeTheory
+
