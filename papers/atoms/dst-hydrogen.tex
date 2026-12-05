@@ -1,0 +1,526 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{The Hydrogen Atom in the Signed-Time Electron Shell:\\
+Quartic Groove, Curvature Balance, and the Monopole Seat}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neutral hydrogen, in the electromagnetic channel of double spacetime theory, is one proton and one electron coupled by the signed pair potential \(V_E(r)=-\frac{k e^{2}}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr)\), where the unwrapped dual-frame angle obeys \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\) with \(\ell_E=\hbar/(m_e c)\) and the time factor is the signed norm \(\Omega_E=\cos\beta_E\). No centrifugal term \(L^{2}/(m_e r^{3})\) and no circumferential condition \(pr=n\hbar\) are introduced. Every time-reversal barrier is already a smooth quartic spherical groove of depth \(-\frac{\alpha}{4}m_e c^{2}\approx -932.2\,\mathrm{eV}\); the outermost groove stands at \(r_{E,0}^{\mathrm{null}}\approx 0.5458\,\ell_E\approx 210.8\,\mathrm{fm}\approx a_0/251.1\).
+
+A square-integrable radial exponential \(\mathrm{e}^{-r/a}\) does not equilibrate on that groove. Its Bohm quantum-curvature force \(+\hbar^{2}/(m_e a r^{2})\) cancels the signed Coulomb attraction \(-\kappa(\beta_E)\,k e^{2}/r^{2}\) at a radius \(r_*\) if and only if the decay length is the lengthened value \(a(r_*)=a_0/\kappa(\beta_E(r_*))\). Because \(0<\kappa<1\) and \(d\kappa/dr>0\) throughout the outer positive-time well, every finite \(a>a_0\) has exactly one globally restoring root, every \(a\le a_0\) has none, and the limit \(a\to\infty\) that would place the root on the groove is not square-integrable. Balancing at the Bohr radius itself requires \(a(a_0)/a_0=1/\kappa(\beta_E(a_0))\approx 1.02960\), an outward lengthening of \(2.960\%\). At that radius \(\beta_E(a_0)=\sqrt{2}\,\operatorname{arsinh}\sqrt{\alpha}\approx 0.12066\), \(\Omega_E\approx 0.992729\), and both the charge channel and the mass channel are attractive, the modulated mass term remaining smaller by a factor between \(4.537\times 10^{-40}\) and \(4.539\times 10^{-40}\).
+
+The same balance does not supply the Rydberg spectrum. The barrier radii contract inward as \(\mathrm{e}^{-\sqrt{2}\pi n}\), while the Bohr--Rydberg radii grow outward as \(n^{2}a_0\). At every outer-well radius the local force scale, the static work, and the groove depth stand in the strict order \(0<\kappa(\beta_E)\,k e^{2}/r<-V_E(r)<\frac{\alpha}{4}m_e c^{2}\). The gap between the first two is the virial defect \(\Delta(r)=-V_E(r)-\kappa(\beta_E(r))\,k e^{2}/r\). For the exponential that balances at a prescribed seat \(r_*\), the trial sum \(V_E+Q\) has its global minimum there, and the rise from that minimum to spatial infinity equals \(\Delta(r_*)\). At the Bohr seat the rise is only \(\Delta(a_0)\approx 0.389\,\mathrm{eV}\), whereas the static work \(-V_E(a_0)\approx 26.82\,\mathrm{eV}\) and the groove depth \(932.2\,\mathrm{eV}\) are the other two terms of the same order. None of the three is the eigenvalue of \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\). The formal linear frequency about the force zero, \(\hbar\omega=m_e c^{2}\sqrt{K\alpha}\approx 4.58\,\mathrm{eV}\) with the parent's stiffness \(K\approx 1.100\times 10^{-8}\), has a zero-point width \(\approx 1.72\,a_0\) and therefore lies outside the linear neighborhood; it is not proposed as a spectral line. The ground seat is the monopole, whose squared angular-momentum response is \(l(l+1)=0\), one of the two orthogonal \(\mathrm{SU}(2)\) dual-spinor rays that make up the capacity \(2n^{2}=2\). The second ray belongs to a different configuration, the two-electron diameter, and the covalent square belongs to the molecule. Proton structure, reduced mass, fine structure, the Lamb shift, and hyperfine structure remain observational boundaries of the static scalar channel.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+The hydrogen atom is the one-electron, one-proton system against which every theory of the electron shell is read. In the Bohr theory the electron is a classical point on a circle, the Coulomb attraction \(k e^{2}/r^{2}\) is balanced by the centrifugal acceleration of an orbital angular momentum \(L=n\hbar\), and the circumference is an integer number of de Broglie wavelengths~\cite{bohr1913}. The ground circle already carries one quantum of angular momentum, the allowed radii grow outward as \(n^{2}a_0\), and the energies fall as \(-\mathrm{Ry}/n^{2}\). In the Schr\"odinger theory the ground amplitude is the real radial exponential \(\mathrm{e}^{-r/a_0}\), the angular factor is the constant spherical harmonic of degree \(\ell=0\), and there is no centrifugal barrier in the ground radial equation~\cite{schrodinger1926}. The two accounts agree on the ionization energy and on \(a_0=\hbar^{2}/(m_e k e^{2})\), and they disagree on the kinematics that hold the electron at that scale.
+
+Double spacetime theory separates those ingredients differently~\cite{dst-main,dst-shell}. The electromagnetic interaction of any two charges is the bounded pair potential fixed by the hyperbolic constitutive law and by the signed time factor \(\Omega_E=\cos\beta_E\), taken without an absolute value. The force that follows from it vanishes smoothly at every time-reversal barrier. A centrifugal term is therefore not required in order to keep an unlike pair off the origin, and the condition \(pr=n\hbar\) is not used to select a shell. What replaces the centrifugal support, at laboratory atomic radii, is the outward Bohm quantum-curvature force carried by a purely radial exponential~\cite{bohm1952,dst-shell}. The present paper specializes that electron-shell account to neutral hydrogen and keeps four quantities apart: the quartic groove at \(r_{E,0}^{\mathrm{null}}\), the curvature balance at \(a_0\), the monopole seat of the single electron, and the spectroscopic Rydberg scale, which the static scalar channel does not compute.
+
+The organization is as follows. Section~\ref{sec:groove} recalls the signed one-electron force and the quartic groove. Section~\ref{sec:balance} states the curvature balance at the Bohr radius and the two-channel comparison there. Section~\ref{sec:normalizable} shows why a square-integrable exponential is expelled from the groove, orders the three static energies on the outer well, and evaluates the trial effective potential. Section~\ref{sec:rydberg} compares the inward barrier sequence with the outward Rydberg ladder. Section~\ref{sec:seat} identifies the ground configuration with one monopole ray and separates it from the hydride diameter and from the molecule. Section~\ref{sec:scales} places the proton, the nuclear barrier, the groove, and \(a_0\) on one length hierarchy. Section~\ref{sec:vibration} computes the formal radial frequency about the force zero and shows that its zero-point width leaves the linear regime. Section~\ref{sec:conclusions} collects the consequences and the ledger.
+
+% ============================================================================
+\section{The signed one-electron force and the quartic groove}
+\label{sec:groove}
+% ============================================================================
+
+\subsection{Constitutive law and the hydrogen pair}
+
+In the electromagnetic channel~\cite{dst-main,dst-shell} the unwrapped angle \(\beta_E(r)\in(0,\infty)\) between the usual and dual frames of two charges at Euclidean separation \(r>0\) obeys
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\beta_E(r)=\sqrt{2}\,\operatorname{arsinh}\!\sqrt{\frac{\ell_E}{r}},
+\qquad
+\Omega_E(r)=\cos\beta_E(r).
+\end{equation}
+The characteristic length is the reduced Compton wavelength of the electron, \(\ell_E=\hbar/(m_e c)\), an observational identification. The fine-structure constant \(\alpha\) fixes the Coulomb constant through \(k=\alpha\hbar c/e^{2}\) and is likewise an observational input. For hydrogen the two charges are \(+e\) and \(-e\), so the exact pair potential and its outward radial force are~\cite{dst-shell}
+\begin{equation}
+\label{eq:VE}
+V_E(r)=-\frac{k e^{2}}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr),
+\qquad
+F_E(r)=-\kappa\bigl(\beta_E(r)\bigr)\,\frac{k e^{2}}{r^{2}},
+\end{equation}
+with the modulation
+\begin{equation}
+\label{eq:kappa}
+\kappa(\beta)=\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}.
+\end{equation}
+The sign of \(F_E\) is the laboratory sign wherever \(\Omega_E>0\): the proton attracts the electron. Where \(\Omega_E<0\), proper time in this channel runs backward and the unlike pair repels. The boundaries are the time-reversal barriers and the equilibrium shells
+\begin{equation}
+\label{eq:layers}
+r_{E,n}^{\mathrm{null}}=\frac{\ell_E}{\sinh^{2}\!\bigl((n+\tfrac12)\pi/\sqrt{2}\bigr)},
+\qquad
+r_{E,n}^{\mathrm{eq}}=\frac{\ell_E}{\sinh^{2}\!\bigl((n+1)\pi/\sqrt{2}\bigr)}.
+\end{equation}
+The outermost barrier and the first inner shell stand at
+\begin{equation}
+\label{eq:first}
+U_0^{\mathrm{null}}=\sinh^{2}\!\left(\frac{\pi}{2\sqrt{2}}\right)\approx 1.83227,
+\qquad
+\frac{r_{E,0}^{\mathrm{null}}}{\ell_E}\approx 0.54577,
+\qquad
+\frac{r_{E,0}^{\mathrm{eq}}}{\ell_E}\approx 0.048175.
+\end{equation}
+On CODATA~2018 values~\cite{codata2018}, \(\ell_E\) lies strictly between \(3861\times 10^{-16}\,\mathrm{m}\) and \(3862\times 10^{-16}\,\mathrm{m}\), so \(r_{E,0}^{\mathrm{null}}\approx 210.8\,\mathrm{fm}\). Successive barriers contract at the scale-invariant ratio \(r_{E,n+1}^{\mathrm{null}}/r_{E,n}^{\mathrm{null}}\to\mathrm{e}^{-\sqrt{2}\pi}\approx 0.01176\).
+
+Throughout the outer positive-time well \(r>r_{E,0}^{\mathrm{null}}\) one has \(0<\beta_E<\pi/2\), \(0<\kappa(\beta_E)<1\), and \(d\kappa/dr>0\). The weak-field series, with \(U=\ell_E/r\), begins~\cite{dst-shell}
+\begin{align}
+\Omega_E&=1-U+\tfrac12 U^{2}-\tfrac{3}{10}U^{3}+\tfrac{57}{280}U^{4}+O(U^{5}),
+\label{eq:series-omega}\\
+\kappa(\beta_E)&=1-4U+\tfrac{42}{5}U^{2}-\tfrac{452}{35}U^{3}+O(U^{4}),
+\label{eq:series-kappa}\\
+V_E(r)&=-\frac{k e^{2}}{r}\left(1-2U+\tfrac{14}{5}U^{2}-\tfrac{113}{35}U^{3}+O(U^{4})\right).
+\label{eq:series-V}
+\end{align}
+The first correction to the Coulomb force is \(-4\ell_E/r\). Attraction is softened as the pair approaches the barrier from outside, and \(\kappa\) reaches \(0\) exactly at \(r_{E,0}^{\mathrm{null}}\).
+
+Discretizing the compact dual circle to \(\beta_E\in(2\pi/N)\mathbb{Z}\) with \(N>4\) excludes the null sites \(\cos\beta_E=0\) and keeps a clock floor \(|\Omega_E|\ge\sin\delta_N>0\) on every occupied state~\cite{dst-main}. The potential and the force are already smooth without that discretization. The floor matters for a state that sits on a barrier. The laboratory hydrogen configuration of Section~\ref{sec:balance} does not.
+
+\subsection{The groove as a force zero without angular momentum}
+
+For the unlike pair, \(V_E(r)\) attains the value \(-\frac{k e^{2}}{4\ell_E}=-\frac{\alpha}{4}m_e c^{2}\) at every barrier, because \(\cos\beta_E=0\) there, and this value is the global lower bound of \(V_E\). For hydrogen
+\begin{equation}
+\label{eq:depth}
+V_E\bigl(r_{E,n}^{\mathrm{null}}\bigr)=-\frac{\alpha}{4}\,m_e c^{2}\approx -932.2\,\mathrm{eV}.
+\end{equation}
+The depth is small beside the electron rest energy \(m_e c^{2}\approx 511.0\,\mathrm{keV}\). Outside \(r_{E,0}^{\mathrm{null}}\) the proton pulls the electron inward. Inside the first reversed layer \(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\) one has \(\Omega_E<0\) and \(\kappa<0\), so the proton pushes the electron outward. The two regions meet at a restoring spherical groove. The first three radial derivatives of \(V_E\) vanish at the barrier, and the leading term is quartic~\cite{dst-shell},
+\begin{equation}
+\label{eq:quartic}
+\frac{V_E(r)-V_E(r_{E,n}^{\mathrm{null}})}{(r-r_{E,n}^{\mathrm{null}})^{4}}
+\to\frac{k e^{2}}{4\ell_E}\,\beta_E'(r_{E,n}^{\mathrm{null}})^{4}>0.
+\end{equation}
+At the outermost groove the numerical shape for hydrogen is
+\begin{equation}
+\label{eq:quartic-num}
+V_E(r)-V_E\bigl(r_{E,0}^{\mathrm{null}}\bigr)
+\approx 0.2948\,\frac{k e^{2}}{\ell_E^{5}}\bigl(r-r_{E,0}^{\mathrm{null}}\bigr)^{4}.
+\end{equation}
+No pole sits at the origin. The work of separating the electron from any finite radius out to infinity equals \(-V_E(r)\) and is at most \(932.2\,\mathrm{eV}\).
+
+The groove is an electrostatic fact about \(V_E\). It does not by itself say that the electron of a laboratory hydrogen atom occupies \(r_{E,0}^{\mathrm{null}}\). A point particle with no further force would settle there. A radial amplitude of atomic extent carries a further force, computed in Section~\ref{sec:balance}, and that force moves the square-integrable balance outward by the factor \(a_0/r_{E,0}^{\mathrm{null}}\approx 251.1\).
+
+% ============================================================================
+\section{The curvature balance at the Bohr radius}
+\label{sec:balance}
+% ============================================================================
+
+\subsection{Cancellation against a radial exponential}
+
+At distances of order \(a_0\), which lie deep inside the outer well, take the real trial amplitude \(\psi(r)=\mathrm{e}^{-r/a}\) with \(a>0\) and with no angular dependence. The three-dimensional radial Laplacian gives \(\nabla^{2}\psi/\psi=a^{-2}-2/(a r)\), so the Bohm quantum potential \(Q=-\frac{\hbar^{2}}{2m_e}\frac{\nabla^{2}\psi}{\psi}\) exerts the outward force~\cite{bohm1952,dst-shell}
+\begin{equation}
+\label{eq:FQ}
+F_Q(r)=-\frac{dQ}{dr}=+\frac{\hbar^{2}}{m_e a r^{2}}.
+\end{equation}
+The constant piece \(-\hbar^{2}/(2m_e a^{2})\) of \(Q\) does not contribute. With the Bohr radius defined by \(a_0=\hbar^{2}/(m_e k e^{2})=\ell_E/\alpha\), the net outward force on the outer well is
+\begin{equation}
+\label{eq:Fnet}
+F_{\mathrm{net}}(r)=F_Q(r)+F_E(r)
+=\frac{k e^{2}}{r^{2}}\left(\frac{a_0}{a}-\kappa\bigl(\beta_E(r)\bigr)\right).
+\end{equation}
+The classification proved for this expression in the electron-shell account~\cite{dst-shell} specializes to hydrogen as follows.
+\begin{enumerate}
+  \item If \(0<a\le a_0\), then \(a_0/a\ge 1>\kappa(\beta_E(r))\) at every finite outer-well radius, so \(F_{\mathrm{net}}(r)>0\) throughout \(r>r_{E,0}^{\mathrm{null}}\). The bare Coulomb decay \(a=a_0\) is included: it has no finite root.
+  \item If \(a>a_0\), the number \(a_0/a\) lies in \((0,1)\). It is attained by \(\kappa(\beta_E(r))\) at exactly one radius \(r_*>r_{E,0}^{\mathrm{null}}\), because \(\kappa\) increases continuously from \(0\) at the barrier to \(1\) at infinity. At that unique root \(F_{\mathrm{net}}\) changes from positive to negative, so the root is globally restoring on the outer well: the net force pushes outward on \((r_{E,0}^{\mathrm{null}},r_*)\) and inward on \((r_*,\infty)\).
+\end{enumerate}
+Equivalently, the decay length that balances at a prescribed outer-well radius \(r\) is
+\begin{equation}
+\label{eq:a-of-r}
+a(r)=\frac{a_0}{\kappa\bigl(\beta_E(r)\bigr)}>a_0.
+\end{equation}
+As \(r\) runs from \(r_{E,0}^{\mathrm{null}}\) to infinity, \(a(r)\) runs from infinity down to \(a_0\).
+
+The pure Coulomb problem is the comparison case \(\kappa\equiv 1\). Then \(F_Q+F_{\mathrm{Coulomb}}\) vanishes at every \(r\) precisely when \(a=a_0\), and the exponential \(\mathrm{e}^{-r/a_0}\) is the Schr\"odinger ground eigenfunction. The signed modulation removes that identity. No single finite decay makes \(a_0/a=\kappa(\beta_E(r))\) at all \(r\), because the right-hand side varies. The global neutral cancellation of the Coulomb ground state is replaced by one stable root. The exponential that realizes the root is a trial amplitude. It is not an eigenfunction of \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\), no reduced mass is introduced, and Section~\ref{sec:rydberg} does not promote the root to a Rydberg level.
+
+\subsection{Evaluation at \texorpdfstring{\(a_0\)}{a0}}
+
+The Bohr radius is an input combination \(a_0=\ell_E/\alpha\), not a radius selected by the groove. On CODATA~2018 values, \(a_0=5.2918\times 10^{-11}\,\mathrm{m}\approx 137.036\,\ell_E\approx 52.918\,\mathrm{pm}\). The constitutive law at \(U=\alpha\) gives the exact angle
+\begin{equation}
+\label{eq:beta-a0}
+\beta_E(a_0)=\sqrt{2}\,\operatorname{arsinh}\sqrt{\alpha}\approx 0.12066
+\quad(6.913^{\circ}),
+\end{equation}
+and therefore
+\begin{equation}
+\label{eq:omega-a0}
+\Omega_E(a_0)=\cos\beta_E(a_0)\approx 0.992729.
+\end{equation}
+Proper time in the electromagnetic channel runs forward. The pair sits far from the null site \(\Omega_E=0\): the fractional departure \(1-\Omega_E(a_0)\) is \(7.271\times 10^{-3}\), close to \(\alpha\) itself, as the series~\eqref{eq:series-omega} requires. The series~\eqref{eq:series-kappa} through order \(\alpha^{3}\) reproduces the modulation quoted in the electron-shell account,
+\begin{equation}
+\label{eq:kappa-a0}
+\kappa\bigl(\beta_E(a_0)\bigr)\approx 0.971253,
+\qquad
+\frac{a(a_0)}{a_0}=\frac{1}{\kappa\bigl(\beta_E(a_0)\bigr)}\approx 1.02960.
+\end{equation}
+The lengthening beyond the leading weak-field shift \(4\alpha\approx 0.029189\) is the higher terms of~\eqref{eq:series-kappa}. Through order \(\alpha^{2}\),
+\begin{equation}
+\label{eq:a-expand}
+\frac{a(a_0)}{a_0}=1+4\alpha+\left(16-\frac{42}{5}\right)\alpha^{2}+O(\alpha^{3})
+=1+4\alpha+7.6\,\alpha^{2}+O(\alpha^{3}),
+\end{equation}
+which already equals \(1.02959\). The force at \(a_0\) is softer than the Coulomb force by the factor \(1-\kappa\approx 0.02875\), rather than by \(4\alpha\).
+
+The static potential at the same radius follows by direct evaluation of~\eqref{eq:VE}, and the series~\eqref{eq:series-V} agrees through the order it carries:
+\begin{equation}
+\label{eq:V-a0}
+V_E(a_0)=-\frac{k e^{2}}{a_0}\times 0.985553\approx -26.82\,\mathrm{eV}.
+\end{equation}
+Here \(k e^{2}/a_0=\alpha^{2} m_e c^{2}\approx 27.211\,\mathrm{eV}\) is the Hartree energy. The static work of removing the electron from \(a_0\) to infinity, against \(F_E\) alone, is therefore \(26.82\,\mathrm{eV}\). It is neither half the Hartree energy nor the groove depth. The classical virial identity that would halve a pure Coulomb potential does not apply: \(r\,dV_E/dr=\kappa(\beta_E)\,k e^{2}/r\). The defect \(-V_E(r)-r\,dV_E/dr\) is strictly positive throughout the outer well, as set out in Section~\ref{sec:normalizable}. The hydrogen account assigns no circular orbit on which the Coulomb identity would be imposed.
+
+Laboratory attraction at \(a_0\) requires the Bohr radius to lie in the outer well, \(a_0>r_{E,0}^{\mathrm{null}}=\ell_E/U_0^{\mathrm{null}}\), and therefore imposes the cap
+\begin{equation}
+\label{eq:cap}
+\ell_E<U_0^{\mathrm{null}}\,a_0\approx 1.83227\,a_0.
+\end{equation}
+The cap lies strictly between \(969\times 10^{-13}\,\mathrm{m}\) and \(970\times 10^{-13}\,\mathrm{m}\). The identification \(\ell_E=\hbar/(m_e c)\) satisfies it by more than two orders of magnitude, and it places the groove at \(a_0/251.1\), strictly between \(a_0/252\) and \(a_0/251\)~\cite{dst-shell}.
+
+\subsection{Mass channel at the Bohr radius}
+
+The electron and the proton also interact through the mass channel, with nuclear characteristic length \(\ell_{\mathrm{nuc}}\) fixed observationally by \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\)~\cite{dst-shell}. The total outward force is
+\begin{equation}
+\label{eq:both}
+F_r(r)=-\kappa\bigl(\beta_G(r)\bigr)\,\frac{G m_e m_p}{r^{2}}
+-\kappa\bigl(\beta_E(r)\bigr)\,\frac{k e^{2}}{r^{2}}.
+\end{equation}
+At \(r=a_0\) both angles lie in the outer positive-time well, both terms are attractive, and same-sign channels cannot cancel. The bare coupling ratio lies between \(4.407\times 10^{-40}\) and \(4.409\times 10^{-40}\). With \(\kappa(\beta_E(a_0))\) between \(0.9712\) and \(0.9713\), and with \(\kappa(\beta_G(a_0))\) between \(0.9998\) and \(1\), the modulated mass term remains smaller than the charge term by a factor between \(4.537\times 10^{-40}\) and \(4.539\times 10^{-40}\)~\cite{dst-shell}. The curvature balance~\eqref{eq:Fnet} is an electromagnetic balance. Gravity does not shift \(a(a_0)\) at any figure written here.
+
+% ============================================================================
+\section{Why the normalizable exponential does not occupy the groove}
+\label{sec:normalizable}
+% ============================================================================
+
+\subsection{Square-integrability}
+
+The \(L^{2}(\mathbb{R}^{3})\) norm of the pure exponential is finite for every finite decay length and for no other:
+\begin{equation}
+\label{eq:L2}
+\int_{\mathbb{R}^{3}}\mathrm{e}^{-2r/a}\,dV
+=4\pi\int_{0}^{\infty}r^{2}\mathrm{e}^{-2r/a}\,dr
+=\pi a^{3},
+\end{equation}
+which is finite if and only if \(0<a<\infty\). The curvature classification then forbids a square-integrable exponential from equilibrating on the groove. A finite \(a\) balances at the finite outer-well radius where \(\kappa(\beta_E(r_*))=a_0/a>0\), hence at \(r_*>r_{E,0}^{\mathrm{null}}\). The only way to reach \(\kappa=0\), and thus to place the root at \(r_{E,0}^{\mathrm{null}}\), is \(a\to\infty\), and that limit is not square-integrable. The quartic groove remains the minimum of the electrostatic potential \(V_E\). It is not the seat of a normalizable constant amplitude.
+
+Fix, in particular, the decay that balances at the Bohr radius, \(a=a(a_0)\approx 1.02960\,a_0\), so that \(a_0/a=\kappa(\beta_E(a_0))\). Strict increase of \(\kappa\) puts the entire interval from the groove out to \(a_0\) on the outward side of the force zero, and the entire exterior on the inward side:
+\begin{equation}
+\label{eq:signs}
+\begin{aligned}
+F_{\mathrm{net}}(r)&>0,
+&& r_{E,0}^{\mathrm{null}}<r<a_0,\\
+F_{\mathrm{net}}(a_0)&=0,\\
+F_{\mathrm{net}}(r)&<0,
+&& r>a_0.
+\end{aligned}
+\end{equation}
+A Bohmian point guided by this prescribed amplitude is driven from the groove toward \(a_0\) and is driven back from large radius toward \(a_0\). The linear stiffness at the root is the parent's value
+\begin{equation}
+\label{eq:stiff}
+F_{\mathrm{net}}'(a_0)=-k e^{2}\,S(a_0),
+\qquad
+S(r)=\frac{1}{r^{2}}\frac{d\kappa}{dr},
+\qquad
+\ell_E^{3}S(a_0)\approx 1.100\times 10^{-8},
+\end{equation}
+slightly below the leading far-field term \(4\alpha^{4}\approx 1.134\times 10^{-8}\). The sign \(F_{\mathrm{net}}'(a_0)<0\) is the local expression of~\eqref{eq:signs}. Section~\ref{sec:vibration} asks how far that linear expression reaches.
+
+The prescription is conditional. The amplitude is held fixed while the force is read. Under the Schr\"odinger evolution generated by \(V_E\), a function that is not an eigenfunction changes its shape, and the force \(F_Q\) changes with it. The static channel establishes the restoring character of the trial balance. It does not construct the eigenfunctions of \(V_E\).
+
+\subsection{The trial effective potential and three energies that differ}
+
+On the whole outer positive-time well the local force scale, the static work, and the groove depth are strictly separated. For every \(r>r_{E,0}^{\mathrm{null}}\),
+\begin{equation}
+\label{eq:order}
+0<\kappa\bigl(\beta_E(r)\bigr)\frac{k e^{2}}{r}
+<-V_E(r)
+<\frac{k e^{2}}{4\ell_E}=\frac{\alpha}{4}m_e c^{2}.
+\end{equation}
+The left-hand inequality is \(\kappa(\beta_E)>0\). The right-hand inequality is \(\cos\beta_E\neq 0\): removing the electron from a finite outer-well radius takes strictly less work than climbing out of the groove. The middle inequality is the failure of the Coulomb virial identity. Since \(r\,dV_E/dr=\kappa(\beta_E)\,k e^{2}/r\),
+\begin{equation}
+\label{eq:defect}
+\Delta(r)
+\equiv -V_E(r)-r\frac{dV_E}{dr}
+=-V_E(r)-\kappa\bigl(\beta_E(r)\bigr)\frac{k e^{2}}{r}>0.
+\end{equation}
+For the pure Coulomb potential \(-k e^{2}/r\) the same combination vanishes. The signed modulation makes \(V_E\) deeper, at the given radius, than the local force would imply for a \(1/r\) law. In the weak field, with \(U=\ell_E/r\),
+\begin{equation}
+\label{eq:Delta-series-r}
+\Delta(r)=\frac{k e^{2}}{r}\left(2U-\frac{28}{5}U^{2}+\frac{339}{35}U^{3}+O(U^{4})\right).
+\end{equation}
+
+Fix any outer-well radius \(r_*\) and the decay \(a=a(r_*)\) that balances there, so that \(a_0/a=\kappa(\beta_E(r_*))\). The spatially varying part of the trial sum \(V_E+Q\) is
+\begin{equation}
+\label{eq:W}
+W(r)=V_E(r)+\kappa\bigl(\beta_E(r_*)\bigr)\frac{k e^{2}}{r}.
+\end{equation}
+Its derivative is \(-F_{\mathrm{net}}\). Thus \(W\) decreases strictly on \((r_{E,0}^{\mathrm{null}},r_*]\) and increases strictly on \([r_*,\infty)\), and \(W(r)\to 0\) as \(r\to\infty\). The rise from the minimum to that asymptote is the virial defect of the seat,
+\begin{equation}
+\label{eq:rise}
+\lim_{r\to\infty}W(r)-W(r_*)=\Delta(r_*).
+\end{equation}
+Every curvature balance is therefore a strict global minimum of its own trial function on the outer well, and the three energies remain ordered there,
+\begin{equation}
+\label{eq:order-seat}
+0<\Delta(r_*)<-V_E(r_*)<\frac{\alpha}{4}m_e c^{2}.
+\end{equation}
+None of the three is an eigenvalue of \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\).
+
+The Bohr radius is the seat \(r_*=a_0\). For that fixed decay, the radial function whose derivative is \(-F_{\mathrm{net}}\) is \(V_E(r)+Q(r)\). Only the spatially varying piece of \(Q\) enters the comparison with the asymptote. With \(\hbar^{2}/(m_e a)=\kappa(\beta_E(a_0))\,k e^{2}\),
+\begin{equation}
+\label{eq:Q}
+Q(r)=-\frac{\kappa(\beta_E(a_0))^{2}}{2}\,\frac{k e^{2}}{a_0}
++\kappa\bigl(\beta_E(a_0)\bigr)\,\frac{k e^{2}}{r}.
+\end{equation}
+The first term is independent of \(r\). As \(r\to\infty\), \(V_E(r)\to 0\) and the second term tends to \(0\), so
+\begin{equation}
+\label{eq:Delta}
+\begin{aligned}
+\Delta_{\infty}
+&\equiv\lim_{r\to\infty}\bigl(V_E(r)+Q(r)\bigr)
+-\bigl(V_E(a_0)+Q(a_0)\bigr)\\
+&=-V_E(a_0)-\kappa\bigl(\beta_E(a_0)\bigr)\,\frac{k e^{2}}{a_0}.
+\end{aligned}
+\end{equation}
+The constant piece of \(Q\) cancels, so \(\Delta_{\infty}=\Delta(a_0)\). Equation~\eqref{eq:Delta-series-r} at \(U=\alpha\) is
+\begin{equation}
+\label{eq:Delta-series}
+\Delta_{\infty}
+=\frac{k e^{2}}{a_0}\left(2\alpha-\frac{28}{5}\alpha^{2}+\frac{339}{35}\alpha^{3}+O(\alpha^{4})\right).
+\end{equation}
+The leading term equals \(4\alpha\,\mathrm{Ry}\approx 0.397\,\mathrm{eV}\). Direct evaluation of the exact potential gives
+\begin{equation}
+\label{eq:Delta-num}
+\Delta_{\infty}\approx 0.389\,\mathrm{eV}.
+\end{equation}
+Thus the Bohr seat is the case \(r_*=a_0\) of~\eqref{eq:rise}, and the rise from that minimum out to spatial infinity is a fraction of an electron-volt. The rise inward is steeper, because \(\kappa(\beta_E(a_0))\,k e^{2}/r\) grows as \(1/r\) while \(V_E\) remains bounded: at \(r=a_0/5\) the trial function already stands about \(5.9\,\mathrm{eV}\) above the minimum, and at the groove the \(1/r\) piece of \(Q\) stands thousands of electron-volts above it. The groove is excluded by the quantum-curvature contribution of any exponential whose decay is fixed at atomic size.
+
+Table~\ref{tab:energies} keeps the resulting energies distinct. The groove depth is the greatest electrostatic binding of the unlike pair, attained at \(210.8\,\mathrm{fm}\). The static work \(-V_E(a_0)\) is the integral of \(F_E\) from the Bohr radius to infinity. The trial rise \(\Delta_{\infty}\) is a property of one prescribed exponential and of the function \(V_E+Q\), measured from the asymptote of that same function. The Rydberg energy is the spectroscopic ionization energy of hydrogen. The first three are evaluations inside the static channel, and they are the Bohr case of the strict order~\eqref{eq:order}. The fourth is an observational input. Equality of any two of them is not a consequence of~\eqref{eq:constitutive}.
+
+\begin{table}[ht]
+\centering
+\caption{Four hydrogen energies, and what each one measures. The first three are evaluations of the signed channel on CODATA~2018 constants. The Rydberg energy is not computed from \(\beta_E\).}
+\label{tab:energies}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.22\textwidth}R{0.16\textwidth}L{0.52\textwidth}@{}}
+\toprule
+Quantity & Scale & What it is \\
+\midrule
+Groove depth \(-\frac{\alpha}{4}m_e c^{2}\) & \(-932.2\,\mathrm{eV}\) &
+Global minimum of \(V_E\), at every barrier \(r_{E,n}^{\mathrm{null}}\) \\
+Static work \(-V_E(a_0)\) & \(26.82\,\mathrm{eV}\) &
+Work of \(F_E\) from \(a_0\) to infinity \\
+Trial rise \(\Delta_{\infty}\) & \(0.389\,\mathrm{eV}\) &
+Rise of \(V_E+Q\) from the minimum at \(a_0\) up to its own asymptote, for \(a=a(a_0)\) \\
+Rydberg energy & \(13.6\,\mathrm{eV}\) &
+Observational ionization energy; not an output of the static channel \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A pointwise reading of \(V_E(a_0)+Q(a_0)\) that discarded the asymptote would mix the cancelled constant \(-\hbar^{2}/(2m_e a^{2})\) into a supposed binding energy. That constant is present at infinity for this trial function, since \(Q\not\to 0\) as \(r\to\infty\). It is not an ionization threshold. The threshold of the operator \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\) is a different mathematical object, and it is not evaluated here.
+
+% ============================================================================
+\section{The barrier sequence and the Rydberg ladder}
+\label{sec:rydberg}
+% ============================================================================
+
+The Bohr--Rydberg radii and the time-reversal barriers are both discrete, and they run in opposite directions. Indexed by \(n=1,2,3,\dots\) from the ground outward, the circular Bohr radii and the barrier radii compare as
+\begin{equation}
+\label{eq:two-ladders}
+r_n^{\mathrm{Bohr}}=n^{2}a_0=n^{2}\,\frac{\ell_E}{\alpha},
+\qquad
+r_{E,n-1}^{\mathrm{null}}
+=\frac{\ell_E}{\sinh^{2}\!\bigl((n-\tfrac12)\pi/\sqrt{2}\bigr)}.
+\end{equation}
+The first sequence increases quadratically and already at \(n=1\) equals \(137.036\,\ell_E\). The second decreases geometrically: it starts at \(0.5458\,\ell_E\), and the next barrier is already \(r_{E,1}^{\mathrm{null}}\approx 0.00512\,\ell_E\). No reindexing makes \(n^{2}/\alpha\) track \(1/\sinh^{2}((n-\tfrac12)\pi/\sqrt{2})\). The electron-shell account records the same geometric contraction and draws the same conclusion for the shell capacities: the integers \(n\) in \(2n^{2}\) are not the barrier indices~\cite{dst-shell}. For hydrogen the conclusion is sharper, because a one-electron atom has no multi-electron polyhedron whose size might be mistaken for a Rydberg orbit. The only one-electron length that the curvature balance associates with \(a_0\) is the decay length \(a(a_0)\), and that length is \(2.960\%\) larger than \(a_0\), not an integer multiple of it.
+
+The spectroscopic formula \(E_n=-\mathrm{Ry}/n^{2}\), the distinction between the infinite-mass Rydberg \(\mathrm{Ry}_{\infty}\) and the hydrogen Rydberg \(\mathrm{Ry}_{\mathrm{H}}=\mathrm{Ry}_{\infty}/(1+m_e/m_p)\), and the line series built on those terms are measurements of transition frequencies. The ratio \(m_e/m_p\) lies near \(5.446\times 10^{-4}\), so the reduced-mass factor \(1/(1+m_e/m_p)\) lies near \(0.999456\). The Bohm force~\eqref{eq:FQ} is written with \(m_e\), not with the reduced mass \(\mu=m_e m_p/(m_e+m_p)\). The static angle \(\beta_E\) does not produce the factor. It remains an observational kinematic correction.
+
+The matter wave that the electron-shell account does recognize is the plane-wave de Broglie phase \((Et-\mathbf{p}\cdot\mathbf{x})/\hbar\). It is not closed on a circumference about the proton. One full turn of the compact \(\mathrm{SU}(2)\) dual rotor restores every spatial direction while sending a spinor to \(-1\), and a second turn restores the spinor; the rotor carries no linear momentum and does not impose \(pr=n\hbar\)~\cite{dst-main,dst-shell}. The ground directional response derived in the next section has \(l(l+1)=0\), in agreement with the absence of a centrifugal term and in disagreement with a ground Bohr circle of angular momentum \(\hbar\).
+
+What the static channel therefore asserts about the hydrogen spectrum is a negative structural statement, recorded so that it is not later read as an omission: the eigenvalues of \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\), the fine-structure intervals, the Lamb shift, and the hyperfine interval are not fixed by the force zero~\eqref{eq:Fnet}. The force zero fixes the decay length~\eqref{eq:a-of-r} and the restoring sign~\eqref{eq:signs}.
+
+% ============================================================================
+\section{The monopole seat}
+\label{sec:seat}
+% ============================================================================
+
+\subsection{One ray of the capacity \texorpdfstring{\(2\)}{2}}
+
+The principal capacities \(2,8,18,32\) count seats, not radii~\cite{dst-shell}. A real directional pattern of harmonic degree \(l\) spans \(2l+1\) modes, and the squared angular-momentum response of that pattern is \(l(l+1)\). Degree \(l=0\) is the monopole: one pattern, the same value in every direction, and \(l(l+1)=0\). In the compact dual sector each directional mode accommodates one unit \(\mathrm{SU}(2)\) spinor and its unique orthogonal spin-reversed partner, so the monopole holds two seats. Summing \(2(2l+1)\) through degree \(n-1\) produces the capacity \(2n^{2}\). The integer \(n=1\) is this cumulative count for the monopole alone, equal to \(2\). It is not the barrier index in~\eqref{eq:layers}, and it is not the Bohr index in~\eqref{eq:two-ladders}.
+
+Neutral hydrogen occupies one of those two monopole rays. The occupied ray is a dual spinor \(u\in\mathbb{C}^{2}\). Its partner \(u_{\perp}=(-\bar{u}_1,\bar{u}_0)^{\top}\) is orthogonal to \(u\), reverses the Bloch vector, and exhausts \(\mathbb{C}^{2}\): no third mutually orthogonal nonzero dual spinor exists on the same seat~\cite{dst-shell}. The second ray is empty in the neutral atom. Emptiness of the partner ray is the one-electron character of hydrogen, expressed in the same algebra that forbids a third electron on the monopole.
+
+The radial home of that occupied ray, in the present account, is the curvature balance of Section~\ref{sec:balance}, not a planetary orbit and not the groove. The electron shell is the spherical region in which the electron can move; the orbital, in the sense of the electron-shell account, is a stationary directional configuration. For the monopole the directional pattern is isotropic, which is why the trial amplitude was taken to be a function of \(r\) alone. Higher degrees \(l=1,2,3\) are further seats, with responses \(l(l+1)=2,6,12\). A single electron of hydrogen does not fill them. Assigning those seats, and assigning any radial nodes they might carry under the Hamiltonian of \(V_E\), is part of the eigenvalue problem left outside the static channel in Section~\ref{sec:rydberg}.
+
+\subsection{The second ray, and the molecule}
+
+The configuration that occupies both monopole rays is a different system: one proton and two electrons. On a sphere of fixed radius, with the chord in the outer well, the pair potential of the two electrons decreases as the chord increases, so the antipode is the angular minimum~\cite{dst-shell}. The radial equilibrium of that diameter, for nuclear charge \(Z=1\), lies in the outer well at
+\begin{equation}
+\label{eq:hydride}
+\frac{R}{\ell_E}\approx 1.4601
+\quad(564\,\mathrm{fm}),
+\qquad
+V\approx -0.2850\,\frac{k e^{2}}{\ell_E}.
+\end{equation}
+Since \(k e^{2}/\ell_E=\alpha m_e c^{2}\approx 3.729\times 10^{3}\,\mathrm{eV}\), the static energy~\eqref{eq:hydride} is about \(-1.06\times 10^{3}\,\mathrm{eV}\). That number is the electrostatic energy of the diameter at a separation of a few Compton wavelengths. It is not the electron affinity of hydrogen, which is an electron-volt spectroscopic datum and is listed among the boundaries in Section~\ref{sec:conclusions}. The neutral atom has no second electron, so the diameter force balance is not the ground configuration of \(\mathrm{H}\).
+
+The covalent molecule is a further system. Two protons and two electrons, in the midplane family with scale ratio \(\lambda=1\), possess a unique stable equilibrium in the outer well, the covalent square of side \(a_{\mathrm{sq}}\approx 1.2080\,\ell_E\approx 466.5\,\mathrm{fm}\), and the twelve-coordinate Hessian at that square is positive on every non-rigid mode~\cite{dst-shell}. The square is a two-center configuration. It is not a state of the one-proton atom, and the side \(a_{\mathrm{sq}}\) is not \(a_0\). Identifying the two lengths would replace \(\ell_E=\hbar/(m_e c)\) by a hypothetical length of order \(a_0\) and would move the first barrier out to a substantial fraction of \(a_0\), contradicting laboratory attraction at atomic radii inside that fraction~\cite{dst-shell}.
+
+% ============================================================================
+\section{Scale hierarchy of the hydrogen atom}
+\label{sec:scales}
+% ============================================================================
+
+The point-charge formulae~\eqref{eq:VE} describe a proton only where the proton's charge distribution is small beside the separation under discussion. CODATA~2018 places the proton root-mean-square charge radius at \(0.8414\,\mathrm{fm}\)~\cite{codata2018}. Table~\ref{tab:hierarchy} compares that radius with the electromagnetic and nuclear lengths that enter the hydrogen account.
+
+\begin{table}[ht]
+\centering
+\caption{Lengths in the hydrogen account. Electromagnetic radii use \(\ell_E=\hbar/(m_e c)\approx 386.16\,\mathrm{fm}\). The proton radius and the nuclear barrier are observational.}
+\label{tab:hierarchy}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrL{0.46\textwidth}@{}}
+\toprule
+Symbol & \(r/\ell_E\) & Length & Role in hydrogen \\
+\midrule
+\(r_p\) & --- & \(0.8414\,\mathrm{fm}\) & Proton rms charge radius (CODATA~2018) \\
+\(r_{\mathrm{nuc},0}^{\mathrm{null}}\) & --- & \(0.5\text{--}1\,\mathrm{fm}\) & First barrier of the mass channel \\
+\(r_{E,1}^{\mathrm{null}}\) & \(0.00512\) & \(1.98\,\mathrm{fm}\) & Second electromagnetic barrier \\
+\(r_{E,0}^{\mathrm{eq}}\) & \(0.04817\) & \(18.6\,\mathrm{fm}\) & Inner edge of the first reversed layer \\
+\(r_{E,0}^{\mathrm{null}}\) & \(0.54577\) & \(210.8\,\mathrm{fm}\) & Outermost groove, depth \(-932.2\,\mathrm{eV}\) \\
+\(a(a_0)\) & \(141.09\) & \(54.49\,\mathrm{pm}\) & Decay length that balances at \(a_0\) \\
+\(a_0\) & \(137.036\) & \(52.918\,\mathrm{pm}\) & Bohr radius, force zero of that decay \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three comparisons fix the domain of the point-charge hydrogen atom.
+\begin{enumerate}
+  \item \(a_0/r_p\approx 6.3\times 10^{4}\) and \(r_{E,0}^{\mathrm{null}}/r_p\approx 250\). Both the curvature balance and the outermost groove lie far outside the proton. The softening \(\kappa(\beta_E(a_0))\approx 0.971253\) is a property of the electron's Compton length, \(\ell_E/a_0=\alpha\), not a finite-size correction from \(r_p\).
+  \item The second electromagnetic barrier, \(r_{E,1}^{\mathrm{null}}\approx 1.98\,\mathrm{fm}\), is only a few proton radii, and the nuclear mass-channel barrier lies in the same femtometer interval. Deeper sign layers are not a point-charge exterior in which a hydrogen electron moves. The outer-well account does not use them.
+  \item Between the groove and the Bohr radius the electromagnetic channel remains in forward time, \(\Omega_E>0\), and the net trial force~\eqref{eq:signs} points outward. The reversed layer, where the proton would repel the electron, lies inside the groove and outside the support that a normalized atomic exponential gives to the deep interior.
+\end{enumerate}
+
+The mass channel at nuclear overlap is repulsive inside its own first barrier and bounded, with \(|\kappa|\le|\kappa_{\min}|\approx 0.02584\) on the first reversed mass layer~\cite{dst-shell}. That core reinforces exclusion when two electrons overlap at femtometer separation. Neutral hydrogen has one electron, so the core is not what holds the electron at \(a_0\). The hold at \(a_0\) is the electromagnetic curvature balance.
+
+% ============================================================================
+\section{The formal radial frequency}
+\label{sec:vibration}
+% ============================================================================
+
+A simple zero of an outward force with \(F_{\mathrm{out}}'(r_*)=- (k e^{2}/\ell_E^{3})\,K\) and \(K>0\) defines a linear angular frequency \(\omega^{2}=K k e^{2}/(m\ell_E^{3})\) for a mass \(m\) vibrating through the root~\cite{dst-shell}. At the hydrogen curvature balance, \(m=m_e\) and \(K=\ell_E^{3}S(a_0)\approx 1.100\times 10^{-8}\). Using \(k e^{2}=\alpha\hbar c\) and \(\hbar=m_e c\ell_E\),
+\begin{equation}
+\label{eq:omega}
+\omega=\frac{c}{\ell_E}\sqrt{K\alpha},
+\qquad
+\hbar\omega=m_e c^{2}\sqrt{K\alpha}\approx 4.58\,\mathrm{eV}.
+\end{equation}
+The same \(K\), truncated as the weak-field expansion \(4\alpha^{4}-(84/5)\alpha^{5}\), equals \(1.0995\times 10^{-8}\) and changes~\eqref{eq:omega} only in the last quoted figure. The quartic groove is not an instance of this formula: its linear curvature vanishes, and its frequency depends on amplitude.
+
+The formal quantum of~\eqref{eq:omega} is thermally frozen in the sense of the geometric occupation \(1/(\mathrm{e}^{x}-1)\) with \(x=\hbar\omega/(k_B T)\). At \(300\,\mathrm{K}\), where \(k_B T\approx 0.02585\,\mathrm{eV}\)~\cite{dst-shell}, one has \(x\approx 177\). That fact does not make \(4.58\,\mathrm{eV}\) a spectral line. The zero-point root-mean-square width of the same formal oscillator is
+\begin{equation}
+\label{eq:rms}
+\sqrt{\frac{\hbar}{2 m_e\omega}}
+=\frac{\ell_E}{\sqrt{2\sqrt{K\alpha}}}
+\approx 1.72\,a_0.
+\end{equation}
+In the weak field, \(\kappa\approx 1-4\ell_E/r\), so the ratio of the first radial derivative of \(\kappa\) to its second is of order \(r\). A displacement comparable to \(a_0\) leaves the linear piece \(-k e^{2} S(a_0)\,\delta r\). The width~\eqref{eq:rms} is of that order. The harmonic reading is then an expansion outside its neighborhood, and \(\hbar\omega\) is not an interval in the hydrogen spectrum. The same conclusion follows from the shape in Section~\ref{sec:normalizable}: the trial well rises by only a fraction of an electron-volt between \(a_0\) and \(2a_0\), so the restoring force, while strictly signed as in~\eqref{eq:signs}, is shallow across the atomic scale. Shallowness is the weak-field content of \(K\sim 4\alpha^{4}\).
+
+The groove, the static work, the trial rise, and this formal quantum are four consequences of one force law, and they sit at four different scales. The laboratory line spectrum is a fifth quantity, measured, and not identified with any of the four.
+
+% ============================================================================
+\section{Conclusions and the ledger}
+\label{sec:conclusions}
+% ============================================================================
+
+Neutral hydrogen in the signed-time electron shell is a one-electron monopole configuration in the outer positive-time well. The principal consequences of specializing the electron-shell account to that system are the following.
+\begin{enumerate}
+  \item \textbf{A quartic groove without a centrifugal term.} For one proton and one electron the signed potential is bounded below by \(-\frac{\alpha}{4}m_e c^{2}\approx -932.2\,\mathrm{eV}\), and every time-reversal barrier is a smooth quartic minimum. The outermost groove lies at \(r_{E,0}^{\mathrm{null}}\approx 210.8\,\mathrm{fm}\approx a_0/251.1\). Inside it, \(\Omega_E<0\) and the proton repels the electron. Outside it, the laboratory signs hold.
+  \item \textbf{One restoring curvature balance for every square-integrable exponential decay.} The outward Bohm force of \(\mathrm{e}^{-r/a}\) cancels the signed attraction at a single outer-well radius if and only if \(a>a_0\), and that radius is restoring because \(d\kappa/dr>0\). Every \(a\le a_0\) is unbalanced, with net force outward on the whole outer well. The decay that balances at \(a_0\) is \(a(a_0)\approx 1.02960\,a_0\). At that radius \(\Omega_E\approx 0.992729\) and the mass channel is negligible beside the charge channel, smaller by a factor between \(4.537\times 10^{-40}\) and \(4.539\times 10^{-40}\).
+  \item \textbf{The groove is not the seat of a normalizable exponential.} Placing the force zero on \(r_{E,0}^{\mathrm{null}}\) requires \(a\to\infty\), which is not square-integrable. For the decay fixed at \(a(a_0)\), the net force between the groove and \(a_0\) points outward.
+  \item \textbf{Three static energies and the Rydberg energy measure different things.} Throughout the outer well, \(0<\kappa(\beta_E)\,k e^{2}/r<-V_E(r)<\frac{\alpha}{4}m_e c^{2}\). At every curvature balance the trial function has a strict global minimum, and the rise from that minimum to spatial infinity equals the virial defect \(\Delta(r_*)\). The Bohr case is a groove depth of \(-932.2\,\mathrm{eV}\), a static work from \(a_0\) of \(26.82\,\mathrm{eV}\), and a trial rise \(\Delta(a_0)\approx 0.389\,\mathrm{eV}\). The spectroscopic Rydberg energy is none of these. The barriers contract inward as \(\mathrm{e}^{-\sqrt{2}\pi n}\) and do not reproduce \(n^{2}a_0\). The formal linear quantum \(\hbar\omega\approx 4.58\,\mathrm{eV}\) about the force zero has zero-point width \(\approx 1.72\,a_0\) and is not a line.
+  \item \textbf{The ground seat is one monopole ray.} The capacity \(2\) is the monopole together with its two orthogonal dual-spinor rays, and \(l(l+1)=0\). Neutral hydrogen occupies one ray. The hydride diameter and the covalent square are different configurations, at \(1.4601\,\ell_E\) and \(1.2080\,\ell_E\), and neither length is \(a_0\).
+\end{enumerate}
+
+The Bohr cap \(\ell_E<U_0^{\mathrm{null}}a_0\) is satisfied by \(\hbar/(m_e c)\) with more than two orders of magnitude to spare, and the point-charge reading is consistent with the separation of \(a_0\) and of the outermost groove from the proton radius. Table~\ref{tab:ledger} records what this hydrogen specialization derives, what it takes as input, and what it leaves untouched.
+
+\begin{table}[ht]
+\centering
+\caption{Ledger for the hydrogen atom in the static scalar electron-shell channel.}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}L{0.24\textwidth}L{0.70\textwidth}@{}}
+\toprule
+Class & Content \\
+\midrule
+Consequences for hydrogen &
+The bounded potential \(V_E\) and the sign-reversing force \(F_E\); the quartic groove of depth \(-\frac{\alpha}{4}m_e c^{2}\) at \(r_{E,0}^{\mathrm{null}}\approx a_0/251.1\); uniqueness and global restoration of the curvature balance for every \(a>a_0\), and absence of a root for every \(a\le a_0\); the lengthening \(a(a_0)/a_0\approx 1.02960\); forward time \(\Omega_E(a_0)\approx 0.992729\); expulsion of every square-integrable pure exponential from the groove; the strict order \(0<\kappa\,k e^{2}/r<-V_E<k e^{2}/(4\ell_E)\) on the whole outer well, and the identification of the trial rise with the virial defect at every curvature balance; the static work \(-V_E(a_0)\approx 26.82\,\mathrm{eV}\); the trial rise \(\Delta(a_0)\approx 0.389\,\mathrm{eV}\); the formal linear values \(\hbar\omega\approx 4.58\,\mathrm{eV}\) and zero-point width \(\approx 1.72\,a_0\), together with the conclusion that the width leaves the linear regime; occupation of one monopole ray, with \(l(l+1)=0\); separation of that configuration from the hydride diameter and from the covalent square. \\
+Observational inputs &
+The fine-structure constant \(\alpha\); the identification \(\ell_E=\hbar/(m_e c)\); the masses \(m_e\) and \(m_p\); the gravitational constant \(G\) in the two-channel comparison; the nuclear barrier interval \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\); the proton rms charge radius; the thermal constants used only to quote \(k_B T\) at \(300\,\mathrm{K}\). \\
+Boundaries of the static scalar channel &
+Eigenvalues of \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\), including the Rydberg series; the reduced-mass factor \(1/(1+m_e/m_p)\); fine structure, the Lamb shift, and hyperfine structure; the electron affinity of hydrogen; radiative transition probabilities; proton-structure corrections to spectroscopic intervals; a self-consistent amplitude whose Bohm force is recomputed as the amplitude evolves. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{bohr1913}
+N.~Bohr,
+``On the constitution of atoms and molecules,''
+\textit{Philos.\ Mag.} \textbf{26}, 1--25 (1913).
+\url{https://doi.org/10.1080/14786441308634955}.
+
+\bibitem{schrodinger1926}
+E.~Schr\"odinger,
+``Quantisierung als Eigenwertproblem,''
+\textit{Ann.\ Phys.} \textbf{79}, 361--376 (1926).
+\url{https://doi.org/10.1002/andp.19263840404}.
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A Suggested Interpretation of the Quantum Theory in Terms of ``Hidden'' Variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\end{thebibliography}
+
+\end{document}

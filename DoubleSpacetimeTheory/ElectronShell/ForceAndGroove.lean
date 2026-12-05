@@ -11,7 +11,8 @@ and `papers/japanese/dst-electron-shell-ja.tex`:
 1. **Weak-field series algebra**: exact rational coefficients for
    `Ω_E(U) = 1 - U + (1/2) U² - (3/10) U³ + (57/280) U⁴`,
    `V_E / (k q₁ q₂ / r) = 1 - 2 U + (14/5) U² - (113/35) U³`,
-   `κ(U) = 1 - 4 U + (42/5) U² - (452/35) U³`, and
+   `κ(U) = 1 - 4 U + (42/5) U² - (452/35) U³`,
+   `v(U) - κ(U) = 2 U - (28/5) U² + (339/35) U³`, and
    `S(r) = 4 ℓ / r⁴ - (84/5) ℓ² / r⁵`.
 2. **Asymptotic geometric layer contraction**:
    `r_{E, n+1}^null / r_{E, n}^null → exp(-√2 π)` as `n → ∞`.
@@ -108,6 +109,7 @@ inverting `U = sinh(β/√2)² = y/2 + y²/12 + y³/180 + y⁴/5040 + O(y⁵)` (
 `Ω_E = cos β = 1 - U + (1/2)U² - (3/10)U³ + (57/280)U⁴ + O(U⁵)`,
 `V_E / (k q₁ q₂ / r) = (1 - Ω_E⁴) / (4U) = 1 - 2U + (14/5)U² - (113/35)U³ + O(U⁴)`,
 `κ(U) = d/dU [U · V_E/(k q₁ q₂ / r)] = 1 - 4U + (42/5)U² - (452/35)U³ + O(U⁴)`,
+the virial defect `v(U) - κ(U) = 2U - (28/5)U² + (339/35)U³ + O(U⁴)`,
 and `S(r) = (1/r²) dκ/dr = 4 ℓ / r⁴ - (84/5) ℓ² / r⁵ + O(ℓ³/r⁶)`. -/
 theorem weak_field_series_exact :
     let y : Fin 5 → ℚ := ![0, 2, -(2 / 3), 16 / 45, -(8 / 35)]
@@ -135,6 +137,12 @@ theorem weak_field_series_exact :
       2 * (V_num 2 / 4) = -4 ∧
       3 * (V_num 3 / 4) = 42 / 5 ∧
       4 * (V_num 4 / 4) = -(452 / 35)) ∧
+    -- v(U) - κ(U) = 2 U - (28/5) U² + (339/35) U³ + O(U⁴),
+    -- the coefficient of U^k in κ being (k + 1) times its coefficient in v
+    ((V_num 1 / 4) - 1 * (V_num 1 / 4) = 0 ∧
+      (V_num 2 / 4) - 2 * (V_num 2 / 4) = 2 ∧
+      (V_num 3 / 4) - 3 * (V_num 3 / 4) = -(28 / 5) ∧
+      (V_num 4 / 4) - 4 * (V_num 4 / 4) = 339 / 35) ∧
     -- S(r) leading coefficients: 4 ℓ / r⁴ - (84/5) ℓ² / r⁵
     (-(1 : ℚ) * (-4) = 4 ∧ -(2 : ℚ) * (42 / 5) = -(84 / 5)) := by
   dsimp only
