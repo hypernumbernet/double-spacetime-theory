@@ -1,11 +1,13 @@
 import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
+import DoubleSpacetimeTheory.Quantum.Entanglement
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 /-!
 # Neutral hydrogen: virial defect and the trial well
 
 This module specializes the signed electron-shell channel to one proton and one
-electron. On the whole outer positive-time well it records five facts used by
+electron. On the whole outer positive-time well it records six facts used by
 `papers/atoms/dst-hydrogen.tex`:
 
 1. **Strict energy ordering.** At every radius `r > r_{E,0}^null`,
@@ -27,9 +29,16 @@ electron. On the whole outer positive-time well it records five facts used by
    and one factor `ε` common to every level, once two levels have different
    weights `n (2 ℓ + 1)`. The weights of `1s`, `2s`, and `2p` are `1`, `2`,
    and `6`.
+6. **Monopole response.** The half-turns about the first and third axes are
+   rotations. The only vector fixed by both is zero, so every spatial vector
+   locked to the monopole vanishes. `(σ · a)² = |a|² I`, every eigenvalue of
+   `σ · a` has that square, and both signs are attained on a coordinate axis.
+   The cyclic frequency of the resulting interval `2 μ_B |B|`, per tesla, lies
+   strictly between `27.992486 GHz` and `27.992496 GHz` at the CODATA 2018
+   electron mass.
 -/
 
-open Real Filter Topology
+open Real Filter Topology Matrix
 
 namespace DoubleSpacetimeTheory
 
@@ -683,6 +692,147 @@ theorem hydrogen_1s_2s_2p_shift_obstruction {lam eps : ℚ} :
   · intro h1 h2
     exact no_uniform_factor_cancels_fractional_shift (n₁ := 2) (ℓ₁ := 0) (n₂ := 2) (ℓ₂ := 1)
       (by decide) (by decide) (by decide) h1 h2
+
+/-! ### Vectors locked to the monopole -/
+
+/-- Half-turn about the third axis, `(x, y, z) ↦ (-x, -y, z)`. -/
+def halfTurnAxis3 : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![(-1 : ℝ), 0, 0; 0, -1, 0; 0, 0, 1]
+
+/-- Half-turn about the first axis, `(x, y, z) ↦ (x, -y, -z)`. -/
+def halfTurnAxis1 : Matrix (Fin 3) (Fin 3) ℝ :=
+  !![1, 0, 0; 0, (-1 : ℝ), 0; 0, 0, -1]
+
+private lemma halfTurn_rotation (M : Matrix (Fin 3) (Fin 3) ℝ)
+    (hM : M = !![(-1 : ℝ), 0, 0; 0, -1, 0; 0, 0, 1] ∨
+      M = !![1, 0, 0; 0, (-1 : ℝ), 0; 0, 0, -1]) :
+    M.transpose * M = 1 ∧ M.det = 1 := by
+  rcases hM with rfl | rfl
+  · refine ⟨?_, ?_⟩
+    · ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_three]
+    · simp [Matrix.det_fin_three]
+  · refine ⟨?_, ?_⟩
+    · ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_three]
+    · simp [Matrix.det_fin_three]
+
+/-- Both monopole half-turns are rotations: each squares to the identity through
+`Mᵀ M = 1`, and each has determinant `1`. -/
+theorem hydrogen_monopole_halfTurns_are_rotations :
+    halfTurnAxis3.transpose * halfTurnAxis3 = 1 ∧ halfTurnAxis3.det = 1 ∧
+      halfTurnAxis1.transpose * halfTurnAxis1 = 1 ∧ halfTurnAxis1.det = 1 := by
+  obtain ⟨h3s, h3d⟩ := halfTurn_rotation halfTurnAxis3 (Or.inl rfl)
+  obtain ⟨h1s, h1d⟩ := halfTurn_rotation halfTurnAxis1 (Or.inr rfl)
+  exact ⟨h3s, h3d, h1s, h1d⟩
+
+/-- A spatial vector fixed by both monopole half-turns is zero. The permanent
+electric dipole, the orbital magnetic moment, and the electric-dipole amplitude
+between two monopole seats are vectors of this kind. -/
+theorem hydrogen_monopole_vector_vanishes (v : Fin 3 → ℝ)
+    (h3 : halfTurnAxis3 *ᵥ v = v) (h1 : halfTurnAxis1 *ᵥ v = v) : v = 0 := by
+  have h30 : -v 0 = v 0 := by
+    simpa [halfTurnAxis3, mulVec, dotProduct, Fin.sum_univ_three] using congrFun h3 0
+  have h31 : -v 1 = v 1 := by
+    simpa [halfTurnAxis3, mulVec, dotProduct, Fin.sum_univ_three] using congrFun h3 1
+  have h12 : -v 2 = v 2 := by
+    simpa [halfTurnAxis1, mulVec, dotProduct, Fin.sum_univ_three] using congrFun h1 2
+  have hv0 : v 0 = 0 := by linarith
+  have hv1 : v 1 = 0 := by linarith
+  have hv2 : v 2 = 0 := by linarith
+  ext i
+  fin_cases i <;> simp [hv0, hv1, hv2]
+
+/-! ### Spin interval of the occupied ray -/
+
+/-- `(σ · a)² = |a|² I`. -/
+theorem pauliDot_sq (a₁ a₂ a₃ : ℝ) :
+    pauliDot a₁ a₂ a₃ * pauliDot a₁ a₂ a₃ =
+      (↑(a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [pauliDot, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply] <;>
+    ring_nf <;> simp [Complex.I_sq]
+
+/-- Every eigenvalue of `σ · a` squares to `|a|²`. -/
+theorem pauliDot_eigenvalue_sq {a₁ a₂ a₃ : ℝ} {ev : ℂ} {v : Fin 2 → ℂ}
+    (hv : v ≠ 0) (h : pauliDot a₁ a₂ a₃ *ᵥ v = ev • v) :
+    ev ^ 2 = ↑(a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2) := by
+  set M := pauliDot a₁ a₂ a₃
+  set s : ℂ := ↑(a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2)
+  have hsq : M * M = s • (1 : Matrix (Fin 2) (Fin 2) ℂ) := pauliDot_sq a₁ a₂ a₃
+  have hstep : (M * M) *ᵥ v = ev ^ 2 • v := by
+    calc
+      (M * M) *ᵥ v = M *ᵥ M *ᵥ v := (mulVec_mulVec v M M).symm
+      _ = M *ᵥ (ev • v) := by rw [h]
+      _ = ev • M *ᵥ v := by rw [mulVec_smul]
+      _ = ev • ev • v := by rw [h]
+      _ = (ev * ev) • v := by rw [smul_smul]
+      _ = ev ^ 2 • v := by rw [pow_two]
+  have hs : s • v = ev ^ 2 • v := by
+    calc
+      s • v = (s • (1 : Matrix (Fin 2) (Fin 2) ℂ)) *ᵥ v := by
+        rw [smul_mulVec, one_mulVec]
+      _ = (M * M) *ᵥ v := by rw [hsq]
+      _ = ev ^ 2 • v := hstep
+  have hdiff : (ev ^ 2 - s) • v = 0 := by
+    rw [sub_smul, hs, sub_self]
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hv
+  have hi0 : v i ≠ 0 := by simpa using hi
+  have hcomp : (ev ^ 2 - s) * v i = 0 := by
+    simpa [Pi.smul_apply, smul_eq_mul] using congrFun hdiff i
+  exact sub_eq_zero.mp (mul_right_cancel₀ hi0 (by simpa using hcomp))
+
+/-- Along a coordinate axis both orientations are attained, and they differ by `2 B`. -/
+theorem hydrogen_spin_axis_orientations (B : ℝ) :
+    pauliDot 0 0 B *ᵥ ![1, 0] = (↑B : ℂ) • ![1, 0] ∧
+      pauliDot 0 0 B *ᵥ ![0, 1] = (-↑B : ℂ) • ![0, 1] ∧
+      (↑B : ℂ) - (-↑B : ℂ) = ↑(2 * B) := by
+  refine ⟨?_, ?_, ?_⟩
+  · ext i
+    fin_cases i <;>
+      simp [pauliDot, mulVec, dotProduct, Fin.sum_univ_two]
+  · ext i
+    fin_cases i <;>
+      simp [pauliDot, mulVec, dotProduct, Fin.sum_univ_two]
+  · push_cast
+    ring
+
+/-- The cyclic frequency of the interval `2 μ_B |B|` is the cyclotron frequency
+over `2 π`. With `μ_B = e ℏ / (2 m)` and `h = 2 π ℏ`,
+`2 μ_B |B| / h = e |B| / (2 π m)` at `|B| = 1`. -/
+theorem hydrogen_zeeman_frequency_eq (e ℏ m : ℝ) (hm : m ≠ 0) (hℏ : ℏ ≠ 0) :
+    2 * (e * ℏ / (2 * m)) / (2 * π * ℏ) = e / (2 * π * m) := by
+  field_simp [hm, hℏ]
+
+/-- At the CODATA 2018 electron mass, the cyclic frequency per tesla of the
+interval `2 μ_B |B|` lies strictly between `27.992486 GHz` and `27.992496 GHz`.
+The quotient is `e / (2 π m_e)`. -/
+theorem hydrogen_zeeman_frequency_bracket :
+    let e : ℝ := 1.602176634e-19
+    let me : ℝ := 9.1093837015e-31
+    27.992486e9 < e / (2 * π * me) ∧ e / (2 * π * me) < 27.992496e9 := by
+  intro e me
+  have he : (0 : ℝ) < e := by norm_num
+  have hme : (0 : ℝ) < me := by norm_num
+  refine ⟨?_, ?_⟩
+  · have hπ : π < 3.141593 := pi_lt_d6
+    have hdenπ : 0 < 2 * π * me := by positivity
+    have hden : 0 < 2 * 3.141593 * me := by positivity
+    have hcmp : e / (2 * 3.141593 * me) < e / (2 * π * me) :=
+      div_lt_div_of_pos_left he hdenπ
+        (mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hπ (by norm_num)) hme)
+    have hrat : 27.992486e9 < e / (2 * 3.141593 * me) := by norm_num
+    exact lt_trans hrat hcmp
+  · have hπ : 3.141592 < π := pi_gt_d6
+    have hden : 0 < 2 * 3.141592 * me := by positivity
+    have hcmp : e / (2 * π * me) < e / (2 * 3.141592 * me) :=
+      div_lt_div_of_pos_left he hden
+        (mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hπ (by norm_num)) hme)
+    have hrat : e / (2 * 3.141592 * me) < 27.992496e9 := by norm_num
+    exact lt_trans hcmp hrat
 
 end DoubleSpacetimeTheory
 
