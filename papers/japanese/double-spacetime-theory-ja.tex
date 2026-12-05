@@ -6,6 +6,7 @@
 \usepackage{hyperref}
 
 \geometry{margin=25mm}
+\emergencystretch=3em
 
 \title{二重時空理論：\\符号付き時間と地平なき重力の代数的存在論}
 
@@ -1053,7 +1054,8 @@ a(r)=\frac{a_{0}}{\kappa\bigl(\beta_E(r)\bigr)}>a_{0}=\frac{\hbar^{2}}{m_e k e^{
   \item \textbf{多電子釣り合い、共有結合正方形、および対称結合角。} 外側の正時間井戸（\(r>r_{E,0}^{\mathrm{null}}\)、すなわち \(0<\beta_E<\pi/2\)）では、変調因子 \(\kappa(\beta_E)\) は \(d\kappa/d\beta_E<0\) すなわち \(d\kappa/dr>0\) を満たし、\(r_{E,0}^{\mathrm{null}}\) における \(0\) から無限遠の \(1\) へ向かって狭義単調増加する。したがって \(r_{E,0}^{\mathrm{null}}\) のすぐ外側では近距離の原子核引力がより遠距離の電子間斥力に比べて抑制されるため、対称な多電子配置は古典軌道も遠心力項もなしに外側の正時間井戸の内部で直接に復元的な動径均衡を獲得する。
   \begin{enumerate}
     \item 原点の原子核 \(+Ze\)（\(Z\ge 1\)）を挟む対称な二電子直径（\((\pm r,0,0)\) に二個の電子）では、外向き動径力は \(F_{2e}(r)=\bigl(-Z\kappa(\beta_E(r))+\tfrac14\kappa(\beta_E(2r))\bigr)ke^{2}/r^{2}\) であり、\(r=r_{E,0}^{\mathrm{null}}\) で厳密に正、大 \(r\) で厳密に負となるため、外側の正時間井戸内に動径均衡 \(r_{\mathrm{eq}}>r_{E,0}^{\mathrm{null}}\) が存在する（数値的には \(Z=1\) で \(r_{\mathrm{eq}}\approx 1.460\,\ell_E\)、\(Z=2\) で \(1.045\,\ell_E\)）。
-    \item 辺長 \(a\)（対角線 \(\sqrt{2}\,a\)）の二陽子・二電子共有結合正方形では、外向き動径力は \(F_{\mathrm{sq}}(a)=\bigl(-\sqrt{2}\,\kappa(\beta_E(a))+\tfrac12\kappa(\beta_E(\sqrt{2}\,a))\bigr)ke^{2}/a^{2}\) であり、\(a=r_{E,0}^{\mathrm{null}}\) で厳密に正、大 \(a\) で厳密に負となるため、\(a_{\mathrm{eq}}\approx 1.208\,\ell_E\approx 466.5\,\mathrm{fm}\) に復元的な外側井戸均衡が存在する。
+    \item 辺長 \(a\)（対角線 \(\sqrt{2}\,a\)）の二陽子・二電子共有結合正方形では、外向き動径力は\\
+    \(F_{\mathrm{sq}}(a)=\bigl(-\sqrt{2}\,\kappa(\beta_E(a))+\tfrac12\kappa(\beta_E(\sqrt{2}\,a))\bigr)ke^{2}/a^{2}\) であり、\(a=r_{E,0}^{\mathrm{null}}\) で厳密に正、大 \(a\) で厳密に負となるため、\(a_{\mathrm{eq}}\approx 1.208\,\ell_E\approx 466.5\,\mathrm{fm}\) に復元的な外側井戸均衡が存在する。
     \item \(2\) 本（直線、\(\hat{\mathbf{u}}_{i}=(\pm 1,0,0)\)）、\(3\) 本（平面正三角、\(\cos\theta=-\tfrac12\)）、および \(4\) 本（正四面体、\(\cos\theta=-\tfrac13\)）の単位射線に配置された等しい共有電子対は、等しい対間距離と \(\sum_{i}\hat{\mathbf{u}}_{i}=0\) を満たしつつ、対間の余弦が \(-1<-\tfrac12<-\tfrac13<0\)（\(180^{\circ}\to 120^{\circ}\to 109.47^{\circ}\)）と狭義に狭まるため、符号付きクーロン力~\eqref{eq:signed-coulomb}を含む任意の中心動径力則のもとで各射線上の接線力が厳密に打ち消し合う。
   \end{enumerate}
   さらに深い第一負時間反転層（\(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\)）では、異符号電荷が斥力・同符号電荷が引力へ反転することで内側の同符号対形成領域が与えられる。
@@ -1283,7 +1285,7 @@ e_{4}^{2}=0,
   \label{eq:pga-poincare-brackets}
   \end{equation}
   残りの交換子は零である。擬スカラー \(i\) による右乗算は \(\mathfrak{l}\) 上の複素構造として作用し（\(B_{a}^{-}i=B_{a}^{+}\)、\(B_{a}^{+}i=-B_{a}^{-}\)）、一方の \(\mathfrak{n}\) をグレード \(2\) の外へ送る。
-  \item \textbf{打ち切られたヌル並進子と幾何モーター。} \eqref{eq:pga-null-vanishing} により任意の並進バイベクトル \(\Omega_{\mathrm{trans}}(a)=\frac12\sum_{\mu=0}^{3}a^{\mu}N_{\mu}\) は冪零（\(\Omega_{\mathrm{trans}}(a)\Omega_{\mathrm{trans}}(b)=0\)）であり、その指数写像は一次で厳密に打ち切られる。
+  \item \textbf{打ち切られたヌル並進子と幾何モーター。} \eqref{eq:pga-null-vanishing} により任意の並進バイベクトル\penalty10000\hspace{0pt minus 4pt}\(\Omega_{\mathrm{trans}}(a)=\frac12\sum_{\mu=0}^{3}a^{\mu}N_{\mu}\) は冪零（\(\Omega_{\mathrm{trans}}(a)\Omega_{\mathrm{trans}}(b)=0\)）であり、その指数写像は一次で厳密に打ち切られる。
   \begin{equation}
   T(a)=1+\frac12\sum_{\mu=0}^{3}a^{\mu}N_{\mu},
   \qquad
