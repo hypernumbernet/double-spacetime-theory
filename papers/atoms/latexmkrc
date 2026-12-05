@@ -1,0 +1,5 @@
+# English papers in this directory.
+# texlab walks upward and uses the nearest latexmkrc as the build root.
+# Without this file it stops at papers/latexmkrc and writes the PDF there.
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';

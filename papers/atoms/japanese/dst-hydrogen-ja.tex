@@ -1,0 +1,526 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\emergencystretch=3em
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{符号付き時間の電子殻における水素原子：\\
+四次溝、曲率釣り合い、および単極子席}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+二重時空理論の電磁チャンネルにおける中性水素は、符号付き対ポテンシャル \(V_E(r)=-\frac{k e^{2}}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr)\) によって結合された一陽子と一電子である。ここで巻き戻された双対枠の角は \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\) に従い、\(\ell_E=\hbar/(m_e c)\) であり、時間因子は符号付きノルム \(\Omega_E=\cos\beta_E\) である。遠心力項 \(L^{2}/(m_e r^{3})\) も、円周条件 \(pr=n\hbar\) も導入しない。あらゆる時間反転障壁は、すでに深さ \(-\frac{\alpha}{4}m_e c^{2}\approx -932.2\,\mathrm{eV}\) の滑らかな四次球面溝であり、最外溝は \(r_{E,0}^{\mathrm{null}}\approx 0.5458\,\ell_E\approx 210.8\,\mathrm{fm}\approx a_0/251.1\) に立つ。
+
+二乗可積分な動径指数 \(\mathrm{e}^{-r/a}\) は、その溝の上では均衡しない。そのボーム量子曲率力 \(+\hbar^{2}/(m_e a r^{2})\) が符号付きクーロン引力 \(-\kappa(\beta_E)\,k e^{2}/r^{2}\) を半径 \(r_*\) で相殺するのは、減衰長が伸長した値 \(a(r_*)=a_0/\kappa(\beta_E(r_*))\) であるときに限る。外側正時間井戸の全域で \(0<\kappa<1\) かつ \(d\kappa/dr>0\) であるため、有限な \(a>a_0\) はいずれも大域的に復元する根をちょうど一つ持ち、\(a\le a_0\) はいずれも根を持たず、根を溝の上に置くことになる極限 \(a\to\infty\) は二乗可積分ではない。ボーア半径そのもので釣り合わせるには \(a(a_0)/a_0=1/\kappa(\beta_E(a_0))\approx 1.02960\)、すなわち \(2.960\%\) の外向き伸長が必要である。その半径では \(\beta_E(a_0)=\sqrt{2}\,\operatorname{arsinh}\sqrt{\alpha}\approx 0.12066\)、\(\Omega_E\approx 0.992729\) であり、電荷チャンネルと質量チャンネルはともに引力的で、変調された質量項は電荷項より \(4.537\times 10^{-40}\) と \(4.539\times 10^{-40}\) の間の比だけ小さいままである。
+
+同じ釣り合いはリュードベリ・スペクトルを与えない。障壁半径は \(\mathrm{e}^{-\sqrt{2}\pi n}\) として内向きに収縮する一方、ボーア--リュードベリ半径は \(n^{2}a_0\) として外向きに増大する。外側井戸のあらゆる半径において、局所力尺度、静的仕事、および溝深さは、厳密な順序 \(0<\kappa(\beta_E)\,k e^{2}/r<-V_E(r)<\frac{\alpha}{4}m_e c^{2}\) に並ぶ。初めの二つを隔てる差がビリアル欠陥 \(\Delta(r)=-V_E(r)-\kappa(\beta_E(r))\,k e^{2}/r\) である。指定された席 \(r_*\) で釣り合う指数に対し、試行和 \(V_E+Q\) はそこに大域的極小を持ち、その極小から空間無限遠までの立ち上がりは \(\Delta(r_*)\) に等しい。ボーア席では立ち上がりはわずか \(\Delta(a_0)\approx 0.389\,\mathrm{eV}\) であり、静的仕事 \(-V_E(a_0)\approx 26.82\,\mathrm{eV}\) と溝深さ \(932.2\,\mathrm{eV}\) は同じ順序の残る二項である。三つのいずれも \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\) の固有値ではない。力の零点の周りの形式的な線形振動数 \(\hbar\omega=m_e c^{2}\sqrt{K\alpha}\approx 4.58\,\mathrm{eV}\)（親論文の剛性 \(K\approx 1.100\times 10^{-8}\)）は零点幅 \(\approx 1.72\,a_0\) を持ち、したがって線形近傍の外にあり、スペクトル線としては提案しない。基底席は単極子であり、その角運動量平方応答は \(l(l+1)=0\) であって、収容数 \(2n^{2}=2\) を構成する二つの直交する \(\mathrm{SU}(2)\) 双対スピノル射線のうちの一つである。第二の射線は別の配置、すなわち二電子直径に属し、共有結合正方形は分子に属する。陽子構造、換算質量、微細構造、ラム・シフト、および超微細構造は、静的スカラーチャンネルの観測上の境界のままである。
+\end{abstract}
+
+% ============================================================================
+\section{はじめに}
+\label{sec:intro}
+% ============================================================================
+
+水素原子は、電子殻のあらゆる理論がそれに照らして読まれる一電子・一陽子系である。ボーア理論では電子は円上の古典的な点であり、クーロン引力 \(k e^{2}/r^{2}\) は軌道角運動量 \(L=n\hbar\) の遠心加速度と釣り合い、円周はド・ブロイ波長の整数個である~\cite{bohr1913}。基底の円はすでに角運動量の一量子を運び、許される半径は \(n^{2}a_0\) として外向きに増大し、エネルギーは \(-\mathrm{Ry}/n^{2}\) として下がる。シュレーディンガー理論では基底振幅は実動径指数 \(\mathrm{e}^{-r/a_0}\) であり、角因子は次数 \(\ell=0\) の定数球面調和関数であって、基底の動径方程式に遠心障壁はない~\cite{schrodinger1926}。二つの説明は、イオン化エネルギーと \(a_0=\hbar^{2}/(m_e k e^{2})\) については一致し、電子をその尺度に保つ運動学については一致しない。
+
+二重時空理論は、これらの要素を別の仕方で切り分ける~\cite{dst-main,dst-shell}。任意の二電荷の電磁相互作用は、双曲構成則と、絶対値を取らない符号付き時間因子 \(\Omega_E=\cos\beta_E\) とによって固定される有界な対ポテンシャルである。それから従う力は、あらゆる時間反転障壁で滑らかに消える。したがって異符号対を原点から離しておくために遠心力項は必要でなく、殻を選ぶために条件 \(pr=n\hbar\) は用いない。実験室の原子半径において遠心的な支えに代わるものは、純動径の指数が運ぶ外向きのボーム量子曲率力である~\cite{bohm1952,dst-shell}。本稿は、その電子殻の論述を中性水素へ特殊化し、四つの量を切り分けたまま保つ。すなわち \(r_{E,0}^{\mathrm{null}}\) における四次溝、\(a_0\) における曲率釣り合い、単一電子の単極子席、および静的スカラーチャンネルが計算しない分光学的リュードベリ尺度である。
+
+本稿の構成は次のとおりである。第\ref{sec:groove}節は、符号付き一電子力と四次溝を振り返る。第\ref{sec:balance}節は、ボーア半径における曲率釣り合いと、そこでの二チャンネル比較を述べる。第\ref{sec:normalizable}節は、二乗可積分な指数がなぜ溝から排除されるかを示し、外側井戸上の三つの静的エネルギーを順序づけ、試行有効ポテンシャルを評価する。第\ref{sec:rydberg}節は、内向きの障壁列と外向きのリュードベリ梯子を比較する。第\ref{sec:seat}節は、基底配置を一つの単極子射線と同定し、それを水素化物直径および分子から切り離す。第\ref{sec:scales}節は、陽子、核障壁、溝、および \(a_0\) を一つの長さの階層に置く。第\ref{sec:vibration}節は、力の零点の周りの形式的な動径振動数を計算し、その零点幅が線形領域を離れることを示す。第\ref{sec:conclusions}節は、帰結と台帳をまとめる。
+
+% ============================================================================
+\section{符号付き一電子力と四次溝}
+\label{sec:groove}
+% ============================================================================
+
+\subsection{構成則と水素対}
+
+電磁チャンネル~\cite{dst-main,dst-shell}において、ユークリッド間隔 \(r>0\) にある二電荷の通常枠と双対枠の間の巻き戻された角 \(\beta_E(r)\in(0,\infty)\) は
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\beta_E(r)=\sqrt{2}\,\operatorname{arsinh}\!\sqrt{\frac{\ell_E}{r}},
+\qquad
+\Omega_E(r)=\cos\beta_E(r)
+\end{equation}
+に従う。特性長は電子の換算コンプトン波長 \(\ell_E=\hbar/(m_e c)\) であり、これは観測的な同定である。微細構造定数 \(\alpha\) は \(k=\alpha\hbar c/e^{2}\) を通じてクーロン定数を定め、同様に観測入力である。水素では二電荷は \(+e\) と \(-e\) であるから、厳密な対ポテンシャルとその外向き動径力は~\cite{dst-shell}
+\begin{equation}
+\label{eq:VE}
+V_E(r)=-\frac{k e^{2}}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr),
+\qquad
+F_E(r)=-\kappa\bigl(\beta_E(r)\bigr)\,\frac{k e^{2}}{r^{2}}
+\end{equation}
+であり、変調は
+\begin{equation}
+\label{eq:kappa}
+\kappa(\beta)=\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}
+\end{equation}
+である。\(\Omega_E>0\) の場所では \(F_E\) の符号は実験室符号であり、陽子は電子を引きつける。\(\Omega_E<0\) の場所では、このチャンネルの固有時は後ろ向きに流れ、異符号対は退け合う。境界は時間反転障壁と均衡殻
+\begin{equation}
+\label{eq:layers}
+r_{E,n}^{\mathrm{null}}=\frac{\ell_E}{\sinh^{2}\!\bigl((n+\tfrac12)\pi/\sqrt{2}\bigr)},
+\qquad
+r_{E,n}^{\mathrm{eq}}=\frac{\ell_E}{\sinh^{2}\!\bigl((n+1)\pi/\sqrt{2}\bigr)}
+\end{equation}
+である。最外障壁と第一内側殻は
+\begin{equation}
+\label{eq:first}
+U_0^{\mathrm{null}}=\sinh^{2}\!\left(\frac{\pi}{2\sqrt{2}}\right)\approx 1.83227,
+\qquad
+\frac{r_{E,0}^{\mathrm{null}}}{\ell_E}\approx 0.54577,
+\qquad
+\frac{r_{E,0}^{\mathrm{eq}}}{\ell_E}\approx 0.048175
+\end{equation}
+に立つ。CODATA~2018 の値~\cite{codata2018}では、\(\ell_E\) は厳密に \(3861\times 10^{-16}\,\mathrm{m}\) と \(3862\times 10^{-16}\,\mathrm{m}\) の間にあり、したがって \(r_{E,0}^{\mathrm{null}}\approx 210.8\,\mathrm{fm}\) である。相次ぐ障壁は、スケール不変比 \(r_{E,n+1}^{\mathrm{null}}/r_{E,n}^{\mathrm{null}}\to\mathrm{e}^{-\sqrt{2}\pi}\approx 0.01176\) で収縮する。
+
+外側正時間井戸 \(r>r_{E,0}^{\mathrm{null}}\) の全域で、\(0<\beta_E<\pi/2\)、\(0<\kappa(\beta_E)<1\)、かつ \(d\kappa/dr>0\) である。\(U=\ell_E/r\) とする弱場級数は、次から始まる~\cite{dst-shell}。
+\begin{align}
+\Omega_E&=1-U+\tfrac12 U^{2}-\tfrac{3}{10}U^{3}+\tfrac{57}{280}U^{4}+O(U^{5}),
+\label{eq:series-omega}\\
+\kappa(\beta_E)&=1-4U+\tfrac{42}{5}U^{2}-\tfrac{452}{35}U^{3}+O(U^{4}),
+\label{eq:series-kappa}\\
+V_E(r)&=-\frac{k e^{2}}{r}\left(1-2U+\tfrac{14}{5}U^{2}-\tfrac{113}{35}U^{3}+O(U^{4})\right).
+\label{eq:series-V}
+\end{align}
+クーロン力への第一補正は \(-4\ell_E/r\) である。対が外側から障壁へ近づくにつれて引力は弱められ、\(\kappa\) は \(r_{E,0}^{\mathrm{null}}\) でちょうど \(0\) に達する。
+
+コンパクトな双対円を \(N>4\) として \(\beta_E\in(2\pi/N)\mathbb{Z}\) へ離散化すると、ヌル点 \(\cos\beta_E=0\) が除外され、あらゆる占有状態に時計下限 \(|\Omega_E|\ge\sin\delta_N>0\) が保たれる~\cite{dst-main}。ポテンシャルと力は、その離散化がなくてもすでに滑らかである。下限が問題になるのは、障壁の上に座る状態である。第\ref{sec:balance}節の実験室の水素配置は、そのような状態ではない。
+
+\subsection{角運動量を持たない力の零点としての溝}
+
+異符号対に対して、\(V_E(r)\) はあらゆる障壁で値 \(-\frac{k e^{2}}{4\ell_E}=-\frac{\alpha}{4}m_e c^{2}\) を取る。そこでは \(\cos\beta_E=0\) であり、この値は \(V_E\) の大域的下界である。水素では
+\begin{equation}
+\label{eq:depth}
+V_E\bigl(r_{E,n}^{\mathrm{null}}\bigr)=-\frac{\alpha}{4}\,m_e c^{2}\approx -932.2\,\mathrm{eV}
+\end{equation}
+である。この深さは、電子の静止エネルギー \(m_e c^{2}\approx 511.0\,\mathrm{keV}\) に比べれば小さい。\(r_{E,0}^{\mathrm{null}}\) の外側では、陽子は電子を内向きに引く。第一反転層 \(r_{E,0}^{\mathrm{eq}}<r<r_{E,0}^{\mathrm{null}}\) の内側では \(\Omega_E<0\) かつ \(\kappa<0\) であるから、陽子は電子を外向きに押す。二つの領域は、復元的な球面溝で出会う。\(V_E\) の最初の三つの動径微分は障壁で消え、先頭項は四次である~\cite{dst-shell}。
+\begin{equation}
+\label{eq:quartic}
+\frac{V_E(r)-V_E(r_{E,n}^{\mathrm{null}})}{(r-r_{E,n}^{\mathrm{null}})^{4}}
+\to\frac{k e^{2}}{4\ell_E}\,\beta_E'(r_{E,n}^{\mathrm{null}})^{4}>0.
+\end{equation}
+最外溝における水素の数値的な形は
+\begin{equation}
+\label{eq:quartic-num}
+V_E(r)-V_E\bigl(r_{E,0}^{\mathrm{null}}\bigr)
+\approx 0.2948\,\frac{k e^{2}}{\ell_E^{5}}\bigl(r-r_{E,0}^{\mathrm{null}}\bigr)^{4}
+\end{equation}
+である。原点に極は座らない。電子を任意の有限半径から無限遠まで引き離す仕事は \(-V_E(r)\) に等しく、高々 \(932.2\,\mathrm{eV}\) である。
+
+溝は \(V_E\) についての静電的な事実である。それだけでは、実験室の水素原子の電子が \(r_{E,0}^{\mathrm{null}}\) を占めるとは言わない。これ以上の力を持たない点粒子ならば、そこに落ち着く。原子的な広がりを持つ動径振幅はさらなる力を運び、その力は第\ref{sec:balance}節で計算される。その力は、二乗可積分な釣り合いを、因子 \(a_0/r_{E,0}^{\mathrm{null}}\approx 251.1\) だけ外へ移す。
+
+% ============================================================================
+\section{ボーア半径における曲率釣り合い}
+\label{sec:balance}
+% ============================================================================
+
+\subsection{動径指数に対する相殺}
+
+\(a_0\) の程度の距離は外側井戸の深部にある。そこで、角依存を持たない実試行振幅 \(\psi(r)=\mathrm{e}^{-r/a}\)（\(a>0\)）を取る。三次元の動径ラプラシアンは \(\nabla^{2}\psi/\psi=a^{-2}-2/(a r)\) を与えるので、ボームの量子ポテンシャル \(Q=-\frac{\hbar^{2}}{2m_e}\frac{\nabla^{2}\psi}{\psi}\) は外向きの力~\cite{bohm1952,dst-shell}
+\begin{equation}
+\label{eq:FQ}
+F_Q(r)=-\frac{dQ}{dr}=+\frac{\hbar^{2}}{m_e a r^{2}}
+\end{equation}
+を及ぼす。\(Q\) の定数部分 \(-\hbar^{2}/(2m_e a^{2})\) は寄与しない。ボーア半径を \(a_0=\hbar^{2}/(m_e k e^{2})=\ell_E/\alpha\) で定義すると、外側井戸上の正味の外向き力は
+\begin{equation}
+\label{eq:Fnet}
+F_{\mathrm{net}}(r)=F_Q(r)+F_E(r)
+=\frac{k e^{2}}{r^{2}}\left(\frac{a_0}{a}-\kappa\bigl(\beta_E(r)\bigr)\right)
+\end{equation}
+である。電子殻の論述においてこの表式に対して証明された分類~\cite{dst-shell}は、水素へ特殊化すると次のようになる。
+\begin{enumerate}
+  \item \(0<a\le a_0\) ならば、外側井戸のあらゆる有限半径で \(a_0/a\ge 1>\kappa(\beta_E(r))\) であるから、\(r>r_{E,0}^{\mathrm{null}}\) の全域で \(F_{\mathrm{net}}(r)>0\) である。裸のクーロン減衰 \(a=a_0\) もこれに含まれる。それは有限の根を持たない。
+  \item \(a>a_0\) ならば、数 \(a_0/a\) は \((0,1)\) に入る。\(\kappa\) は障壁における \(0\) から無限遠における \(1\) まで連続に増加するので、\(\kappa(\beta_E(r))\) がそれを取る半径 \(r_*>r_{E,0}^{\mathrm{null}}\) はちょうど一つである。その一意な根において \(F_{\mathrm{net}}\) は正から負へ変わるので、根は外側井戸上で大域的に復元する。正味の力は \((r_{E,0}^{\mathrm{null}},r_*)\) 上では外向きに押し、\((r_*,\infty)\) 上では内向きに押す。
+\end{enumerate}
+同値に、指定された外側井戸半径 \(r\) で釣り合う減衰長は
+\begin{equation}
+\label{eq:a-of-r}
+a(r)=\frac{a_0}{\kappa\bigl(\beta_E(r)\bigr)}>a_0
+\end{equation}
+である。\(r\) が \(r_{E,0}^{\mathrm{null}}\) から無限遠まで動くにつれて、\(a(r)\) は無限大から \(a_0\) まで下がる。
+
+純粋なクーロン問題は、比較の場合 \(\kappa\equiv 1\) である。そのとき \(F_Q+F_{\mathrm{Coulomb}}\) があらゆる \(r\) で消えるのは \(a=a_0\) のときに限られ、指数 \(\mathrm{e}^{-r/a_0}\) はシュレーディンガー基底固有関数である。符号付き変調は、その恒等関係を取り除く。右辺が変化するため、単一の有限な減衰がすべての \(r\) で \(a_0/a=\kappa(\beta_E(r))\) を成り立たせることはない。クーロン基底状態において力が全域で消えるという相殺は、一つの安定な根に置き換わる。根を実現する指数は試行振幅である。それは \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\) の固有関数ではなく、換算質量は導入されず、第\ref{sec:rydberg}節はその根をリュードベリ準位へ引き上げない。
+
+\subsection{\texorpdfstring{\(a_0\)}{a0} における評価}
+
+ボーア半径は入力の組み合わせ \(a_0=\ell_E/\alpha\) であり、溝が選ぶ半径ではない。CODATA~2018 の値では、\(a_0=5.2918\times 10^{-11}\,\mathrm{m}\approx 137.036\,\ell_E\approx 52.918\,\mathrm{pm}\) である。\(U=\alpha\) における構成則は、厳密な角
+\begin{equation}
+\label{eq:beta-a0}
+\beta_E(a_0)=\sqrt{2}\,\operatorname{arsinh}\sqrt{\alpha}\approx 0.12066
+\quad(6.913^{\circ})
+\end{equation}
+を与え、したがって
+\begin{equation}
+\label{eq:omega-a0}
+\Omega_E(a_0)=\cos\beta_E(a_0)\approx 0.992729
+\end{equation}
+である。電磁チャンネルの固有時は前向きに流れる。対はヌル点 \(\Omega_E=0\) から遠くに位置する。分数的なずれ \(1-\Omega_E(a_0)\) は \(7.271\times 10^{-3}\) であり、級数~\eqref{eq:series-omega} が要求するとおり、\(\alpha\) そのものに近い。次数 \(\alpha^{3}\) までの級数~\eqref{eq:series-kappa} は、電子殻の論述に引用された変調
+\begin{equation}
+\label{eq:kappa-a0}
+\kappa\bigl(\beta_E(a_0)\bigr)\approx 0.971253,
+\qquad
+\frac{a(a_0)}{a_0}=\frac{1}{\kappa\bigl(\beta_E(a_0)\bigr)}\approx 1.02960
+\end{equation}
+を再現する。先頭の弱場シフト \(4\alpha\approx 0.029189\) を超える伸長は、\eqref{eq:series-kappa} の高次項である。次数 \(\alpha^{2}\) まででは
+\begin{equation}
+\label{eq:a-expand}
+\frac{a(a_0)}{a_0}=1+4\alpha+\left(16-\frac{42}{5}\right)\alpha^{2}+O(\alpha^{3})
+=1+4\alpha+7.6\,\alpha^{2}+O(\alpha^{3})
+\end{equation}
+となり、これはすでに \(1.02959\) に等しい。\(a_0\) における力は、クーロン力より因子 \(1-\kappa\approx 0.02875\) だけ弱く、\(4\alpha\) だけ弱いのではない。
+
+同じ半径における静的ポテンシャルは~\eqref{eq:VE} の直接評価から従い、級数~\eqref{eq:series-V} はそれが担う次数まで一致する。
+\begin{equation}
+\label{eq:V-a0}
+V_E(a_0)=-\frac{k e^{2}}{a_0}\times 0.985553\approx -26.82\,\mathrm{eV}.
+\end{equation}
+ここで \(k e^{2}/a_0=\alpha^{2} m_e c^{2}\approx 27.211\,\mathrm{eV}\) はハートリー・エネルギーである。したがって、電子を \(a_0\) から無限遠まで \(F_E\) のみに抗して取り除く静的仕事は \(26.82\,\mathrm{eV}\) である。それはハートリー・エネルギーの半分でもなく、溝深さでもない。純粋なクーロン・ポテンシャルを半分にする古典的なビリアル恒等式は適用されない。\(r\,dV_E/dr=\kappa(\beta_E)\,k e^{2}/r\) だからである。欠陥 \(-V_E(r)-r\,dV_E/dr\) は外側井戸の全域で厳密に正であり、これは第\ref{sec:normalizable}節で述べる。水素の論述は、クーロン恒等式が課される円軌道を割り当てない。
+
+\(a_0\) における実験室的な引力は、ボーア半径が外側井戸 \(a_0>r_{E,0}^{\mathrm{null}}=\ell_E/U_0^{\mathrm{null}}\) にあることを要求し、したがって上限
+\begin{equation}
+\label{eq:cap}
+\ell_E<U_0^{\mathrm{null}}\,a_0\approx 1.83227\,a_0
+\end{equation}
+を課す。この上限は厳密に \(969\times 10^{-13}\,\mathrm{m}\) と \(970\times 10^{-13}\,\mathrm{m}\) の間にある。同定 \(\ell_E=\hbar/(m_e c)\) は二桁以上の余裕をもってこれを満たし、溝を \(a_0/251.1\)、厳密には \(a_0/252\) と \(a_0/251\) の間に置く~\cite{dst-shell}。
+
+\subsection{ボーア半径における質量チャンネル}
+
+電子と陽子は質量チャンネルを通じても相互作用し、核の特性長 \(\ell_{\mathrm{nuc}}\) は \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\) によって観測的に固定される~\cite{dst-shell}。全外向き力は
+\begin{equation}
+\label{eq:both}
+F_r(r)=-\kappa\bigl(\beta_G(r)\bigr)\,\frac{G m_e m_p}{r^{2}}
+-\kappa\bigl(\beta_E(r)\bigr)\,\frac{k e^{2}}{r^{2}}
+\end{equation}
+である。\(r=a_0\) では両方の角が外側正時間井戸にあり、両項とも引力であり、同符号のチャンネルは打ち消し合えない。裸の結合比は \(4.407\times 10^{-40}\) と \(4.409\times 10^{-40}\) の間にある。\(\kappa(\beta_E(a_0))\) が \(0.9712\) と \(0.9713\) の間にあり、\(\kappa(\beta_G(a_0))\) が \(0.9998\) と \(1\) の間にあるとき、変調された質量項は電荷項より \(4.537\times 10^{-40}\) と \(4.539\times 10^{-40}\) の間の比だけ小さいままである~\cite{dst-shell}。曲率釣り合い~\eqref{eq:Fnet} は電磁的な釣り合いである。重力は、ここに記したどの桁においても \(a(a_0)\) をずらさない。
+
+% ============================================================================
+\section{規格化可能な指数が溝を占めない理由}
+\label{sec:normalizable}
+% ============================================================================
+
+\subsection{二乗可積分性}
+
+純粋指数の \(L^{2}(\mathbb{R}^{3})\) ノルムは、あらゆる有限の減衰長に対して有限であり、それ以外に対しては有限でない。
+\begin{equation}
+\label{eq:L2}
+\int_{\mathbb{R}^{3}}\mathrm{e}^{-2r/a}\,dV
+=4\pi\int_{0}^{\infty}r^{2}\mathrm{e}^{-2r/a}\,dr
+=\pi a^{3}
+\end{equation}
+これは \(0<a<\infty\) のときに限って有限である。したがって曲率の分類は、二乗可積分な指数が溝の上で均衡することを禁じる。有限な \(a\) は、\(\kappa(\beta_E(r_*))=a_0/a>0\) となる有限の外側井戸半径で釣り合う。したがって \(r_*>r_{E,0}^{\mathrm{null}}\) である。\(\kappa=0\) に達し、したがって根を \(r_{E,0}^{\mathrm{null}}\) に置く唯一の仕方は \(a\to\infty\) であり、その極限は二乗可積分ではない。四次溝は、静電ポテンシャル \(V_E\) の極小のままである。それは、規格化可能な一定振幅の席ではない。
+
+特に、ボーア半径で釣り合う減衰 \(a=a(a_0)\approx 1.02960\,a_0\) を固定し、\(a_0/a=\kappa(\beta_E(a_0))\) とする。\(\kappa\) の狭義の増加は、溝から \(a_0\) までの区間全体を力の零点の外向き側に、外部全体を内向き側に置く。
+\begin{equation}
+\label{eq:signs}
+\begin{aligned}
+F_{\mathrm{net}}(r)&>0,
+&& r_{E,0}^{\mathrm{null}}<r<a_0,\\
+F_{\mathrm{net}}(a_0)&=0,\\
+F_{\mathrm{net}}(r)&<0,
+&& r>a_0.
+\end{aligned}
+\end{equation}
+この処方された振幅に導かれるボーム的な点は、溝から \(a_0\) へ向かって駆動され、大きな半径からは \(a_0\) へ向かって押し戻される。根における線形剛性は、親論文の値
+\begin{equation}
+\label{eq:stiff}
+F_{\mathrm{net}}'(a_0)=-k e^{2}\,S(a_0),
+\qquad
+S(r)=\frac{1}{r^{2}}\frac{d\kappa}{dr},
+\qquad
+\ell_E^{3}S(a_0)\approx 1.100\times 10^{-8}
+\end{equation}
+であり、遠方場の先頭項 \(4\alpha^{4}\approx 1.134\times 10^{-8}\) よりわずかに小さい。符号 \(F_{\mathrm{net}}'(a_0)<0\) は、\eqref{eq:signs} の局所的な表現である。第\ref{sec:vibration}節は、その線形表現がどこまで及ぶかを問う。
+
+この処方は条件付きである。力を読み取る間、振幅は固定されたままである。\(V_E\) が生成するシュレーディンガー発展のもとでは、固有関数でない関数はその形を変え、力 \(F_Q\) もそれとともに変わる。静的チャンネルは、試行釣り合いの復元性を確立する。\(V_E\) の固有関数を構成することはしない。
+
+\subsection{試行有効ポテンシャルと、互いに異なる三つのエネルギー}
+
+外側正時間井戸の全体にわたって、局所力尺度、静的仕事、および溝深さは厳密に分離される。あらゆる \(r>r_{E,0}^{\mathrm{null}}\) に対して
+\begin{equation}
+\label{eq:order}
+0<\kappa\bigl(\beta_E(r)\bigr)\frac{k e^{2}}{r}
+<-V_E(r)
+<\frac{k e^{2}}{4\ell_E}=\frac{\alpha}{4}m_e c^{2}
+\end{equation}
+が成り立つ。左の不等式は \(\kappa(\beta_E)>0\) である。右の不等式は \(\cos\beta_E\neq 0\) である。すなわち、有限な外側井戸半径から電子を取り除く仕事は、溝から登り切る仕事より厳密に小さい。中央の不等式は、クーロン・ビリアル恒等式が成り立たないことである。\(r\,dV_E/dr=\kappa(\beta_E)\,k e^{2}/r\) であるから、
+\begin{equation}
+\label{eq:defect}
+\Delta(r)
+\equiv -V_E(r)-r\frac{dV_E}{dr}
+=-V_E(r)-\kappa\bigl(\beta_E(r)\bigr)\frac{k e^{2}}{r}>0
+\end{equation}
+となる。純粋なクーロン・ポテンシャル \(-k e^{2}/r\) に対しては、同じ組み合わせは消える。符号付き変調は、与えられた半径において、局所的な力が \(1/r\) 法則に対して含意するよりも \(V_E\) を深くする。弱場では \(U=\ell_E/r\) として
+\begin{equation}
+\label{eq:Delta-series-r}
+\Delta(r)=\frac{k e^{2}}{r}\left(2U-\frac{28}{5}U^{2}+\frac{339}{35}U^{3}+O(U^{4})\right)
+\end{equation}
+である。
+
+任意の外側井戸半径 \(r_*\) と、そこで釣り合う減衰 \(a=a(r_*)\) を固定し、\(a_0/a=\kappa(\beta_E(r_*))\) とする。試行和 \(V_E+Q\) のうち空間的に変化する部分は
+\begin{equation}
+\label{eq:W}
+W(r)=V_E(r)+\kappa\bigl(\beta_E(r_*)\bigr)\frac{k e^{2}}{r}
+\end{equation}
+である。その微分は \(-F_{\mathrm{net}}\) である。したがって \(W\) は \((r_{E,0}^{\mathrm{null}},r_*]\) 上で狭義に減少し、\([r_*,\infty)\) 上で狭義に増加し、\(r\to\infty\) のとき \(W(r)\to 0\) となる。極小からその漸近値までの立ち上がりは、その席のビリアル欠陥
+\begin{equation}
+\label{eq:rise}
+\lim_{r\to\infty}W(r)-W(r_*)=\Delta(r_*)
+\end{equation}
+である。したがってあらゆる曲率釣り合いは、外側井戸上におけるそれ自身の試行関数の厳密な大域的極小であり、三つのエネルギーはそこでも順序
+\begin{equation}
+\label{eq:order-seat}
+0<\Delta(r_*)<-V_E(r_*)<\frac{\alpha}{4}m_e c^{2}
+\end{equation}
+を保つ。三つのいずれも \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\) の固有値ではない。
+
+ボーア半径は席 \(r_*=a_0\) である。その固定された減衰に対して、微分が \(-F_{\mathrm{net}}\) となる動径関数は \(V_E(r)+Q(r)\) である。漸近値との比較に入るのは、\(Q\) のうち空間的に変化する部分だけである。\(\hbar^{2}/(m_e a)=\kappa(\beta_E(a_0))\,k e^{2}\) とすると
+\begin{equation}
+\label{eq:Q}
+Q(r)=-\frac{\kappa(\beta_E(a_0))^{2}}{2}\,\frac{k e^{2}}{a_0}
++\kappa\bigl(\beta_E(a_0)\bigr)\,\frac{k e^{2}}{r}
+\end{equation}
+である。第一項は \(r\) に依存しない。\(r\to\infty\) のとき \(V_E(r)\to 0\) であり、第二項は \(0\) に向かうので、
+\begin{equation}
+\label{eq:Delta}
+\begin{aligned}
+\Delta_{\infty}
+&\equiv\lim_{r\to\infty}\bigl(V_E(r)+Q(r)\bigr)
+-\bigl(V_E(a_0)+Q(a_0)\bigr)\\
+&=-V_E(a_0)-\kappa\bigl(\beta_E(a_0)\bigr)\,\frac{k e^{2}}{a_0}
+\end{aligned}
+\end{equation}
+となる。\(Q\) の定数部分は相殺するので、\(\Delta_{\infty}=\Delta(a_0)\) である。\(U=\alpha\) における~\eqref{eq:Delta-series-r} は
+\begin{equation}
+\label{eq:Delta-series}
+\Delta_{\infty}
+=\frac{k e^{2}}{a_0}\left(2\alpha-\frac{28}{5}\alpha^{2}+\frac{339}{35}\alpha^{3}+O(\alpha^{4})\right)
+\end{equation}
+である。先頭項は \(4\alpha\,\mathrm{Ry}\approx 0.397\,\mathrm{eV}\) に等しい。厳密なポテンシャルを直接評価すると
+\begin{equation}
+\label{eq:Delta-num}
+\Delta_{\infty}\approx 0.389\,\mathrm{eV}
+\end{equation}
+が得られる。したがってボーア席は~\eqref{eq:rise} の \(r_*=a_0\) の場合であり、その極小から空間無限遠までの立ち上がりは電子ボルトの何分の一かである。内向きの立ち上がりはより急である。\(\kappa(\beta_E(a_0))\,k e^{2}/r\) は \(1/r\) として増大する一方、\(V_E\) は有界に留まるからである。\(r=a_0/5\) では試行関数はすでに極小の約 \(5.9\,\mathrm{eV}\) 上にあり、溝では \(Q\) の \(1/r\) 部分は極小の数千電子ボルト上にある。減衰が原子サイズに固定された任意の指数の量子曲率寄与によって、溝は除外される。
+
+表~\ref{tab:energies} は、得られたエネルギーを互いに区別したまま保つ。溝深さは異符号対の最大の静電束縛であり、\(210.8\,\mathrm{fm}\) で達せられる。静的仕事 \(-V_E(a_0)\) は、ボーア半径から無限遠までの \(F_E\) の積分である。試行立ち上がり \(\Delta_{\infty}\) は、一つの処方された指数と関数 \(V_E+Q\) の性質であり、その同じ関数の漸近値から測られる。リュードベリ・エネルギーは、水素の分光学的イオン化エネルギーである。初めの三つは静的チャンネルの内部での評価であり、厳密な順序~\eqref{eq:order} のボーアの場合である。第四は観測入力である。それらのうち任意の二つが等しいことは、\eqref{eq:constitutive} の帰結ではない。
+
+\begin{table}[ht]
+\centering
+\caption{水素の四つのエネルギーと、それぞれが測るもの。初めの三つは、CODATA~2018 の定数による符号付きチャンネルの評価である。リュードベリ・エネルギーは \(\beta_E\) から計算されない。}
+\label{tab:energies}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.26\textwidth}R{0.16\textwidth}L{0.48\textwidth}@{}}
+\toprule
+量 & 尺度 & それが何であるか \\
+\midrule
+溝深さ \(-\frac{\alpha}{4}m_e c^{2}\) & \(-932.2\,\mathrm{eV}\) &
+\(V_E\) の大域的極小。あらゆる障壁 \(r_{E,n}^{\mathrm{null}}\) において \\
+静的仕事 \(-V_E(a_0)\) & \(26.82\,\mathrm{eV}\) &
+\(a_0\) から無限遠までの \(F_E\) の仕事 \\
+試行立ち上がり \(\Delta_{\infty}\) & \(0.389\,\mathrm{eV}\) &
+\(a=a(a_0)\) に対し、\(a_0\) の極小からそれ自身の漸近値までの \(V_E+Q\) の立ち上がり \\
+リュードベリ・エネルギー & \(13.6\,\mathrm{eV}\) &
+観測されるイオン化エネルギー。静的チャンネルの出力ではない \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+漸近値を捨てた \(V_E(a_0)+Q(a_0)\) の点ごとの読みは、相殺される定数 \(-\hbar^{2}/(2m_e a^{2})\) を、想定上の束縛エネルギーへ混ぜ込むことになる。この試行関数では \(r\to\infty\) のとき \(Q\not\to 0\) であるから、その定数は無限遠にも存在する。それはイオン化の閾値ではない。演算子 \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\) の閾値は別の数学的対象であり、ここでは評価しない。
+
+% ============================================================================
+\section{障壁列とリュードベリ梯子}
+\label{sec:rydberg}
+% ============================================================================
+
+ボーア--リュードベリ半径と時間反転障壁はどちらも離散的であり、互いに逆向きに進む。基底から外向きに \(n=1,2,3,\dots\) で添字づけると、円形のボーア半径と障壁半径は
+\begin{equation}
+\label{eq:two-ladders}
+r_n^{\mathrm{Bohr}}=n^{2}a_0=n^{2}\,\frac{\ell_E}{\alpha},
+\qquad
+r_{E,n-1}^{\mathrm{null}}
+=\frac{\ell_E}{\sinh^{2}\!\bigl((n-\tfrac12)\pi/\sqrt{2}\bigr)}
+\end{equation}
+のように比較される。第一の列は二次関数的に増大し、すでに \(n=1\) で \(137.036\,\ell_E\) に等しい。第二の列は幾何的に減少する。\(0.5458\,\ell_E\) から始まり、次の障壁はすでに \(r_{E,1}^{\mathrm{null}}\approx 0.00512\,\ell_E\) である。添字をどう付け替えても、\(n^{2}/\alpha\) が \(1/\sinh^{2}((n-\tfrac12)\pi/\sqrt{2})\) をたどることはない。電子殻の論述は同じ幾何収縮を記録し、殻の収容数について同じ結論を下す。すなわち \(2n^{2}\) に現れる整数 \(n\) は、障壁の添字ではない~\cite{dst-shell}。水素ではこの結論はより鋭い。一電子原子には、その大きさがリュードベリ軌道と取り違えられうる多電子多面体がないからである。曲率釣り合いが \(a_0\) に結びつける唯一の一電子の長さは減衰長 \(a(a_0)\) であり、その長さは \(a_0\) より \(2.960\%\) 大きく、\(a_0\) の整数倍ではない。
+
+分光学的公式 \(E_n=-\mathrm{Ry}/n^{2}\)、無限質量のリュードベリ \(\mathrm{Ry}_{\infty}\) と水素のリュードベリ \(\mathrm{Ry}_{\mathrm{H}}=\mathrm{Ry}_{\infty}/(1+m_e/m_p)\) との区別、およびそれらの項の上に組まれた線系列は、遷移振動数の測定である。比 \(m_e/m_p\) は \(5.446\times 10^{-4}\) の近くにあり、したがって換算質量因子 \(1/(1+m_e/m_p)\) は \(0.999456\) の近くにある。ボーム力~\eqref{eq:FQ} は \(m_e\) で書かれ、換算質量 \(\mu=m_e m_p/(m_e+m_p)\) では書かれない。静的な角 \(\beta_E\) はその因子を生み出さない。それは、観測上の運動学的補正のままである。
+
+電子殻の論述が認める物質波は、平面波のド・ブロイ位相 \((Et-\mathbf{p}\cdot\mathbf{x})/\hbar\) である。それは陽子の周りの円周上では閉じられない。コンパクトな \(\mathrm{SU}(2)\) 双対ローターの一回転は、すべての空間方向を元に戻しつつスピノルを \(-1\) へ送り、二回転目がスピノルを元に戻す。ローターは線形運動量を運ばず、\(pr=n\hbar\) を課さない~\cite{dst-main,dst-shell}。次節で導く基底の方向応答は \(l(l+1)=0\) であり、遠心力項がないことと一致し、角運動量 \(\hbar\) の基底ボーア円とは一致しない。
+
+したがって静的チャンネルが水素スペクトルについて主張するのは、後から欠落と読まれないように記録しておく、否定的な構造上の言明である。\(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\) の固有値、微細構造間隔、ラム・シフト、および超微細間隔は、力の零点~\eqref{eq:Fnet} によっては固定されない。力の零点が固定するのは、減衰長~\eqref{eq:a-of-r} と復元の符号~\eqref{eq:signs} である。
+
+% ============================================================================
+\section{単極子席}
+\label{sec:seat}
+% ============================================================================
+
+\subsection{収容数 \texorpdfstring{\(2\)}{2} の一つの射線}
+
+主殻収容数 \(2,8,18,32\) が数えるのは席であり、半径ではない~\cite{dst-shell}。調和次数 \(l\) の実方向模様は \(2l+1\) 個のモードにわたり、その模様の角運動量平方応答は \(l(l+1)\) である。次数 \(l=0\) は単極子である。模様は一つ、あらゆる方向で同じ値、そして \(l(l+1)=0\) である。コンパクト双対セクターでは、各方向モードが一つの単位 \(\mathrm{SU}(2)\) スピノルと、その一意な直交スピン反転の相手を収容するので、単極子は二席を持つ。\(2(2l+1)\) を次数 \(n-1\) まで足し上げると、収容数 \(2n^{2}\) が得られる。整数 \(n=1\) は、単極子だけに対するこの累積の数えであり、\(2\) に等しい。それは~\eqref{eq:layers} における障壁の添字ではなく、\eqref{eq:two-ladders} におけるボーアの添字でもない。
+
+中性水素が占めるのは、それら二つの単極子射線のうちの一つである。占有される射線は双対スピノル \(u\in\mathbb{C}^{2}\) である。その相手 \(u_{\perp}=(-\bar{u}_1,\bar{u}_0)^{\top}\) は \(u\) に直交し、ブロッホ・ベクトルを反転させ、\(\mathbb{C}^{2}\) を尽くす。同じ席の上に、互いに直交する第三の非零な双対スピノルは存在しない~\cite{dst-shell}。第二の射線は、中性原子では空である。相手の射線が空であることは水素の一電子性であり、単極子上の第三の電子を禁じるのと同じ代数で表される。
+
+その占有された射線の、本稿の説明における動径上の居場所は、第\ref{sec:balance}節の曲率釣り合いであり、惑星軌道でも溝でもない。電子殻とは、電子が動きうる球面領域である。電子殻の論述の意味での軌道は、定常な方向配置である。単極子では方向模様が等方的であり、試行振幅を \(r\) だけの関数に取ったのはそのためである。より高い次数 \(l=1,2,3\) はさらなる席であり、応答は \(l(l+1)=2,6,12\) である。水素の一つの電子はそれらを埋めない。それらの席を割り当てること、および \(V_E\) のハミルトニアンのもとでそれらが運びうる動径節を割り当てることは、第\ref{sec:rydberg}節で静的チャンネルの外に残された固有値問題の一部である。
+
+\subsection{第二の射線、および分子}
+
+両方の単極子射線を占める配置は、別の系である。一陽子と二電子である。固定半径の球面上で、弦が外側井戸にあるとき、二電子の対ポテンシャルは弦が長くなるにつれて減少するので、対蹠点が角方向の極小である~\cite{dst-shell}。核電荷 \(Z=1\) に対するその直径の動径均衡は、外側井戸内の
+\begin{equation}
+\label{eq:hydride}
+\frac{R}{\ell_E}\approx 1.4601
+\quad(564\,\mathrm{fm}),
+\qquad
+V\approx -0.2850\,\frac{k e^{2}}{\ell_E}
+\end{equation}
+に位置する。\(k e^{2}/\ell_E=\alpha m_e c^{2}\approx 3.729\times 10^{3}\,\mathrm{eV}\) であるから、静的エネルギー~\eqref{eq:hydride} は約 \(-1.06\times 10^{3}\,\mathrm{eV}\) である。その数は、コンプトン波長の数倍の間隔における直径の静電エネルギーである。それは水素の電子親和力ではない。電子親和力は電子ボルト規模の分光学的データであり、第\ref{sec:conclusions}節の境界のうちに挙げられている。中性原子には第二の電子がないので、直径の力の釣り合いは \(\mathrm{H}\) の基底配置ではない。
+
+共有結合分子は、さらに別の系である。尺度比 \(\lambda=1\) の中平面族における二陽子と二電子は、外側井戸に一意な安定均衡を持つ。辺長 \(a_{\mathrm{sq}}\approx 1.2080\,\ell_E\approx 466.5\,\mathrm{fm}\) の共有結合正方形であり、その正方形における十二座標のヘッセ行列は、あらゆる非剛体モードで正である~\cite{dst-shell}。正方形は二中心の配置である。それは一陽子原子の状態ではなく、辺 \(a_{\mathrm{sq}}\) は \(a_0\) ではない。二つの長さを同一視すれば、\(\ell_E=\hbar/(m_e c)\) は \(a_0\) 程度の仮想的な長さに置き換わり、第一障壁は \(a_0\) のかなりの割合まで外へ動く。それは、その割合より内側の原子半径における実験室的な引力と矛盾する~\cite{dst-shell}。
+
+% ============================================================================
+\section{水素原子の尺度階層}
+\label{sec:scales}
+% ============================================================================
+
+点電荷の公式~\eqref{eq:VE} が陽子を記述するのは、議論している間隔に比べて陽子の電荷分布が小さい場所に限られる。CODATA~2018 は、陽子の二乗平均平方根電荷半径を \(0.8414\,\mathrm{fm}\) に置く~\cite{codata2018}。表~\ref{tab:hierarchy} は、その半径を、水素の論述に入る電磁的な長さおよび核の長さと比較する。
+
+\begin{table}[ht]
+\centering
+\caption{水素の論述における長さ。電磁半径は \(\ell_E=\hbar/(m_e c)\approx 386.16\,\mathrm{fm}\) を用いる。陽子半径と核障壁は観測値である。}
+\label{tab:hierarchy}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrL{0.42\textwidth}@{}}
+\toprule
+記号 & \(r/\ell_E\) & 長さ & 水素における役割 \\
+\midrule
+\(r_p\) & --- & \(0.8414\,\mathrm{fm}\) & 陽子の二乗平均平方根電荷半径（CODATA~2018） \\
+\(r_{\mathrm{nuc},0}^{\mathrm{null}}\) & --- & \(0.5\text{--}1\,\mathrm{fm}\) & 質量チャンネルの第一障壁 \\
+\(r_{E,1}^{\mathrm{null}}\) & \(0.00512\) & \(1.98\,\mathrm{fm}\) & 第二の電磁障壁 \\
+\(r_{E,0}^{\mathrm{eq}}\) & \(0.04817\) & \(18.6\,\mathrm{fm}\) & 第一反転層の内側の端 \\
+\(r_{E,0}^{\mathrm{null}}\) & \(0.54577\) & \(210.8\,\mathrm{fm}\) & 最外溝、深さ \(-932.2\,\mathrm{eV}\) \\
+\(a(a_0)\) & \(141.09\) & \(54.49\,\mathrm{pm}\) & \(a_0\) で釣り合う減衰長 \\
+\(a_0\) & \(137.036\) & \(52.918\,\mathrm{pm}\) & ボーア半径、その減衰の力の零点 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+三つの比較が、点電荷としての水素原子の定義域を定める。
+\begin{enumerate}
+  \item \(a_0/r_p\approx 6.3\times 10^{4}\) かつ \(r_{E,0}^{\mathrm{null}}/r_p\approx 250\) である。曲率釣り合いと最外溝は、どちらも陽子のはるか外側にある。軟化 \(\kappa(\beta_E(a_0))\approx 0.971253\) は、電子のコンプトン長 \(\ell_E/a_0=\alpha\) の性質であり、\(r_p\) に由来する有限サイズ補正ではない。
+  \item 第二の電磁障壁 \(r_{E,1}^{\mathrm{null}}\approx 1.98\,\mathrm{fm}\) は陽子半径の数倍に過ぎず、核の質量チャンネルの障壁は同じフェムトメートルの区間にある。より深い符号の層は、水素の電子が動く点電荷の外部ではない。外側井戸の説明はそれらを用いない。
+  \item 溝とボーア半径の間では、電磁チャンネルは前向きの時間 \(\Omega_E>0\) に留まり、正味の試行力~\eqref{eq:signs} は外向きを指す。陽子が電子を退ける反転層は溝の内側にあり、規格化された原子的な指数が深部に与える台の外にある。
+\end{enumerate}
+
+核の重なりにおける質量チャンネルは、それ自身の第一障壁の内側で斥力であり、かつ有界である。第一の反転した質量層の上では \(|\kappa|\le|\kappa_{\min}|\approx 0.02584\) である~\cite{dst-shell}。そのコアは、二つの電子がフェムトメートル間隔で重なるとき、排他を補強する。中性水素の電子は一つであるから、電子を \(a_0\) に保っているのはそのコアではない。\(a_0\) における保持は、電磁的な曲率釣り合いである。
+
+% ============================================================================
+\section{形式的な動径振動数}
+\label{sec:vibration}
+% ============================================================================
+
+外向き力の単純零点であって \(F_{\mathrm{out}}'(r_*)=- (k e^{2}/\ell_E^{3})\,K\) かつ \(K>0\) であるものは、その根を貫いて振動する質量 \(m\) に対し、線形角振動数 \(\omega^{2}=K k e^{2}/(m\ell_E^{3})\) を定める~\cite{dst-shell}。水素の曲率釣り合いでは \(m=m_e\) であり、\(K=\ell_E^{3}S(a_0)\approx 1.100\times 10^{-8}\) である。\(k e^{2}=\alpha\hbar c\) および \(\hbar=m_e c\ell_E\) を用いると
+\begin{equation}
+\label{eq:omega}
+\omega=\frac{c}{\ell_E}\sqrt{K\alpha},
+\qquad
+\hbar\omega=m_e c^{2}\sqrt{K\alpha}\approx 4.58\,\mathrm{eV}
+\end{equation}
+となる。同じ \(K\) を弱場展開 \(4\alpha^{4}-(84/5)\alpha^{5}\) として打ち切ると \(1.0995\times 10^{-8}\) に等しく、\eqref{eq:omega} を変えるのは引用した最後の桁だけである。四次溝はこの公式の事例ではない。その線形曲率は消え、その振動数は振幅に依存する。
+
+\eqref{eq:omega} の形式的な量子は、\(x=\hbar\omega/(k_B T)\) とする幾何級数的占有 \(1/(\mathrm{e}^{x}-1)\) の意味で、熱的に凍結している。\(300\,\mathrm{K}\) では \(k_B T\approx 0.02585\,\mathrm{eV}\) であり~\cite{dst-shell}、\(x\approx 177\) である。その事実は、\(4.58\,\mathrm{eV}\) をスペクトル線にはしない。同じ形式的振動子の零点の二乗平均平方根幅は
+\begin{equation}
+\label{eq:rms}
+\sqrt{\frac{\hbar}{2 m_e\omega}}
+=\frac{\ell_E}{\sqrt{2\sqrt{K\alpha}}}
+\approx 1.72\,a_0
+\end{equation}
+である。弱場では \(\kappa\approx 1-4\ell_E/r\) であるから、\(\kappa\) の第一動径微分と第二動径微分の比は \(r\) の程度である。\(a_0\) に匹敵する変位は、線形部分 \(-k e^{2} S(a_0)\,\delta r\) を離れる。幅~\eqref{eq:rms} はその程度である。したがって調和振動としての読みは、その近傍の外における展開であり、\(\hbar\omega\) は水素スペクトルの中の間隔ではない。同じ結論は、第\ref{sec:normalizable}節の形状からも従う。試行井戸は \(a_0\) と \(2a_0\) の間で電子ボルトの何分の一かしか立ち上がらないので、復元力は~\eqref{eq:signs} のとおり厳密に符号を持つものの、原子尺度にわたっては浅い。その浅さは、\(K\sim 4\alpha^{4}\) という弱場の内容である。
+
+溝、静的仕事、試行立ち上がり、およびこの形式的な量子は、一つの力の法則から出る四つの帰結であり、四つの異なる尺度に位置する。実験室の線スペクトルは第五の量であり、測定されるものであって、四つのいずれとも同一視されない。
+
+% ============================================================================
+\section{結論および台帳}
+\label{sec:conclusions}
+% ============================================================================
+
+符号付き時間の電子殻における中性水素は、外側正時間井戸内の一電子単極子配置である。電子殻の論述をその系へ特殊化した主要な帰結は、次のとおりである。
+\begin{enumerate}
+  \item \textbf{遠心力項のない四次溝。} 一陽子と一電子に対し、符号付きポテンシャルは \(-\frac{\alpha}{4}m_e c^{2}\approx -932.2\,\mathrm{eV}\) によって下から有界であり、あらゆる時間反転障壁は滑らかな四次の極小である。最外溝は \(r_{E,0}^{\mathrm{null}}\approx 210.8\,\mathrm{fm}\approx a_0/251.1\) にある。その内側では \(\Omega_E<0\) であり、陽子は電子を退ける。その外側では実験室符号が成り立つ。
+  \item \textbf{あらゆる二乗可積分な指数減衰に対する、一つの復元的な曲率釣り合い。} \(\mathrm{e}^{-r/a}\) の外向きボーム力は、\(a>a_0\) のときに限って、単一の外側井戸半径で符号付き引力を相殺する。\(d\kappa/dr>0\) であるから、その半径は復元的である。\(a\le a_0\) はいずれも釣り合いを欠き、正味の力は外側井戸全体で外向きである。\(a_0\) で釣り合う減衰は \(a(a_0)\approx 1.02960\,a_0\) である。その半径では \(\Omega_E\approx 0.992729\) であり、質量チャンネルは電荷チャンネルに比べて無視でき、\(4.537\times 10^{-40}\) と \(4.539\times 10^{-40}\) の間の比だけ小さい。
+  \item \textbf{溝は、規格化可能な指数の席ではない。} 力の零点を \(r_{E,0}^{\mathrm{null}}\) に置くには \(a\to\infty\) が必要であり、それは二乗可積分ではない。減衰を \(a(a_0)\) に固定すると、溝と \(a_0\) の間の正味の力は外向きを指す。
+  \item \textbf{三つの静的エネルギーとリュードベリ・エネルギーは、異なるものを測る。} 外側井戸の全域で \(0<\kappa(\beta_E)\,k e^{2}/r<-V_E(r)<\frac{\alpha}{4}m_e c^{2}\) である。あらゆる曲率釣り合いにおいて試行関数は厳密な大域的極小を持ち、その極小から空間無限遠までの立ち上がりはビリアル欠陥 \(\Delta(r_*)\) に等しい。ボーアの場合は、溝深さ \(-932.2\,\mathrm{eV}\)、\(a_0\) からの静的仕事 \(26.82\,\mathrm{eV}\)、および試行立ち上がり \(\Delta(a_0)\approx 0.389\,\mathrm{eV}\) である。分光学的なリュードベリ・エネルギーは、これらのいずれでもない。障壁は \(\mathrm{e}^{-\sqrt{2}\pi n}\) として内向きに収縮し、\(n^{2}a_0\) を再現しない。力の零点の周りの形式的な線形量子 \(\hbar\omega\approx 4.58\,\mathrm{eV}\) は零点幅 \(\approx 1.72\,a_0\) を持ち、線ではない。
+  \item \textbf{基底席は、一つの単極子射線である。} 収容数 \(2\) は、単極子と、その二つの直交する双対スピノル射線とであり、\(l(l+1)=0\) である。中性水素は一つの射線を占める。水素化物直径と共有結合正方形は別の配置であり、\(1.4601\,\ell_E\) と \(1.2080\,\ell_E\) にあって、どちらの長さも \(a_0\) ではない。
+\end{enumerate}
+
+ボーア上限 \(\ell_E<U_0^{\mathrm{null}}a_0\) は、\(\hbar/(m_e c)\) によって二桁以上の余裕をもって満たされる。点電荷としての読みは、\(a_0\) および最外溝が陽子半径から隔たっていることと整合する。表~\ref{tab:ledger} は、水素へのこの特殊化が何を導出し、何を入力として取り、何に手を触れずに残すかを記録する。
+
+\begin{table}[ht]
+\centering
+\caption{静的スカラー電子殻チャンネルにおける、水素原子の台帳。}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}L{0.22\textwidth}L{0.72\textwidth}@{}}
+\toprule
+区分 & 内容 \\
+\midrule
+水素に対する帰結 &
+有界ポテンシャル \(V_E\) と符号を反転する力 \(F_E\)。深さ \(-\frac{\alpha}{4}m_e c^{2}\) の四次溝が \(r_{E,0}^{\mathrm{null}}\approx a_0/251.1\) にあること。あらゆる \(a>a_0\) に対する曲率釣り合いの一意性と大域的復元、およびあらゆる \(a\le a_0\) に対する根の不在。伸長 \(a(a_0)/a_0\approx 1.02960\)。前向きの時間 \(\Omega_E(a_0)\approx 0.992729\)。あらゆる二乗可積分な純粋指数の、溝からの排除。外側井戸全体における厳密な順序 \(0<\kappa\,k e^{2}/r<-V_E<k e^{2}/(4\ell_E)\)、およびあらゆる曲率釣り合いにおける、試行立ち上がりとビリアル欠陥との同一視。静的仕事 \(-V_E(a_0)\approx 26.82\,\mathrm{eV}\)。試行立ち上がり \(\Delta(a_0)\approx 0.389\,\mathrm{eV}\)。形式的な線形値 \(\hbar\omega\approx 4.58\,\mathrm{eV}\) と零点幅 \(\approx 1.72\,a_0\)、およびその幅が線形領域を離れるという結論。\(l(l+1)=0\) をもつ一つの単極子射線の占有。その配置の、水素化物直径および共有結合正方形からの分離。 \\
+観測入力 &
+微細構造定数 \(\alpha\)。同定 \(\ell_E=\hbar/(m_e c)\)。質量 \(m_e\) と \(m_p\)。二チャンネル比較における万有引力定数 \(G\)。核障壁の区間 \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\)。陽子の二乗平均平方根電荷半径。\(300\,\mathrm{K}\) における \(k_B T\) を引用するためだけに用いる熱定数。 \\
+静的スカラーチャンネルの境界 &
+リュードベリ系列を含む \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+V_E\) の固有値。換算質量因子 \(1/(1+m_e/m_p)\)。微細構造、ラム・シフト、および超微細構造。水素の電子親和力。放射遷移確率。分光学的間隔への陽子構造の補正。振幅が発展するにつれてボーム力が再計算される、自己無撞着な振幅。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+二重時空理論：符号付き時間と地平なき重力の代数的存在論（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/double-spacetime-theory-ja.pdf}.
+
+\bibitem{dst-shell}
+符号付き静電力による電子殻の球面溝：共有結合、金属結合、および結晶（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-electron-shell-ja.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{bohr1913}
+N.~Bohr,
+``On the constitution of atoms and molecules,''
+\textit{Philos.\ Mag.} \textbf{26}, 1--25 (1913).
+\url{https://doi.org/10.1080/14786441308634955}.
+
+\bibitem{schrodinger1926}
+E.~Schr\"odinger,
+``Quantisierung als Eigenwertproblem,''
+\textit{Ann.\ Phys.} \textbf{79}, 361--376 (1926).
+\url{https://doi.org/10.1002/andp.19263840404}.
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A Suggested Interpretation of the Quantum Theory in Terms of ``Hidden'' Variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\end{thebibliography}
+
+\end{document}
