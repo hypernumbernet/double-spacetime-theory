@@ -1,0 +1,440 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{The Helium Atom in the Signed-Time Electron Shell:\\
+Two Monopole Rays on One Restoring Diameter}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neutral helium, in the electromagnetic channel of double spacetime theory, is one nucleus of charge \(+2e\) and two electrons. The channel couples every pair by the signed potential fixed by \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\), with the electron Compton length \(\ell_E=\hbar/(m_e c)\) and with the time factor \(\Omega_E=\cos\beta_E\). On a sphere the two electrons settle at opposite ends of a diameter whenever their chord lies in the outer positive-time well. The outward radial force on each electron is
+\[
+F_{\mathrm{out}}(R)=\frac{k e^{2}}{R^{2}}\left(-Z\,\kappa\bigl(\beta_E(R)\bigr)+\frac14\kappa\bigl(\beta_E(2R)\bigr)\right).
+\]
+The far-field coefficient of the diameter is the pure number \(1/4\). For every nuclear charge \(Z>1/4\) the outward force on each electron vanishes at exactly one radius in the outer well. On the inner side of that radius the force is outward, and on the outer side the force is inward. Both that radius and the chord through the nucleus stay in forward time. For every nuclear charge \(Z\le 1/4\) the outward force stays positive throughout the outer well. For neutral helium, \(Z=2\), the electron-shell account evaluates the restoring radius at \(R_{\mathrm{eq}}/\ell_E\approx 1.0447\) (\(403.4\,\mathrm{fm}\)), with electrostatic energy \(V_{\mathrm{He}}\approx -0.7716\,k e^{2}/\ell_E\approx -2.877\times 10^{3}\,\mathrm{eV}\) and dimensionless curvature \(K\approx 0.09201\). The same evaluation gives \(\Omega_E(R_{\mathrm{eq}})\approx 0.3392\) and \(\Omega_E(2R_{\mathrm{eq}})\approx 0.6110\).
+
+That electrostatic energy is the static sum of the three signed pair potentials on the diameter. The NIST Handbook records the ionization energy of \(\mathrm{He}\,\mathrm{I}\) as \(24.587387\,\mathrm{eV}\) and the ionization energy of \(\mathrm{He}\,\mathrm{II}\) as \(54.417760\,\mathrm{eV}\). Their sum, \(79.005147\,\mathrm{eV}\), is the work of removing both electrons in the laboratory spectrum. The diameter energy, the groove depth \(-\frac{\alpha}{4}m_e c^{2}\approx -932.2\,\mathrm{eV}\), and the handbook sum are three different quantities. The one-electron ion is a further system. For every positive nuclear charge, the curvature balance of a radial exponential \(\mathrm{e}^{-r/a}\) against that charge has one globally restoring root for every decay \(a>a_0/Z\), and no outer-well root for every decay \(a\le a_0/Z\). At the hydrogenic radius \(a_0/2\) the balance requires the lengthening \(a(a_0/2)/(a_0/2)=1/\kappa(\beta_E(a_0/2))\approx 1.06003\), with \(\Omega_E(a_0/2)\approx 0.985511\). The static work of the ion at that radius is \(105.73\,\mathrm{eV}\). The radial eigenvalues of the signed one-electron operator at charge \(2\), and the two-electron eigenvalues of the signed pair interaction, are not evaluated in this account.
+
+The two electrons fill the monopole. The monopole pattern has squared angular-momentum response \(l(l+1)=0\), and its two orthogonal \(\mathrm{SU}(2)\) dual-spinor rays are the capacity \(2\). The filled pair is the spin singlet. A spatial vector unchanged by the half-turns about the first and third axes is zero, so the permanent electric dipole, the orbital magnetic moment, and the electric-dipole amplitude between two monopole seats vanish. The projection of the total spin of the singlet on every axis is zero, and the same cancellation holds for every scalar multiple of the singlet, so the linear electron spin interval of the filled monopole vanishes. The two-center family with scale ratio \(\lambda=2\) has no square equilibrium wherever the modulation is nonzero, and the one outer-well stationary point of that family is an unstable saddle. Neutral helium remains the one-center diameter. Proton and nuclear structure, the two-electron spectrum, the exchange interval beyond the singlet assignment, and the radiative corrections remain outside what the diameter and the signed scalar channel determine.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Helium is the two-electron atom against which every account of the electron shell is read after hydrogen. In the Bohr theory each electron is a classical point on a circle, the nuclear attraction is balanced by the centrifugal acceleration of an orbital angular momentum, and the repulsion of the two electrons is a further classical force~\cite{bohr1913}. In the Schr\"odinger theory the ground configuration carries no orbital angular momentum, the spin state is the singlet, and the energy is fixed by a variational calculation of the kind Hylleraas carried through for the ground term~\cite{schrodinger1926,hylleraas1929}. The two accounts agree that the ground term is a singlet of degree \(\ell=0\). They disagree on the kinematics that hold the two electrons.
+
+Double spacetime theory separates those ingredients differently~\cite{dst-main,dst-shell,dst-hydrogen}. The electromagnetic interaction of any two charges is the bounded pair potential fixed by the hyperbolic constitutive law and by the signed time factor \(\Omega_E=\cos\beta_E\), taken without an absolute value. A centrifugal term is not required in order to keep an unlike pair off the origin, and the condition \(pr=n\hbar\) is not used to select a shell. For one proton and one electron the specialization is the quartic groove, the curvature balance of a radial exponential, and one occupied monopole ray~\cite{dst-hydrogen}. Neutral helium occupies both rays of that monopole. The signed force places the two electrons on a diameter, and the two-center family with a nucleus of charge \(+2e\) on each center does not replace that diameter by a square.
+
+The present paper specializes the electron-shell account to that system and keeps five quantities apart: the restoring diameter in the outer positive-time well, the electrostatic energy of that diameter, the spectroscopic ionization energies recorded by the handbook, the curvature balance of the one-electron ion \(\mathrm{He}^{+}\), and the unstable two-center saddle. The diameter radius and the diameter energy are evaluations of the signed force. They are not the atomic size and they are not the ionization energy.
+
+The organization is as follows. Section~\ref{sec:diameter} states the signed diameter, the angular minimum, and the far-field quarter. Section~\ref{sec:root} records the outer-well root of neutral helium and sets its electrostatic energy beside the handbook ionization energies. Section~\ref{sec:ion} states the curvature balance of the one-electron ion and the formal frequency of the diameter. Section~\ref{sec:seat} identifies the ground configuration with both monopole rays. Section~\ref{sec:square} shows that the two-center family does not bind the atom into a square. Section~\ref{sec:scales} places the nuclear radius, the groove, the diameter, and \(a_0/2\) on one length hierarchy. Section~\ref{sec:conclusions} collects the consequences and the ledger.
+
+% ============================================================================
+\section{The signed diameter}
+\label{sec:diameter}
+% ============================================================================
+
+\subsection{The pair potential and the two-electron force}
+
+In the electromagnetic channel the unwrapped angle \(\beta_E(r)\in(0,\infty)\) between the usual and dual frames of two charges at Euclidean separation \(r>0\) obeys
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\beta_E(r)=\sqrt{2}\,\operatorname{arsinh}\!\sqrt{\frac{\ell_E}{r}},
+\qquad
+\Omega_E(r)=\cos\beta_E(r).
+\end{equation}
+The characteristic length is the reduced Compton wavelength of the electron, \(\ell_E=\hbar/(m_e c)\). The fine-structure constant \(\alpha\) fixes the Coulomb constant through \(k=\alpha\hbar c/e^{2}\). Both are observational inputs, as in the hydrogen account~\cite{dst-hydrogen}. The unit pair potential and the modulation are
+\begin{equation}
+\label{eq:kappa}
+V_1(r)=\frac{1-\cos^{4}\beta_E(r)}{4\ell_E},
+\qquad
+\kappa(\beta)=\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)},
+\end{equation}
+so that an unlike pair of charges \(\pm e\) has potential \(-k e^{2} V_1(r)\) and outward force \(-\kappa(\beta_E(r))\,k e^{2}/r^{2}\). A like pair has the opposite sign. Throughout the outer positive-time well \(r>r_{E,0}^{\mathrm{null}}\) one has \(0<\beta_E<\pi/2\), \(0<\kappa(\beta_E)<1\), and \(d\kappa/dr>0\). The outermost barrier stands at \(r_{E,0}^{\mathrm{null}}/\ell_E\approx 0.54577\), that is \(r_{E,0}^{\mathrm{null}}\approx 210.8\,\mathrm{fm}\), and the potential of an unlike pair attains \(-\frac{\alpha}{4}m_e c^{2}\approx -932.2\,\mathrm{eV}\) there~\cite{dst-shell,dst-hydrogen}.
+
+Place a nucleus of charge \(+Ze\) at the origin and two electrons at opposite ends of a diameter, at radius \(R\). The electron--nucleus separation is \(R\) and the electron--electron chord is \(2R\). The electrostatic energy of this configuration is
+\begin{equation}
+\label{eq:V-diameter}
+V_{\mathrm{diam}}(R)=k e^{2}\bigl(-2Z\,V_1(R)+V_1(2R)\bigr).
+\end{equation}
+The outward radial force on each electron follows by projecting the chord force onto the radius. The radial projection of a unit chord of length \(2R\) is \(1/2\), and the geometric weight of that one chord is \(1/4\), so
+\begin{equation}
+\label{eq:F-diameter}
+F_{\mathrm{out}}(R)=\frac{k e^{2}}{R^{2}}\left(-Z\,\kappa\bigl(\beta_E(R)\bigr)+\frac14\kappa\bigl(\beta_E(2R)\bigr)\right).
+\end{equation}
+No centrifugal term is added. The force~\eqref{eq:F-diameter} is the whole of the radial balance on the symmetric diameter.
+
+\subsection{The angular minimum and the far-field quarter}
+
+On a sphere of fixed radius, with the chord in the outer well, the pair potential of the two electrons is positive and decreases strictly as the chord increases. The antipode is an angular minimum~\cite{dst-shell}. The two electrons settle on opposite sides of the sphere. The axis of that diameter is not selected: every direction is an equivalent representative of the same minimum. Inside the first reversed layer the chord potential increases with separation, the antipode is an angular maximum, and the electrons slide toward coincidence. The stable diameter of this paper is the outer-well case.
+
+In the far field every factor \(\kappa\) tends to \(1\), and
+\begin{equation}
+\label{eq:far}
+F_{\mathrm{out}}(R)\sim\left(\frac14-Z\right)\frac{k e^{2}}{R^{2}}.
+\end{equation}
+The coefficient \(1/4\) is exact. It is the whole geometric content of the two-electron diameter: one partner, chord ratio \(c=2\), and weight \(m/(2c)=1/4\). The product \(R^{2} F_{\mathrm{out}}(R)/(k e^{2})\) tends to \(1/4-Z\) as the radius \(R\) tends to infinity. Whenever \(Z>1/4\), the far-field force on each electron is inward.
+
+On the outer well the ratio of the chord modulation to the radial modulation, \(\kappa(\beta_E(2R))/\kappa(\beta_E(R))\), decreases strictly and remains strictly greater than \(1\). The ratio attains every value greater than \(1\), and the large values lie just outside the outermost barrier. At infinity the ratio tends to \(1\), because each factor \(\kappa\) tends to \(1\). The sign of \(F_{\mathrm{out}}(R)\) is the sign of this ratio divided by \(4\), minus the nuclear charge \(Z\), because the radial modulation \(\kappa(\beta_E(R))\) is positive on the outer well.
+
+Whenever \(Z>1/4\), the outward force on each electron vanishes at exactly one radius \(R_*>r_{E,0}^{\mathrm{null}}\). At every outer-well radius inside \(R_*\) the force is outward, and at every radius outside \(R_*\) the force is inward. Both \(R_*\) and the chord \(2R_*\) lie in the outer well, so proper time runs forward on the radius and on the chord. Neutral helium, with nuclear charge \(Z=2\), is this case. The electron-shell account evaluates that radius at \(R_{\mathrm{eq}}/\ell_E\approx 1.0447\).
+
+Whenever \(Z\le 1/4\), the same ratio keeps \(F_{\mathrm{out}}(R)\) positive at every outer-well radius, and the nucleus does not bind the diameter. The hydride diameter of the hydrogen account, with \(Z=1\), lies above the quarter and is a different system, evaluated there at \(R/\ell_E\approx 1.4601\)~\cite{dst-hydrogen}. The quarter does not by itself choose between the helium nucleus and the hydride nucleus. The nuclear charge does.
+
+% ============================================================================
+\section{The outer-well root of neutral helium}
+\label{sec:root}
+% ============================================================================
+
+\subsection{The evaluated radius}
+
+The electron-shell account evaluates the restoring root of~\eqref{eq:F-diameter} at \(Z=2\)~\cite{dst-shell}:
+\begin{equation}
+\label{eq:helium-root}
+\frac{R_{\mathrm{eq}}}{\ell_E}\approx 1.0447
+\quad(403.4\,\mathrm{fm}),
+\qquad
+V_{\mathrm{He}}\approx -0.7716\,\frac{k e^{2}}{\ell_E},
+\qquad
+K\approx 0.09201.
+\end{equation}
+The dimensionless curvature is \(K\equiv -(\ell_E^{3}/(k e^{2}))F_{\mathrm{out}}'(R_{\mathrm{eq}})\). The sign \(K>0\) is the restoring sign. The chord at this root is \(2R_{\mathrm{eq}}/\ell_E\approx 2.0894\), strictly outside \(r_{E,0}^{\mathrm{null}}\), so the antipode remains an angular minimum at the same configuration that balances the radius.
+
+Direct evaluation of~\eqref{eq:constitutive} and~\eqref{eq:kappa} at the published radius gives
+\begin{equation}
+\label{eq:helium-angles}
+\begin{aligned}
+\beta_E(R_{\mathrm{eq}})&\approx 1.2247
+\quad(70.17^{\circ}),
+&
+\Omega_E(R_{\mathrm{eq}})&\approx 0.3392,
+&
+\kappa\bigl(\beta_E(R_{\mathrm{eq}})\bigr)&\approx 0.01897,\\
+\beta_E(2R_{\mathrm{eq}})&\approx 0.9135
+\quad(52.34^{\circ}),
+&
+\Omega_E(2R_{\mathrm{eq}})&\approx 0.6110,
+&
+\kappa\bigl(\beta_E(2R_{\mathrm{eq}})\bigr)&\approx 0.1518.
+\end{aligned}
+\end{equation}
+Proper time runs forward on the radius and on the chord. The root does not sit on a barrier. The balance~\eqref{eq:F-diameter} at \(Z=2\) is the numerical statement
+\begin{equation}
+\label{eq:balance-num}
+\frac14\kappa\bigl(\beta_E(2R_{\mathrm{eq}})\bigr)
+=Z\,\kappa\bigl(\beta_E(R_{\mathrm{eq}})\bigr),
+\end{equation}
+and the two sides agree at the published root. The nuclear modulation is small beside the chord modulation because the radius lies closer to the barrier than the chord does. That suppression is what allows a nuclear charge as large as \(2\) to meet a geometric weight as small as \(1/4\). At infinity the same weight is met by \(\kappa\to 1\) on both lengths, and the unmatched remainder is \(2-1/4=7/4\) in favor of the nucleus.
+
+The conversion \(k e^{2}/\ell_E=\alpha m_e c^{2}\) is exact. At the CODATA 2018 values of \(\alpha\), \(m_e\), \(\hbar\), and \(c\), and with the exact SI elementary charge, the energy \(\alpha m_e c^{2}\) lies strictly between \(3728.93\,\mathrm{eV}\) and \(3728.95\,\mathrm{eV}\), so the four-significant-figure value \(3.729\times 10^{3}\,\mathrm{eV}\) is that bracket rounded~\cite{codata2018}. The groove depth \(\alpha m_e c^{2}/4\) lies strictly between \(932.23\,\mathrm{eV}\) and \(932.24\,\mathrm{eV}\), so the one-decimal value \(932.2\,\mathrm{eV}\) is that bracket rounded. The handbook sum \(79.005147\,\mathrm{eV}\) lies strictly below the groove depth. With this scale, the energy in~\eqref{eq:helium-root} is
+\begin{equation}
+\label{eq:helium-eV}
+V_{\mathrm{He}}\approx -2.877\times 10^{3}\,\mathrm{eV}.
+\end{equation}
+This is the electrostatic energy of three point charges on the diameter, measured from the configuration in which all three separations have been taken to infinity without crossing a barrier. It is a property of \(V_{\mathrm{diam}}(R_{\mathrm{eq}})\).
+
+\subsection{The handbook ionization energies}
+
+The spectroscopic ionization energies are measurements of transition frequencies. The NIST Handbook records the ionization wavenumber of \(\mathrm{He}\,\mathrm{I}\) as \(198310.669\,\mathrm{cm}^{-1}\), that is \(24.587387\,\mathrm{eV}\), and the ionization wavenumber of \(\mathrm{He}\,\mathrm{II}\) as \(438908.8789\,\mathrm{cm}^{-1}\), that is \(54.417760\,\mathrm{eV}\)~\cite{nist-he}. The sum of those two handbook entries is \(79.005147\,\mathrm{eV}\). That sum is the laboratory work of removing both electrons, first from the neutral atom and then from the ion. Table~\ref{tab:energies} keeps the static channel and the handbook apart.
+
+\begin{table}[ht]
+\centering
+\caption{Helium energies, and what each quantity measures. The diameter energy and the groove depth are evaluations of the signed channel. The handbook entries are not computed from \(\beta_E\).}
+\label{tab:energies}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.28\textwidth}R{0.18\textwidth}L{0.46\textwidth}@{}}
+\toprule
+Quantity & Scale & What the quantity measures \\
+\midrule
+Diameter energy \(V_{\mathrm{He}}\) & \(-2.877\times 10^{3}\,\mathrm{eV}\) &
+Static sum~\eqref{eq:V-diameter} at \(R_{\mathrm{eq}}\approx 1.0447\,\ell_E\) \\
+Groove depth \(-\frac{\alpha}{4}m_e c^{2}\) & \(-932.2\,\mathrm{eV}\) &
+Global minimum of one unlike pair, at every barrier \\
+Handbook \(\mathrm{He}\,\mathrm{I}\) & \(24.587387\,\mathrm{eV}\) &
+Observational first ionization energy \\
+Handbook \(\mathrm{He}\,\mathrm{II}\) & \(54.417760\,\mathrm{eV}\) &
+Observational ionization energy of the one-electron ion \\
+Sum of the two handbook entries & \(79.005147\,\mathrm{eV}\) &
+Observational work of removing both electrons \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The diameter energy lies deeper than the handbook sum. The groove depth of one unlike pair lies between them. Equality of any two rows is not a consequence of~\eqref{eq:constitutive}. The same separation is already required for hydrogen, where the static work \(-V_E(a_0)\approx 26.82\,\mathrm{eV}\), the groove depth, and the NIST ionization \(13.598433\,\mathrm{eV}\) are three different quantities~\cite{dst-hydrogen}. Helium adds a fourth object, the diameter, and the fourth object does not close the gap.
+
+The two electrons also attract through the mass channel. The bare mass-to-charge ratio of two electrons lies between \(2.400\times 10^{-43}\) and \(2.401\times 10^{-43}\)~\cite{dst-shell}. On the outer well the gravitational modulation is at most \(1\). At the chord of the published root the electric modulation is \(\kappa(\beta_E(2R_{\mathrm{eq}}))\approx 0.1518\), so the gravitational attraction on that chord is smaller than the electric repulsion by a factor below \(1.61\times 10^{-42}\). The mass channel does not move the root~\eqref{eq:helium-root} at the precision of the quoted electrostatic figures. The negative-time repulsive core of the mass channel, inside its own first barrier, remains the short-distance reinforcement of exclusion already stated for a pair of electrons~\cite{dst-shell}. The diameter root lies at \(403.4\,\mathrm{fm}\), far outside that core.
+
+% ============================================================================
+\section{The one-electron ion, and the formal frequency of the diameter}
+\label{sec:ion}
+% ============================================================================
+
+\subsection{Curvature balance of \texorpdfstring{\(\mathrm{He}^{+}\)}{He+}}
+
+Remove one electron and the system is the hydrogenic ion of charge \(Z=2\). The signed force on the remaining electron is \(-Z\kappa(\beta_E)\,k e^{2}/r^{2}\). A real radial trial amplitude \(\psi=\mathrm{e}^{-r/a}\) still exerts the outward Bohm force \(\hbar^{2}/(m_e a r^{2})\)~\cite{bohm1952,dst-shell}. With \(a_0=\hbar^{2}/(m_e k e^{2})=\ell_E/\alpha\), the net outward force on the outer well is
+\begin{equation}
+\label{eq:F-ion}
+F_{\mathrm{net}}(r)=\frac{k e^{2}}{r^{2}}\left(\frac{a_0}{a}-Z\,\kappa\bigl(\beta_E(r)\bigr)\right).
+\end{equation}
+The following classification holds for every nuclear charge \(Z>0\), and therefore for the helium ion \(\mathrm{He}^{+}\) at \(Z=2\).
+\begin{enumerate}
+  \item If \(0<a\le a_0/Z\), then \(a_0/a\ge Z>Z\kappa(\beta_E(r))\) at every finite outer-well radius, so \(F_{\mathrm{net}}>0\) throughout the outer well. The hydrogenic decay \(a=a_0/Z\) is included: it has no finite root.
+  \item If \(a>a_0/Z\), the number \(a_0/a\) lies in \((0,Z)\). It is attained by \(Z\kappa(\beta_E(r))\) at exactly one radius \(r_*>r_{E,0}^{\mathrm{null}}\). At that unique root \(F_{\mathrm{net}}\) changes from positive to negative, so the root is globally restoring on the outer well.
+\end{enumerate}
+The decay that balances at a prescribed outer-well radius \(r\) is \(a(r)=a_0/(Z\kappa(\beta_E(r)))\). Because \(0<\kappa(\beta_E(r))<1\) on the outer well, this decay is strictly longer than \(a_0/Z\), and the balance reads \(a_0/a(r)=Z\kappa(\beta_E(r))\). The pure Coulomb ion is the comparison case \(\kappa\equiv 1\). Then \(F_{\mathrm{net}}\) vanishes at every positive radius precisely when \(a=a_0/Z\). The signed modulation removes that identity and leaves one stable root. The exponential that realizes the root is a trial amplitude. It is not an eigenfunction of \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+Z V_E\).
+
+The hydrogenic radius \(a_0/Z=a_0/2\) is an input combination, not a radius selected by the groove. The constitutive law at \(U=\ell_E/(a_0/2)=2\alpha\) gives
+\begin{equation}
+\label{eq:beta-ion}
+\beta_E(a_0/2)=\sqrt{2}\,\operatorname{arsinh}\sqrt{2\alpha}\approx 0.17044
+\quad(9.765^{\circ}),
+\qquad
+\Omega_E(a_0/2)\approx 0.985511,
+\end{equation}
+and
+\begin{equation}
+\label{eq:kappa-ion}
+\kappa\bigl(\beta_E(a_0/2)\bigr)\approx 0.943371,
+\qquad
+\frac{a(a_0/2)}{a_0/2}=\frac{1}{\kappa\bigl(\beta_E(a_0/2)\bigr)}\approx 1.06003.
+\end{equation}
+The lengthening beyond the leading weak-field shift \(4\cdot(2\alpha)=8\alpha\) is the higher terms of the same expansion used for hydrogen. The coefficient of \(\alpha^{2}\) in the degree-2 truncation of the reciprocal is exactly \(152/5\), whose decimal value is \(30.4\). Through order \(\alpha^{2}\),
+\begin{equation}
+\label{eq:a-ion}
+\frac{a(a_0/2)}{a_0/2}
+=1+8\alpha+\frac{152}{5}\,\alpha^{2}+O(\alpha^{3}).
+\end{equation}
+At the CODATA 2018 value of \(\alpha\), the truncation \(1+8\alpha+(152/5)\alpha^{2}\) lies strictly between \(1.059997\) and \(1.059998\), and the five-decimal figure \(1.06000\) is that truncation rounded~\cite{codata2018}. Proper time at \(a_0/2\) runs forward. The static potential of the unlike pair at the same radius is
+\begin{equation}
+\label{eq:V-ion}
+V(a_0/2)=-Z\cdot\frac{k e^{2}}{4\ell_E}\bigl(1-\cos^{4}\beta_E(a_0/2)\bigr)
+\approx -105.73\,\mathrm{eV}.
+\end{equation}
+The virial defect at that seat, \(-V-Z\kappa(\beta_E)\,k e^{2}/r\), evaluates to \(3.051\,\mathrm{eV}\). The infinite-mass Coulomb term of the ion is \(Z^{2}\) times half the Hartree energy, \(54.423\,\mathrm{eV}\) on the Hartree value \(k e^{2}/a_0\approx 27.211\,\mathrm{eV}\) used in the hydrogen account. The handbook ionization of \(\mathrm{He}\,\mathrm{II}\) is \(54.417760\,\mathrm{eV}\). The static work \(105.73\,\mathrm{eV}\), the defect \(3.051\,\mathrm{eV}\), the Coulomb term \(54.423\,\mathrm{eV}\), and the handbook entry are four different quantities.
+
+The radial eigenvalues of \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+Z V_E\) at \(Z=2\) are not evaluated here. The hydrogen account evaluates them only for \(Z=1\), at the Compton identification \(\lambda=\ell_E/a_0=\alpha\), and those eigenvalues do not form the Rydberg series~\cite{dst-hydrogen}. The ion has a different dimensionless ratio, \(\ell_E/(a_0/Z)=Z\alpha\). This paper does not promote the curvature balance~\eqref{eq:F-ion} to a spectral term of \(\mathrm{He}\,\mathrm{II}\).
+
+Neutral helium is not this one-electron balance. The second electron contributes the chord term in~\eqref{eq:F-diameter}, and the root that balances both electrons as point charges is \(R_{\mathrm{eq}}\), not \(a_0/2\).
+
+\subsection{The formal frequency about the diameter}
+
+A simple zero of an outward force with \(F_{\mathrm{out}}'(R_{\mathrm{eq}})=-(k e^{2}/\ell_E^{3})\,K\) and \(K>0\) defines a linear angular frequency \(\omega^{2}=K k e^{2}/(m\ell_E^{3})\) for a mass \(m\) vibrating through the root~\cite{dst-shell}. At the helium diameter, \(m=m_e\) with the nucleus held fixed, and \(K\approx 0.09201\). The parent conversion \(k e^{2}=\alpha\hbar c\) and \(\hbar=m_e c\ell_E\) gives
+\begin{equation}
+\label{eq:omega}
+\hbar\omega=m_e c^{2}\sqrt{K\alpha}\approx 1.324\times 10^{4}\,\mathrm{eV}.
+\end{equation}
+The formal quantum exceeds the depth \(|V_{\mathrm{He}}|\approx 2.877\times 10^{3}\,\mathrm{eV}\). The zero-point root-mean-square width of the same formal oscillator is
+\begin{equation}
+\label{eq:rms}
+\sqrt{\frac{\hbar}{2 m_e\omega}}
+=\frac{\ell_E}{\sqrt{2\sqrt{K\alpha}}}
+\approx 4.39\,\ell_E.
+\end{equation}
+Both identities are exact. They follow from \(\omega^{2}=K k e^{2}/(m_e\ell_E^{3})\) with the nonnegative root \(\omega\ge 0\), from \(k e^{2}=\alpha\hbar c\), and from \(\hbar=m_e c\ell_E\), whenever the product \(K\alpha\) is nonnegative. The width identity requires the stricter condition \(K\alpha>0\). The decimals above are the evaluation of these identities at \(K\approx 0.09201\). The gap from the outermost barrier to the root is \(R_{\mathrm{eq}}-r_{E,0}^{\mathrm{null}}\approx 0.499\,\ell_E\). The width~\eqref{eq:rms} is larger than that gap, and a displacement of several Compton lengths leaves the linear piece of \(F_{\mathrm{out}}\). The harmonic approximation is an expansion outside the linear neighborhood, and the parabola about the root reaches the dissociation threshold of \(V_{\mathrm{diam}}\) inside that width. The quantum~\eqref{eq:omega} is not an interval in the helium spectrum.
+
+The same conclusion can be read off the scales alone. The groove, the diameter energy, the handbook sum, and this formal quantum sit at four different scales, \(932.2\,\mathrm{eV}\), \(2.877\times 10^{3}\,\mathrm{eV}\), \(79.005147\,\mathrm{eV}\), and \(1.324\times 10^{4}\,\mathrm{eV}\). The laboratory line spectrum is a fifth quantity.
+
+% ============================================================================
+\section{Both rays of the monopole}
+\label{sec:seat}
+% ============================================================================
+
+The principal capacities \(2,8,18,32\) count seats, not radii~\cite{dst-shell,dst-hydrogen}. Degree \(l=0\) is the monopole: one directional pattern, the same value in every direction, and squared angular-momentum response \(l(l+1)=0\). In the compact dual sector each directional mode accommodates one unit \(\mathrm{SU}(2)\) spinor and its unique orthogonal spin-reversed partner, so the monopole holds two seats. Neutral hydrogen occupies one of them. Neutral helium occupies both.
+
+The occupied rays are dual spinors \(u\) and \(u_{\perp}=(-\bar{u}_1,\bar{u}_0)^{\top}\). The partner is orthogonal to \(u\), reverses the Bloch vector, and exhausts \(\mathbb{C}^{2}\): no third mutually orthogonal nonzero dual spinor exists on the monopole~\cite{dst-shell}. A third electron on the neutral atom is not a third ray of this seat. The repeated ray \(u\otimes u\) is a joint state of two particles, symmetric under exchange, and it is not a scalar multiple of the singlet
+\begin{equation}
+\label{eq:singlet}
+\Psi_{\mathrm{sing}}=\frac{1}{\sqrt{2}}\bigl(u\otimes u_{\perp}-u_{\perp}\otimes u\bigr).
+\end{equation}
+The singlet is antisymmetric in the spin factors and pairs each ray with its orthogonal reverse. The filled monopole is that singlet. Two electrons that share one ray carry a symmetric spin state and require an antisymmetric spatial amplitude that vanishes at coincidence. The diameter keeps the electrons apart, so the spatial amplitude that accompanies the singlet is not forced to vanish by the coincidence condition.
+
+The same two electrons may be tracked, relative to the nucleus, as two elements of the compact dual three-sphere \(S^{3}\cong\mathrm{SU}(2)\). A common right rotation preserves the three cosines of each electron's angle from the nucleus and of the angle between the electrons, so a rotation-invariant spatial amplitude is a function of those three cosines. Particle exchange swaps the two nuclear angles and preserves the inter-electron angle. The spatial amplitude that accompanies the singlet is symmetric in the two nuclear angles~\cite{dst-shell}. These relational angles are independent of the Euclidean separations that enter \(\beta_E\). They do not select the radius \(R_{\mathrm{eq}}\). The Euclidean diameter and the three cosines are two descriptions, and the force law fixes only the first.
+
+The directional pattern of the monopole is unchanged by every spatial half-turn. The half-turns about the first and third axes are
+\begin{equation}
+\label{eq:half-turns}
+(x,y,z)\mapsto(x,-y,-z),
+\qquad
+(x,y,z)\mapsto(-x,-y,z),
+\end{equation}
+and the only spatial vector unchanged by both is the zero vector~\cite{dst-hydrogen}. The permanent electric dipole, the orbital magnetic moment, and the electric-dipole amplitude between two monopole seats are vectors of that kind, so each of those three amplitudes vanishes on the monopole seat. The orbital response \(l(l+1)=0\) vanishes with them. A fixed classical diameter is itself inversion-symmetric, so the dipole of that one representative vanishes as well. The axis of the representative is a label of the angular minimum, not a preferred direction of the seat.
+
+The linear electron Zeeman interval of hydrogen is the interval \(2\mu_B|\mathbf{B}|\) between the two orientations of one occupied ray~\cite{dst-hydrogen}. In the singlet~\eqref{eq:singlet} both orientations are occupied with opposite exchange. The projection of the total spin of that singlet on every axis is zero, and every scalar multiple of the singlet has the same vanishing projection. The linear electron spin interval of the filled monopole therefore vanishes. The interval \(2\mu_B|\mathbf{B}|\) is a property of one occupied ray. It is not a property of the helium ground seat. Diamagnetic shifts, fine structure, and the nuclear moment remain outside this cancellation. The nucleus of \(^{4}\mathrm{He}\) carries no spin in the handbook assignment of the isotope whose spectrum is quoted here; a hyperfine interval still requires a nuclear moment and a contact density, which the scalar channel does not supply.
+
+% ============================================================================
+\section{The two-center family does not replace the diameter}
+\label{sec:square}
+% ============================================================================
+
+A second nucleus changes the count. Place two nuclei of charge \(+Ze\) at \(z=\pm R/2\) and two electron lumps of total content \(\nu\), opposite one another in the midplane, at cylindrical radius \(\rho\). The scale ratio of this family is \(\lambda=2Z/\nu\). The axial force and the cylindrical force vanish together if and only if
+\begin{equation}
+\label{eq:g-cond}
+g(r_{ep})=\lambda\,g(R),
+\qquad
+g(r_{ee})=\lambda^{2}\,g(R),
+\qquad
+g(r)\equiv\frac{\kappa(\beta_E(r))}{r^{3}},
+\end{equation}
+with \(r_{ee}=2\rho\) and \(r_{ep}^{2}=(R^{2}+r_{ee}^{2})/4\)~\cite{dst-shell}. On a square, \(R=r_{ee}\), and~\eqref{eq:g-cond} requires \(g(R)=\lambda^{2} g(R)\). For every system with \(\lambda\neq 1\), a square equilibrium forces \(\kappa(\beta_E(R))=0\).
+
+Covalent hydrogen is the case \(Z=1\), \(\nu=2\), \(\lambda=1\). Its unique stable equilibrium in the outer well is the covalent square of side \(a_{\mathrm{sq}}\approx 1.2080\,\ell_E\)~\cite{dst-shell,dst-hydrogen}. Neutral helium, read as two centers, is the case \(Z=2\), \(\nu=2\), \(\lambda=2\). Then~\eqref{eq:g-cond} asks for \(g(r_{ep})=2g(R)\) and \(g(r_{ee})=4g(R)\). The square is not an equilibrium wherever the modulation is nonzero. Throughout the outer well the electron-shell account finds one non-square stationary point,
+\begin{equation}
+\label{eq:saddle}
+\frac{R}{\ell_E}\approx 0.7538,
+\qquad
+\frac{\rho}{\ell_E}\approx 0.7807,
+\qquad
+\frac{r_{ep}}{\ell_E}\approx 0.8669,
+\end{equation}
+with Hessian eigenvalues \((+0.2810,-0.1300)\,k e^{2}/\ell_E^{3}\). The indefinite Hessian makes the stationary point a saddle. Charge \(+2e\) with two electrons therefore remains the one-center diameter of Section~\ref{sec:root}. The saddle radius \(0.7538\,\ell_E\) and the diameter radius \(1.0447\,\ell_E\) are different configurations, and neither length is \(a_0\) or \(a_0/2\).
+
+Identifying either length with the Bohr radius would replace \(\ell_E=\hbar/(m_e c)\) by a hypothetical length of atomic size and would move the first barrier out to a substantial fraction of \(a_0\). That placement would contradict laboratory attraction at atomic radii inside that fraction~\cite{dst-shell}. The covalent square remains a state of the two-proton molecule. It is not a state of the helium atom.
+
+% ============================================================================
+\section{Scale hierarchy}
+\label{sec:scales}
+% ============================================================================
+
+The point-charge formulae describe a helium nucleus only where the nuclear charge distribution is small beside the separation under discussion. The mass-channel barrier lies in \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\)~\cite{dst-shell}. Table~\ref{tab:hierarchy} compares that interval with the electromagnetic lengths of the helium account. Electromagnetic radii use \(\ell_E=\hbar/(m_e c)\). At the CODATA 2018 values of \(m_e\), \(\hbar\), and \(c\), the Compton length \(\ell_E\) lies strictly between \(386.159\,\mathrm{fm}\) and \(386.160\,\mathrm{fm}\), so the five-significant-figure value \(386.16\,\mathrm{fm}\) is that bracket rounded~\cite{codata2018}.
+
+\begin{table}[ht]
+\centering
+\caption{Lengths in the helium account. The nuclear barrier is observational. The diameter and the ion radius are electromagnetic.}
+\label{tab:hierarchy}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrL{0.42\textwidth}@{}}
+\toprule
+Symbol & \(r/\ell_E\) & Length & Role in helium \\
+\midrule
+\(r_{\mathrm{nuc},0}^{\mathrm{null}}\) & --- & \(0.5\text{--}1\,\mathrm{fm}\) & First barrier of the mass channel \\
+\(r_{E,0}^{\mathrm{null}}\) & \(0.54577\) & \(210.8\,\mathrm{fm}\) & Outermost groove \\
+\(R_{\mathrm{eq}}\) & \(1.0447\) & \(403.4\,\mathrm{fm}\) & Restoring diameter, \(Z=2\) \\
+\(2R_{\mathrm{eq}}\) & \(2.0894\) & \(806.8\,\mathrm{fm}\) & Electron--electron chord \\
+\(a_0/2\) & \(68.518\) & \(26.459\,\mathrm{pm}\) & Hydrogenic radius of the ion \\
+\(a(a_0/2)\) & \(72.631\) & \(28.047\,\mathrm{pm}\) & Decay that balances at \(a_0/2\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three comparisons fix the domain of the point-charge reading.
+\begin{enumerate}
+  \item The diameter lies more than two orders of magnitude outside the mass-channel barrier. The suppression \(\kappa(\beta_E(R_{\mathrm{eq}}))\approx 0.01897\) is a property of the electron Compton length. It is not a finite-size correction from the nucleus.
+  \item The hydrogenic ion radius \(a_0/2\) is \(65.6\) times the diameter radius. The curvature balance of Section~\ref{sec:ion} and the diameter root of Section~\ref{sec:root} are equilibria of different systems, and the factor \(65.6\) is the distance between them.
+  \item Between the groove and the diameter the electromagnetic channel remains in forward time. The reversed layer, in which the nucleus would repel each electron, lies inside the groove. Roots of multi-electron figures placed entirely inside that layer have negative curvature and do not hold the shell~\cite{dst-shell}.
+\end{enumerate}
+
+The barrier sequence continues inward at the ratio \(\mathrm{e}^{-\sqrt{2}\pi}\approx 0.01176\). The helium spectrum does not. The handbook term values run outward through the singly excited configurations of \(\mathrm{He}\,\mathrm{I}\) and through the hydrogenic series of \(\mathrm{He}\,\mathrm{II}\). No reindexing makes those term values track \(\sinh^{-2}((n+\tfrac12)\pi/\sqrt{2})\). The integers in the capacity \(2n^{2}\) are seat counts. They are not barrier indices, and they are not principal quantum numbers of the handbook series.
+
+% ============================================================================
+\section{Conclusions and the ledger}
+\label{sec:conclusions}
+% ============================================================================
+
+Neutral helium in the signed-time electron shell is the filled monopole, realized radially as one restoring diameter in the outer positive-time well. The principal consequences of specializing the electron-shell account to that system are the following.
+\begin{enumerate}
+  \item \textbf{One restoring diameter above the far-field quarter.} The outward force on each electron of a symmetric two-electron diameter is~\eqref{eq:F-diameter}. The far-field coefficient is \(1/4\). For every nuclear charge \(Z>1/4\) that force vanishes at exactly one outer-well radius. The force is outward on the inner side of that radius and inward on the outer side, and both the radius and the chord lie in forward time. For every nuclear charge \(Z\le 1/4\) the outward force stays positive throughout the outer well. Neutral helium is the case \(Z=2\), evaluated at \(R_{\mathrm{eq}}/\ell_E\approx 1.0447\), with \(K\approx 0.09201\).
+  \item \textbf{The diameter energy is not a spectroscopic term.} The electrostatic energy is \(V_{\mathrm{He}}\approx -2.877\times 10^{3}\,\mathrm{eV}\). The handbook ionization energies are \(24.587387\,\mathrm{eV}\) and \(54.417760\,\mathrm{eV}\), and their sum is \(79.005147\,\mathrm{eV}\). The groove depth of one unlike pair is \(-932.2\,\mathrm{eV}\). These quantities measure different operations on different configurations.
+  \item \textbf{The one-electron ion has its own curvature balance.} For every nuclear charge \(Z>0\), and for every decay \(a>a_0/Z\), the net force~\eqref{eq:F-ion} has one globally restoring root; for every decay \(a\le a_0/Z\) that force has no outer-well root. At \(a_0/2\) the decay that balances is longer than \(a_0/2\) by the factor \(1.06003\), and the static work there is \(105.73\,\mathrm{eV}\). The radial eigenvalues of the signed operator are not evaluated. The formal quantum of the diameter, \(\hbar\omega\approx 1.324\times 10^{4}\,\mathrm{eV}\), has zero-point width \(\approx 4.39\,\ell_E\) and is not a spectral line.
+  \item \textbf{The ground seat is both monopole rays.} The capacity \(2\) is filled. The filled pair is the singlet~\eqref{eq:singlet}, the response of the pattern is \(l(l+1)=0\), and the permanent electric dipole, the orbital magnetic moment, and the electric-dipole amplitude between two monopole seats vanish. The linear electron spin interval of the singlet vanishes. No third ray is available on the monopole.
+  \item \textbf{The two-center family leaves the atom as a one-center shell.} For \(\lambda=2\) there is no square equilibrium wherever \(\kappa\neq 0\). The one outer-well stationary point is a saddle. The covalent square belongs to the molecule, at side \(1.2080\,\ell_E\). Helium remains the diameter at \(1.0447\,\ell_E\).
+\end{enumerate}
+
+The Bohr cap \(\ell_E<U_0^{\mathrm{null}}a_0\) of the hydrogen account is inherited by the ion and is satisfied by \(\hbar/(m_e c)\) with more than two orders of magnitude to spare. The point-charge reading of the diameter is consistent with the separation between \(R_{\mathrm{eq}}\) and the mass-channel barrier. Table~\ref{tab:ledger} records what this helium specialization derives, what it takes as input, and what it leaves untouched.
+
+\begin{table}[ht]
+\centering
+\caption{Ledger for the helium atom in the static scalar electron-shell channel.}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}L{0.24\textwidth}L{0.70\textwidth}@{}}
+\toprule
+Class & Content \\
+\midrule
+Consequences for helium &
+The symmetric two-electron diameter has far-field coefficient \(1/4\) and, for \(Z=2\), one restoring outer-well root at \(R_{\mathrm{eq}}/\ell_E\approx 1.0447\), with energy \(V_{\mathrm{He}}\approx -0.7716\,k e^{2}/\ell_E\approx -2.877\times 10^{3}\,\mathrm{eV}\) and curvature \(K\approx 0.09201\). Forward time holds on the radius and on the chord. For the one-electron ion, every decay \(a>a_0/2\) has one globally restoring curvature balance and every decay \(a\le a_0/2\) has none. The decay that balances at \(a_0/2\) stands to \(a_0/2\) in the ratio \(1.06003\), with \(\Omega_E(a_0/2)\approx 0.985511\) and static work \(105.73\,\mathrm{eV}\). The formal linear frequency of the diameter is \(\hbar\omega\approx 1.324\times 10^{4}\,\mathrm{eV}\), and the zero-point width \(\approx 4.39\,\ell_E\) leaves the linear regime. Neutral helium occupies both monopole rays. The filled pair is the singlet, the response is \(l(l+1)=0\), and the permanent electric dipole, the orbital moment, and the monopole--monopole dipole amplitude vanish. The linear electron spin interval of the singlet vanishes. The two-center family at \(\lambda=2\) has no square equilibrium wherever \(\kappa\neq 0\), and its outer-well stationary point is a saddle. \\
+Observational inputs &
+The account takes \(\alpha\) and the identification \(\ell_E=\hbar/(m_e c)\) as input, together with \(m_e\), the bare mass-to-charge ratio of two electrons, and the nuclear barrier interval \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\). The spectroscopic entries are the handbook ionization energies of \(\mathrm{He}\,\mathrm{I}\) and \(\mathrm{He}\,\mathrm{II}\). \\
+Boundaries of the static scalar channel &
+The channel leaves the radial eigenvalues of \(-\frac{\hbar^{2}}{2m_e}\nabla^{2}+ZV_E\) at \(Z=2\), and the two-electron eigenvalues of the signed pair interaction, unevaluated. It leaves unevaluated the exchange interval beyond the singlet assignment, fine structure, the Lamb shift of the ion, diamagnetic shifts, and any hyperfine interval, which still requires a nuclear moment and a contact density. The radiative anomaly of the one-electron gyromagnetic ratio and a derivation of the reduced-mass factor from \(\beta_E\) lie outside the channel, as they do for hydrogen. A self-consistent two-electron amplitude, whose Bohm force is recomputed as the amplitude evolves, also lies outside the channel. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-hydrogen}
+The Hydrogen Atom in the Signed-Time Electron Shell: Quartic Groove, Curvature Balance, and the Monopole Seat (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-hydrogen.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{bohr1913}
+N.~Bohr,
+``On the constitution of atoms and molecules,''
+\textit{Philos.\ Mag.} \textbf{26}, 1--25 (1913).
+\url{https://doi.org/10.1080/14786441308634955}.
+
+\bibitem{schrodinger1926}
+E.~Schr\"odinger,
+``Quantisierung als Eigenwertproblem,''
+\textit{Ann.\ Phys.} \textbf{79}, 361--376 (1926).
+\url{https://doi.org/10.1002/andp.19263840404}.
+
+\bibitem{hylleraas1929}
+E.~A.~Hylleraas,
+``Neue Berechnung der Energie des Heliums im Grundzustande, sowie des Termsystems des Heliums,''
+\textit{Z.\ Phys.} \textbf{54}, 347--366 (1929).
+\url{https://doi.org/10.1007/BF01375457}.
+
+\bibitem{nist-he}
+J.~E.~Sansonetti and W.~C.~Martin,
+``Handbook of Basic Atomic Spectroscopic Data,''
+\textit{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{34}, 1559--2259 (2005),
+helium table, \(\mathrm{He}\,\mathrm{I}\) ionization wavenumber \(198310.669\,\mathrm{cm}^{-1}\),
+\(\mathrm{He}\,\mathrm{II}\) ionization wavenumber \(438908.8789\,\mathrm{cm}^{-1}\).
+\url{https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable1.htm}.
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A Suggested Interpretation of the Quantum Theory in Terms of ``Hidden'' Variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\end{thebibliography}
+
+\end{document}
