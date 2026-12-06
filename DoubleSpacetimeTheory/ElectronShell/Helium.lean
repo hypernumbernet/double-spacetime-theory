@@ -1234,4 +1234,68 @@ theorem helium_ion_first_order_bracket :
   dsimp only
   norm_num
 
+/-! ### Foundational revision: kinetic exclusion, screened singlet, and He II bounds -/
+
+/-- Kinetic-to-groove energy ratio for nuclear charge `Z > 0`:
+localizing an electron to scale `ℓ_E` carries kinetic energy `T = ℏ² / (2 m_e ℓ_E²)`,
+whereas the signed single-pair groove depth is `|V_groove^(Z)| = Z k e² / (4 ℓ_E)`.
+With `a₀ = ℏ² / (m_e k e²)`, the exact ratio is `2 a₀ / (Z ℓ_E)`, which at `Z = 2`
+simplifies to `a₀ / ℓ_E`. For every `0 < ℓ_E < a₀`, the kinetic cost strictly exceeds
+the groove depth, excluding the classical point-charge diameter as a quantum bound state. -/
+theorem helium_kinetic_to_groove_ratio {ℏ me ke2 lE a0 Z : ℝ}
+    (hme : 0 < me) (hke : 0 < ke2) (hlE : 0 < lE) (hZ : 0 < Z)
+    (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :
+    (ℏ ^ 2 / (2 * me * lE ^ 2)) / (Z * ke2 / (4 * lE)) = 2 * a0 / (Z * lE) ∧
+      (Z = 2 → (ℏ ^ 2 / (2 * me * lE ^ 2)) / (Z * ke2 / (4 * lE)) = a0 / lE) := by
+  rw [ha0]
+  constructor
+  · field_simp [hme.ne', hke.ne', hlE.ne', hZ.ne']
+    ring
+  · intro hZ2
+    rw [hZ2]
+    field_simp [hme.ne', hke.ne', hlE.ne']
+    ring
+
+/-- Exact completing-the-square minimum of the one-parameter screened monopole singlet
+energy functional `E(ζ) = ζ² - 2 Z ζ + (5 / 8) ζ` (in Hartree units) for two electrons
+in the symmetric spatial amplitude `exp(-ζ (r₁ + r₂) / a₀)`. The unique global minimum
+stands at `ζ_* = Z - 5 / 16` with energy `-(Z - 5 / 16)²`. At `Z = 2`, `ζ_* = 27 / 16`
+and `E(27 / 16) = -729 / 256` Hartree. -/
+theorem helium_screened_singlet_variational_min (Z ζ : ℝ) :
+    ζ ^ 2 - 2 * Z * ζ + (5 / 8 : ℝ) * ζ =
+      (ζ - (Z - 5 / 16)) ^ 2 - (Z - 5 / 16) ^ 2 ∧
+    -(Z - 5 / 16) ^ 2 ≤ ζ ^ 2 - 2 * Z * ζ + (5 / 8 : ℝ) * ζ ∧
+    ((2 : ℝ) - 5 / 16 = 27 / 16 ∧ -((2 : ℝ) - 5 / 16) ^ 2 = -(729 / 256)) := by
+  refine ⟨by ring, ?_, by norm_num⟩
+  have hsq : 0 ≤ (ζ - (Z - 5 / 16)) ^ 2 := sq_nonneg _
+  linarith [show ζ ^ 2 - 2 * Z * ζ + (5 / 8 : ℝ) * ζ =
+      (ζ - (Z - 5 / 16)) ^ 2 - (Z - 5 / 16) ^ 2 by ring]
+
+/-- CODATA 2018 spectroscopic brackets for the revised helium account (`⁴He` nuclear mass
+`m_α = 6.6446573357 × 10⁻²⁷ kg`):
+- Reduced-mass He II ground energy `4 Ry_He` lies strictly in `(54.4152, 54.4154) eV`
+  (within `2.5 meV` of NIST `54.417760 eV`, the remainder being relativistic + Lamb shift).
+- Screened monopole singlet binding `(729/256) Ha_He` lies strictly in `(77.47, 77.48) eV`
+  (within `2%` of the NIST sum `79.005147 eV`).
+- First-order He II `2s–2p` splitting `(16/3) Ry_He λ` exceeds `9000×` the observed
+  `58.07 μeV` He II Lamb shift at `λ = α` (`ℓ_C`) and exceeds `66×` it at `λ = α²` (`r_cl`),
+  while staying strictly below `10⁻²³ eV` at `λ_Q < 2.62 × 10⁻²⁶` (`ℓ_Q`). -/
+theorem helium_revised_spectroscopic_brackets :
+    let me : ℝ := 9.1093837015e-31
+    let mα : ℝ := 6.6446573357e-27
+    let c : ℝ := 299792458
+    let α : ℝ := 7.2973525693e-3
+    let e : ℝ := 1.602176634e-19
+    let HaHe : ℝ := (α ^ 2 * me * c ^ 2 / e) / (1 + me / mα)
+    let RyHe : ℝ := HaHe / 2
+    let HeII : ℝ := 4 * RyHe
+    let Evar : ℝ := (729 / 256 : ℝ) * HaHe
+    54.4152 < HeII ∧ HeII < 54.4154 ∧
+      77.47 < Evar ∧ Evar < 77.48 ∧
+      9000 * 58.07e-6 < (16 / 3 : ℝ) * RyHe * α ∧
+      66 * 58.07e-6 < (16 / 3 : ℝ) * RyHe * α ^ 2 ∧
+      (16 / 3 : ℝ) * RyHe * 2.62e-26 < 1e-23 := by
+  dsimp only
+  norm_num
+
 end DoubleSpacetimeTheory
