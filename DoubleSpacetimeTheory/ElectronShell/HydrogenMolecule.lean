@@ -39,8 +39,11 @@ This module records the facts used by the molecule section of
    the critical temperature the dimensionless ratio of a quantum above
    `184 eV` to `k_B T` exceeds `64000`.
 7. **Two lengths.** The handbook internuclear distance `0.74144 Å` exceeds a
-   square side read between `1.207 ℓ_E` and `1.209 ℓ_E` by a factor strictly
-   between `158.8` and `159.1`.
+   point-lump square side read between `1.207 ℓ_E` and `1.209 ℓ_E` by a factor
+   strictly between `158.8` and `159.1`. That factor is not removed by
+   rescaling `ℓ_E`: the side is an electron--proton length of the point-lump
+   equilibrium, and the handbook distance is the spectroscopic proton--proton
+   length.
 -/
 
 open Real Finset Matrix
@@ -319,9 +322,11 @@ theorem hydrogen_square_occupation {x : ℝ} (hx : 64000 ≤ x) :
     1 / (exp x - 1) < 2 * exp (-x) :=
   (bose_occupation_limit_and_suppression).2 x (by linarith)
 
-/-- The handbook internuclear distance exceeds a covalent-square side read
-between `1.207 ℓ_E` and `1.209 ℓ_E` by a factor strictly between `158.8` and
-`159.1`. Here `ℓ_E = ℏ / (m_e c)` at the CODATA 2018 values. -/
+/-- The handbook internuclear distance exceeds a point-lump covalent-square side
+read between `1.207 ℓ_E` and `1.209 ℓ_E` by a factor strictly between `158.8`
+and `159.1`. Here `ℓ_E = ℏ / (m_e c)` at the CODATA 2018 values. The inequality
+records the separation. It is not a rescaling of `ℓ_E` onto the handbook
+distance. -/
 theorem hydrogen_bond_square_ratio :
     let me : ℝ := 9.1093837015e-31
     let hbar : ℝ := 1.054571817e-34
