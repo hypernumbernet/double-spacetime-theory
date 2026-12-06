@@ -31,9 +31,13 @@ charge `+Z e` and two electrons, and records the facts used by
 5. **Formal oscillator.** The identities `ℏ ω = m c² √(K α)` and
    `√(ℏ / (2 m ω)) = ℓ / √(2 √(K α))` are exact consequences of
    `ω² = K k e² / (m ℓ³)`, `k e² = α ℏ c`, and `ℏ = m c ℓ`.
-6. **Singlet.** The total spin operator `(σ·a) ⊗ I + I ⊗ (σ·a)` annihilates
-   every scalar multiple of the singlet, so the linear spin interval of
-   the filled monopole is zero on every axis.
+6. **Singlet and triplet.** The antisymmetric spin matrices are exactly the
+   scalar multiples of the singlet, and every symmetric spin matrix is a
+   combination of the three triplet matrices. The total spin operator
+   annihilates the singlet. On a coordinate axis it attains `+2B`, `0`, and
+   `-2B` on the triplet, so each adjacent gap equals the one-ray gap `2B`
+   and the outer gap is `4B`. The Frobenius product of the singlet with
+   every symmetric spin matrix vanishes.
 7. **Two-center square.** For `Z = 2` and `ν = 2` a square equilibrium
    forces the modulation to vanish.
 8. **CODATA 2018 scales.** With the constants already used for the hydrogen
@@ -43,6 +47,11 @@ charge `+Z e` and two electrons, and records the facts used by
    `932.24 eV`. The handbook sum `79.005147 eV` lies strictly below that
    groove depth. The degree-2 truncation `1 + 8α + (152/5) α²` lies
    strictly between `1.059997` and `1.059998`.
+9. **He II weak-field shift.** At charge `2` the first-order denominators of
+   `1s`, `2s`, and `2p` are `1/2`, `4`, and `12`, and the shifts stand in
+   the ratios `24 : 3 : 1`. At the CODATA 2018 constants the `1s` shift lies
+   strictly between `6.3542 eV` and `6.3543 eV`. No single `(λ, ε)` cancels
+   the fractional shift on any two of those levels.
 -/
 
 open Real Filter Topology Matrix
@@ -885,6 +894,211 @@ theorem helium_singlet_span_total_spin (a₁ a₂ a₃ : ℝ) (c : ℂ) :
       (c • singlet) * (pauliDot a₁ a₂ a₃)ᵀ = 0 := by
   rw [Matrix.mul_smul, Matrix.smul_mul, ← smul_add, helium_singlet_total_spin, smul_zero]
 
+/-- Triplet state with both factors up, `|↑↑⟩`. -/
+def tripletUp : TwoSpinor := !![1, 0; 0, 0]
+
+/-- Unnormalized triplet state of projection zero, `|↑↓⟩ + |↓↑⟩`.
+The normalized state is this matrix divided by `√2`. -/
+def tripletSym : TwoSpinor := !![0, 1; 1, 0]
+
+/-- Triplet state with both factors down, `|↓↓⟩`. -/
+def tripletDown : TwoSpinor := !![0, 0; 0, 1]
+
+/-- Frobenius pairing of two spin matrices. A spin-independent amplitude
+between the two spin states is proportional to this pairing. -/
+def spinOverlap (A B : TwoSpinor) : ℂ :=
+  star (A 0 0) * B 0 0 + star (A 0 1) * B 0 1 +
+    star (A 1 0) * B 1 0 + star (A 1 1) * B 1 1
+
+/-- The singlet is antisymmetric, and each triplet matrix is symmetric. -/
+theorem helium_exchange_symmetry :
+    singletᵀ = -singlet ∧
+      tripletUpᵀ = tripletUp ∧ tripletSymᵀ = tripletSym ∧ tripletDownᵀ = tripletDown := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.transpose_apply, Matrix.neg_apply, singlet]
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.transpose_apply, tripletUp]
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.transpose_apply, tripletSym]
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [Matrix.transpose_apply, tripletDown]
+
+/-- Every two-electron spin matrix splits into the singlet line and the
+triplet span. The coefficient of the singlet is the antisymmetric part of
+the off-diagonal entries. -/
+theorem helium_spin_decomposition (Ψ : TwoSpinor) :
+    Ψ = Ψ 0 0 • tripletUp + Ψ 1 1 • tripletDown +
+        ((Ψ 0 1 + Ψ 1 0) / 2) • tripletSym +
+        ((Ψ 0 1 - Ψ 1 0) / 2) • singlet := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.add_apply, Matrix.smul_apply, tripletUp, tripletDown, tripletSym, singlet]
+  all_goals ring_nf
+
+/-- A spin matrix is antisymmetric if and only if it is a scalar multiple of
+the singlet. The filled monopole, whose spatial factor is symmetric, uses
+this line and no other. -/
+theorem helium_antisymmetric_is_singlet (Ψ : TwoSpinor) :
+    Ψᵀ = -Ψ ↔ ∃ c : ℂ, Ψ = c • singlet := by
+  constructor
+  · intro h
+    refine ⟨Ψ 0 1, ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j
+    · have h00 : Ψ 0 0 = -Ψ 0 0 := by
+        have ht := congr_fun (congr_fun h (0 : Fin 2)) (0 : Fin 2)
+        rw [Matrix.transpose_apply, Matrix.neg_apply] at ht
+        exact ht
+      have hzero : Ψ 0 0 = 0 := by
+        have hsum : (2 : ℂ) * Ψ 0 0 = 0 := by linear_combination h00
+        exact (mul_eq_zero.mp hsum).resolve_left (by norm_num)
+      simp [Matrix.smul_apply, singlet, hzero]
+    · simp [Matrix.smul_apply, singlet]
+    · have h10 : Ψ 0 1 = -Ψ 1 0 := by
+        have ht := congr_fun (congr_fun h (1 : Fin 2)) (0 : Fin 2)
+        rw [Matrix.transpose_apply, Matrix.neg_apply] at ht
+        exact ht
+      simp [Matrix.smul_apply, singlet, h10]
+    · have h11 : Ψ 1 1 = -Ψ 1 1 := by
+        have ht := congr_fun (congr_fun h (1 : Fin 2)) (1 : Fin 2)
+        rw [Matrix.transpose_apply, Matrix.neg_apply] at ht
+        exact ht
+      have hzero : Ψ 1 1 = 0 := by
+        have hsum : (2 : ℂ) * Ψ 1 1 = 0 := by linear_combination h11
+        exact (mul_eq_zero.mp hsum).resolve_left (by norm_num)
+      simp [Matrix.smul_apply, singlet, hzero]
+  · rintro ⟨c, rfl⟩
+    ext i j
+    rw [Matrix.transpose_apply, Matrix.neg_apply, Matrix.smul_apply, Matrix.smul_apply]
+    have hs : singlet i j = -singlet j i := by
+      have ht := congr_fun (congr_fun helium_exchange_symmetry.1 j) i
+      rw [Matrix.transpose_apply, Matrix.neg_apply] at ht
+      exact ht
+    rw [hs]
+    ring_nf
+
+/-- Every symmetric spin matrix lies in the span of the three triplet
+matrices. Its singlet coefficient vanishes. -/
+theorem helium_symmetric_is_triplet (Ψ : TwoSpinor) (hΨ : Ψᵀ = Ψ) :
+    Ψ = Ψ 0 0 • tripletUp + Ψ 1 1 • tripletDown + Ψ 0 1 • tripletSym ∧
+      (Ψ 0 1 - Ψ 1 0) / 2 = 0 := by
+  have h10 : Ψ 1 0 = Ψ 0 1 := by
+    have ht := congr_fun (congr_fun hΨ (0 : Fin 2)) (1 : Fin 2)
+    rw [Matrix.transpose_apply] at ht
+    exact ht
+  refine ⟨?_, ?_⟩
+  · have hdec := helium_spin_decomposition Ψ
+    rw [h10] at hdec
+    have hsym : (Ψ 0 1 + Ψ 0 1) / 2 = Ψ 0 1 := by ring_nf
+    have hsing : (Ψ 0 1 - Ψ 0 1) / 2 = 0 := by ring_nf
+    rw [hsym, hsing, zero_smul, add_zero] at hdec
+    exact hdec
+  · rw [h10]
+    ring_nf
+
+/-- The three triplet matrices are linearly independent. -/
+theorem helium_triplet_independent (a b d : ℂ)
+    (h : a • tripletUp + b • tripletSym + d • tripletDown = 0) :
+    a = 0 ∧ b = 0 ∧ d = 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · have ht := congr_fun (congr_fun h (0 : Fin 2)) (0 : Fin 2)
+    simpa only [Matrix.add_apply, Matrix.smul_apply, Matrix.zero_apply, tripletUp, tripletSym,
+      tripletDown, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.head_cons,
+      smul_eq_mul, mul_one, mul_zero, add_zero, zero_add] using ht
+  · have ht := congr_fun (congr_fun h (0 : Fin 2)) (1 : Fin 2)
+    simpa only [Matrix.add_apply, Matrix.smul_apply, Matrix.zero_apply, tripletUp, tripletSym,
+      tripletDown, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons, smul_eq_mul, mul_one, mul_zero, add_zero,
+      zero_add] using ht
+  · have ht := congr_fun (congr_fun h (1 : Fin 2)) (1 : Fin 2)
+    simpa only [Matrix.add_apply, Matrix.smul_apply, Matrix.zero_apply, tripletUp, tripletSym,
+      tripletDown, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, smul_eq_mul, mul_one,
+      mul_zero, add_zero, zero_add] using ht
+
+/-- The Frobenius product of the singlet with every symmetric spin matrix
+vanishes, and the same holds for every scalar multiple of the singlet.
+A spin-independent amplitude between the singlet and a triplet state is
+this product. -/
+theorem helium_dipole_selection (Ψ : TwoSpinor) (c : ℂ) (hΨ : Ψᵀ = Ψ) :
+    spinOverlap singlet Ψ = 0 ∧ spinOverlap (c • singlet) Ψ = 0 := by
+  have h10 : Ψ 1 0 = Ψ 0 1 := by
+    have ht := congr_fun (congr_fun hΨ (0 : Fin 2)) (1 : Fin 2)
+    rw [Matrix.transpose_apply] at ht
+    exact ht
+  have hsing : spinOverlap singlet Ψ = 0 := by
+    simp only [spinOverlap, singlet, Matrix.of_apply, Matrix.cons_val',
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.cons_val_fin_one, star_zero, star_one, star_neg]
+    rw [h10]
+    ring_nf
+  have hspan : spinOverlap (c • singlet) Ψ = 0 := by
+    simp only [spinOverlap, Matrix.smul_apply, singlet, Matrix.of_apply, Matrix.cons_val',
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      Matrix.cons_val_fin_one, star_zero, star_one, star_neg, star_mul, mul_zero, zero_mul,
+      add_zero, zero_add]
+    simp only [smul_zero, smul_eq_mul, mul_one, mul_neg_one, star_zero, star_neg, zero_mul,
+      mul_zero, add_zero, zero_add]
+    rw [h10]
+    ring_nf
+  exact ⟨hsing, hspan⟩
+
+/-- On a coordinate axis the total spin operator attains `+2B`, `0`, and
+`-2B` on the three triplet matrices. -/
+theorem helium_triplet_axis (B : ℝ) :
+    pauliDot 0 0 B * tripletUp + tripletUp * (pauliDot 0 0 B)ᵀ =
+        (↑(2 * B) : ℂ) • tripletUp ∧
+      pauliDot 0 0 B * tripletSym + tripletSym * (pauliDot 0 0 B)ᵀ = 0 ∧
+      pauliDot 0 0 B * tripletDown + tripletDown * (pauliDot 0 0 B)ᵀ =
+        (↑(-(2 * B)) : ℂ) • tripletDown := by
+  refine ⟨?_, ?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply,
+        Matrix.smul_apply, Matrix.zero_apply, Fin.sum_univ_two, tripletUp, pauliDot,
+        Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons, Matrix.cons_val_fin_one]
+    all_goals push_cast
+    all_goals ring_nf
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply,
+        Matrix.smul_apply, Matrix.zero_apply, Fin.sum_univ_two, tripletSym, pauliDot,
+        Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons, Matrix.cons_val_fin_one]
+    all_goals push_cast
+    all_goals ring_nf
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.transpose_apply,
+        Matrix.smul_apply, Matrix.zero_apply, Fin.sum_univ_two, tripletDown, pauliDot,
+        Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons, Matrix.cons_val_fin_one]
+    all_goals push_cast
+    all_goals ring_nf
+
+/-- Every scalar multiple of the zero-projection triplet is still annihilated
+on that axis, including the normalized state. -/
+theorem helium_triplet_sym_span (B : ℝ) (c : ℂ) :
+    pauliDot 0 0 B * (c • tripletSym) + (c • tripletSym) * (pauliDot 0 0 B)ᵀ = 0 := by
+  have h0 := (helium_triplet_axis B).2.1
+  rw [Matrix.mul_smul, Matrix.smul_mul, ← smul_add, h0, smul_zero]
+
+/-- Each adjacent triplet gap equals the gap between the two orientations of
+one ray, and the outer triplet gap is twice that one-ray gap. -/
+theorem helium_triplet_gaps (B : ℝ) :
+    (↑(2 * B) : ℂ) - 0 = (↑B : ℂ) - (-↑B) ∧
+      0 - (↑(-(2 * B)) : ℂ) = (↑B : ℂ) - (-↑B) ∧
+      (↑(2 * B) : ℂ) - (↑(-(2 * B)) : ℂ) = 2 * ((↑B : ℂ) - (-↑B)) := by
+  refine ⟨?_, ?_, ?_⟩
+  all_goals push_cast
+  all_goals ring
+
 /-- The half-turns about the first and third axes fix only the zero vector, so
 the permanent dipole, the orbital moment, and the monopole--monopole dipole
 amplitude vanish. -/
@@ -948,6 +1162,75 @@ theorem helium_codata_scales :
       3728.93 < ke2_over_lE ∧ ke2_over_lE < 3728.95 ∧
       932.23 < groove ∧ groove < 932.24 ∧
       (79.005147 : ℝ) < groove := by
+  dsimp only
+  norm_num
+
+/-! ### The weak-field shift of the one-electron ion -/
+
+/-- At nuclear charge `2`, the first-order denominator
+`n³ (ℓ + 1/2)` equals `1/2`, `4`, and `12` on `1s`, `2s`, and `2p`.
+The prefactor `4 · (1/2) · Z³` equals `16`, and the three shifts of
+`α³ m c²` therefore stand in the ratios `24 : 3 : 1`. -/
+theorem helium_ion_shift_coefficients :
+    ((4 : ℚ) * (1 / 2) * 2 ^ 3 = 16) ∧
+      ((1 : ℚ) ^ 3 * (0 + 1 / 2) = 1 / 2) ∧
+      ((2 : ℚ) ^ 3 * (0 + 1 / 2) = 4) ∧
+      ((2 : ℚ) ^ 3 * (1 + 1 / 2) = 12) ∧
+      ((16 : ℚ) / (1 / 2) = 32) ∧
+      ((16 : ℚ) / 4 = 4) ∧
+      ((16 : ℚ) / 12 = 4 / 3) ∧
+      ((32 : ℚ) / 4 = 8) ∧
+      ((32 : ℚ) / (4 / 3) = 24) ∧
+      ((4 : ℚ) / (4 / 3) = 3) := by
+  norm_num
+
+/-- The three shift coefficients remain in the ratios `8`, `24`, and `3`
+after multiplication by the common energy factor. -/
+theorem helium_ion_shift_ratios (c : ℝ) :
+    32 * c = 8 * (4 * c) ∧
+      32 * c = 24 * ((4 / 3) * c) ∧
+      4 * c = 3 * ((4 / 3) * c) := by
+  refine ⟨?_, ?_, ?_⟩
+  all_goals ring_nf
+
+/-- No single ratio and no single common factor cancel the first-order
+fractional shift on any two of the `1s`, `2s`, and `2p` levels of the ion.
+The weights are the hydrogen weights `1`, `2`, and `6`. -/
+theorem helium_ion_shift_obstruction {lam eps : ℚ} :
+    (firstOrderCancel 1 0 lam eps → firstOrderCancel 2 0 lam eps → lam = 0 ∧ eps = 0) ∧
+      (firstOrderCancel 1 0 lam eps → firstOrderCancel 2 1 lam eps →
+        lam = 0 ∧ eps = 0) ∧
+      (firstOrderCancel 2 0 lam eps → firstOrderCancel 2 1 lam eps →
+        lam = 0 ∧ eps = 0) :=
+  hydrogen_1s_2s_2p_shift_obstruction
+
+/-- CODATA 2018 evaluation of the first-order He II shifts at `λ = α`.
+`32 α³ m c²`, `4 α³ m c²`, and `(4/3) α³ m c²` are the `1s`, `2s`, and `2p`
+shifts in joules per elementary charge. `2 α² m c²` is the infinite-mass
+Coulomb term `4 Ry`. The Coulomb term lies strictly above the handbook
+ionization `54.417760 eV`, and the Coulomb term minus the `1s` shift lies
+strictly below it. -/
+theorem helium_ion_first_order_bracket :
+    let me : ℝ := 9.1093837015e-31
+    let c : ℝ := 299792458
+    let α : ℝ := 7.2973525693e-3
+    let e : ℝ := 1.602176634e-19
+    let shift1 : ℝ := 32 * α ^ 3 * me * c ^ 2 / e
+    let shift2 : ℝ := 4 * α ^ 3 * me * c ^ 2 / e
+    let shiftp : ℝ := (4 / 3) * α ^ 3 * me * c ^ 2 / e
+    let coulomb : ℝ := 2 * α ^ 2 * me * c ^ 2 / e
+    let shifted : ℝ := coulomb - shift1
+    6.3542 < shift1 ∧ shift1 < 6.3543 ∧
+      0.7942 < shift2 ∧ shift2 < 0.7943 ∧
+      0.2647 < shiftp ∧ shiftp < 0.2648 ∧
+      54.4227 < coulomb ∧ coulomb < 54.4228 ∧
+      48.0684 < shifted ∧ shifted < 48.0685 ∧
+      (54.417760 : ℝ) < coulomb ∧
+      0.0050 < coulomb - 54.417760 ∧
+      coulomb - 54.417760 < 0.0051 ∧
+      shifted < 54.417760 ∧
+      6.349 < 54.417760 - shifted ∧
+      54.417760 - shifted < 6.350 := by
   dsimp only
   norm_num
 
