@@ -38,6 +38,8 @@ import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
 import DoubleSpacetimeTheory.ElectronShell.Hydrogen
 import DoubleSpacetimeTheory.ElectronShell.HydrogenDipole
 import DoubleSpacetimeTheory.ElectronShell.Helium
+import DoubleSpacetimeTheory.ElectronShell.HeliumSpectrum
+import DoubleSpacetimeTheory.ElectronShell.HeliumResponse
 import DoubleSpacetimeTheory.ElectronShell.HydrogenMolecule
 import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
 import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
