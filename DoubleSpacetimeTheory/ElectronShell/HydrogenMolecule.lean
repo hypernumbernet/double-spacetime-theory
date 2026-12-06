@@ -367,4 +367,186 @@ theorem hydrogen_bond_ratio_in_window {lE a r : ℝ}
       div_lt_div_of_pos_left hr (by norm_num : (0 : ℝ) < 1.207 * 386.159e-15) hlower
     exact lt_trans hdiv hhi
 
+/-! ### Foundational revision: kinetic exclusion, spectroscopic scale bounds, and H₂ singlet bond -/
+
+/-- Kinetic-to-groove energy ratio at the electromagnetic characteristic length `ℓ_E`:
+localizing an electron to scale `ℓ_E` carries kinetic energy `T = ℏ² / (2 m_e ℓ_E²)`,
+whereas the signed electrostatic groove depth is `|V_groove| = k e² / (4 ℓ_E)`.
+With the Bohr radius `a₀ = ℏ² / (m_e k e²)`, their exact ratio is `2 a₀ / ℓ_E`.
+Whenever `0 < ℓ_E < a₀`, the kinetic cost strictly exceeds twice the groove depth,
+so a quantum electron cannot localize in the classical point-lump groove or square. -/
+theorem hydrogen_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
+    (hℏ : 0 < ℏ) (hme : 0 < me) (hke : 0 < ke2) (hlE : 0 < lE)
+    (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :
+    (ℏ ^ 2 / (2 * me * lE ^ 2)) / (ke2 / (4 * lE)) = 2 * a0 / lE := by
+  rw [ha0]
+  field_simp [hme.ne', hke.ne', hlE.ne']
+  ring
+
+/-- Whenever `0 < ℓ_E < a₀`, the groove kinetic-to-potential ratio `2 a₀ / ℓ_E` exceeds `2`. -/
+theorem hydrogen_kinetic_exceeds_groove {lE a0 : ℝ} (hlE : 0 < lE) (hlt : lE < a0) :
+    2 < 2 * a0 / lE := by
+  rw [lt_div_iff₀ hlE]
+  linarith
+
+/-- Two-body reduced mass on the Euclidean chart: with `μ = m_e m_p / (m_e + m_p)` and
+`a₀ = ℏ² / (m_e k e²)`, the hydrogen Bohr radius is `a_H = a₀ (1 + m_e / m_p)` and
+the hydrogen Rydberg energy is `Ry_H = Ry_∞ / (1 + m_e / m_p)`. -/
+theorem hydrogen_reduced_mass_bohr {ℏ me mp ke2 : ℝ}
+    (hme : 0 < me) (hmp : 0 < mp) (hke : 0 < ke2) :
+    let μ := me * mp / (me + mp)
+    let a0 := ℏ ^ 2 / (me * ke2)
+    let aH := ℏ ^ 2 / (μ * ke2)
+    let RyInf := me * ke2 ^ 2 / (2 * ℏ ^ 2)
+    let RyH := μ * ke2 ^ 2 / (2 * ℏ ^ 2)
+    aH = a0 * (1 + me / mp) ∧ (ℏ ≠ 0 → RyH = RyInf / (1 + me / mp)) := by
+  dsimp only
+  have hsum : me + mp ≠ 0 := by positivity
+  constructor
+  · field_simp [hme.ne', hmp.ne', hke.ne', hsum]; ring
+  · intro hℏ
+    field_simp [hme.ne', hmp.ne', hke.ne', hℏ, hsum]; ring
+
+/-- Electron exchange symmetry for the covalent H₂ bond: because the two-electron spin
+singlet is antisymmetric (`spinSign = -1`), total fermion antisymmetry
+`spinSign * spaceSign = -1` selects the symmetric spatial amplitude (`spaceSign = +1`),
+whereas a symmetric triplet (`spinSign = +1`) forces an antisymmetric spatial amplitude
+(`spaceSign = -1`) with a midplane node. -/
+theorem hydrogen_electron_singlet_spatial_symmetry (spinSign spaceSign : ℤ)
+    (_hspin : spinSign = 1 ∨ spinSign = -1)
+    (hspace : spaceSign = 1 ∨ spaceSign = -1)
+    (hferm : spinSign * spaceSign = -1) :
+    (spinSign = -1 → spaceSign = 1) ∧ (spinSign = 1 → spaceSign = -1) := by
+  constructor <;> intro hs
+  · rw [hs] at hferm
+    rcases hspace with h | h <;> simp_all
+  · rw [hs] at hferm
+    rcases hspace with h | h <;> simp_all
+
+/-- Spectroscopic Lamb-shift upper bound on `ℓ_E`: the first-order signed-channel
+`2s–2p` splitting `(2/3) Ry_H (ℓ_E / a₀)` stays below the total observed Lamb shift
+`4.375 μeV` only if `ℓ_E / a₀ < 4.83 × 10⁻⁷` (i.e. `ℓ_E < 0.0256 fm`), which rules out
+both the Compton length `ℓ_C = ℏ / (m_e c) ≈ 386.16 fm` and the classical electron radius
+`r_cl = k e² / (m_e c²) = α ℓ_C ≈ 2.818 fm`. Requiring the splitting to stay below a
+`10 kHz` residual (`< 4.14 × 10⁻¹¹ eV`) forces `ℓ_E < 2.5 × 10⁻⁷ fm`. -/
+theorem hydrogen_lamb_shift_length_bound {lE : ℝ} (hlE : 0 < lE) :
+    let me : ℝ := 9.1093837015e-31
+    let mp : ℝ := 1.67262192369e-27
+    let hbar : ℝ := 1.054571817e-34
+    let c : ℝ := 299792458
+    let e : ℝ := 1.602176634e-19
+    let α : ℝ := 7.2973525693e-3
+    let lC : ℝ := hbar / (me * c)
+    let a0 : ℝ := lC / α
+    let rcl : ℝ := α * lC
+    let RyH : ℝ := (0.5 * α ^ 2 * me * c ^ 2 / e) / (1 + me / mp)
+    -- CODATA brackets on Ry_H, a0, lC, r_cl
+    (13.5982 < RyH ∧ RyH < 13.5984) ∧
+    (52.917e-12 < a0 ∧ a0 < 52.918e-12) ∧
+    (2.817e-15 < rcl ∧ rcl < 2.819e-15) ∧
+    -- Total Lamb shift bound (< 4.375e-6 eV) forces lE / a0 < 4.83e-7 and lE < 0.0256 fm
+    ((2 / 3 : ℝ) * RyH * (lE / a0) < 4.375e-6 → lE / a0 < 4.83e-7 ∧ lE < 0.0256e-15) ∧
+    -- Both l_C and r_cl violate the Lamb-shift bound
+    (4.375e-6 < (2 / 3 : ℝ) * RyH * (lC / a0)) ∧
+    (4.375e-6 < (2 / 3 : ℝ) * RyH * (rcl / a0)) ∧
+    -- 10 kHz residual (< 4.14e-11 eV) forces lE < 2.5e-7 fm
+    ((2 / 3 : ℝ) * RyH * (lE / a0) < 4.14e-11 → lE < 2.5e-22) := by
+  dsimp only
+  have hRy : (13.5982 : ℝ) < (0.5 * (7.2973525693e-3 : ℝ) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 /
+      1.602176634e-19) / (1 + 9.1093837015e-31 / 1.67262192369e-27) ∧
+      (0.5 * (7.2973525693e-3 : ℝ) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 /
+      1.602176634e-19) / (1 + 9.1093837015e-31 / 1.67262192369e-27) < 13.5984 := by
+    norm_num
+  have ha0 : (52.917e-12 : ℝ) < ((1.054571817e-34 : ℝ) / (9.1093837015e-31 * 299792458)) /
+      7.2973525693e-3 ∧
+      ((1.054571817e-34 : ℝ) / (9.1093837015e-31 * 299792458)) / 7.2973525693e-3 < 52.918e-12 := by
+    norm_num
+  refine ⟨hRy, ha0, by norm_num, ?_, by norm_num, by norm_num, ?_⟩
+  · intro hbound
+    set a0v : ℝ := (1.054571817e-34 / (9.1093837015e-31 * 299792458)) / 7.2973525693e-3
+    set Ryv : ℝ := (0.5 * (7.2973525693e-3 : ℝ) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 /
+      1.602176634e-19) / (1 + 9.1093837015e-31 / 1.67262192369e-27)
+    have ha0pos : 0 < a0v := lt_trans (by norm_num) ha0.1
+    have hlampos : 0 < lE / a0v := div_pos hlE ha0pos
+    have hlam : lE / a0v < 4.83e-7 := by
+      have h1 : (2 / 3 : ℝ) * 13.5982 * (lE / a0v) < (2 / 3 : ℝ) * Ryv * (lE / a0v) := by
+        nlinarith [hRy.1]
+      linarith
+    have hlE_lt : lE < 0.0256e-15 := by
+      have hmul : lE < 4.83e-7 * a0v := (div_lt_iff₀ ha0pos).mp hlam
+      nlinarith [ha0.2]
+    exact ⟨hlam, hlE_lt⟩
+  · intro hbound
+    set a0v : ℝ := (1.054571817e-34 / (9.1093837015e-31 * 299792458)) / 7.2973525693e-3
+    set Ryv : ℝ := (0.5 * (7.2973525693e-3 : ℝ) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 /
+      1.602176634e-19) / (1 + 9.1093837015e-31 / 1.67262192369e-27)
+    have ha0pos : 0 < a0v := lt_trans (by norm_num) ha0.1
+    have hlampos : 0 < lE / a0v := div_pos hlE ha0pos
+    have hlam : lE / a0v < 4.6e-12 := by
+      have h1 : (2 / 3 : ℝ) * 13.5982 * (lE / a0v) < (2 / 3 : ℝ) * Ryv * (lE / a0v) := by
+        nlinarith [hRy.1]
+      linarith
+    have hmul : lE < 4.6e-12 * a0v := (div_lt_iff₀ ha0pos).mp hlam
+    nlinarith [ha0.2]
+
+/-- Rutherford scattering contradiction of `ℓ_E = ℏ / (m_e c)`: the Compton barrier
+`r_{E,0}^null ≈ 0.54577 ℓ_C` exceeds `210 fm`, while the first inner equilibrium shell
+`r_{E,0}^eq ≈ 0.048175 ℓ_C` lies below `19 fm`. Consequently the classical Rutherford
+turning distance `29 fm < d_lab < 30 fm` of `7.69 MeV` α particles on gold sits strictly
+inside the first negative-time reversed layer `(r_{E,0}^eq, r_{E,0}^null)`, where like
+charges attract rather than repel. -/
+theorem hydrogen_rutherford_contradicts_compton_scale {d_lab : ℝ}
+    (hd0 : 29e-15 < d_lab) (hd1 : d_lab < 30e-15) :
+    let me : ℝ := 9.1093837015e-31
+    let hbar : ℝ := 1.054571817e-34
+    let c : ℝ := 299792458
+    let lC : ℝ := hbar / (me * c)
+    0.04818 * lC < d_lab ∧ d_lab < 0.5457 * lC := by
+  dsimp only
+  constructor <;> norm_num at * <;> linarith
+
+/-- Reissner–Nordström charge spacetime length `ℓ_Q = √(G k) e / c² = √α ℓ_P`
+(`ℓ_Q² = α ℏ G / c³`), the parameter-free electromagnetic counterpart of `ℓ_G = G M / c²`.
+On CODATA 2018 values, `1.380 × 10⁻³⁶ m < ℓ_Q < 1.382 × 10⁻³⁶ m`,
+`2.60 × 10⁻²⁶ < ℓ_Q / a₀ < 2.62 × 10⁻²⁶`, and the resulting first-order `2s–2p` signed
+shift lies strictly below `10⁻²⁴ eV`. -/
+theorem hydrogen_charge_spacetime_length_bounds :
+    let hbar : ℝ := 1.054571817e-34
+    let G : ℝ := 6.67430e-11
+    let c : ℝ := 299792458
+    let α : ℝ := 7.2973525693e-3
+    let me : ℝ := 9.1093837015e-31
+    let a0 : ℝ := (hbar / (me * c)) / α
+    let lQ2 : ℝ := α * hbar * G / c ^ 3
+    (1.380e-36 : ℝ) ^ 2 < lQ2 ∧ lQ2 < (1.382e-36 : ℝ) ^ 2 ∧
+      (2.60e-26 : ℝ) ^ 2 < lQ2 / a0 ^ 2 ∧ lQ2 / a0 ^ 2 < (2.62e-26 : ℝ) ^ 2 ∧
+      (2 / 3 : ℝ) * 13.6 * 2.62e-26 < 1e-24 := by
+  dsimp only
+  norm_num
+
+/-- Born–Oppenheimer H₂ equilibrium internuclear distance and rotational constant:
+at `R_e = 1.40112 a₀`, `R_e` sits strictly in `(0.7414 Å, 0.7415 Å)` (matching
+Huber–Herzberg `0.74144 Å`), the Wang scaled covalent-singlet minimum `1.412 a₀` sits
+within `0.8%` of `0.74144 Å`, and the equilibrium rotational constant
+`B_e = ℏ / (4 π c (m_H / 2) r_e²)` (with `m_H = m_p + m_e` and `r_e = 0.74144 Å`)
+lies strictly between `60.85 cm⁻¹` and `60.86 cm⁻¹` (matching Huber–Herzberg
+`60.8530 cm⁻¹`). -/
+theorem hydrogen_molecule_bo_bond_and_rotational_constant :
+    let me : ℝ := 9.1093837015e-31
+    let mp : ℝ := 1.67262192369e-27
+    let hbar : ℝ := 1.054571817e-34
+    let c : ℝ := 299792458
+    let α : ℝ := 7.2973525693e-3
+    let a0 : ℝ := (hbar / (me * c)) / α
+    let reObs : ℝ := 0.74144e-10
+    let ReBO : ℝ := 1.40112 * a0
+    let ReWang : ℝ := 1.412 * a0
+    0.7414e-10 < ReBO ∧ ReBO < 0.7415e-10 ∧
+      |ReWang - reObs| / reObs < 0.008 ∧
+      -- Using 3.14159265 < π < 3.14159266 to bracket B_e = ℏ / (4 π c ((mp+me)/2) r_e^2) / 100
+      60.85 < hbar / (4 * 3.14159266 * c * ((mp + me) / 2) * reObs ^ 2) / 100 ∧
+      hbar / (4 * 3.14159265 * c * ((mp + me) / 2) * reObs ^ 2) / 100 < 60.86 := by
+  dsimp only
+  norm_num
+
 end DoubleSpacetimeTheory
