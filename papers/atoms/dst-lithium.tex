@@ -1,0 +1,898 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{The Lithium Atom in the Signed-Time Electron Shell:\\
+Dual-Spinor Shell Closure, Core--Valence Structure, Alkali and Ionic Spectra, Anion Binding, Electromagnetic Responses, and Metallic Cohesion}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neutral lithium (\(^{7}\mathrm{Li}\) and \(^{6}\mathrm{Li}\), nuclear charge \(Z=3\)), its closed-shell cation (\(\mathrm{Li}^{+}\)), its one-electron ion (\(\mathrm{Li}^{2+}\)), and its bound negative ion (\(\mathrm{Li}^{-}\)) are formulated from first principles within the electromagnetic channel, the \(\mathrm{SU}(2)\) dual-spinor quantum sector, and the Clifford--Dirac sector of double spacetime theory (DST). The smooth, bounded signed pair potential \(V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr)\) and sign-reversing radial force \(F_E(r)=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) follow from the hyperbolic constitutive law \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\) and the signed time factor \(\Omega_E=\cos\beta_E\), with neither Bohr planetary orbits (\(pr=n\hbar\)) nor a centrifugal barrier in the monopole states.
+
+Because the leading short-range signed energy shift scales as \(Z^{3}\), the \(\mathrm{Li}^{2+}\) ion (\(Z=3\), \(Z^{3}=27\)) amplifies the spectroscopic exclusion of femtometer-scale candidates for \(\ell_E\) by a factor of twenty-seven relative to atomic hydrogen. Setting \(\ell_E\) to the electron reduced Compton wavelength \(\ell_C=\hbar/(m_e c)\approx 386.16\,\mathrm{fm}\) would shift the \(\mathrm{Li}\,\mathrm{III}\) \(1s\) level by \(+21.44\,\mathrm{eV}\) (\(17.5\%\)) and split \(2s\text{--}2p\) by \(1.787\,\mathrm{eV}\) (more than \(6{,}880\) times the measured \(259.6\,\mu\mathrm{eV}\) \(\mathrm{Li}^{2+}\) Lamb shift); even the classical electron radius \(r_{\mathrm{cl}}=k e^{2}/(m_e c^{2})\approx 2.818\,\mathrm{fm}\) would produce a \(13.04\,\mathrm{meV}\) splitting (more than \(50\) times the \(\mathrm{Li}^{2+}\) Lamb shift). Together with hydrogen and \(\mathrm{He}^{+}\) Lamb-shift bounds and Rutherford scattering, this selects DST's parameter-free charge spacetime length \(\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\) (\(\lambda_Q=\ell_Q/a_0\approx 2.609\times 10^{-26}\)). Moreover, confining a quantum electron to scale \(\ell_E\) incurs kinetic energy \(T_{\mathrm{groove}}=\hbar^{2}/(2m_e\ell_E^{2})\) against the single-pair groove depth \(3k e^{2}/(4\ell_E)\), giving the exact kinetic-to-groove exclusion ratio \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(3)}|=2a_0/(3\ell_E)=2/(3\lambda)\gg 1\); the classical (\(\hbar\to 0\)) three-electron equilateral triangle (\(R_{\mathrm{eq}}\approx 1.1071\,\ell_E\)) is therefore a static critical point of \(V_E\), not a quantum bound state of neutral lithium.
+
+Instead, the global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\) on DST's flat Euclidean chart governs the entire \(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\) charge sequence. For \(\mathrm{Li}^{2+}\), separating two-body center-of-mass motion derives the ground radius \(a_{\mathrm{Li}^{2+}}\approx 17.6406\,\mathrm{pm}\), the nonrelativistic ground energy \(-9\,\mathrm{Ry}_{^{7}\mathrm{Li}}\approx -122.4417\,\mathrm{eV}\), the \(\mathrm{Li}\,\mathrm{III}\) Lyman-\(\alpha\) line \(13.501\,\mathrm{nm}\), the \(^{7}\mathrm{Li}^{2+}\text{--}^{6}\mathrm{Li}^{2+}\) \(1s\) isotope shift \(1.594\,\mathrm{meV}\), the \(O((Z\alpha)^{2})\) Dirac \(1s_{1/2}\) binding energy \(122.4563\,\mathrm{eV}\) (within \(1.98\,\mathrm{meV}\) of NIST \(122.4544\,\mathrm{eV}\)), exact Dirac \(2s_{1/2}=2p_{1/2}\) degeneracy, and the \(2p_{3/2}\text{--}2p_{1/2}\) fine-structure splitting \(886.8\,\mathrm{GHz}\). For the helium-like cation \(\mathrm{Li}^{+}\), the correlated Hylleraas singlet converges from the screened monopole (\(\zeta_*=\tfrac{43}{16}\), \(-196.523\,\mathrm{eV}\)) through three-term (\(-7.27802\,\mathrm{Ha}\)) to six-term Hylleraas (\(-7.27927\,\mathrm{Ha}\), \(E_{\mathrm{tot}}(^{7}\mathrm{Li}^{+})=-198.063\,\mathrm{eV}\), \(I_2=75.621\,\mathrm{eV}\) within \(0.025\%\) of NIST \(75.6401\,\mathrm{eV}\), isotope shift \(1.088\,\mathrm{meV}\)); its singly excited para--ortho manifold obeys the strict ordering \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<\mathrm{Li}^{2+}(1s)<0\), predicts the \(\mathrm{Li}\,\mathrm{II}\) green optical triplet \(2^{3}P\to 2^{3}S\) at \(546.4\,\mathrm{nm}\) (NIST: \(548.47\,\mathrm{nm}\)) and extreme-UV resonance \(2^{1}P\to 1^{1}S\) at \(19.90\,\mathrm{nm}\) (NIST: \(19.928\,\mathrm{nm}\)), and enforces electric-dipole metastability of both \(2^{3}S_{1}\) and \(2^{1}S_{0}\).
+
+For neutral lithium, four-body center-of-mass separation introduces the reduced mass \(\mu\) and three-pair mass-polarization operator, while dual-spinor shell closure on \(\mathbb{C}^{2}\) (\(\bigwedge^{3}\mathbb{C}^{2}=\{0\}\)) causes every \(1s^{3}\) Slater determinant to vanish identically, forcing the third electron into \(2s\) and creating the fourteen-fold ionization drop from \(I_2=75.640\,\mathrm{eV}\) to \(I_1=5.3917\,\mathrm{eV}\). On the unified core \(a=\tfrac{43}{16}\), analytic Slater integrals yield \(E(1s^{2}2s)=-7.41791\,\mathrm{Ha}\) (\(I_1=5.313\,\mathrm{eV}\), converging to \(5.3914\,\mathrm{eV}\) in the correlated Hylleraas limit), strict core-penetration ordering \(2^{2}S<2^{2}P<3^{2}S<3^{2}P<3^{2}D<\mathrm{Li}^{+}<0\) with quantum defects \(\delta_s\approx 0.40\gg\delta_p\approx 0.02\text{--}0.04\gg\delta_d\approx 0.001\), neutral lithium's crimson \(2p\to 2s\) line at \(674.8\,\mathrm{nm}\) (NIST: \(670.78\,\mathrm{nm}\)) alongside its UV (\(328.4\,\mathrm{nm}\)), IR (\(832.5\,\mathrm{nm}\)), and orange (\(631.3\,\mathrm{nm}\)) lines, and the \(2^{2}P\) radiative lifetime \(\tau=25.53\,\mathrm{ns}\) (\(27.11\,\mathrm{ns}\) with correlated oscillator strength vs.\ observed \(27.102\,\mathrm{ns}\)). Adding a fourth electron on the same core proves that the uncorrelated \(1s^{2}2s^{2}\) determinant is strictly unbound by \(+0.200\,\mathrm{eV}\), whereas exact \(2\times 2\) near-degeneracy configuration interaction \(\{1s^{2}2s^{2},1s^{2}2p^{2}\}\) binds \(\mathrm{Li}^{-}\) (\(^{1}S_{0}\)) strictly below neutral \(\mathrm{Li}\) with electron affinity \(\mathrm{EA}_{\mathrm{CI}}(\mathrm{Li})=0.537\,\mathrm{eV}\) (\(87\%\) of measured \(0.6180\,\mathrm{eV}\)).
+
+In electromagnetic and hyperfine response, neutral \(\mathrm{Li}\) (\(^{2}S_{1/2}\)) is paramagnetic with Dirac \(g=2\) Zeeman rate \(27.9925\,\mathrm{GHz\,T^{-1}}\); exchange-driven core spin polarization in the unrestricted determinant \(1s\uparrow 1s\downarrow 2s\uparrow\) strictly lowers the energy and creates positive core spin density at the nucleus, bracketing the measured \(2^{2}S_{1/2}\) Fermi-contact hyperfine splittings of \(^{7}\mathrm{Li}\) (\(803.504\,\mathrm{MHz}\)) and \(^{6}\mathrm{Li}\) (\(228.205\,\mathrm{MHz}\)) between spin-restricted (\(586.6/166.6\,\mathrm{MHz}\)) and spin-polarized (\(896.8/254.7\,\mathrm{MHz}\)) values while fixing the parameter-free isotope ratio \(8\mu_{^{7}\mathrm{Li}}/(9\mu_{^{6}\mathrm{Li}})=3.5212\) (observed: \(3.5210\)). Meanwhile, the closed \(\mathrm{Li}^{+}\) core is diamagnetic (\(\chi_m=-7.07\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)) and stiff (\(\alpha_d=0.1940\,a_0^{3}\)), whereas the \(2s\to 2p\) resonance lifts neutral lithium's polarizability to \(\alpha_d(\mathrm{Li})\approx 162\text{--}176\,a_0^{3}\) (observed: \(164.11\,a_0^{3}\)) and London dispersion to \(C_6\approx 1372\,E_h a_0^{6}\). Finally, in \(\mathrm{Li}_{2}\) the two-center \(2s\) valence overlap (\(S_{2s}=0.594\)) exceeds the exponentially suppressed \(1s\) core overlap (\(9.67\times 10^{-5}\)) by more than \(6{,}100\)-fold, enabling covalent singlet bonding (\(B_e=0.6726\,\mathrm{cm}^{-1}\)), while \(\mathrm{LiH}\) exhibits an ionic-covalent crossing at \(3.105\,\text{\AA}\gg R_e=1.595\,\text{\AA}\) (\(76.8\%\) ionic dipole); setting the Ashcroft empty-core radius with zero free parameters to the Hylleraas \(\mathrm{Li}^{+}\) core diameter \(r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}=1.336\,a_0\) derives metallic BCC lithium's equilibrium Wigner--Seitz radius \(r_s^{*}=3.322\,a_0\), lattice constant \(a_{\mathrm{BCC}}^{*}=3.570\,\text{\AA}\) (observed: \(3.510\,\text{\AA}\)), positive cohesive energy \(2.06\,\mathrm{eV}\) (observed: \(1.63\,\mathrm{eV}\)), and bulk modulus \(13.9\,\mathrm{GPa}\) (observed \(0\,\mathrm{K}\): \(13.0\,\mathrm{GPa}\)); and odd electron parity (\(Z=3\)) makes neutral \(^{7}\mathrm{Li}\) a composite boson and \(^{6}\mathrm{Li}\) a composite fermion with universal harmonic-trap degeneracy ratio \(T_F(^{6}\mathrm{Li})/T_c(^{7}\mathrm{Li})=(6\zeta(3))^{1/3}=1.9321\).
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Lithium (\(Z=3\)) is the opening threshold of the periodic table's shell structure and the simplest three-electron atom. Whereas atomic hydrogen (\(Z=1\)) occupies one dual-spinor ray of the \(n=1\) monopole seat and neutral helium (\(Z=2\)) closes that monopole seat into a chemically inert spin-\(0\) singlet, neutral lithium must accommodate a third electron outside a filled \(1s^{2}\) core. That single structural step produces the entire qualitative architecture of alkali physics: a fourteen-fold plunge in ionization energy from \(I_2=75.640\,\mathrm{eV}\) down to \(I_1=5.3917\,\mathrm{eV}\)~\cite{nist-li}, complete lifting of the hydrogenic \(2s\text{--}2p\) degeneracy by core penetration, a strong crimson optical resonance doublet at \(670.78\,\mathrm{nm}\), an unpaired spin-\(\tfrac12\) valence magnetic moment, an electric dipole polarizability more than a hundred times larger than helium's, strictly monovalent chemistry, covalent dimerization (\(\mathrm{Li}_{2}\)), and metallic condensation into the lightest elemental solid at ambient conditions.
+
+Double spacetime theory (DST) anchors the electromagnetic pair potential, electron spin, Pauli exclusion, relativistic kinematics, and stationary wave mechanics inside one algebraic ontology~\cite{dst-main,dst-qg,dst-shell}. As established for hydrogen and helium~\cite{dst-hydrogen,dst-helium}, two structural principles govern atomic structure in DST's signed-time electromagnetic channel:
+\begin{enumerate}
+  \item Precision spectroscopy of one-electron ions (\(\mathrm{H}\), \(\mathrm{He}^{+}\), and now \(\mathrm{Li}^{2+}\)) together with classical Rutherford scattering exclude femtometer-scale candidates for the electromagnetic characteristic length \(\ell_E\) such as \(\ell_C=\hbar/(m_e c)\) and \(r_{\mathrm{cl}}=k e^{2}/(m_e c^{2})\), selecting DST's parameter-free Reissner--Nordstr\"om charge spacetime length \(\ell_E=\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\).
+  \item By the exact kinetic-to-groove exclusion ratio \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(Z)}|=2a_0/(Z\ell_E)\gg 1\), quantum electrons cannot bind in the classical (\(\hbar\to 0\)) electrostatic grooves or static point-charge polygons of \(V_E\) at \(r\sim\ell_E\); atomic binding energies, shell closure, optical spectra, and chemical bonding are instead governed by the global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\)~\cite{bohm1952} on DST's flat Euclidean chart paired with \(\mathrm{SU}(2)\) dual-spinor antisymmetry.
+\end{enumerate}
+
+The present paper develops the observable properties of lithium systematically across seven sections. Section~\ref{sec:channel} formulates DST's signed electromagnetic channel for nuclear charge \(Z=3\), proves the twenty-seven-fold amplified \(\mathrm{Li}\,\mathrm{III}\) spectroscopic exclusion of \(\ell_C\) and \(r_{\mathrm{cl}}\), and fixes \(\ell_E=\ell_Q\). Section~\ref{sec:exclusion} classifies the classical (\(\hbar\to 0\)) three-electron equilateral triangle in \(V_E\), proves the uniqueness of its outer-well restoring equilibrium for \(Z>1/\sqrt{3}\), and proves the \(Z=3\) kinetic-to-groove exclusion theorem. Section~\ref{sec:stationary} derives the entire charge sequence \(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\): the \(\mathrm{Li}^{2+}\) reduced-mass ground state, Clifford--Dirac fine structure, Lyman-\(\alpha\) line, and \(^{7}\mathrm{Li}^{2+}\text{--}^{6}\mathrm{Li}^{2+}\) isotope shift; the correlated Hylleraas ground state and complete singly excited para--ortho spectrum and metastability of \(\mathrm{Li}\,\mathrm{II}\) (\(\mathrm{Li}^{+}\)); the exact four-body center-of-mass separation and three-pair mass-polarization operator; the neutral \(\mathrm{Li}\) (\(1s^{2}2s\;^{2}S_{1/2}\)) ground state forced by dual-spinor shell closure on \(\mathbb{C}^{2}\); and the correlation-bound lithium anion \(\mathrm{Li}^{-}\) (\(1s^{2}2s^{2}+1s^{2}2p^{2}\;^{1}S_{0}\)) together with neutral lithium's electron affinity. Section~\ref{sec:seat} establishes the three-electron doublet spin algebra, proves the lifting of \(2s\text{--}2p\) and \(3s\text{--}3p\text{--}3d\) degeneracy through exact Slater radial integrals on the unified \(1s(\tfrac{43}{16})^{2}\) core, derives neutral lithium's quantum defects, optical emission lines, \(2^{2}P\) spin--orbit doublet, and \(2^{2}P\to 2^{2}S\) radiative lifetime and natural linewidth, and evaluates the \(2^{2}S_{1/2}\) Fermi-contact hyperfine splittings of \(^{7}\mathrm{Li}\) and \(^{6}\mathrm{Li}\) including exchange-driven core spin polarization. Section~\ref{sec:response} contrasts the paramagnetic neutral \(\mathrm{Li}\) atom with the diamagnetic \(\mathrm{Li}^{+}\) core, evaluates both core and valence static electric dipole polarizabilities, and derives the large \(\mathrm{Li}\text{--}\mathrm{Li}\) London dispersion coefficient. Section~\ref{sec:bonding} connects core--valence scale separation to the covalent \(2s\) singlet dimer \(\mathrm{Li}_{2}\), the ionic-covalent crossover and dipole moment of \(\mathrm{LiH}\), first-principles metallic cohesion of BCC lithium from the \(\mathrm{Li}^{+}\) core diameter alongside its free-electron Fermi sea and ten-level thermal-to-atomic energy hierarchy, and the inverted composite quantum statistics and ultracold trap degeneracy ratio of bosonic \(^{7}\mathrm{Li}\) versus fermionic \(^{6}\mathrm{Li}\). Section~\ref{sec:scales} organizes the twenty-seven-decade length hierarchy, and Section~\ref{sec:conclusions} records the conclusions and ledger.
+
+% ============================================================================
+\section{The signed electromagnetic channel and \texorpdfstring{\(\mathrm{Li}\,\mathrm{III}\)}{Li III} scale bounds}
+\label{sec:channel}
+% ============================================================================
+
+\subsection{Constitutive law and the lithium pair potential}
+
+In the electromagnetic channel of DST~\cite{dst-main,dst-shell,dst-hydrogen}, two charges \(q_1\) and \(q_2\) at Euclidean separation \(r>0\) satisfy the hyperbolic constitutive law
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\qquad
+V_1(r)=\frac{1-\cos^{4}\beta_E(r)}{4\ell_E},
+\end{equation}
+where \(\ell_E>0\) is the electromagnetic characteristic length, \(\beta_E(r)\) is the unwrapped dual-frame angle, and \(\Omega_E(r)\) is the signed time factor, taken without an absolute value. Equation~\eqref{eq:constitutive} produces the pair potential \(V_E(r)=k q_1 q_2 V_1(r)\) and the radial force \(F_E(r)=-dV_E/dr=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) with the universal release modulation \(\kappa(\beta)=\cos^{2}\beta\,\sin(2\beta)/\bigl(\sqrt{2}\,\sinh(\sqrt{2}\,\beta)\bigr)\). For an electron interacting with a lithium nucleus (\(Z=3\)), the attractive single-pair potential \(-3 k e^{2}V_1(r)\) is smooth everywhere on \((0,\infty)\) and bounded below by \(-3 k e^{2}/(4\ell_E)\) at every time-reversal barrier \(r_{E,n}^{\mathrm{null}}=\ell_E/\sinh^{2}((n+\tfrac12)\pi/\sqrt{2})\), whose outermost shell lies at \(r_{E,0}^{\mathrm{null}}\approx 0.54577\,\ell_E\). In the weak-field regime \(U=\ell_E/r\ll 1\), the electron--nucleus attraction expands as
+\begin{equation}
+\label{eq:V-weak}
+-3 k e^{2}V_1(r)=-\frac{3 k e^{2}}{r}\left(1-2\frac{\ell_E}{r}+O\!\left(\frac{\ell_E^{2}}{r^{2}}\right)\right).
+\end{equation}
+
+\subsection{Spectroscopic exclusion of \texorpdfstring{\(\ell_C\)}{lC} and \texorpdfstring{\(r_{\mathrm{cl}}\)}{r\_cl}, and DST's charge scale \texorpdfstring{\(\ell_Q\)}{lQ}}
+\label{sec:scale-lE}
+
+On a one-electron hydrogenic ion of nuclear charge \(Z\), the leading short-range signed correction \(+2 Z k e^{2}\ell_E/r^{2}\) in~\eqref{eq:V-weak} acts with expectation value \(\langle r^{-2}\rangle=Z^{2}/\bigl(n^{3}(\ell+\tfrac12)a_0^{2}\bigr)\), shifting energy level \((n,\ell)\) at first order by
+\begin{equation}
+\label{eq:ion-shift}
+\delta E_{n\ell}=\frac{4\,\mathrm{Ry}_{\mathrm{Li}}\,Z^{3}\lambda}{n^{3}\bigl(\ell+\tfrac12\bigr)},
+\qquad
+\delta E_{2s}-\delta E_{2p}=\frac{2}{3}\,Z^{3}\,\mathrm{Ry}_{\mathrm{Li}}\,\lambda,
+\qquad
+\lambda=\frac{\ell_E}{a_0}.
+\end{equation}
+Because the first-order shift~\eqref{eq:ion-shift} scales as \(Z^{3}\), the doubly ionized lithium ion \(\mathrm{Li}^{2+}\) (\(Z=3\), \(Z^{3}=27\)) amplifies the spectroscopic exclusion of femtometer-scale candidates for \(\ell_E\) by a factor of twenty-seven relative to atomic hydrogen and by a factor of \(27/8=3.375\) relative to \(\mathrm{He}^{+}\)~\cite{dst-hydrogen,dst-helium}:
+\begin{itemize}
+  \item At the electron reduced Compton wavelength \(\ell_E=\ell_C=\hbar/(m_e c)\approx 386.16\,\mathrm{fm}\) (\(\lambda=\alpha\)), the first-order \(1s\), \(2s\), and \(2p\) shifts of \(\mathrm{Li}^{2+}\) stand in the exact ratios \(24:3:1\), with \(\delta E_{1s}\approx +21.444\,\mathrm{eV}\) (\(17.5\%\) of the NIST ionization energy \(122.4544\,\mathrm{eV}\)~\cite{nist-li}) and \(\delta E_{2s}-\delta E_{2p}\approx 1.787\,\mathrm{eV}\)—more than \(6{,}880\) times the measured \(\mathrm{Li}^{2+}\) \(2s_{1/2}\text{--}2p_{1/2}\) Lamb shift (\(62{,}765\pm 21\,\mathrm{MHz}\approx 259.58\,\mu\mathrm{eV}\)~\cite{leventhal1974}). No single overall rescaling can cancel the \((n,\ell)\)-dependent shifts~\eqref{eq:ion-shift} across any two levels.
+  \item At the classical electron radius \(\ell_E=r_{\mathrm{cl}}=\alpha\ell_C\approx 2.818\,\mathrm{fm}\) (\(\lambda=\alpha^{2}\)), \(\mathrm{Li}^{2+}\) would still suffer \(\delta E_{1s}\approx +156.5\,\mathrm{meV}\) and a \(2s\text{--}2p\) splitting of \(13.04\,\mathrm{meV}\), exceeding the observed \(\mathrm{Li}^{2+}\) Lamb shift by more than a factor of \(50\) and exceeding the entire \(\mathrm{Li}^{2+}\) \(2p\) fine-structure splitting (\(3.668\,\mathrm{meV}\)) by a factor of \(3.5\).
+  \item As already shown for hydrogen and helium~\cite{dst-hydrogen,dst-helium}, setting \(\ell_E=\ell_C\) would also place classical Rutherford scattering of \(7.69\,\mathrm{MeV}\) \(\alpha\) particles on gold (\(d_{\mathrm{lab}}\approx 29.5\,\mathrm{fm}\)) inside the negative-time reversed layer \((18.6\,\mathrm{fm},210.8\,\mathrm{fm})\) where like charges attract.
+\end{itemize}
+Requiring~\eqref{eq:ion-shift} to stay below the hydrogen, \(\mathrm{He}^{+}\), and \(\mathrm{Li}^{2+}\) Lamb-shift bounds forces \(\ell_E<0.0256\,\mathrm{fm}\) (total hydrogen Lamb shift) and \(\ell_E<2.5\times 10^{-7}\,\mathrm{fm}\) (at a \(10\,\mathrm{kHz}\) hydrogen Lamb residual)~\cite{dst-hydrogen}. Within DST, the unique parameter-free electromagnetic counterpart of the gravitational length \(\ell_G=GM/c^{2}\) is the Reissner--Nordstr\"om charge spacetime length:
+\begin{equation}
+\label{eq:lQ}
+\ell_Q=\frac{\sqrt{G k}\,e}{c^{2}}=\sqrt{\alpha}\,\ell_P\approx 1.3807\times 10^{-36}\,\mathrm{m},
+\qquad
+\lambda_Q=\frac{\ell_Q}{a_0}\approx 2.609\times 10^{-26}.
+\end{equation}
+At \(\ell_E=\ell_Q\), the signed-channel \(\mathrm{Li}^{2+}\) \(1s\) shift is \(7.67\times 10^{-23}\,\mathrm{eV}\) and the \(2s\text{--}2p\) shift is \(6.39\times 10^{-24}\,\mathrm{eV}\), while \(V_E(r)\) remains smooth, bounded everywhere, and sign-reversing across \(r_{E,0}^{\mathrm{null}}(\ell_Q)\approx 7.535\times 10^{-37}\,\mathrm{m}\).
+
+% ============================================================================
+\section{Kinetic exclusion of the classical three-electron triangle}
+\label{sec:exclusion}
+% ============================================================================
+
+In the static classical (\(\hbar\to 0\)) point-charge classification of \(V_E\)~\cite{dst-shell}, placing three point electrons at the vertices of a regular equilateral triangle of circumradius \(R\) centered on a charge-\(+Ze\) nucleus gives each electron \(m_1=2\) neighbors at chord length \(d_1=\sqrt{3}\,R\) (\(c_1=\sqrt{3}>1\)). Because the radial projection of each unit chord vector is \(c_1/2=\sqrt{3}/2\), the outward radial force on each electron is
+\begin{equation}
+\label{eq:F-triangle}
+F_{\mathrm{out}}(R)=\frac{k e^{2}}{R^{2}}\left(-Z\,\kappa\bigl(\beta_E(R)\bigr)+\frac{1}{\sqrt{3}}\,\kappa\bigl(\beta_E(\sqrt{3}\,R)\bigr)\right),
+\qquad
+C_{\mathrm{far}}=\frac{1}{\sqrt{3}}\approx 0.57735.
+\end{equation}
+For every chord multiplier \(c>1\), the chord-to-radius modulation ratio \(\kappa(\beta_E(cR))/\kappa(\beta_E(R))\) decreases strictly across the entire outer positive-time well \((r_{E,0}^{\mathrm{null}},\infty)\) from arbitrarily large values near \(r_{E,0}^{\mathrm{null}}\) down to \(1\) at infinity. Applying this strict monotonicity at \(c_1=\sqrt{3}\) together with the outer-well dichotomy of DST's signed force~\cite{dst-shell} establishes that equation~\eqref{eq:F-triangle} possesses a \emph{unique} outer-well radial equilibrium \(R_{\mathrm{eq}}^{\mathrm{tri}}>r_{E,0}^{\mathrm{null}}\) whenever \(Z>1/\sqrt{3}\)—which is globally restoring, with \(F_{\mathrm{out}}(R)>0\) for \(r_{E,0}^{\mathrm{null}}<R<R_{\mathrm{eq}}^{\mathrm{tri}}\) and \(F_{\mathrm{out}}(R)<0\) for \(R>R_{\mathrm{eq}}^{\mathrm{tri}}\)—and strictly positive outward force \(F_{\mathrm{out}}(R)>0\) throughout \((r_{E,0}^{\mathrm{null}},\infty)\) (no outer-well binding) whenever \(Z\le 1/\sqrt{3}\). At \(Z=3\), that unique classical equilateral-triangle root stands at
+\begin{equation}
+\label{eq:tri-root}
+R_{\mathrm{eq}}^{\mathrm{tri}}\approx 1.1071\,\ell_E,
+\qquad
+V_{\mathrm{Li}}^{\mathrm{cl}}=k e^{2}\bigl(-9 V_1(R_{\mathrm{eq}}^{\mathrm{tri}})+3 V_1(\sqrt{3}\,R_{\mathrm{eq}}^{\mathrm{tri}})\bigr)\approx -1.5463\,\frac{k e^{2}}{\ell_E},
+\qquad
+K_{\mathrm{tri}}\approx 0.11724,
+\end{equation}
+where \(K\equiv -(\ell_E^{3}/(k e^{2}))F_{\mathrm{out}}'(R_{\mathrm{eq}})>0\) is the dimensionless radial stiffness. (For comparison, the classical two-electron diameter of \(\mathrm{Li}^{+}\) at \(Z=3\) has \(C_{\mathrm{far}}=1/4\) and stands closer in, at \(R_{\mathrm{eq}}^{\mathrm{diam}}\approx 0.9200\,\ell_E\), \(V_{\mathrm{Li}^{+}}^{\mathrm{cl}}\approx -1.2671\,k e^{2}/\ell_E\), \(K_{\mathrm{diam}}\approx 0.13831\).)
+
+Although~\eqref{eq:tri-root} is exact for classical (\(\hbar\to 0\)) point charges in \(V_E\), quantum mechanics excludes this classical equilateral triangle as a physical bound state of neutral lithium. Confining a quantum electron to linear scale \(\ell_E\) incurs characteristic kinetic energy \(T_{\mathrm{groove}}=\hbar^{2}/(2m_e\ell_E^{2})\), whereas the global lower bound of one electron--nucleus pair is \(|V_{\mathrm{groove}}^{(Z)}|=Z k e^{2}/(4\ell_E)\). Using \(a_0=\hbar^{2}/(m_e k e^{2})\), their exact ratio at \(Z=3\) is
+\begin{equation}
+\label{eq:kinetic-ratio}
+\frac{T_{\mathrm{groove}}}{|V_{\mathrm{groove}}^{(Z)}|}
+=\frac{2a_0}{Z\ell_E}
+=\frac{2a_0}{3\ell_E}=\frac{2}{3\lambda}
+\qquad (Z=3).
+\end{equation}
+Even at \(\ell_C\), \(2/(3\alpha)\approx 91.36\) exceeds unity by nearly two orders of magnitude (and \(|V_{\mathrm{Li}}^{\mathrm{cl}}|\approx 5.766\,\mathrm{keV}\) would exceed the total binding energy of neutral lithium, \(203.49\,\mathrm{eV}\), by a factor of twenty-eight); at \(r_{\mathrm{cl}}\), \(2/(3\alpha^{2})\approx 1.25\times 10^{4}\); and at \(\ell_Q\), \(2/(3\lambda_Q)\approx 2.555\times 10^{25}\). Moreover, the equilateral triangle places all three electrons on one equivalent shell, contradicting lithium's observed \(1s^{2}2s\) core--valence separation. Quantum lithium must therefore bind at atomic radii through global stationary quantum curvature paired with \(\mathrm{SU}(2)\) dual-spinor exclusion.
+
+% ============================================================================
+\section{Stationary quantum-curvature balance, the \texorpdfstring{\(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\)}{Li III -> Li II -> Li I -> Li-} sequence, and four-body recoil}
+\label{sec:stationary}
+% ============================================================================
+
+\subsection{The one-electron ion \texorpdfstring{\(\mathrm{Li}^{2+}\)}{Li2+}: reduced mass, Dirac fine structure, and isotope shift}
+\label{sec:LiIII}
+
+Using CODATA~2018 constants~\cite{codata2018} and the atomic masses of \(^{7}\mathrm{Li}\) (\(7.0160034\,\mathrm{u}\)) and \(^{6}\mathrm{Li}\) (\(6.0151229\,\mathrm{u}\)), subtracting three electron masses (and restoring the \(203.5\,\mathrm{eV}/c^{2}\) electronic binding mass defect) gives the nuclear masses \(m_{^{7}\mathrm{Li}}=1.1647615\times 10^{-26}\,\mathrm{kg}\approx 12{,}786.39\,m_e\) and \(m_{^{6}\mathrm{Li}}=9.9856141\times 10^{-27}\,\mathrm{kg}\approx 10{,}961.90\,m_e\). Separating free center-of-mass motion on DST's flat Euclidean chart \(\mathbb{R}^{3}\times\mathbb{R}^{3}\)~\cite{dst-qg} introduces the two-body reduced mass \(\mu_{^{7}\mathrm{Li}}=m_e m_{^{7}\mathrm{Li}}/(m_e+m_{^{7}\mathrm{Li}})\) and the reduced-mass Rydberg energy \(\mathrm{Ry}_{^{7}\mathrm{Li}}=\mathrm{Ry}_{\infty}/(1+m_e/m_{^{7}\mathrm{Li}})\approx 13.604629\,\mathrm{eV}\). Minimizing the stationary Bohm--Schr\"odinger functional \(E[\psi]=\langle\psi|Q-3k e^{2}V_1|\psi\rangle/\langle\psi|\psi\rangle\) at \(\ell_E=\ell_Q\) over \(\psi_a(r)=\mathrm{e}^{-r/a}\) derives the ground Bohr radius and nonrelativistic ground energy of \(^{7}\mathrm{Li}^{2+}\):
+\begin{equation}
+\label{eq:LiIII-derived}
+a_{\mathrm{Li}^{2+}}=\frac{\hbar^{2}}{3\mu_{^{7}\mathrm{Li}} k e^{2}}=\frac{a_0}{3}\left(1+\frac{m_e}{m_{^{7}\mathrm{Li}}}\right)\approx 17.6406\,\mathrm{pm},
+\qquad
+E_{1s}^{\mathrm{nr}}(^{7}\mathrm{Li}^{2+})=-9\,\mathrm{Ry}_{^{7}\mathrm{Li}}+O(\lambda_Q)\approx -122.4417\,\mathrm{eV}.
+\end{equation}
+The nonrelativistic \(2p\to 1s\) interval \(\Delta E=\frac{27}{4}\mathrm{Ry}_{^{7}\mathrm{Li}}\approx 91.8312\,\mathrm{eV}\) yields the \(\mathrm{Li}\,\mathrm{III}\) extreme-ultraviolet Lyman-\(\alpha\) wavelength \(13.501\,\mathrm{nm}\) (NIST: \(13.500\,\mathrm{nm}\)~\cite{nist-li}). Replacing \(^{7}\mathrm{Li}\) by \(^{6}\mathrm{Li}\) lowers \(9\,\mathrm{Ry}_{\mathrm{Li}}\) from \(122.44166\,\mathrm{eV}\) to \(122.44007\,\mathrm{eV}\), predicting a \(^{7}\mathrm{Li}^{2+}\text{--}^{6}\mathrm{Li}^{2+}\) \(1s\) normal mass isotope shift of \(1.594\,\mathrm{meV}\) (\(385.4\,\mathrm{GHz}\)).
+
+From DST's minimally coupled Clifford-factored Dirac sector~\cite{dst-qg}, the leading \(O((Z\alpha)^{2})\) relativistic energy shift on hydrogenic level \((n,j)\) with \(\kappa=j+\tfrac12\) is
+\begin{equation}
+\label{eq:dirac-fine}
+\Delta E_{n,\kappa}^{\mathrm{Dirac}}
+=-\frac{(Z\alpha)^{2}}{n^{2}}\left(\frac{n}{\kappa}-\frac{3}{4}\right)\frac{Z^{2}\mathrm{Ry}_{\mathrm{Li}}}{n^{2}}.
+\end{equation}
+Evaluating~\eqref{eq:dirac-fine} at \(Z=3\) produces three sharp spectroscopic predictions:
+\begin{enumerate}
+  \item \textbf{\(1s_{1/2}\) relativistic binding shift:} At \(n=1,\kappa=1\), \(\Delta E_{1s_{1/2}}^{\mathrm{Dirac}}=-\frac{81}{4}\alpha^{2}\mathrm{Ry}_{^{7}\mathrm{Li}}\approx -14.670\,\mathrm{meV}\), raising the \(^{7}\mathrm{Li}^{2+}\) \(1s_{1/2}\) binding energy to \(122.4563\,\mathrm{eV}\). The remaining \(1.98\,\mathrm{meV}\) excess over the NIST value \(122.45436\,\mathrm{eV}\) (\(987{,}661.0\,\mathrm{cm}^{-1}\)~\cite{nist-li}) matches the \(+1.98\,\mathrm{meV}\) QED \(1s\) Lamb shift at \(Z=3\).
+  \item \textbf{Dirac \(2s_{1/2}\text{--}2p_{1/2}\) degeneracy:} Both \(2s_{1/2}\) and \(2p_{1/2}\) share \(n=2,\kappa=1\) and receive the identical shift \(-\frac{405}{64}\alpha^{2}\mathrm{Ry}_{^{7}\mathrm{Li}}\approx -4.5845\,\mathrm{meV}\), confirming that the observed \(62{,}765\,\mathrm{MHz}\) (\(259.6\,\mu\mathrm{eV}\)) splitting~\cite{leventhal1974} originates in radiative QED outside the single-particle Dirac channel.
+  \item \textbf{\(2p_{3/2}\text{--}2p_{1/2}\) fine-structure splitting:} Subtracting \(\Delta E_{2p_{1/2}}^{\mathrm{Dirac}}\) from \(\Delta E_{2p_{3/2}}^{\mathrm{Dirac}}=-\frac{81}{64}\alpha^{2}\mathrm{Ry}_{^{7}\mathrm{Li}}\) gives the exact interval
+  \begin{equation}
+  \label{eq:LiIII-fs}
+  \Delta E_{\mathrm{fs}}\!\left(\mathrm{Li}^{2+}\;2p_{3/2}\text{--}2p_{1/2}\right)
+  =\frac{81}{16}\alpha^{2}\mathrm{Ry}_{^{7}\mathrm{Li}}
+  \approx 3.6676\,\mathrm{meV}
+  \quad\bigl(886.82\,\mathrm{GHz}\bigr),
+  \end{equation}
+  scaling as \(Z^{4}=81\) times the corresponding interval in atomic hydrogen.
+\end{enumerate}
+
+\subsection{The closed-shell helium-like core \texorpdfstring{\(\mathrm{Li}^{+}\)}{Li+} (\texorpdfstring{\(1s^{2}\;^{1}S_{0}\)}{1s2 1S0}): correlated Hylleraas ground state}
+\label{sec:LiII}
+
+Before adding the third electron, we determine the closed \(1s^{2}\) core ion \(\mathrm{Li}^{+}\) (\(\mathrm{Li}\,\mathrm{II}\)) via the exact three-body center-of-mass decomposition and Hylleraas variational machinery established for helium~\cite{dst-helium}. Both electrons occupy the orthogonal dual-spinor rays \(u,u_{\perp}\) of the \(l=0\) monopole in the antisymmetric spin-\(0\) singlet \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\), forcing a symmetric spatial amplitude \(\Psi(\mathbf{r}_1,\mathbf{r}_2)=\Psi(\mathbf{r}_2,\mathbf{r}_1)\) in the signed three-pair potential \(V_E^{\mathrm{Li}^{+}}=k e^{2}\bigl(-3V_1(r_1)-3V_1(r_2)+V_1(r_{12})\bigr)\).
+
+In Hylleraas coordinates \(s=r_1+r_2\), \(t=r_1-r_2\), \(u=r_{12}\) (\(0\le|t|\le u\le s<\infty\)), every polynomial basis term \(\mathrm{e}^{-ks}(ks)^{a}(kt)^{b}(ku)^{c}\) with even \(b\) integrates in closed rational form through
+\begin{equation}
+\label{eq:hyll-int}
+I(a,b,c)
+=\int_0^{\infty}\!ds\,s^{a}\mathrm{e}^{-2s}\int_0^{s}\!du\,u^{c}\int_{-u}^{u}\!dt\,t^{b}
+=\frac{2}{b+1}\cdot\frac{1}{b+c+2}\cdot\frac{(a+b+c+2)!}{2^{a+b+c+3}}
+\qquad (b\text{ even}),
+\end{equation}
+and global scale optimization fixes \(k_*=-V/(2T)\), \(E_*=-V^{2}/(4TS)\), satisfying the exact virial identity \(2\langle T\rangle_*+\langle V\rangle_*=0\)~\cite{dst-helium}. Evaluating~\eqref{eq:hyll-int} at \(Z=3\) produces the rapid convergence hierarchy of \(\mathrm{Li}^{+}\):
+\begin{enumerate}
+  \item \textbf{One-term screened monopole singlet (\(\Psi_1=\mathrm{e}^{-ks}\)):} With \(S=1\), \(T=1\), and \(V=-6+\tfrac58=-\tfrac{43}{8}\), virial scaling fixes the exact rational effective charge and energy
+  \begin{equation}
+  \label{eq:LiII-1term}
+  k_*=\zeta_*=3-\frac{5}{16}=\frac{43}{16}=2.6875,
+  \qquad
+  E_1(\mathrm{Li}^{+})=-\frac{1849}{256}\,\mathrm{Ha}_{^{7}\mathrm{Li}}\approx -196.523\,\mathrm{eV},
+  \end{equation}
+  giving \(I_2=E_{1s}^{\mathrm{nr}}(\mathrm{Li}^{2+})-E_1(\mathrm{Li}^{+})\approx 74.082\,\mathrm{eV}\) (\(97.9\%\) of NIST \(75.6401\,\mathrm{eV}\)) and \(\langle r_1^{2}+r_2^{2}\rangle=6/\zeta_*^{2}\approx 0.8307\,a_0^{2}\).
+  \item \textbf{Three-term correlated Hylleraas singlet (\(\Psi_3=\mathrm{e}^{-ks}(1+c_1 ku+c_2(kt)^{2})\)):} At the rational witness \((c_1,c_2)=(\tfrac{1}{10},\tfrac{1}{50})\), the infinite-mass energy drops to \(E_3=-7.278021\,\mathrm{Ha}\) (\(99.974\%\) of the exact nonrelativistic value \(-7.279913\,\mathrm{Ha}\)~\cite{pekeris1958}) at \(k_*=2.8294\), with \(\langle r_1^{2}+r_2^{2}\rangle=0.8899\,a_0^{2}\), negative angular correlation \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.02088\,a_0^{2}<0\), and \(I_2(^{7}\mathrm{Li})=75.588\,\mathrm{eV}\) (within \(0.069\%\) of NIST).
+  \item \textbf{Six-term correlated Hylleraas singlet:} Extending the basis to \(\Psi_6=\mathrm{e}^{-ks}\bigl(1+c_1 ku+c_2(kt)^{2}+c_3 ks+c_4(ks)^{2}+c_5(ku)^{2}\bigr)\) at the rational witness \((c_1,\dots,c_5)=(0.127,0.020,-0.046,0.005,-0.009)\) lowers the infinite-mass energy to \(E_6=-7.279271\,\mathrm{Ha}\) (\(99.991\%\) of Pekeris) at \(k_*=2.7748\), with \(\langle r_1^{2}+r_2^{2}\rangle=0.8927\,a_0^{2}\) (core rms electron radius \(\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}=0.6681\,a_0\approx 35.35\,\mathrm{pm}\)), angular anti-correlation \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.01597\,a_0^{2}<0\), and positive mass polarization \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.2919\,\mathrm{a.u.}\) (exact Pekeris value: \(+0.2890\,\mathrm{a.u.}\)). Including the reduced-mass factor and the specific mass-polarization shift \(\Delta E_{\mathrm{mp}}=\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle(m_e/M)\mathrm{Ha}_\infty\) (\(+0.621\,\mathrm{meV}\) in \(^{7}\mathrm{Li}^{+}\) and \(+0.725\,\mathrm{meV}\) in \(^{6}\mathrm{Li}^{+}\)) yields
+  \begin{equation}
+  \label{eq:LiII-6term}
+  E_{\mathrm{tot}}(^{7}\mathrm{Li}^{+})=-198.0630\,\mathrm{eV},
+  \qquad
+  I_2(^{7}\mathrm{Li})=75.6213\,\mathrm{eV},
+  \qquad
+  I_2(^{7}\mathrm{Li})-I_2(^{6}\mathrm{Li})=1.088\,\mathrm{meV},
+  \end{equation}
+  placing \(I_2(^{7}\mathrm{Li})\) within \(0.025\%\) of the NIST benchmark \(75.6401\,\mathrm{eV}\) (\(610{,}078.7\,\mathrm{cm}^{-1}\)~\cite{nist-li}), with the \(1.088\,\mathrm{meV}\) isotope shift separating into \(0.984\,\mathrm{meV}\) (normal mass shift) plus \(0.103\,\mathrm{meV}\) (specific mass polarization).
+  \item \textbf{High-order Hylleraas--Pekeris limit~\cite{pekeris1958}:} Converging the same symmetric Hylleraas expansion to \(-7.2799134\,\mathrm{Ha}\) yields \(E_{\mathrm{tot}}(^{7}\mathrm{Li}^{+})=-198.0804\,\mathrm{eV}\) and \(I_2(^{7}\mathrm{Li})=75.6388\,\mathrm{eV}\) (the remaining \(1.3\,\mathrm{meV}\) in \(I_2\) being two-electron \(O((Z\alpha)^{2})\) Breit relativistic and QED shifts).
+\end{enumerate}
+Relative to neutral helium (\(\sqrt{\langle r^{2}\rangle_{\mathrm{He}}}\approx 57.74\,\mathrm{pm}\), \(I_1(\mathrm{He})=24.587\,\mathrm{eV}\)), increasing the nuclear charge from \(Z=2\) to \(Z=3\) contracts the closed \(1s^{2}\) monopole core by nearly \(40\%\) in radius and triples its ionization energy to \(75.64\,\mathrm{eV}\).
+
+\subsection{Excited para--ortho spectrum and metastability of \texorpdfstring{\(\mathrm{Li}\,\mathrm{II}\)}{Li II} (\texorpdfstring{\(\mathrm{Li}^{+}\)}{Li+})}
+\label{sec:LiII-excited}
+
+Because \(\mathrm{Li}^{+}\) is a two-electron helium-like ion with nuclear charge \(Z=3\), its singly excited \(1s\,2s\) and \(1s\,2p\) manifolds split identically into spin-\(0\) para singlets (\(\Psi_{\mathrm{sing}}\) paired with symmetric spatial states) and spin-\(1\) ortho triplets (symmetric dual-spinor matrices paired with antisymmetric spatial states)~\cite{dst-helium}. In first-order perturbation theory on unscreened \(Z=3\) hydrogenic orbitals (\(1s(3)\), \(2s_{\perp}(3/2)\), \(2p(3)\)), the direct and exchange Slater integrals evaluate to exact rational multiples of the Hartree energy:
+\begin{equation}
+\label{eq:LiII-slater-1st}
+J_{1s,2s}=\frac{17}{27}\,\mathrm{Ha},
+\qquad
+K_{1s,2s}=\frac{16}{243}\,\mathrm{Ha}>0,
+\qquad
+J_{1s,2p}=\frac{59}{81}\,\mathrm{Ha},
+\qquad
+K_{1s,2p}=\frac{112}{2187}\,\mathrm{Ha}>0.
+\end{equation}
+Strict positivity of both exchange integrals forces every ortho triplet strictly below its partner para singlet (\(E(2^{3}S)<E(2^{1}S)\) and \(E(2^{3}P)<E(2^{1}P)\)). Even with zero fitted parameters, assigning the inner electron to the bare nuclear charge \(a=3\) and the outer \(2p\) electron to the fully screened charge \(b=2\) gives \(E(2^{3}P)=-\frac{20{,}563}{4096}\,\mathrm{Ha}=-5.02026\,\mathrm{Ha}\) and \(E(2^{1}P)=-\frac{20{,}437}{4096}\,\mathrm{Ha}=-4.98950\,\mathrm{Ha}\), already within \(0.15\%\) of the exact nonrelativistic energies.
+
+Variational witnesses on the inner \(1s(3)\) core using the exact orthogonalized \(2s\) amplitude \(R_{2s}(r)=\bigl(1-\tfrac{a+b}{3}r\bigr)\mathrm{e}^{-br}\) (\(\langle R_{1s}|R_{2s}\rangle=0\)) and \(R_{2p}(r)=r\mathrm{e}^{-(b/2)r}\) tighten all four excited levels:
+\begin{itemize}
+  \item \textbf{\(2^{3}S_{1}\) (\(a=3\), \(b=\tfrac{6}{5}\)):} \(E(2^{3}S)=-5.10625\,\mathrm{Ha}\) (exact nonrelativistic value: \(-5.11073\,\mathrm{Ha}\)).
+  \item \textbf{\(2^{1}S_{0}\) (\(2\times 2\) configuration interaction at \(a=3\), \(b=1\)):} Because the excited singlet \(2^{1}S_{0}\) shares the same symmetry as the \(1^{1}S_{0}\) ground state, preventing variational collapse requires diagonalizing the \(2\times 2\) Hamiltonian in the orthogonal basis \(\bigl\{1s(3)^{2},\,[1s(3)\,2s_{\perp}(1)]_{+}\bigr\}\). Because \(1s(3)\) is the exact one-electron eigenfunction of \(\mathrm{Li}^{2+}\) and \(\langle 1s(3)|2s_{\perp}(1)\rangle=0\), the one-electron off-diagonal matrix element \(h_{12}=\langle 1s(3)|-\tfrac12\nabla^{2}-3/r|2s_{\perp}(1)\rangle=-\tfrac92\langle 1s|2s_{\perp}\rangle=0\) vanishes identically, leaving exact diagonal elements \(H_{11}=-\tfrac{57}{8}\,\mathrm{Ha}\) and \(H_{22}=-5.05264\,\mathrm{Ha}\) coupled solely by the two-electron Coulomb integral \(H_{12}^{2}=2[R^{0}(1s,1s;1s,2s_{\perp})]^{2}=0.03629\,\mathrm{Ha}^{2}\). The upper eigenvalue sits at \(E(2^{1}S)=-5.03527\,\mathrm{Ha}\) (exact: \(-5.04088\,\mathrm{Ha}\)).
+  \item \textbf{\(2^{3}P\) (\(a=3\), \(b=\tfrac{11}{5}\)) and \(2^{1}P\) (\(a=3\), \(b=\tfrac{19}{10}\)):} \(E(2^{3}P)=-5.02286\,\mathrm{Ha}\) (exact: \(-5.02772\,\mathrm{Ha}\)) and \(E(2^{1}P)=-4.98976\,\mathrm{Ha}\) (exact: \(-4.99335\,\mathrm{Ha}\)).
+\end{itemize}
+Together with the six-term Hylleraas \(1^{1}S_{0}\) ground state (\(-7.27927\,\mathrm{Ha}\)), these energies establish the strict level ordering of \(\mathrm{Li}\,\mathrm{II}\),
+\begin{equation}
+\label{eq:LiII-ordering}
+E(1^{1}S)<E(2^{3}S)<E(2^{1}S)<E(2^{3}P)<E(2^{1}P)<E(\mathrm{Li}^{2+}\;1s)<0,
+\end{equation}
+and predict its signature optical and extreme-ultraviolet spectral lines directly (Table~\ref{tab:li2-excited}): the \(\mathrm{Li}\,\mathrm{II}\) green optical triplet \(2^{3}P\to 2^{3}S\) at \(546.4\,\mathrm{nm}\) (within \(0.38\%\) of NIST \(548.47\,\mathrm{nm}\)~\cite{nist-li}) and the extreme-UV resonance line \(2^{1}P\to 1^{1}S\) at \(19.90\,\mathrm{nm}\) (within \(0.14\%\) of NIST \(19.928\,\mathrm{nm}\)). Furthermore, the identical two-electron dual-spinor and angular selection rules established for helium~\cite{dst-helium} hold algebraically for \(\mathrm{Li}^{+}\): every \(s\to s\) (degree-\(0\) to degree-\(0\)) dipole integral vanishes identically, and every spin-independent electric-dipole matrix element between the antisymmetric singlet and any symmetric triplet matrix vanishes identically, whereas \(s\to p\) (degree-\(1\)) angular dipole integrals are strictly positive. Consequently, both \(\mathrm{Li}^{+}\;2^{3}S_{1}\) (\(\Delta S=1\) and \(s\to s\) doubly forbidden) and \(\mathrm{Li}^{+}\;2^{1}S_{0}\) (\(s\to s\) parity forbidden) are metastable against one-photon electric-dipole decay, while \(2^{3}P\to 2^{3}S\) and \(2^{1}P\to 1^{1}S\) are electric-dipole allowed.
+
+\begin{table}[ht]
+\centering
+\caption{Singly excited para--ortho terms and signature radiative transitions of \(\mathrm{Li}\,\mathrm{II}\) (\(\mathrm{Li}^{+}\)) in DST at \(\ell_E=\ell_Q\), compared with NIST spectroscopic data~\cite{nist-li}.}
+\label{tab:li2-excited}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+\(\mathrm{Li}\,\mathrm{II}\) Term & \(E_{\mathrm{DST}}\) (Ha) & \(E_{\mathrm{exact}}\) (Ha) & Transition & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(1^{1}S_{0}\) (6-term Hylleraas) & \(-7.27927\) & \(-7.27991\) & \(2^{1}P\to 1^{1}S\) (VUV resonance) & \(19.90\) & \(19.928\) \\
+\(2^{3}S_{1}\) (\(a=3,\,b=\tfrac{6}{5}\)) & \(-5.10625\) & \(-5.11073\) & \(2^{3}P\to 2^{3}S\) (green triplet) & \(546.4\) & \(548.47\) \\
+\(2^{1}S_{0}\) (\(2\times 2\) CI, \(b=1\)) & \(-5.03527\) & \(-5.04088\) & \(2^{3}S_{1}\to 1^{1}S_{0}\) & \multicolumn{2}{c}{forbidden (\(\Delta S=1,\,s\to s\))} \\
+\(2^{3}P\) (\(a=3,\,b=\tfrac{11}{5}\)) & \(-5.02286\) & \(-5.02772\) & \(2^{1}S_{0}\to 1^{1}S_{0}\) & \multicolumn{2}{c}{forbidden (\(s\to s\))} \\
+\(2^{1}P\) (\(a=3,\,b=\tfrac{19}{10}\)) & \(-4.98976\) & \(-4.99335\) & \(\mathrm{Li}^{2+}\;1s\) threshold & \multicolumn{2}{c}{\(-4.50000\,\mathrm{Ha}\)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Four-body center-of-mass separation and three-electron mass polarization}
+\label{sec:4body}
+
+Neutral lithium consists of a nucleus of mass \(M\) at \(\mathbf{R}\) and three electrons of mass \(m_e\) at \(\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3\) on DST's flat Euclidean chart \(\mathbb{R}^{3}\times(\mathbb{R}^{3})^{3}\). Introducing the total center-of-mass momentum \(\mathbf{P}\) and relative electron momenta \(\mathbf{p}_i\) conjugate to \(\mathbf{r}_i=\mathbf{x}_i-\mathbf{R}\) (\(i=1,2,3\)) expresses the laboratory momenta as
+\begin{equation}
+\label{eq:4body-mom}
+\mathbf{p}_R=\frac{M}{M+3m_e}\mathbf{P}-\sum_{i=1}^{3}\mathbf{p}_i,
+\qquad
+\mathbf{p}_{x_i}=\frac{m_e}{M+3m_e}\mathbf{P}+\mathbf{p}_i.
+\end{equation}
+Expanding the four-body kinetic energy yields the exact algebraic identity
+\begin{equation}
+\label{eq:4body-cm}
+\frac{\mathbf{p}_R^{2}}{2M}+\sum_{i=1}^{3}\frac{\mathbf{p}_{x_i}^{2}}{2m_e}
+=\frac{\mathbf{P}^{2}}{2(M+3m_e)}
++\frac{1}{2\mu}\sum_{i=1}^{3}\mathbf{p}_i^{2}
++\frac{1}{M}\sum_{1\le i<j\le 3}\mathbf{p}_i\cdot\mathbf{p}_j,
+\qquad
+\mu=\frac{m_e M}{m_e+M}.
+\end{equation}
+Equation~\eqref{eq:4body-cm} generalizes the three-body helium recoil identity directly to lithium: the two-body reduced mass \(\mu\) governs the normal mass shift, while the three-pair cross operator \(H_{\mathrm{mp}}=\frac{1}{M}(\mathbf{p}_1\cdot\mathbf{p}_2+\mathbf{p}_2\cdot\mathbf{p}_3+\mathbf{p}_3\cdot\mathbf{p}_1)\) couples every electron pair through nuclear recoil and produces the specific mass-polarization shift.
+
+\subsection{Dual-spinor shell closure and the neutral \texorpdfstring{\(\mathrm{Li}\)}{Li} (\texorpdfstring{\(1s^{2}2s\;^{2}S_{1/2}\)}{1s2 2s 2S1/2}) ground state}
+\label{sec:LiI-ground}
+
+Why does the third electron of neutral lithium not collapse into the deeply bound \(1s\) monopole orbital to form a \(1s^{3}\) ground state? The answer is an exact theorem of DST's compact \(\mathrm{SU}(2)\) dual-spinor sector~\cite{dst-qg,dst-shell}. On a single spatial orbital \(\phi_{1s}(\mathbf{r})\), any three-electron state sharing \(\phi_{1s}\) symmetrically must carry a totally antisymmetric three-spinor tensor in \(\bigwedge^{3}\mathbb{C}^{2}\). Because \(\dim_{\mathbb{C}}\mathbb{C}^{2}=2\),
+\begin{equation}
+\label{eq:wedge3}
+\dim_{\mathbb{C}}\!\left(\bigwedge\nolimits^{3}\mathbb{C}^{2}\right)=\binom{2}{3}=0:
+\end{equation}
+no nonzero totally antisymmetric rank-three dual-spinor tensor exists on \(\mathbb{C}^{2}\), because by the pigeonhole principle at least two of any three spin indices in \(\{0,1\}\) coincide. Equivalently, every \(3\times 3\) Slater determinant placing three electrons into one shared spatial orbital \(\phi_{1s}\) with arbitrary dual-spinor rays \(u,v,w\in\mathbb{C}^{2}\) vanishes identically at every spin projection \((s_1,s_2,s_3)\in\{0,1\}^{3}\). Dual-spinor Pauli exclusion therefore forces the third electron of neutral lithium out of the closed \(n=1\) monopole seat (capacity \(2n^{2}=2\)) into an orthogonal spatial orbital of the \(n=2\) shell (capacity \(2n^{2}=8\), comprising the radial monopole \(2s\) and the three \(l=1\) dipoles \(2p_x,2p_y,2p_z\)).
+
+The lowest three-electron stationary configuration is the doublet Slater determinant built from two core electrons in \(\phi_{1s}(r)\propto\mathrm{e}^{-ar}\) on the orthogonal rays \((u,u_{\perp})\) and one valence electron in an orthogonal monopole orbital \(\phi_{2s}^{\perp}\) on ray \(u\):
+\begin{equation}
+\label{eq:Li-det}
+\Psi_{1s^{2}2s}(1,2,3)=\frac{1}{\sqrt{6}}
+\det\!\begin{pmatrix}
+\phi_{1s}(1)u(1) & \phi_{1s}(1)u_{\perp}(1) & \phi_{2s}^{\perp}(1)u(1) \\
+\phi_{1s}(2)u(2) & \phi_{1s}(2)u_{\perp}(2) & \phi_{2s}^{\perp}(2)u(2) \\
+\phi_{1s}(3)u(3) & \phi_{1s}(3)u_{\perp}(3) & \phi_{2s}^{\perp}(3)u(3)
+\end{pmatrix},
+\qquad
+\langle\phi_{1s}|\phi_{2s}^{\perp}\rangle=0.
+\end{equation}
+In DST's signed six-pair potential \(V_E^{\mathrm{Li}}=k e^{2}\bigl(-3\sum_{i=1}^{3}V_1(r_i)+\sum_{i<j}V_1(r_{ij})\bigr)\) at \(\ell_E=\ell_Q\), evaluating the stationary Bohm--Schr\"odinger energy functional \(E[\Psi]=\langle\Psi|Q_{123}+V_E^{\mathrm{Li}}|\Psi\rangle/\langle\Psi|\Psi\rangle\) on~\eqref{eq:Li-det} reduces identically to the exact Hartree--Fock energy expression
+\begin{equation}
+\label{eq:E-Li-HF}
+E(1s^{2}2s)=2h_{1s}+h_{2s}+J_{1s,1s}+2J_{1s,2s}-K_{1s,2s},
+\end{equation}
+where \(h_{1s},h_{2s}\) are the one-electron energies in the nuclear field \(-3k e^{2}/r\), \(J_{1s,1s}=\tfrac58 a\), \(J_{1s,2s}\) is the direct core--valence Coulomb repulsion, and \(K_{1s,2s}>0\) is the attractive same-spin core--valence exchange integral (present only between the valence electron and the parallel-spin core electron).
+
+Evaluating~\eqref{eq:E-Li-HF} analytically via exact Laplace and Slater radial integrals on the unified frozen core exponent \(a=\zeta_*=\tfrac{43}{16}=2.6875\) of \(\mathrm{Li}^{+}\) establishes the ground-state convergence hierarchy of neutral lithium:
+\begin{enumerate}
+  \item \textbf{Two-parameter orthogonalized single determinant (Wilson / Morse--Young--Haurwitz~\cite{eckart1930,wilson1933}):} Taking the two-exponent valence radial amplitude \(R_{2s}^{\perp}(r)\propto r\,\mathrm{e}^{-br}-c\,\mathrm{e}^{-ar}\) fixes the orthogonality coefficient uniquely by \(\langle R_{1s}|R_{2s}^{\perp}\rangle=0\iff c=24a^{3}/(a+b)^{4}\), creating one radial node and an inner core-penetration cusp decaying at the core scale \(a\). On the unified core \(a=\tfrac{43}{16}\) with rational valence exponent \(b=\tfrac{16}{25}=0.64\), equation~\eqref{eq:E-Li-HF} evaluates to
+  \begin{equation}
+  \label{eq:Li-wilson}
+  E_{\mathrm{det}}(1s^{2}2s)=-7.417913\,\mathrm{Ha}
+  \quad\bigl(-201.836\,\mathrm{eV}\text{ in }{}^{7}\mathrm{Li}\bigr),
+  \end{equation}
+  capturing \(99.19\%\) of the exact nonrelativistic binding energy of neutral lithium (\(-7.478060\,\mathrm{Ha}\)) and lying within \(6\times 10^{-6}\,\mathrm{Ha}\) of the unconstrained two-exponent optimum. This wave function exhibits the dramatic core--valence radial separation directly: the \(1s\) core mean radius is \(\langle r\rangle_{1s}=\tfrac{24}{43}\,a_0\approx 0.5581\,a_0\) (\(\sqrt{\langle r^{2}\rangle_{1s}}\approx 34.11\,\mathrm{pm}\)), whereas the \(2s\) valence mean radius expands to \(\langle r\rangle_{2s}=3.963\,a_0\) (\(\sqrt{\langle r^{2}\rangle_{2s}}=4.327\,a_0\approx 229.0\,\mathrm{pm}\))—nearly a seven-fold jump in spatial radius. Because neutral \(\mathrm{Li}\) and the single-exponent \(\mathrm{Li}^{+}\) ion share the identical \(1s(\tfrac{43}{16})^{2}\) core, subtracting~\eqref{eq:Li-wilson} from \(E_1(\mathrm{Li}^{+})=-\frac{1849}{256}\,\mathrm{Ha}\) predicts the first ionization energy
+  \begin{equation}
+  \label{eq:Li-I1-det}
+  I_1^{\mathrm{det}}(^{7}\mathrm{Li})=E_1(\mathrm{Li}^{+})-E_{\mathrm{det}}(\mathrm{Li})=0.19526\,\mathrm{Ha}\approx 5.3128\,\mathrm{eV},
+  \end{equation}
+  recovering \(98.5\%\) of the NIST value \(5.39172\,\mathrm{eV}\)~\cite{nist-li} and directly reproducing the fourteen-fold ionization drop \(I_2/I_1=14.03\) across the \(n=1\to n=2\) shell boundary.
+  \item \textbf{Three-exponent single determinant and the Hartree--Fock limit:} Allowing an independent inner cusp exponent \(d=\tfrac{9}{4}=2.25\) with valence exponent \(b=\tfrac{33}{50}=0.66\) in the orthogonalized orbital \(R_{2s}^{\perp}(r)\propto r\,\mathrm{e}^{-br}-c\,\mathrm{e}^{-dr}\) on the same \(a=\tfrac{43}{16}\) core lowers the neutral lithium ground energy to \(-7.418968\,\mathrm{Ha}\) (\(-201.865\,\mathrm{eV}\)) and raises the first ionization energy to \(I_1=5.3415\,\mathrm{eV}\) (\(99.1\%\) of NIST). Relaxing the radial orbitals completely to the numerical Hartree--Fock limit yields \(E_{\mathrm{HF}}(\mathrm{Li})=-7.43273\,\mathrm{Ha}\) (with core energy \(E_{\mathrm{HF}}(\mathrm{Li}^{+})=-7.23642\,\mathrm{Ha}\) and \(I_1^{\mathrm{HF}}=5.3415\,\mathrm{eV}\)), confirming that the remaining \(0.0453\,\mathrm{Ha}\) total correlation energy of neutral lithium is predominantly intra-core \(1s^{2}\) correlation (\(0.0435\,\mathrm{Ha}\)) plus a small \(0.0018\,\mathrm{Ha}\) (\(0.050\,\mathrm{eV}\)) core--valence correlation contribution.
+  \item \textbf{Explicitly correlated three-electron Hylleraas limit (James--Coolidge / Yan--Drake~\cite{james1936,yan1995}):} Including explicit inter-electronic coordinates \((r_{12},r_{23},r_{31})\) in the stationary Bohm--Schr\"odinger functional converges monotonically to the exact infinite-mass nonrelativistic benchmark \(E_{\mathrm{nr}}(\mathrm{Li})=-7.47806032\,\mathrm{Ha}\) (giving \(E_{\mathrm{nr}}(\mathrm{Li}^{+})-E_{\mathrm{nr}}(\mathrm{Li})=0.1981469\,\mathrm{Ha}\)). Including the reduced-mass factor of~\eqref{eq:4body-cm} gives \(E_{\mathrm{tot}}(^{7}\mathrm{Li})=-203.472\,\mathrm{eV}\) and \(I_1(^{7}\mathrm{Li})=5.39143\,\mathrm{eV}\) (within \(0.29\,\mathrm{meV}\), or \(0.005\%\), of the NIST/Bushaw precision measurement \(5.391721\,\mathrm{eV}=43{,}487.1594\,\mathrm{cm}^{-1}\)~\cite{bushaw2007}). For the \(^{7}\mathrm{Li}\text{--}^{6}\mathrm{Li}\) first ionization isotope shift, the normal reduced-mass term in~\eqref{eq:4body-cm} contributes \(16{,}967.9\,\mathrm{MHz}\) (\(70.17\,\mu\mathrm{eV}\)), while the specific mass-polarization difference \(\Delta\langle\sum_{i<j}\mathbf{p}_i\cdot\mathbf{p}_j\rangle\approx +0.0128\,\mathrm{a.u.}\) adds \(+1{,}100\,\mathrm{MHz}\) (\(4.55\,\mu\mathrm{eV}\)) to match the measured \(18{,}067.54\,\mathrm{MHz}\) (\(74.72\,\mu\mathrm{eV}\))~\cite{bushaw2007}.
+\end{enumerate}
+
+\subsection{The lithium anion \texorpdfstring{\(\mathrm{Li}^{-}\)}{Li-} (\texorpdfstring{\(1s^{2}2s^{2}\;^{1}S_{0}\)}{1s2 2s2 1S0}) and correlation-driven electron affinity}
+\label{sec:Li-anion}
+
+Unlike closed-shell helium—whose \(1s^{2}\) monopole seat is already full, leaving \(\mathrm{He}^{-}\) unbound in its ground state—neutral lithium has one vacant dual-spinor ray \(u_{\perp}\) in its \(2s\) valence shell and therefore forms a stable four-electron closed-shell negative ion \(\mathrm{Li}^{-}\) (\(1s^{2}2s^{2}\;^{1}S_{0}\)). Evaluating the four-electron stationary Bohm--Schr\"odinger energy functional on the unified frozen core \(1s(\tfrac{43}{16})^{2}\) with orthogonalized valence \(2s_{\perp}(b_s)\) and \(2p(b_p)\) orbitals at the simple rational exponents \(b_s=b_p=\tfrac{1}{2}\) reveals why electron correlation is strictly indispensable to bind \(\mathrm{Li}^{-}\):
+\begin{enumerate}
+  \item \textbf{Uncorrelated \(1s^{2}2s^{2}\) single determinant is strictly unbound:} The single-configuration expectation value
+  \begin{equation}
+  \label{eq:Li-anion-H11}
+  H_{11}=E(1s^{2}2s^{2})=2h_{1s}+2h_{2s}+J_{1s,1s}+4J_{1s,2s}-2K_{1s,2s}+J_{2s,2s}=-7.41057\,\mathrm{Ha}
+  \end{equation}
+  lies strictly \emph{above} the unified single-determinant neutral lithium ground state \(E_{\mathrm{det}}(\mathrm{Li})=-7.41791\,\mathrm{Ha}\) by \(+0.200\,\mathrm{eV}\). Assigning both valence electrons to the identical spherical \(2s\) spatial amplitude forces them to overlap too strongly, so their mutual Coulomb repulsion \(J_{2s,2s}\) overwhelms the screened nuclear attraction.
+  \item \textbf{Exact \(2\times 2\) near-degeneracy configuration interaction \(\{1s^{2}2s^{2},\,1s^{2}2p^{2}\;({}^{1}S_{0})\}\):} Because \(2p\) lies only \(1.85\,\mathrm{eV}\) above \(2s\) in neutral lithium, mixing the isotropic angular-correlation configuration \(|1s^{2}2p^{2};{}^{1}S_{0}\rangle=\frac{1}{\sqrt{3}}\bigl(|2p_x^{2}\rangle+|2p_y^{2}\rangle+|2p_z^{2}\rangle\bigr)\) allows the two valence electrons to occupy opposite sides of the \(\mathrm{Li}^{+}\) core. The diagonal \(1s^{2}2p^{2}\;({}^{1}S_{0})\) energy is \(H_{22}=2h_{1s}+2h_{2p}+J_{1s,1s}+4J_{1s,2p}-2K_{1s,2p}+F^{0}_{2p,2p}+\tfrac{2}{5}F^{2}_{2p,2p}=-7.26087\,\mathrm{Ha}\), and the exact dipole-coupling matrix element squared between the two \({}^{1}S_{0}\) configurations is \(H_{12}^{2}=\frac{1}{3}[R^{1}(2s,2p;2p,2s)]^{2}=0.004787\,\mathrm{Ha}^{2}\). Diagonalizing this \(2\times 2\) rational matrix depresses the ground eigenvalue strictly below neutral \(\mathrm{Li}\):
+  \begin{equation}
+  \label{eq:Li-anion-CI}
+  E_{\mathrm{CI}}(\mathrm{Li}^{-})
+  =\frac{H_{11}+H_{22}-\sqrt{(H_{11}-H_{22})^{2}+4H_{12}^{2}}}{2}
+  =-7.43765\,\mathrm{Ha}
+  <E_{\mathrm{det}}(\mathrm{Li}),
+  \end{equation}
+  predicting a positive lithium electron affinity of
+  \begin{equation}
+  \label{eq:Li-EA}
+  \mathrm{EA}_{\mathrm{CI}}(\mathrm{Li})
+  =\bigl(E_{\mathrm{det}}(\mathrm{Li})-E_{\mathrm{CI}}(\mathrm{Li}^{-})\bigr)\,\mathrm{Ha}_{^{7}\mathrm{Li}}
+  =0.537\,\mathrm{eV},
+  \end{equation}
+  which recovers \(87\%\) of the measured lithium photodetachment electron affinity \(\mathrm{EA}(\mathrm{Li})=0.618049(20)\,\mathrm{eV}\)~\cite{haeffler1996} from a minimal two-configuration rational matrix (with radial in--out \(2s\,2s'\) and higher-\(\ell\) angular correlation supplying the remaining \(0.081\,\mathrm{eV}\)).
+\end{enumerate}
+
+Table~\ref{tab:energies} compiles the complete \(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\) ground-state binding energies, sequential ionization energies, and electron affinity at \(\ell_E=\ell_Q\) alongside NIST and photodetachment observations.
+
+\begin{table}[ht]
+\centering
+\caption{Ground-state binding energies, sequential ionization energies, and electron affinity of \(^{7}\mathrm{Li}\) (\(\mathrm{Li}\,\mathrm{III}\), \(\mathrm{Li}\,\mathrm{II}\), \(\mathrm{Li}\,\mathrm{I}\), and \(\mathrm{Li}^{-}\)) from stationary Bohm--Schr\"odinger balance at \(\ell_E=\ell_Q\), compared with observations~\cite{nist-li,bushaw2007,haeffler1996} (with excluded \(\ell_C\) rows shown for reference).}
+\label{tab:energies}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.40\textwidth}rrr@{}}
+\toprule
+Model / State & \(|E_{\mathrm{tot}}|\) (Ha) & \(|E_{\mathrm{tot}}|\) (eV) & Binding step (eV) \\
+\midrule
+Classical triangle (\(\ell_C\), excluded) & --- & \(5.766\times 10^{3}\) & --- \\
+\(\mathrm{Li}\,\mathrm{III}\) 1st-order shifted (\(\ell_C\), excluded) & --- & \(101.00\) & \(I_3=101.00\) \\
+\midrule
+\(\mathrm{Li}\,\mathrm{III}\) \(1s_{1/2}\) nonrel.\ / Dirac (\(\ell_Q\)) & \(4.50000\) & \(122.442\) / \(122.456\) & \(I_3=122.442\) / \(122.456\) \\
+\midrule
+\(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) 1-term screened, \(\zeta_*=43/16\) & \(7.22266\) & \(196.5231\) & \(I_2=74.0815\) \\
+\(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) 3-term Hylleraas \((1,u,t^{2})\) & \(7.27802\) & \(198.0296\) & \(I_2=75.5879\) \\
+\(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) 6-term Hylleraas (incl.\ recoil) & \(7.27927\) & \(198.0630\) & \(I_2=75.6213\) \\
+\(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) Hylleraas--Pekeris limit~\cite{pekeris1958} & \(7.27991\) & \(198.0804\) & \(I_2=75.6388\) \\
+\midrule
+\(\mathrm{Li}\,\mathrm{I}\) \(2^{2}S_{1/2}\) 2-param.\ single determinant & \(7.41791\) & \(201.8359\) & \(I_1=5.3128\) \\
+\(\mathrm{Li}\,\mathrm{I}\) \(2^{2}S_{1/2}\) 3-param.\ single determinant & \(7.41897\) & \(201.8646\) & \(I_1=5.3415\) \\
+\(\mathrm{Li}\,\mathrm{I}\) \(2^{2}S_{1/2}\) Hartree--Fock limit & \(7.43273\) & \(202.2390\) & \(I_1=5.3415\) \\
+\(\mathrm{Li}\,\mathrm{I}\) \(2^{2}S_{1/2}\) Hylleraas limit~\cite{yan1995} & \(7.47806\) & \(203.4718\) & \(I_1=5.3914\) \\
+\midrule
+\(\mathrm{Li}^{-}\) \(1^{1}S_{0}\) uncorrelated \(1s^{2}2s^{2}\) & \(7.41057\) & \(201.6360\) & unbound (\(-0.200\)) \\
+\(\mathrm{Li}^{-}\) \(1^{1}S_{0}\) \(2\times 2\) CI \((2s^{2}+2p^{2})\) & \(7.43765\) & \(202.3729\) & \(\mathrm{EA}=0.5370\) \\
+\midrule
+Observation (\(^{7}\mathrm{Li}\), \(\mathrm{Li}^{-}\))~\cite{nist-li,bushaw2007,haeffler1996} & --- & \(203.4862\) & \(\mathrm{EA}=0.6180\); \(5.392\)/\(75.640\)/\(122.454\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Spin-doublet algebra, core-penetration splitting, and the alkali optical spectrum}
+\label{sec:seat}
+% ============================================================================
+
+\subsection{Closed singlet core, unpaired valence ray, and exact \texorpdfstring{\(g=2\)}{g=2} Zeeman splitting}
+
+The exact spin-algebraic properties of neutral lithium depend solely on DST's compact \(\mathrm{SU}(2)\) dual sector and spatial parity, independent of \(\ell_E\). In any configuration \(1s^{2}\,nl\), the two core electrons occupy the antisymmetric spin-\(0\) singlet \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\), which is annihilated identically by the core total spin operator \((\boldsymbol{\sigma}\cdot\mathbf{a})\otimes I+I\otimes(\boldsymbol{\sigma}\cdot\mathbf{a})\) along every axis \(\mathbf{a}\in\mathbb{R}^{3}\)~\cite{dst-helium}. Consequently, the total three-electron spin operator acts exclusively on the single unpaired valence dual-spinor ray \(v\in\mathbb{C}^{2}\), conferring exact spin doublet multiplicity \(2S+1=2\) (\(S=\tfrac12\)) on every singly excited valence term \(1s^{2}\,nl\).
+
+In the \(1s^{2}2s\;^{2}S_{1/2}\) ground state, all three occupied orbitals carry harmonic degree \(l=0\) and are invariant under the two spatial half-turns \((x,y,z)\mapsto(x,-y,-z)\) and \((x,y,z)\mapsto(-x,-y,z)\). As in hydrogen and helium~\cite{dst-hydrogen,dst-helium}, every spatial vector locked to this monopole configuration vanishes identically: ground-state neutral lithium has zero permanent electric dipole moment (no linear Stark shift), zero orbital magnetic moment, and zero one-photon \(s\to s\) electric-dipole amplitude. By contrast, minimal electromagnetic coupling in DST's Clifford--Dirac sector fixes \(g=2\) on the unpaired valence ray \(v\), separating the \(m_s=\pm\tfrac12\) levels in a magnetic field \(\mathbf{B}\) by
+\begin{equation}
+\label{eq:zeeman}
+\Delta E_{\mathrm{Zeeman}}=2\mu_B|\mathbf{B}|,
+\qquad
+\frac{2\mu_B|\mathbf{B}|}{h}=\frac{e|\mathbf{B}|}{2\pi m_e}
+\in(27.992486,27.992496)\,\mathrm{GHz\,T^{-1}}\cdot|\mathbf{B}|,
+\end{equation}
+identical to the leading electron Zeeman rate of atomic hydrogen (up to the radiative \(g-2\) anomaly and nuclear hyperfine coupling to \(^{7}\mathrm{Li}\) \(I=\tfrac32\) or \(^{6}\mathrm{Li}\) \(I=1\)).
+
+\subsection{Core penetration, lifting of \texorpdfstring{\(\ell\)}{l}-degeneracy, quantum defects, and optical lines}
+\label{sec:excited}
+
+In a one-electron Coulomb potential, levels of equal principal quantum number \(n\) and different orbital degree \(\ell\) are strictly degenerate (\(E_{2s}=E_{2p}\), \(E_{3s}=E_{3p}=E_{3d}\)). In neutral lithium, the extended \(1s^{2}\) monopole charge cloud screens the nuclear charge from \(Z=3\) near \(r\to 0\) down to \(Z_{\mathrm{eff}}=1\) at \(r\gg a_0/2.69\). Because a valence radial amplitude scales near the origin as \(R_{n\ell}(r)\propto r^{\ell}\), the monopole orbitals (\(2s,3s\), \(\ell=0\)) remain nonzero at the nucleus and penetrate deeply inside the \(1s^{2}\) core where they experience nearly the unscreened \(+3e\) attraction, whereas the dipole orbitals (\(2p,3p\), \(\ell=1\)) vanish linearly at the origin and the quadrupole orbital (\(3d\), \(\ell=2\)) vanishes quadratically and remains almost wholly outside the core.
+
+We quantify this core-penetration splitting directly by evaluating the exact three-electron Slater determinant energy
+\begin{equation}
+\label{eq:E-nl}
+E(1s^{2}\,nl)=2h_{1s}+h_{nl}+J_{1s,1s}+2J_{1s,nl}-K_{1s,nl},
+\qquad
+K_{1s,nl}=\frac{1}{2\ell+1}R^{\ell}(R_{1s}R_{nl},R_{1s}R_{nl})>0,
+\end{equation}
+over orthogonalized Slater-type valence orbitals built on the common screened core \(1s(\tfrac{43}{16})^{2}\):
+\begin{itemize}
+  \item \textbf{\(1s^{2}2p\) (\(2^{2}P\)):} Because the \(\ell=1\) angular pattern is automatically orthogonal to the \(\ell=0\) core, taking \(R_{2p}(r)\propto r\,\mathrm{e}^{-br}\) with \(b=\tfrac{21}{40}=0.525\) yields \(E(1s^{2}2p)=-7.350391\,\mathrm{Ha}\) (note that \(b=0.525\) sits close to the pure hydrogenic \(Z_{\mathrm{eff}}=1\) exponent \(1/2=0.500\)).
+  \item \textbf{\(1s^{2}3d\) (\(3^{2}D\)):} Taking \(R_{3d}(r)\propto r^{2}\,\mathrm{e}^{-br}\) at the exact hydrogenic \(Z_{\mathrm{eff}}=1\) exponent \(b=\tfrac{1}{3}\) yields \(E(1s^{2}3d)=-7.278216\,\mathrm{Ha}\).
+  \item \textbf{\(1s^{2}3s\) (\(3^{2}S\)) and \(1s^{2}3p\) (\(3^{2}P\)):} Orthogonalizing \(R_{3s}^{\perp}(r)\propto r^{2}\mathrm{e}^{-br}-c_1 R_{1s}-c_2 R_{2s}^{\perp}\) against both \(1s(\tfrac{43}{16})\) and \(2s_{\perp}(\tfrac{16}{25})\) at \(b=\tfrac{9}{25}=0.36\) yields \(E(1s^{2}3s)=-7.295656\,\mathrm{Ha}\); orthogonalizing \(R_{3p}^{\perp}(r)\propto (r-c r^{2})\mathrm{e}^{-br}\) against \(2p(\tfrac{21}{40})\) fixes \(c=(b_{2p}+b)/5\) uniquely and at \(b=\tfrac{17}{50}=0.34\) yields \(E(1s^{2}3p)=-7.279142\,\mathrm{Ha}\).
+\end{itemize}
+
+Measuring each valence term binding energy \(T_{n\ell}=E_1(\mathrm{Li}^{+})-E(1s^{2}\,nl)\) relative to the shared core energy \(E_1(\mathrm{Li}^{+})=-\frac{1849}{256}\,\mathrm{Ha}\) defines the effective principal quantum number \(n^{*}=1/\sqrt{2T_{n\ell}}\) and the Ritz quantum defect \(\delta_{n\ell}=n-n^{*}\):
+\begin{equation}
+\label{eq:quantum-defect}
+T_{n\ell}=\frac{\mathrm{Ry}_{\mathrm{Li}}}{\bigl(n-\delta_{n\ell}\bigr)^{2}},
+\qquad
+\delta_{2s}=0.400,\quad \delta_{3s}=0.383,\quad
+\delta_{2p}=0.022,\quad \delta_{3p}=0.025,\quad
+\delta_{3d}=0.0001.
+\end{equation}
+These unified single-determinant energies immediately prove the strict alkali level ordering of neutral lithium,
+\begin{equation}
+\label{eq:term-order}
+E(2^{2}S)<E(2^{2}P)<E(3^{2}S)<E(3^{2}P)<E(3^{2}D)<E_1(\mathrm{Li}^{+}\;1^{1}S)<0,
+\end{equation}
+and predict neutral lithium's hallmark optical emission spectrum directly from energy differences (Table~\ref{tab:excited}). In particular, the fundamental \(2p\to 2s\) transition evaluates to \(\Delta E=0.06752\,\mathrm{Ha}=1.8372\,\mathrm{eV}\), predicting the crimson flame-test resonance line at \(674.8\,\mathrm{nm}\)—within \(0.6\%\) of the NIST wavelength \(670.78\,\mathrm{nm}\)—while the ultraviolet principal line \(3p\to 2s\) (\(328.4\,\mathrm{nm}\) vs.\ \(323.26\,\mathrm{nm}\)), infrared sharp line \(3s\to 2p\) (\(832.5\,\mathrm{nm}\) vs.\ \(812.64\,\mathrm{nm}\)), and orange diffuse line \(3d\to 2p\) (\(631.3\,\mathrm{nm}\) vs.\ \(610.36\,\mathrm{nm}\)) all agree with observation to \(1.6\%\text{--}3.4\%\) using only single-determinant analytic orbitals on the shared \(1s(\tfrac{43}{16})^{2}\) core.
+
+\begin{table}[ht]
+\centering
+\caption{Calculated valence binding energies \(T_{n\ell}\) (in Hartree relative to \(\mathrm{Li}^{+}\)), quantum defects \(\delta_{n\ell}\), and principal electric-dipole wavelengths of neutral \(^{7}\mathrm{Li}\) in DST at \(\ell_E=\ell_Q\), compared with NIST spectroscopic data~\cite{nist-li}.}
+\label{tab:excited}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{\quad}lrr@{}}
+\toprule
+Term & \(T_{\mathrm{DST}}\) (Ha) & \(T_{\mathrm{NIST}}\) (Ha) & \(\delta_{\mathrm{DST}}\) & \(\delta_{\mathrm{NIST}}\) & Transition & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(2^{2}S\) & \(0.19526\) & \(0.19814\) & \(0.400\) & \(0.412\) & \(2p\to 2s\) (crimson resonance) & \(674.8\) & \(670.78\) \\
+\(2^{2}P\) & \(0.12774\) & \(0.13024\) & \(0.022\) & \(0.041\) & \(3p\to 2s\) (UV principal) & \(328.4\) & \(323.26\) \\
+\(3^{2}S\) & \(0.07300\) & \(0.07418\) & \(0.383\) & \(0.404\) & \(3s\to 2p\) (IR sharp) & \(832.5\) & \(812.64\) \\
+\(3^{2}P\) & \(0.05649\) & \(0.05723\) & \(0.025\) & \(0.044\) & \(3d\to 2p\) (orange diffuse) & \(631.3\) & \(610.36\) \\
+\(3^{2}D\) & \(0.05556\) & \(0.05561\) & \(0.0001\) & \(0.0014\) & \(\mathrm{Li}\,\mathrm{III}\;2p\to 1s\) (Lyman-\(\alpha\)) & \(13.501\) & \(13.500\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Spin--orbit doublet, radiative lifetime of \texorpdfstring{\(2^{2}P\)}{2 2P}, and dipole selection rules}
+\label{sec:fs-selection}
+
+By DST's angular dipole selection rules~\cite{dst-hydrogen}, one-photon electric-dipole transitions require \(\Delta S=0\) and \(\Delta\ell=\pm 1\), partitioning the neutral lithium spectrum cleanly into the principal (\(np\leftrightarrow 2s\)), sharp (\(ns\leftrightarrow 2p\)), and diffuse (\(nd\leftrightarrow 2p\)) alkali series while forbidding direct \(3s\to 2s\) and \(3d\to 2s\) one-photon decay. In the \(2^{2}P\) state, DST's Clifford--Dirac spin--orbit coupling splits the orbital angular momentum (\(\ell=1\)) coupled to the valence dual-spinor ray (\(s=\tfrac12\)) into the \(2^{2}P_{3/2}\) and \(2^{2}P_{1/2}\) doublet. Because the \(2p\) orbital sits almost entirely outside the \(1s^{2}\) core (\(\delta_{2p}\approx 0.04\)), the hydrogenic \(Z_{\mathrm{eff}}=1\) Dirac interval \(\frac{1}{16}\alpha^{2}\mathrm{Ry}_{\mathrm{Li}}\approx 0.3652\,\mathrm{cm}^{-1}\) already sets the exact scale of the measured \(2^{2}P_{3/2}\text{--}2^{2}P_{1/2}\) splitting, \(0.3350\,\mathrm{cm}^{-1}\) (\(41.53\,\mu\mathrm{eV}\), \(10.04\,\mathrm{GHz}\), corresponding to \(Z_{\mathrm{eff}}^{\mathrm{so}}\approx 0.979\))~\cite{nist-li}. The slight reduction below \(0.3652\,\mathrm{cm}^{-1}\) arises from two-electron Breit spin--other-orbit screening between the \(2p\) electron and the \(1s^{2}\) core, which lies outside the single-particle Dirac channel.
+
+Minimal electromagnetic coupling on DST's flat chart also fixes the spontaneous radiative decay rate \(A_{2p\to 2s}\), lifetime \(\tau(2^{2}P)=1/A_{2p\to 2s}\), and natural linewidth \(\Gamma/(2\pi)=A_{2p\to 2s}/(2\pi)\) of neutral lithium's \(2^{2}P\to 2^{2}S\) crimson resonance transition directly from the radial dipole integral:
+\begin{equation}
+\label{eq:Li-lifetime}
+A_{2p\to 2s}=\frac{4\alpha^{3}}{9}\bigl(\Delta E_{2p-2s}\bigr)^{3}\bigl|\langle R_{2s}^{\perp}|r|R_{2p}\rangle\bigr|^{2}\frac{E_h}{\hbar}
+=\frac{2\alpha^{3}}{3}\bigl(\Delta E_{2p-2s}\bigr)^{2}f_{2s\to 2p}\,\frac{E_h}{\hbar}.
+\end{equation}
+Evaluating~\eqref{eq:Li-lifetime} on the unified frozen-core orbitals \(R_{2s}^{\perp}(\tfrac{16}{25})\) and \(R_{2p}(\tfrac{21}{40})\), whose squared radial dipole integral is \(|\langle R_{2s}^{\perp}|r|R_{2p}\rangle|^{2}=17.820\,a_0^{2}\) with \(\Delta E_{2p-2s}=0.06752\,\mathrm{Ha}\), yields \(A_{2p\to 2s}^{\mathrm{DST}}=3.917\times 10^{7}\,\mathrm{s}^{-1}\), predicting a radiative lifetime \(\tau(2^{2}P)=25.53\,\mathrm{ns}\) (within \(5.8\%\) of the precision photoassociative measurement \(\tau=27.102(7)\,\mathrm{ns}\)~\cite{mcalexander1996}) and a natural linewidth \(\Gamma/(2\pi)=6.23\,\mathrm{MHz}\) (observed: \(5.872\,\mathrm{MHz}\)). Substituting the correlated oscillator strength \(f_{2s\to 2p}=0.7470\) and measured transition energy \(\Delta E_{2p-2s}=0.067907\,\mathrm{Ha}\) into~\eqref{eq:Li-lifetime} refines the decay rate to \(A_{2p\to 2s}=3.689\times 10^{7}\,\mathrm{s}^{-1}\), giving \(\tau(2^{2}P)=27.11\,\mathrm{ns}\) and \(\Gamma/(2\pi)=5.871\,\mathrm{MHz}\).
+
+\subsection{Ground-state Fermi-contact hyperfine splitting and core spin polarization}
+\label{sec:hyperfine}
+
+In the \(1s^{2}2s\;^{2}S_{1/2}\) ground state of neutral lithium, the magnetic dipole interaction between the unpaired electron spin (\(g_e=2\)) and a nucleus of spin \(I\) and magnetic dipole moment \(\mu_I\) acts through the Fermi-contact spin density \(\rho_s(0)=\rho_{\uparrow}(0)-\rho_{\downarrow}(0)\) at the nuclear origin, separating the \(F=I+\tfrac12\) and \(F=I-\tfrac12\) hyperfine levels by
+\begin{equation}
+\label{eq:hfs-formula}
+\Delta\nu_{\mathrm{hfs}}(I)
+=\left(I+\frac{1}{2}\right)\frac{2\mu_0}{3h}\,g_e\mu_B\frac{\mu_I}{I}\,\frac{\rho_s(0)}{a_0^{3}},
+\end{equation}
+where the measured nuclear magnetic moments of the two stable lithium isotopes are \(\mu_{^{7}\mathrm{Li}}=+3.256427\,\mu_N\) (\(I=\tfrac32\)) and \(\mu_{^{6}\mathrm{Li}}=+0.822047\,\mu_N\) (\(I=1\))~\cite{beckmann1974}. Evaluating \(\rho_s(0)\) from neutral lithium's Slater determinants exposes the essential role of exchange-driven core spin polarization:
+\begin{enumerate}
+  \item \textbf{Spin-restricted determinant (\(1s(\tfrac{43}{16})^{2}\,2s_{\perp}(\tfrac{16}{25})\)):} When both \(1s\) core electrons are forced to share the identical spatial exponent \(a=\tfrac{43}{16}\), their contact densities cancel identically and only the orthogonalized valence cusp contributes: \(\rho_s^{\mathrm{RHF}}(0)=|\phi_{2s}^{\perp}(0)|^{2}=0.1690\,a_0^{-3}\). Equation~\eqref{eq:hfs-formula} then yields \(\Delta\nu_{\mathrm{RHF}}(^{7}\mathrm{Li})=586.6\,\mathrm{MHz}\) and \(\Delta\nu_{\mathrm{RHF}}(^{6}\mathrm{Li})=166.6\,\mathrm{MHz}\), systematically below the atomic-beam measurements \(803.504\,\mathrm{MHz}\) and \(228.205\,\mathrm{MHz}\)~\cite{beckmann1974}.
+  \item \textbf{Spin-polarized unrestricted determinant (\(1s\uparrow(a_{\uparrow})\,1s\downarrow(a_{\downarrow})\,2s_{\perp}\uparrow(b)\)):} In the exact three-electron energy functional, attractive core--valence exchange \(-K(1s\uparrow,2s\uparrow)\) acts exclusively between the valence electron and the parallel-spin core electron \(1s\uparrow\), whereas \(1s\downarrow\) experiences only direct Coulomb repulsion with \(2s\uparrow\). Allowing \(a_{\uparrow}\neq a_{\downarrow}\) with \(\langle 1s\uparrow|2s_{\perp}\uparrow\rangle=0\) at the rational witness \((a_{\uparrow},a_{\downarrow},b)=(\tfrac{2693}{1000},\tfrac{67}{25},\tfrac{16}{25})\) strictly lowers the total energy below the spin-restricted determinant (\(E_{\mathrm{UHF}}=-7.417946\,\mathrm{Ha}<-7.417913\,\mathrm{Ha}\)) and contracts the parallel-spin core orbital (\(a_{\uparrow}>a_{\downarrow}\)). That core contraction generates a strictly positive core contact spin density \(\rho_{1s\uparrow}(0)-\rho_{1s\downarrow}(0)=(a_{\uparrow}^{3}-a_{\downarrow}^{3})/\pi=+0.0896\,a_0^{-3}\), raising the total nuclear spin density to \(\rho_s^{\mathrm{UHF}}(0)=0.2584\,a_0^{-3}\) (compared with the exact correlated value \(0.2312\,a_0^{-3}\)) and increasing the hyperfine splittings to
+  \begin{equation}
+  \label{eq:hfs-uhf}
+  \Delta\nu_{\mathrm{UHF}}(^{7}\mathrm{Li})=896.8\,\mathrm{MHz},
+  \qquad
+  \Delta\nu_{\mathrm{UHF}}(^{6}\mathrm{Li})=254.7\,\mathrm{MHz}.
+  \end{equation}
+  The spin-restricted and spin-polarized single determinants therefore bracket the measured ground-state hyperfine splittings of both \(^{7}\mathrm{Li}\) (\(586.6<803.504<896.8\,\mathrm{MHz}\)) and \(^{6}\mathrm{Li}\) (\(166.6<228.205<254.7\,\mathrm{MHz}\)) from below and above, proving that positive core spin polarization accounts for roughly one-third of lithium's observed Fermi-contact interaction.
+  \item \textbf{Parameter-free hyperfine isotope ratio:} Because the electronic contact density \(\rho_s(0)\) cancels identically between \(^{7}\mathrm{Li}\) and \(^{6}\mathrm{Li}\) in~\eqref{eq:hfs-formula}, DST fixes the exact point-nucleus hyperfine ratio without electronic parameters:
+  \begin{equation}
+  \label{eq:hfs-ratio}
+  \frac{\Delta\nu_{\mathrm{hfs}}(^{7}\mathrm{Li})}{\Delta\nu_{\mathrm{hfs}}(^{6}\mathrm{Li})}
+  =\frac{\bigl(\tfrac32+\tfrac12\bigr)\,\mu_{^{7}\mathrm{Li}}/\tfrac32}{\bigl(1+\tfrac12\bigr)\,\mu_{^{6}\mathrm{Li}}/1}
+  =\frac{8\,\mu_{^{7}\mathrm{Li}}}{9\,\mu_{^{6}\mathrm{Li}}}
+  =3.5212,
+  \end{equation}
+  matching the observed ratio \(803.5041/228.2053=3.5210\) to \(0.005\%\) (the \(5\times 10^{-5}\) residual being the finite-nuclear-magnetization Bohr--Weisskopf anomaly).
+\end{enumerate}
+
+% ============================================================================
+\section{Electromagnetic responses: paramagnetism, core diamagnetism, valence polarizability, and dispersion}
+\label{sec:response}
+% ============================================================================
+
+\subsection{Valence paramagnetism versus closed-core Langevin diamagnetism}
+\label{sec:magnetism}
+
+Lithium exhibits a striking magnetic dichotomy across its first ionization boundary:
+\begin{itemize}
+  \item \textbf{Neutral \(\mathrm{Li}\) (\(1s^{2}2s\;^{2}S_{1/2}\)):} Because the unpaired \(2s\) dual-spinor ray carries \(S=\tfrac12\) and Dirac \(g=2\), isolated atomic lithium is strongly paramagnetic with effective magnetic moment \(\mu_{\mathrm{eff}}=g\sqrt{S(S+1)}\,\mu_B=\sqrt{3}\,\mu_B\) and Curie molar susceptibility \(\chi_m^{\mathrm{Curie}}=N_A\mu_0\mu_B^{2}/(k_B T)\), overwhelming the underlying orbital diamagnetism at all laboratory temperatures.
+  \item \textbf{Closed-shell cation \(\mathrm{Li}^{+}\) (\(1s^{2}\;^{1}S_{0}\)):} Stripping the \(2s\) electron leaves a filled monopole singlet with \(L=0\) and \(S=0\), so linear paramagnetism vanishes identically. Minimal coupling on DST's flat chart yields the exact Langevin diamagnetic susceptibility~\cite{dst-helium} \(\chi_m(\mathrm{Li}^{+})=-\frac{N_A\mu_0 e^{2}}{6m_e}\langle r_1^{2}+r_2^{2}\rangle_{\mathrm{Li}^{+}}\). Evaluating this on the six-term correlated Hylleraas \(\mathrm{Li}^{+}\) ground state (\(\langle r_1^{2}+r_2^{2}\rangle=0.8927\,a_0^{2}\)) gives
+  \begin{equation}
+  \label{eq:Li-diamag}
+  \chi_m(\mathrm{Li}^{+})=-8.885\times 10^{-12}\,\mathrm{m^{3}\,mol^{-1}}
+  \quad\bigl(-7.07\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\bigr),
+  \end{equation}
+  matching the standard ionic diamagnetic susceptibility of \(\mathrm{Li}^{+}\) (\(-0.6\text{ to }-0.7\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)) and reflecting the \(2.67\)-fold contraction of \(\langle r_1^{2}+r_2^{2}\rangle\) relative to neutral helium (\(-1.886\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)).
+\end{itemize}
+
+\subsection{Static electric dipole polarizability: tight \texorpdfstring{\(\mathrm{Li}^{+}\)}{Li+} core versus diffuse \texorpdfstring{\(2s\)}{2s} valence shell}
+\label{sec:polarizability}
+
+In a uniform static electric field \(\mathcal{E}\) along the \(z\)-axis, the quadratic Stark shift \(\Delta E^{(2)}=-\tfrac12\alpha_d\mathcal{E}^{2}\) reveals the core--valence hierarchy of lithium across nearly three orders of magnitude:
+\begin{enumerate}
+  \item \textbf{Tight \(\mathrm{Li}^{+}\) core polarizability:} Applying the exact two-parameter variational dipole distortion \(f(\mathbf{r}_1,\mathbf{r}_2)=c_1(z_1+z_2)+c_2(r_1 z_1+r_2 z_2)\) of~\cite{dst-helium} to the closed \(1s^{2}\) core of \(\mathrm{Li}^{+}\) yields the exact rational value \(\alpha_d(\zeta)=9/\zeta^{4}=\frac{589{,}824}{3{,}418{,}801}\approx 0.1725\,a_0^{3}\) on the one-term screened monopole (\(\zeta_*=\tfrac{43}{16}\)), \(0.1879\,a_0^{3}\) on the three-term Hylleraas state at \((c_1,c_2)=(\tfrac{1}{10},\tfrac{1}{50})\), and
+  \begin{equation}
+  \label{eq:pol-Liplus}
+  \alpha_d(\mathrm{Li}^{+})=0.1940\,a_0^{3}
+  \qquad\bigl(\text{exact benchmark: }0.1925\,a_0^{3}\bigr)
+  \end{equation}
+  on the six-term Hylleraas state—more than seven times stiffer than neutral helium (\(1.3832\,a_0^{3}\)), scaling roughly as \((27/43)^{4}\approx 0.155\).
+  \item \textbf{Giant neutral \(\mathrm{Li}\) valence polarizability:} For neutral lithium, the static polarizability obeys the exact sum-over-states identity \(\alpha_d=\sum_{k} f_{0k}/(E_k-E_0)^{2}\), where \(f_{2s\to 2p}=\frac{2}{3}\Delta E_{2p-2s}|\langle R_{2s}|r|R_{2p}\rangle|^{2}\) is the total \(2s\to 2p\) dipole oscillator strength. Because the \(2p\) level lies just \(\Delta E_{2p-2s}=0.06791\,\mathrm{Ha}\) (\(1.848\,\mathrm{eV}\)) above \(2s\) while carrying three-quarters of the Thomas--Reiche--Kuhn oscillator-strength sum rule, the single \(2s\to 2p\) resonance completely dominates \(\alpha_d(\mathrm{Li})\). On the unified frozen-core orbitals \(R_{2s}^{\perp}(\tfrac{16}{25})\) and \(R_{2p}(\tfrac{21}{40})\), the squared radial dipole integral evaluates analytically to \(|\langle R_{2s}^{\perp}|r|R_{2p}\rangle|^{2}=17.820\,a_0^{2}\) (\(|\langle R_{2s}^{\perp}|r|R_{2p}\rangle|=4.221\,a_0\), \(|\langle 2s|z|2p_z\rangle|=2.437\,a_0\)), giving \(f_{2s\to 2p}^{\mathrm{DST}}=0.802\) (exact: \(0.7470\)) and the two-level resonance polarizability
+  \begin{equation}
+  \label{eq:pol-Li}
+  \alpha_d^{(2s\to 2p)}(\mathrm{Li})
+  =\frac{f_{2s\to 2p}}{\bigl(\Delta E_{2p-2s}\bigr)^{2}}
+  \approx 175.9\,a_0^{3}\;\bigl(\text{DST 1-det}\bigr),
+  \qquad
+  162.0\,a_0^{3}\;\bigl(\text{exact }f_{2s\to 2p},\,\Delta E_{2p-2s}\bigr),
+  \end{equation}
+  directly accounting for \(98.7\%\) of the measured static dipole polarizability of neutral lithium, \(\alpha_d(\mathrm{Li})=164.11\,a_0^{3}\)~\cite{puchalski2011} (with the remaining \(\sim 2.1\,a_0^{3}\) supplied by higher \(np\) transitions and the \(0.1925\,a_0^{3}\) core). Dual-spinor shell closure therefore boosts the atomic polarizability by factors of \(\alpha_d(\mathrm{Li})/\alpha_d(\mathrm{He})\approx 119\) and \(\alpha_d(\mathrm{Li})/\alpha_d(\mathrm{Li}^{+})\approx 850\).
+  \item \textbf{Long-range \(\mathrm{Li}\text{--}\mathrm{Li}\) London dispersion:} Substituting the dominant \(2s\to 2p\) resonance interval \(\Delta E_{2p-2s}\) and the static polarizability \(\alpha_d(\mathrm{Li})\) into London's dispersion formula~\cite{london1930} gives
+  \begin{equation}
+  \label{eq:C6-Li}
+  C_6(\mathrm{Li}\text{--}\mathrm{Li})
+  \approx\frac{3}{4}\,\Delta E_{2p-2s}\,\alpha_d^{2}
+  \approx 1372\,E_h a_0^{6}\;\bigl(1568\,E_h a_0^{6}\text{ from 1-det}\bigr),
+  \end{equation}
+  within \(1.5\%\) of the exact ab initio dispersion coefficient \(1393.4\,E_h a_0^{6}\)~\cite{yan1996} and nearly a thousand times stronger than helium's \(1.461\,E_h a_0^{6}\).
+\end{enumerate}
+
+% ============================================================================
+\section{Chemical bonding: \texorpdfstring{\(\mathrm{Li}_{2}\)}{Li2} singlet dimer, BCC metal, and \texorpdfstring{\(^{7}\mathrm{Li}/^{6}\mathrm{Li}\)}{7Li/6Li} quantum statistics}
+\label{sec:bonding}
+% ============================================================================
+
+\subsection{Covalent \texorpdfstring{\(2s\)}{2s} singlet bonding in \texorpdfstring{\(\mathrm{Li}_{2}\)}{Li2}, \texorpdfstring{\(\mathrm{LiH}\)}{LiH} ionic crossover, and chemical monovalence}
+\label{sec:Li2}
+
+Why do two neutral lithium atoms form a stable covalent molecule \(\mathrm{Li}_{2}\) (\(\mathrm{X}\,{}^{1}\Sigma_{g}^{+}\)), whereas two closed-shell helium atoms suffer strict Pauli repulsion~\cite{dst-helium}? The answer lies in the exponential separation of core and valence radial scales. At the observed equilibrium internuclear distance of \(\mathrm{Li}_{2}\), \(R_e=2.6729\,\text{\AA}=5.0510\,a_0\)~\cite{huber1979}, the unified core exponent \(a=\tfrac{43}{16}=2.6875\) gives the scaled core separation \(x_{\mathrm{core}}=a R_e=13.575\), so the two-center \(1s\) core overlap \(S_{1s}(x)=(1+x+x^{2}/3)\mathrm{e}^{-x}\) collapses to
+\begin{equation}
+\label{eq:Li2-core-overlap}
+S_{1s}(a R_e)\approx 9.67\times 10^{-5}\ll 1.
+\end{equation}
+By contrast, the two-center overlap of the diffuse \(2s\) valence orbitals (\(b=\tfrac{16}{25}\), \(x_{\mathrm{val}}=b R_e=3.233\)) evaluates via the exact nodeless \(2s\) overlap integral
+\begin{equation}
+\label{eq:Li2-val-overlap}
+S_{2s}(x)=\left(1+x+\frac{4}{9}x^{2}+\frac{1}{9}x^{3}+\frac{1}{45}x^{4}\right)\mathrm{e}^{-x},
+\qquad
+S_{2s}(b R_e)\approx 0.594,
+\end{equation}
+exceeding the \(1s\) core overlap~\eqref{eq:Li2-core-overlap} by more than a factor of \(6{,}100\) and sitting directly in the covalent overlap regime of \(\mathrm{H}_{2}\) (\(S_{1s}=0.687\) at \(R_e=1.401\,a_0\)). Consequently, the closed-shell Pauli antibonding repulsion \(4S(S H_{AA}-H_{AB})/(1-S^{2})\) that keeps \(\mathrm{He}_{2}\) unbound is exponentially suppressed for the tight \(1s^{2}\) cores of \(\mathrm{Li}_{2}\) at \(R_e=5.05\,a_0\), while the two \(2s\) valence orbitals overlap strongly across the internuclear midplane and pair into DST's antisymmetric \(\mathrm{SU}(2)\) dual-spinor singlet \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\) on the symmetric bonding orbital \(\sigma_g(2s)\), satisfying the same Hellmann--Feynman equilibrium balance as \(\mathrm{H}_{2}\)~\cite{dst-hydrogen} while the valence triplet (\({}^{3}\Sigma_{u}^{+}\)) remains largely repulsive (retaining only a shallow van der Waals well from~\eqref{eq:C6-Li}).
+
+Because the \(2s\) radial amplitude is roughly four times broader than hydrogen's \(1s\) orbital and carries an inner radial node maintained by core--valence Pauli orthogonality, the \(\mathrm{Li}_{2}\) covalent bond is correspondingly longer and softer than \(\mathrm{H}_{2}\): \(R_e=2.6729\,\text{\AA}=5.0510\,a_0\) (versus \(0.74144\,\text{\AA}\) in \(\mathrm{H}_{2}\)), electronic well depth \(D_e=1.0559\,\mathrm{eV}\) (\(8516.6\,\mathrm{cm}^{-1}\)), harmonic vibrational constant \(\omega_e=351.43\,\mathrm{cm}^{-1}\) (\(\omega_e x_e=2.595\,\mathrm{cm}^{-1}\), zero-point energy \(E_{\mathrm{ZPE}}=\tfrac12\omega_e-\tfrac14\omega_e x_e=175.07\,\mathrm{cm}^{-1}=0.0217\,\mathrm{eV}\), yielding \(D_0=D_e-E_{\mathrm{ZPE}}=1.034\,\mathrm{eV}\))~\cite{huber1979}. From \(R_e=2.6729\,\text{\AA}\) and the atomic reduced mass \(m_{^{7}\mathrm{Li}}/2\), the rigid-rotor equilibrium constant derives directly as
+\begin{equation}
+\label{eq:Be-Li2}
+B_e(^{7}\mathrm{Li}_{2})=\frac{\hbar}{4\pi c\,(m_{^{7}\mathrm{Li}}/2)\,R_e^{2}}=0.67262\,\mathrm{cm}^{-1},
+\qquad
+B_e(^{6}\mathrm{Li}_{2})=0.78454\,\mathrm{cm}^{-1},
+\end{equation}
+matching Huber and Herzberg's \(B_e(^{7}\mathrm{Li}_{2})=0.67264\,\mathrm{cm}^{-1}\)~\cite{huber1979} to four significant figures.
+
+In heteronuclear hydrides and halides such as \(\mathrm{LiH}\) and \(\mathrm{LiF}\), the combination of low \(I_1(\mathrm{Li})=5.3917\,\mathrm{eV}\) and insurmountable \(I_2(\mathrm{Li})=75.640\,\mathrm{eV}\) transfers the single \(2s\) valence electron while leaving the inert \(1s^{2}\) helium-like \(\mathrm{Li}^{+}\) core intact, enforcing lithium's strict chemical monovalence (\(\mathrm{Li}^{+}\)). Specifically, for lithium hydride (\(\mathrm{LiH}\)), equating the asymptotic electron-transfer energy cost \(I_1(\mathrm{Li})-\mathrm{EA}(\mathrm{H})=5.3917-0.7542=4.6375\,\mathrm{eV}\) to the point-charge Coulomb attraction \(k e^{2}/R\) locates the ionic--covalent crossing radius at
+\begin{equation}
+\label{eq:LiH-cross}
+R_{\mathrm{cross}}(\mathrm{LiH})=\frac{k e^{2}}{I_1(\mathrm{Li})-\mathrm{EA}(\mathrm{H})}=5.868\,a_0=3.105\,\text{\AA}\gg R_e(\mathrm{LiH})=1.595\,\text{\AA}.
+\end{equation}
+Because the equilibrium bond length \(R_e(\mathrm{LiH})=1.595\,\text{\AA}\)~\cite{huber1979} sits well inside \(R_{\mathrm{cross}}\), the ground state of \(\mathrm{LiH}\) is strongly polar: comparing the measured permanent electric dipole moment \(\mu(^{7}\mathrm{LiH})=5.882\,\mathrm{D}\)~\cite{wharton1960} with the pure point-charge dipole \(e R_e=7.661\,\mathrm{D}\) yields \(76.8\%\) ionic \(\mathrm{Li}^{+}\mathrm{H}^{-}\) character.
+
+\subsection{Metallic BCC lithium: first-principles core-exclusion cohesion, Fermi sea, and thermal hierarchy}
+\label{sec:metal}
+
+Whereas \(\mathrm{H}_{2}\) remains a molecular insulator at ambient pressure (because \(D_0(\mathrm{H}_{2})=4.478\,\mathrm{eV}\) is strong and \(I_1(\mathrm{H})=13.60\,\mathrm{eV}\) is deep) and helium remains a cryogenic liquid down to \(T\to 0\,\mathrm{K}\), bulk lithium condenses into the lightest elemental solid metal: a body-centered cubic (BCC) crystal with room-temperature lattice constant \(a=3.510\,\text{\AA}\) (nearest-neighbor distance \(d_{\mathrm{nn}}=\frac{\sqrt{3}}{2}a=3.040\,\text{\AA}\), two atoms per cubic cell).
+
+The equilibrium spacing, cohesive binding, and compressibility of BCC metallic lithium follow directly from the atomic \(\mathrm{Li}^{+}\) core size through the Wigner--Seitz / Ashcroft empty-core energy per valence electron (in Hartree atomic units)~\cite{ashcroft1966,wigner1938}:
+\begin{equation}
+\label{eq:metal-energy}
+E_{\mathrm{metal}}(r_s)
+=\frac{3}{10}\!\left(\frac{9\pi}{4}\right)^{2/3}\frac{1}{r_s^{2}}
+-\left[\frac{3}{4\pi}\!\left(\frac{9\pi}{4}\right)^{1/3}+\frac{\alpha_M^{\mathrm{BCC}}}{2}\right]\frac{1}{r_s}
++\frac{3r_c^{2}}{2r_s^{3}}
+-\frac{0.44}{r_s+7.8},
+\end{equation}
+where \(r_s\) is the Wigner--Seitz sphere radius in Bohr, \(\alpha_M^{\mathrm{BCC}}=1.79186\) is the BCC Madelung constant, the first term is the degenerate Fermi kinetic energy, the second term combines uniform-gas exchange with the BCC Madelung attraction, the fourth term is Wigner's electron-gas correlation energy~\cite{wigner1938}, and the third term \(\frac{3r_c^{2}}{2r_s^{3}}\) is the Pauli orthogonalization / empty-core exclusion cost of keeping the conduction band orthogonal to the closed \(1s^{2}\) core of radius \(r_c\). Setting the empty-core radius \emph{with zero free parameters} equal to the six-term Hylleraas \(\mathrm{Li}^{+}\) core rms diameter derived in Section~\ref{sec:LiII},
+\begin{equation}
+\label{eq:metal-rc}
+r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}=1.3362\,a_0
+\qquad\Longrightarrow\qquad
+\frac{3r_c^{2}}{2r_s^{3}}=\frac{3\langle r_1^{2}+r_2^{2}\rangle_{\mathrm{Li}^{+}}}{r_s^{3}},
+\end{equation}
+makes \(E_{\mathrm{metal}}'(3.31)<0<E_{\mathrm{metal}}'(3.33)\) with strictly positive curvature \(E_{\mathrm{metal}}''(r_s)>0\) throughout \([3.31,3.33]\), establishing a unique strictly convex metallic equilibrium \(r_s^{*}\in(3.31,3.33)\,a_0\) (\(r_s^{*}=3.322\,a_0\), within \(1.7\%\) of the room-temperature observed value \(3.266\,a_0\)). From \(r_s^{*}\) alone follow the BCC lattice constant \(a_{\mathrm{BCC}}^{*}=(8\pi/3)^{1/3}r_s^{*}\), the cohesive energy relative to a free neutral lithium atom \(E_{\mathrm{coh}}^{*}=(-I_1)-E_{\mathrm{metal}}(r_s^{*})\), and the zero-temperature bulk modulus \(B_0^{*}=\frac{1}{12\pi r_s^{*}}E_{\mathrm{metal}}''(r_s^{*})\,(E_h/a_0^{3})\):
+\begin{equation}
+\label{eq:metal-derived}
+a_{\mathrm{BCC}}^{*}=3.570\,\text{\AA}\;(\text{obs.\ }3.510\,\text{\AA}),
+\quad
+E_{\mathrm{coh}}^{*}=2.06\,\mathrm{eV}\;(\text{obs.\ }1.63\,\mathrm{eV}),
+\quad
+B_0^{*}=13.9\,\mathrm{GPa}\;(\text{obs.\ }13.0\,\mathrm{GPa},\;0\,\mathrm{K}).
+\end{equation}
+Thus the large metallic radius, low bulk modulus (softness), and positive solid cohesion of BCC lithium emerge directly from balancing the Fermi pressure and \(1s^{2}\) core-exclusion volume against the BCC Madelung attraction.
+
+At the room-temperature BCC lattice constant \(a=3.510\,\text{\AA}\) (where each lithium atom contributes one delocalized \(2s\) valence electron while its \(1s^{2}\) core remains tightly localized at \(\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}\approx 0.354\,\text{\AA}\ll d_{\mathrm{nn}}/2\)), the conduction electron number density, mass density, and Wigner--Seitz radius evaluate directly from the BCC cell volume \(a^{3}\):
+\begin{equation}
+\label{eq:metal-dens}
+n_e=\frac{2}{a^{3}}=4.625\times 10^{28}\,\mathrm{m}^{-3},
+\quad
+\rho=n_e m_{\mathrm{Li}}=533.1\,\mathrm{kg\,m}^{-3},
+\quad
+r_s=\left(\frac{3}{4\pi n_e}\right)^{1/3}=172.8\,\mathrm{pm}=3.266\,a_0.
+\end{equation}
+In the flat-chart free-electron Fermi sea of these \(2s\) conduction electrons, the Fermi wavevector \(k_F=(3\pi^{2}n_e)^{1/3}\), Fermi energy \(E_F=\hbar^{2}k_F^{2}/(2m_e)\), Fermi degeneracy temperature \(T_F=E_F/k_B\), and Dirac \(g=2\) Pauli spin paramagnetic susceptibility \(\chi_P=\mu_0\mu_B^{2}\frac{3n_e}{2E_F}\) evaluate to
+\begin{equation}
+\label{eq:metal-fermi}
+k_F=1.111\,\text{\AA}^{-1},
+\qquad
+E_F=4.698\,\mathrm{eV},
+\qquad
+T_F=5.45\times 10^{4}\,\mathrm{K},
+\qquad
+\chi_P=9.96\times 10^{-6}\;\text{(SI)}.
+\end{equation}
+Because \(T_F\gg 300\,\mathrm{K}\), the conduction electrons form a deeply degenerate quantum Fermi sea at room temperature, suppressing the classical Curie \(1/T\) susceptibility down to a nearly temperature-independent Pauli paramagnetism (enhanced experimentally to \(\sim 2.5\times 10^{-5}\) by electron--electron exchange correlations). Inside DST's signed electromagnetic channel~\cite{dst-shell}, every inter-ion separation in the BCC lattice lies deep inside the outer positive-time well (\(d_{\mathrm{nn}}\gg r_{E,0}^{\mathrm{null}}(\ell_Q)\)), where the Earnshaw-breaking ionic-cage stiffness \(S(r)=\frac{1}{r^{2}}\frac{d\kappa}{dr}>0\) holds cleanly and the delocalized valence electron sea provides the restoring cohesive background around the closed-shell \(\mathrm{Li}^{+}\) ion lattice.
+
+Combining molecular spectroscopy, solid-state cohesion, thermal phase transitions (\(T_{\mathrm{melt}}=453.65\,\mathrm{K}\), \(T_{\mathrm{boil}}=1603\,\mathrm{K}\)), and atomic ionization energies organizes every characteristic energy scale of lithium into one strict ten-level hierarchy spanning nearly six orders of magnitude:
+\begin{equation}
+\label{eq:energy-hierarchy}
+\begin{aligned}
+2B_0(^{7}\mathrm{Li}_{2})\,(0.166\,\mathrm{meV})
+&<k_B T_{\mathrm{melt}}\,(39.09\,\mathrm{meV})
+<\omega_e-2\omega_e x_e\,(42.93\,\mathrm{meV})
+<k_B T_{\mathrm{boil}}\,(138.1\,\mathrm{meV}) \\
+&<D_0(\mathrm{Li}_{2})\,(1.034\,\mathrm{eV})
+<E_{\mathrm{coh}}\,(1.63\,\mathrm{eV})
+<E_F\,(4.70\,\mathrm{eV}) \\
+&<I_1\,(5.392\,\mathrm{eV})
+\ll I_2\,(75.64\,\mathrm{eV})
+<I_3\,(122.45\,\mathrm{eV}).
+\end{aligned}
+\end{equation}
+This ordering shows directly why metallic lithium melts at modest temperature (\(k_B T_{\mathrm{melt}}\ll E_{\mathrm{coh}}\)) while retaining strong metallic cohesion in the liquid up to \(1603\,\mathrm{K}\), why \(\mathrm{Li}_{2}\) vapor carries fully excited rotations (\(2B_0\ll k_B T_{\mathrm{boil}}\)) and active vibrations (\(k_B T_{\mathrm{boil}}>\omega_e-2\omega_e x_e\)), and why neither thermal nor chemical energies ever disturb the closed \(1s^{2}\) core (\(I_2=75.64\,\mathrm{eV}\)).
+
+\subsection{Composite quantum statistics: bosonic \texorpdfstring{\(^{7}\mathrm{Li}\)}{7Li} versus fermionic \texorpdfstring{\(^{6}\mathrm{Li}\)}{6Li}}
+\label{sec:isotopes}
+
+A subtle and fundamental contrast distinguishes neutral lithium from neutral helium in composite quantum statistics. Because neutral helium carries an \emph{even} number (\(2\)) of electrons, its atomic exchange parity equals its nuclear exchange parity (\(^{4}\mathrm{He}\) boson, \(^{3}\mathrm{He}\) fermion)~\cite{dst-helium}. Neutral lithium, however, carries an \emph{odd} number (\(3\)) of spin-\(\tfrac12\) electrons, so exchanging two entire neutral atoms multiplies the state by \((-1)^{A+3}=(-1)^{A+1}\), \emph{inverting} the nuclear exchange parity:
+\begin{itemize}
+  \item \textbf{\(^{7}\mathrm{Li}\) (composite boson; \(92.5\%\) natural abundance):} The \(^{7}\mathrm{Li}\) nucleus contains \(3\) protons and \(4\) neutrons (\(A=7\), nuclear spin \(I=\tfrac32\), odd nucleon count—a fermionic nucleus). Adding \(3\) electrons yields \(10\) constituent spin-\(\tfrac12\) fermions with composite exchange sign \((-1)^{10}=+1\). Neutral \(^{7}\mathrm{Li}\) atoms are therefore \emph{composite bosons} capable of Bose--Einstein condensation in ultracold atomic traps (with attractive triplet \(s\)-wave scattering length).
+  \item \textbf{\(^{6}\mathrm{Li}\) (composite fermion; \(7.5\%\) natural abundance):} The \(^{6}\mathrm{Li}\) nucleus contains \(3\) protons and \(3\) neutrons (\(A=6\), nuclear spin \(I=1\), even nucleon count—a bosonic nucleus). Adding \(3\) electrons yields \(9\) constituent spin-\(\tfrac12\) fermions with composite exchange sign \((-1)^{9}=-1\). Neutral \(^{6}\mathrm{Li}\) atoms are therefore \emph{composite fermions}, obeying Fermi--Dirac statistics and serving as the canonical experimental platform for degenerate atomic Fermi gases and molecular \(\mathrm{Li}_{2}\) Bose--Einstein condensation across the BCS--BEC crossover.
+\end{itemize}
+For equal atom number \(N\) confined in a three-dimensional harmonic trap of geometric mean angular frequency \(\bar{\omega}=(\omega_x\omega_y\omega_z)^{1/3}\), the noninteracting Fermi degeneracy temperature of spin-polarized \(^{6}\mathrm{Li}\) is \(k_B T_F(^{6}\mathrm{Li})=(6N)^{1/3}\hbar\bar{\omega}\), whereas the Bose--Einstein condensation temperature of \(^{7}\mathrm{Li}\) is \(k_B T_c(^{7}\mathrm{Li})=(N/\zeta(3))^{1/3}\hbar\bar{\omega}\), fixing the universal trap-independent degeneracy ratio
+\begin{equation}
+\label{eq:ultracold-ratio}
+\frac{T_F(^{6}\mathrm{Li})}{T_c(^{7}\mathrm{Li})}=\bigl(6\,\zeta(3)\bigr)^{1/3}\approx 1.9321.
+\end{equation}
+Because both stable nuclei carry nonzero spin (\(I=\tfrac32\) and \(I=1\)), both isotopes exhibit the ground-state \(2^{2}S_{1/2}\) hyperfine splittings derived in Section~\ref{sec:hyperfine}, and homonuclear dimers \(^{7}\mathrm{Li}_{2}\) and \(^{6}\mathrm{Li}_{2}\) exhibit alternating ortho--para rotational statistical weights governed by nuclear exchange parity.
+
+% ============================================================================
+\section{Scale hierarchy}
+\label{sec:scales}
+% ============================================================================
+
+With \(\ell_E=\ell_Q\), lithium spans twenty-seven orders of magnitude from the spacetime charge scale (\(10^{-37}\,\mathrm{m}\)) up to the metallic crystal lattice (\(10^{-10}\,\mathrm{m}\), Table~\ref{tab:hierarchy}). Every atomic, molecular, and solid-state distance sits cleanly inside the outer positive-time well \(r\gg r_{E,0}^{\mathrm{null}}(\ell_Q)\), while the radial hierarchy \(a_{\mathrm{Li}^{2+}}<\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}\ll r_s(\mathrm{BCC})<\sqrt{\langle r^{2}\rangle_{2s}}<R_e(\mathrm{Li}_{2})<a_{\mathrm{BCC}}\) displays directly the structural separation between the tight \(n=1\) monopole core and the diffuse \(n=2\) valence shell.
+
+\begin{table}[ht]
+\centering
+\caption{Length hierarchy for lithium in DST (\(\ell_E=\ell_Q\approx 1.381\times 10^{-21}\,\mathrm{fm}\)).}
+\label{tab:hierarchy}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrL{0.54\textwidth}@{}}
+\toprule
+Symbol & Length & Role in lithium \\
+\midrule
+\(r_{E,0}^{\mathrm{null}}(\ell_Q)\) & \(7.535\times 10^{-22}\,\mathrm{fm}\) & Outermost electromagnetic time-reversal barrier \\
+\(\ell_Q=\sqrt{\alpha}\,\ell_P\) & \(1.381\times 10^{-21}\,\mathrm{fm}\) & DST charge spacetime length (\(\lambda_Q\approx 2.61\times 10^{-26}\)) \\
+\(r_{\mathrm{nuc},0}^{\mathrm{null}}\) & \(0.5\text{--}1\,\mathrm{fm}\) & First barrier of the nuclear mass channel \\
+\(d_{\mathrm{lab}}\) (Rutherford) & \(29.5\,\mathrm{fm}\) & \(7.69\,\mathrm{MeV}\) \(\alpha\)--Au turning distance (outer EM well) \\
+\(a_{\mathrm{Li}^{2+}}\) & \(17.641\,\mathrm{pm}\) & Reduced-mass \(^{7}\mathrm{Li}^{2+}\) ground Bohr radius \\
+\(\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}\) & \(35.35\,\mathrm{pm}\) & Correlated 6-term rms radius of closed \(1s^{2}\) core \\
+\(r_s\) (BCC metal) & \(172.8\,\mathrm{pm}\) & Wigner--Seitz conduction electron sphere radius (\(3.266\,a_0\)) \\
+\(\sqrt{\langle r^{2}\rangle_{2s}}\) & \(229.0\,\mathrm{pm}\) & Single-determinant rms radius of \(2s\) valence orbital \\
+\(R_e(\mathrm{Li}_{2})\) & \(267.3\,\mathrm{pm}\) & Equilibrium covalent dimer bond length (\(5.051\,a_0\)) \\
+\(a_{\mathrm{BCC}}\) & \(351.0\,\mathrm{pm}\) & Room-temperature BCC metallic lithium lattice constant \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Conclusions and the ledger}
+\label{sec:conclusions}
+% ============================================================================
+
+Formulating lithium inside DST's signed electromagnetic channel at \(\ell_E=\ell_Q\), global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\), \(\mathrm{SU}(2)\) dual-spinor algebra, and Clifford--Dirac sector accounts quantitatively for the entire \(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\) charge sequence, optical and ionic spectra, radiative lifetime, hyperfine core polarization, electromagnetic responses, dimer and hydride bonding, BCC metallic cohesion, and composite quantum statistics from one unified framework:
+\begin{enumerate}
+  \item \textbf{Charge spacetime scale \(\ell_Q\) and kinetic groove exclusion:} The \(Z^{3}=27\) scaling of \(\mathrm{Li}\,\mathrm{III}\) Lamb-shift bounds excludes both \(\ell_C\approx 386.16\,\mathrm{fm}\) and \(r_{\mathrm{cl}}\approx 2.818\,\mathrm{fm}\) by factors of \(>6{,}880\) and \(>50\), reinforcing DST's parameter-free charge length \(\ell_Q=\sqrt{G k}\,e/c^{2}\approx 1.381\times 10^{-36}\,\mathrm{m}\). Although the classical (\(\hbar\to 0\)) three-electron equilateral triangle admits a unique restoring outer-well root \(R_{\mathrm{eq}}^{\mathrm{tri}}\approx 1.1071\,\ell_E\) for \(Z>1/\sqrt{3}\), the exact ratio \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(3)}|=2a_0/(3\ell_E)\gg 1\) excludes it as a quantum bound state of neutral lithium.
+  \item \textbf{Complete charge sequence \(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\):} Stationary quantum curvature derives \(^{7}\mathrm{Li}^{2+}\) (\(a_{\mathrm{Li}^{2+}}=17.641\,\mathrm{pm}\), nonrelativistic \(-122.4417\,\mathrm{eV}\), Dirac \(1s_{1/2}=-122.4563\,\mathrm{eV}\) vs.\ NIST \(-122.4544\,\mathrm{eV}\), \(2p_{3/2}\text{--}2p_{1/2}\) fine structure \(886.8\,\mathrm{GHz}\), Lyman-\(\alpha\) \(13.501\,\mathrm{nm}\), isotope shift \(1.594\,\mathrm{meV}\)) and the \(\mathrm{Li}^{+}\) ion, including both its correlated six-term Hylleraas \(1^{1}S_{0}\) ground state (\(E_{\mathrm{tot}}=-198.063\,\mathrm{eV}\), \(I_2=75.621\,\mathrm{eV}\) vs.\ NIST \(75.6401\,\mathrm{eV}\), isotope shift \(1.088\,\mathrm{meV}\)) and its excited para--ortho manifold (\(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<\mathrm{Li}^{2+}\), green optical triplet \(546.4\,\mathrm{nm}\) vs.\ \(548.47\,\mathrm{nm}\), extreme-UV resonance \(19.90\,\mathrm{nm}\) vs.\ \(19.928\,\mathrm{nm}\), and electric-dipole metastability of \(2^{3}S_{1}\) and \(2^{1}S_{0}\)). Because \(\bigwedge^{3}\mathbb{C}^{2}=\{0\}\), every \(1s^{3}\) Slater determinant vanishes identically, forcing the third electron of neutral lithium into \(2s\) and creating the fourteen-fold ionization drop to \(I_1=5.313\,\mathrm{eV}\) (unified \(a=\tfrac{43}{16}\) single determinant, converging to \(5.3914\,\mathrm{eV}\) vs.\ NIST \(5.39172\,\mathrm{eV}\)). Adding a fourth electron proves that uncorrelated \(1s^{2}2s^{2}\) is strictly unbound (\(+0.200\,\mathrm{eV}\)), whereas exact \(2\times 2\) configuration interaction \(\{1s^{2}2s^{2},1s^{2}2p^{2}\}\) binds \(\mathrm{Li}^{-}\) (\(^{1}S_{0}\)) with electron affinity \(\mathrm{EA}_{\mathrm{CI}}=0.537\,\mathrm{eV}\) (\(87\%\) of measured \(0.6180\,\mathrm{eV}\)).
+  \item \textbf{Alkali optical spectrum, lifetime, hyperfine structure, and electromagnetic dichotomy:} Exact Slater radial integrals on the unified \(1s(\tfrac{43}{16})^{2}\) core prove strict core-penetration ordering \(2^{2}S<2^{2}P<3^{2}S<3^{2}P<3^{2}D<\mathrm{Li}^{+}<0\) with quantum defects \(\delta_s\approx 0.40\gg\delta_p\approx 0.02\text{--}0.04\gg\delta_d\approx 0.001\), predict neutral lithium's crimson \(2p\to 2s\) line at \(674.8\,\mathrm{nm}\) (NIST: \(670.78\,\mathrm{nm}\)) together with its UV (\(328.4\,\mathrm{nm}\)), IR (\(832.5\,\mathrm{nm}\)), and orange (\(631.3\,\mathrm{nm}\)) lines, and derive the \(2^{2}P\) radiative lifetime \(\tau=25.53\,\mathrm{ns}\) (\(27.11\,\mathrm{ns}\) correlated vs.\ measured \(27.102\,\mathrm{ns}\)). In the \(2^{2}S_{1/2}\) ground state, neutral \(\mathrm{Li}\) is paramagnetic (\(g=2\), \(27.9925\,\mathrm{GHz\,T^{-1}}\)); exchange-driven core spin polarization strictly lowers the unrestricted determinant energy and brackets the measured Fermi-contact hyperfine splittings of \(^{7}\mathrm{Li}\) (\(803.504\,\mathrm{MHz}\)) and \(^{6}\mathrm{Li}\) (\(228.205\,\mathrm{MHz}\)) between \(586.6/166.6\,\mathrm{MHz}\) (restricted) and \(896.8/254.7\,\mathrm{MHz}\) (unrestricted) while fixing the parameter-free isotope ratio \(8\mu_{^{7}\mathrm{Li}}/(9\mu_{^{6}\mathrm{Li}})=3.5212\) (observed: \(3.5210\)). Resonance-driven valence polarizability reaches \(\alpha_d(\mathrm{Li})\approx 162\text{--}176\,a_0^{3}\) (observed: \(164.11\,a_0^{3}\)) and \(C_6\approx 1372\,E_h a_0^{6}\), whereas the closed \(\mathrm{Li}^{+}\) core is diamagnetic (\(\chi_m=-7.07\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)) and stiff (\(\alpha_d=0.1940\,a_0^{3}\)).
+  \item \textbf{Dimer--hydride bonding, zero-parameter BCC metallic cohesion, and inverted composite statistics:} In \(\mathrm{Li}_{2}\), the \(2s\) valence overlap (\(S_{2s}=0.594\)) exceeds the exponentially suppressed \(1s\) core overlap (\(9.67\times 10^{-5}\)) by more than \(6{,}100\)-fold, enabling covalent singlet bonding (\(B_e=0.6726\,\mathrm{cm}^{-1}\)), while \(\mathrm{LiH}\) crosses into the ionic branch at \(3.105\,\text{\AA}\gg R_e=1.595\,\text{\AA}\) (\(76.8\%\) ionic dipole). Fixing the Ashcroft empty-core radius with zero free parameters to the Hylleraas \(\mathrm{Li}^{+}\) core rms diameter \(r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}=1.336\,a_0\) derives a unique convex BCC metallic equilibrium at \(r_s^{*}=3.322\,a_0\), predicting \(a_{\mathrm{BCC}}^{*}=3.570\,\text{\AA}\) (observed: \(3.510\,\text{\AA}\)), \(E_{\mathrm{coh}}^{*}=2.06\,\mathrm{eV}\) (observed: \(1.63\,\mathrm{eV}\)), and \(B_0^{*}=13.9\,\mathrm{GPa}\) (observed \(0\,\mathrm{K}\): \(13.0\,\mathrm{GPa}\)) alongside the degenerate Fermi sea (\(E_F=4.70\,\mathrm{eV}\), \(T_F=5.45\times 10^{4}\,\mathrm{K}\), \(\chi_P=9.96\times 10^{-6}\)) and ten-level thermal-to-atomic energy hierarchy. Finally, odd electron parity (\(Z=3\)) makes neutral \(^{7}\mathrm{Li}\) a composite boson and \(^{6}\mathrm{Li}\) a composite fermion with universal harmonic-trap degeneracy ratio \(T_F(^{6}\mathrm{Li})/T_c(^{7}\mathrm{Li})=(6\zeta(3))^{1/3}=1.9321\).
+\end{enumerate}
+
+Table~\ref{tab:ledger} records the lithium ledger of derived consequences, observational inputs, and framework boundaries.
+
+\begin{table}[ht]
+\centering
+\caption{Ledger of derived consequences, observational inputs, and framework boundaries for lithium in double spacetime theory.}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.23\textwidth}L{0.71\textwidth}@{}}
+\toprule
+Class & Content \\
+\midrule
+Derived consequences &
+Smooth bounded \(V_E\) and negative-time reversal at \(\ell_E=\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\) satisfying Rutherford scattering and \(Z^{3}=27\) \(\mathrm{Li}^{2+}\) Lamb-shift bounds; spectroscopic exclusion of \(\ell_C\) and \(r_{\mathrm{cl}}\); unique outer-well classical equilateral-triangle root \(R_{\mathrm{eq}}^{\mathrm{tri}}\approx 1.1071\,\ell_E\) (\(Z>1/\sqrt{3}\)) and kinetic-to-groove exclusion \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(3)}|=2a_0/(3\ell_E)\gg 1\); \(\mathrm{Li}\,\mathrm{III}\) ground radius \(17.641\,\mathrm{pm}\), nonrelativistic \(-122.4417\,\mathrm{eV}\), Dirac \(1s_{1/2}=-122.4563\,\mathrm{eV}\), Dirac \(2s_{1/2}=2p_{1/2}\) degeneracy, \(2p_{3/2}\text{--}2p_{1/2}\) fine structure \(886.8\,\mathrm{GHz}\), Lyman-\(\alpha\) \(13.501\,\mathrm{nm}\), and \(^{7}\mathrm{Li}^{2+}\text{--}^{6}\mathrm{Li}^{2+}\) isotope shift \(1.594\,\mathrm{meV}\); \(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) Hylleraas ground states (up to \(-198.063\,\mathrm{eV}\), \(I_2=75.621\,\mathrm{eV}\), shift \(1.088\,\mathrm{meV}\)) and singly excited para--ortho ordering \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<\mathrm{Li}^{2+}\) with \(546.4\,\mathrm{nm}\) triplet, \(19.90\,\mathrm{nm}\) VUV resonance, and \(2^{3}S_{1}/2^{1}S_{0}\) metastability; exact four-body center-of-mass separation and three-pair mass-polarization operator; dual-spinor shell closure (\(\bigwedge^{3}\mathbb{C}^{2}=\{0\}\)) and vanishing \(1s^{3}\) Slater determinant forcing \(1s^{2}2s\) and the \(14\times\) drop to \(I_1=5.313\,\mathrm{eV}\) (converging to \(5.3914\,\mathrm{eV}\)); \(\mathrm{Li}^{-}\) uncorrelated unbinding (\(+0.200\,\mathrm{eV}\)) and \(2\times 2\) CI binding (\(\mathrm{EA}_{\mathrm{CI}}=0.537\,\mathrm{eV}\)); neutral \(\mathrm{Li}\) core-penetration ordering \(2^{2}S<2^{2}P<3^{2}S<3^{2}P<3^{2}D<\mathrm{Li}^{+}<0\), quantum defects \(\delta_s\gg\delta_p\gg\delta_d\), optical lines (\(674.8,328.4,832.5,631.3\,\mathrm{nm}\)), and \(2^{2}P\) radiative lifetime \(\tau=25.53\,\mathrm{ns}\) (\(27.11\,\mathrm{ns}\) correlated); doublet \(g=2\) Zeeman rate \(27.9925\,\mathrm{GHz\,T^{-1}}\), exchange-driven core spin polarization bracketing \(^{7}\mathrm{Li}/^{6}\mathrm{Li}\) hyperfine splittings (\(586.6\text{--}896.8\,\mathrm{MHz}\) and \(166.6\text{--}254.7\,\mathrm{MHz}\)) and parameter-free ratio \(8\mu_{^{7}\mathrm{Li}}/(9\mu_{^{6}\mathrm{Li}})=3.5212\); \(\mathrm{Li}^{+}\) Langevin diamagnetism (\(-7.07\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)), core vs.\ valence polarizability (\(0.1940\,a_0^{3}\) vs.\ \(162\text{--}176\,a_0^{3}\)), and London \(C_6\approx 1372\,E_h a_0^{6}\); \(\mathrm{Li}_{2}\) valence vs.\ core overlap (\(S_{2s}=0.594\) vs.\ \(S_{1s}=9.67\times 10^{-5}\)) and \(B_e=0.6726\,\mathrm{cm}^{-1}\); \(\mathrm{LiH}\) ionic crossing \(3.105\,\text{\AA}\) and \(76.8\%\) ionic dipole; zero-parameter BCC metallic equilibrium from \(r_c=2r_{\mathrm{rms}}(\mathrm{Li}^{+})\) (\(r_s^{*}=3.322\,a_0\), \(a_{\mathrm{BCC}}^{*}=3.570\,\text{\AA}\), \(E_{\mathrm{coh}}^{*}=2.06\,\mathrm{eV}\), \(B_0^{*}=13.9\,\mathrm{GPa}\)), Fermi sea (\(E_F=4.70\,\mathrm{eV}\), \(T_F=5.45\times 10^{4}\,\mathrm{K}\), \(\chi_P=9.96\times 10^{-6}\)), and ten-level energy hierarchy; bosonic \(^{7}\mathrm{Li}\) vs.\ fermionic \(^{6}\mathrm{Li}\) exchange parity and trap ratio \((6\zeta(3))^{1/3}=1.9321\). \\
+Observational inputs &
+Fine-structure constant \(\alpha\); constants \(\hbar,c,G,e,k_B,N_A,\mu_0\); masses \(m_e,m_{^{7}\mathrm{Li}},m_{^{6}\mathrm{Li}}\); nuclear spins \(I(^{7}\mathrm{Li})=\tfrac32,I(^{6}\mathrm{Li})=1\), nuclear magnetic moments \(\mu_{^{7}\mathrm{Li}}=3.256427\,\mu_N,\mu_{^{6}\mathrm{Li}}=0.822047\,\mu_N\), and nuclear barrier \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\); spectroscopic and molecular benchmarks (NIST \(\mathrm{Li}\,\mathrm{I}\text{--}\mathrm{III}\), \(\mathrm{Li}^{-}\) photodetachment, \(\mathrm{Li}_{2}\) and \(\mathrm{LiH}\) equilibrium bond lengths, room-temperature BCC lattice constant, and melting/boiling points). \\
+Framework boundaries &
+Radiative QED Lamb shifts and \(g-2\) anomaly; two-electron Breit spin--other-orbit reduction of the neutral \(\mathrm{Li}\) \(2^{2}P_{3/2}\text{--}2^{2}P_{1/2}\) fine-structure splitting; finite-nuclear-magnetization Bohr--Weisskopf hyperfine anomaly (\(5\times 10^{-5}\)); high-order multi-center ab initio potential surfaces of \(\mathrm{Li}_{2}\) and \(\mathrm{LiH}\); full Bloch band-structure and many-body exchange-correlation refinements of metallic lithium's susceptibility, cohesive energy, and low-temperature martensitic phase; ultracold Feshbach scattering lengths. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{25}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-hydrogen}
+The Hydrogen Atom and Molecule in the Signed-Time Electron Shell: Stationary Quantum Curvature, Spectroscopic Scale, and the Singlet Covalent Bond (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-hydrogen.pdf}.
+
+\bibitem{dst-helium}
+The Helium Atom in the Signed-Time Electron Shell: Correlated Ground State, Parahelium--Orthohelium Spectrum, Electromagnetic Responses, and Cryogenic Quantum Statistics (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-helium.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A Suggested Interpretation of the Quantum Theory in Terms of ``Hidden'' Variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\bibitem{eckart1930}
+C.~Eckart,
+``The theory and calculation of screening constants,''
+\textit{Phys.\ Rev.} \textbf{36}, 878--892 (1930).
+\url{https://doi.org/10.1103/PhysRev.36.878}.
+
+\bibitem{wilson1933}
+E.~B.~Wilson, Jr.,
+``Wave functions for the ground state of lithium and three-electron ions,''
+\textit{J.\ Chem.\ Phys.} \textbf{1}, 210--218 (1933).
+\url{https://doi.org/10.1063/1.1749275}.
+
+\bibitem{james1936}
+H.~M.~James and A.~S.~Coolidge,
+``On the ground state of lithium,''
+\textit{Phys.\ Rev.} \textbf{49}, 688--695 (1936).
+\url{https://doi.org/10.1103/PhysRev.49.688}.
+
+\bibitem{pekeris1958}
+C.~L.~Pekeris,
+``Ground state of two-electron atoms,''
+\textit{Phys.\ Rev.} \textbf{112}, 1649--1658 (1958).
+\url{https://doi.org/10.1103/PhysRev.112.1649}.
+
+\bibitem{leventhal1974}
+M.~Leventhal and P.~E.~Havey,
+``Measurement of the Lamb shift in the \(n=2\) state of \(\mathrm{Li}^{2+}\),''
+\textit{Phys.\ Rev.\ Lett.} \textbf{32}, 808--811 (1974).
+\url{https://doi.org/10.1103/PhysRevLett.32.808}.
+
+\bibitem{yan1995}
+Z.-C.~Yan and G.~W.~F.~Drake,
+``Eigenvalues and expectation values for the \(1s^{2}2s\,^{2}S\), \(1s^{2}2p\,^{2}P\), and \(1s^{2}3d\,^{2}D\) states of lithium,''
+\textit{Phys.\ Rev.\ A} \textbf{52}, 3711--3717 (1995).
+\url{https://doi.org/10.1103/PhysRevA.52.3711}.
+
+\bibitem{yan1996}
+Z.-C.~Yan, J.~F.~Babb, A.~Dalgarno, and G.~W.~F.~Drake,
+``Variational calculations of dispersion coefficients for interactions among \(\mathrm{H}\), \(\mathrm{He}\), and \(\mathrm{Li}\) atoms,''
+\textit{Phys.\ Rev.\ A} \textbf{54}, 2824--2833 (1996).
+\url{https://doi.org/10.1103/PhysRevA.54.2824}.
+
+\bibitem{bushaw2007}
+B.~A.~Bushaw, W.~N\"ortersh\"auser, G.~W.~F.~Drake, and H.-J.~Kluge,
+``Ionization energy of \(^{6,7}\mathrm{Li}\) determined by triple-resonance laser spectroscopy,''
+\textit{Phys.\ Rev.\ A} \textbf{75}, 052503 (2007).
+\url{https://doi.org/10.1103/PhysRevA.75.052503}.
+
+\bibitem{puchalski2011}
+M.~Puchalski, D.~K\c{e}dziera, and K.~Pachucki,
+``Static dipole polarizability of the lithium atom,''
+\textit{Phys.\ Rev.\ A} \textbf{84}, 052518 (2011);
+erratum \textit{Phys.\ Rev.\ A} \textbf{85}, 019910(E) (2012).
+\url{https://doi.org/10.1103/PhysRevA.84.052518}.
+
+\bibitem{nist-li}
+J.~E.~Sansonetti and W.~C.~Martin,
+``Handbook of Basic Atomic Spectroscopic Data,''
+\textit{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{34}, 1559--2259 (2005),
+lithium tables (\(\mathrm{Li}\,\mathrm{I}\), \(\mathrm{Li}\,\mathrm{II}\), and \(\mathrm{Li}\,\mathrm{III}\)).
+\url{https://physics.nist.gov/PhysRefData/Handbook/Tables/lithiumtable1.htm}.
+
+\bibitem{london1930}
+F.~London,
+``Zur Theorie und Systematik der Molekularkr\"afte,''
+\textit{Z.\ Phys.} \textbf{63}, 245--279 (1930).
+\url{https://doi.org/10.1007/BF01421741}.
+
+\bibitem{huber1979}
+K.~P.~Huber and G.~Herzberg,
+\textit{Molecular Spectra and Molecular Structure. IV. Constants of Diatomic Molecules}
+(Van Nostrand Reinhold, New York, 1979),
+ground terms of \(\mathrm{Li}_{2}\) (\(\mathrm{X}\,{}^{1}\Sigma_{g}^{+}\)) and \(\mathrm{LiH}\) (\(\mathrm{X}\,{}^{1}\Sigma^{+}\)).
+\url{https://doi.org/10.1007/978-1-4757-0961-2}.
+
+\bibitem{haeffler1996}
+G.~Haeffler, D.~Hanstorp, I.~Kiyan, A.~E.~Klinkm\"uller, U.~Ljungblad, and D.~J.~Pegg,
+``Electron affinity of Li: A state-selective measurement,''
+\textit{Phys.\ Rev.\ A} \textbf{53}, 4127--4131 (1996).
+\url{https://doi.org/10.1103/PhysRevA.53.4127}.
+
+\bibitem{mcalexander1996}
+W.~I.~McAlexander, E.~R.~I.~Abraham, and R.~G.~Hulet,
+``Radiative lifetime of the \(2P\) state of lithium,''
+\textit{Phys.\ Rev.\ A} \textbf{54}, R5--R8 (1996).
+\url{https://doi.org/10.1103/PhysRevA.54.R5}.
+
+\bibitem{beckmann1974}
+A.~Beckmann, K.~D.~B\"oklen, and D.~Elke,
+``Precision measurements of the nuclear magnetic dipole moments of \(^{6}\mathrm{Li}\), \(^{7}\mathrm{Li}\), \(^{23}\mathrm{Na}\), \(^{39}\mathrm{K}\) and \(^{41}\mathrm{K}\),''
+\textit{Z.\ Phys.} \textbf{270}, 173--186 (1974).
+\url{https://doi.org/10.1007/BF01680407}.
+
+\bibitem{wharton1960}
+L.~Wharton, L.~P.~Gold, and W.~Klemperer,
+``Dipole Moment of Lithium Hydride,''
+\textit{J.\ Chem.\ Phys.} \textbf{33}, 1255 (1960).
+\url{https://doi.org/10.1063/1.1731368}.
+
+\bibitem{ashcroft1966}
+N.~W.~Ashcroft,
+``Electron-ion pseudopotentials in metals,''
+\textit{Phys.\ Lett.} \textbf{23}, 48--50 (1966).
+\url{https://doi.org/10.1016/0031-9163(66)90251-4}.
+
+\bibitem{wigner1938}
+E.~P.~Wigner,
+``Effects of the Electron Interaction on the Energy Levels of Electrons in Metals,''
+\textit{Trans.\ Faraday Soc.} \textbf{34}, 678--685 (1938).
+\url{https://doi.org/10.1039/TF9383400678}.
+
+\end{thebibliography}
+
+\end{document}
