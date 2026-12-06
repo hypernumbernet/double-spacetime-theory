@@ -1,0 +1,899 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{符号付き時間の電子殻におけるリチウム原子：\\
+双対スピノル殻閉包、芯--価電子構造、アルカリおよびイオン・スペクトル、陰イオン束縛、電磁応答、および金属凝集}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+中性リチウム（\(^{7}\mathrm{Li}\) および \(^{6}\mathrm{Li}\)、核電荷 \(Z=3\)）、その閉殻陽イオン（\(\mathrm{Li}^{+}\)）、一電子イオン（\(\mathrm{Li}^{2+}\)）、および束縛負イオン（\(\mathrm{Li}^{-}\)）を、二重時空理論（DST）の電磁チャンネル、\(\mathrm{SU}(2)\) 双対スピノル量子セクター、およびクリフォード--ディラック・セクターから第一原理的に定式化する。滑らかで有界な符号付き対ポテンシャル \(V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr)\) と符号反転する動径力 \(F_E(r)=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) は、双曲構成則 \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\) と符号付き時間因子 \(\Omega_E=\cos\beta_E\) から従い、ボーアの惑星軌道（\(pr=n\hbar\)）も単極子状態の遠心力障壁も導入しない。
+
+先頭の短距離符号付きエネルギーずれが \(Z^{3}\) で拡大するため、\(\mathrm{Li}^{2+}\) イオン（\(Z=3\)、\(Z^{3}=27\)）は原子水素に比べて電磁特性長 \(\ell_E\) のフェムトメートル級候補の分光学的排除を二十七倍に増幅する。\(\ell_E\) を電子の換算コンプトン波長 \(\ell_C=\hbar/(m_e c)\approx 386.16\,\mathrm{fm}\) に置くと、\(\mathrm{Li}\,\mathrm{III}\) の \(1s\) 準位は \(+21.44\,\mathrm{eV}\)（\(17.5\%\)）ずれ、\(2s\text{--}2p\) は \(1.787\,\mathrm{eV}\) 分裂する（測定される \(259.6\,\mu\mathrm{eV}\) の \(\mathrm{Li}^{2+}\) ラム・シフトの \(6{,}880\) 倍超）。古典電子半径 \(r_{\mathrm{cl}}=k e^{2}/(m_e c^{2})\approx 2.818\,\mathrm{fm}\) でさえ \(13.04\,\mathrm{meV}\) の分裂を生み、\(\mathrm{Li}^{2+}\) ラム・シフトの \(50\) 倍を超える。水素および \(\mathrm{He}^{+}\) のラム・シフト上限とラザフォード散乱と合わせると、これらの分光学的制約は DST の自由パラメータなしの電荷時空長 \(\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\)（\(\lambda_Q=\ell_Q/a_0\approx 2.609\times 10^{-26}\)）を選択する。さらに、量子電子を尺度 \(\ell_E\) に閉じ込める運動エネルギー \(T_{\mathrm{groove}}=\hbar^{2}/(2m_e\ell_E^{2})\) は単一対の溝深さ \(3k e^{2}/(4\ell_E)\) に対し、厳密な運動エネルギー対溝排除比 \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(3)}|=2a_0/(3\ell_E)=2/(3\lambda)\gg 1\) を与える。したがって古典的（\(\hbar\to 0\)）な三電子正三角形（\(R_{\mathrm{eq}}\approx 1.1071\,\ell_E\)）は \(V_E\) の静的臨界点であり、中性リチウムの量子束縛状態ではない。
+
+代わって DST の平坦ユークリッド図表上の全域的定常ボーム--シュレーディンガー釣り合い \(Q+V_E=E\) が、\(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\) の電荷系列全体を支配する。\(\mathrm{Li}^{2+}\) では二体重心運動の分離から、基底半径 \(a_{\mathrm{Li}^{2+}}\approx 17.6406\,\mathrm{pm}\)、非相対論的基底エネルギー \(-9\,\mathrm{Ry}_{^{7}\mathrm{Li}}\approx -122.4417\,\mathrm{eV}\)、\(\mathrm{Li}\,\mathrm{III}\) ライマン \(\alpha\) 線 \(13.501\,\mathrm{nm}\)、\(^{7}\mathrm{Li}^{2+}\text{--}^{6}\mathrm{Li}^{2+}\) の \(1s\) 同位体シフト \(1.594\,\mathrm{meV}\)、\(O((Z\alpha)^{2})\) のディラック \(1s_{1/2}\) 束縛エネルギー \(122.4563\,\mathrm{eV}\)（NIST \(122.4544\,\mathrm{eV}\) との差 \(1.98\,\mathrm{meV}\) 以内）、厳密なディラック \(2s_{1/2}=2p_{1/2}\) 縮退、および \(2p_{3/2}\text{--}2p_{1/2}\) 微細構造分裂 \(886.8\,\mathrm{GHz}\) が導かれる。ヘリウム様陽イオン \(\mathrm{Li}^{+}\) では、相関ヒレロース一重項が遮蔽単極子（\(\zeta_*=\tfrac{43}{16}\)、\(-196.523\,\mathrm{eV}\)）から三項（\(-7.27802\,\mathrm{Ha}\)）を経て六項ヒレロース（\(-7.27927\,\mathrm{Ha}\)、\(E_{\mathrm{tot}}(^{7}\mathrm{Li}^{+})=-198.063\,\mathrm{eV}\)、\(I_2=75.621\,\mathrm{eV}\)、NIST \(75.6401\,\mathrm{eV}\) の \(0.025\%\) 以内、同位体シフト \(1.088\,\mathrm{meV}\)）へ収束する。その一電子励起パラ--オルソ多様体は厳密な順序 \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<\mathrm{Li}^{2+}(1s)<0\) に従い、\(\mathrm{Li}\,\mathrm{II}\) の緑色光学三重項 \(2^{3}P\to 2^{3}S\) を \(546.4\,\mathrm{nm}\)（NIST：\(548.47\,\mathrm{nm}\)）、極紫外共鳴 \(2^{1}P\to 1^{1}S\) を \(19.90\,\mathrm{nm}\)（NIST：\(19.928\,\mathrm{nm}\)）に置き、\(2^{3}S_{1}\) と \(2^{1}S_{0}\) の双方の電気双極子準安定性を強制する。
+
+中性リチウムでは、四体重心分離が換算質量 \(\mu\) と三対の質量分極演算子を導入する。一方、\(\mathbb{C}^{2}\) 上の双対スピノル殻閉包（\(\bigwedge^{3}\mathbb{C}^{2}=\{0\}\)）はあらゆる \(1s^{3}\) スレーター行列式を恒等的に消すため、第三電子は \(2s\) へ押し出され、イオン化エネルギーは \(I_2=75.640\,\mathrm{eV}\) から \(I_1=5.3917\,\mathrm{eV}\) へ十四倍落下する。統一芯 \(a=\tfrac{43}{16}\) 上の解析的スレーター積分は \(E(1s^{2}2s)=-7.41791\,\mathrm{Ha}\)（\(I_1=5.313\,\mathrm{eV}\)、相関ヒレロース極限で \(5.3914\,\mathrm{eV}\) へ収束）、厳密な芯貫通順序 \(2^{2}S<2^{2}P<3^{2}S<3^{2}P<3^{2}D<\mathrm{Li}^{+}<0\)、量子欠損 \(\delta_s\approx 0.40\gg\delta_p\approx 0.02\text{--}0.04\gg\delta_d\approx 0.001\)、中性リチウムの真紅 \(2p\to 2s\) 線 \(674.8\,\mathrm{nm}\)（NIST：\(670.78\,\mathrm{nm}\)）ならびに紫外（\(328.4\,\mathrm{nm}\)）、赤外（\(832.5\,\mathrm{nm}\)）、橙色（\(631.3\,\mathrm{nm}\)）の輝線、および \(2^{2}P\) の放射寿命 \(\tau=25.53\,\mathrm{ns}\)（相関振動子強度では \(27.11\,\mathrm{ns}\)、観測 \(27.102\,\mathrm{ns}\)）を与える。同じ芯に第四電子を加えると、無相関な \(1s^{2}2s^{2}\) 行列式は \(+0.200\,\mathrm{eV}\) だけ厳密に非束縛である一方、厳密な \(2\times 2\) 近縮退配置間相互作用 \(\{1s^{2}2s^{2},1s^{2}2p^{2}\}\) は \(\mathrm{Li}^{-}\)（\(^{1}S_{0}\)）を中性 \(\mathrm{Li}\) より厳密に下へ束縛し、電子親和力 \(\mathrm{EA}_{\mathrm{CI}}(\mathrm{Li})=0.537\,\mathrm{eV}\)（測定値 \(0.6180\,\mathrm{eV}\) の \(87\%\)）を与える。
+
+電磁応答と超微細応答では、中性 \(\mathrm{Li}\)（\(^{2}S_{1/2}\)）は常磁性であり、ディラック \(g=2\) のゼーマン率は \(27.9925\,\mathrm{GHz\,T^{-1}}\) である。非制限行列式 \(1s\uparrow 1s\downarrow 2s\uparrow\) における交換駆動の芯スピン分極はエネルギーを厳密に下げ、核位置に正の芯スピン密度を生む。これにより \(^{7}\mathrm{Li}\)（\(803.504\,\mathrm{MHz}\)）と \(^{6}\mathrm{Li}\)（\(228.205\,\mathrm{MHz}\)）の測定された \(2^{2}S_{1/2}\) フェルミ接触超微細分裂は、スピン制限値（\(586.6/166.6\,\mathrm{MHz}\)）とスピン分極値（\(896.8/254.7\,\mathrm{MHz}\)）の間に挟まれ、パラメータなしの同位体比 \(8\mu_{^{7}\mathrm{Li}}/(9\mu_{^{6}\mathrm{Li}})=3.5212\)（観測：\(3.5210\)）が固定される。同時に、閉じた \(\mathrm{Li}^{+}\) 芯は反磁性（\(\chi_m=-7.07\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)）かつ硬い（\(\alpha_d=0.1940\,a_0^{3}\)）のに対し、\(2s\to 2p\) 共鳴は中性リチウムの分極率を \(\alpha_d(\mathrm{Li})\approx 162\text{--}176\,a_0^{3}\)（観測：\(164.11\,a_0^{3}\)）へ、ロンドン分散を \(C_6\approx 1372\,E_h a_0^{6}\) へ引き上げる。最後に \(\mathrm{Li}_{2}\) では、二中心 \(2s\) 価電子重なり（\(S_{2s}=0.594\)）が指数関数的に抑えられた \(1s\) 芯重なり（\(9.67\times 10^{-5}\)）を \(6{,}100\) 倍以上上回り、共有結合一重項（\(B_e=0.6726\,\mathrm{cm}^{-1}\)）を可能にする。\(\mathrm{LiH}\) は \(3.105\,\text{\AA}\gg R_e=1.595\,\text{\AA}\) にイオン性--共有結合交差をもち（イオン性双極子 \(76.8\%\)）、アシュクロフト空芯半径を自由パラメータなしでヒレロース \(\mathrm{Li}^{+}\) 芯直径 \(r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}=1.336\,a_0\) に置くと、金属体心立方リチウムの平衡ウィグナー--ザイツ半径 \(r_s^{*}=3.322\,a_0\)、格子定数 \(a_{\mathrm{BCC}}^{*}=3.570\,\text{\AA}\)（観測：\(3.510\,\text{\AA}\)）、正の凝集エネルギー \(2.06\,\mathrm{eV}\)（観測：\(1.63\,\mathrm{eV}\)）、および体積弾性率 \(13.9\,\mathrm{GPa}\)（観測 \(0\,\mathrm{K}\)：\(13.0\,\mathrm{GPa}\)）が導かれる。奇数の電子パリティ（\(Z=3\)）は中性 \(^{7}\mathrm{Li}\) を複合ボソン、\(^{6}\mathrm{Li}\) を複合フェルミオンとし、普遍的な調和トラップ縮退比 \(T_F(^{6}\mathrm{Li})/T_c(^{7}\mathrm{Li})=(6\zeta(3))^{1/3}=1.9321\) を与える。
+\end{abstract}
+
+% ============================================================================
+\section{はじめに}
+\label{sec:intro}
+% ============================================================================
+
+リチウム（\(Z=3\)）は周期表の殻構造が開く閾値であり、最も簡単な三電子原子である。原子水素（\(Z=1\)）は \(n=1\) 単極子席の双対スピノル射線を一つ占め、中性ヘリウム（\(Z=2\)）はその単極子席を化学的に不活性なスピン \(0\) 一重項として閉じる。中性リチウムは、満たされた \(1s^{2}\) 芯の外に第三の電子を収容しなければならない。この一つの構造的な段が、アルカリ物理の定性的な架構全体を生む。すなわち、イオン化エネルギーが \(I_2=75.640\,\mathrm{eV}\) から \(I_1=5.3917\,\mathrm{eV}\) へ十四倍落下すること~\cite{nist-li}、芯貫通による水素様 \(2s\text{--}2p\) 縮退の完全な解除、\(670.78\,\mathrm{nm}\) の強い真紅の光学共鳴二重項、不対のスピン \(\tfrac12\) 価電子磁気モーメント、ヘリウムの百倍を超える電気双極子分極率、厳密な一価化学、共有結合二量化（\(\mathrm{Li}_{2}\)）、および常温常圧で最も軽い元素固体への金属凝縮である。
+
+二重時空理論（DST）は、電磁対ポテンシャル、電子スピン、パウリ排他、相対論的運動学、および定常波動力学を一つの代数的存在論の内部に据える~\cite{dst-main,dst-qg,dst-shell}。水素とヘリウムについて確立されたとおり~\cite{dst-hydrogen,dst-helium}、DST の符号付き時間の電磁チャンネルにおける原子構造を支配する構造原理は次の二点である。
+\begin{enumerate}
+  \item 一電子イオン（\(\mathrm{H}\)、\(\mathrm{He}^{+}\)、そして今回の \(\mathrm{Li}^{2+}\)）の精密分光は、古典ラザフォード散乱と合わせて、電磁特性長 \(\ell_E\) のフェムトメートル級候補（\(\ell_C=\hbar/(m_e c)\) や \(r_{\mathrm{cl}}=k e^{2}/(m_e c^{2})\)）を排除し、DST の自由パラメータなしのライスナー--ノルドシュトロム電荷時空長 \(\ell_E=\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\) を選択する。
+  \item 厳密な運動エネルギー対溝排除比 \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(Z)}|=2a_0/(Z\ell_E)\gg 1\) により、量子電子は \(r\sim\ell_E\) にある \(V_E\) の古典的（\(\hbar\to 0\)）静電溝や静的点電荷多角形には束縛され得ない。原子の束縛エネルギー、殻閉包、光学スペクトル、および化学結合は、DST の平坦ユークリッド図表上の全域的定常ボーム--シュレーディンガー釣り合い \(Q+V_E=E\)~\cite{bohm1952} と \(\mathrm{SU}(2)\) 双対スピノル反対称性に支配される。
+\end{enumerate}
+
+本稿はリチウムの観測可能な性質を七つの節にわたって系統的に展開する。第\ref{sec:channel}節は核電荷 \(Z=3\) に対する DST の符号付き電磁チャンネルを定式化し、二十七倍に増幅された \(\mathrm{Li}\,\mathrm{III}\) による \(\ell_C\) と \(r_{\mathrm{cl}}\) の分光学的排除を証明して \(\ell_E=\ell_Q\) を固定する。第\ref{sec:exclusion}節は \(V_E\) 中の古典的（\(\hbar\to 0\)）三電子正三角形を分類し、\(Z>1/\sqrt{3}\) における外側井戸の復元平衡の一意性を証明し、\(Z=3\) の運動エネルギー対溝排除定理を証明する。第\ref{sec:stationary}節は電荷系列 \(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\) の全体を導く。すなわち \(\mathrm{Li}^{2+}\) の換算質量基底状態、クリフォード--ディラック微細構造、ライマン \(\alpha\) 線、および \(^{7}\mathrm{Li}^{2+}\text{--}^{6}\mathrm{Li}^{2+}\) 同位体シフト、\(\mathrm{Li}\,\mathrm{II}\)（\(\mathrm{Li}^{+}\)）の相関ヒレロース基底状態と完全な一電子励起パラ--オルソ・スペクトルおよび準安定性、厳密な四体重心分離と三対の質量分極演算子、\(\mathbb{C}^{2}\) 上の双対スピノル殻閉包が強制する中性 \(\mathrm{Li}\)（\(1s^{2}2s\;^{2}S_{1/2}\)）基底状態、ならびに相関で束縛されるリチウム陰イオン \(\mathrm{Li}^{-}\)（\(1s^{2}2s^{2}+1s^{2}2p^{2}\;^{1}S_{0}\)）と中性リチウムの電子親和力である。第\ref{sec:seat}節は三電子二重項のスピン代数を確立し、統一 \(1s(\tfrac{43}{16})^{2}\) 芯上の厳密なスレーター動径積分を通じて \(2s\text{--}2p\) および \(3s\text{--}3p\text{--}3d\) 縮退の解除を証明し、中性リチウムの量子欠損、光学輝線、\(2^{2}P\) スピン--軌道二重項、\(2^{2}P\to 2^{2}S\) の放射寿命と自然線幅を導き、交換駆動の芯スピン分極を含めて \(^{7}\mathrm{Li}\) と \(^{6}\mathrm{Li}\) の \(2^{2}S_{1/2}\) フェルミ接触超微細分裂を評価する。第\ref{sec:response}節は常磁性の中性 \(\mathrm{Li}\) 原子と反磁性の \(\mathrm{Li}^{+}\) 芯を対比し、芯と価電子の双方の静電双極子分極率を評価し、大きな \(\mathrm{Li}\text{--}\mathrm{Li}\) ロンドン分散係数を導く。第\ref{sec:bonding}節は芯--価電子の尺度分離を、共有結合 \(2s\) 一重項二量体 \(\mathrm{Li}_{2}\)、\(\mathrm{LiH}\) のイオン性--共有結合交差と双極子モーメント、\(\mathrm{Li}^{+}\) 芯直径からの体心立方リチウムの第一原理金属凝集、その自由電子フェルミ海、および十段階の熱的--原子的エネルギー階層、ならびにボソン \(^{7}\mathrm{Li}\) とフェルミオン \(^{6}\mathrm{Li}\) の反転した複合量子統計と極低温トラップ縮退比へ接続する。第\ref{sec:scales}節は二十七桁の長さの階層を整理し、第\ref{sec:conclusions}節は結論と台帳を記録する。
+
+% ============================================================================
+\section{符号付き電磁チャンネルと \texorpdfstring{\(\mathrm{Li}\,\mathrm{III}\)}{Li III} の尺度上限}
+\label{sec:channel}
+% ============================================================================
+
+\subsection{構成則とリチウム対ポテンシャル}
+
+DST の電磁チャンネル~\cite{dst-main,dst-shell,dst-hydrogen}において、ユークリッド間隔 \(r>0\) にある二電荷 \(q_1\) と \(q_2\) は双曲構成則
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\qquad
+V_1(r)=\frac{1-\cos^{4}\beta_E(r)}{4\ell_E},
+\end{equation}
+を満たす。ここで \(\ell_E>0\) は電磁チャンネルの特性長、\(\beta_E(r)\) は巻き戻された双対枠角、\(\Omega_E(r)\) は絶対値を取らない符号付き時間因子である。式~\eqref{eq:constitutive} は対ポテンシャル \(V_E(r)=k q_1 q_2 V_1(r)\) と動径力 \(F_E(r)=-dV_E/dr=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) を生み、普遍的な解放変調は \(\kappa(\beta)=\cos^{2}\beta\,\sin(2\beta)/\bigl(\sqrt{2}\,\sinh(\sqrt{2}\,\beta)\bigr)\) である。電子がリチウム核（\(Z=3\)）と相互作用するとき、単一対の引力ポテンシャル \(-3 k e^{2}V_1(r)\) は \((0,\infty)\) 全域で滑らかであり、あらゆる時間反転障壁 \(r_{E,n}^{\mathrm{null}}=\ell_E/\sinh^{2}((n+\tfrac12)\pi/\sqrt{2})\) において下界 \(-3 k e^{2}/(4\ell_E)\) で抑えられる。最外殻は \(r_{E,0}^{\mathrm{null}}\approx 0.54577\,\ell_E\) に立つ。弱場 \(U=\ell_E/r\ll 1\) では、電子--核引力は
+\begin{equation}
+\label{eq:V-weak}
+-3 k e^{2}V_1(r)=-\frac{3 k e^{2}}{r}\left(1-2\frac{\ell_E}{r}+O\!\left(\frac{\ell_E^{2}}{r^{2}}\right)\right)
+\end{equation}
+と展開される。
+
+\subsection{\texorpdfstring{\(\ell_C\)}{lC} と \texorpdfstring{\(r_{\mathrm{cl}}\)}{r\_cl} の分光学的排除、および DST の電荷尺度 \texorpdfstring{\(\ell_Q\)}{lQ}}
+\label{sec:scale-lE}
+
+核電荷 \(Z\) の一電子水素様イオンにおいて、式~\eqref{eq:V-weak} の先頭の短距離符号付き補正 \(+2 Z k e^{2}\ell_E/r^{2}\) は期待値 \(\langle r^{-2}\rangle=Z^{2}/\bigl(n^{3}(\ell+\tfrac12)a_0^{2}\bigr)\) をもって作用し、準位 \((n,\ell)\) を一次で
+\begin{equation}
+\label{eq:ion-shift}
+\delta E_{n\ell}=\frac{4\,\mathrm{Ry}_{\mathrm{Li}}\,Z^{3}\lambda}{n^{3}\bigl(\ell+\tfrac12\bigr)},
+\qquad
+\delta E_{2s}-\delta E_{2p}=\frac{2}{3}\,Z^{3}\,\mathrm{Ry}_{\mathrm{Li}}\,\lambda,
+\qquad
+\lambda=\frac{\ell_E}{a_0}
+\end{equation}
+だけずらす。一次のずれ~\eqref{eq:ion-shift} が \(Z^{3}\) で拡大するため、二価リチウムイオン \(\mathrm{Li}^{2+}\)（\(Z=3\)、\(Z^{3}=27\)）は \(\ell_E\) のフェムトメートル級候補の分光学的排除を、原子水素に対して二十七倍、\(\mathrm{He}^{+}\) に対して \(27/8=3.375\) 倍に増幅する~\cite{dst-hydrogen,dst-helium}。
+\begin{itemize}
+  \item 電子の換算コンプトン波長 \(\ell_E=\ell_C=\hbar/(m_e c)\approx 386.16\,\mathrm{fm}\)（\(\lambda=\alpha\)）では、\(\mathrm{Li}^{2+}\) の一次の \(1s\)、\(2s\)、\(2p\) ずれは厳密な比 \(24:3:1\) に立ち、\(\delta E_{1s}\approx +21.444\,\mathrm{eV}\)（NIST イオン化エネルギー \(122.4544\,\mathrm{eV}\)~\cite{nist-li} の \(17.5\%\)）、\(\delta E_{2s}-\delta E_{2p}\approx 1.787\,\mathrm{eV}\) となる。これは測定される \(\mathrm{Li}^{2+}\) の \(2s_{1/2}\text{--}2p_{1/2}\) ラム・シフト（\(62{,}765\pm 21\,\mathrm{MHz}\approx 259.58\,\mu\mathrm{eV}\)~\cite{leventhal1974}）の \(6{,}880\) 倍超である。単一の共通倍率では、式~\eqref{eq:ion-shift} の \((n,\ell)\) 依存のずれを任意の二準位上で消去できない。
+  \item 古典電子半径 \(\ell_E=r_{\mathrm{cl}}=\alpha\ell_C\approx 2.818\,\mathrm{fm}\)（\(\lambda=\alpha^{2}\)）では、\(\mathrm{Li}^{2+}\) はなお \(\delta E_{1s}\approx +156.5\,\mathrm{meV}\) と \(2s\text{--}2p\) 分裂 \(13.04\,\mathrm{meV}\) を受け、観測 \(\mathrm{Li}^{2+}\) ラム・シフトを \(50\) 倍以上、\(\mathrm{Li}^{2+}\) の \(2p\) 微細構造分裂全体（\(3.668\,\mathrm{meV}\)）を \(3.5\) 倍上回る。
+  \item 水素とヘリウムについてすでに示されたとおり~\cite{dst-hydrogen,dst-helium}、\(\ell_E=\ell_C\) は \(7.69\,\mathrm{MeV}\) の \(\alpha\) 粒子の金による古典ラザフォード散乱（\(d_{\mathrm{lab}}\approx 29.5\,\mathrm{fm}\)）を、同符号電荷が引き合う負時間反転層 \((18.6\,\mathrm{fm},210.8\,\mathrm{fm})\) の内部に置く。
+\end{itemize}
+式~\eqref{eq:ion-shift} を水素、\(\mathrm{He}^{+}\)、および \(\mathrm{Li}^{2+}\) のラム・シフト上限未満に抑えると、\(\ell_E<0.0256\,\mathrm{fm}\)（水素ラム・シフト総量から）および \(\ell_E<2.5\times 10^{-7}\,\mathrm{fm}\)（水素ラム残差 \(10\,\mathrm{kHz}\)）が強制される~\cite{dst-hydrogen}。DST 内部において、重力長 \(\ell_G=GM/c^{2}\) の唯一の自由パラメータなしの電磁的対応物は、ライスナー--ノルドシュトロム電荷時空長
+\begin{equation}
+\label{eq:lQ}
+\ell_Q=\frac{\sqrt{G k}\,e}{c^{2}}=\sqrt{\alpha}\,\ell_P\approx 1.3807\times 10^{-36}\,\mathrm{m},
+\qquad
+\lambda_Q=\frac{\ell_Q}{a_0}\approx 2.609\times 10^{-26}
+\end{equation}
+である。\(\ell_E=\ell_Q\) では、符号付きチャンネルの \(\mathrm{Li}^{2+}\) \(1s\) ずれは \(7.67\times 10^{-23}\,\mathrm{eV}\)、\(2s\text{--}2p\) ずれは \(6.39\times 10^{-24}\,\mathrm{eV}\) であり、\(V_E(r)\) は最外障壁 \(r_{E,0}^{\mathrm{null}}(\ell_Q)\approx 7.535\times 10^{-37}\,\mathrm{m}\) を越えて符号を反転しつつ、至るところ滑らかで有界である。
+
+% ============================================================================
+\section{古典三電子正三角形の運動エネルギー排除}
+\label{sec:exclusion}
+% ============================================================================
+
+\(V_E\) の静的古典（\(\hbar\to 0\)）点電荷分類~\cite{dst-shell}において、電荷 \(+Ze\) の原子核を中心とする外接円半径 \(R\) の正三角形の頂点に三個の点電子を置くと、各電子は弦長 \(d_1=\sqrt{3}\,R\)（\(c_1=\sqrt{3}>1\)）にある近傍 \(m_1=2\) 個をもつ。各単位弦ベクトルの動径射影は \(c_1/2=\sqrt{3}/2\) であるため、各電子に働く外向き動径力は
+\begin{equation}
+\label{eq:F-triangle}
+F_{\mathrm{out}}(R)=\frac{k e^{2}}{R^{2}}\left(-Z\,\kappa\bigl(\beta_E(R)\bigr)+\frac{1}{\sqrt{3}}\,\kappa\bigl(\beta_E(\sqrt{3}\,R)\bigr)\right),
+\qquad
+C_{\mathrm{far}}=\frac{1}{\sqrt{3}}\approx 0.57735
+\end{equation}
+である。あらゆる弦倍率 \(c>1\) に対し、弦対半径の変調比 \(\kappa(\beta_E(cR))/\kappa(\beta_E(R))\) は外側正時間井戸 \((r_{E,0}^{\mathrm{null}},\infty)\) の全体で、\(r_{E,0}^{\mathrm{null}}\) 近傍の任意に大きい値から無限遠の \(1\) まで厳密に減少する。この厳密な単調性を \(c_1=\sqrt{3}\) に適用し、DST の符号付き力の外側井戸二分法~\cite{dst-shell}と合わせると、式~\eqref{eq:F-triangle} は \(Z>1/\sqrt{3}\) のとき一意な外側井戸動径平衡 \(R_{\mathrm{eq}}^{\mathrm{tri}}>r_{E,0}^{\mathrm{null}}\) をもち、それは大域的に復元的である（\(r_{E,0}^{\mathrm{null}}<R<R_{\mathrm{eq}}^{\mathrm{tri}}\) で \(F_{\mathrm{out}}(R)>0\)、\(R>R_{\mathrm{eq}}^{\mathrm{tri}}\) で \(F_{\mathrm{out}}(R)<0\)）。\(Z\le 1/\sqrt{3}\) のときは \((r_{E,0}^{\mathrm{null}},\infty)\) 全体で外向き力が厳密に正であり、外側井戸の束縛は存在しない。\(Z=3\) では、その一意な古典正三角形根は
+\begin{equation}
+\label{eq:tri-root}
+R_{\mathrm{eq}}^{\mathrm{tri}}\approx 1.1071\,\ell_E,
+\qquad
+V_{\mathrm{Li}}^{\mathrm{cl}}=k e^{2}\bigl(-9 V_1(R_{\mathrm{eq}}^{\mathrm{tri}})+3 V_1(\sqrt{3}\,R_{\mathrm{eq}}^{\mathrm{tri}})\bigr)\approx -1.5463\,\frac{k e^{2}}{\ell_E},
+\qquad
+K_{\mathrm{tri}}\approx 0.11724
+\end{equation}
+に立つ。ここで \(K\equiv -(\ell_E^{3}/(k e^{2}))F_{\mathrm{out}}'(R_{\mathrm{eq}})>0\) は無次元動径剛性である。（比較として、\(Z=3\) における \(\mathrm{Li}^{+}\) の古典二電子直径は \(C_{\mathrm{far}}=1/4\) であり、より内側の \(R_{\mathrm{eq}}^{\mathrm{diam}}\approx 0.9200\,\ell_E\)、\(V_{\mathrm{Li}^{+}}^{\mathrm{cl}}\approx -1.2671\,k e^{2}/\ell_E\)、\(K_{\mathrm{diam}}\approx 0.13831\) に立つ。）
+
+式~\eqref{eq:tri-root} は \(V_E\) 中の古典的（\(\hbar\to 0\)）点電荷に対して厳密であるが、量子力学はこの古典正三角形を中性リチウムの物理的束縛状態から排除する。量子電子を線形尺度 \(\ell_E\) に閉じ込めると特性運動エネルギー \(T_{\mathrm{groove}}=\hbar^{2}/(2m_e\ell_E^{2})\) を要し、一方、一組の電子--核対の大域的下界は \(|V_{\mathrm{groove}}^{(Z)}|=Z k e^{2}/(4\ell_E)\) である。\(a_0=\hbar^{2}/(m_e k e^{2})\) を用いると、\(Z=3\) における厳密な比は
+\begin{equation}
+\label{eq:kinetic-ratio}
+\frac{T_{\mathrm{groove}}}{|V_{\mathrm{groove}}^{(Z)}|}
+=\frac{2a_0}{Z\ell_E}
+=\frac{2a_0}{3\ell_E}=\frac{2}{3\lambda}
+\qquad (Z=3)
+\end{equation}
+である。\(\ell_C\) においてさえ \(2/(3\alpha)\approx 91.36\) は一をほぼ二桁上回り（そして \(|V_{\mathrm{Li}}^{\mathrm{cl}}|\approx 5.766\,\mathrm{keV}\) は中性リチウムの全束縛エネルギー \(203.49\,\mathrm{eV}\) を二十八倍上回る）、\(r_{\mathrm{cl}}\) では \(2/(3\alpha^{2})\approx 1.25\times 10^{4}\)、\(\ell_Q\) では \(2/(3\lambda_Q)\approx 2.555\times 10^{25}\) となる。さらに正三角形は三電子をすべて一つの等価な殻に置くため、リチウムに観測される \(1s^{2}2s\) の芯--価電子分離と矛盾する。したがって量子リチウムは、\(\mathrm{SU}(2)\) 双対スピノル排他と組んだ全域的な定常量子曲率を通じて、原子半径で束縛されなければならない。
+
+% ============================================================================
+\section{定常量子曲率の釣り合い、\texorpdfstring{\(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\)}{Li III -> Li II -> Li I -> Li-} 系列、および四体反跳}
+\label{sec:stationary}
+% ============================================================================
+
+\subsection{一電子イオン \texorpdfstring{\(\mathrm{Li}^{2+}\)}{Li2+}：換算質量、ディラック微細構造、および同位体シフト}
+\label{sec:LiIII}
+
+CODATA~2018 定数~\cite{codata2018}と \(^{7}\mathrm{Li}\)（\(7.0160034\,\mathrm{u}\)）および \(^{6}\mathrm{Li}\)（\(6.0151229\,\mathrm{u}\)）の原子質量を用い、三電子質量を引き（\(203.5\,\mathrm{eV}/c^{2}\) の電子束縛質量欠損を戻して）核質量 \(m_{^{7}\mathrm{Li}}=1.1647615\times 10^{-26}\,\mathrm{kg}\approx 12{,}786.39\,m_e\) および \(m_{^{6}\mathrm{Li}}=9.9856141\times 10^{-27}\,\mathrm{kg}\approx 10{,}961.90\,m_e\) が得られる。DST の平坦ユークリッド図表 \(\mathbb{R}^{3}\times\mathbb{R}^{3}\)~\cite{dst-qg}上で自由な重心運動を分離すると、二体換算質量 \(\mu_{^{7}\mathrm{Li}}=m_e m_{^{7}\mathrm{Li}}/(m_e+m_{^{7}\mathrm{Li}})\) と換算質量のリュードベリ・エネルギー \(\mathrm{Ry}_{^{7}\mathrm{Li}}=\mathrm{Ry}_{\infty}/(1+m_e/m_{^{7}\mathrm{Li}})\approx 13.604629\,\mathrm{eV}\) が現れる。\(\ell_E=\ell_Q\) において \(\psi_a(r)=\mathrm{e}^{-r/a}\) 上で定常ボーム--シュレーディンガー汎関数 \(E[\psi]=\langle\psi|Q-3k e^{2}V_1|\psi\rangle/\langle\psi|\psi\rangle\) を最小化すると、\(^{7}\mathrm{Li}^{2+}\) の基底ボーア半径と非相対論的基底エネルギー
+\begin{equation}
+\label{eq:LiIII-derived}
+a_{\mathrm{Li}^{2+}}=\frac{\hbar^{2}}{3\mu_{^{7}\mathrm{Li}} k e^{2}}=\frac{a_0}{3}\left(1+\frac{m_e}{m_{^{7}\mathrm{Li}}}\right)\approx 17.6406\,\mathrm{pm},
+\qquad
+E_{1s}^{\mathrm{nr}}(^{7}\mathrm{Li}^{2+})=-9\,\mathrm{Ry}_{^{7}\mathrm{Li}}+O(\lambda_Q)\approx -122.4417\,\mathrm{eV}
+\end{equation}
+が導かれる。非相対論的 \(2p\to 1s\) 間隔 \(\Delta E=\frac{27}{4}\mathrm{Ry}_{^{7}\mathrm{Li}}\approx 91.8312\,\mathrm{eV}\) は、\(\mathrm{Li}\,\mathrm{III}\) の極紫外ライマン \(\alpha\) 波長を \(13.501\,\mathrm{nm}\) に置く（NIST：\(13.500\,\mathrm{nm}\)~\cite{nist-li}）。\(^{7}\mathrm{Li}\) を \(^{6}\mathrm{Li}\) に置き換えると \(9\,\mathrm{Ry}_{\mathrm{Li}}\) は \(122.44166\,\mathrm{eV}\) から \(122.44007\,\mathrm{eV}\) へ下がり、\(^{7}\mathrm{Li}^{2+}\text{--}^{6}\mathrm{Li}^{2+}\) の \(1s\) 通常質量同位体シフト \(1.594\,\mathrm{meV}\)（\(385.4\,\mathrm{GHz}\)）が予言される。
+
+DST の最小結合されたクリフォード因数分解ディラック・セクター~\cite{dst-qg}から、ディラック量子数 \(\kappa=j+\tfrac12\) をもつ水素様準位 \((n,j)\) 上の先頭 \(O((Z\alpha)^{2})\) 相対論的エネルギーずれは
+\begin{equation}
+\label{eq:dirac-fine}
+\Delta E_{n,\kappa}^{\mathrm{Dirac}}
+=-\frac{(Z\alpha)^{2}}{n^{2}}\left(\frac{n}{\kappa}-\frac{3}{4}\right)\frac{Z^{2}\mathrm{Ry}_{\mathrm{Li}}}{n^{2}}
+\end{equation}
+である。\(Z=3\) で式~\eqref{eq:dirac-fine} を評価すると、三つの鋭い分光学的予言が得られる。
+\begin{enumerate}
+  \item \textbf{\(1s_{1/2}\) の相対論的束縛ずれ。} \(n=1,\kappa=1\) で \(\Delta E_{1s_{1/2}}^{\mathrm{Dirac}}=-\frac{81}{4}\alpha^{2}\mathrm{Ry}_{^{7}\mathrm{Li}}\approx -14.670\,\mathrm{meV}\) となり、\(^{7}\mathrm{Li}^{2+}\) の \(1s_{1/2}\) 束縛エネルギーは \(122.4563\,\mathrm{eV}\) へ増える。NIST 値 \(122.45436\,\mathrm{eV}\)（\(987{,}661.0\,\mathrm{cm}^{-1}\)~\cite{nist-li}）を上回る残りの \(1.98\,\mathrm{meV}\) は、\(Z=3\) の QED \(1s\) ラム・シフト \(+1.98\,\mathrm{meV}\) に一致する。
+  \item \textbf{ディラックの \(2s_{1/2}\text{--}2p_{1/2}\) 縮退。} \(2s_{1/2}\) と \(2p_{1/2}\) はともに \(n=2,\kappa=1\) を共有し、同一のずれ \(-\frac{405}{64}\alpha^{2}\mathrm{Ry}_{^{7}\mathrm{Li}}\approx -4.5845\,\mathrm{meV}\) を受ける。観測される \(62{,}765\,\mathrm{MHz}\)（\(259.6\,\mu\mathrm{eV}\)）の分裂~\cite{leventhal1974}は、一粒子ディラック・チャンネルの外にある輻射 QED に由来する。
+  \item \textbf{\(2p_{3/2}\text{--}2p_{1/2}\) 微細構造分裂。} \(\Delta E_{2p_{3/2}}^{\mathrm{Dirac}}=-\frac{81}{64}\alpha^{2}\mathrm{Ry}_{^{7}\mathrm{Li}}\) から \(\Delta E_{2p_{1/2}}^{\mathrm{Dirac}}\) を引くと、厳密な間隔
+  \begin{equation}
+  \label{eq:LiIII-fs}
+  \Delta E_{\mathrm{fs}}\!\left(\mathrm{Li}^{2+}\;2p_{3/2}\text{--}2p_{1/2}\right)
+  =\frac{81}{16}\alpha^{2}\mathrm{Ry}_{^{7}\mathrm{Li}}
+  \approx 3.6676\,\mathrm{meV}
+  \quad\bigl(886.82\,\mathrm{GHz}\bigr)
+  \end{equation}
+  が得られる。これは原子水素の対応する間隔の \(Z^{4}=81\) 倍である。
+\end{enumerate}
+
+\subsection{閉殻のヘリウム様芯 \texorpdfstring{\(\mathrm{Li}^{+}\)}{Li+}（\texorpdfstring{\(1s^{2}\;^{1}S_{0}\)}{1s2 1S0}）：相関ヒレロース基底状態}
+\label{sec:LiII}
+
+第三電子を加える前に、ヘリウムについて確立された厳密な三体重心分解とヒレロース変分の機構~\cite{dst-helium}により、閉じた \(1s^{2}\) 芯イオン \(\mathrm{Li}^{+}\)（\(\mathrm{Li}\,\mathrm{II}\)）を定める。両電子は \(l=0\) 単極子の直交する双対スピノル射線 \(u,u_{\perp}\) を、反対称スピン \(0\) 一重項 \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\) として占め、符号付き三対ポテンシャル \(V_E^{\mathrm{Li}^{+}}=k e^{2}\bigl(-3V_1(r_1)-3V_1(r_2)+V_1(r_{12})\bigr)\) の中で対称な空間振幅 \(\Psi(\mathbf{r}_1,\mathbf{r}_2)=\Psi(\mathbf{r}_2,\mathbf{r}_1)\) を強制する。
+
+ヒレロース座標 \(s=r_1+r_2\)、\(t=r_1-r_2\)、\(u=r_{12}\)（\(0\le|t|\le u\le s<\infty\)）において、偶数の \(b\) をもつあらゆる多項式基底項 \(\mathrm{e}^{-ks}(ks)^{a}(kt)^{b}(ku)^{c}\) は
+\begin{equation}
+\label{eq:hyll-int}
+I(a,b,c)
+=\int_0^{\infty}\!ds\,s^{a}\mathrm{e}^{-2s}\int_0^{s}\!du\,u^{c}\int_{-u}^{u}\!dt\,t^{b}
+=\frac{2}{b+1}\cdot\frac{1}{b+c+2}\cdot\frac{(a+b+c+2)!}{2^{a+b+c+3}}
+\qquad (b\text{ は偶数})
+\end{equation}
+を通じて閉じた有理形で積分される。大域的な尺度最適化は \(k_*=-V/(2T)\)、\(E_*=-V^{2}/(4TS)\) を固定し、厳密なビリアル恒等式 \(2\langle T\rangle_*+\langle V\rangle_*=0\) を満たす~\cite{dst-helium}。\(Z=3\) で式~\eqref{eq:hyll-int} を評価すると、\(\mathrm{Li}^{+}\) の急速な収束階層が得られる。
+\begin{enumerate}
+  \item \textbf{一項の遮蔽単極子一重項（\(\Psi_1=\mathrm{e}^{-ks}\)）。} \(S=1\)、\(T=1\)、\(V=-6+\tfrac58=-\tfrac{43}{8}\) のもとで、ビリアル尺度づけは厳密な有理有効電荷とエネルギー
+  \begin{equation}
+  \label{eq:LiII-1term}
+  k_*=\zeta_*=3-\frac{5}{16}=\frac{43}{16}=2.6875,
+  \qquad
+  E_1(\mathrm{Li}^{+})=-\frac{1849}{256}\,\mathrm{Ha}_{^{7}\mathrm{Li}}\approx -196.523\,\mathrm{eV}
+  \end{equation}
+  を固定し、\(I_2=E_{1s}^{\mathrm{nr}}(\mathrm{Li}^{2+})-E_1(\mathrm{Li}^{+})\approx 74.082\,\mathrm{eV}\)（NIST \(75.6401\,\mathrm{eV}\) の \(97.9\%\)）および \(\langle r_1^{2}+r_2^{2}\rangle=6/\zeta_*^{2}\approx 0.8307\,a_0^{2}\) を与える。
+  \item \textbf{三項の相関ヒレロース一重項（\(\Psi_3=\mathrm{e}^{-ks}(1+c_1 ku+c_2(kt)^{2})\)）。} 有理な代表値 \((c_1,c_2)=(\tfrac{1}{10},\tfrac{1}{50})\) において、無限核質量のエネルギーは \(k_*=2.8294\) で \(E_3=-7.278021\,\mathrm{Ha}\)（厳密な非相対論値 \(-7.279913\,\mathrm{Ha}\)~\cite{pekeris1958} の \(99.974\%\)）まで下がり、\(\langle r_1^{2}+r_2^{2}\rangle=0.8899\,a_0^{2}\)、負の角度相関 \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.02088\,a_0^{2}<0\)、および \(I_2(^{7}\mathrm{Li})=75.588\,\mathrm{eV}\)（NIST の \(0.069\%\) 以内）を与える。
+  \item \textbf{六項の相関ヒレロース一重項。} 基底を有理な代表値 \((c_1,\dots,c_5)=(0.127,0.020,-0.046,0.005,-0.009)\) において \(\Psi_6=\mathrm{e}^{-ks}\bigl(1+c_1 ku+c_2(kt)^{2}+c_3 ks+c_4(ks)^{2}+c_5(ku)^{2}\bigr)\) へ拡張すると、無限核質量のエネルギーは \(k_*=2.7748\) で \(E_6=-7.279271\,\mathrm{Ha}\)（ペケリス値の \(99.991\%\)）まで下がり、\(\langle r_1^{2}+r_2^{2}\rangle=0.8927\,a_0^{2}\)（芯の二乗平均平方根電子半径 \(\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}=0.6681\,a_0\approx 35.35\,\mathrm{pm}\)）、角度反相関 \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.01597\,a_0^{2}<0\)、および正の質量分極 \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.2919\,\mathrm{a.u.}\)（ペケリスの厳密値：\(+0.2890\,\mathrm{a.u.}\)）を与える。換算質量因子と固有質量分極シフト \(\Delta E_{\mathrm{mp}}=\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle(m_e/M)\mathrm{Ha}_\infty\)（\(^{7}\mathrm{Li}^{+}\) で \(+0.621\,\mathrm{meV}\)、\(^{6}\mathrm{Li}^{+}\) で \(+0.725\,\mathrm{meV}\)）を含めると
+  \begin{equation}
+  \label{eq:LiII-6term}
+  E_{\mathrm{tot}}(^{7}\mathrm{Li}^{+})=-198.0630\,\mathrm{eV},
+  \qquad
+  I_2(^{7}\mathrm{Li})=75.6213\,\mathrm{eV},
+  \qquad
+  I_2(^{7}\mathrm{Li})-I_2(^{6}\mathrm{Li})=1.088\,\mathrm{meV}
+  \end{equation}
+  が得られ、\(I_2(^{7}\mathrm{Li})\) は NIST 基準値 \(75.6401\,\mathrm{eV}\)（\(610{,}078.7\,\mathrm{cm}^{-1}\)~\cite{nist-li}）の \(0.025\%\) 以内に入る。\(1.088\,\mathrm{meV}\) の同位体シフトは、通常質量シフト \(0.984\,\mathrm{meV}\) と固有質量分極 \(0.103\,\mathrm{meV}\) に分かれる。
+  \item \textbf{高次ヒレロース--ペケリス極限~\cite{pekeris1958}。} 同じ対称ヒレロース展開を \(-7.2799134\,\mathrm{Ha}\) まで収束させると、\(E_{\mathrm{tot}}(^{7}\mathrm{Li}^{+})=-198.0804\,\mathrm{eV}\) および \(I_2(^{7}\mathrm{Li})=75.6388\,\mathrm{eV}\) が得られる（\(I_2\) に残る \(1.3\,\mathrm{meV}\) は二電子の \(O((Z\alpha)^{2})\) ブライト相対論項と QED ずれである）。
+\end{enumerate}
+中性ヘリウム（\(\sqrt{\langle r^{2}\rangle_{\mathrm{He}}}\approx 57.74\,\mathrm{pm}\)、\(I_1(\mathrm{He})=24.587\,\mathrm{eV}\)）に比べ、核電荷を \(Z=2\) から \(Z=3\) へ増やすと、閉じた \(1s^{2}\) 単極子芯は半径でほぼ \(40\%\) 収縮し、イオン化エネルギーは \(75.64\,\mathrm{eV}\) へ三倍になる。
+
+\subsection{\texorpdfstring{\(\mathrm{Li}\,\mathrm{II}\)}{Li II}（\texorpdfstring{\(\mathrm{Li}^{+}\)}{Li+}）の励起パラ--オルソ・スペクトルと準安定性}
+\label{sec:LiII-excited}
+
+\(\mathrm{Li}^{+}\) は核電荷 \(Z=3\) の二電子ヘリウム様イオンであるため、その一電子励起 \(1s\,2s\) および \(1s\,2p\) 多様体は、ヘリウムと同じく、スピン \(0\) のパラ一重項（\(\Psi_{\mathrm{sing}}\) と対称空間状態の組）とスピン \(1\) のオルソ三重項（対称双対スピノル行列と反対称空間状態の組）へ分裂する~\cite{dst-helium}。非遮蔽の \(Z=3\) 水素様軌道（\(1s(3)\)、\(2s_{\perp}(3/2)\)、\(2p(3)\)）上の一次摂動論において、直接および交換のスレーター積分はハートリー・エネルギーの厳密な有理倍数
+\begin{equation}
+\label{eq:LiII-slater-1st}
+J_{1s,2s}=\frac{17}{27}\,\mathrm{Ha},
+\qquad
+K_{1s,2s}=\frac{16}{243}\,\mathrm{Ha}>0,
+\qquad
+J_{1s,2p}=\frac{59}{81}\,\mathrm{Ha},
+\qquad
+K_{1s,2p}=\frac{112}{2187}\,\mathrm{Ha}>0
+\end{equation}
+へ評価される。双方の交換積分が厳密に正であるため、あらゆるオルソ三重項は対応するパラ一重項より厳密に下にある（\(E(2^{3}S)<E(2^{1}S)\) かつ \(E(2^{3}P)<E(2^{1}P)\)）。調整パラメータを零にし、内電子を裸の核電荷 \(a=3\)、外 \(2p\) 電子を完全遮蔽電荷 \(b=2\) に割り当てるだけで、\(E(2^{3}P)=-\frac{20{,}563}{4096}\,\mathrm{Ha}=-5.02026\,\mathrm{Ha}\) および \(E(2^{1}P)=-\frac{20{,}437}{4096}\,\mathrm{Ha}=-4.98950\,\mathrm{Ha}\) が得られ、すでに厳密な非相対論エネルギーの \(0.15\%\) 以内に入る。
+
+内 \(1s(3)\) 芯上で、厳密に直交化された \(2s\) 振幅 \(R_{2s}(r)=\bigl(1-\tfrac{a+b}{3}r\bigr)\mathrm{e}^{-br}\)（\(\langle R_{1s}|R_{2s}\rangle=0\)）と \(R_{2p}(r)=r\mathrm{e}^{-(b/2)r}\) を用いる変分代表は、四つの励起準位をすべて引き締める。
+\begin{itemize}
+  \item \textbf{\(2^{3}S_{1}\)（\(a=3\)、\(b=\tfrac{6}{5}\)）。} \(E(2^{3}S)=-5.10625\,\mathrm{Ha}\)（厳密な非相対論値：\(-5.11073\,\mathrm{Ha}\)）。
+  \item \textbf{\(2^{1}S_{0}\)（\(a=3\)、\(b=1\) の \(2\times 2\) 配置間相互作用）。} 励起一重項 \(2^{1}S_{0}\) は \(1^{1}S_{0}\) 基底状態と同じ対称性を共有するため、変分崩壊を防ぐには直交基底 \(\bigl\{1s(3)^{2},\,[1s(3)\,2s_{\perp}(1)]_{+}\bigr\}\) 上の \(2\times 2\) ハミルトニアンを対角化する必要がある。\(1s(3)\) は \(\mathrm{Li}^{2+}\) の厳密な一電子固有関数であり \(\langle 1s(3)|2s_{\perp}(1)\rangle=0\) であるため、一電子の非対角行列要素 \(h_{12}=\langle 1s(3)|-\tfrac12\nabla^{2}-3/r|2s_{\perp}(1)\rangle=-\tfrac92\langle 1s|2s_{\perp}\rangle=0\) は恒等的に消え、対角要素 \(H_{11}=-\tfrac{57}{8}\,\mathrm{Ha}\) と \(H_{22}=-5.05264\,\mathrm{Ha}\) は二電子クーロン積分 \(H_{12}^{2}=2[R^{0}(1s,1s;1s,2s_{\perp})]^{2}=0.03629\,\mathrm{Ha}^{2}\) のみで結合する。上側固有値は \(E(2^{1}S)=-5.03527\,\mathrm{Ha}\)（厳密値：\(-5.04088\,\mathrm{Ha}\)）に座る。
+  \item \textbf{\(2^{3}P\)（\(a=3\)、\(b=\tfrac{11}{5}\)）および \(2^{1}P\)（\(a=3\)、\(b=\tfrac{19}{10}\)）。} \(E(2^{3}P)=-5.02286\,\mathrm{Ha}\)（厳密値：\(-5.02772\,\mathrm{Ha}\)）および \(E(2^{1}P)=-4.98976\,\mathrm{Ha}\)（厳密値：\(-4.99335\,\mathrm{Ha}\)）。
+\end{itemize}
+六項ヒレロース \(1^{1}S_{0}\) 基底状態（\(-7.27927\,\mathrm{Ha}\)）と合わせると、これらのエネルギーは \(\mathrm{Li}\,\mathrm{II}\) の厳密な準位順序
+\begin{equation}
+\label{eq:LiII-ordering}
+E(1^{1}S)<E(2^{3}S)<E(2^{1}S)<E(2^{3}P)<E(2^{1}P)<E(\mathrm{Li}^{2+}\;1s)<0
+\end{equation}
+を確立し、その特徴的な光学線と極紫外線を直接予言する（表~\ref{tab:li2-excited}）。すなわち \(\mathrm{Li}\,\mathrm{II}\) の緑色光学三重項 \(2^{3}P\to 2^{3}S\) は \(546.4\,\mathrm{nm}\)（NIST \(548.47\,\mathrm{nm}\)~\cite{nist-li} の \(0.38\%\) 以内）、極紫外共鳴線 \(2^{1}P\to 1^{1}S\) は \(19.90\,\mathrm{nm}\)（NIST \(19.928\,\mathrm{nm}\) の \(0.14\%\) 以内）である。さらに、ヘリウムについて確立された二電子の双対スピノルおよび角の選択則~\cite{dst-helium}は \(\mathrm{Li}^{+}\) に対しても代数的に成り立つ。あらゆる \(s\to s\)（次数 \(0\) から次数 \(0\)）の双極子積分は恒等的に消え、反対称一重項と任意の対称三重項行列の間のスピン非依存な電気双極子行列要素は恒等的に消える。一方、\(s\to p\)（次数 \(1\)）の角双極子積分は厳密に正である。したがって \(\mathrm{Li}^{+}\;2^{3}S_{1}\)（\(\Delta S=1\) かつ \(s\to s\) で二重禁制）と \(\mathrm{Li}^{+}\;2^{1}S_{0}\)（\(s\to s\) でパリティ禁制）はともに一光子電気双極子崩壊に対して準安定であり、\(2^{3}P\to 2^{3}S\) と \(2^{1}P\to 1^{1}S\) は電気双極子許容である。
+
+\begin{table}[ht]
+\centering
+\caption{\(\ell_E=\ell_Q\) の DST における \(\mathrm{Li}\,\mathrm{II}\)（\(\mathrm{Li}^{+}\)）の一電子励起パラ--オルソ項と特徴的な放射遷移、および NIST 分光データ~\cite{nist-li}との比較。}
+\label{tab:li2-excited}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+\(\mathrm{Li}\,\mathrm{II}\) 項 & \(E_{\mathrm{DST}}\) (Ha) & \(E_{\mathrm{exact}}\) (Ha) & 遷移 & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(1^{1}S_{0}\)（六項ヒレロース） & \(-7.27927\) & \(-7.27991\) & \(2^{1}P\to 1^{1}S\)（真空紫外共鳴） & \(19.90\) & \(19.928\) \\
+\(2^{3}S_{1}\)（\(a=3,\,b=\tfrac{6}{5}\)） & \(-5.10625\) & \(-5.11073\) & \(2^{3}P\to 2^{3}S\)（緑色三重項） & \(546.4\) & \(548.47\) \\
+\(2^{1}S_{0}\)（\(2\times 2\) 配置間、\(b=1\)） & \(-5.03527\) & \(-5.04088\) & \(2^{3}S_{1}\to 1^{1}S_{0}\) & \multicolumn{2}{c}{禁制（\(\Delta S=1,\,s\to s\)）} \\
+\(2^{3}P\)（\(a=3,\,b=\tfrac{11}{5}\)） & \(-5.02286\) & \(-5.02772\) & \(2^{1}S_{0}\to 1^{1}S_{0}\) & \multicolumn{2}{c}{禁制（\(s\to s\)）} \\
+\(2^{1}P\)（\(a=3,\,b=\tfrac{19}{10}\)） & \(-4.98976\) & \(-4.99335\) & \(\mathrm{Li}^{2+}\;1s\) 閾値 & \multicolumn{2}{c}{\(-4.50000\,\mathrm{Ha}\)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{四体重心分離と三電子質量分極}
+\label{sec:4body}
+
+中性リチウムは、DST の平坦ユークリッド図表 \(\mathbb{R}^{3}\times(\mathbb{R}^{3})^{3}\) 上で、位置 \(\mathbf{R}\) にある質量 \(M\) の原子核と、位置 \(\mathbf{x}_1,\mathbf{x}_2,\mathbf{x}_3\) にある質量 \(m_e\) の三電子からなる。全重心運動量 \(\mathbf{P}\) と、\(\mathbf{r}_i=\mathbf{x}_i-\mathbf{R}\)（\(i=1,2,3\)）に共役な相対電子運動量 \(\mathbf{p}_i\) を導入すると、実験室運動量は
+\begin{equation}
+\label{eq:4body-mom}
+\mathbf{p}_R=\frac{M}{M+3m_e}\mathbf{P}-\sum_{i=1}^{3}\mathbf{p}_i,
+\qquad
+\mathbf{p}_{x_i}=\frac{m_e}{M+3m_e}\mathbf{P}+\mathbf{p}_i
+\end{equation}
+と書ける。四体の運動エネルギーを展開すると、厳密な代数的恒等式
+\begin{equation}
+\label{eq:4body-cm}
+\frac{\mathbf{p}_R^{2}}{2M}+\sum_{i=1}^{3}\frac{\mathbf{p}_{x_i}^{2}}{2m_e}
+=\frac{\mathbf{P}^{2}}{2(M+3m_e)}
++\frac{1}{2\mu}\sum_{i=1}^{3}\mathbf{p}_i^{2}
++\frac{1}{M}\sum_{1\le i<j\le 3}\mathbf{p}_i\cdot\mathbf{p}_j,
+\qquad
+\mu=\frac{m_e M}{m_e+M}
+\end{equation}
+が得られる。式~\eqref{eq:4body-cm} は、ヘリウムの三体反跳恒等式をリチウムへ直接一般化する。二体換算質量 \(\mu\) が通常質量シフトを支配し、三対の交差演算子 \(H_{\mathrm{mp}}=\frac{1}{M}(\mathbf{p}_1\cdot\mathbf{p}_2+\mathbf{p}_2\cdot\mathbf{p}_3+\mathbf{p}_3\cdot\mathbf{p}_1)\) は核の反跳を通じてあらゆる電子対を結合し、固有質量分極シフトを生む。
+
+\subsection{双対スピノル殻閉包と中性 \texorpdfstring{\(\mathrm{Li}\)}{Li}（\texorpdfstring{\(1s^{2}2s\;^{2}S_{1/2}\)}{1s2 2s 2S1/2}）基底状態}
+\label{sec:LiI-ground}
+
+中性リチウムの第三電子は、なぜ深く束縛された \(1s\) 単極子軌道へ落ちて \(1s^{3}\) 基底状態を作らないのか。その答えは、DST のコンパクトな \(\mathrm{SU}(2)\) 双対スピノル・セクターの厳密な定理である~\cite{dst-qg,dst-shell}。単一の空間軌道 \(\phi_{1s}(\mathbf{r})\) 上で、\(\phi_{1s}\) を対称に共有する任意の三電子状態は、\(\bigwedge^{3}\mathbb{C}^{2}\) の中の完全反対称な三スピノル・テンソルを運ばなければならない。\(\dim_{\mathbb{C}}\mathbb{C}^{2}=2\) であるため
+\begin{equation}
+\label{eq:wedge3}
+\dim_{\mathbb{C}}\!\left(\bigwedge\nolimits^{3}\mathbb{C}^{2}\right)=\binom{2}{3}=0
+\end{equation}
+であり、\(\mathbb{C}^{2}\) 上に非零の完全反対称な階数三双対スピノル・テンソルは存在しない。鳩の巣原理により、\(\{0,1\}\) の三つのスピン添字のうち少なくとも二つは一致するからである。同値に、三電子を一つの共有空間軌道 \(\phi_{1s}\) と任意の双対スピノル射線 \(u,v,w\in\mathbb{C}^{2}\) へ置くあらゆる \(3\times 3\) スレーター行列式は、あらゆるスピン射影 \((s_1,s_2,s_3)\in\{0,1\}^{3}\) において恒等的に消える。したがって双対スピノルのパウリ排他は、中性リチウムの第三電子を、閉じた \(n=1\) 単極子席（収容数 \(2n^{2}=2\)）の外へ、\(n=2\) 殻（収容数 \(2n^{2}=8\)。動径単極子 \(2s\) と三つの \(l=1\) 双極子 \(2p_x,2p_y,2p_z\) からなる）の直交する空間軌道へ押し出す。
+
+最低の三電子定常配置は、直交射線 \((u,u_{\perp})\) 上の \(\phi_{1s}(r)\propto\mathrm{e}^{-ar}\) に二個の芯電子を置き、射線 \(u\) 上の直交単極子軌道 \(\phi_{2s}^{\perp}\) に一個の価電子を置いた二重項スレーター行列式
+\begin{equation}
+\label{eq:Li-det}
+\Psi_{1s^{2}2s}(1,2,3)=\frac{1}{\sqrt{6}}
+\det\!\begin{pmatrix}
+\phi_{1s}(1)u(1) & \phi_{1s}(1)u_{\perp}(1) & \phi_{2s}^{\perp}(1)u(1) \\
+\phi_{1s}(2)u(2) & \phi_{1s}(2)u_{\perp}(2) & \phi_{2s}^{\perp}(2)u(2) \\
+\phi_{1s}(3)u(3) & \phi_{1s}(3)u_{\perp}(3) & \phi_{2s}^{\perp}(3)u(3)
+\end{pmatrix},
+\qquad
+\langle\phi_{1s}|\phi_{2s}^{\perp}\rangle=0
+\end{equation}
+である。\(\ell_E=\ell_Q\) における DST の符号付き六対ポテンシャル \(V_E^{\mathrm{Li}}=k e^{2}\bigl(-3\sum_{i=1}^{3}V_1(r_i)+\sum_{i<j}V_1(r_{ij})\bigr)\) のもとで、式~\eqref{eq:Li-det} 上の定常ボーム--シュレーディンガー・エネルギー汎関数 \(E[\Psi]=\langle\Psi|Q_{123}+V_E^{\mathrm{Li}}|\Psi\rangle/\langle\Psi|\Psi\rangle\) は、厳密なハートリー--フォック・エネルギー表式
+\begin{equation}
+\label{eq:E-Li-HF}
+E(1s^{2}2s)=2h_{1s}+h_{2s}+J_{1s,1s}+2J_{1s,2s}-K_{1s,2s}
+\end{equation}
+へ恒等的に帰着する。ここで \(h_{1s},h_{2s}\) は核場 \(-3k e^{2}/r\) における一電子エネルギー、\(J_{1s,1s}=\tfrac58 a\)、\(J_{1s,2s}\) は直接の芯--価電子クーロン反発、\(K_{1s,2s}>0\) は引力的な同スピン芯--価電子交換積分（価電子と平行スピンの芯電子の間にのみ存在する）である。
+
+\(\mathrm{Li}^{+}\) の統一凍結芯指数 \(a=\zeta_*=\tfrac{43}{16}=2.6875\) 上で、厳密なラプラス積分とスレーター動径積分により式~\eqref{eq:E-Li-HF} を解析的に評価すると、中性リチウムの基底状態収束階層が確立される。
+\begin{enumerate}
+  \item \textbf{二パラメータの直交化単一行列式（ウィルソン／モース--ヤング--ハウアウィッツ~\cite{eckart1930,wilson1933}）。} 二指数の価電子動径振幅 \(R_{2s}^{\perp}(r)\propto r\,\mathrm{e}^{-br}-c\,\mathrm{e}^{-ar}\) をとると、直交係数は \(\langle R_{1s}|R_{2s}^{\perp}\rangle=0\iff c=24a^{3}/(a+b)^{4}\) によって一意に固定され、一つの動径節と、芯尺度 \(a\) で減衰する内側の芯貫通カスプが生まれる。統一芯 \(a=\tfrac{43}{16}\) と有理な価電子指数 \(b=\tfrac{16}{25}=0.64\) において、式~\eqref{eq:E-Li-HF} は
+  \begin{equation}
+  \label{eq:Li-wilson}
+  E_{\mathrm{det}}(1s^{2}2s)=-7.417913\,\mathrm{Ha}
+  \quad\bigl({}^{7}\mathrm{Li}\text{ で }-201.836\,\mathrm{eV}\bigr)
+  \end{equation}
+  に評価され、中性リチウムの厳密な非相対論束縛エネルギー（\(-7.478060\,\mathrm{Ha}\)）の \(99.19\%\) を捉え、制約なしの二指数最適値から \(6\times 10^{-6}\,\mathrm{Ha}\) 以内に入る。この波動関数は、芯--価電子の動径分離を直接示す。\(1s\) 芯の平均半径は \(\langle r\rangle_{1s}=\tfrac{24}{43}\,a_0\approx 0.5581\,a_0\)（\(\sqrt{\langle r^{2}\rangle_{1s}}\approx 34.11\,\mathrm{pm}\)）であるのに対し、\(2s\) 価電子の平均半径は \(\langle r\rangle_{2s}=3.963\,a_0\)（\(\sqrt{\langle r^{2}\rangle_{2s}}=4.327\,a_0\approx 229.0\,\mathrm{pm}\)）まで広がり、空間半径はほぼ七倍跳ぶ。中性 \(\mathrm{Li}\) と単一指数の \(\mathrm{Li}^{+}\) イオンは同一の \(1s(\tfrac{43}{16})^{2}\) 芯を共有するため、式~\eqref{eq:Li-wilson} を \(E_1(\mathrm{Li}^{+})=-\frac{1849}{256}\,\mathrm{Ha}\) から引くと第一イオン化エネルギー
+  \begin{equation}
+  \label{eq:Li-I1-det}
+  I_1^{\mathrm{det}}(^{7}\mathrm{Li})=E_1(\mathrm{Li}^{+})-E_{\mathrm{det}}(\mathrm{Li})=0.19526\,\mathrm{Ha}\approx 5.3128\,\mathrm{eV}
+  \end{equation}
+  が予言され、NIST 値 \(5.39172\,\mathrm{eV}\)~\cite{nist-li} の \(98.5\%\) を回復し、\(n=1\to n=2\) の殻境界をまたぐ十四倍のイオン化落下 \(I_2/I_1=14.03\) を直接再現する。
+  \item \textbf{三指数の単一行列式とハートリー--フォック極限。} 同じ \(a=\tfrac{43}{16}\) 芯上の直交化軌道 \(R_{2s}^{\perp}(r)\propto r\,\mathrm{e}^{-br}-c\,\mathrm{e}^{-dr}\) に、独立な内側カスプ指数 \(d=\tfrac{9}{4}=2.25\) と価電子指数 \(b=\tfrac{33}{50}=0.66\) を許すと、中性リチウムの基底エネルギーは \(-7.418968\,\mathrm{Ha}\)（\(-201.865\,\mathrm{eV}\)）まで下がり、第一イオン化エネルギーは \(I_1=5.3415\,\mathrm{eV}\)（NIST の \(99.1\%\)）へ上がる。動径軌道を数値的ハートリー--フォック極限まで完全に緩めると \(E_{\mathrm{HF}}(\mathrm{Li})=-7.43273\,\mathrm{Ha}\)（芯エネルギー \(E_{\mathrm{HF}}(\mathrm{Li}^{+})=-7.23642\,\mathrm{Ha}\)、\(I_1^{\mathrm{HF}}=5.3415\,\mathrm{eV}\)）が得られ、中性リチウムに残る全相関エネルギー \(0.0453\,\mathrm{Ha}\) は、主として芯内 \(1s^{2}\) 相関（\(0.0435\,\mathrm{Ha}\)）と、小さな \(0.0018\,\mathrm{Ha}\)（\(0.050\,\mathrm{eV}\)）の芯--価電子相関からなることが確認される。
+  \item \textbf{明示的相関をもつ三電子ヒレロース極限（ジェームズ--クーリッジ／ヤン--ドレーク~\cite{james1936,yan1995}）。} 定常ボーム--シュレーディンガー汎関数に明示的な電子間座標 \((r_{12},r_{23},r_{31})\) を含めると、厳密な無限核質量の非相対論基準値 \(E_{\mathrm{nr}}(\mathrm{Li})=-7.47806032\,\mathrm{Ha}\)（\(E_{\mathrm{nr}}(\mathrm{Li}^{+})-E_{\mathrm{nr}}(\mathrm{Li})=0.1981469\,\mathrm{Ha}\)）へ単調に収束する。式~\eqref{eq:4body-cm} の換算質量因子を含めると \(E_{\mathrm{tot}}(^{7}\mathrm{Li})=-203.472\,\mathrm{eV}\) および \(I_1(^{7}\mathrm{Li})=5.39143\,\mathrm{eV}\) が得られ、NIST／ブショーの精密測定 \(5.391721\,\mathrm{eV}=43{,}487.1594\,\mathrm{cm}^{-1}\)~\cite{bushaw2007} から \(0.29\,\mathrm{meV}\)（\(0.005\%\)）以内に入る。\(^{7}\mathrm{Li}\text{--}^{6}\mathrm{Li}\) の第一イオン化同位体シフトでは、式~\eqref{eq:4body-cm} の通常換算質量項が \(16{,}967.9\,\mathrm{MHz}\)（\(70.17\,\mu\mathrm{eV}\)）を寄与し、固有質量分極差 \(\Delta\langle\sum_{i<j}\mathbf{p}_i\cdot\mathbf{p}_j\rangle\approx +0.0128\,\mathrm{a.u.}\) が \(+1{,}100\,\mathrm{MHz}\)（\(4.55\,\mu\mathrm{eV}\)）を加えて、測定値 \(18{,}067.54\,\mathrm{MHz}\)（\(74.72\,\mu\mathrm{eV}\)）~\cite{bushaw2007} に一致する。
+\end{enumerate}
+
+\subsection{リチウム陰イオン \texorpdfstring{\(\mathrm{Li}^{-}\)}{Li-}（\texorpdfstring{\(1s^{2}2s^{2}\;^{1}S_{0}\)}{1s2 2s2 1S0}）と相関駆動の電子親和力}
+\label{sec:Li-anion}
+
+閉殻ヘリウムでは \(1s^{2}\) 単極子席がすでに満席であり、基底状態の \(\mathrm{He}^{-}\) は非束縛である。中性リチウムは \(2s\) 価電子殻に空いた双対スピノル射線 \(u_{\perp}\) を一つもつため、安定な四電子閉殻負イオン \(\mathrm{Li}^{-}\)（\(1s^{2}2s^{2}\;^{1}S_{0}\)）を作る。統一凍結芯 \(1s(\tfrac{43}{16})^{2}\) 上で、直交化された価電子軌道 \(2s_{\perp}(b_s)\) と \(2p(b_p)\) を単純な有理指数 \(b_s=b_p=\tfrac{1}{2}\) に置いて四電子の定常ボーム--シュレーディンガー・エネルギー汎関数を評価すると、\(\mathrm{Li}^{-}\) を束縛するには電子相関が厳密に不可欠である理由が明らかになる。
+\begin{enumerate}
+  \item \textbf{無相関な \(1s^{2}2s^{2}\) 単一行列式は厳密に非束縛である。} 単一配置の期待値
+  \begin{equation}
+  \label{eq:Li-anion-H11}
+  H_{11}=E(1s^{2}2s^{2})=2h_{1s}+2h_{2s}+J_{1s,1s}+4J_{1s,2s}-2K_{1s,2s}+J_{2s,2s}=-7.41057\,\mathrm{Ha}
+  \end{equation}
+  は、統一単一行列式の中性リチウム基底状態 \(E_{\mathrm{det}}(\mathrm{Li})=-7.41791\,\mathrm{Ha}\) より \(+0.200\,\mathrm{eV}\) だけ厳密に上にある。両価電子を同一の球状 \(2s\) 空間振幅に割り当てると重なりが強すぎ、相互クーロン反発 \(J_{2s,2s}\) が遮蔽された核引力を圧倒する。
+  \item \textbf{厳密な \(2\times 2\) 近縮退配置間相互作用 \(\{1s^{2}2s^{2},\,1s^{2}2p^{2}\;({}^{1}S_{0})\}\)。} 中性リチウムでは \(2p\) が \(2s\) のわずか \(1.85\,\mathrm{eV}\) 上にあるため、等方的な角度相関配置 \(|1s^{2}2p^{2};{}^{1}S_{0}\rangle=\frac{1}{\sqrt{3}}\bigl(|2p_x^{2}\rangle+|2p_y^{2}\rangle+|2p_z^{2}\rangle\bigr)\) を混ぜると、二個の価電子は \(\mathrm{Li}^{+}\) 芯の反対側を占めることができる。対角の \(1s^{2}2p^{2}\;({}^{1}S_{0})\) エネルギーは \(H_{22}=2h_{1s}+2h_{2p}+J_{1s,1s}+4J_{1s,2p}-2K_{1s,2p}+F^{0}_{2p,2p}+\tfrac{2}{5}F^{2}_{2p,2p}=-7.26087\,\mathrm{Ha}\) であり、二つの \({}^{1}S_{0}\) 配置を結ぶ厳密な双極子結合行列要素の二乗は \(H_{12}^{2}=\frac{1}{3}[R^{1}(2s,2p;2p,2s)]^{2}=0.004787\,\mathrm{Ha}^{2}\) である。この \(2\times 2\) 有理行列を対角化すると、基底固有値は中性 \(\mathrm{Li}\) より厳密に下がる。
+  \begin{equation}
+  \label{eq:Li-anion-CI}
+  E_{\mathrm{CI}}(\mathrm{Li}^{-})
+  =\frac{H_{11}+H_{22}-\sqrt{(H_{11}-H_{22})^{2}+4H_{12}^{2}}}{2}
+  =-7.43765\,\mathrm{Ha}
+  <E_{\mathrm{det}}(\mathrm{Li}).
+  \end{equation}
+  予言される正のリチウム電子親和力は
+  \begin{equation}
+  \label{eq:Li-EA}
+  \mathrm{EA}_{\mathrm{CI}}(\mathrm{Li})
+  =\bigl(E_{\mathrm{det}}(\mathrm{Li})-E_{\mathrm{CI}}(\mathrm{Li}^{-})\bigr)\,\mathrm{Ha}_{^{7}\mathrm{Li}}
+  =0.537\,\mathrm{eV}
+  \end{equation}
+  であり、最小の二配置有理行列から、測定されるリチウム光脱離電子親和力 \(\mathrm{EA}(\mathrm{Li})=0.618049(20)\,\mathrm{eV}\)~\cite{haeffler1996} の \(87\%\) を回復する（残る \(0.081\,\mathrm{eV}\) は動径の内外 \(2s\,2s'\) と高次 \(\ell\) の角度相関が供給する）。
+\end{enumerate}
+
+表~\ref{tab:energies} は、\(\ell_E=\ell_Q\) における \(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\) の基底束縛エネルギー、逐次イオン化エネルギー、および電子親和力を、NIST および光脱離の観測~\cite{nist-li,bushaw2007,haeffler1996}と並べてまとめる。
+
+\begin{table}[ht]
+\centering
+\caption{\(\ell_E=\ell_Q\) における定常ボーム--シュレーディンガー釣り合いから得た \(^{7}\mathrm{Li}\)（\(\mathrm{Li}\,\mathrm{III}\)、\(\mathrm{Li}\,\mathrm{II}\)、\(\mathrm{Li}\,\mathrm{I}\)、および \(\mathrm{Li}^{-}\)）の基底束縛エネルギー、逐次イオン化エネルギー、および電子親和力と、観測値~\cite{nist-li,bushaw2007,haeffler1996}との比較（排除された \(\ell_C\) の行は参考掲出）。}
+\label{tab:energies}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.36\textwidth}rrr@{}}
+\toprule
+模型／状態 & \(|E_{\mathrm{tot}}|\) (Ha) & \(|E_{\mathrm{tot}}|\) (eV) & 束縛段階 (eV) \\
+\midrule
+古典正三角形（\(\ell_C\)、排除） & --- & \(5.766\times 10^{3}\) & --- \\
+\(\mathrm{Li}\,\mathrm{III}\) 一次ずれ（\(\ell_C\)、排除） & --- & \(101.00\) & \(I_3=101.00\) \\
+\midrule
+\(\mathrm{Li}\,\mathrm{III}\) \(1s_{1/2}\) 非相対論／ディラック（\(\ell_Q\)） & \(4.50000\) & \(122.442\) / \(122.456\) & \(I_3=122.442\) / \(122.456\) \\
+\midrule
+\(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) 一項遮蔽、\(\zeta_*=43/16\) & \(7.22266\) & \(196.5231\) & \(I_2=74.0815\) \\
+\(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) 三項ヒレロース \((1,u,t^{2})\) & \(7.27802\) & \(198.0296\) & \(I_2=75.5879\) \\
+\(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) 六項ヒレロース（反跳を含む） & \(7.27927\) & \(198.0630\) & \(I_2=75.6213\) \\
+\(\mathrm{Li}\,\mathrm{II}\) \(1^{1}S_{0}\) ヒレロース--ペケリス極限~\cite{pekeris1958} & \(7.27991\) & \(198.0804\) & \(I_2=75.6388\) \\
+\midrule
+\(\mathrm{Li}\,\mathrm{I}\) \(2^{2}S_{1/2}\) 二パラメータ単一行列式 & \(7.41791\) & \(201.8359\) & \(I_1=5.3128\) \\
+\(\mathrm{Li}\,\mathrm{I}\) \(2^{2}S_{1/2}\) 三パラメータ単一行列式 & \(7.41897\) & \(201.8646\) & \(I_1=5.3415\) \\
+\(\mathrm{Li}\,\mathrm{I}\) \(2^{2}S_{1/2}\) ハートリー--フォック極限 & \(7.43273\) & \(202.2390\) & \(I_1=5.3415\) \\
+\(\mathrm{Li}\,\mathrm{I}\) \(2^{2}S_{1/2}\) ヒレロース極限~\cite{yan1995} & \(7.47806\) & \(203.4718\) & \(I_1=5.3914\) \\
+\midrule
+\(\mathrm{Li}^{-}\) \(1^{1}S_{0}\) 無相関 \(1s^{2}2s^{2}\) & \(7.41057\) & \(201.6360\) & 非束縛（\(-0.200\)） \\
+\(\mathrm{Li}^{-}\) \(1^{1}S_{0}\) \(2\times 2\) 配置間 \((2s^{2}+2p^{2})\) & \(7.43765\) & \(202.3729\) & \(\mathrm{EA}=0.5370\) \\
+\midrule
+観測（\(^{7}\mathrm{Li}\)、\(\mathrm{Li}^{-}\)）~\cite{nist-li,bushaw2007,haeffler1996} & --- & \(203.4862\) & \(\mathrm{EA}=0.6180\)；\(5.392\)／\(75.640\)／\(122.454\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{スピン二重項代数、芯貫通分裂、およびアルカリ光学スペクトル}
+\label{sec:seat}
+% ============================================================================
+
+\subsection{閉殻一重項芯、不対価電子射線、および厳密な \texorpdfstring{\(g=2\)}{g=2} ゼーマン分裂}
+
+中性リチウムの厳密なスピン代数的性質は、\(\ell_E\) によらず、DST のコンパクトな \(\mathrm{SU}(2)\) 双対セクターと空間パリティのみに依存する。任意の配置 \(1s^{2}\,nl\) において、二個の芯電子は反対称スピン \(0\) 一重項 \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\) を占め、芯の全スピン演算子 \((\boldsymbol{\sigma}\cdot\mathbf{a})\otimes I+I\otimes(\boldsymbol{\sigma}\cdot\mathbf{a})\) はあらゆる軸 \(\mathbf{a}\in\mathbb{R}^{3}\) 上でこれを恒等的に消す~\cite{dst-helium}。したがって三電子の全スピン演算子は、不対の価電子双対スピノル射線 \(v\in\mathbb{C}^{2}\) にのみ作用し、あらゆる一電子励起価電子項 \(1s^{2}\,nl\) に厳密なスピン二重項多重度 \(2S+1=2\)（\(S=\tfrac12\)）を与える。
+
+\(1s^{2}2s\;^{2}S_{1/2}\) 基底状態では、占有された三つの軌道はすべて調和次数 \(l=0\) をもち、二つの空間半回転 \((x,y,z)\mapsto(x,-y,-z)\) と \((x,y,z)\mapsto(-x,-y,z)\) のもとで不変である。水素およびヘリウムと同様~\cite{dst-hydrogen,dst-helium}、この単極子配置に固定された空間ベクトルはすべて恒等的に消える。基底状態の中性リチウムは、永久電気双極子モーメント（線形シュタルク・シフトなし）、軌道磁気モーメント、および一光子 \(s\to s\) 電気双極子振幅をいずれも零で運ぶ。対照的に、DST のクリフォード--ディラック・セクターにおける最小電磁結合は不対価電子射線 \(v\) 上で \(g=2\) を固定し、磁場 \(\mathbf{B}\) の中で \(m_s=\pm\tfrac12\) 準位を
+\begin{equation}
+\label{eq:zeeman}
+\Delta E_{\mathrm{Zeeman}}=2\mu_B|\mathbf{B}|,
+\qquad
+\frac{2\mu_B|\mathbf{B}|}{h}=\frac{e|\mathbf{B}|}{2\pi m_e}
+\in(27.992486,27.992496)\,\mathrm{GHz\,T^{-1}}\cdot|\mathbf{B}|
+\end{equation}
+だけ分離する。これは原子水素の先頭の電子ゼーマン率と同一である（輻射 \(g-2\) 異常、および \(^{7}\mathrm{Li}\) の \(I=\tfrac32\) または \(^{6}\mathrm{Li}\) の \(I=1\) との核超微細結合を除く）。
+
+\subsection{芯貫通、\texorpdfstring{\(\ell\)}{l} 縮退の解除、量子欠損、および輝線}
+\label{sec:excited}
+
+一電子クーロン・ポテンシャルでは、主量子数 \(n\) が等しく軌道次数 \(\ell\) が異なる準位は厳密に縮退する（\(E_{2s}=E_{2p}\)、\(E_{3s}=E_{3p}=E_{3d}\)）。中性リチウムでは、広がった \(1s^{2}\) 単極子電荷雲が核電荷を、\(r\to 0\) 近傍の \(Z=3\) から \(r\gg a_0/2.69\) の \(Z_{\mathrm{eff}}=1\) まで遮蔽する。価電子動径振幅は原点近傍で \(R_{n\ell}(r)\propto r^{\ell}\) と振る舞うため、単極子軌道（\(2s,3s\)、\(\ell=0\)）は核位置で非零のまま \(1s^{2}\) 芯の深部へ貫通し、ほぼ非遮蔽の \(+3e\) 引力を受ける。双極子軌道（\(2p,3p\)、\(\ell=1\)）は原点で線形に消え、四重極軌道（\(3d\)、\(\ell=2\)）は二次で消えてほとんど完全に芯の外に留まる。
+
+この芯貫通分裂を、共通の遮蔽芯 \(1s(\tfrac{43}{16})^{2}\) 上に組んだ直交化スレーター型価電子軌道に対する厳密な三電子スレーター行列式エネルギー
+\begin{equation}
+\label{eq:E-nl}
+E(1s^{2}\,nl)=2h_{1s}+h_{nl}+J_{1s,1s}+2J_{1s,nl}-K_{1s,nl},
+\qquad
+K_{1s,nl}=\frac{1}{2\ell+1}R^{\ell}(R_{1s}R_{nl},R_{1s}R_{nl})>0
+\end{equation}
+を評価することで直接定量する。
+\begin{itemize}
+  \item \textbf{\(1s^{2}2p\)（\(2^{2}P\)）。} \(\ell=1\) の角模様は \(\ell=0\) の芯に自動的に直交するため、\(b=\tfrac{21}{40}=0.525\) の \(R_{2p}(r)\propto r\,\mathrm{e}^{-br}\) は \(E(1s^{2}2p)=-7.350391\,\mathrm{Ha}\) を与える（\(b=0.525\) は純粋な水素様 \(Z_{\mathrm{eff}}=1\) の指数 \(1/2=0.500\) に近い）。
+  \item \textbf{\(1s^{2}3d\)（\(3^{2}D\)）。} 厳密な水素様 \(Z_{\mathrm{eff}}=1\) の指数 \(b=\tfrac{1}{3}\) における \(R_{3d}(r)\propto r^{2}\,\mathrm{e}^{-br}\) は \(E(1s^{2}3d)=-7.278216\,\mathrm{Ha}\) を与える。
+  \item \textbf{\(1s^{2}3s\)（\(3^{2}S\)）および \(1s^{2}3p\)（\(3^{2}P\)）。} \(b=\tfrac{9}{25}=0.36\) において \(R_{3s}^{\perp}(r)\propto r^{2}\mathrm{e}^{-br}-c_1 R_{1s}-c_2 R_{2s}^{\perp}\) を \(1s(\tfrac{43}{16})\) と \(2s_{\perp}(\tfrac{16}{25})\) の双方に直交化すると \(E(1s^{2}3s)=-7.295656\,\mathrm{Ha}\) が得られる。\(R_{3p}^{\perp}(r)\propto (r-c r^{2})\mathrm{e}^{-br}\) を \(2p(\tfrac{21}{40})\) に直交化すると \(c=(b_{2p}+b)/5\) が一意に固定され、\(b=\tfrac{17}{50}=0.34\) で \(E(1s^{2}3p)=-7.279142\,\mathrm{Ha}\) が得られる。
+\end{itemize}
+
+各価電子項の束縛エネルギー \(T_{n\ell}=E_1(\mathrm{Li}^{+})-E(1s^{2}\,nl)\) を、共有芯エネルギー \(E_1(\mathrm{Li}^{+})=-\frac{1849}{256}\,\mathrm{Ha}\) に対して測ると、有効主量子数 \(n^{*}=1/\sqrt{2T_{n\ell}}\) とリッツの量子欠損 \(\delta_{n\ell}=n-n^{*}\) が定義される。
+\begin{equation}
+\label{eq:quantum-defect}
+T_{n\ell}=\frac{\mathrm{Ry}_{\mathrm{Li}}}{\bigl(n-\delta_{n\ell}\bigr)^{2}},
+\qquad
+\delta_{2s}=0.400,\quad \delta_{3s}=0.383,\quad
+\delta_{2p}=0.022,\quad \delta_{3p}=0.025,\quad
+\delta_{3d}=0.0001.
+\end{equation}
+これらの統一単一行列式エネルギーは、中性リチウムの厳密なアルカリ準位順序
+\begin{equation}
+\label{eq:term-order}
+E(2^{2}S)<E(2^{2}P)<E(3^{2}S)<E(3^{2}P)<E(3^{2}D)<E_1(\mathrm{Li}^{+}\;1^{1}S)<0
+\end{equation}
+を直ちに証明し、エネルギー差から中性リチウムの特徴的な光学発光スペクトルを直接予言する（表~\ref{tab:excited}）。特に基本遷移 \(2p\to 2s\) は \(\Delta E=0.06752\,\mathrm{Ha}=1.8372\,\mathrm{eV}\) に評価され、炎色反応の真紅共鳴線を \(674.8\,\mathrm{nm}\) に置く。これは NIST 波長 \(670.78\,\mathrm{nm}\) の \(0.6\%\) 以内である。紫外主系列線 \(3p\to 2s\)（\(328.4\,\mathrm{nm}\) 対 \(323.26\,\mathrm{nm}\)）、赤外鋭系列線 \(3s\to 2p\)（\(832.5\,\mathrm{nm}\) 対 \(812.64\,\mathrm{nm}\)）、橙色拡散系列線 \(3d\to 2p\)（\(631.3\,\mathrm{nm}\) 対 \(610.36\,\mathrm{nm}\)）も、共有 \(1s(\tfrac{43}{16})^{2}\) 芯上の単一行列式解析軌道のみを用いて、観測と \(1.6\%\text{--}3.4\%\) で一致する。
+
+\begin{table}[ht]
+\centering
+\caption{\(\ell_E=\ell_Q\) の DST における中性 \(^{7}\mathrm{Li}\) の価電子束縛エネルギー \(T_{n\ell}\)（\(\mathrm{Li}^{+}\) に相対するハートリー）、量子欠損 \(\delta_{n\ell}\)、および主要な電気双極子波長の計算値と、NIST 分光データ~\cite{nist-li}との比較。}
+\label{tab:excited}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{\quad}lrr@{}}
+\toprule
+項 & \(T_{\mathrm{DST}}\) (Ha) & \(T_{\mathrm{NIST}}\) (Ha) & \(\delta_{\mathrm{DST}}\) & \(\delta_{\mathrm{NIST}}\) & 遷移 & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(2^{2}S\) & \(0.19526\) & \(0.19814\) & \(0.400\) & \(0.412\) & \(2p\to 2s\)（真紅共鳴） & \(674.8\) & \(670.78\) \\
+\(2^{2}P\) & \(0.12774\) & \(0.13024\) & \(0.022\) & \(0.041\) & \(3p\to 2s\)（紫外主系列） & \(328.4\) & \(323.26\) \\
+\(3^{2}S\) & \(0.07300\) & \(0.07418\) & \(0.383\) & \(0.404\) & \(3s\to 2p\)（赤外鋭系列） & \(832.5\) & \(812.64\) \\
+\(3^{2}P\) & \(0.05649\) & \(0.05723\) & \(0.025\) & \(0.044\) & \(3d\to 2p\)（橙色拡散系列） & \(631.3\) & \(610.36\) \\
+\(3^{2}D\) & \(0.05556\) & \(0.05561\) & \(0.0001\) & \(0.0014\) & \(\mathrm{Li}\,\mathrm{III}\;2p\to 1s\)（ライマン \(\alpha\)） & \(13.501\) & \(13.500\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{スピン--軌道二重項、\texorpdfstring{\(2^{2}P\)}{2 2P} の放射寿命、および双極子選択則}
+\label{sec:fs-selection}
+
+DST の角双極子選択則~\cite{dst-hydrogen}により、一光子電気双極子遷移は \(\Delta S=0\) かつ \(\Delta\ell=\pm 1\) を要求し、中性リチウムのスペクトルを主系列（\(np\leftrightarrow 2s\)）、鋭系列（\(ns\leftrightarrow 2p\)）、拡散系列（\(nd\leftrightarrow 2p\)）のアルカリ系列へきれいに分割する一方、\(3s\to 2s\) と \(3d\to 2s\) の直接一光子崩壊を禁じる。\(2^{2}P\) 状態では、DST のクリフォード--ディラック・スピン--軌道結合が、価電子双対スピノル射線（\(s=\tfrac12\)）に結合した軌道角運動量（\(\ell=1\)）を \(2^{2}P_{3/2}\) と \(2^{2}P_{1/2}\) の二重項へ分裂させる。\(2p\) 軌道はほとんど完全に \(1s^{2}\) 芯の外にあるため（\(\delta_{2p}\approx 0.04\)）、水素様 \(Z_{\mathrm{eff}}=1\) のディラック間隔 \(\frac{1}{16}\alpha^{2}\mathrm{Ry}_{\mathrm{Li}}\approx 0.3652\,\mathrm{cm}^{-1}\) は、測定される \(2^{2}P_{3/2}\text{--}2^{2}P_{1/2}\) 分裂 \(0.3350\,\mathrm{cm}^{-1}\)（\(41.53\,\mu\mathrm{eV}\)、\(10.04\,\mathrm{GHz}\)、\(Z_{\mathrm{eff}}^{\mathrm{so}}\approx 0.979\) に対応）~\cite{nist-li} の厳密な尺度をすでに与える。\(0.3652\,\mathrm{cm}^{-1}\) からのわずかな減少は、\(2p\) 電子と \(1s^{2}\) 芯の間の二電子ブライト・スピン--他軌道遮蔽に由来し、一粒子ディラック・チャンネルの外にある。
+
+DST の平坦図表上の最小電磁結合は、動径双極子積分から、中性リチウムの \(2^{2}P\to 2^{2}S\) 真紅共鳴遷移の自発放射崩壊率 \(A_{2p\to 2s}\)、寿命 \(\tau(2^{2}P)=1/A_{2p\to 2s}\)、および自然線幅 \(\Gamma/(2\pi)=A_{2p\to 2s}/(2\pi)\) を直接固定する。
+\begin{equation}
+\label{eq:Li-lifetime}
+A_{2p\to 2s}=\frac{4\alpha^{3}}{9}\bigl(\Delta E_{2p-2s}\bigr)^{3}\bigl|\langle R_{2s}^{\perp}|r|R_{2p}\rangle\bigr|^{2}\frac{E_h}{\hbar}
+=\frac{2\alpha^{3}}{3}\bigl(\Delta E_{2p-2s}\bigr)^{2}f_{2s\to 2p}\,\frac{E_h}{\hbar}.
+\end{equation}
+二乗動径双極子積分が \(|\langle R_{2s}^{\perp}|r|R_{2p}\rangle|^{2}=17.820\,a_0^{2}\)、\(\Delta E_{2p-2s}=0.06752\,\mathrm{Ha}\) である統一凍結芯軌道 \(R_{2s}^{\perp}(\tfrac{16}{25})\) と \(R_{2p}(\tfrac{21}{40})\) 上で式~\eqref{eq:Li-lifetime} を評価すると、\(A_{2p\to 2s}^{\mathrm{DST}}=3.917\times 10^{7}\,\mathrm{s}^{-1}\) が得られ、放射寿命 \(\tau(2^{2}P)=25.53\,\mathrm{ns}\)（精密光会合測定 \(\tau=27.102(7)\,\mathrm{ns}\)~\cite{mcalexander1996} の \(5.8\%\) 以内）と自然線幅 \(\Gamma/(2\pi)=6.23\,\mathrm{MHz}\)（観測：\(5.872\,\mathrm{MHz}\)）が予言される。相関振動子強度 \(f_{2s\to 2p}=0.7470\) と測定遷移エネルギー \(\Delta E_{2p-2s}=0.067907\,\mathrm{Ha}\) を式~\eqref{eq:Li-lifetime} に代入すると、崩壊率は \(A_{2p\to 2s}=3.689\times 10^{7}\,\mathrm{s}^{-1}\) へ精緻化され、\(\tau(2^{2}P)=27.11\,\mathrm{ns}\) および \(\Gamma/(2\pi)=5.871\,\mathrm{MHz}\) が得られる。
+
+\subsection{基底状態のフェルミ接触超微細分裂と芯スピン分極}
+\label{sec:hyperfine}
+
+中性リチウムの \(1s^{2}2s\;^{2}S_{1/2}\) 基底状態において、不対電子スピン（\(g_e=2\)）と、スピン \(I\)・磁気双極子モーメント \(\mu_I\) をもつ原子核との磁気双極子相互作用は、核原点におけるフェルミ接触スピン密度 \(\rho_s(0)=\rho_{\uparrow}(0)-\rho_{\downarrow}(0)\) を通じて働き、\(F=I+\tfrac12\) と \(F=I-\tfrac12\) の超微細準位を
+\begin{equation}
+\label{eq:hfs-formula}
+\Delta\nu_{\mathrm{hfs}}(I)
+=\left(I+\frac{1}{2}\right)\frac{2\mu_0}{3h}\,g_e\mu_B\frac{\mu_I}{I}\,\frac{\rho_s(0)}{a_0^{3}}
+\end{equation}
+だけ分離する。二つの安定リチウム同位体の測定核磁気モーメントは \(\mu_{^{7}\mathrm{Li}}=+3.256427\,\mu_N\)（\(I=\tfrac32\)）および \(\mu_{^{6}\mathrm{Li}}=+0.822047\,\mu_N\)（\(I=1\)）である~\cite{beckmann1974}。中性リチウムのスレーター行列式から \(\rho_s(0)\) を評価すると、交換駆動の芯スピン分極が本質的な役割を担うことが露出する。
+\begin{enumerate}
+  \item \textbf{スピン制限行列式（\(1s(\tfrac{43}{16})^{2}\,2s_{\perp}(\tfrac{16}{25})\)）。} 双方の \(1s\) 芯電子が同一の空間指数 \(a=\tfrac{43}{16}\) を共有するよう強制されると、それらの接触密度は恒等的に打ち消し合い、直交化された価電子カスプのみが寄与する。\(\rho_s^{\mathrm{RHF}}(0)=|\phi_{2s}^{\perp}(0)|^{2}=0.1690\,a_0^{-3}\) である。式~\eqref{eq:hfs-formula} は \(\Delta\nu_{\mathrm{RHF}}(^{7}\mathrm{Li})=586.6\,\mathrm{MHz}\) および \(\Delta\nu_{\mathrm{RHF}}(^{6}\mathrm{Li})=166.6\,\mathrm{MHz}\) を与え、原子ビーム測定 \(803.504\,\mathrm{MHz}\) および \(228.205\,\mathrm{MHz}\)~\cite{beckmann1974} を系統的に下回る。
+  \item \textbf{スピン分極した非制限行列式（\(1s\uparrow(a_{\uparrow})\,1s\downarrow(a_{\downarrow})\,2s_{\perp}\uparrow(b)\)）。} 厳密な三電子エネルギー汎関数において、引力的な芯--価電子交換 \(-K(1s\uparrow,2s\uparrow)\) は価電子と平行スピンの芯電子 \(1s\uparrow\) の間にのみ働き、\(1s\downarrow\) は \(2s\uparrow\) との直接クーロン反発のみを受ける。\(\langle 1s\uparrow|2s_{\perp}\uparrow\rangle=0\) を保ち、有理な代表値 \((a_{\uparrow},a_{\downarrow},b)=(\tfrac{2693}{1000},\tfrac{67}{25},\tfrac{16}{25})\) で \(a_{\uparrow}\neq a_{\downarrow}\) を許すと、全エネルギーはスピン制限行列式より厳密に下がり（\(E_{\mathrm{UHF}}=-7.417946\,\mathrm{Ha}<-7.417913\,\mathrm{Ha}\)）、平行スピン芯軌道は収縮する（\(a_{\uparrow}>a_{\downarrow}\)）。この芯の収縮は厳密に正の芯接触スピン密度 \(\rho_{1s\uparrow}(0)-\rho_{1s\downarrow}(0)=(a_{\uparrow}^{3}-a_{\downarrow}^{3})/\pi=+0.0896\,a_0^{-3}\) を生み、全核スピン密度を \(\rho_s^{\mathrm{UHF}}(0)=0.2584\,a_0^{-3}\)（厳密な相関値 \(0.2312\,a_0^{-3}\) と比較）へ上げ、超微細分裂を
+  \begin{equation}
+  \label{eq:hfs-uhf}
+  \Delta\nu_{\mathrm{UHF}}(^{7}\mathrm{Li})=896.8\,\mathrm{MHz},
+  \qquad
+  \Delta\nu_{\mathrm{UHF}}(^{6}\mathrm{Li})=254.7\,\mathrm{MHz}
+  \end{equation}
+  まで増やす。したがってスピン制限とスピン分極の単一行列式は、\(^{7}\mathrm{Li}\)（\(586.6<803.504<896.8\,\mathrm{MHz}\)）と \(^{6}\mathrm{Li}\)（\(166.6<228.205<254.7\,\mathrm{MHz}\)）の双方について、測定された基底超微細分裂を下と上から挟み、正の芯スピン分極がリチウムに観測されるフェルミ接触相互作用のおよそ三分の一を担うことを証明する。
+  \item \textbf{パラメータなしの超微細同位体比。} 電子接触密度 \(\rho_s(0)\) は式~\eqref{eq:hfs-formula} において \(^{7}\mathrm{Li}\) と \(^{6}\mathrm{Li}\) の間で恒等的に打ち消されるため、DST は電子パラメータなしに厳密な点核超微細比を固定する。
+  \begin{equation}
+  \label{eq:hfs-ratio}
+  \frac{\Delta\nu_{\mathrm{hfs}}(^{7}\mathrm{Li})}{\Delta\nu_{\mathrm{hfs}}(^{6}\mathrm{Li})}
+  =\frac{\bigl(\tfrac32+\tfrac12\bigr)\,\mu_{^{7}\mathrm{Li}}/\tfrac32}{\bigl(1+\tfrac12\bigr)\,\mu_{^{6}\mathrm{Li}}/1}
+  =\frac{8\,\mu_{^{7}\mathrm{Li}}}{9\,\mu_{^{6}\mathrm{Li}}}
+  =3.5212.
+  \end{equation}
+  これは観測比 \(803.5041/228.2053=3.5210\) と \(0.005\%\) で一致する（\(5\times 10^{-5}\) の残差は有限核磁化のボーア--ワイスコップ異常である）。
+\end{enumerate}
+
+% ============================================================================
+\section{電磁応答：常磁性、芯の反磁性、価電子分極率、および分散}
+\label{sec:response}
+% ============================================================================
+
+\subsection{価電子常磁性と閉殻芯のランジュバン反磁性}
+\label{sec:magnetism}
+
+リチウムは第一イオン化境界をまたいで、際立った磁気的対照を示す。
+\begin{itemize}
+  \item \textbf{中性 \(\mathrm{Li}\)（\(1s^{2}2s\;^{2}S_{1/2}\)）。} 不対の \(2s\) 双対スピノル射線は \(S=\tfrac12\) とディラック \(g=2\) を運ぶため、孤立原子リチウムは強く常磁性であり、有効磁気モーメント \(\mu_{\mathrm{eff}}=g\sqrt{S(S+1)}\,\mu_B=\sqrt{3}\,\mu_B\) とキュリー・モル磁化率 \(\chi_m^{\mathrm{Curie}}=N_A\mu_0\mu_B^{2}/(k_B T)\) をもつ。これはあらゆる実験室温度で、下にある軌道反磁性を圧倒する。
+  \item \textbf{閉殻陽イオン \(\mathrm{Li}^{+}\)（\(1s^{2}\;^{1}S_{0}\)）。} \(2s\) 電子を取り去ると、満たされた単極子一重項（\(L=0\)、\(S=0\)）が残り、線形常磁性は恒等的に消える。DST の平坦図表上の最小結合は、厳密なランジュバン反磁化率~\cite{dst-helium} \(\chi_m(\mathrm{Li}^{+})=-\frac{N_A\mu_0 e^{2}}{6m_e}\langle r_1^{2}+r_2^{2}\rangle_{\mathrm{Li}^{+}}\) を与える。六項相関ヒレロース \(\mathrm{Li}^{+}\) 基底状態（\(\langle r_1^{2}+r_2^{2}\rangle=0.8927\,a_0^{2}\)）上で評価すると
+  \begin{equation}
+  \label{eq:Li-diamag}
+  \chi_m(\mathrm{Li}^{+})=-8.885\times 10^{-12}\,\mathrm{m^{3}\,mol^{-1}}
+  \quad\bigl(-7.07\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\bigr)
+  \end{equation}
+  が得られ、\(\mathrm{Li}^{+}\) の標準的なイオン反磁化率（\(-0.6\) から \(-0.7\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)）と一致し、中性ヘリウム（\(-1.886\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)）に対する \(\langle r_1^{2}+r_2^{2}\rangle\) の \(2.67\) 倍の収縮を反映する。
+\end{itemize}
+
+\subsection{静電双極子分極率：固い \texorpdfstring{\(\mathrm{Li}^{+}\)}{Li+} 芯と広がった \texorpdfstring{\(2s\)}{2s} 価電子殻}
+\label{sec:polarizability}
+
+\(z\) 軸方向の一様静電場 \(\mathcal{E}\) において、二次シュタルク・シフト \(\Delta E^{(2)}=-\tfrac12\alpha_d\mathcal{E}^{2}\) は、ほぼ三桁にわたるリチウムの芯--価電子階層を露出する。
+\begin{enumerate}
+  \item \textbf{固い \(\mathrm{Li}^{+}\) 芯の分極率。} ヘリウムで用いた厳密な二パラメータ変分双極子歪み \(f(\mathbf{r}_1,\mathbf{r}_2)=c_1(z_1+z_2)+c_2(r_1 z_1+r_2 z_2)\)~\cite{dst-helium} を \(\mathrm{Li}^{+}\) の閉じた \(1s^{2}\) 芯に適用すると、一項遮蔽単極子（\(\zeta_*=\tfrac{43}{16}\)）上で厳密な有理値 \(\alpha_d(\zeta)=9/\zeta^{4}=\frac{589{,}824}{3{,}418{,}801}\approx 0.1725\,a_0^{3}\)、\((c_1,c_2)=(\tfrac{1}{10},\tfrac{1}{50})\) の三項ヒレロース状態上で \(0.1879\,a_0^{3}\)、六項ヒレロース状態上で
+  \begin{equation}
+  \label{eq:pol-Liplus}
+  \alpha_d(\mathrm{Li}^{+})=0.1940\,a_0^{3}
+  \qquad\bigl(\text{厳密基準値：}0.1925\,a_0^{3}\bigr)
+  \end{equation}
+  が得られる。これは中性ヘリウム（\(1.3832\,a_0^{3}\)）より七倍以上硬く、おおむね \((27/43)^{4}\approx 0.155\) で尺度づけられる。
+  \item \textbf{巨大な中性 \(\mathrm{Li}\) 価電子分極率。} 中性リチウムの静的分極率は厳密な状態和恒等式 \(\alpha_d=\sum_{k} f_{0k}/(E_k-E_0)^{2}\) に従う。ここで \(f_{2s\to 2p}=\frac{2}{3}\Delta E_{2p-2s}|\langle R_{2s}|r|R_{2p}\rangle|^{2}\) は \(2s\to 2p\) 双極子振動子強度の総和である。\(2p\) 準位は \(2s\) のわずか \(\Delta E_{2p-2s}=0.06791\,\mathrm{Ha}\)（\(1.848\,\mathrm{eV}\)）上にあり、トーマス--ライヘ--クーンの振動子強度和則の四分の三を運ぶため、単一の \(2s\to 2p\) 共鳴が \(\alpha_d(\mathrm{Li})\) を完全に支配する。統一凍結芯軌道 \(R_{2s}^{\perp}(\tfrac{16}{25})\) と \(R_{2p}(\tfrac{21}{40})\) 上で、二乗動径双極子積分は解析的に \(|\langle R_{2s}^{\perp}|r|R_{2p}\rangle|^{2}=17.820\,a_0^{2}\)（\(|\langle R_{2s}^{\perp}|r|R_{2p}\rangle|=4.221\,a_0\)、\(|\langle 2s|z|2p_z\rangle|=2.437\,a_0\)）と評価され、\(f_{2s\to 2p}^{\mathrm{DST}}=0.802\)（厳密値：\(0.7470\)）と二準位共鳴分極率
+  \begin{equation}
+  \label{eq:pol-Li}
+  \alpha_d^{(2s\to 2p)}(\mathrm{Li})
+  =\frac{f_{2s\to 2p}}{\bigl(\Delta E_{2p-2s}\bigr)^{2}}
+  \approx 175.9\,a_0^{3}\;\bigl(\text{DST 一行列式}\bigr),
+  \qquad
+  162.0\,a_0^{3}\;\bigl(\text{厳密な }f_{2s\to 2p}\text{ と }\Delta E_{2p-2s}\bigr)
+  \end{equation}
+  を与える。これは中性リチウムの測定静的双極子分極率 \(\alpha_d(\mathrm{Li})=164.11\,a_0^{3}\)~\cite{puchalski2011} の \(98.7\%\) を直接占め（残る \(\sim 2.1\,a_0^{3}\) は高次 \(np\) 遷移と \(0.1925\,a_0^{3}\) の芯が供給する）、双対スピノル殻閉包は原子分極率を \(\alpha_d(\mathrm{Li})/\alpha_d(\mathrm{He})\approx 119\) 倍および \(\alpha_d(\mathrm{Li})/\alpha_d(\mathrm{Li}^{+})\approx 850\) 倍に増幅する。
+  \item \textbf{長距離 \(\mathrm{Li}\text{--}\mathrm{Li}\) ロンドン分散。} 支配的な \(2s\to 2p\) 共鳴間隔 \(\Delta E_{2p-2s}\) と静的分極率 \(\alpha_d(\mathrm{Li})\) をロンドンの分散公式~\cite{london1930}へ代入すると
+  \begin{equation}
+  \label{eq:C6-Li}
+  C_6(\mathrm{Li}\text{--}\mathrm{Li})
+  \approx\frac{3}{4}\,\Delta E_{2p-2s}\,\alpha_d^{2}
+  \approx 1372\,E_h a_0^{6}\;\bigl(\text{一行列式からは }1568\,E_h a_0^{6}\bigr)
+  \end{equation}
+  が得られ、厳密な第一原理分散係数 \(1393.4\,E_h a_0^{6}\)~\cite{yan1996} の \(1.5\%\) 以内に入り、ヘリウムの \(1.461\,E_h a_0^{6}\) のほぼ千倍に達する。
+\end{enumerate}
+
+% ============================================================================
+\section{化学結合：\texorpdfstring{\(\mathrm{Li}_{2}\)}{Li2} 一重項二量体、体心立方金属、および \texorpdfstring{\(^{7}\mathrm{Li}/^{6}\mathrm{Li}\)}{7Li/6Li} の量子統計}
+\label{sec:bonding}
+% ============================================================================
+
+\subsection{\texorpdfstring{\(\mathrm{Li}_{2}\)}{Li2} の共有結合 \texorpdfstring{\(2s\)}{2s} 一重項、\texorpdfstring{\(\mathrm{LiH}\)}{LiH} のイオン性交差、および化学的一価性}
+\label{sec:Li2}
+
+二個の中性リチウム原子はなぜ安定な共有結合分子 \(\mathrm{Li}_{2}\)（\(\mathrm{X}\,{}^{1}\Sigma_{g}^{+}\)）を作るのに、二個の閉殻ヘリウム原子は厳密なパウリ斥力を受けるのか~\cite{dst-helium}。その答えは、芯と価電子の動径尺度が指数関数的に分離していることにある。\(\mathrm{Li}_{2}\) の観測平衡核間距離 \(R_e=2.6729\,\text{\AA}=5.0510\,a_0\)~\cite{huber1979} において、統一芯指数 \(a=\tfrac{43}{16}=2.6875\) は尺度づけられた芯間隔 \(x_{\mathrm{core}}=a R_e=13.575\) を与えるため、二中心 \(1s\) 芯重なり \(S_{1s}(x)=(1+x+x^{2}/3)\mathrm{e}^{-x}\) は
+\begin{equation}
+\label{eq:Li2-core-overlap}
+S_{1s}(a R_e)\approx 9.67\times 10^{-5}\ll 1
+\end{equation}
+まで潰れる。対照的に、広がった \(2s\) 価電子軌道（\(b=\tfrac{16}{25}\)、\(x_{\mathrm{val}}=b R_e=3.233\)）の二中心重なりは、節のない厳密な \(2s\) 重なり積分
+\begin{equation}
+\label{eq:Li2-val-overlap}
+S_{2s}(x)=\left(1+x+\frac{4}{9}x^{2}+\frac{1}{9}x^{3}+\frac{1}{45}x^{4}\right)\mathrm{e}^{-x},
+\qquad
+S_{2s}(b R_e)\approx 0.594
+\end{equation}
+によって評価され、\(1s\) 芯重なり~\eqref{eq:Li2-core-overlap} を \(6{,}100\) 倍以上上回り、\(\mathrm{H}_{2}\) の共有結合重なり領域（\(R_e=1.401\,a_0\) で \(S_{1s}=0.687\)）に直接座る。したがって \(\mathrm{He}_{2}\) を非束縛に保つ閉殻パウリ反結合斥力 \(4S(S H_{AA}-H_{AB})/(1-S^{2})\) は、\(R_e=5.05\,a_0\) にある \(\mathrm{Li}_{2}\) の固い \(1s^{2}\) 芯に対して指数関数的に抑えられる。一方、二つの \(2s\) 価電子軌道は核間中央面をまたいで強く重なり、対称結合軌道 \(\sigma_g(2s)\) 上で DST の反対称 \(\mathrm{SU}(2)\) 双対スピノル一重項 \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\) へ対を組む。これは \(\mathrm{H}_{2}\) と同じヘルマン--ファインマン平衡釣り合い~\cite{dst-hydrogen}を満たす。価電子三重項（\({}^{3}\Sigma_{u}^{+}\)）はおおむね斥力的であり、式~\eqref{eq:C6-Li} に由来する浅いファンデルワールス井戸のみを残す。
+
+\(2s\) 動径振幅は水素の \(1s\) 軌道のおよそ四倍広く、芯--価電子のパウリ直交性が維持する内側動径節をもつため、\(\mathrm{Li}_{2}\) の共有結合は \(\mathrm{H}_{2}\) より対応して長く柔らかい。\(R_e=2.6729\,\text{\AA}=5.0510\,a_0\)（\(\mathrm{H}_{2}\) では \(0.74144\,\text{\AA}\)）、電子井戸深さ \(D_e=1.0559\,\mathrm{eV}\)（\(8516.6\,\mathrm{cm}^{-1}\)）、調和振動定数 \(\omega_e=351.43\,\mathrm{cm}^{-1}\)（\(\omega_e x_e=2.595\,\mathrm{cm}^{-1}\)、零点エネルギー \(E_{\mathrm{ZPE}}=\tfrac12\omega_e-\tfrac14\omega_e x_e=175.07\,\mathrm{cm}^{-1}=0.0217\,\mathrm{eV}\)、したがって \(D_0=D_e-E_{\mathrm{ZPE}}=1.034\,\mathrm{eV}\)）である~\cite{huber1979}。\(R_e=2.6729\,\text{\AA}\) と原子換算質量 \(m_{^{7}\mathrm{Li}}/2\) から、剛体回転子の平衡定数は直接
+\begin{equation}
+\label{eq:Be-Li2}
+B_e(^{7}\mathrm{Li}_{2})=\frac{\hbar}{4\pi c\,(m_{^{7}\mathrm{Li}}/2)\,R_e^{2}}=0.67262\,\mathrm{cm}^{-1},
+\qquad
+B_e(^{6}\mathrm{Li}_{2})=0.78454\,\mathrm{cm}^{-1}
+\end{equation}
+と導かれ、フーバーとヘルツベルクの \(B_e(^{7}\mathrm{Li}_{2})=0.67264\,\mathrm{cm}^{-1}\)~\cite{huber1979} と有効数字四桁で一致する。
+
+\(\mathrm{LiH}\) や \(\mathrm{LiF}\) のような異核の水素化物およびハロゲン化物では、低い \(I_1(\mathrm{Li})=5.3917\,\mathrm{eV}\) と越えがたい \(I_2(\mathrm{Li})=75.640\,\mathrm{eV}\) が組み合わさり、不活性な \(1s^{2}\) ヘリウム様 \(\mathrm{Li}^{+}\) 芯をそのまま残して、単一の \(2s\) 価電子だけを移す。これがリチウムの厳密な化学的一価性（\(\mathrm{Li}^{+}\)）を強制する。具体的には水素化リチウム（\(\mathrm{LiH}\)）について、漸近的な電子移動のエネルギー代価 \(I_1(\mathrm{Li})-\mathrm{EA}(\mathrm{H})=5.3917-0.7542=4.6375\,\mathrm{eV}\) を点電荷クーロン引力 \(k e^{2}/R\) と等置すると、イオン性--共有結合交差半径は
+\begin{equation}
+\label{eq:LiH-cross}
+R_{\mathrm{cross}}(\mathrm{LiH})=\frac{k e^{2}}{I_1(\mathrm{Li})-\mathrm{EA}(\mathrm{H})}=5.868\,a_0=3.105\,\text{\AA}\gg R_e(\mathrm{LiH})=1.595\,\text{\AA}
+\end{equation}
+に定まる。平衡結合長 \(R_e(\mathrm{LiH})=1.595\,\text{\AA}\)~\cite{huber1979} は \(R_{\mathrm{cross}}\) のかなり内側に座るため、\(\mathrm{LiH}\) の基底状態は強く極性をもつ。測定された永久電気双極子モーメント \(\mu(^{7}\mathrm{LiH})=5.882\,\mathrm{D}\)~\cite{wharton1960} を純粋な点電荷双極子 \(e R_e=7.661\,\mathrm{D}\) と比べると、\(76.8\%\) のイオン性 \(\mathrm{Li}^{+}\mathrm{H}^{-}\) が得られる。
+
+\subsection{金属体心立方リチウム：第一原理の芯排除凝集、フェルミ海、および熱的階層}
+\label{sec:metal}
+
+\(\mathrm{H}_{2}\) は常圧で分子性絶縁体のままであり（\(D_0(\mathrm{H}_{2})=4.478\,\mathrm{eV}\) が強く \(I_1(\mathrm{H})=13.60\,\mathrm{eV}\) が深いため）、ヘリウムは \(T\to 0\,\mathrm{K}\) まで極低温液体のままである。バルクのリチウムは、最も軽い元素固体金属へ凝縮する。室温の格子定数 \(a=3.510\,\text{\AA}\)（最近接距離 \(d_{\mathrm{nn}}=\frac{\sqrt{3}}{2}a=3.040\,\text{\AA}\)、立方胞あたり二原子）をもつ体心立方（BCC）結晶である。
+
+体心立方金属リチウムの平衡間隔、凝集束縛、および圧縮率は、原子の \(\mathrm{Li}^{+}\) 芯の大きさから、価電子あたりのウィグナー--ザイツ／アシュクロフト空芯エネルギー（ハートリー原子単位）~\cite{ashcroft1966,wigner1938}を通じて直接従う。
+\begin{equation}
+\label{eq:metal-energy}
+E_{\mathrm{metal}}(r_s)
+=\frac{3}{10}\!\left(\frac{9\pi}{4}\right)^{2/3}\frac{1}{r_s^{2}}
+-\left[\frac{3}{4\pi}\!\left(\frac{9\pi}{4}\right)^{1/3}+\frac{\alpha_M^{\mathrm{BCC}}}{2}\right]\frac{1}{r_s}
++\frac{3r_c^{2}}{2r_s^{3}}
+-\frac{0.44}{r_s+7.8}.
+\end{equation}
+ここで \(r_s\) はボーア単位のウィグナー--ザイツ球半径、\(\alpha_M^{\mathrm{BCC}}=1.79186\) は体心立方のマーデルング定数、第一項は縮退フェルミ運動エネルギー、第二項は一様気体の交換と体心立方マーデルング引力の和、第四項はウィグナーの電子気体相関エネルギー~\cite{wigner1938}、第三項 \(\frac{3r_c^{2}}{2r_s^{3}}\) は伝導帯を半径 \(r_c\) の閉じた \(1s^{2}\) 芯に直交に保つパウリ直交化／空芯排除の代価である。空芯半径を、自由パラメータを零にして、第\ref{sec:LiII}節で導いた六項ヒレロース \(\mathrm{Li}^{+}\) 芯の二乗平均平方根直径
+\begin{equation}
+\label{eq:metal-rc}
+r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}=1.3362\,a_0
+\qquad\Longrightarrow\qquad
+\frac{3r_c^{2}}{2r_s^{3}}=\frac{3\langle r_1^{2}+r_2^{2}\rangle_{\mathrm{Li}^{+}}}{r_s^{3}}
+\end{equation}
+に等置すると、\(E_{\mathrm{metal}}'(3.31)<0<E_{\mathrm{metal}}'(3.33)\) となり、区間 \([3.31,3.33]\) 全体で曲率 \(E_{\mathrm{metal}}''(r_s)>0\) は厳密に正である。これにより一意で厳密に凸な金属平衡 \(r_s^{*}\in(3.31,3.33)\,a_0\)（\(r_s^{*}=3.322\,a_0\)、室温観測値 \(3.266\,a_0\) の \(1.7\%\) 以内）が確立される。\(r_s^{*}\) のみから、体心立方格子定数 \(a_{\mathrm{BCC}}^{*}=(8\pi/3)^{1/3}r_s^{*}\)、自由な中性リチウム原子に相対する凝集エネルギー \(E_{\mathrm{coh}}^{*}=(-I_1)-E_{\mathrm{metal}}(r_s^{*})\)、および零温度の体積弾性率 \(B_0^{*}=\frac{1}{12\pi r_s^{*}}E_{\mathrm{metal}}''(r_s^{*})\,(E_h/a_0^{3})\) が従う。
+\begin{equation}
+\label{eq:metal-derived}
+a_{\mathrm{BCC}}^{*}=3.570\,\text{\AA}\;(\text{観測 }3.510\,\text{\AA}),
+\quad
+E_{\mathrm{coh}}^{*}=2.06\,\mathrm{eV}\;(\text{観測 }1.63\,\mathrm{eV}),
+\quad
+B_0^{*}=13.9\,\mathrm{GPa}\;(\text{観測 }13.0\,\mathrm{GPa},\;0\,\mathrm{K}).
+\end{equation}
+このように、体心立方リチウムの大きな金属半径、低い体積弾性率（柔らかさ）、および正の固体凝集は、フェルミ圧力と \(1s^{2}\) 芯排除体積を体心立方マーデルング引力と釣り合わせることから直接現れる。
+
+室温の体心立方格子定数 \(a=3.510\,\text{\AA}\)（各リチウム原子は非局在化した \(2s\) 価電子を一個出し、その \(1s^{2}\) 芯は \(\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}\approx 0.354\,\text{\AA}\ll d_{\mathrm{nn}}/2\) に固く局在したままである）において、伝導電子数密度、質量密度、およびウィグナー--ザイツ半径は、体心立方胞体積 \(a^{3}\) から直接評価される。
+\begin{equation}
+\label{eq:metal-dens}
+n_e=\frac{2}{a^{3}}=4.625\times 10^{28}\,\mathrm{m}^{-3},
+\quad
+\rho=n_e m_{\mathrm{Li}}=533.1\,\mathrm{kg\,m}^{-3},
+\quad
+r_s=\left(\frac{3}{4\pi n_e}\right)^{1/3}=172.8\,\mathrm{pm}=3.266\,a_0.
+\end{equation}
+これらの \(2s\) 伝導電子の平坦図表自由電子フェルミ海において、フェルミ波数 \(k_F=(3\pi^{2}n_e)^{1/3}\)、フェルミ・エネルギー \(E_F=\hbar^{2}k_F^{2}/(2m_e)\)、フェルミ縮退温度 \(T_F=E_F/k_B\)、およびディラック \(g=2\) のパウリ・スピン常磁化率 \(\chi_P=\mu_0\mu_B^{2}\frac{3n_e}{2E_F}\) は
+\begin{equation}
+\label{eq:metal-fermi}
+k_F=1.111\,\text{\AA}^{-1},
+\qquad
+E_F=4.698\,\mathrm{eV},
+\qquad
+T_F=5.45\times 10^{4}\,\mathrm{K},
+\qquad
+\chi_P=9.96\times 10^{-6}\;\text{（SI）}
+\end{equation}
+に評価される。\(T_F\gg 300\,\mathrm{K}\) であるため、伝導電子は室温で深く縮退した量子フェルミ海を作り、古典的なキュリー \(1/T\) 磁化率を、ほぼ温度非依存のパウリ常磁性（電子--電子交換相関により実験では \(\sim 2.5\times 10^{-5}\) まで増強される）まで抑える。DST の符号付き電磁チャンネル~\cite{dst-shell}の内部では、体心立方格子のあらゆるイオン間間隔は外側正時間井戸の深部（\(d_{\mathrm{nn}}\gg r_{E,0}^{\mathrm{null}}(\ell_Q)\)）にあり、アーンショーの定理を破るイオン籠の剛性 \(S(r)=\frac{1}{r^{2}}\frac{d\kappa}{dr}>0\) がきれいに成り立ち、非局在化した価電子の海が閉殻 \(\mathrm{Li}^{+}\) イオン格子のまわりに復元的な凝集背景を与える。
+
+分子分光、固体凝集、熱的相転移（\(T_{\mathrm{melt}}=453.65\,\mathrm{K}\)、\(T_{\mathrm{boil}}=1603\,\mathrm{K}\)）、および原子イオン化エネルギーを合わせると、リチウムのあらゆる特性エネルギースケールは、ほぼ六桁にわたる一つの厳密な十段階層へ整理される。
+\begin{equation}
+\label{eq:energy-hierarchy}
+\begin{aligned}
+2B_0(^{7}\mathrm{Li}_{2})\,(0.166\,\mathrm{meV})
+&<k_B T_{\mathrm{melt}}\,(39.09\,\mathrm{meV})
+<\omega_e-2\omega_e x_e\,(42.93\,\mathrm{meV})
+<k_B T_{\mathrm{boil}}\,(138.1\,\mathrm{meV}) \\
+&<D_0(\mathrm{Li}_{2})\,(1.034\,\mathrm{eV})
+<E_{\mathrm{coh}}\,(1.63\,\mathrm{eV})
+<E_F\,(4.70\,\mathrm{eV}) \\
+&<I_1\,(5.392\,\mathrm{eV})
+\ll I_2\,(75.64\,\mathrm{eV})
+<I_3\,(122.45\,\mathrm{eV}).
+\end{aligned}
+\end{equation}
+この順序は、金属リチウムが穏やかな温度で融ける理由（\(k_B T_{\mathrm{melt}}\ll E_{\mathrm{coh}}\)）、液体が \(1603\,\mathrm{K}\) まで強い金属凝集を保つ理由、\(\mathrm{Li}_{2}\) 蒸気が十分に励起された回転（\(2B_0\ll k_B T_{\mathrm{boil}}\)）と活動的な振動（\(k_B T_{\mathrm{boil}}>\omega_e-2\omega_e x_e\)）を運ぶ理由、そして熱的エネルギーも化学的エネルギーも閉じた \(1s^{2}\) 芯（\(I_2=75.64\,\mathrm{eV}\)）を決して乱さない理由を直接示す。
+
+\subsection{複合量子統計：ボソン \texorpdfstring{\(^{7}\mathrm{Li}\)}{7Li} とフェルミオン \texorpdfstring{\(^{6}\mathrm{Li}\)}{6Li}}
+\label{sec:isotopes}
+
+複合量子統計において、中性リチウムを中性ヘリウムから分ける微妙で基本的な対照がある。中性ヘリウムは偶数個（\(2\)）の電子を運ぶため、その原子交換パリティは核の交換パリティに等しい（\(^{4}\mathrm{He}\) はボソン、\(^{3}\mathrm{He}\) はフェルミオン）~\cite{dst-helium}。中性リチウムは奇数個（\(3\)）のスピン \(\tfrac12\) 電子を運ぶため、中性原子二つを交換すると状態は \((-1)^{A+3}=(-1)^{A+1}\) 倍され、核の交換パリティは反転する。
+\begin{itemize}
+  \item \textbf{\(^{7}\mathrm{Li}\)（複合ボソン、天然存在比 \(92.5\%\)）。} \(^{7}\mathrm{Li}\) 核は陽子 \(3\) 個と中性子 \(4\) 個を含む（\(A=7\)、核スピン \(I=\tfrac32\)、核子数は奇数でありフェルミオン核である）。電子 \(3\) 個を加えると、構成スピン \(\tfrac12\) フェルミオンは \(10\) 個となり、複合交換符号は \((-1)^{10}=+1\) である。したがって中性 \(^{7}\mathrm{Li}\) 原子は複合ボソンであり、極低温原子トラップでボース--アインシュタイン凝縮を起こし得る（引力的な三重項 \(s\) 波散乱長をもつ）。
+  \item \textbf{\(^{6}\mathrm{Li}\)（複合フェルミオン、天然存在比 \(7.5\%\)）。} \(^{6}\mathrm{Li}\) 核は陽子 \(3\) 個と中性子 \(3\) 個を含む（\(A=6\)、核スピン \(I=1\)、核子数は偶数でありボソン核である）。電子 \(3\) 個を加えると、構成スピン \(\tfrac12\) フェルミオンは \(9\) 個となり、複合交換符号は \((-1)^{9}=-1\) である。したがって中性 \(^{6}\mathrm{Li}\) 原子は複合フェルミオンであり、フェルミ--ディラック統計に従い、縮退原子フェルミ気体と、BCS--BEC 交差をまたぐ分子 \(\mathrm{Li}_{2}\) のボース--アインシュタイン凝縮に対する標準的な実験基盤となる。
+\end{itemize}
+幾何平均角振動数 \(\bar{\omega}=(\omega_x\omega_y\omega_z)^{1/3}\) の三次元調和トラップに同数 \(N\) の原子を閉じ込めると、スピン偏極 \(^{6}\mathrm{Li}\) の非相互作用フェルミ縮退温度は \(k_B T_F(^{6}\mathrm{Li})=(6N)^{1/3}\hbar\bar{\omega}\)、\(^{7}\mathrm{Li}\) のボース--アインシュタイン凝縮温度は \(k_B T_c(^{7}\mathrm{Li})=(N/\zeta(3))^{1/3}\hbar\bar{\omega}\) であり、トラップによらない普遍的な縮退比
+\begin{equation}
+\label{eq:ultracold-ratio}
+\frac{T_F(^{6}\mathrm{Li})}{T_c(^{7}\mathrm{Li})}=\bigl(6\,\zeta(3)\bigr)^{1/3}\approx 1.9321
+\end{equation}
+が固定される。双方の安定核が非零スピン（\(I=\tfrac32\) と \(I=1\)）をもつため、両同位体は第\ref{sec:hyperfine}節で導いた基底 \(2^{2}S_{1/2}\) 超微細分裂を示し、同核二量体 \(^{7}\mathrm{Li}_{2}\) と \(^{6}\mathrm{Li}_{2}\) は核の交換パリティに支配される交代的なオルソ--パラ回転統計重率を示す。
+
+% ============================================================================
+\section{長さの階層}
+\label{sec:scales}
+% ============================================================================
+
+\(\ell_E=\ell_Q\) のもとで、リチウムは時空電荷尺度（\(10^{-37}\,\mathrm{m}\)）から金属結晶格子（\(10^{-10}\,\mathrm{m}\)、表~\ref{tab:hierarchy}）まで二十七桁にわたる。あらゆる原子・分子・固体の距離は外側正時間井戸 \(r\gg r_{E,0}^{\mathrm{null}}(\ell_Q)\) の内部にきれいに座り、動径階層 \(a_{\mathrm{Li}^{2+}}<\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}\ll r_s(\mathrm{BCC})<\sqrt{\langle r^{2}\rangle_{2s}}<R_e(\mathrm{Li}_{2})<a_{\mathrm{BCC}}\) は、固い \(n=1\) 単極子芯と広がった \(n=2\) 価電子殻の構造的分離を直接示す。
+
+\begin{table}[ht]
+\centering
+\caption{DST におけるリチウムの長さの階層（\(\ell_E=\ell_Q\approx 1.381\times 10^{-21}\,\mathrm{fm}\)）。}
+\label{tab:hierarchy}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrL{0.52\textwidth}@{}}
+\toprule
+記号 & 長さ & リチウムにおける役割 \\
+\midrule
+\(r_{E,0}^{\mathrm{null}}(\ell_Q)\) & \(7.535\times 10^{-22}\,\mathrm{fm}\) & 最外の電磁時間反転障壁 \\
+\(\ell_Q=\sqrt{\alpha}\,\ell_P\) & \(1.381\times 10^{-21}\,\mathrm{fm}\) & DST の電荷時空長（\(\lambda_Q\approx 2.61\times 10^{-26}\)） \\
+\(r_{\mathrm{nuc},0}^{\mathrm{null}}\) & \(0.5\text{--}1\,\mathrm{fm}\) & 核質量チャンネルの第一障壁 \\
+\(d_{\mathrm{lab}}\)（ラザフォード） & \(29.5\,\mathrm{fm}\) & \(7.69\,\mathrm{MeV}\) の \(\alpha\)--Au 転回距離（外側電磁井戸） \\
+\(a_{\mathrm{Li}^{2+}}\) & \(17.641\,\mathrm{pm}\) & 換算質量の \(^{7}\mathrm{Li}^{2+}\) 基底ボーア半径 \\
+\(\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}\) & \(35.35\,\mathrm{pm}\) & 閉じた \(1s^{2}\) 芯の相関六項二乗平均平方根半径 \\
+\(r_s\)（体心立方金属） & \(172.8\,\mathrm{pm}\) & ウィグナー--ザイツ伝導電子球半径（\(3.266\,a_0\)） \\
+\(\sqrt{\langle r^{2}\rangle_{2s}}\) & \(229.0\,\mathrm{pm}\) & \(2s\) 価電子軌道の単一行列式二乗平均平方根半径 \\
+\(R_e(\mathrm{Li}_{2})\) & \(267.3\,\mathrm{pm}\) & 共有結合二量体の平衡結合長（\(5.051\,a_0\)） \\
+\(a_{\mathrm{BCC}}\) & \(351.0\,\mathrm{pm}\) & 室温の体心立方金属リチウムの格子定数 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{結論と台帳}
+\label{sec:conclusions}
+% ============================================================================
+
+\(\ell_E=\ell_Q\) における DST の符号付き電磁チャンネル、全域的定常ボーム--シュレーディンガー釣り合い \(Q+V_E=E\)、\(\mathrm{SU}(2)\) 双対スピノル代数、およびクリフォード--ディラック・セクターの内部にリチウムを定式化すると、一つの統一枠組みから、\(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\) の電荷系列全体、光学およびイオン・スペクトル、放射寿命、超微細芯分極、電磁応答、二量体と水素化物の結合、体心立方金属凝集、および複合量子統計が定量的に説明される。
+\begin{enumerate}
+  \item \textbf{電荷時空尺度 \(\ell_Q\) と運動エネルギー溝排除。} \(\mathrm{Li}\,\mathrm{III}\) のラム・シフト上限が \(Z^{3}=27\) で拡大するため、\(\ell_C\approx 386.16\,\mathrm{fm}\) と \(r_{\mathrm{cl}}\approx 2.818\,\mathrm{fm}\) はそれぞれ \(>6{,}880\) 倍と \(>50\) 倍で排除され、DST の自由パラメータなしの電荷長 \(\ell_Q=\sqrt{G k}\,e/c^{2}\approx 1.381\times 10^{-36}\,\mathrm{m}\) が補強される。古典的（\(\hbar\to 0\)）三電子正三角形は \(Z>1/\sqrt{3}\) で一意な復元的外側井戸根 \(R_{\mathrm{eq}}^{\mathrm{tri}}\approx 1.1071\,\ell_E\) をもつが、厳密な比 \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(3)}|=2a_0/(3\ell_E)\gg 1\) はこれを中性リチウムの量子束縛状態から排除する。
+  \item \textbf{完全な電荷系列 \(\mathrm{Li}\,\mathrm{III}\to\mathrm{Li}\,\mathrm{II}\to\mathrm{Li}\,\mathrm{I}\to\mathrm{Li}^{-}\)。} 定常量子曲率は \(^{7}\mathrm{Li}^{2+}\)（\(a_{\mathrm{Li}^{2+}}=17.641\,\mathrm{pm}\)、非相対論 \(-122.4417\,\mathrm{eV}\)、ディラック \(1s_{1/2}=-122.4563\,\mathrm{eV}\)、NIST は \(-122.4544\,\mathrm{eV}\)、\(2p_{3/2}\text{--}2p_{1/2}\) 微細構造 \(886.8\,\mathrm{GHz}\)、ライマン \(\alpha\) \(13.501\,\mathrm{nm}\)、同位体シフト \(1.594\,\mathrm{meV}\)）と \(\mathrm{Li}^{+}\) イオンを導く。後者は、相関六項ヒレロース \(1^{1}S_{0}\) 基底状態（\(E_{\mathrm{tot}}=-198.063\,\mathrm{eV}\)、\(I_2=75.621\,\mathrm{eV}\)、NIST は \(75.6401\,\mathrm{eV}\)、同位体シフト \(1.088\,\mathrm{meV}\)）と、励起パラ--オルソ多様体（\(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<\mathrm{Li}^{2+}\)、緑色光学三重項 \(546.4\,\mathrm{nm}\) 対 \(548.47\,\mathrm{nm}\)、極紫外共鳴 \(19.90\,\mathrm{nm}\) 対 \(19.928\,\mathrm{nm}\)、ならびに \(2^{3}S_{1}\) と \(2^{1}S_{0}\) の電気双極子準安定性）の双方を含む。\(\bigwedge^{3}\mathbb{C}^{2}=\{0\}\) であるためあらゆる \(1s^{3}\) スレーター行列式は恒等的に消え、中性リチウムの第三電子は \(2s\) へ押し出され、イオン化は十四倍落下して \(I_1=5.313\,\mathrm{eV}\) となる（統一 \(a=\tfrac{43}{16}\) の単一行列式。\(5.3914\,\mathrm{eV}\) へ収束、NIST は \(5.39172\,\mathrm{eV}\)）。第四電子を加えると、無相関な \(1s^{2}2s^{2}\) は厳密に非束縛（\(+0.200\,\mathrm{eV}\)）である一方、厳密な \(2\times 2\) 配置間相互作用 \(\{1s^{2}2s^{2},1s^{2}2p^{2}\}\) は \(\mathrm{Li}^{-}\)（\(^{1}S_{0}\)）を電子親和力 \(\mathrm{EA}_{\mathrm{CI}}=0.537\,\mathrm{eV}\)（測定値 \(0.6180\,\mathrm{eV}\) の \(87\%\)）で束縛する。
+  \item \textbf{アルカリ光学スペクトル、寿命、超微細構造、および電磁的対照。} 統一 \(1s(\tfrac{43}{16})^{2}\) 芯上の厳密なスレーター動径積分は、量子欠損 \(\delta_s\approx 0.40\gg\delta_p\approx 0.02\text{--}0.04\gg\delta_d\approx 0.001\) をもつ厳密な芯貫通順序 \(2^{2}S<2^{2}P<3^{2}S<3^{2}P<3^{2}D<\mathrm{Li}^{+}<0\) を証明し、中性リチウムの真紅 \(2p\to 2s\) 線を \(674.8\,\mathrm{nm}\)（NIST：\(670.78\,\mathrm{nm}\)）に、紫外（\(328.4\,\mathrm{nm}\)）、赤外（\(832.5\,\mathrm{nm}\)）、橙色（\(631.3\,\mathrm{nm}\)）の輝線とともに予言し、\(2^{2}P\) の放射寿命 \(\tau=25.53\,\mathrm{ns}\)（相関では \(27.11\,\mathrm{ns}\)、測定 \(27.102\,\mathrm{ns}\)）を導く。\(2^{2}S_{1/2}\) 基底状態において中性 \(\mathrm{Li}\) は常磁性である（\(g=2\)、\(27.9925\,\mathrm{GHz\,T^{-1}}\)）。交換駆動の芯スピン分極は非制限行列式のエネルギーを厳密に下げ、\(^{7}\mathrm{Li}\)（\(803.504\,\mathrm{MHz}\)）と \(^{6}\mathrm{Li}\)（\(228.205\,\mathrm{MHz}\)）の測定フェルミ接触超微細分裂を、制限値 \(586.6/166.6\,\mathrm{MHz}\) と非制限値 \(896.8/254.7\,\mathrm{MHz}\) の間に挟み、パラメータなしの同位体比 \(8\mu_{^{7}\mathrm{Li}}/(9\mu_{^{6}\mathrm{Li}})=3.5212\)（観測：\(3.5210\)）を固定する。共鳴駆動の価電子分極率は \(\alpha_d(\mathrm{Li})\approx 162\text{--}176\,a_0^{3}\)（観測：\(164.11\,a_0^{3}\)）および \(C_6\approx 1372\,E_h a_0^{6}\) に達する一方、閉じた \(\mathrm{Li}^{+}\) 芯は反磁性（\(\chi_m=-7.07\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)）かつ硬い（\(\alpha_d=0.1940\,a_0^{3}\)）。
+  \item \textbf{二量体--水素化物結合、パラメータ零の体心立方金属凝集、および反転した複合統計。} \(\mathrm{Li}_{2}\) では \(2s\) 価電子重なり（\(S_{2s}=0.594\)）が指数関数的に抑えられた \(1s\) 芯重なり（\(9.67\times 10^{-5}\)）を \(6{,}100\) 倍以上上回り、共有結合一重項（\(B_e=0.6726\,\mathrm{cm}^{-1}\)）を可能にする。\(\mathrm{LiH}\) は \(3.105\,\text{\AA}\gg R_e=1.595\,\text{\AA}\) でイオン性分枝へ交差する（イオン性双極子 \(76.8\%\)）。アシュクロフト空芯半径を自由パラメータなしでヒレロース \(\mathrm{Li}^{+}\) 芯の二乗平均平方根直径 \(r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{Li}^{+}}}=1.336\,a_0\) に固定すると、\(r_s^{*}=3.322\,a_0\) に一意な凸の体心立方金属平衡が導かれ、\(a_{\mathrm{BCC}}^{*}=3.570\,\text{\AA}\)（観測：\(3.510\,\text{\AA}\)）、\(E_{\mathrm{coh}}^{*}=2.06\,\mathrm{eV}\)（観測：\(1.63\,\mathrm{eV}\)）、\(B_0^{*}=13.9\,\mathrm{GPa}\)（観測 \(0\,\mathrm{K}\)：\(13.0\,\mathrm{GPa}\)）が予言される。これと並んで縮退フェルミ海（\(E_F=4.70\,\mathrm{eV}\)、\(T_F=5.45\times 10^{4}\,\mathrm{K}\)、\(\chi_P=9.96\times 10^{-6}\)）と十段階の熱的--原子的エネルギー階層が得られる。最後に、奇数の電子パリティ（\(Z=3\)）は中性 \(^{7}\mathrm{Li}\) を複合ボソン、\(^{6}\mathrm{Li}\) を複合フェルミオンとし、普遍的な調和トラップ縮退比 \(T_F(^{6}\mathrm{Li})/T_c(^{7}\mathrm{Li})=(6\zeta(3))^{1/3}=1.9321\) を与える。
+\end{enumerate}
+
+表~\ref{tab:ledger} は、リチウムについて導出された帰結、観測入力、および枠組みの境界の台帳を記録する。
+
+\begin{table}[ht]
+\centering
+\caption{二重時空理論におけるリチウムの導出結果、観測入力、および枠組みの境界台帳。}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.22\textwidth}L{0.72\textwidth}@{}}
+\toprule
+区分 & 内容 \\
+\midrule
+導出された帰結 &
+\(\ell_E=\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\) における滑らかで有界な \(V_E\) と負時間反転（ラザフォード散乱と \(Z^{3}=27\) の \(\mathrm{Li}^{2+}\) ラム・シフト上限を満たす）；\(\ell_C\) と \(r_{\mathrm{cl}}\) の分光学的排除；一意な外側井戸の古典正三角形根 \(R_{\mathrm{eq}}^{\mathrm{tri}}\approx 1.1071\,\ell_E\)（\(Z>1/\sqrt{3}\)）と運動エネルギー対溝排除 \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(3)}|=2a_0/(3\ell_E)\gg 1\)；\(\mathrm{Li}\,\mathrm{III}\) 基底半径 \(17.641\,\mathrm{pm}\)、非相対論 \(-122.4417\,\mathrm{eV}\)、ディラック \(1s_{1/2}=-122.4563\,\mathrm{eV}\)、ディラックの \(2s_{1/2}=2p_{1/2}\) 縮退、\(2p_{3/2}\text{--}2p_{1/2}\) 微細構造 \(886.8\,\mathrm{GHz}\)、ライマン \(\alpha\) \(13.501\,\mathrm{nm}\)、および \(^{7}\mathrm{Li}^{2+}\text{--}^{6}\mathrm{Li}^{2+}\) 同位体シフト \(1.594\,\mathrm{meV}\)；\(\mathrm{Li}\,\mathrm{II}\) の \(1^{1}S_{0}\) ヒレロース基底状態（\(-198.063\,\mathrm{eV}\) まで、\(I_2=75.621\,\mathrm{eV}\)、シフト \(1.088\,\mathrm{meV}\)）と一電子励起パラ--オルソ順序 \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<\mathrm{Li}^{2+}\)（\(546.4\,\mathrm{nm}\) 三重項、\(19.90\,\mathrm{nm}\) 真空紫外共鳴、\(2^{3}S_{1}/2^{1}S_{0}\) の準安定性）；厳密な四体重心分離と三対の質量分極演算子；双対スピノル殻閉包（\(\bigwedge^{3}\mathbb{C}^{2}=\{0\}\)）と消える \(1s^{3}\) スレーター行列式が強制する \(1s^{2}2s\) および \(I_1=5.313\,\mathrm{eV}\) への \(14\) 倍落下（\(5.3914\,\mathrm{eV}\) へ収束）；\(\mathrm{Li}^{-}\) の無相関非束縛（\(+0.200\,\mathrm{eV}\)）と \(2\times 2\) 配置間束縛（\(\mathrm{EA}_{\mathrm{CI}}=0.537\,\mathrm{eV}\)）；中性 \(\mathrm{Li}\) の芯貫通順序 \(2^{2}S<2^{2}P<3^{2}S<3^{2}P<3^{2}D<\mathrm{Li}^{+}<0\)、量子欠損 \(\delta_s\gg\delta_p\gg\delta_d\)、輝線（\(674.8,328.4,832.5,631.3\,\mathrm{nm}\)）、および \(2^{2}P\) 放射寿命 \(\tau=25.53\,\mathrm{ns}\)（相関では \(27.11\,\mathrm{ns}\)）；二重項 \(g=2\) ゼーマン率 \(27.9925\,\mathrm{GHz\,T^{-1}}\)、交換駆動の芯スピン分極が挟む \(^{7}\mathrm{Li}/^{6}\mathrm{Li}\) 超微細分裂（\(586.6\text{--}896.8\,\mathrm{MHz}\) および \(166.6\text{--}254.7\,\mathrm{MHz}\)）とパラメータなしの比 \(8\mu_{^{7}\mathrm{Li}}/(9\mu_{^{6}\mathrm{Li}})=3.5212\)；\(\mathrm{Li}^{+}\) のランジュバン反磁性（\(-7.07\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)）、芯対価電子の分極率（\(0.1940\,a_0^{3}\) 対 \(162\text{--}176\,a_0^{3}\)）、およびロンドン \(C_6\approx 1372\,E_h a_0^{6}\)；\(\mathrm{Li}_{2}\) の価電子対芯の重なり（\(S_{2s}=0.594\) 対 \(S_{1s}=9.67\times 10^{-5}\)）と \(B_e=0.6726\,\mathrm{cm}^{-1}\)；\(\mathrm{LiH}\) のイオン性交差 \(3.105\,\text{\AA}\) と \(76.8\%\) のイオン性双極子；\(r_c=2r_{\mathrm{rms}}(\mathrm{Li}^{+})\) からのパラメータ零の体心立方金属平衡（\(r_s^{*}=3.322\,a_0\)、\(a_{\mathrm{BCC}}^{*}=3.570\,\text{\AA}\)、\(E_{\mathrm{coh}}^{*}=2.06\,\mathrm{eV}\)、\(B_0^{*}=13.9\,\mathrm{GPa}\)）、フェルミ海（\(E_F=4.70\,\mathrm{eV}\)、\(T_F=5.45\times 10^{4}\,\mathrm{K}\)、\(\chi_P=9.96\times 10^{-6}\)）、および十段階エネルギー階層；ボソン \(^{7}\mathrm{Li}\) 対フェルミオン \(^{6}\mathrm{Li}\) の交換パリティとトラップ比 \((6\zeta(3))^{1/3}=1.9321\)。 \\
+観測入力 &
+微細構造定数 \(\alpha\)；基礎定数 \(\hbar,c,G,e,k_B,N_A,\mu_0\)；質量 \(m_e,m_{^{7}\mathrm{Li}},m_{^{6}\mathrm{Li}}\)；核スピン \(I(^{7}\mathrm{Li})=\tfrac32,I(^{6}\mathrm{Li})=1\)、核磁気モーメント \(\mu_{^{7}\mathrm{Li}}=3.256427\,\mu_N,\mu_{^{6}\mathrm{Li}}=0.822047\,\mu_N\)、および核障壁 \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\)；分光学的および分子的基準値（NIST の \(\mathrm{Li}\,\mathrm{I}\text{--}\mathrm{III}\)、\(\mathrm{Li}^{-}\) の光脱離、\(\mathrm{Li}_{2}\) と \(\mathrm{LiH}\) の平衡結合長、室温の体心立方格子定数、ならびに融点と沸点）。 \\
+枠組みの境界 &
+輻射 QED ラム・シフトと \(g-2\) 異常；中性 \(\mathrm{Li}\) の \(2^{2}P_{3/2}\text{--}2^{2}P_{1/2}\) 微細構造分裂を減らす二電子ブライトのスピン--他軌道項；有限核磁化のボーア--ワイスコップ超微細異常（\(5\times 10^{-5}\)）；\(\mathrm{Li}_{2}\) と \(\mathrm{LiH}\) の高次多中心第一原理ポテンシャル面；金属リチウムの磁化率、凝集エネルギー、および低温マルテンサイト相に対する完全なブロッホ・バンド構造と多体交換相関の精密化；極低温フェッシュバッハ散乱長。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{25}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-hydrogen}
+The Hydrogen Atom and Molecule in the Signed-Time Electron Shell: Stationary Quantum Curvature, Spectroscopic Scale, and the Singlet Covalent Bond (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-hydrogen.pdf}.
+
+\bibitem{dst-helium}
+The Helium Atom in the Signed-Time Electron Shell: Correlated Ground State, Parahelium--Orthohelium Spectrum, Electromagnetic Responses, and Cryogenic Quantum Statistics (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-helium.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A Suggested Interpretation of the Quantum Theory in Terms of ``Hidden'' Variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\bibitem{eckart1930}
+C.~Eckart,
+``The theory and calculation of screening constants,''
+\textit{Phys.\ Rev.} \textbf{36}, 878--892 (1930).
+\url{https://doi.org/10.1103/PhysRev.36.878}.
+
+\bibitem{wilson1933}
+E.~B.~Wilson, Jr.,
+``Wave functions for the ground state of lithium and three-electron ions,''
+\textit{J.\ Chem.\ Phys.} \textbf{1}, 210--218 (1933).
+\url{https://doi.org/10.1063/1.1749275}.
+
+\bibitem{james1936}
+H.~M.~James and A.~S.~Coolidge,
+``On the ground state of lithium,''
+\textit{Phys.\ Rev.} \textbf{49}, 688--695 (1936).
+\url{https://doi.org/10.1103/PhysRev.49.688}.
+
+\bibitem{pekeris1958}
+C.~L.~Pekeris,
+``Ground state of two-electron atoms,''
+\textit{Phys.\ Rev.} \textbf{112}, 1649--1658 (1958).
+\url{https://doi.org/10.1103/PhysRev.112.1649}.
+
+\bibitem{leventhal1974}
+M.~Leventhal and P.~E.~Havey,
+``Measurement of the Lamb shift in the \(n=2\) state of \(\mathrm{Li}^{2+}\),''
+\textit{Phys.\ Rev.\ Lett.} \textbf{32}, 808--811 (1974).
+\url{https://doi.org/10.1103/PhysRevLett.32.808}.
+
+\bibitem{yan1995}
+Z.-C.~Yan and G.~W.~F.~Drake,
+``Eigenvalues and expectation values for the \(1s^{2}2s\,^{2}S\), \(1s^{2}2p\,^{2}P\), and \(1s^{2}3d\,^{2}D\) states of lithium,''
+\textit{Phys.\ Rev.\ A} \textbf{52}, 3711--3717 (1995).
+\url{https://doi.org/10.1103/PhysRevA.52.3711}.
+
+\bibitem{yan1996}
+Z.-C.~Yan, J.~F.~Babb, A.~Dalgarno, and G.~W.~F.~Drake,
+``Variational calculations of dispersion coefficients for interactions among \(\mathrm{H}\), \(\mathrm{He}\), and \(\mathrm{Li}\) atoms,''
+\textit{Phys.\ Rev.\ A} \textbf{54}, 2824--2833 (1996).
+\url{https://doi.org/10.1103/PhysRevA.54.2824}.
+
+\bibitem{bushaw2007}
+B.~A.~Bushaw, W.~N\"ortersh\"auser, G.~W.~F.~Drake, and H.-J.~Kluge,
+``Ionization energy of \(^{6,7}\mathrm{Li}\) determined by triple-resonance laser spectroscopy,''
+\textit{Phys.\ Rev.\ A} \textbf{75}, 052503 (2007).
+\url{https://doi.org/10.1103/PhysRevA.75.052503}.
+
+\bibitem{puchalski2011}
+M.~Puchalski, D.~Kędziera, and K.~Pachucki,
+``Static dipole polarizability of the lithium atom,''
+\textit{Phys.\ Rev.\ A} \textbf{84}, 052518 (2011);
+erratum \textit{Phys.\ Rev.\ A} \textbf{85}, 019910(E) (2012).
+\url{https://doi.org/10.1103/PhysRevA.84.052518}.
+
+\bibitem{nist-li}
+J.~E.~Sansonetti and W.~C.~Martin,
+``Handbook of Basic Atomic Spectroscopic Data,''
+\textit{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{34}, 1559--2259 (2005),
+lithium tables (\(\mathrm{Li}\,\mathrm{I}\), \(\mathrm{Li}\,\mathrm{II}\), and \(\mathrm{Li}\,\mathrm{III}\)).
+\url{https://physics.nist.gov/PhysRefData/Handbook/Tables/lithiumtable1.htm}.
+
+\bibitem{london1930}
+F.~London,
+``Zur Theorie und Systematik der Molekularkr\"afte,''
+\textit{Z.\ Phys.} \textbf{63}, 245--279 (1930).
+\url{https://doi.org/10.1007/BF01421741}.
+
+\bibitem{huber1979}
+K.~P.~Huber and G.~Herzberg,
+\textit{Molecular Spectra and Molecular Structure. IV. Constants of Diatomic Molecules}
+(Van Nostrand Reinhold, New York, 1979),
+ground terms of \(\mathrm{Li}_{2}\) (\(\mathrm{X}\,{}^{1}\Sigma_{g}^{+}\)) and \(\mathrm{LiH}\) (\(\mathrm{X}\,{}^{1}\Sigma^{+}\)).
+\url{https://doi.org/10.1007/978-1-4757-0961-2}.
+
+\bibitem{haeffler1996}
+G.~Haeffler, D.~Hanstorp, I.~Kiyan, A.~E.~Klinkm\"uller, U.~Ljungblad, and D.~J.~Pegg,
+``Electron affinity of Li: A state-selective measurement,''
+\textit{Phys.\ Rev.\ A} \textbf{53}, 4127--4131 (1996).
+\url{https://doi.org/10.1103/PhysRevA.53.4127}.
+
+\bibitem{mcalexander1996}
+W.~I.~McAlexander, E.~R.~I.~Abraham, and R.~G.~Hulet,
+``Radiative lifetime of the \(2P\) state of lithium,''
+\textit{Phys.\ Rev.\ A} \textbf{54}, R5--R8 (1996).
+\url{https://doi.org/10.1103/PhysRevA.54.R5}.
+
+\bibitem{beckmann1974}
+A.~Beckmann, K.~D.~B\"oklen, and D.~Elke,
+``Precision measurements of the nuclear magnetic dipole moments of \(^{6}\mathrm{Li}\), \(^{7}\mathrm{Li}\), \(^{23}\mathrm{Na}\), \(^{39}\mathrm{K}\) and \(^{41}\mathrm{K}\),''
+\textit{Z.\ Phys.} \textbf{270}, 173--186 (1974).
+\url{https://doi.org/10.1007/BF01680407}.
+
+\bibitem{wharton1960}
+L.~Wharton, L.~P.~Gold, and W.~Klemperer,
+``Dipole Moment of Lithium Hydride,''
+\textit{J.\ Chem.\ Phys.} \textbf{33}, 1255 (1960).
+\url{https://doi.org/10.1063/1.1731368}.
+
+\bibitem{ashcroft1966}
+N.~W.~Ashcroft,
+``Electron-ion pseudopotentials in metals,''
+\textit{Phys.\ Lett.} \textbf{23}, 48--50 (1966).
+\url{https://doi.org/10.1016/0031-9163(66)90251-4}.
+
+\bibitem{wigner1938}
+E.~P.~Wigner,
+``Effects of the Electron Interaction on the Energy Levels of Electrons in Metals,''
+\textit{Trans.\ Faraday Soc.} \textbf{34}, 678--685 (1938).
+\url{https://doi.org/10.1039/TF9383400678}.
+
+\end{thebibliography}
+
+\end{document}
