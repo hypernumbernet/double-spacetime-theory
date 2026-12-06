@@ -37,6 +37,7 @@ import DoubleSpacetimeTheory.Quantum.PaperVerification
 import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
 import DoubleSpacetimeTheory.ElectronShell.Hydrogen
 import DoubleSpacetimeTheory.ElectronShell.Helium
+import DoubleSpacetimeTheory.ElectronShell.HydrogenMolecule
 import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
 import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
 import DoubleSpacetimeTheory.ElectronShell.VibrationsAndThermal
