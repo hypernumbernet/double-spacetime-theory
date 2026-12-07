@@ -41,8 +41,10 @@ noncomputable abbrev beCoreEnergy : ℝ := -(3481 / 256 : ℝ)
 noncomputable abbrev beHyll3S : ℝ := 5539719 / 4000000
 noncomputable abbrev beHyll3T : ℝ := 1030551 / 800000
 noncomputable abbrev beHyll3V : ℝ := -157932517 / 16000000
+noncomputable abbrev beHyll3MP : ℝ := 36687 / 800000
 noncomputable abbrev beHyll3k : ℝ := -beHyll3V / (2 * beHyll3T)
 noncomputable abbrev beHyll3E : ℝ := -(beHyll3V ^ 2) / (4 * beHyll3T * beHyll3S)
+noncomputable abbrev beHyll3mpAu : ℝ := beHyll3k ^ 2 * beHyll3MP / beHyll3S
 noncomputable abbrev beHyll3r2 : ℝ := (3768333 / 400000 : ℝ) / (beHyll3S * beHyll3k ^ 2)
 noncomputable abbrev beHyll3u2 : ℝ := (15619059 / 1600000 : ℝ) / (beHyll3S * beHyll3k ^ 2)
 noncomputable abbrev beHyll3s1 : ℝ := (7027991 / 1600000 : ℝ) / (beHyll3S * beHyll3k)
@@ -104,21 +106,27 @@ theorem beryllium_ion_hylleraas_6term_exact :
   decide +kernel
 
 /-- Virial-optimized Rayleigh–Ritz energies, correlation moments, mass-polarization shifts,
-third ionization energies, `¹⁰Be²⁺ – ⁹Be²⁺` isotope shift, and rms core radius of `Be²⁺`. -/
+third ionization energies, `¹⁰Be²⁺ – ⁹Be²⁺` isotope shift (and its NMS + SMS decomposition),
+and rms core radius of `Be²⁺`. -/
 theorem beryllium_ion_hylleraas_ground_brackets :
     let r2_1 : ℝ := 6 / (59 / 16 : ℝ) ^ 2
     let r1r2_3 : ℝ := (beHyll3r2 - beHyll3u2) / 2
     let r1r2_6 : ℝ := (beHyll6r2 - beHyll6u2) / 2
     let E1_9 : ℝ := beCoreEnergy * beHa9
-    let E3_9 : ℝ := beHyll3E * beHa9
+    let E3_9_nr : ℝ := beHyll3E * beHa9
+    let dEmp3_9 : ℝ := beHyll3mpAu * (beMe / beM9) * beHaInf
+    let E3_9 : ℝ := E3_9_nr + dEmp3_9
     let dEmp9 : ℝ := beHyll6mpAu * (beMe / beM9) * beHaInf
     let dEmp10 : ℝ := beHyll6mpAu * (beMe / beM10) * beHaInf
     let E6_9 : ℝ := beHyll6E * beHa9 + dEmp9
     let E6_10 : ℝ := beHyll6E * beHa10 + dEmp10
     let I3_1 : ℝ := -E1_9 - 8 * beHa9
+    let I3_3_nr : ℝ := -E3_9_nr - 8 * beHa9
     let I3_3 : ℝ := -E3_9 - 8 * beHa9
     let I3_9 : ℝ := -E6_9 - 8 * beHa9
     let I3_10 : ℝ := -E6_10 - 8 * beHa10
+    let nms6 : ℝ := (-beHyll6E - 8) * (beHa10 - beHa9)
+    let sms6 : ℝ := dEmp9 - dEmp10
     0.4412 < r2_1 ∧ r2_1 < 0.4413 ∧
       (-369.989 : ℝ) < E1_9 ∧ E1_9 < -369.988 ∧
       152.310 < I3_1 ∧ I3_1 < 152.312 ∧
@@ -126,7 +134,10 @@ theorem beryllium_ion_hylleraas_ground_brackets :
       3.831 < beHyll3k ∧ beHyll3k < 3.832 ∧
       0.4634 < beHyll3r2 ∧ beHyll3r2 < 0.4635 ∧
       (-0.0084 : ℝ) < r1r2_3 ∧ r1r2_3 < -0.0083 ∧
-      153.823 < I3_3 ∧ I3_3 < 153.824 ∧
+      0.000805 < dEmp3_9 ∧ dEmp3_9 < 0.000806 ∧
+      (-371.501 : ℝ) < E3_9 ∧ E3_9 < -371.500 ∧
+      153.823 < I3_3_nr ∧ I3_3_nr < 153.824 ∧
+      153.822 < I3_3 ∧ I3_3 < 153.823 ∧
       (-13.65478 : ℝ) < beHyll6E ∧ beHyll6E < -13.65477 ∧
       beHyll6E < beHyll3E ∧ beHyll3E < beCoreEnergy ∧
       3.802 < beHyll6k ∧ beHyll6k < 3.803 ∧
@@ -137,6 +148,8 @@ theorem beryllium_ion_hylleraas_ground_brackets :
       0.000630 < dEmp10 ∧ dEmp10 < 0.000632 ∧
       (-371.543 : ℝ) < E6_9 ∧ E6_9 < -371.542 ∧
       153.864 < I3_9 ∧ I3_9 < 153.865 ∧
+      0.000936 < nms6 ∧ nms6 < 0.000938 ∧
+      0.000069 < sms6 ∧ sms6 < 0.000071 ∧
       0.001006 < I3_10 - I3_9 ∧ I3_10 - I3_9 < 0.001008 ∧
       25.50 ^ 2 < (beHyll6r2 / 2) * (beA0 * 1e12) ^ 2 ∧
       (beHyll6r2 / 2) * (beA0 * 1e12) ^ 2 < 25.51 ^ 2 := by
@@ -230,41 +243,29 @@ theorem beryllium_iii_spectrum_ordering_and_wavelengths :
   have h21P_hi := realCast_lt_rat h21P_hi_q (x := (-9.10590 : ℝ)) (by norm_num)
   have h11S_lo : (-13.65478 : ℝ) < beHyll6E := by norm_num
   have h11S_hi : beHyll6E < (-13.65477 : ℝ) := by norm_num
-  set Ha9 : ℝ := beHa9
-  set hcNm : ℝ := beHcNm
-  have hHa_lo : (27.2097 : ℝ) < Ha9 := beHa9_bounds.1
-  have hHa_hi : Ha9 < (27.2098 : ℝ) := beHa9_bounds.2
-  have hhc_lo : (1239.84 : ℝ) < hcNm := liHcNm_bounds.1
-  have hhc_hi : hcNm < (1239.85 : ℝ) := liHcNm_bounds.2
   set disc := ((beIon21SH11 : ℝ) - (beIon21SH22 : ℝ)) ^ 2 + 4 * (beIon21SH12Sq : ℝ)
-  have hdisc_lo : (4.3454 : ℝ) ^ 2 < disc := by
-    have hd1 : (-4.29968 : ℝ) < (beIon21SH11 : ℝ) - (beIon21SH22 : ℝ) := by linarith
-    have hd2 : (beIon21SH11 : ℝ) - (beIon21SH22 : ℝ) < -4.29965 := by linarith
-    nlinarith
-  have hdisc_hi : disc < (4.3455 : ℝ) ^ 2 := by
-    have hd1 : (-4.29968 : ℝ) < (beIon21SH11 : ℝ) - (beIon21SH22 : ℝ) := by linarith
-    have hd2 : (beIon21SH11 : ℝ) - (beIon21SH22 : ℝ) < -4.29965 := by linarith
-    nlinarith
-  have hsqrt_lo : (4.3454 : ℝ) < Real.sqrt disc := by
-    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4.3454)]
-    exact Real.sqrt_lt_sqrt (by norm_num) hdisc_lo
-  have hsqrt_hi : Real.sqrt disc < (4.3455 : ℝ) := by
-    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 4.3455)]
-    exact Real.sqrt_lt_sqrt (by linarith [sq_nonneg ((beIon21SH11 : ℝ) - (beIon21SH22 : ℝ))]) hdisc_hi
+  have hd1 : (-4.29968 : ℝ) < (beIon21SH11 : ℝ) - (beIon21SH22 : ℝ) := by linarith
+  have hd2 : (beIon21SH11 : ℝ) - (beIon21SH22 : ℝ) < -4.29965 := by linarith
+  have hsqrt_lo : (4.3454 : ℝ) < Real.sqrt disc :=
+    lt_sqrt_of_sq_lt (by norm_num) (by nlinarith)
+  have hsqrt_hi : Real.sqrt disc < (4.3455 : ℝ) :=
+    sqrt_lt_of_lt_sq (by positivity) (by norm_num) (by nlinarith)
   have h21S_lo : (-9.1775 : ℝ) < ((beIon21SH11 : ℝ) + (beIon21SH22 : ℝ) + Real.sqrt disc) / 2 := by
     linarith
   have h21S_hi : ((beIon21SH11 : ℝ) + (beIon21SH22 : ℝ) + Real.sqrt disc) / 2 < (-9.1774 : ℝ) := by
     linarith
-  have hd_uv_pos : 0 < ((beIon1s2pEnergy 4 (16 / 5) false : ℝ) -
-      (beIon1s2sEnergy 4 (17 / 10) false : ℝ)) * beHa9 := by nlinarith
-  have hd_euv_pos : 0 < ((beIon1s2pEnergy 4 (29 / 10) true : ℝ) - beHyll6E) * beHa9 := by
-    nlinarith
-  refine ⟨h21S_lo, h21S_hi, by linarith, by linarith, by linarith, by linarith, by linarith,
-    by norm_num, ?_, ?_, ?_, ?_⟩
-  · rw [lt_div_iff₀ hd_uv_pos]; nlinarith
-  · rw [div_lt_iff₀ hd_uv_pos]; nlinarith
-  · rw [lt_div_iff₀ hd_euv_pos]; nlinarith
-  · rw [div_lt_iff₀ hd_euv_pos]; nlinarith
+  have hlam_uv := beWavelength_bounds
+    (dE := (beIon1s2pEnergy 4 (16 / 5) false : ℝ) - (beIon1s2sEnergy 4 (17 / 10) false : ℝ))
+    (dE_lo := 0.12270) (dE_hi := 0.12272)
+    (lam_lo := 371.2) (lam_hi := 371.5) (by norm_num) (by linarith) (by linarith)
+    (by norm_num) (by norm_num) (by norm_num)
+  have hlam_euv := beWavelength_bounds
+    (dE := (beIon1s2pEnergy 4 (29 / 10) true : ℝ) - beHyll6E)
+    (dE_lo := 4.54886) (dE_hi := 4.54888)
+    (lam_lo := 10.01) (lam_hi := 10.02) (by norm_num) (by linarith) (by linarith)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨h21S_lo, h21S_hi, by linarith, by linarith, by linarith, by linarith, by linarith,
+    by norm_num, hlam_uv.1, hlam_uv.2, hlam_euv.1, hlam_euv.2⟩
 
 /-- Algebraic electric-dipole metastability of both `Be²⁺ 2³S₁` and `Be²⁺ 2¹S₀`. -/
 theorem beryllium_iii_metastability (Ψ : TwoSpinor) (hΨ : Ψ.transpose = Ψ) :
@@ -342,9 +343,38 @@ theorem beryllium_ii_slater_3s :
     beDetEnergy beOrb1s beOrb3sII 0 < -13.86048 := by
   decide +kernel
 
+/-- Shared certified `Be II` (`Be⁺`) `2²S → 2²P` transition interval and single-determinant
+oscillator strength, reused in `BerylliumResponse` for `α_d(Be⁺)`. -/
+noncomputable abbrev beII_dE_2p2s : ℝ :=
+  (beDetEnergy beOrb1s beOrb2pII 1 : ℝ) - (beDetEnergy beOrb1s beOrb2sII 0 : ℝ)
+
+noncomputable abbrev beII_f_dst : ℝ :=
+  (2 / 3 : ℝ) * beII_dE_2p2s * (radDipoleSq beOrb2sII beOrb2pII : ℝ)
+
+lemma beII_2s_bounds :
+    (-14.25833 : ℝ) < (beDetEnergy beOrb1s beOrb2sII 0 : ℝ) ∧
+      (beDetEnergy beOrb1s beOrb2sII 0 : ℝ) < -14.25832 := by
+  obtain ⟨_, _, _, hlo, hhi, _⟩ := beryllium_ii_slater_main
+  exact ⟨rat_lt_realCast (by norm_num) hlo, realCast_lt_rat hhi (by norm_num)⟩
+
+lemma beII_2p2s_and_f_bounds :
+    (0.14421 : ℝ) < beII_dE_2p2s ∧ beII_dE_2p2s < 0.14423 ∧
+      0.533 < beII_f_dst ∧ beII_f_dst < 0.534 := by
+  obtain ⟨_, _, _, h2s_lo_q, h2s_hi_q, _, _, h2p_lo_q, h2p_hi_q, _, _, _, _, _, _, _, _, _,
+      hd2_lo_q, hd2_hi_q⟩ := beryllium_ii_slater_main
+  have h2s_lo := rat_lt_realCast (x := (-14.25833 : ℝ)) (by norm_num) h2s_lo_q
+  have h2s_hi := realCast_lt_rat h2s_hi_q (x := (-14.25832 : ℝ)) (by norm_num)
+  have h2p_lo := rat_lt_realCast (x := (-14.11411 : ℝ)) (by norm_num) h2p_lo_q
+  have h2p_hi := realCast_lt_rat h2p_hi_q (x := (-14.11410 : ℝ)) (by norm_num)
+  have hd2_lo := rat_lt_realCast (x := (5.550 : ℝ)) (by norm_num) hd2_lo_q
+  have hd2_hi := realCast_lt_rat hd2_hi_q (x := (5.551 : ℝ)) (by norm_num)
+  have hd_lo : (0.14421 : ℝ) < beII_dE_2p2s := by dsimp only [beII_dE_2p2s]; linarith
+  have hd_hi : beII_dE_2p2s < (0.14423 : ℝ) := by dsimp only [beII_dE_2p2s]; linarith
+  exact ⟨hd_lo, hd_hi, by dsimp only [beII_f_dst]; nlinarith, by dsimp only [beII_f_dst]; nlinarith⟩
+
 /-- Strict `Be II` alkali-like term ordering, second ionization energy (`I₂`), Ritz quantum
 defects (`Z_eff = 2`), UV cooling (`315.9 nm`) & VUV wavelengths, `2²P` Dirac fine-structure
-scale, and `2²P → 2²S` radiative lifetime, linewidth, and Doppler cooling temperature. -/
+scale, and `2²P → 2²S` radiative lifetime, linewidth, and Doppler cooling temperatures. -/
 theorem beryllium_ii_ordering_wavelengths_and_lifetime :
     let E_2s : ℝ := (beDetEnergy beOrb1s beOrb2sII 0 : ℝ)
     let E_2s3 : ℝ := (beDetEnergy beOrb1s beOrb2sII3p 0 : ℝ)
@@ -359,13 +389,10 @@ theorem beryllium_ii_ordering_wavelengths_and_lifetime :
     let T_3d : ℝ := beCoreEnergy - E_3d
     let I2_2p : ℝ := T_2s * beHa9
     let I2_3p : ℝ := (beCoreEnergy - E_2s3) * beHa9
-    let dE_2p2s : ℝ := E_2p - E_2s
-    let dip2 : ℝ := (radDipoleSq beOrb2sII beOrb2pII : ℝ)
-    let f_dst : ℝ := (2 / 3 : ℝ) * dE_2p2s * dip2
-    let A_dst : ℝ := (2 / 3 : ℝ) * beAlpha ^ 3 * dE_2p2s ^ 2 * f_dst * (beHaJ / beHbar)
-    let dE_nist : ℝ := 31933.13 * (beH * beC * 100 / beE) / beHa9
-    let A_corr : ℝ := (2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist ^ 2 * 0.4980 * (beHaJ / beHbar)
-    let Ry9_cm : ℝ := beRy9 * beE / (beH * beC * 100)
+    let A_dst : ℝ := beRadRatePref * beII_dE_2p2s ^ 2 * beII_f_dst
+    let dE_nist : ℝ := 31933.13 * beCmToEv / beHa9
+    let A_corr : ℝ := beRadRatePref * dE_nist ^ 2 * 0.4980
+    let Ry9_cm : ℝ := beRy9 / beCmToEv
     let fs2p_hyd_cm : ℝ := beAlpha ^ 2 * Ry9_cm
     E_2s < E_2p ∧ E_2p < E_3s ∧ E_3s < E_3p ∧ E_3p < E_3d ∧ E_3d < beCoreEnergy ∧ beCoreEnergy < 0 ∧
       17.976 < I2_2p ∧ I2_2p < 17.978 ∧
@@ -380,14 +407,14 @@ theorem beryllium_ii_ordering_wavelengths_and_lifetime :
       179.6 < beHcNm / ((E_3s - E_2p) * beHa9) ∧ beHcNm / ((E_3s - E_2p) * beHa9) < 179.8 ∧
       154.8 < beHcNm / ((E_3d - E_2p) * beHa9) ∧ beHcNm / ((E_3d - E_2p) * beHa9) < 155.0 ∧
       5.84 < fs2p_hyd_cm ∧ fs2p_hyd_cm < 5.85 ∧
-      0.533 < f_dst ∧ f_dst < 0.534 ∧
+      0.533 < beII_f_dst ∧ beII_f_dst < 0.534 ∧
       8.38e-9 < 1 / A_dst ∧ 1 / A_dst < 8.44e-9 ∧
       8.84e-9 < 1 / A_corr ∧ 1 / A_corr < 8.88e-9 ∧
+      4.52e-4 < beHbar * A_dst / (2 * beKB) ∧ beHbar * A_dst / (2 * beKB) < 4.56e-4 ∧
       4.30e-4 < beHbar * A_corr / (2 * beKB) ∧ beHbar * A_corr / (2 * beKB) < 4.33e-4 := by
   dsimp only
   obtain ⟨_, _, _, h2s_lo_q, h2s_hi_q, h2s3_lo_q, h2s3_hi_q, h2p_lo_q, h2p_hi_q,
-      h3p_lo_q, h3p_hi_q, h3d_lo_q, h3d_hi_q, _, _, _, _, _, hd2_lo_q, hd2_hi_q⟩ :=
-    beryllium_ii_slater_main
+      h3p_lo_q, h3p_hi_q, h3d_lo_q, h3d_hi_q, _⟩ := beryllium_ii_slater_main
   obtain ⟨_, _, h3s_lo_q, h3s_hi_q⟩ := beryllium_ii_slater_3s
   have h2s_lo := rat_lt_realCast (x := (-14.25833 : ℝ)) (by norm_num) h2s_lo_q
   have h2s_hi := realCast_lt_rat h2s_hi_q (x := (-14.25832 : ℝ)) (by norm_num)
@@ -401,84 +428,71 @@ theorem beryllium_ii_ordering_wavelengths_and_lifetime :
   have h3p_hi := realCast_lt_rat h3p_hi_q (x := (-13.82515 : ℝ)) (by norm_num)
   have h3d_lo := rat_lt_realCast (x := (-13.81994 : ℝ)) (by norm_num) h3d_lo_q
   have h3d_hi := realCast_lt_rat h3d_hi_q (x := (-13.81993 : ℝ)) (by norm_num)
-  have hd2_lo := rat_lt_realCast (x := (5.550 : ℝ)) (by norm_num) hd2_lo_q
-  have hd2_hi := realCast_lt_rat hd2_hi_q (x := (5.551 : ℝ)) (by norm_num)
-  set Ha9 : ℝ := beHa9
-  set hcNm : ℝ := beHcNm
-  have hHa_lo : (27.2097 : ℝ) < Ha9 := beHa9_bounds.1
-  have hHa_hi : Ha9 < (27.2098 : ℝ) := beHa9_bounds.2
-  have hhc_lo : (1239.84 : ℝ) < hcNm := liHcNm_bounds.1
-  have hhc_hi : hcNm < (1239.85 : ℝ) := liHcNm_bounds.2
-  set E2s : ℝ := (beDetEnergy beOrb1s beOrb2sII 0 : ℝ)
-  set E2p : ℝ := (beDetEnergy beOrb1s beOrb2pII 1 : ℝ)
-  set E3s : ℝ := (beDetEnergy beOrb1s beOrb3sII 0 : ℝ)
-  set E3p : ℝ := (beDetEnergy beOrb1s beOrb3pII 1 : ℝ)
-  set E3d : ℝ := (beDetEnergy beOrb1s beOrb3dII 2 : ℝ)
-  set dip2 : ℝ := (radDipoleSq beOrb2sII beOrb2pII : ℝ)
+  obtain ⟨hd_2p2s_lo, hd_2p2s_hi, hf_lo, hf_hi⟩ := beII_2p2s_and_f_bounds
+  obtain ⟨hHa_lo, hHa_hi⟩ := beHa9_bounds
+  obtain ⟨hpref_lo, hpref_hi⟩ := beRadRatePref_bounds
   have hcore : beCoreEnergy = -3481 / 256 := by norm_num
-  have hd_2p2s_lo : (0.14421 : ℝ) < E2p - E2s := by linarith
-  have hd_2p2s_hi : E2p - E2s < (0.14423 : ℝ) := by linarith
-  have hf_lo : (0.533 : ℝ) < (2 / 3 : ℝ) * (E2p - E2s) * dip2 := by nlinarith
-  have hf_hi : (2 / 3 : ℝ) * (E2p - E2s) * dip2 < (0.534 : ℝ) := by nlinarith
-  have hpref_lo : (1.070e10 : ℝ) < (2 / 3 : ℝ) * beAlpha ^ 3 * (beHaJ / beHbar) := by norm_num
-  have hpref_hi : (2 / 3 : ℝ) * beAlpha ^ 3 * (beHaJ / beHbar) < (1.072e10 : ℝ) := by norm_num
-  have hAdst_lo : (1.186e8 : ℝ) < (2 / 3 : ℝ) * beAlpha ^ 3 * (E2p - E2s) ^ 2 *
-      ((2 / 3 : ℝ) * (E2p - E2s) * dip2) * (beHaJ / beHbar) := by
-    have hsq : (0.14421 : ℝ) ^ 2 < (E2p - E2s) ^ 2 := by nlinarith only [hd_2p2s_lo]
-    have hprod : (0.14421 : ℝ) ^ 2 * 0.533 < (E2p - E2s) ^ 2 * ((2 / 3 : ℝ) * (E2p - E2s) * dip2) :=
+  have hAdst_lo : (1.186e8 : ℝ) < beRadRatePref * beII_dE_2p2s ^ 2 * beII_f_dst := by
+    have hsq : (0.14421 : ℝ) ^ 2 < beII_dE_2p2s ^ 2 := by nlinarith only [hd_2p2s_lo]
+    have hprod : (0.14421 : ℝ) ^ 2 * 0.533 < beII_dE_2p2s ^ 2 * beII_f_dst :=
       mul_lt_mul'' hsq hf_lo (by positivity) (by positivity)
-    have hrew : (2 / 3 : ℝ) * beAlpha ^ 3 * (E2p - E2s) ^ 2 *
-        ((2 / 3 : ℝ) * (E2p - E2s) * dip2) * (beHaJ / beHbar) =
-        ((2 / 3 : ℝ) * beAlpha ^ 3 * (beHaJ / beHbar)) *
-          ((E2p - E2s) ^ 2 * ((2 / 3 : ℝ) * (E2p - E2s) * dip2)) := by ring
-    rw [hrew]; exact lt_trans (by norm_num) (mul_lt_mul'' hpref_lo hprod (by positivity) (by positivity))
-  have hAdst_hi : (2 / 3 : ℝ) * beAlpha ^ 3 * (E2p - E2s) ^ 2 *
-      ((2 / 3 : ℝ) * (E2p - E2s) * dip2) * (beHaJ / beHbar) < (1.192e8 : ℝ) := by
-    have hsq : (E2p - E2s) ^ 2 < (0.14423 : ℝ) ^ 2 := by nlinarith only [hd_2p2s_lo, hd_2p2s_hi]
-    have hprod : (E2p - E2s) ^ 2 * ((2 / 3 : ℝ) * (E2p - E2s) * dip2) < (0.14423 : ℝ) ^ 2 * 0.534 :=
+    rw [mul_assoc]
+    exact lt_trans (by norm_num) (mul_lt_mul'' hpref_lo hprod (by positivity) (by positivity))
+  have hAdst_hi : beRadRatePref * beII_dE_2p2s ^ 2 * beII_f_dst < (1.192e8 : ℝ) := by
+    have hsq : beII_dE_2p2s ^ 2 < (0.14423 : ℝ) ^ 2 := by nlinarith only [hd_2p2s_lo, hd_2p2s_hi]
+    have hprod : beII_dE_2p2s ^ 2 * beII_f_dst < (0.14423 : ℝ) ^ 2 * 0.534 :=
       mul_lt_mul'' hsq hf_hi (sq_nonneg _) (by linarith only [hf_lo])
-    have hrew : (2 / 3 : ℝ) * beAlpha ^ 3 * (E2p - E2s) ^ 2 *
-        ((2 / 3 : ℝ) * (E2p - E2s) * dip2) * (beHaJ / beHbar) =
-        ((2 / 3 : ℝ) * beAlpha ^ 3 * (beHaJ / beHbar)) *
-          ((E2p - E2s) ^ 2 * ((2 / 3 : ℝ) * (E2p - E2s) * dip2)) := by ring
-    rw [hrew]
-    exact lt_trans (mul_lt_mul'' hpref_hi hprod (by linarith only [hpref_lo])
+    rw [mul_assoc]
+    exact lt_trans (mul_lt_mul'' hpref_hi hprod (by positivity)
       (mul_nonneg (sq_nonneg _) (by linarith only [hf_lo]))) (by norm_num)
-  have hAdst_pos : 0 < (2 / 3 : ℝ) * beAlpha ^ 3 * (E2p - E2s) ^ 2 *
-      ((2 / 3 : ℝ) * (E2p - E2s) * dip2) * (beHaJ / beHbar) := by linarith only [hAdst_lo]
-  set dE_nist_v : ℝ := 31933.13 * (beH * beC * 100 / beE) / beHa9
+  have hAdst_pos : 0 < beRadRatePref * beII_dE_2p2s ^ 2 * beII_f_dst :=
+    lt_trans (by norm_num) hAdst_lo
+  set dE_nist_v : ℝ := 31933.13 * beCmToEv / beHa9
   have hdEn_lo : (0.14548 : ℝ) < dE_nist_v := by norm_num [dE_nist_v]
   have hdEn_hi : dE_nist_v < (0.14552 : ℝ) := by norm_num [dE_nist_v]
-  have hAcorr_rew : (2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar) =
-      ((2 / 3 : ℝ) * beAlpha ^ 3 * (beHaJ / beHbar)) * (dE_nist_v ^ 2 * 0.4980) := by ring
-  have hAcorr_lo : (1.127e8 : ℝ) <
-      (2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar) := by
-    rw [hAcorr_rew]
+  have hAcorr_lo : (1.127e8 : ℝ) < beRadRatePref * dE_nist_v ^ 2 * 0.4980 := by
+    rw [mul_assoc]
     have hsq : (0.14548 : ℝ) ^ 2 * 0.4980 < dE_nist_v ^ 2 * 0.4980 := by nlinarith only [hdEn_lo]
-    nlinarith only [hpref_lo, hsq]
-  have hAcorr_hi : (2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar) <
-      (1.131e8 : ℝ) := by
-    rw [hAcorr_rew]
+    exact lt_trans (by norm_num) (mul_lt_mul'' hpref_lo hsq (by positivity) (by positivity))
+  have hAcorr_hi : beRadRatePref * dE_nist_v ^ 2 * 0.4980 < (1.131e8 : ℝ) := by
+    rw [mul_assoc]
     have hsq : dE_nist_v ^ 2 * 0.4980 < (0.14552 : ℝ) ^ 2 * 0.4980 := by nlinarith only [hdEn_lo, hdEn_hi]
-    nlinarith only [hpref_lo, hpref_hi, hsq, hdEn_lo]
-  have hAcorr_pos : 0 < (2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar) := by
-    linarith only [hAcorr_lo]
-  have hTD_lo : (4.30e-4 : ℝ) < beHbar *
-      ((2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar)) / (2 * beKB) := by
-    have hrat_lo : (3.818e-12 : ℝ) < beHbar / (2 * beKB) := by norm_num
-    have hrew : beHbar * ((2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar)) /
-        (2 * beKB) = (beHbar / (2 * beKB)) *
-        ((2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar)) := by ring
-    rw [hrew]; nlinarith only [hrat_lo, hAcorr_lo]
-  have hTD_hi : beHbar *
-      ((2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar)) / (2 * beKB) <
-      (4.33e-4 : ℝ) := by
-    have hrat_hi : beHbar / (2 * beKB) < (3.820e-12 : ℝ) := by norm_num
-    have hrew : beHbar * ((2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar)) /
-        (2 * beKB) = (beHbar / (2 * beKB)) *
-        ((2 / 3 : ℝ) * beAlpha ^ 3 * dE_nist_v ^ 2 * 0.4980 * (beHaJ / beHbar)) := by ring
-    rw [hrew]; nlinarith only [hrat_hi, hAcorr_lo, hAcorr_hi]
-  have hHa_pos : (0 : ℝ) < Ha9 := lt_trans (by norm_num) hHa_lo
+    exact lt_trans (mul_lt_mul'' hpref_hi hsq (by positivity) (by positivity)) (by norm_num)
+  have hAcorr_pos : 0 < beRadRatePref * dE_nist_v ^ 2 * 0.4980 := lt_trans (by norm_num) hAcorr_lo
+  have hrat_lo : (3.818e-12 : ℝ) < beHbar / (2 * beKB) := by norm_num
+  have hrat_hi : beHbar / (2 * beKB) < (3.820e-12 : ℝ) := by norm_num
+  have hTD_dst_lo : (4.52e-4 : ℝ) < beHbar * (beRadRatePref * beII_dE_2p2s ^ 2 * beII_f_dst) / (2 * beKB) := by
+    rw [mul_div_right_comm]
+    exact lt_trans (by norm_num) (mul_lt_mul'' hrat_lo hAdst_lo (by positivity) (by positivity))
+  have hTD_dst_hi : beHbar * (beRadRatePref * beII_dE_2p2s ^ 2 * beII_f_dst) / (2 * beKB) < (4.56e-4 : ℝ) := by
+    rw [mul_div_right_comm]
+    exact lt_trans (mul_lt_mul'' hrat_hi hAdst_hi (by positivity) hAdst_pos.le) (by norm_num)
+  have hTD_lo : (4.30e-4 : ℝ) < beHbar * (beRadRatePref * dE_nist_v ^ 2 * 0.4980) / (2 * beKB) := by
+    rw [mul_div_right_comm]
+    exact lt_trans (by norm_num) (mul_lt_mul'' hrat_lo hAcorr_lo (by positivity) (by positivity))
+  have hTD_hi : beHbar * (beRadRatePref * dE_nist_v ^ 2 * 0.4980) / (2 * beKB) < (4.33e-4 : ℝ) := by
+    rw [mul_div_right_comm]
+    exact lt_trans (mul_lt_mul'' hrat_hi hAcorr_hi (by positivity) hAcorr_pos.le) (by norm_num)
+  have hlam1 := beWavelength_bounds
+    (dE := (beDetEnergy beOrb1s beOrb2pII 1 : ℝ) - (beDetEnergy beOrb1s beOrb2sII 0 : ℝ))
+    (dE_lo := 0.14421) (dE_hi := 0.14423)
+    (lam_lo := 315.9) (lam_hi := 316.0) (by norm_num) (by linarith) (by linarith)
+    (by norm_num) (by norm_num) (by norm_num)
+  have hlam2 := beWavelength_bounds
+    (dE := (beDetEnergy beOrb1s beOrb3pII 1 : ℝ) - (beDetEnergy beOrb1s beOrb2sII 0 : ℝ))
+    (dE_lo := 0.43316) (dE_hi := 0.43318)
+    (lam_lo := 105.1) (lam_hi := 105.3) (by norm_num) (by linarith) (by linarith)
+    (by norm_num) (by norm_num) (by norm_num)
+  have hlam3 := beWavelength_bounds
+    (dE := (beDetEnergy beOrb1s beOrb3sII 0 : ℝ) - (beDetEnergy beOrb1s beOrb2pII 1 : ℝ))
+    (dE_lo := 0.25361) (dE_hi := 0.25363)
+    (lam_lo := 179.6) (lam_hi := 179.8) (by norm_num) (by linarith) (by linarith)
+    (by norm_num) (by norm_num) (by norm_num)
+  have hlam4 := beWavelength_bounds
+    (dE := (beDetEnergy beOrb1s beOrb3dII 2 : ℝ) - (beDetEnergy beOrb1s beOrb2pII 1 : ℝ))
+    (dE_lo := 0.29416) (dE_hi := 0.29418)
+    (lam_lo := 154.8) (lam_hi := 155.0) (by norm_num) (by linarith) (by linarith)
+    (by norm_num) (by norm_num) (by norm_num)
   refine ⟨by linarith only [h2s_hi, h2p_lo], by linarith only [h2p_hi, h3s_lo],
     by linarith only [h3s_hi, h3p_lo], by linarith only [h3p_hi, h3d_lo],
     by rw [hcore]; linarith only [h3d_hi], by norm_num,
@@ -489,24 +503,8 @@ theorem beryllium_ii_ordering_wavelengths_and_lifetime :
     ⟨by rw [hcore]; linarith only [h3s_hi], by rw [hcore]; linarith only [h3s_lo]⟩,
     ⟨by rw [hcore]; linarith only [h3p_hi], by rw [hcore]; linarith only [h3p_lo]⟩,
     ⟨by rw [hcore]; linarith only [h3d_hi], by rw [hcore]; linarith only [h3d_lo]⟩,
-    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
-    by norm_num, by norm_num, hf_lo, hf_hi, ?_, ?_, ?_, ?_, hTD_lo, hTD_hi⟩
-  · rw [lt_div_iff₀ (mul_pos (by linarith only [h2p_lo, h2s_hi]) hHa_pos)]
-    nlinarith only [h2p_hi, h2s_lo, hHa_hi, hhc_lo]
-  · rw [div_lt_iff₀ (mul_pos (by linarith only [h2p_lo, h2s_hi]) hHa_pos)]
-    nlinarith only [h2p_lo, h2s_hi, hHa_lo, hhc_hi]
-  · rw [lt_div_iff₀ (mul_pos (by linarith only [h3p_lo, h2s_hi]) hHa_pos)]
-    nlinarith only [h3p_hi, h2s_lo, hHa_hi, hhc_lo]
-  · rw [div_lt_iff₀ (mul_pos (by linarith only [h3p_lo, h2s_hi]) hHa_pos)]
-    nlinarith only [h3p_lo, h2s_hi, hHa_lo, hhc_hi]
-  · rw [lt_div_iff₀ (mul_pos (by linarith only [h3s_lo, h2p_hi]) hHa_pos)]
-    nlinarith only [h3s_hi, h2p_lo, hHa_hi, hhc_lo]
-  · rw [div_lt_iff₀ (mul_pos (by linarith only [h3s_lo, h2p_hi]) hHa_pos)]
-    nlinarith only [h3s_lo, h2p_hi, hHa_lo, hhc_hi]
-  · rw [lt_div_iff₀ (mul_pos (by linarith only [h3d_lo, h2p_hi]) hHa_pos)]
-    nlinarith only [h3d_hi, h2p_lo, hHa_hi, hhc_lo]
-  · rw [div_lt_iff₀ (mul_pos (by linarith only [h3d_lo, h2p_hi]) hHa_pos)]
-    nlinarith only [h3d_lo, h2p_hi, hHa_lo, hhc_hi]
+    hlam1.1, hlam1.2, hlam2.1, hlam2.2, hlam3.1, hlam3.2, hlam4.1, hlam4.2,
+    by norm_num, by norm_num, hf_lo, hf_hi, ?_, ?_, ?_, ?_, hTD_dst_lo, hTD_dst_hi, hTD_lo, hTD_hi⟩
   · rw [lt_div_iff₀ hAdst_pos]; linarith only [hAdst_hi]
   · rw [div_lt_iff₀ hAdst_pos]; linarith only [hAdst_lo]
   · rw [lt_div_iff₀ hAcorr_pos]; linarith only [hAcorr_hi]

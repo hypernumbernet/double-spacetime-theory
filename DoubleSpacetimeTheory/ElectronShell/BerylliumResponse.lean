@@ -7,22 +7,29 @@ set_option linter.style.longLine false
 # Beryllium electromagnetic responses, `Be₂`/`BeH₂` bonding, zero-parameter HCP metallic
 # cohesion, Fermi sea, composite quantum statistics, and 27-decade length hierarchy
 
-This module formalizes Sections 6–8 of `papers/atoms/dst-beryllium.tex` inside double
-spacetime theory (DST):
+This module formalizes Sections 6–8 of `papers/atoms/dst-004beryllium.tex` inside double
+spacetime theory (DST), reusing the shared CODATA constants (`be*`), certified `Be²⁺` Hylleraas
+core moments (`beHyll3*`, `beHyll6*`), certified `Be II` / `Be I` CI quantities
+(`beII_f_dst`, `beNeutralCI_w2p`, `beNeutral_f_ci_nist`), and shared helpers (`liTwoParamPol`,
+`overlap1s`, `overlap2s`, `lt_exp_of_decomp`, `exp_lt_of_decomp`):
 
-1. **Magnetic trichotomy:** Langevin diamagnetic susceptibility of neutral `Be` (`1s² 2s² ¹S₀`)
+1. **Magnetic trichotomy:** Langevin diamagnetic susceptibility of neutral `Be` (`1s² 2s² + 1s² 2p²`
+   CI, computed directly from `beNeutralCI_w2p`, `radMoment beOrb2sI 2`, and `radMoment beOrb2pCI 2`)
    and the tight `Be²⁺` (`1s² ¹S₀`) core versus paramagnetic `Be⁺` (`1s² 2s ²S₁/₂`).
 2. **Three-tier static dipole polarizability & dispersion:** 1-, 3-, and 6-term Hylleraas
-   `Be²⁺` (`0.0528 a₀³`), `Be⁺` (`23.5–25.7 a₀³`), neutral `Be` (`33.2–36.6 a₀³`), and
-   London `C₆(Be–Be) ∈ (194, 208) E_h a₀⁶`.
-3. **Molecular bonding:** `Be₂` core-overlap suppression (`S₁s ∈ (4.2e-6, 4.5e-6)`), `2s`
-   valence overlap (`S₂s ∈ (0.37, 0.39)`), closed-shell Pauli antibonding asymmetry
-   `(1 + S₂s)/(1 - S₂s) > 2.2`, and rigid-rotor constants `B_e(⁹Be₂)` and `B_e(BeH₂)`.
+   `Be²⁺` (`0.0528 a₀³`, via `liTwoParamPol`), `Be⁺` (`25.66` single-det and `23.52 a₀³`
+   correlated), neutral `Be` (`33.23` DST CI and `36.55 a₀³` correlated), and London
+   `C₆(Be–Be) ∈ (194, 208) E_h a₀⁶`.
+3. **Molecular bonding:** `Be₂` core-overlap suppression (`S₁s ∈ (4.2e-6, 4.5e-6)` via
+   `overlap1s`), `2s` valence overlap (`S₂s ∈ (0.37, 0.39)` via `overlap2s`), closed-shell Pauli
+   antibonding asymmetry `(1 + S₂s)/(1 - S₂s) > 2.17`, and rigid-rotor constants `B_e(⁹Be₂)`
+   and `B_e(BeH₂)`.
 4. **Zero-parameter HCP metallic beryllium cohesion:** setting `r_c = 2 r_rms(Be²⁺)` yields a
-   unique strictly convex divalent equilibrium `r_s* ∈ (2.17, 2.18) a₀` with `E_coh* ∈ (1.81, 1.85) eV`,
-   `B₀* ∈ (96, 101) GPa` (7× lithium's bulk modulus), and `E_F* ∈ (10.5, 10.7) eV`; plus
-   observed room-temperature HCP Fermi sea (`n_e`, `ρ`, `r_s`, `k_F`, `E_F`, `T_F`, `χ_P`)
-   and 12-level energy hierarchy.
+   unique strictly convex divalent equilibrium `r_s* ∈ (2.17, 2.18) a₀` with ideal-HCP lattice
+   constant `a_HCP* ∈ (2.61, 2.64) Å`, positive cohesion `E_coh* ∈ (1.81, 1.85) eV`, seven-fold
+   bulk-modulus jump `B₀* ∈ (96, 101) GPa`, and `E_F* ∈ (10.5, 10.7) eV`; plus observed
+   room-temperature HCP Fermi sea (`n_e`, `ρ`, `r_s`, `k_F`, `E_F`, `T_F`, `χ_P`) computed
+   directly from `n_e` and `k_F³`, and the 12-level energy hierarchy.
 5. **Even-electron composite quantum statistics (`⁹Be` fermion, `¹⁰Be` boson, `⁹Be⁺` boson)
    and 27-decade length hierarchy.**
 -/
@@ -34,12 +41,15 @@ namespace DoubleSpacetimeTheory
 /-! ### 1. Magnetic trichotomy: Langevin diamagnetism of `Be²⁺` and neutral `Be` -/
 
 /-- CODATA 2018 molar Langevin diamagnetic susceptibility brackets for the closed-shell `Be²⁺`
-core (`1s² ¹S₀`, 6-term Hylleraas) and neutral `Be` (`1s² 2s² + 1s² 2p²` CI). -/
+core (`1s² ¹S₀`, 6-term Hylleraas) and neutral `Be` (`1s² 2s² + 1s² 2p²` CI, computed directly
+from the certified CI weight `beNeutralCI_w2p` and radial second moments). -/
 theorem beryllium_diamagnetic_susceptibility_brackets :
     let pref : ℝ := beNA * beMu0 * beE ^ 2 * beA0 ^ 2 / (6 * beMe)
     let chi_Be2p_SI : ℝ := -pref * beHyll6r2
     let chi_Be2p_cgs : ℝ := chi_Be2p_SI * 1e6 / (4 * π)
-    let r2_Be_CI : ℝ := beHyll6r2 + 2 * 0.9045 * 8.3818 + 2 * 0.0955 * 7.5
+    let r2_Be_CI : ℝ :=
+      beHyll6r2 + 2 * (1 - beNeutralCI_w2p) * (radMoment beOrb2sI 2 : ℝ) +
+        2 * beNeutralCI_w2p * (radMoment beOrb2pCI 2 : ℝ)
     let chi_Be_SI : ℝ := -pref * r2_Be_CI
     let chi_Be_cgs : ℝ := chi_Be_SI * 1e6 / (4 * π)
     (-4.63e-12 : ℝ) < chi_Be2p_SI ∧ chi_Be2p_SI < -4.62e-12 ∧
@@ -48,66 +58,97 @@ theorem beryllium_diamagnetic_susceptibility_brackets :
       (-1.71e-10 : ℝ) < chi_Be_SI ∧ chi_Be_SI < -1.69e-10 ∧
       (-1.36e-5 : ℝ) < chi_Be_cgs ∧ chi_Be_cgs < -1.34e-5 := by
   dsimp only
+  obtain ⟨_, _, _, _, hw_lo, hw_hi⟩ := beNeutralCI_E_and_w2p_bounds
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, hr2s_lo_q, hr2s_hi_q, hr2p_q⟩ := beryllium_neutral_ci_exact
+  have hr2s_lo := rat_lt_realCast (x := (8.381 : ℝ)) (by norm_num) hr2s_lo_q
+  have hr2s_hi := realCast_lt_rat hr2s_hi_q (x := (8.383 : ℝ)) (by norm_num)
+  have hr2p : (radMoment beOrb2pCI 2 : ℝ) = 15 / 2 := by rw [hr2p_q]; norm_num
+  have hr2core_lo : (0.4646 : ℝ) < beHyll6r2 := by norm_num
+  have hr2core_hi : beHyll6r2 < (0.4647 : ℝ) := by norm_num
+  set r2_CI : ℝ :=
+    beHyll6r2 + 2 * (1 - beNeutralCI_w2p) * (radMoment beOrb2sI 2 : ℝ) +
+      2 * beNeutralCI_w2p * (radMoment beOrb2pCI 2 : ℝ)
+  have hr2CI_lo : (17.05 : ℝ) < r2_CI := by
+    dsimp only [r2_CI]; rw [hr2p]; nlinarith only [hr2core_lo, hw_lo, hw_hi, hr2s_lo]
+  have hr2CI_hi : r2_CI < (17.07 : ℝ) := by
+    dsimp only [r2_CI]; rw [hr2p]; nlinarith only [hr2core_hi, hw_lo, hw_hi, hr2s_hi]
+  set pref : ℝ := beNA * beMu0 * beE ^ 2 * beA0 ^ 2 / (6 * beMe)
+  have hpref_lo : (9.952e-12 : ℝ) < pref := by norm_num [pref]
+  have hpref_hi : pref < (9.953e-12 : ℝ) := by norm_num [pref]
   have hpi_lo : (3.1415 : ℝ) < π := pi_gt_d4
   have hpi_hi : π < (3.1416 : ℝ) := pi_lt_d4
   have hpi_pos : (0 : ℝ) < 4 * π := by linarith
-  have h1 : (-4.63e-12 : ℝ) < -(beNA * beMu0 * beE ^ 2 * beA0 ^ 2 / (6 * beMe)) * beHyll6r2 := by
-    norm_num
-  have h2 : -(beNA * beMu0 * beE ^ 2 * beA0 ^ 2 / (6 * beMe)) * beHyll6r2 < (-4.62e-12 : ℝ) := by
-    norm_num
-  have h3 : (-1.71e-10 : ℝ) < -(beNA * beMu0 * beE ^ 2 * beA0 ^ 2 / (6 * beMe)) *
-      (beHyll6r2 + 2 * 0.9045 * 8.3818 + 2 * 0.0955 * 7.5) := by norm_num
-  have h4 : -(beNA * beMu0 * beE ^ 2 * beA0 ^ 2 / (6 * beMe)) *
-      (beHyll6r2 + 2 * 0.9045 * 8.3818 + 2 * 0.0955 * 7.5) < (-1.69e-10 : ℝ) := by norm_num
-  refine ⟨h1, h2, ?_, ?_, by norm_num, by norm_num, h3, h4, ?_, ?_⟩
-  · rw [lt_div_iff₀ hpi_pos]; nlinarith
-  · rw [div_lt_iff₀ hpi_pos]; nlinarith
-  · rw [lt_div_iff₀ hpi_pos]; nlinarith
-  · rw [div_lt_iff₀ hpi_pos]; nlinarith
+  have h1 : (-4.63e-12 : ℝ) < -pref * beHyll6r2 := by nlinarith only [hpref_hi, hr2core_hi]
+  have h2 : -pref * beHyll6r2 < (-4.62e-12 : ℝ) := by nlinarith only [hpref_lo, hr2core_lo]
+  have h3 : (-1.701e-10 : ℝ) < -pref * r2_CI := by nlinarith only [hpref_hi, hr2CI_hi]
+  have h4 : -pref * r2_CI < (-1.695e-10 : ℝ) := by nlinarith only [hpref_lo, hr2CI_lo]
+  refine ⟨h1, h2, ?_, ?_, by linarith only [hr2CI_lo], by linarith only [hr2CI_hi],
+    by linarith only [h3], by linarith only [h4], ?_, ?_⟩
+  · rw [lt_div_iff₀ hpi_pos]; linarith only [h1, hpi_lo]
+  · rw [div_lt_iff₀ hpi_pos]; linarith only [h2, hpi_hi]
+  · rw [lt_div_iff₀ hpi_pos]; linarith only [h3, hpi_lo]
+  · rw [div_lt_iff₀ hpi_pos]; linarith only [h4, hpi_hi]
 
 /-! ### 2. Three-tier static electric dipole polarizability & `Be–Be` London dispersion -/
 
 /-- Exact two-parameter variational static electric dipole polarizability of the closed `Be²⁺`
-core (1-, 3-, and 6-term Hylleraas), two-level resonance polarizabilities of `Be⁺` and neutral
-`Be`, and the `Be–Be` London dispersion coefficient `C₆`. -/
+core (1-, 3-, and 6-term Hylleraas via `liTwoParamPol`), two-level resonance polarizabilities
+of `Be⁺` (DST single-det and correlated) and neutral `Be` (DST CI via `beNeutral_f_ci_nist`
+and correlated), `(43/59)⁴` scaling ratio, and the `Be–Be` London dispersion coefficient `C₆`. -/
 theorem beryllium_polarizability_and_dispersion_brackets :
     let pol_1 : ℝ := 9 / (59 / 16 : ℝ) ^ 4
-    let A12_3 : ℝ := (4 / 3 : ℝ) * beHyll3s1
-    let A22_3 : ℝ := 2 * beHyll3r2
-    let pol_3 : ℝ := 4 * (A22_3 * beHyll3b1 ^ 2 - 2 * A12_3 * beHyll3b1 * beHyll3b2 +
-      2 * beHyll3b2 ^ 2) / (2 * A22_3 - A12_3 ^ 2)
-    let A12_6 : ℝ := (4 / 3 : ℝ) * beHyll6s1
-    let A22_6 : ℝ := 2 * beHyll6r2
-    let pol_6 : ℝ := 4 * (A22_6 * beHyll6b1 ^ 2 - 2 * A12_6 * beHyll6b1 * beHyll6b2 +
-      2 * beHyll6b2 ^ 2) / (2 * A22_6 - A12_6 ^ 2)
-    let dE_Bp_nist : ℝ := 31933.13 * (beH * beC * 100 / beE) / beHa9
+    let pol_3 : ℝ := liTwoParamPol beHyll3r2 beHyll3s1 beHyll3b1 beHyll3b2
+    let pol_6 : ℝ := liTwoParamPol beHyll6r2 beHyll6s1 beHyll6b1 beHyll6b2
+    let pol_Bp_dst : ℝ := beII_f_dst / beII_dE_2p2s ^ 2
+    let dE_Bp_nist : ℝ := 31933.13 * beCmToEv / beHa9
     let pol_Bp_corr : ℝ := 0.4980 / dE_Bp_nist ^ 2
-    let dE_Be_nist : ℝ := 42565.35 * (beH * beC * 100 / beE) / beHa9
-    let pol_Be_ci : ℝ := 1.2501 / dE_Be_nist ^ 2
-    let pol_Be_corr : ℝ := 1.375 / dE_Be_nist ^ 2
-    let C6_2lev : ℝ := (3 / 4 : ℝ) * dE_Be_nist * pol_Be_corr ^ 2
-    let C6_bench : ℝ := (3 / 4 : ℝ) * dE_Be_nist * 37.755 ^ 2
+    let pol_Be_ci : ℝ := beNeutral_f_ci_nist / beNeutral_dE_nist ^ 2
+    let pol_Be_corr : ℝ := 1.375 / beNeutral_dE_nist ^ 2
+    let C6_2lev : ℝ := (3 / 4 : ℝ) * beNeutral_dE_nist * pol_Be_corr ^ 2
+    let C6_bench : ℝ := (3 / 4 : ℝ) * beNeutral_dE_nist * 37.755 ^ 2
     0.0486 < pol_1 ∧ pol_1 < 0.0488 ∧
       0.0514 < pol_3 ∧ pol_3 < 0.0516 ∧
       0.0527 < pol_6 ∧ pol_6 < 0.0529 ∧
+      0.281 < (43 / 59 : ℝ) ^ 4 ∧ (43 / 59 : ℝ) ^ 4 < 0.283 ∧
+      25.6 < pol_Bp_dst ∧ pol_Bp_dst < 25.7 ∧
       23.5 < pol_Bp_corr ∧ pol_Bp_corr < 23.6 ∧
-      33.2 < pol_Be_ci ∧ pol_Be_ci < 33.3 ∧
+      33.1 < pol_Be_ci ∧ pol_Be_ci < 33.4 ∧
       36.5 < pol_Be_corr ∧ pol_Be_corr < 36.6 ∧
       194 < C6_2lev ∧ C6_2lev < 195 ∧
       207 < C6_bench ∧ C6_bench < 208 := by
   dsimp only
-  norm_num
+  obtain ⟨hdE_lo, hdE_hi, hf_lo, hf_hi⟩ := beII_2p2s_and_f_bounds
+  obtain ⟨_, _, hDci_lo, hDci_hi⟩ := beNeutral_dipole_amplitude_bounds
+  have hdE_pos : 0 < beII_dE_2p2s ^ 2 := by nlinarith only [hdE_lo]
+  have hBp_dst_lo : (25.6 : ℝ) < beII_f_dst / beII_dE_2p2s ^ 2 := by
+    rw [lt_div_iff₀ hdE_pos]; nlinarith only [hdE_lo, hdE_hi, hf_lo]
+  have hBp_dst_hi : beII_f_dst / beII_dE_2p2s ^ 2 < (25.7 : ℝ) := by
+    rw [div_lt_iff₀ hdE_pos]; nlinarith only [hdE_lo, hf_hi]
+  have hdEn_lo : (0.19393 : ℝ) < beNeutral_dE_nist := by norm_num [beNeutral_dE_nist]
+  have hdEn_hi : beNeutral_dE_nist < (0.19396 : ℝ) := by norm_num [beNeutral_dE_nist]
+  have hdEn_pos : 0 < beNeutral_dE_nist := lt_trans (by norm_num) hdEn_lo
+  have hpol_ci_eq : beNeutral_f_ci_nist / beNeutral_dE_nist ^ 2 =
+      (4 / 3 : ℝ) * beNeutralD_ci ^ 2 / beNeutral_dE_nist := by
+    dsimp only [beNeutral_f_ci_nist]; field_simp [hdEn_pos.ne']
+  have hBe_ci_lo : (33.1 : ℝ) < beNeutral_f_ci_nist / beNeutral_dE_nist ^ 2 := by
+    rw [hpol_ci_eq, lt_div_iff₀ hdEn_pos]; nlinarith only [hDci_lo, hdEn_hi]
+  have hBe_ci_hi : beNeutral_f_ci_nist / beNeutral_dE_nist ^ 2 < (33.4 : ℝ) := by
+    rw [hpol_ci_eq, div_lt_iff₀ hdEn_pos]; nlinarith only [hDci_lo, hDci_hi, hdEn_lo]
+  refine ⟨by norm_num, by norm_num, by norm_num [liTwoParamPol], by norm_num [liTwoParamPol],
+    by norm_num [liTwoParamPol], by norm_num [liTwoParamPol], by norm_num, by norm_num,
+    hBp_dst_lo, hBp_dst_hi, by norm_num, by norm_num, hBe_ci_lo, hBe_ci_hi,
+    by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-! ### 3. Molecular bonding: `Be₂` Pauli asymmetry & `BeH₂` linear rotor -/
 
-/-- `Be₂` core-overlap suppression (`S₁s ∈ (4.2e-6, 4.5e-6)`), `2s` valence overlap
-(`S₂s ∈ (0.37, 0.39)`), closed-shell Pauli antibonding-to-bonding asymmetry `(1+S₂s)/(1-S₂s) > 2.2`,
-and rigid-rotor equilibrium constants `B_e(⁹Be₂)` and `B_e(BeH₂)`. -/
+/-- `Be₂` core-overlap suppression (`S₁s ∈ (4.2e-6, 4.5e-6)` via `overlap1s`), `2s` valence
+overlap (`S₂s ∈ (0.37, 0.39)` via `overlap2s`), closed-shell Pauli antibonding-to-bonding
+asymmetry `(1 + S₂s)/(1 - S₂s) > 2.17`, and rigid-rotor constants `B_e(⁹Be₂)` and `B_e(BeH₂)`. -/
 theorem beryllium_dimer_and_hydride_brackets :
     let Re_Be2_a0 : ℝ := 2.454e-10 / beA0
     let x_core : ℝ := (59 / 16 : ℝ) * Re_Be2_a0
     let x_val : ℝ := (24 / 25 : ℝ) * Re_Be2_a0
-    let S1s : ℝ := (1 + x_core + x_core ^ 2 / 3) * Real.exp (-x_core)
+    let S1s : ℝ := overlap1s x_core
     let S2s : ℝ := overlap2s x_val
     let m9_atom : ℝ := 9.01218307 * beUAmu
     let mH_atom : ℝ := 1.00782503 * beUAmu
@@ -132,7 +173,6 @@ theorem beryllium_dimer_and_hydride_brackets :
   have hxc_hi : xc < (17.101 : ℝ) := by norm_num [xc, Re_a0]
   have hxv_lo : (4.451 : ℝ) < xv := by norm_num [xv, Re_a0]
   have hxv_hi : xv < (4.453 : ℝ) := by norm_num [xv, Re_a0]
-  -- Bounds on exp(xc) via xc ∈ (17 + 0.100, 17 + 0.101)
   have hexp01_lo : (1.105 : ℝ) < Real.exp (0.100 : ℝ) := by
     have h := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 0.100) 4
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at h
@@ -140,13 +180,11 @@ theorem beryllium_dimer_and_hydride_brackets :
   have hexp01_hi : Real.exp (0.101 : ℝ) < (1.107 : ℝ) := by
     have h := Real.exp_bound (x := (0.101 : ℝ)) (n := 4) (by norm_num) (by norm_num)
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at h
-    have h1 := (abs_le.mp h).2
-    norm_num at h1; linarith
+    have h1 := (abs_le.mp h).2; norm_num at h1; linarith
   have hexp_xc_lo : (2.66e7 : ℝ) < Real.exp xc :=
     lt_exp_of_decomp 17 (by linarith) (by norm_num) hexp01_lo (by norm_num)
   have hexp_xc_hi : Real.exp xc < (2.68e7 : ℝ) :=
     exp_lt_of_decomp 17 (by linarith) hexp01_hi (by norm_num)
-  -- Bounds on exp(xv) via xv ∈ (4 + 0.451, 4 + 0.453)
   have hexp45_lo : (1.569 : ℝ) < Real.exp (0.451 : ℝ) := by
     have h := Real.sum_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 0.451) 5
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at h
@@ -154,17 +192,18 @@ theorem beryllium_dimer_and_hydride_brackets :
   have hexp45_hi : Real.exp (0.453 : ℝ) < (1.574 : ℝ) := by
     have h := Real.exp_bound (x := (0.453 : ℝ)) (n := 6) (by norm_num) (by norm_num)
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at h
-    have h1 := (abs_le.mp h).2
-    norm_num at h1; linarith
+    have h1 := (abs_le.mp h).2; norm_num at h1; linarith
   have hexp_xv_lo : (85.6 : ℝ) < Real.exp xv :=
     lt_exp_of_decomp 4 (by linarith) (by norm_num) hexp45_lo (by norm_num)
   have hexp_xv_hi : Real.exp xv < (86.0 : ℝ) :=
     exp_lt_of_decomp 4 (by linarith) hexp45_hi (by norm_num)
-  have hS1s_lo : (4.2e-6 : ℝ) < (1 + xc + xc ^ 2 / 3) * Real.exp (-xc) := by
+  have hS1s_lo : (4.2e-6 : ℝ) < overlap1s xc := by
+    unfold overlap1s
     rw [Real.exp_neg, ← div_eq_mul_inv, lt_div_iff₀ (Real.exp_pos xc)]
     have hnum : (115.5 : ℝ) < 1 + xc + xc ^ 2 / 3 := by nlinarith
     nlinarith
-  have hS1s_hi : (1 + xc + xc ^ 2 / 3) * Real.exp (-xc) < (4.5e-6 : ℝ) := by
+  have hS1s_hi : overlap1s xc < (4.5e-6 : ℝ) := by
+    unfold overlap1s
     rw [Real.exp_neg, ← div_eq_mul_inv, div_lt_iff₀ (Real.exp_pos xc)]
     have hnum : 1 + xc + xc ^ 2 / 3 < (115.7 : ℝ) := by nlinarith
     nlinarith
@@ -191,7 +230,8 @@ theorem beryllium_dimer_and_hydride_brackets :
   have hden1 : 0 < 4 * π * beC * (9.01218307 * beUAmu / 2) * (2.454e-10) ^ 2 := by positivity
   have hden2 : 0 < 4 * π * beC * (2 * (1.00782503 * beUAmu) * (1.3264e-10) ^ 2) := by positivity
   refine ⟨hRe_lo, hRe_hi, hxc_lo, hxc_hi, hxv_lo, hxv_hi, hS1s_lo, hS1s_hi, hS2s_lo, hS2s_hi,
-    by linarith only [hS1s_hi, hS2s_lo], ?_, ?_, ?_, ?_, ?_⟩
+    lt_trans (lt_trans (mul_lt_mul_of_pos_left hS1s_hi (by norm_num : (0 : ℝ) < 80000)) (by norm_num)) hS2s_lo,
+    ?_, ?_, ?_, ?_, ?_⟩
   · rw [lt_div_iff₀ (sub_pos.mpr (lt_trans hS2s_hi (by norm_num)))]
     linarith only [hS2s_lo]
   · rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hden1]; nlinarith only [hpi_hi]
@@ -218,67 +258,50 @@ noncomputable def beMetalDeriv2 (rs : ℝ) : ℝ :=
   6 * beMetalKinCoeff / rs ^ 4 - 2 * beMetalExMadCoeff / rs ^ 3 +
     18 * beMetalRcSq / rs ^ 5 - 0.88 / (rs + 7.8) ^ 3
 
+private lemma hasDerivAt_const_div_shift_pow {c s rs : ℝ} (n : ℕ) (h : rs + s ≠ 0) :
+    HasDerivAt (fun x : ℝ => c / (x + s) ^ n) (-(n : ℝ) * c / (rs + s) ^ (n + 1)) rs := by
+  have hb : HasDerivAt (fun x : ℝ => (x + s) ^ n) ((n : ℝ) * (rs + s) ^ (n - 1)) rs := by
+    have h1 := ((hasDerivAt_id rs).add_const s).pow n
+    refine h1.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => by
+      simp only [Pi.pow_apply, id_eq]) |>.congr_deriv ?_
+    simp only [id_eq, mul_one]
+  have hinv := (hb.inv (pow_ne_zero n h)).const_mul c
+  refine hinv.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => by
+      simp only [Pi.inv_apply, div_eq_mul_inv]) |>.congr_deriv ?_
+  cases n with
+  | zero => simp
+  | succ m =>
+    simp only [Nat.add_sub_cancel]
+    field_simp [h]
+    ring
+
 lemma beMetalEnergy_hasDerivAt {rs : ℝ} (hrs : 0 < rs) :
     HasDerivAt beMetalEnergy (beMetalDeriv rs) rs := by
+  have h0 : rs + 0 ≠ 0 := by linarith
   have h78 : rs + 7.8 ≠ 0 := by linarith
-  have h1 : HasDerivAt (fun x : ℝ => beMetalKinCoeff / x ^ 2)
-      (-2 * beMetalKinCoeff / rs ^ 3) rs := by
-    have h := ((hasDerivAt_pow 2 rs).inv (pow_ne_zero 2 hrs.ne')).const_mul beMetalKinCoeff
-    refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_) |>.congr_deriv ?_
-    · simp only [Pi.inv_apply, div_eq_mul_inv]
-    · field_simp [hrs.ne']; ring
-  have h2 : HasDerivAt (fun x : ℝ => beMetalExMadCoeff / x)
-      (-beMetalExMadCoeff / rs ^ 2) rs := by
-    have h := ((hasDerivAt_id rs).inv hrs.ne').const_mul beMetalExMadCoeff
-    refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_) |>.congr_deriv ?_
-    · simp only [Pi.inv_apply, id_eq, div_eq_mul_inv]
-    · simp only [id_eq]; field_simp [hrs.ne']
-  have h3 : HasDerivAt (fun x : ℝ => (3 / 2 : ℝ) * beMetalRcSq / x ^ 3)
-      (-(9 / 2 : ℝ) * beMetalRcSq / rs ^ 4) rs := by
-    have h := ((hasDerivAt_pow 3 rs).inv (pow_ne_zero 3 hrs.ne')).const_mul ((3 / 2 : ℝ) * beMetalRcSq)
-    refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_) |>.congr_deriv ?_
-    · simp only [Pi.inv_apply, div_eq_mul_inv]
-    · field_simp [hrs.ne']; ring
-  have h4 : HasDerivAt (fun x : ℝ => (0.44 : ℝ) / (x + 7.8))
-      (-0.44 / (rs + 7.8) ^ 2) rs := by
-    have h := (((hasDerivAt_id rs).add_const (7.8 : ℝ)).inv h78).const_mul (0.44 : ℝ)
-    refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_) |>.congr_deriv ?_
-    · simp only [Pi.inv_apply, id_eq, div_eq_mul_inv]
-    · simp only [id_eq]; field_simp [h78]
+  have h1 := hasDerivAt_const_div_shift_pow (c := beMetalKinCoeff) (s := 0) (rs := rs) 2 h0
+  have h2 := hasDerivAt_const_div_shift_pow (c := beMetalExMadCoeff) (s := 0) (rs := rs) 1 h0
+  have h3 := hasDerivAt_const_div_shift_pow (c := (3 / 2 : ℝ) * beMetalRcSq) (s := 0) (rs := rs) 3 h0
+  have h4 := hasDerivAt_const_div_shift_pow (c := (0.44 : ℝ)) (s := 7.8) (rs := rs) 1 h78
   refine (((h1.sub h2).add h3).sub h4).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun x => by unfold beMetalEnergy; rfl) |>.congr_deriv ?_
-  unfold beMetalDeriv; ring
+      (Filter.Eventually.of_forall fun x => by unfold beMetalEnergy; simp) |>.congr_deriv ?_
+  unfold beMetalDeriv
+  simp only [add_zero, Nat.cast_ofNat, Nat.cast_one, Nat.reduceAdd]
+  ring
 
 lemma beMetalDeriv_hasDerivAt {rs : ℝ} (hrs : 0 < rs) :
     HasDerivAt beMetalDeriv (beMetalDeriv2 rs) rs := by
+  have h0 : rs + 0 ≠ 0 := by linarith
   have h78 : rs + 7.8 ≠ 0 := by linarith
-  have h1 : HasDerivAt (fun x : ℝ => -2 * beMetalKinCoeff / x ^ 3)
-      (6 * beMetalKinCoeff / rs ^ 4) rs := by
-    have h := ((hasDerivAt_pow 3 rs).inv (pow_ne_zero 3 hrs.ne')).const_mul (-2 * beMetalKinCoeff)
-    refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_) |>.congr_deriv ?_
-    · simp only [Pi.inv_apply, div_eq_mul_inv]
-    · field_simp [hrs.ne']; ring
-  have h2 : HasDerivAt (fun x : ℝ => beMetalExMadCoeff / x ^ 2)
-      (-2 * beMetalExMadCoeff / rs ^ 3) rs := by
-    have h := ((hasDerivAt_pow 2 rs).inv (pow_ne_zero 2 hrs.ne')).const_mul beMetalExMadCoeff
-    refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_) |>.congr_deriv ?_
-    · simp only [Pi.inv_apply, div_eq_mul_inv]
-    · field_simp [hrs.ne']; ring
-  have h3 : HasDerivAt (fun x : ℝ => (9 / 2 : ℝ) * beMetalRcSq / x ^ 4)
-      (-18 * beMetalRcSq / rs ^ 5) rs := by
-    have h := ((hasDerivAt_pow 4 rs).inv (pow_ne_zero 4 hrs.ne')).const_mul ((9 / 2 : ℝ) * beMetalRcSq)
-    refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_) |>.congr_deriv ?_
-    · simp only [Pi.inv_apply, div_eq_mul_inv]
-    · field_simp [hrs.ne']; ring
-  have h4 : HasDerivAt (fun x : ℝ => (0.44 : ℝ) / (x + 7.8) ^ 2)
-      (-0.88 / (rs + 7.8) ^ 3) rs := by
-    have h := ((((hasDerivAt_id rs).add_const (7.8 : ℝ)).pow 2).inv (pow_ne_zero 2 h78)).const_mul (0.44 : ℝ)
-    refine h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => ?_) |>.congr_deriv ?_
-    · simp only [Pi.inv_apply, Pi.pow_apply, id_eq, div_eq_mul_inv]
-    · simp only [Pi.pow_apply, id_eq]; field_simp [h78]; ring
+  have h1 := hasDerivAt_const_div_shift_pow (c := -2 * beMetalKinCoeff) (s := 0) (rs := rs) 3 h0
+  have h2 := hasDerivAt_const_div_shift_pow (c := beMetalExMadCoeff) (s := 0) (rs := rs) 2 h0
+  have h3 := hasDerivAt_const_div_shift_pow (c := (9 / 2 : ℝ) * beMetalRcSq) (s := 0) (rs := rs) 4 h0
+  have h4 := hasDerivAt_const_div_shift_pow (c := (0.44 : ℝ)) (s := 7.8) (rs := rs) 2 h78
   refine (((h1.add h2).sub h3).add h4).congr_of_eventuallyEq
-      (Filter.Eventually.of_forall fun x => by unfold beMetalDeriv; rfl) |>.congr_deriv ?_
-  unfold beMetalDeriv2; ring
+      (Filter.Eventually.of_forall fun x => by unfold beMetalDeriv; simp) |>.congr_deriv ?_
+  unfold beMetalDeriv2
+  simp only [add_zero, Nat.cast_ofNat, Nat.reduceAdd]
+  ring
 
 lemma beMetal_coeff_brackets :
     (0.9292 : ℝ) < beMetalRcSq ∧ beMetalRcSq < 0.9294 ∧
@@ -288,33 +311,27 @@ lemma beMetal_coeff_brackets :
   have hpi_lo : (3.14159 : ℝ) < π := pi_gt_d6.trans_le' (by norm_num)
   have hpi_hi : π < (3.14160 : ℝ) := by linarith [pi_lt_d4]
   have h9pi_pos : 0 < 9 * π / 4 := by positivity
-  -- Bounds on (9π/4)^(1/3) ∈ (1.9191, 1.9192)
   have hc1_lo : (1.9191 : ℝ) < (9 * π / 4) ^ ((1 : ℝ) / 3) := by
-    have hpow : (1.9191 : ℝ) ^ (3 : ℕ) < 9 * π / 4 := by nlinarith only [hpi_lo]
     have h1 : ((1.9191 : ℝ) ^ (3 : ℕ)) ^ ((1 : ℝ) / 3) < (9 * π / 4) ^ ((1 : ℝ) / 3) :=
-      Real.rpow_lt_rpow (by positivity) hpow (by norm_num)
+      Real.rpow_lt_rpow (by positivity) (by nlinarith only [hpi_lo]) (by norm_num)
     rwa [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((3 : ℕ) : ℝ) * ((1 : ℝ) / 3) = 1 by norm_num, Real.rpow_one] at h1
   have hc1_hi : (9 * π / 4) ^ ((1 : ℝ) / 3) < (1.9192 : ℝ) := by
-    have hpow : 9 * π / 4 < (1.9192 : ℝ) ^ (3 : ℕ) := by nlinarith only [hpi_hi]
     have h1 : (9 * π / 4) ^ ((1 : ℝ) / 3) < ((1.9192 : ℝ) ^ (3 : ℕ)) ^ ((1 : ℝ) / 3) :=
-      Real.rpow_lt_rpow h9pi_pos.le hpow (by norm_num)
+      Real.rpow_lt_rpow h9pi_pos.le (by nlinarith only [hpi_hi]) (by norm_num)
     rwa [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((3 : ℕ) : ℝ) * ((1 : ℝ) / 3) = 1 by norm_num, Real.rpow_one] at h1
-  -- Bounds on 2^(2/3) ∈ (1.5874, 1.58741)
   have h2_lo : (1.5874 : ℝ) < (2 : ℝ) ^ ((2 : ℝ) / 3) := by
-    have hpow : (1.5874 : ℝ) ^ (3 : ℕ) < (2 : ℝ) ^ (2 : ℕ) := by norm_num
     have h1 : ((1.5874 : ℝ) ^ (3 : ℕ)) ^ ((1 : ℝ) / 3) < ((2 : ℝ) ^ (2 : ℕ)) ^ ((1 : ℝ) / 3) :=
-      Real.rpow_lt_rpow (by positivity) hpow (by norm_num)
+      Real.rpow_lt_rpow (by positivity) (by norm_num) (by norm_num)
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((3 : ℕ) : ℝ) * ((1 : ℝ) / 3) = 1 by norm_num, Real.rpow_one] at h1
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((2 : ℕ) : ℝ) * ((1 : ℝ) / 3) = (2 : ℝ) / 3 by norm_num] at h1
     exact h1
   have h2_hi : (2 : ℝ) ^ ((2 : ℝ) / 3) < (1.58741 : ℝ) := by
-    have hpow : (2 : ℝ) ^ (2 : ℕ) < (1.58741 : ℝ) ^ (3 : ℕ) := by norm_num
     have h1 : ((2 : ℝ) ^ (2 : ℕ)) ^ ((1 : ℝ) / 3) < ((1.58741 : ℝ) ^ (3 : ℕ)) ^ ((1 : ℝ) / 3) :=
-      Real.rpow_lt_rpow (by positivity) hpow (by norm_num)
+      Real.rpow_lt_rpow (by positivity) (by norm_num) (by norm_num)
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((2 : ℕ) : ℝ) * ((1 : ℝ) / 3) = (2 : ℝ) / 3 by norm_num] at h1
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
@@ -333,7 +350,8 @@ lemma beMetal_coeff_brackets :
 /-- First-principles divalent HCP metallic beryllium equilibrium from the certified `Be²⁺`
 core rms diameter `r_c = 2 r_rms(Be²⁺)`: unique strictly convex minimum `r_s* ∈ (2.17, 2.18) a₀`,
 deriving positive cohesion `E_coh* ∈ (1.81, 1.85) eV/atom`, a seven-fold bulk-modulus jump to
-`B₀* ∈ (96, 101) GPa`, and equilibrium Fermi energy `E_F* ∈ (10.5, 10.7) eV`. -/
+`B₀* ∈ (96, 101) GPa`, ideal-HCP lattice constant `a_HCP* ∈ (2.61, 2.64) Å`
+(`(a_HCP*)³ = (8 √2 π / 3) (r_s* a₀)³`), and equilibrium Fermi energy `E_F* ∈ (10.5, 10.7) eV`. -/
 theorem beryllium_hcp_metallic_cohesion_equilibrium :
     let GPa_au : ℝ := (beHaJ / beA0 ^ 3) / 1e9
     let I1_plus_I2_eV : ℝ := 9.32270 + 18.21114
@@ -343,6 +361,8 @@ theorem beryllium_hcp_metallic_cohesion_equilibrium :
       (-I1_plus_I2_eV) - 2 * beMetalEnergy rs * beHa9 < 1.85 ∧
       96.0 < (beMetalDeriv2 rs / (12 * π * rs)) * GPa_au ∧
       (beMetalDeriv2 rs / (12 * π * rs)) * GPa_au < 101.0 ∧
+      (2.61 : ℝ) ^ 3 < (8 * √2 * π / 3) * (rs * (beA0 * 1e10)) ^ 3 ∧
+      (8 * √2 * π / 3) * (rs * (beA0 * 1e10)) ^ 3 < (2.64 : ℝ) ^ 3 ∧
       10.5 < ((5 / 3 : ℝ) * beMetalKinCoeff / rs ^ 2) * beHa9 ∧
       ((5 / 3 : ℝ) * beMetalKinCoeff / rs ^ 2) * beHa9 < 10.7 := by
   dsimp only
@@ -491,6 +511,22 @@ theorem beryllium_hcp_metallic_cohesion_equilibrium :
     rw [div_lt_iff₀ hdenB]
     have h1 : 12 * 3.14159 * 2.17 < 12 * π * rs := by nlinarith only [hpi_lo, hrs_lo, hrs_hi]
     nlinarith only [hd2.2, h1]
+  have hsq2_lo : (1.4142 : ℝ) < √2 := lt_sqrt_of_sq_lt (by norm_num) (by norm_num)
+  have hsq2_hi : √2 < (1.4143 : ℝ) := sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)
+  have ha0_lo : (0.52917 : ℝ) < beA0 * 1e10 := liA0_A_bounds.1
+  have ha0_hi : beA0 * 1e10 < (0.52918 : ℝ) := liA0_A_bounds.2
+  have hgeom_lo : (11.84 : ℝ) < 8 * √2 * π / 3 := by nlinarith only [hsq2_lo, hpi_lo]
+  have hgeom_hi : 8 * √2 * π / 3 < (11.86 : ℝ) := by nlinarith only [hsq2_lo, hsq2_hi, hpi_lo, hpi_hi]
+  have hprod_lo : (2.17 * 0.52917 : ℝ) < rs * (beA0 * 1e10) := by nlinarith only [hrs_lo, ha0_lo]
+  have hprod_hi : rs * (beA0 * 1e10) < (2.18 * 0.52918 : ℝ) := by nlinarith only [hrs_lo, hrs_hi, ha0_lo, ha0_hi]
+  have hprod3_lo : (2.17 * 0.52917 : ℝ) ^ 3 < (rs * (beA0 * 1e10)) ^ 3 :=
+    pow_lt_pow_left₀ hprod_lo (by norm_num) (by norm_num)
+  have hprod3_hi : (rs * (beA0 * 1e10)) ^ 3 < (2.18 * 0.52918 : ℝ) ^ 3 :=
+    pow_lt_pow_left₀ hprod_hi (by linarith only [hprod_lo]) (by norm_num)
+  have haHCP3_lo : (2.61 : ℝ) ^ 3 < (8 * √2 * π / 3) * (rs * (beA0 * 1e10)) ^ 3 :=
+    lt_trans (by norm_num) (mul_lt_mul'' hgeom_lo hprod3_lo (by positivity) (by positivity))
+  have haHCP3_hi : (8 * √2 * π / 3) * (rs * (beA0 * 1e10)) ^ 3 < (2.64 : ℝ) ^ 3 :=
+    lt_trans (mul_lt_mul'' hgeom_hi hprod3_hi (by linarith only [hgeom_lo]) (by linarith only [hprod3_lo, show (0 : ℝ) < (2.17 * 0.52917 : ℝ) ^ 3 by norm_num])) (by norm_num)
   have hEF_lo : (0.387 : ℝ) < (5 / 3 : ℝ) * beMetalKinCoeff / rs ^ 2 := by
     rw [lt_div_iff₀ (by nlinarith only [hrs_lo] : (0 : ℝ) < rs ^ 2)]
     nlinarith only [hkin_lo, hrs_lo, hrs_hi]
@@ -502,13 +538,16 @@ theorem beryllium_hcp_metallic_cohesion_equilibrium :
     by nlinarith only [hE_bounds.1, hHa_lo, hHa_hi],
     by nlinarith only [hBfrac_lo, hGPa_lo],
     by nlinarith only [hBfrac_hi, hGPa_hi],
+    haHCP3_lo, haHCP3_hi,
     by nlinarith only [hEF_lo, hHa_lo],
     by nlinarith only [hEF_hi, hHa_hi]⟩, ?_⟩
   intro rs' ⟨hrs'_mem, hrs'_zero, _⟩
   exact hstrict.injOn hrs'_mem hrs_mem (by rw [hrs'_zero, hrs_zero])
 
 /-- Room-temperature HCP metallic beryllium free-electron Fermi sea (`n_e`, `ρ`, `r_s`, `k_F`,
-`E_F`, `T_F`, `χ_P`) and the strict 12-level energy hierarchy spanning six orders of magnitude. -/
+`E_F`, `T_F`, `χ_P` computed directly from `n_e` and `k_F³`) and the strict 12-level energy
+hierarchy spanning six orders of magnitude (using Merritt et al.'s measured fundamental
+vibrational interval `ΔG_{1/2}(Be₂) = 222.6 cm⁻¹ ≈ 27.6 meV`). -/
 theorem beryllium_hcp_fermi_sea_and_energy_hierarchy :
     let a_m : ℝ := 2.2858e-10
     let c_m : ℝ := 3.5842e-10
@@ -516,10 +555,9 @@ theorem beryllium_hcp_fermi_sea_and_energy_hierarchy :
     let n_e : ℝ := 2 * n_atom
     let rho : ℝ := n_atom * (9.01218307 * beUAmu)
     let kF3 : ℝ := 3 * π ^ 2 * n_e
-    let cm_eV : ℝ := beH * beC * 100 / beE
-    let E_rot : ℝ := 2 * 0.609 * cm_eV
-    let E_vib : ℝ := 250.7 * cm_eV
-    let E_D0 : ℝ := 807.4 * cm_eV
+    let E_rot : ℝ := 2 * 0.609 * beCmToEv
+    let E_vib : ℝ := 222.6 * beCmToEv
+    let E_D0 : ℝ := 807.4 * beCmToEv
     let E_Debye : ℝ := beKB * 1440 / beE
     let E_melt : ℝ := beKB * 1560 / beE
     let E_boil : ℝ := beKB * 2742 / beE
@@ -527,46 +565,66 @@ theorem beryllium_hcp_fermi_sea_and_energy_hierarchy :
       1844 < rho ∧ rho < 1847 ∧
       (1.868 * beA0) ^ 3 < 3 / (4 * π * n_e) ∧ 3 / (4 * π * n_e) < (1.871 * beA0) ^ 3 ∧
       (1.939e10 : ℝ) ^ 3 < kF3 ∧ kF3 < (1.941e10 : ℝ) ^ 3 ∧
-      14.32 < (beHbar ^ 2 * (1.940e10 : ℝ) ^ 2 / (2 * beMe)) / beE ∧
-      (beHbar ^ 2 * (1.940e10 : ℝ) ^ 2 / (2 * beMe)) / beE < 14.36 ∧
+      (14.32 : ℝ) ^ 3 < (beHbar ^ 2 / (2 * beMe * beE)) ^ 3 * kF3 ^ 2 ∧
+      (beHbar ^ 2 / (2 * beMe * beE)) ^ 3 * kF3 ^ 2 < (14.36 : ℝ) ^ 3 ∧
+      (1.66e5 : ℝ) ^ 3 < (beHbar ^ 2 / (2 * beMe * beKB)) ^ 3 * kF3 ^ 2 ∧
+      (beHbar ^ 2 / (2 * beMe * beKB)) ^ 3 * kF3 ^ 2 < (1.67e5 : ℝ) ^ 3 ∧
+      (1.73e-5 : ℝ) ^ 3 < (beMu0 * beMuB ^ 2 * 3 * beMe / beHbar ^ 2) ^ 3 * (n_e ^ 3 / kF3 ^ 2) ∧
+      (beMu0 * beMuB ^ 2 * 3 * beMe / beHbar ^ 2) ^ 3 * (n_e ^ 3 / kF3 ^ 2) < (1.75e-5 : ℝ) ^ 3 ∧
       E_rot < E_vib ∧ E_vib < E_D0 ∧ E_D0 < E_Debye ∧ E_Debye < E_melt ∧ E_melt < E_boil ∧
       E_boil < 3.32 ∧ (3.32 : ℝ) < 9.3227 ∧ (9.3227 : ℝ) < 14.34 ∧
       (14.34 : ℝ) < 18.211 ∧ (18.211 : ℝ) < 153.896 ∧ (153.896 : ℝ) < 217.719 := by
   dsimp only
-  have hsq3_lo : (1.7320 : ℝ) < √3 := by
-    rw [show (1.7320 : ℝ) = √(1.7320 ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  have hsq3_hi : √3 < (1.7321 : ℝ) := by
-    rw [show (1.7321 : ℝ) = √(1.7321 ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hsq3_lo : (1.7320 : ℝ) < √3 := lt_sqrt_of_sq_lt (by norm_num) (by norm_num)
+  have hsq3_hi : √3 < (1.7321 : ℝ) := sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)
   have hpi_lo : (3.14159 : ℝ) < π := pi_gt_d6.trans_le' (by norm_num)
   have hpi_hi : π < (3.14160 : ℝ) := by linarith [pi_lt_d4]
+  have hpi2_lo : (9.86958 : ℝ) < π ^ 2 := by nlinarith only [hpi_lo]
+  have hpi2_hi : π ^ 2 < (9.86966 : ℝ) := by nlinarith only [hpi_lo, hpi_hi]
   have hvol_pos : (0 : ℝ) < (√3 / 2) * (2.2858e-10) ^ 2 * 3.5842e-10 := by positivity
-  have hna_lo : (1.2330e29 : ℝ) < 2 / ((√3 / 2) * (2.2858e-10) ^ 2 * 3.5842e-10) := by
-    rw [lt_div_iff₀ hvol_pos]; nlinarith
-  have hna_hi : 2 / ((√3 / 2) * (2.2858e-10) ^ 2 * 3.5842e-10) < (1.2334e29 : ℝ) := by
-    rw [div_lt_iff₀ hvol_pos]; nlinarith
-  have hne_pos : (0 : ℝ) < 2 * (2 / ((√3 / 2) * (2.2858e-10) ^ 2 * 3.5842e-10)) := by linarith
-  have hden_rs : (0 : ℝ) < 4 * π * (2 * (2 / ((√3 / 2) * (2.2858e-10) ^ 2 * 3.5842e-10))) := by
-    positivity
-  refine ⟨by linarith, by linarith, by nlinarith, by nlinarith, ?_, ?_, ?_, ?_,
-    by norm_num, by norm_num,
+  set n_atom : ℝ := 2 / ((√3 / 2) * (2.2858e-10) ^ 2 * 3.5842e-10)
+  have hna_lo : (1.2330e29 : ℝ) < n_atom := by
+    dsimp only [n_atom]; rw [lt_div_iff₀ hvol_pos]; nlinarith only [hsq3_hi]
+  have hna_hi : n_atom < (1.2334e29 : ℝ) := by
+    dsimp only [n_atom]; rw [div_lt_iff₀ hvol_pos]; nlinarith only [hsq3_lo]
+  set n_e : ℝ := 2 * n_atom
+  have hne_lo : (2.4660e29 : ℝ) < n_e := by dsimp only [n_e]; linarith only [hna_lo]
+  have hne_hi : n_e < (2.4668e29 : ℝ) := by dsimp only [n_e]; linarith only [hna_hi]
+  set kF3 : ℝ := 3 * π ^ 2 * n_e
+  have hkF3_lo : (7.301e30 : ℝ) < kF3 := by dsimp only [kF3]; nlinarith only [hpi2_lo, hne_lo]
+  have hkF3_hi : kF3 < (7.305e30 : ℝ) := by dsimp only [kF3]; nlinarith only [hpi2_hi, hne_hi]
+  have hkF6_lo : (7.301e30 : ℝ) ^ 2 < kF3 ^ 2 := by nlinarith only [hkF3_lo]
+  have hkF6_hi : kF3 ^ 2 < (7.305e30 : ℝ) ^ 2 := by nlinarith only [hkF3_lo, hkF3_hi]
+  have hEF_pref_lo : (5.530e-59 : ℝ) < (beHbar ^ 2 / (2 * beMe * beE)) ^ 3 := by norm_num
+  have hEF_pref_hi : (beHbar ^ 2 / (2 * beMe * beE)) ^ 3 < (5.531e-59 : ℝ) := by norm_num
+  have hTF_pref_lo : (8.642e-47 : ℝ) < (beHbar ^ 2 / (2 * beMe * beKB)) ^ 3 := by norm_num
+  have hTF_pref_hi : (beHbar ^ 2 / (2 * beMe * beKB)) ^ 3 < (8.643e-47 : ℝ) := by norm_num
+  have hchi_pref_lo : (1.873e-41 : ℝ) < (beMu0 * beMuB ^ 2 * 3 * beMe / beHbar ^ 2) ^ 3 := by norm_num
+  have hchi_pref_hi : (beMu0 * beMuB ^ 2 * 3 * beMe / beHbar ^ 2) ^ 3 < (1.874e-41 : ℝ) := by norm_num
+  have hne3_lo : (2.4660e29 : ℝ) ^ 3 < n_e ^ 3 := pow_lt_pow_left₀ hne_lo (by norm_num) (by norm_num)
+  have hne3_hi : n_e ^ 3 < (2.4668e29 : ℝ) ^ 3 := pow_lt_pow_left₀ hne_hi (by linarith only [hne_lo]) (by norm_num)
+  have hkF6_pos : 0 < kF3 ^ 2 := by linarith only [hkF6_lo, show (0 : ℝ) < (7.301e30 : ℝ) ^ 2 by norm_num]
+  have hrat_lo : (2.807e26 : ℝ) < n_e ^ 3 / kF3 ^ 2 := by
+    rw [lt_div_iff₀ hkF6_pos]; nlinarith only [hne3_lo, hkF6_hi]
+  have hrat_hi : n_e ^ 3 / kF3 ^ 2 < (2.818e26 : ℝ) := by
+    rw [div_lt_iff₀ hkF6_pos]; nlinarith only [hne3_hi, hkF6_lo]
+  have hden_rs : (0 : ℝ) < 4 * π * n_e := by positivity
+  refine ⟨by linarith only [hne_lo], by linarith only [hne_hi],
+    by nlinarith only [hna_lo], by nlinarith only [hna_hi], ?_, ?_,
+    by nlinarith only [hkF3_lo], by nlinarith only [hkF3_hi],
+    by nlinarith only [hEF_pref_lo, hkF6_lo], by nlinarith only [hEF_pref_hi, hkF6_hi],
+    by nlinarith only [hTF_pref_lo, hkF6_lo], by nlinarith only [hTF_pref_hi, hkF6_hi],
+    by nlinarith only [hchi_pref_lo, hrat_lo], by nlinarith only [hchi_pref_hi, hrat_hi],
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
   · rw [lt_div_iff₀ hden_rs]
     have ha3 : (1.868 * beA0) ^ 3 < (9.670e-31 : ℝ) := by norm_num
-    have h4pi : 4 * π * (2 * (2 / ((√3 / 2) * (2.2858e-10) ^ 2 * 3.5842e-10))) < 3.100e30 := by
-      nlinarith
-    nlinarith
+    have h4pi : 4 * π * n_e < 3.101e30 := by nlinarith only [hpi_lo, hpi_hi, hne_lo, hne_hi]
+    nlinarith only [ha3, h4pi]
   · rw [div_lt_iff₀ hden_rs]
     have ha3 : (9.705e-31 : ℝ) < (1.871 * beA0) ^ 3 := by norm_num
-    have h4pi : (3.098e30 : ℝ) < 4 * π * (2 * (2 / ((√3 / 2) * (2.2858e-10) ^ 2 * 3.5842e-10))) := by
-      nlinarith only [hpi_lo, hna_lo]
+    have h4pi : (3.098e30 : ℝ) < 4 * π * n_e := by nlinarith only [hpi_lo, hne_lo]
     nlinarith only [ha3, h4pi]
-  · have hp2 : (3.14159 : ℝ) ^ 2 < π ^ 2 := by nlinarith
-    nlinarith
-  · have hp2 : π ^ 2 < (3.14160 : ℝ) ^ 2 := by nlinarith
-    nlinarith
 
 /-! ### 5. Even-electron composite quantum statistics & 27-decade length hierarchy -/
 

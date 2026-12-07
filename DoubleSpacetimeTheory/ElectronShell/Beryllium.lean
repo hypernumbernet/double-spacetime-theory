@@ -8,8 +8,9 @@ set_option linter.style.longLine false
 # classical regular tetrahedron exclusion, five-body recoil, and dual-spinor
 # subshell closure
 
-This module provides the shared CODATA 2018 / beryllium isotope constants and proves the
-foundational theorems of `papers/atoms/dst-beryllium.tex` inside double spacetime theory (DST):
+This module provides the shared CODATA 2018 / beryllium isotope constants, shared real-analysis
+helpers, and foundational theorems of `papers/atoms/dst-004beryllium.tex` inside double spacetime
+theory (DST):
 
 1. **Canonical CODATA 2018 & beryllium constants (`beMe`, `beM9`, `beM10`, `beHa9`, `beHa10`,
    `beRy9`, `beRy10`, ...).**
@@ -64,16 +65,51 @@ noncomputable abbrev beRyInf : ℝ := liRyInf
 noncomputable abbrev beRy9 : ℝ := beRyInf / (1 + beMe / beM9)
 noncomputable abbrev beRy10 : ℝ := beRyInf / (1 + beMe / beM10)
 noncomputable abbrev beHcNm : ℝ := liHcNm
+noncomputable abbrev beCmToEv : ℝ := beH * beC * 100 / beE
+noncomputable abbrev beRadRatePref : ℝ := (2 / 3 : ℝ) * beAlpha ^ 3 * (beHaJ / beHbar)
 noncomputable abbrev beMuB : ℝ := liMuB
 noncomputable abbrev beMuN : ℝ := liMuN
 
 lemma beHa9_bounds : (27.2097 : ℝ) < beHa9 ∧ beHa9 < 27.2098 := by norm_num
 lemma beHa10_bounds : (27.2098 : ℝ) < beHa10 ∧ beHa10 < 27.2100 := by norm_num
 lemma beRy9_bounds : (13.6048 : ℝ) < beRy9 ∧ beRy9 < 13.6049 := by norm_num
+lemma beRadRatePref_bounds : (1.070e10 : ℝ) < beRadRatePref ∧ beRadRatePref < 1.072e10 := by
+  norm_num
 lemma beMassRatio_bounds :
     (16424 : ℝ) < beM9 / beMe ∧ beM9 / beMe < 16425 ∧
       (18249 : ℝ) < beM10 / beMe ∧ beM10 / beMe < 18250 := by
   norm_num
+
+/-- Lower bound `a < √x` from `0 ≤ a` and `a² < x`. -/
+lemma lt_sqrt_of_sq_lt {a x : ℝ} (ha : 0 ≤ a) (h : a ^ 2 < x) : a < Real.sqrt x := by
+  rw [← Real.sqrt_sq ha]
+  exact Real.sqrt_lt_sqrt (sq_nonneg a) h
+
+/-- Upper bound `√x < b` from `0 ≤ x`, `0 ≤ b`, and `x < b²`. -/
+lemma sqrt_lt_of_lt_sq {x b : ℝ} (hx : 0 ≤ x) (hb : 0 ≤ b) (h : x < b ^ 2) : Real.sqrt x < b := by
+  rw [← Real.sqrt_sq hb]
+  exact Real.sqrt_lt_sqrt hx h
+
+/-- Wavelength bracket `lam_lo < beHcNm / (dE * beHa9) < lam_hi` from `0 < dE_lo < dE < dE_hi`. -/
+lemma beWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
+    (hpos : 0 < dE_lo) (hlo : dE_lo < dE) (hhi : dE < dE_hi)
+    (hlam_lo : 0 ≤ lam_lo)
+    (h1 : lam_lo * (dE_hi * 27.2098) < 1239.84)
+    (h2 : 1239.85 < lam_hi * (dE_lo * 27.2097)) :
+    lam_lo < beHcNm / (dE * beHa9) ∧ beHcNm / (dE * beHa9) < lam_hi := by
+  obtain ⟨hHa_lo, hHa_hi⟩ := beHa9_bounds
+  obtain ⟨hhc_lo, hhc_hi⟩ := liHcNm_bounds
+  have hdE_pos : 0 < dE := lt_trans hpos hlo
+  have hHa_pos : 0 < beHa9 := lt_trans (by norm_num) hHa_lo
+  have hden : 0 < dE * beHa9 := mul_pos hdE_pos hHa_pos
+  have hprod_hi : dE * beHa9 < dE_hi * 27.2098 := by nlinarith only [hhi, hHa_hi, hdE_pos, hHa_pos]
+  have hprod_lo : dE_lo * 27.2097 < dE * beHa9 := by nlinarith only [hpos, hlo, hHa_lo]
+  have hlam_hi_pos : 0 < lam_hi := by nlinarith only [hpos, h2]
+  refine ⟨?_, ?_⟩
+  · rw [lt_div_iff₀ hden]
+    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hprod_hi.le hlam_lo) (lt_trans h1 hhc_lo)
+  · rw [div_lt_iff₀ hden]
+    exact lt_trans hhc_hi (lt_trans h2 (mul_lt_mul_of_pos_left hprod_lo hlam_hi_pos))
 
 /-! ### 1. Be IV (`Z = 4`) spectroscopic scale bounds -/
 
@@ -139,25 +175,17 @@ theorem tetrahedron_far_coefficient :
     polyhedronCfar [(3, √(8 / 3 : ℝ))] = 3 * √6 / 8 ∧
       (1 : ℝ) < √(8 / 3 : ℝ) ∧
       (0.9185 : ℝ) < 3 * √6 / 8 ∧ 3 * √6 / 8 < 0.9186 := by
-  have hsq6_lo : (2.4494 : ℝ) < √6 := by
-    rw [show (2.4494 : ℝ) = √(2.4494 ^ 2) by
-      rw [Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  have hsq6_hi : √6 < (2.4495 : ℝ) := by
-    rw [show (2.4495 : ℝ) = √(2.4495 ^ 2) by
-      rw [Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  refine ⟨?_, ?_, by linarith, by linarith⟩
-  · unfold polyhedronCfar
-    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-    have hpos : (0 : ℝ) < √(8 / 3 : ℝ) := by positivity
-    rw [div_eq_div_iff (by positivity) (by norm_num)]
-    have hmul : √6 * √(8 / 3 : ℝ) = 4 := by
-      rw [← Real.sqrt_mul (by norm_num), show (6 : ℝ) * (8 / 3) = 4 ^ 2 by norm_num,
-        Real.sqrt_sq (by norm_num)]
-    nlinarith
-  · rw [show (1 : ℝ) = √1 by norm_num]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  have hsq6_lo : (2.4494 : ℝ) < √6 := lt_sqrt_of_sq_lt (by norm_num) (by norm_num)
+  have hsq6_hi : √6 < (2.4495 : ℝ) := sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)
+  refine ⟨?_, lt_sqrt_of_sq_lt (by norm_num) (by norm_num), by linarith, by linarith⟩
+  unfold polyhedronCfar
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+  have hpos : (0 : ℝ) < √(8 / 3 : ℝ) := by positivity
+  rw [div_eq_div_iff (by positivity) (by norm_num)]
+  have hmul : √6 * √(8 / 3 : ℝ) = 4 := by
+    rw [← Real.sqrt_mul (by norm_num), show (6 : ℝ) * (8 / 3) = 4 ^ 2 by norm_num,
+      Real.sqrt_sq (by norm_num)]
+  nlinarith
 
 /-- Complete outer-well classification of the classical (`ℏ → 0`) four-electron regular
 tetrahedron about a charge `+Z e` nucleus in DST's signed electromagnetic channel:
