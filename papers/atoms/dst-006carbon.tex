@@ -1,0 +1,1034 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{The Carbon Atom in the Signed-Time Electron Shell:\\
+Hund's-Rule \(2p^{2}\;{}^{3}P\) Ground Manifold, Half-Filled \(2p^{3}\;{}^{4}S^{\circ}\) Anion \(\mathrm{C}^{-}\), Seven-Stage Charge Sequence, Ionic and \(p\)-Block Spectra, \(sp^{3}/sp^{2}/sp\) Hybridization, and Diamond--Graphite Allotropy}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neutral carbon (\(^{12}\mathrm{C}\) and \(^{13}\mathrm{C}\), nuclear charge \(Z=6\)), its complete cationic sequence (\(\mathrm{C}^{+}\), \(\mathrm{C}^{2+}\), \(\mathrm{C}^{3+}\), \(\mathrm{C}^{4+}\), and \(\mathrm{C}^{5+}\)), and its half-filled quartet anion (\(\mathrm{C}^{-}\)) are formulated from first principles within the electromagnetic channel, the \(\mathrm{SU}(2)\) dual-spinor quantum sector, and the Clifford--Dirac sector of double spacetime theory (DST). The smooth, bounded signed pair potential \(V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr)\) and the sign-reversing radial force \(F_E(r)=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) follow directly from the hyperbolic constitutive law \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\) and the signed time factor \(\Omega_E=\cos\beta_E\), with neither Bohr planetary orbits (\(pr=n\hbar\)) nor a centrifugal barrier in the monopole states.
+
+Because the leading short-range signed energy shift on one-electron ions scales as \(Z^{3}\), the hydrogenic carbon ion \(\mathrm{C}^{5+}\) (\(Z^{3}=216\)) amplifies the spectroscopic exclusion of femtometer-scale candidates for the electromagnetic characteristic length \(\ell_E\) by a factor of \(216\) relative to atomic hydrogen and \(216/125=1.728\) relative to \(\mathrm{B}^{4+}\). Setting \(\ell_E\) to the electron reduced Compton wavelength \(\ell_C\approx 386.16\,\mathrm{fm}\) produces a \(\mathrm{C}^{5+}\) \(2s\text{--}2p\) splitting \(\delta E_{2s}-\delta E_{2p}=14.296\,\mathrm{eV}\) (exceeding the \(\approx 3.226\,\mathrm{meV}\) \(\mathrm{C}^{5+}\) Lamb shift by \(>4{,}430\times\)), and setting \(\ell_E\) to the classical electron radius \(r_{\mathrm{cl}}\approx 2.818\,\mathrm{fm}\) still produces a \(2s\text{--}2p\) splitting of \(104.33\,\mathrm{meV}\) (exceeding the \(\mathrm{C}^{5+}\) Lamb shift by \(>32\times\) and the entire \(\mathrm{C}^{5+}\) \(2p\) fine structure by \(1.78\times\)). Both femtometer candidates are therefore excluded, reinforcing DST's parameter-free charge spacetime length \(\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\) (\(\lambda_Q=\ell_Q/a_0\approx 2.609\times 10^{-26}\)). Moreover, although six classical (\(\hbar\to 0\)) point charges restore vertex-transitive Platonic symmetry in \(V_E\)—closing at a unique radially stable regular octahedron (\(O_h\), \(C_{\mathrm{far}}^{\mathrm{oct}}=\sqrt{2}+\tfrac14\approx 1.66421\), \(R_{\mathrm{eq}}^{\mathrm{oct}}\approx 1.1340\,\ell_E\), \(V_{\mathrm{C}}^{\mathrm{cl}}\approx -5.4101\,k e^{2}/\ell_E\), \(K_{\mathrm{oct}}\approx 0.1952\)) in the outer positive-time well—the exact kinetic-to-groove exclusion ratio \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(6)}|=a_0/(3\ell_E)\gg 1\) excludes this classical octahedron as a quantum bound state of neutral carbon.
+
+Instead, global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\) on DST's flat Euclidean chart governs the complete seven-stage \(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\) charge sequence. For \(\mathrm{C}^{5+}\), two-body separation and the Clifford--Dirac sector derive the ground Bohr radius \(a_{\mathrm{C}^{5+}}\approx 8.820\,\mathrm{pm}\), the Dirac \(1s_{1/2}\) binding energy \(490.0173\,\mathrm{eV}\) (NIST: \(489.9932\,\mathrm{eV}\), matching the \(+24.1\,\mathrm{meV}\) QED \(1s\) Lamb shift), the soft-X-ray Lyman-\(\alpha\) line at \(3.375\,\mathrm{nm}\), exact Dirac \(2s_{1/2}=2p_{1/2}\) degeneracy, the \(2p_{3/2}\text{--}2p_{1/2}\) fine-structure splitting \(14.190\,\mathrm{THz}\) (\(58.684\,\mathrm{meV}\)), and the \(^{13}\mathrm{C}^{5+}\text{--}^{12}\mathrm{C}^{5+}\) normal mass shift \(1.729\,\mathrm{meV}\). For \(\mathrm{C}^{4+}\), the six-term Hylleraas \(1^{1}S_{0}\) core yields \(E_{\mathrm{tot}}(^{12}\mathrm{C}^{4+})=-881.751\,\mathrm{eV}\) and \(I_5=391.968\,\mathrm{eV}\) (within \(0.031\%\) of NIST \(392.091\,\mathrm{eV}\), with a \(^{13}\mathrm{C}^{4+}\text{--}^{12}\mathrm{C}^{4+}\) isotope shift of \(1.453\,\mathrm{meV}\) and core rms radius \(16.37\,\mathrm{pm}\)), while its singly excited para--ortho manifold predicts the \(2^{3}P\to 2^{3}S\) UV triplet at \(226.8\,\mathrm{nm}\) (NIST: \(227.5\,\mathrm{nm}\)), the \(2^{1}P\to 1^{1}S\) soft-X-ray resonance at \(4.0258\,\mathrm{nm}\) (NIST: \(4.0268\,\mathrm{nm}\)), and the near-degeneracy of \(2^{1}S_{0}\) and \(2^{3}P\) at \(Z=6\). On the unified core \(1s(\tfrac{91}{16})^{2}\), lithium-like \(\mathrm{C}^{3+}\) yields \(I_4=63.724\,\mathrm{eV}\) (rising to \(64.356\,\mathrm{eV}\) on a three-parameter \(2s\) orbital, \(99.79\%\) of NIST \(64.494\,\mathrm{eV}\)), reproducing the six-fold \(n=1\to n=2\) ionization cliff \(I_5/I_4=6.13\) (NIST: \(6.08\)) and the astrophysical UV doublet \(2^{2}P\to 2^{2}S\) at \(163.2\,\mathrm{nm}\) (NIST: \(154.91\,\mathrm{nm}\), \(\tau=4.25\,\mathrm{ns}\)). Beryllium-like \(\mathrm{C}^{2+}\) (\(1s^{2}2s^{2}\;^{1}S_{0}\)) gains \(1.919\,\mathrm{eV}\) of static angular correlation from \(2\times 2\) \(\{2s^{2},2p^{2}\}\) CI (\(7.81\%\) \(2p^{2}\) weight), lifting \(I_3\) from \(45.722\,\mathrm{eV}\) to \(47.641\,\mathrm{eV}\) (\(99.48\%\) of NIST \(47.888\,\mathrm{eV}\)), while boron-like \(\mathrm{C}^{+}\) (\(1s^{2}2s^{2}2p\;^{2}P^{\circ}\)) yields \(I_2=24.013\to 24.317\,\mathrm{eV}\) on single/double-zeta \(2p\) (\(99.73\%\) of NIST \(24.383\,\mathrm{eV}\)). Adding the sixth electron into a second orthogonal \(\ell=1\) dipole mode with parallel dual-spinor ray (\(2p_x\uparrow 2p_y\uparrow\)) forms neutral carbon's spin-triplet ground term \(1s^{2}2s^{2}2p^{2}\;^{3}P_{0}\), splitting \(2p^{2}\) into \({}^{3}P<{}^{1}D<{}^{1}S\) by \(F^{2}(2p,2p)>0\) in the exact \(3:2\) Slater ratio and driving a \(35.7\%\) ionization surge from \(I_1(\mathrm{B})=8.298\,\mathrm{eV}\) up to \(I_1(\mathrm{C})=11.260\,\mathrm{eV}\) (DST double-zeta \(10.794\,\mathrm{eV}\), matching Hartree--Fock \(10.786\,\mathrm{eV}\)). Across \(\mathrm{C}^{2+}:\mathrm{C}^{+}:\mathrm{C}:\mathrm{C}^{-}\), Pauli exclusion quenches the \(2s^{2}\to 2p^{2}\) static pair-correlation channels in the exact squared-coupling ratios \(3:2:1:0\)—reaching complete Pauli closure in \(\mathrm{C}^{-}\;^{4}S^{\circ}\)—while the \(1:1:4\) squared-coupling enhancement on \(\mathrm{C}\;{}^{1}S\) explains why static CI lowers \({}^{1}S\) four times faster than \({}^{1}D\) and compresses \((E({}^{1}S)-E({}^{1}D))/(E({}^{1}D)-E({}^{3}P))\) from \(1.500\) toward the observed \(1.124\). In \(\mathrm{C}^{-}\) (\(1s^{2}2s^{2}2p^{3}\)), placing the seventh electron into the third orthogonal dipole mode (\(2p_x\uparrow 2p_y\uparrow 2p_z\uparrow\)) doubles the exchange gain to \(-\tfrac35 F^{2}(2p,2p)\) (exact \(2:3\) interval ratio for \({}^{4}S^{\circ}<{}^{2}D^{\circ}<{}^{2}P^{\circ}\)), binding double-zeta \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) strictly below both single-STO neutral \(\mathrm{C}\) (by \(+1.196\,\mathrm{eV}\)) and double-zeta neutral \(\mathrm{C}\) (by \(+0.160\,\mathrm{eV}\)) already at the single-determinant level, with correlation converging to \(\mathrm{EA}(\mathrm{C})=1.2621\,\mathrm{eV}\) plus the weakly bound excited doublet \(\mathrm{C}^{-}\;{}^{2}D^{\circ}\).
+
+In spectroscopy, electromagnetic response, bonding, and allotropy, neutral \(\mathrm{C}\) carries a non-magnetic \(J=0\) ground level (\(2p^{2}\;^{3}P_{0}\)) beneath \(J=1,2\) levels sharing exact Dirac Land\'e factor \(g({}^{3}P_{1})=g({}^{3}P_{2})=\tfrac32\), yielding an exact Van Vleck magnetic crossover \(\mu_{\mathrm{eff}}(T)\) bridging \(0\) (\(T\to 0\), constant susceptibility \(\chi_{\mathrm{VV}}(0)=2.12\times 10^{-2}\,\mathrm{cm^{3}\,mol^{-1}}\)) to \(\sqrt{10}\,\mu_B\) (\(T\to\infty\)), the metastable \(2s2p^{3}\;^{5}S^{\circ}_{2}\) tetravalent promotion quintet (\(4.183\,\mathrm{eV}\)), and the VUV resonance \(2p3s\;^{3}P^{\circ}\to 2p^{2}\;^{3}P\) at \(165.7\,\mathrm{nm}\). Evaluating the microscopic Breit--Pauli spin--orbit, Blume--Watson exchange spin--other-orbit, and open-shell \(2p\text{--}2p\) Marvin screening integrals with zero fitted \(Z_{\mathrm{eff}}\) derives \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}\;{}^{3}P)=46.02\,\mathrm{cm}^{-1}\) (NIST: \(43.41\,\mathrm{cm}^{-1}\), encompassing the astrophysical \([\mathrm{C}\,\mathrm{I}]\) \(609\,\mu\mathrm{m}\) and \(370\,\mu\mathrm{m}\) submillimeter lines), \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{+}\;{}^{2}P^{\circ})=64.51\,\mathrm{cm}^{-1}\) (\(101.7\%\) of the astrophysical \([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) cooling line at \(63.42\,\mathrm{cm}^{-1}\)), and \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{3+}\;{}^{2}P^{\circ})=99.98\,\mathrm{cm}^{-1}\) (NIST: \(107.1\,\mathrm{cm}^{-1}\)). While \(^{12}\mathrm{C}\) (\(I=0\)) has identically zero hyperfine structure, in \(^{13}\mathrm{C}\) (\(I=\tfrac12\), \(Q=0\)) our double-zeta \(2p\) orbital (\(\langle r^{-3}\rangle_{2p}=1.724\,a_0^{-3}\)) directly derives \(A({}^{3}P_{2})=+138.65\,\mathrm{MHz}\) (obs.\ \(+149.06\,\mathrm{MHz}\)) alongside exact single-configuration orbital--spin-dipole cancellation \(A({}^{3}P_{1})=\tfrac12 a_\ell-\tfrac12 a_{sd}=0\) (explaining why obs.\ is only \(+2.838\,\mathrm{MHz}\)), together with \(5:1\) splitting in \(^{13}\mathrm{C}^{+}\) (\(804.5/160.9\,\mathrm{MHz}\)) and core-polarized Fermi-contact splitting in \(^{13}\mathrm{C}^{3+}\) (\(6.19\text{--}6.33\,\mathrm{GHz}\)). In \(\mathrm{C}\,\mathrm{III}\), destructive \(2s^{2}\text{--}2p^{2}\) CI interference cuts the squared \(2^{1}S\to 2^{1}P\) (\(97.70\,\mathrm{nm}\)) dipole amplitude by \(35.6\%\), lowering \(f\) from \(1.277\) to \(0.727\text{--}0.822\) (benchmark \(0.757\), \(\tau=0.590\,\mathrm{ns}\)). Across \(\mathrm{C}^{4+}\) to \(\mathrm{C}\), static electric dipole polarizability climbs across five tiers from \(0.00898\,a_0^{3}\) (\(\mathrm{C}^{4+}\)) through \(3.31\text{--}3.62\,a_0^{3}\) (\(\mathrm{C}^{3+}\)), \(3.34\text{--}3.80\,a_0^{3}\) (\(\mathrm{C}^{2+}\)), and \(6.06\text{--}6.39\,a_0^{3}\) (\(\mathrm{C}^{+}\)) to neutral \(\mathrm{C}\), where Pauli-projected variational Stark distortion derives \(\alpha_0(\mathrm{C})=10.20\,a_0^{3}\) (benchmark \(11.3\,a_0^{3}\), fixing \(C_6(\mathrm{C}\text{--}\mathrm{C})\approx 39.6\,E_h a_0^{6}\)) and strictly \emph{negative} tensor anisotropy \(\alpha_2({}^{3}P_{2})=-0.73\,a_0^{3}<0\) (benchmark \(-0.77\,a_0^{3}\), opposite in sign to boron's \(\alpha_2({}^{2}P_{3/2})>0\)). Chemically, \(2s\text{--}2p_\sigma\) mixing (\(S_{sp}=0.468\)) keeps \(\pi_u(2p)<\sigma_g(2p)\) by \(+6.85\,\mathrm{eV}\) to force the diamagnetic singlet dimer \(\mathrm{C}_{2}\) (\(X\,{}^{1}\Sigma_{g}^{+}\), \(R_e=1.2425\,\text{\AA}\), \(D_0=6.21\,\mathrm{eV}\), \(B_e=1.8199\,\mathrm{cm}^{-1}\)), while tetravalent promotion enables all three DST zero-tangent-force covalent geometries inside carbon's own hydrocarbon series: tetrahedral \(sp^{3}\) \(\mathrm{CH}_{4}\) (\(109.47^{\circ}\), \(B_e=5.309\,\mathrm{cm}^{-1}\)), trigonal planar \(sp^{2}\) \(\mathrm{C}_{2}\mathrm{H}_{4}\) (\(120^{\circ}\), \(A_e=4.846,\,B_e=0.999,\,C_e=0.828\,\mathrm{cm}^{-1}\)), and linear \(sp\) \(\mathrm{C}_{2}\mathrm{H}_{2}\) (\(180^{\circ}\), \(B_e=1.1825\,\mathrm{cm}^{-1}\)). Applying DST's zero-parameter Ashcroft empty-core metal test at valence \(z=4\) with \(r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}=0.6188\,a_0\) proves globally negative metallic cohesion across every \(r_s>0\) (\(E_{\mathrm{coh}}^{*}(r_s)<-5.82\,\mathrm{eV/atom}\) via an exact sum-of-squares certificate, reaching \(-15.02\,\mathrm{eV/atom}\) at \(r_s^{*}=1.298\,a_0\))—driving elemental carbon unconditionally into extreme directional covalent allotropes: tetrahedral \(Fd\bar{3}m\) diamond (\(\rho=3515.6\,\mathrm{kg\,m}^{-3}\), packing fraction \(34.01\%\), \(B_0=442\,\mathrm{GPa}\), \(E_g=5.47\,\mathrm{eV}\), realizing DST's tetrahedral-group isotropy theorem) and layered \(P6_3/mmc\) graphite (\(\rho=2267.1\,\mathrm{kg\,m}^{-3}\), honeycomb \(2p_z\) \(\pi\)-band energy \(E_\pi=-1.5746\,t\) with massless graphene Dirac cones \(v_F=\tfrac32 t d_{\mathrm{CC}}/\hbar\approx 9.07\times 10^{5}\,\mathrm{m\,s}^{-1}\)), whose \(35.5\%\) molar-volume contrast fixes the diamond--graphite equilibrium pressure at \(1.0\text{--}1.5\,\mathrm{GPa}\). Finally, even electron parity (\(Z=6\)) preserves nuclear exchange parity, making \(^{12}\mathrm{C}\) (\(98.93\%\)) and \(^{14}\mathrm{C}\) composite bosons and \(^{13}\mathrm{C}\) (\(1.07\%\)) a composite fermion.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Carbon (\(Z=6\)) is the foundational element of tetravalent covalent chemistry, organic molecular architecture, and extreme covalent allotropy. Stepping from boron (\(1s^{2}2s^{2}2p\;^{2}P^{\circ}\)) to carbon (\(1s^{2}2s^{2}2p^{2}\;^{3}P_{0}\)) places \emph{two} electrons into the directional \(\ell=1\) dipole subshell for the first time in a neutral atom. That single addition unlocks four defining structural phenomena relative to boron~\cite{dst-boron}:
+\begin{itemize}
+  \item \textbf{Hund's-rule ground triplet and complete \(3:2:1:0\) Pauli-blocking ladder:} Placing the fifth and sixth electrons onto two orthogonal dipole axes with parallel \(\mathrm{SU}(2)\) dual-spinor rays (\(2p_x\uparrow 2p_y\uparrow\)) yields neutral carbon's spin-triplet ground term \(2p^{2}\;^{3}P_{0}\)—the lightest neutral atom with \(S=1\)—splitting \({}^{3}P<{}^{1}D<{}^{1}S\) by \(F^{2}(2p,2p)>0\) while lifting the first ionization energy by \(35.7\%\) from boron's \(8.2980\,\mathrm{eV}\) up to carbon's \(11.2603\,\mathrm{eV}\)~\cite{nist-c}. Simultaneously, filling the three dipole modes sequentially across \(\mathrm{C}^{2+}\to\mathrm{C}^{+}\to\mathrm{C}\to\mathrm{C}^{-}\) quenches the \(2s^{2}\to 2p^{2}\) static pair-correlation channels in the exact squared-coupling ratios \(3:2:1:0\), reaching complete Pauli closure in half-filled \(\mathrm{C}^{-}\;2p^{3}\;^{4}S^{\circ}\).
+  \item \textbf{Half-filled quartet anion \(\mathrm{C}^{-}\) with large electron affinity:} Because one orthogonal dipole mode (\(2p_z\)) remains vacant in neutral carbon, attaching a seventh electron with parallel spin (\(2p_x\uparrow 2p_y\uparrow 2p_z\uparrow\)) completes the spherically symmetric half-filled quartet \(\mathrm{C}^{-}\;^{4}S^{\circ}_{3/2}\) and doubles the \(2p\text{--}2p\) exchange gain (\(-\tfrac35 F^{2}\) vs.\ \(-\tfrac15 F^{2}\)). In contrast to correlation-bound \(\mathrm{Li}^{-}\) and \(\mathrm{B}^{-}\), carbon's electron affinity jumps \(4.5\)-fold over boron to \(\mathrm{EA}(\mathrm{C})=1.262118\,\mathrm{eV}\)~\cite{scheer1998c,bresteau2016}—binding \(\mathrm{C}^{-}\) already at the single-determinant double-zeta level—and even supports a weakly bound excited doublet \(\mathrm{C}^{-}\;^{2}D^{\circ}\) (\(\approx 0.033\,\mathrm{eV}\) below neutral \(\mathrm{C}\)).
+  \item \textbf{Tetravalent \(2s2p^{3}\;^{5}S^{\circ}\) promotion and complete \(sp^{3}/sp^{2}/sp\) geometry:} Promoting one \(2s\) electron into the third vacant \(2p\) orbital exposes \emph{four} unpaired dual-spinor rays matching all four \(n=2\) orbitals (\(2s\uparrow 2p_x\uparrow 2p_y\uparrow 2p_z\uparrow\), \(2s2p^{3}\;^{5}S^{\circ}_{2}\) at \(4.183\,\mathrm{eV}\)). Carbon therefore realizes all three of DST's exact zero-tangent-force covalent bond angles—\(109.47^{\circ}\) (\(\mathrm{CH}_{4}\)), \(120^{\circ}\) (\(\mathrm{C}_{2}\mathrm{H}_{4}\)), and \(180^{\circ}\) (\(\mathrm{C}_{2}\mathrm{H}_{2}\))—while forming strong single, double, and triple homonuclear \(\mathrm{C}\text{--}\mathrm{C}\) bonds.
+  \item \textbf{Extreme covalent allotropy (diamond versus graphite):} With four valence electrons matching four \(n=2\) orbitals and a steep tetravalent ionization wall (\(I_1+I_2+I_3+I_4=148.02\,\mathrm{eV}\)), elemental carbon is excluded from free-electron metallic bonding by more than \(15\,\mathrm{eV/atom}\) and condenses instead into two rival covalent networks sitting within \(19\,\mathrm{meV/atom}\) of each other: isotropic \(sp^{3}\) tetrahedral diamond (\(B_0=442\,\mathrm{GPa}\), \(E_g=5.47\,\mathrm{eV}\)) and layered \(sp^{2}\) honeycomb graphite (semimetallic \(\pi\)-bands hosting massless Dirac fermions in graphene).
+\end{itemize}
+
+Double spacetime theory (DST) anchors the electromagnetic pair potential, electron spin, Pauli exclusion, relativistic kinematics, and stationary wave mechanics inside one algebraic ontology~\cite{dst-main,dst-qg,dst-shell}. As established across hydrogen, helium, lithium, beryllium, and boron~\cite{dst-hydrogen,dst-helium,dst-lithium,dst-beryllium,dst-boron}, two foundational principles govern atomic structure in DST's signed-time electromagnetic channel:
+\begin{enumerate}
+  \item Precision spectroscopy of one-electron ions (\(\mathrm{H}\), \(\mathrm{He}^{+}\), \(\mathrm{Li}^{2+}\), \(\mathrm{Be}^{3+}\), \(\mathrm{B}^{4+}\), and now \(\mathrm{C}^{5+}\)) together with classical Rutherford scattering exclude femtometer-scale candidates for the electromagnetic characteristic length \(\ell_E\) such as \(\ell_C=\hbar/(m_e c)\) and \(r_{\mathrm{cl}}=k e^{2}/(m_e c^{2})\), selecting DST's parameter-free Reissner--Nordstr\"om charge spacetime length \(\ell_E=\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\).
+  \item By the exact kinetic-to-groove exclusion ratio \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(Z)}|=2a_0/(Z\ell_E)\gg 1\), quantum electrons cannot bind in the classical (\(\hbar\to 0\)) electrostatic grooves or point-charge polyhedra of \(V_E\) at \(r\sim\ell_E\); atomic binding energies, shell closure, Hund's-rule multiplets, spectra, and covalent networks are instead governed by the global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\)~\cite{bohm1952} on DST's flat Euclidean chart paired with \(\mathrm{SU}(2)\) dual-spinor antisymmetry.
+\end{enumerate}
+
+The present paper develops the observable properties of carbon across nine sections. Section~\ref{sec:channel} formulates DST's signed electromagnetic channel for nuclear charge \(Z=6\), proves the \(216\)-fold amplified \(\mathrm{C}\,\mathrm{VI}\) spectroscopic exclusion of \(\ell_C\) and \(r_{\mathrm{cl}}\), and fixes \(\ell_E=\ell_Q\). Section~\ref{sec:exclusion} determines the exact classical (\(\hbar\to 0\)) six-electron regular octahedron (\(O_h\)) in \(V_E\), compares it with the \(Z=6\) sub-polyhedra, and derives the \(Z=6\) kinetic-to-groove exclusion ratio \(a_0/(3\ell_E)\gg 1\). Section~\ref{sec:stationary} derives the complete seven-stage charge sequence \(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\): it treats \(\mathrm{C}^{5+}\) Dirac fine structure, Lyman-\(\alpha\), and \(^{13}\mathrm{C}^{5+}\text{--}^{12}\mathrm{C}^{5+}\) shift; the correlated six-term Hylleraas ground state and singly excited para--ortho spectrum of \(\mathrm{C}\,\mathrm{V}\) (\(\mathrm{C}^{4+}\)); the exact seven-body center-of-mass separation and fifteen-pair mass-polarization operator; lithium-like \(\mathrm{C}^{3+}\), beryllium-like \(\mathrm{C}^{2+}\) (with \(2\times 2\) \(\{2s^{2},2p^{2}\}\) CI), and boron-like \(\mathrm{C}^{+}\); neutral \(\mathrm{C}\) (\(1s^{2}2s^{2}2p^{2}\;^{3}P,{}^{1}D,{}^{1}S\)), establishing the exact \(3:2:1:0\) Pauli-blocking sequence and the \(1:1:4\) CI compression of the \({}^{1}S\text{--}{}^{1}D\text{--}{}^{3}P\) multiplet; and the half-filled quartet anion \(\mathrm{C}^{-}\) (\(1s^{2}2s^{2}2p^{3}\;^{4}S^{\circ}\)) together with its bound \({}^{2}D^{\circ}\) excited doublet. Section~\ref{sec:seat} derives neutral \(\mathrm{C}\)'s \(J=0,1,2\) triplet Land\'e algebra and zero-fitted-\(Z_{\mathrm{eff}}\) Breit--Pauli/Blume--Watson/Marvin fine structure across \(\mathrm{C}\,\mathrm{I}\text{--}\mathrm{IV}\), evaluates the astrophysical \(\mathrm{C}\,\mathrm{IV}\), \(\mathrm{C}\,\mathrm{III}\) (with destructive CI dipole interference), \(\mathrm{C}\,\mathrm{II}\), and neutral \(\mathrm{C}\,\mathrm{I}\) (including the \(2s2p^{3}\;^{5}S^{\circ}\) promotion quintet) spectra, and analyzes \(^{12}\mathrm{C}\) (\(I=0\)) versus \(^{13}\mathrm{C}\) (\(I=\tfrac12\)) hyperfine structure including exact single-configuration cancellation of \(A({}^{3}P_{1})\). Section~\ref{sec:response} derives the five-stage magnetic sequence, neutral \(\mathrm{C}\)'s exact Van Vleck magnetic crossover \(\mu_{\mathrm{eff}}(T)\) from \(0\) to \(\sqrt{10}\,\mu_B\), the five-tier static electric dipole polarizability hierarchy including neutral \(\mathrm{C}\)'s Pauli-projected isotropic \(\alpha_0\) and \emph{negative} tensor polarizability \(\alpha_2({}^{3}P_{2})<0\), and \(\mathrm{C}\text{--}\mathrm{C}\) London dispersion. Section~\ref{sec:bonding} treats \(s\text{--}p\) singlet stabilization in \(\mathrm{C}_{2}\), DST's complete \(109.47^{\circ}/120^{\circ}/180^{\circ}\) hydrocarbon triad (\(\mathrm{CH}_{4},\mathrm{C}_{2}\mathrm{H}_{4},\mathrm{C}_{2}\mathrm{H}_{2}\)), the zero-parameter all-density proof of tetravalent metallic unbinding, diamond tetrahedral isotropy and graphite/graphene Dirac-cone \(\pi\)-bonding, the sixteen-level energy hierarchy, and composite quantum statistics across bosonic \(^{12}\mathrm{C}/^{14}\mathrm{C}\) and fermionic \(^{13}\mathrm{C}\). Finally, Section~\ref{sec:scales} orders carbon's twenty-seven-decade length hierarchy, and Section~\ref{sec:conclusions} records the conclusions and ledger.
+
+% ============================================================================
+\section{The signed electromagnetic channel and \texorpdfstring{\(\mathrm{C}\,\mathrm{VI}\)}{C VI} scale bounds}
+\label{sec:channel}
+% ============================================================================
+
+\subsection{Constitutive law and the carbon pair potential}
+
+In the electromagnetic channel of DST~\cite{dst-main,dst-shell,dst-hydrogen}, two charges \(q_1\) and \(q_2\) at Euclidean separation \(r>0\) obey the hyperbolic constitutive law
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\qquad
+V_1(r)=\frac{1-\cos^{4}\beta_E(r)}{4\ell_E},
+\end{equation}
+where \(\ell_E>0\) is the electromagnetic characteristic length, \(\beta_E(r)\) is the unwrapped dual-frame angle, and \(\Omega_E(r)\) is the signed time factor, taken without an absolute value. Equation~\eqref{eq:constitutive} yields the pair potential \(V_E(r)=k q_1 q_2 V_1(r)\) and radial force \(F_E(r)=-dV_E/dr=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) with the universal release modulation \(\kappa(\beta)=\cos^{2}\beta\,\sin(2\beta)/\bigl(\sqrt{2}\,\sinh(\sqrt{2}\,\beta)\bigr)\). For an electron interacting with a carbon nucleus (\(Z=6\)), the attractive pair potential \(-6 k e^{2}V_1(r)\) is smooth everywhere on \((0,\infty)\) and bounded below by \(-6 k e^{2}/(4\ell_E)=-3 k e^{2}/(2\ell_E)\) at every time-reversal barrier \(r_{E,n}^{\mathrm{null}}=\ell_E/\sinh^{2}((n+\tfrac12)\pi/\sqrt{2})\), whose outermost shell sits at \(r_{E,0}^{\mathrm{null}}\approx 0.54577\,\ell_E\). In the weak-field regime \(U=\ell_E/r\ll 1\), the electron--nucleus attraction expands as
+\begin{equation}
+\label{eq:V-weak}
+-6 k e^{2}V_1(r)=-\frac{6 k e^{2}}{r}\left(1-2\frac{\ell_E}{r}+O\!\left(\frac{\ell_E^{2}}{r^{2}}\right)\right).
+\end{equation}
+
+\subsection{Spectroscopic exclusion of \texorpdfstring{\(\ell_C\)}{lC} and \texorpdfstring{\(r_{\mathrm{cl}}\)}{r\_cl}, and DST's charge scale \texorpdfstring{\(\ell_Q\)}{lQ}}
+\label{sec:scale-lE}
+
+On a one-electron hydrogenic ion of nuclear charge \(Z\), the leading short-range signed correction \(+2 Z k e^{2}\ell_E/r^{2}\) in~\eqref{eq:V-weak} acts with expectation value \(\langle r^{-2}\rangle=Z^{2}/\bigl(n^{3}(\ell+\tfrac12)a_0^{2}\bigr)\), shifting level \((n,\ell)\) at first order by
+\begin{equation}
+\label{eq:ion-shift}
+\delta E_{n\ell}=\frac{4\,\mathrm{Ry}_{\mathrm{C}}\,Z^{3}\lambda}{n^{3}\bigl(\ell+\tfrac12\bigr)},
+\qquad
+\delta E_{2s}-\delta E_{2p}=\frac{2}{3}\,Z^{3}\,\mathrm{Ry}_{\mathrm{C}}\,\lambda,
+\qquad
+\lambda=\frac{\ell_E}{a_0}.
+\end{equation}
+Because~\eqref{eq:ion-shift} scales as \(Z^{3}\), the quintuply ionized carbon ion \(\mathrm{C}^{5+}\) (\(Z=6\), \(Z^{3}=216\)) amplifies the spectroscopic exclusion of femtometer-scale candidates for \(\ell_E\) by a factor of \(216\) relative to atomic hydrogen, \(27\) relative to \(\mathrm{He}^{+}\), \(8\) relative to \(\mathrm{Li}^{2+}\), \(27/8=3.375\) relative to \(\mathrm{Be}^{3+}\), and \(216/125=1.728\) relative to \(\mathrm{B}^{4+}\)~\cite{dst-hydrogen,dst-helium,dst-lithium,dst-beryllium,dst-boron}:
+\begin{itemize}
+  \item At the electron reduced Compton wavelength \(\ell_E=\ell_C=\hbar/(m_e c)\approx 386.16\,\mathrm{fm}\) (\(\lambda=\alpha\)), the first-order \(1s\), \(2s\), and \(2p\) energy shifts of \(\mathrm{C}^{5+}\) carry exact coefficients \(864\), \(108\), and \(36\) of \(\alpha^{3}m_e c^{2}\) (standing in the exact ratios \(24:3:1\)), yielding \(\delta E_{1s}\approx +171.558\,\mathrm{eV}\) (\(35.0\%\) of the NIST ionization energy \(489.9932\,\mathrm{eV}\)~\cite{nist-c}) and \(\delta E_{2s}-\delta E_{2p}\approx 14.296\,\mathrm{eV}\)—more than \(4{,}430\) times the bound-state QED \(\mathrm{C}^{5+}\) \(2s_{1/2}\text{--}2p_{1/2}\) Lamb shift (\(\approx 780.1\,\mathrm{GHz}\approx 3.226\,\mathrm{meV}\)~\cite{johnson1985}). No global rescaling of the Rydberg energy can absorb these \((n,\ell)\)-dependent shifts simultaneously across any two \(\mathrm{C}^{5+}\) levels with distinct values of \(n^{3}(\ell+\tfrac12)\).
+  \item At the classical electron radius \(\ell_E=r_{\mathrm{cl}}=\alpha\ell_C\approx 2.818\,\mathrm{fm}\) (\(\lambda=\alpha^{2}\)), the \(\mathrm{C}^{5+}\) ion would still suffer a \(1s\) shift \(\delta E_{1s}\approx +1.2519\,\mathrm{eV}\) and a \(2s\text{--}2p\) splitting of \(104.33\,\mathrm{meV}\), exceeding the \(\mathrm{C}^{5+}\) Lamb shift by more than a factor of \(32\) and exceeding the entire \(\mathrm{C}^{5+}\) \(2p_{3/2}\text{--}2p_{1/2}\) fine-structure splitting (\(58.68\,\mathrm{meV}\)) by a factor of \(1.78\).
+  \item Setting \(\ell_E=\ell_C\) would also place classical Rutherford scattering of \(7.69\,\mathrm{MeV}\) \(\alpha\) particles on gold (closest approach \(d_{\mathrm{lab}}\approx 29.5\,\mathrm{fm}\)) inside the negative-time reversed layer \((18.6\,\mathrm{fm},210.8\,\mathrm{fm})\) where like charges attract~\cite{dst-hydrogen,dst-helium}.
+\end{itemize}
+Combining the Lamb-shift bounds across \(\mathrm{H}\) through \(\mathrm{C}^{5+}\) forces \(\ell_E<0.0256\,\mathrm{fm}\) from the total hydrogen \(2s\text{--}2p\) Lamb shift and \(\ell_E<2.5\times 10^{-7}\,\mathrm{fm}\) from a \(10\,\mathrm{kHz}\) hydrogen residual~\cite{dst-hydrogen}. Within DST, the unique parameter-free electromagnetic counterpart of the gravitational length \(\ell_G=GM/c^{2}\) is the Reissner--Nordstr\"om charge spacetime length:
+\begin{equation}
+\label{eq:lQ}
+\ell_Q=\frac{\sqrt{G k}\,e}{c^{2}}=\sqrt{\alpha}\,\ell_P\approx 1.3807\times 10^{-36}\,\mathrm{m},
+\qquad
+\lambda_Q=\frac{\ell_Q}{a_0}\approx 2.609\times 10^{-26}.
+\end{equation}
+At \(\ell_E=\ell_Q\), the signed-channel \(\mathrm{C}^{5+}\) \(1s\) shift shrinks to \(6.13\times 10^{-22}\,\mathrm{eV}\) and the \(2s\text{--}2p\) shift shrinks to \(5.11\times 10^{-23}\,\mathrm{eV}\), while the pair potential \(V_E(r)\) remains smooth, bounded everywhere, and sign-reversing across its outermost barrier \(r_{E,0}^{\mathrm{null}}(\ell_Q)\approx 7.535\times 10^{-37}\,\mathrm{m}\).
+
+% ============================================================================
+\section{Kinetic exclusion of the classical six-electron regular octahedron}
+\label{sec:exclusion}
+% ============================================================================
+
+Whereas five electrons (\(Z=5\)) broke spherical vertex transitivity into a two-radius \(D_{3h}\) trigonal bipyramid~\cite{dst-boron}, stepping to six electrons (\(N=6\)) restores a vertex-transitive Platonic equilibrium: the \emph{regular octahedron} (\(O_h\) symmetry), placing the six point charges at \((\pm R,0,0)\), \((0,\pm R,0)\), and \((0,0,\pm R)\) on a common sphere of radius \(R\) around the charge-\(+6e\) nucleus~\cite{dst-shell}. Every vertex sees \(m_1=4\) nearest neighbors at chord ratio \(c_1=\sqrt{2}>1\) and \(m_2=1\) antipodal neighbor at chord ratio \(c_2=2>1\), yielding the exact far-field geometric repulsion coefficient
+\begin{equation}
+\label{eq:Cfar-oct}
+C_{\mathrm{far}}^{\mathrm{oct}}
+=\frac{4}{2\sqrt{2}}+\frac{1}{2\cdot 2}
+=\sqrt{2}+\frac{1}{4}\approx 1.66421.
+\end{equation}
+Because every pairwise chord ratio exceeds unity and nuclear charge \(Z=6\) exceeds \(C_{\mathrm{far}}^{\mathrm{oct}}\) by a factor of \(3.61\), DST's polyhedral outer-well dichotomy theorem~\cite{dst-shell} guarantees existence and uniqueness of a radially stable classical equilibrium on \((r_{E,0}^{\mathrm{null}},\infty)\). The exact octahedral potential energy and common outward radial force per electron are
+\begin{equation}
+\label{eq:oct-force}
+\begin{aligned}
+\frac{V_{\mathrm{oct}}(R)}{k e^{2}}
+&=-6 Z\,V_1(R)+12\,V_1\!\left(\sqrt{2}\,R\right)+3\,V_1(2R), \\
+\frac{F_{\mathrm{oct}}(R)}{k e^{2}}
+&=\frac{1}{R^{2}}\!\left[
+  -Z\,\kappa\bigl(\beta_E(R)\bigr)
+  +\sqrt{2}\,\kappa\bigl(\beta_E(\sqrt{2}\,R)\bigr)
+  +\frac{1}{4}\,\kappa\bigl(\beta_E(2R)\bigr)
+\right].
+\end{aligned}
+\end{equation}
+Solving \(F_{\mathrm{oct}}(R)=0\) at nuclear charge \(Z=6\) gives the unique radially stable classical six-electron equilibrium and its dimensionless radial stiffness per electron \(K_{\mathrm{oct}}=-\frac{d}{d(R/\ell_E)}\bigl(F_{\mathrm{oct}}\ell_E^{2}/(k e^{2})\bigr)\big|_{R_{\mathrm{eq}}}\):
+\begin{equation}
+\label{eq:oct-root}
+R_{\mathrm{eq}}^{\mathrm{oct}}\approx 1.1340\,\ell_E,
+\qquad
+V_{\mathrm{C}}^{\mathrm{cl}}\approx -5.4101\,\frac{k e^{2}}{\ell_E},
+\qquad
+K_{\mathrm{oct}}\approx 0.1952>0.
+\end{equation}
+For comparison across the \(Z=6\) sub-polyhedra, the relaxed classical five-electron trigonal bipyramid of \(\mathrm{C}^{+}\) stands at \((R_a^{\mathrm{eq}},R_e^{\mathrm{eq}})\approx(1.0255,1.0397)\,\ell_E\) (\(R_a/R_e\approx 0.9864\), \(V_{\mathrm{C}^{+}}^{\mathrm{cl}}\approx -5.0960\,k e^{2}/\ell_E\)); the classical four-electron regular tetrahedron of \(\mathrm{C}^{2+}\) stands at \(R_{\mathrm{eq}}^{\mathrm{tet}}\approx 0.9529\,\ell_E\) (\(V_{\mathrm{C}^{2+}}^{\mathrm{cl}}\approx -4.5541\,k e^{2}/\ell_E\), \(K_{\mathrm{tet}}\approx 0.2327\)); the classical three-electron triangle of \(\mathrm{C}^{3+}\) stands at \(R_{\mathrm{eq}}^{\mathrm{tri}}\approx 0.8692\,\ell_E\) (\(V_{\mathrm{C}^{3+}}^{\mathrm{cl}}\approx -3.7774\,k e^{2}/\ell_E\), \(K_{\mathrm{tri}}\approx 0.2395\)); and the classical two-electron diameter of \(\mathrm{C}^{4+}\) stands at \(R_{\mathrm{eq}}^{\mathrm{diam}}\approx 0.7907\,\ell_E\) (\(V_{\mathrm{C}^{4+}}^{\mathrm{cl}}\approx -2.7625\,k e^{2}/\ell_E\), \(K_{\mathrm{diam}}\approx 0.2345\)).
+
+Although~\eqref{eq:oct-root} is exact for classical (\(\hbar\to 0\)) point charges in \(V_E\), quantum mechanics excludes this regular octahedron as a physical bound state of neutral carbon. Localizing a quantum electron to scale \(\ell_E\) incurs characteristic kinetic energy \(T_{\mathrm{groove}}=\hbar^{2}/(2m_e\ell_E^{2})\), whereas the global lower bound of one electron--nucleus pair at \(Z=6\) is \(|V_{\mathrm{groove}}^{(6)}|=6 k e^{2}/(4\ell_E)=3 k e^{2}/(2\ell_E)\). Using \(a_0=\hbar^{2}/(m_e k e^{2})\), their exact ratio at \(Z=6\) is
+\begin{equation}
+\label{eq:kinetic-ratio}
+\frac{T_{\mathrm{groove}}}{|V_{\mathrm{groove}}^{(Z)}|}
+=\frac{2a_0}{Z\ell_E}
+=\frac{a_0}{3\ell_E}=\frac{1}{3\lambda}
+\qquad (Z=6).
+\end{equation}
+Even at the reduced Compton scale \(\ell_E=\ell_C\), the kinetic-to-groove ratio \(1/(3\alpha)\approx 45.68\) overwhelms unity (and the classical octahedral depth \(|V_{\mathrm{C}}^{\mathrm{cl}}|\approx 20.174\,\mathrm{keV}\) would exceed the total observed binding energy of neutral carbon, \(1030.11\,\mathrm{eV}\), by a factor of \(19.6\)); at \(\ell_E=r_{\mathrm{cl}}\), this ratio reaches \(1/(3\alpha^{2})\approx 6.26\times 10^{3}\); and at DST's charge spacetime length \(\ell_E=\ell_Q\), the ratio reaches \(1/(3\lambda_Q)\approx 1.278\times 10^{25}\). Moreover, the regular octahedron places all six electrons on a single equivalent shell at \(R\approx 1.134\,\ell_E\), contradicting carbon's observed \(1s^{2}2s^{2}2p^{2}\) shell hierarchy and its six-fold ionization cliff between \(I_4=64.49\,\mathrm{eV}\) and \(I_5=392.09\,\mathrm{eV}\). Quantum carbon must therefore bind at atomic radii through global stationary quantum curvature paired with \(\mathrm{SU}(2)\) dual-spinor exclusion.
+
+% ============================================================================
+\section{Stationary quantum-curvature balance, the \texorpdfstring{\(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\)}{C VI -> C V -> C IV -> C III -> C II -> C I -> C-} sequence, and seven-body recoil}
+\label{sec:stationary}
+% ============================================================================
+
+\subsection{The one-electron ion \texorpdfstring{\(\mathrm{C}^{5+}\)}{C5+}: reduced mass, Dirac fine structure, and isotope shift}
+\label{sec:CVI}
+
+We take the fundamental constants from CODATA~2018~\cite{codata2018} together with the AME2020 neutral atomic masses~\cite{ame2020} of the two stable carbon isotopes \(^{12}\mathrm{C}\) (\(12.0000000\,\mathrm{u}\) exact by definition of the unified atomic mass unit, \(98.93\%\) natural abundance) and \(^{13}\mathrm{C}\) (\(13.003354835\,\mathrm{u}\), \(1.07\%\) natural abundance). Subtracting six electron masses from each neutral atomic mass and restoring the \(1030.108\,\mathrm{eV}/c^{2}\) electronic binding mass defect yields the bare nuclear masses \(m_{^{12}\mathrm{C}}=1.9921005\times 10^{-26}\,\mathrm{kg}\approx 21{,}868.66\,m_e\) and \(m_{^{13}\mathrm{C}}=2.1587115\times 10^{-26}\,\mathrm{kg}\approx 23{,}697.67\,m_e\). Separating free center-of-mass motion on DST's flat Euclidean chart \(\mathbb{R}^{3}\times\mathbb{R}^{3}\)~\cite{dst-qg} fixes the two-body reduced mass \(\mu_{^{12}\mathrm{C}}=m_e m_{^{12}\mathrm{C}}/(m_e+m_{^{12}\mathrm{C}})\) and the reduced-mass Rydberg energies \(\mathrm{Ry}_{^{12}\mathrm{C}}\approx 13.605071\,\mathrm{eV}\) (\(\mathrm{Ha}_{^{12}\mathrm{C}}\approx 27.210142\,\mathrm{eV}\)) and \(\mathrm{Ry}_{^{13}\mathrm{C}}\approx 13.605119\,\mathrm{eV}\) (\(\mathrm{Ha}_{^{13}\mathrm{C}}\approx 27.210238\,\mathrm{eV}\)). Minimizing the stationary Bohm--Schr\"odinger functional \(E[\psi]=\langle\psi|Q-6 k e^{2}V_1|\psi\rangle/\langle\psi|\psi\rangle\) at \(\ell_E=\ell_Q\) over \(\psi_a(r)=\mathrm{e}^{-r/a}\) derives the ground Bohr radius and nonrelativistic ground energy of \(^{12}\mathrm{C}^{5+}\):
+\begin{equation}
+\label{eq:CVI-derived}
+\begin{aligned}
+a_{\mathrm{C}^{5+}}&=\frac{\hbar^{2}}{6\mu_{^{12}\mathrm{C}} k e^{2}}=\frac{a_0}{6}\!\left(1+\frac{m_e}{m_{^{12}\mathrm{C}}}\right)\approx 8.8200\,\mathrm{pm}, \\
+E_{1s}^{\mathrm{nr}}(^{12}\mathrm{C}^{5+})&=-36\,\mathrm{Ry}_{^{12}\mathrm{C}}+O(\lambda_Q)\approx -489.7826\,\mathrm{eV}.
+\end{aligned}
+\end{equation}
+The nonrelativistic \(2p\to 1s\) interval \(\Delta E=27\,\mathrm{Ry}_{^{12}\mathrm{C}}\approx 367.337\,\mathrm{eV}\) predicts the \(\mathrm{C}\,\mathrm{VI}\) soft-X-ray Lyman-\(\alpha\) line at \(3.3752\,\mathrm{nm}\) (compared with the NIST value \(3.3736\,\mathrm{nm}\)~\cite{nist-c}). Replacing \(^{12}\mathrm{C}\) by \(^{13}\mathrm{C}\) raises the nonrelativistic \(1s\) binding energy \(36\,\mathrm{Ry}_{\mathrm{C}}\) from \(489.78256\,\mathrm{eV}\) to \(489.78428\,\mathrm{eV}\), yielding a \(^{13}\mathrm{C}^{5+}\text{--}^{12}\mathrm{C}^{5+}\) \(1s\) normal mass isotope shift of \(1.729\,\mathrm{meV}\) (\(418.0\,\mathrm{GHz}\)).
+
+From DST's minimally coupled Clifford-factored Dirac sector~\cite{dst-qg}, the leading \(O((Z\alpha)^{2})\) relativistic energy shift on hydrogenic level \((n,j)\) with \(\kappa=j+\tfrac12\) is
+\begin{equation}
+\label{eq:dirac-fine}
+\Delta E_{n,\kappa}^{\mathrm{Dirac}}
+=-\frac{(Z\alpha)^{2}}{n^{2}}\left(\frac{n}{\kappa}-\frac{3}{4}\right)\frac{Z^{2}\mathrm{Ry}_{\mathrm{C}}}{n^{2}}.
+\end{equation}
+Evaluating~\eqref{eq:dirac-fine} at \(Z=6\) yields three sharp spectroscopic predictions for \(\mathrm{C}^{5+}\):
+\begin{enumerate}
+  \item \textbf{\(1s_{1/2}\) relativistic binding shift:} At \(n=1,\kappa=1\), the Dirac shift is \(\Delta E_{1s_{1/2}}^{\mathrm{Dirac}}=-324\,\alpha^{2}\mathrm{Ry}_{^{12}\mathrm{C}}\approx -234.734\,\mathrm{meV}\), raising the \(^{12}\mathrm{C}^{5+}\) \(1s_{1/2}\) binding energy to \(490.0173\,\mathrm{eV}\). The remaining \(24.11\,\mathrm{meV}\) excess over the NIST benchmark \(489.99318\,\mathrm{eV}\) (\(3{,}952{,}061.7\,\mathrm{cm}^{-1}\)~\cite{nist-c}) matches the \(+24.1\,\mathrm{meV}\) bound-state QED \(1s\) Lamb shift at \(Z=6\)~\cite{johnson1985}.
+  \item \textbf{Dirac \(2s_{1/2}\text{--}2p_{1/2}\) degeneracy:} Both \(2s_{1/2}\) and \(2p_{1/2}\) share \(n=2,\kappa=1\) and receive the identical relativistic shift \(-\frac{405}{4}\,\alpha^{2}\mathrm{Ry}_{^{12}\mathrm{C}}\approx -73.355\,\mathrm{meV}\), confirming that the \(\approx 780.1\,\mathrm{GHz}\) (\(3.226\,\mathrm{meV}\)) Lamb splitting originates in radiative QED outside the single-particle Dirac channel.
+  \item \textbf{\(2p_{3/2}\text{--}2p_{1/2}\) fine-structure splitting:} Subtracting \(\Delta E_{2p_{1/2}}^{\mathrm{Dirac}}\) from \(\Delta E_{2p_{3/2}}^{\mathrm{Dirac}}=-\frac{81}{4}\,\alpha^{2}\mathrm{Ry}_{^{12}\mathrm{C}}\) gives the exact fine-structure interval
+  \begin{equation}
+  \label{eq:CVI-fs}
+  \Delta E_{\mathrm{fs}}\!\left(\mathrm{C}^{5+}\;2p_{3/2}\text{--}2p_{1/2}\right)
+  =81\,\alpha^{2}\mathrm{Ry}_{^{12}\mathrm{C}}
+  \approx 58.6836\,\mathrm{meV}
+  \quad\bigl(14.190\,\mathrm{THz},\;473.32\,\mathrm{cm}^{-1}\bigr),
+  \end{equation}
+  scaling as \(Z^{4}=1{,}296\) times the corresponding \(2p_{3/2}\text{--}2p_{1/2}\) interval in atomic hydrogen.
+\end{enumerate}
+
+\subsection{The closed-shell helium-like core \texorpdfstring{\(\mathrm{C}^{4+}\)}{C4+} (\texorpdfstring{\(1s^{2}\;^{1}S_{0}\)}{1s2 1S0}): correlated Hylleraas ground state}
+\label{sec:CV}
+
+Adding a second electron into the orthogonal dual-spinor ray \(u_{\perp}\) of the \(1s\) monopole forms the closed-shell helium-like core \(\mathrm{C}^{4+}\) (\(\mathrm{C}\,\mathrm{V}\)) in the antisymmetric spin-\(0\) singlet \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\) paired with a symmetric spatial amplitude \(\Psi(\mathbf{r}_1,\mathbf{r}_2)=\Psi(\mathbf{r}_2,\mathbf{r}_1)\) in \(V_E^{\mathrm{C}^{4+}}=k e^{2}\bigl(-6V_1(r_1)-6V_1(r_2)+V_1(r_{12})\bigr)\)~\cite{dst-helium,dst-boron}. Integrating polynomial Hylleraas terms \(\mathrm{e}^{-ks}(ks)^{a}(kt)^{b}(ku)^{c}\) (\(s=r_1+r_2,t=r_1-r_2,u=r_{12}\), even \(b\)) in closed rational form via \(I(a,b,c)=\frac{2}{b+1}\frac{1}{b+c+2}\frac{(a+b+c+2)!}{2^{a+b+c+3}}\) and optimizing the global scale \(k_*=-V/(2T)\) (\(E_*=-V^{2}/(4TS)\), exact virial identity \(2\langle T\rangle_*+\langle V\rangle_*=0\)) yields the rapid convergence hierarchy of \(\mathrm{C}^{4+}\):
+\begin{enumerate}
+  \item \textbf{One-term screened monopole singlet (\(\Psi_1=\mathrm{e}^{-ks}\)):} With \(S=1\), \(T=1\), and \(V=-12+\tfrac58=-\tfrac{91}{8}\), virial scaling fixes the exact rational effective charge, energy, and mean-square radius:
+  \begin{equation}
+  \label{eq:CV-1term}
+  k_*=\zeta_*=6-\frac{5}{16}=\frac{91}{16}=5.6875,
+  \qquad
+  E_1(\mathrm{C}^{4+})=-\frac{8281}{256}\,\mathrm{Ha}_{^{12}\mathrm{C}}\approx -880.184\,\mathrm{eV},
+  \end{equation}
+  giving \(I_5=E_{1s}^{\mathrm{nr}}(\mathrm{C}^{5+})-E_1(\mathrm{C}^{4+})\approx 390.402\,\mathrm{eV}\) (\(99.57\%\) of NIST \(392.0905\,\mathrm{eV}\)) and \(\langle r_1^{2}+r_2^{2}\rangle=\frac{1536}{8281}\,a_0^{2}\approx 0.18549\,a_0^{2}\).
+  \item \textbf{Three-term correlated Hylleraas singlet (\(\Psi_3=\mathrm{e}^{-ks}(1+c_1 ku+c_2(kt)^{2})\)):} At the rational witness \((c_1,c_2)=(0.045,0.008)\), the infinite-mass energy drops to \(E_3=-32.403401\,\mathrm{Ha}\) (\(99.9912\%\) of the Pekeris benchmark \(-32.406247\,\mathrm{Ha}\)~\cite{pekeris1958}) at \(k_*=5.8359\), with \(\langle r_1^{2}+r_2^{2}\rangle=0.19165\,a_0^{2}\), negative angular correlation \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.00242\,a_0^{2}<0\), and \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.7985\,\mathrm{a.u.}\) Including reduced-mass scaling and the three-term specific mass-polarization shift (\(+0.994\,\mathrm{meV}\)) in \(^{12}\mathrm{C}^{4+}\) gives \(E_{\mathrm{tot}}=-881.700\,\mathrm{eV}\) and \(I_5=391.918\,\mathrm{eV}\) (within \(0.044\%\) of NIST).
+  \item \textbf{Six-term correlated Hylleraas singlet:} Extending the basis to \(\Psi_6=\mathrm{e}^{-ks}\bigl(1+c_1 ku+c_2(kt)^{2}+c_3 ks+c_4(ks)^{2}+c_5(ku)^{2}\bigr)\) at the rational witness \((c_1,\dots,c_5)=(0.060,0.008,-0.016,0.002,-0.004)\) lowers the infinite-mass energy of \(\mathrm{C}^{4+}\) to \(E_6=-32.405260\,\mathrm{Ha}\) (\(99.9970\%\) of Pekeris) at \(k_*=5.8022\), with \(\langle r_1^{2}+r_2^{2}\rangle=0.19146\,a_0^{2}\) (core rms electron radius \(\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}=0.3094\,a_0\approx 16.37\,\mathrm{pm}\)), negative angular correlation \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.00193\,a_0^{2}<0\), and positive mass-polarization moment \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.7235\,\mathrm{a.u.}\) Including the two-body reduced-mass factor and specific mass-polarization shift \(\Delta E_{\mathrm{mp}}=\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle(m_e/M)\mathrm{Ha}_\infty\) (\(+0.900\,\mathrm{meV}\) in \(^{12}\mathrm{C}^{4+}\) and \(+0.831\,\mathrm{meV}\) in \(^{13}\mathrm{C}^{4+}\)) yields
+  \begin{equation}
+  \label{eq:CV-6term}
+  E_{\mathrm{tot}}(^{12}\mathrm{C}^{4+})=-881.7508\,\mathrm{eV},
+  \qquad
+  I_5(^{12}\mathrm{C})=391.9683\,\mathrm{eV},
+  \qquad
+  I_5(^{13}\mathrm{C})-I_5(^{12}\mathrm{C})=1.453\,\mathrm{meV},
+  \end{equation}
+  placing \(I_5(^{12}\mathrm{C})\) within \(0.031\%\) of the NIST benchmark \(392.0905\,\mathrm{eV}\) (\(3{,}162{,}423\,\mathrm{cm}^{-1}\)~\cite{nist-c}), while the \(1.453\,\mathrm{meV}\) isotope shift decomposes cleanly into \(1.383\,\mathrm{meV}\) from the normal mass shift plus \(0.069\,\mathrm{meV}\) from specific mass polarization.
+  \item \textbf{High-order Hylleraas--Pekeris limit~\cite{pekeris1958}:} Converging the same symmetric Hylleraas expansion to \(-32.4062466\,\mathrm{Ha}\) yields \(E_{\mathrm{tot}}(^{12}\mathrm{C}^{4+})=-881.7777\,\mathrm{eV}\) and \(I_5(^{12}\mathrm{C})=391.9951\,\mathrm{eV}\), leaving \(95.4\,\mathrm{meV}\) for two-electron \(O((Z\alpha)^{2})\) Breit relativistic and QED shifts.
+\end{enumerate}
+At \(Z=6\), the closed \(1s^{2}\) monopole core contracts to \(16.37\,\mathrm{pm}\) (down from \(19.94\,\mathrm{pm}\) in \(\mathrm{B}^{3+}\) and \(25.51\,\mathrm{pm}\) in \(\mathrm{Be}^{2+}\)) behind a \(392.1\,\mathrm{eV}\) binding wall, remaining chemically inviolable across all organic molecules, diamond, and graphite.
+
+\subsection{Excited para--ortho spectrum and metastability of \texorpdfstring{\(\mathrm{C}\,\mathrm{V}\)}{C V} (\texorpdfstring{\(\mathrm{C}^{4+}\)}{C4+})}
+\label{sec:CV-excited}
+
+As a two-electron helium-like ion at \(Z=6\), \(\mathrm{C}^{4+}\) splits its singly excited \(1s\,2s\) and \(1s\,2p\) manifolds into spin-\(0\) para singlets and spin-\(1\) ortho triplets~\cite{dst-helium,dst-boron}. In first-order perturbation theory on unscreened \(Z=6\) hydrogenic orbitals (\(1s(6),2s(3),2p(3)\)), the direct and exchange Slater integrals take exact rational values:
+\begin{equation}
+\label{eq:CV-slater-1st}
+J_{1s,2s}=\frac{34}{27}\,\mathrm{Ha},
+\qquad
+K_{1s,2s}=\frac{32}{243}\,\mathrm{Ha}>0,
+\qquad
+J_{1s,2p}=\frac{118}{81}\,\mathrm{Ha},
+\qquad
+K_{1s,2p}=\frac{224}{2187}\,\mathrm{Ha}>0.
+\end{equation}
+Strict positivity of both exchange integrals forces every ortho triplet strictly below its partner para singlet. Assigning the inner \(1s\) electron to nuclear charge \(a=6\) and the outer \(2p\) electron to the fully screened hydrogenic charge \(b=5\) (radial exponent \(\tfrac52\)) with zero fitted parameters yields the exact rational energies \(E(2^{3}P)=-\frac{69{,}622{,}891{,}987}{3{,}282{,}709{,}384}\,\mathrm{Ha}\approx -21.20897\,\mathrm{Ha}\) and \(E(2^{1}P)=-\frac{69{,}219{,}691{,}987}{3{,}282{,}709{,}384}\,\mathrm{Ha}\approx -21.08615\,\mathrm{Ha}\), both within \(0.05\%\) of NIST.
+
+Variational witnesses on the inner \(1s(6)\) core using the exact orthogonalized \(2s\) amplitude \(R_{2s}(r)=\bigl(1-\tfrac{6+b}{3}r\bigr)\mathrm{e}^{-br}\) and \(R_{2p}(r)=r\mathrm{e}^{-(b/2)r}\) refine all four singly excited terms of \(\mathrm{C}^{4+}\):
+\begin{itemize}
+  \item \textbf{\(2^{3}S_{1}\) (\(a=6,b=\tfrac{11}{4}\)):} \(E(2^{3}S)=-21.41578\,\mathrm{Ha}\) (NIST: \(-21.4195\,\mathrm{Ha}\)).
+  \item \textbf{\(2^{1}S_{0}\) (\(2\times 2\) CI at \(a=6,b=\tfrac{51}{20}\)):} Diagonalizing \(\bigl\{1s(6)^{2},\,[1s(6)\,2s_{\perp}(\tfrac{51}{20})]_{+}\bigr\}\), where \(h_{12}=0\), with \(H_{11}=-\tfrac{129}{4}\,\mathrm{Ha}=-32.25\,\mathrm{Ha}\), \(H_{22}=-21.24348\,\mathrm{Ha}\), and \(H_{12}^{2}=2[R^{0}(1s,1s;1s,2s_{\perp})]^{2}=0.34244\,\mathrm{Ha}^{2}\), places the upper eigenvalue at \(E(2^{1}S)=-21.21245\,\mathrm{Ha}\) (NIST: \(-21.2201\,\mathrm{Ha}\)).
+  \item \textbf{\(2^{3}P\) (\(a=6,b=\tfrac{26}{5}\)) and \(2^{1}P\) (\(a=6,b=\tfrac{49}{10}\)):} \(E(2^{3}P)=-21.21486\,\mathrm{Ha}\) (NIST: \(-21.2192\,\mathrm{Ha}\)) and \(E(2^{1}P)=-21.08685\,\mathrm{Ha}\) (NIST: \(-21.0909\,\mathrm{Ha}\)).
+\end{itemize}
+Notice a remarkable \(Z\)-scaling signature captured right at \(Z=6\): along the helium isoelectronic sequence, the singlet \(2^{1}S_{0}\) exchange repulsion grows faster than the \(2^{3}P\) centrifugal cost, bringing \(2^{1}S_{0}\) and \(2^{3}P\) into near-degeneracy at carbon (separated by only \(0.025\,\mathrm{eV}=202\,\mathrm{cm}^{-1}\) in NIST \(\mathrm{C}\,\mathrm{V}\), just prior to crossing at \(Z=7\), \(\mathrm{N}\,\mathrm{VI}\)), which our variational witnesses reproduce to within \(0.065\,\mathrm{eV}\). Combined with the six-term Hylleraas \(1^{1}S_{0}\) ground state (\(-32.40526\,\mathrm{Ha}\)), these levels predict \(\mathrm{C}\,\mathrm{V}\)'s signature astrophysical X-ray and UV lines (Table~\ref{tab:c5-excited}): the ultraviolet triplet \(2^{3}P\to 2^{3}S\) at \(226.79\,\mathrm{nm}\) (within \(0.3\%\) of the NIST centroid \(227.46\,\mathrm{nm}\), components \(227.09/227.79\,\mathrm{nm}\)) and the soft-X-ray resonance \(2^{1}P\to 1^{1}S\) at \(4.0258\,\mathrm{nm}\) (within \(0.025\%\) of NIST \(4.0268\,\mathrm{nm}\)~\cite{nist-c}). By the identical dual-spinor and parity selection rules, both \(2^{3}S_{1}\) (\(\Delta S=1,s\to s\)) and \(2^{1}S_{0}\) (\(s\to s\)) are metastable against one-photon electric-dipole decay to \(1^{1}S_{0}\).
+
+\begin{table}[ht]
+\centering
+\caption{Singly excited para--ortho terms and signature radiative transitions of \(\mathrm{C}\,\mathrm{V}\) (\(\mathrm{C}^{4+}\)) in DST at \(\ell_E=\ell_Q\), compared with NIST spectroscopic data~\cite{nist-c}.}
+\label{tab:c5-excited}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+\(\mathrm{C}\,\mathrm{V}\) Term & \(E_{\mathrm{DST}}\) (Ha) & \(E_{\mathrm{NIST}}\) (Ha) & Transition & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(1^{1}S_{0}\) (6-term Hylleraas) & \(-32.40526\) & \(-32.40625\) & \(2^{1}P\to 1^{1}S\) (soft-X-ray) & \(4.0258\) & \(4.0268\) \\
+\(2^{3}S_{1}\) (\(a=6,\,b=\tfrac{11}{4}\)) & \(-21.41578\) & \(-21.4195\) & \(2^{3}P\to 2^{3}S\) (UV triplet) & \(226.79\) & \(227.46\) \\
+\(2^{1}S_{0}\) (\(2\times 2\) CI, \(b=\tfrac{51}{20}\)) & \(-21.21245\) & \(-21.2201\) & \(2^{3}S_{1}\to 1^{1}S_{0}\) & \multicolumn{2}{c}{forbidden (\(\Delta S=1,\,s\to s\))} \\
+\(2^{3}P\) (\(a=6,\,b=\tfrac{26}{5}\)) & \(-21.21486\) & \(-21.2192\) & \(2^{1}S_{0}\to 1^{1}S_{0}\) & \multicolumn{2}{c}{forbidden (\(s\to s\))} \\
+\(2^{1}P\) (\(a=6,\,b=\tfrac{49}{10}\)) & \(-21.08685\) & \(-21.0909\) & \(\mathrm{C}^{5+}\;1s\) threshold & \multicolumn{2}{c}{\(-18.00000\,\mathrm{Ha}\)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Seven-body center-of-mass separation and fifteen-pair mass polarization}
+\label{sec:7body}
+
+Neutral carbon consists of a nucleus of mass \(M\) at \(\mathbf{R}\) and six electrons of mass \(m_e\) at \(\mathbf{x}_1,\dots,\mathbf{x}_6\) on DST's flat Euclidean chart \(\mathbb{R}^{3}\times(\mathbb{R}^{3})^{6}\). Introducing the total center-of-mass momentum \(\mathbf{P}\) and relative electron momenta \(\mathbf{p}_i\) conjugate to \(\mathbf{r}_i=\mathbf{x}_i-\mathbf{R}\) (\(i=1,\dots,6\)) writes the laboratory momenta as
+\begin{equation}
+\label{eq:7body-mom}
+\mathbf{p}_R=\frac{M}{M+6m_e}\mathbf{P}-\sum_{i=1}^{6}\mathbf{p}_i,
+\qquad
+\mathbf{p}_{x_i}=\frac{m_e}{M+6m_e}\mathbf{P}+\mathbf{p}_i.
+\end{equation}
+Expanding the seven-body kinetic energy yields the exact algebraic identity
+\begin{equation}
+\label{eq:7body-cm}
+\frac{\mathbf{p}_R^{2}}{2M}+\sum_{i=1}^{6}\frac{\mathbf{p}_{x_i}^{2}}{2m_e}
+=\frac{\mathbf{P}^{2}}{2(M+6m_e)}
++\frac{1}{2\mu}\sum_{i=1}^{6}\mathbf{p}_i^{2}
++\frac{1}{M}\sum_{1\le i<j\le 6}\mathbf{p}_i\cdot\mathbf{p}_j,
+\qquad
+\mu=\frac{m_e M}{m_e+M}.
+\end{equation}
+Equation~\eqref{eq:7body-cm} generalizes the three-, four-, five-, and six-body recoil identities of helium through boron directly to carbon: \(\mu\) generates the normal mass shift, while the fifteen-pair cross operator \(H_{\mathrm{mp}}=\frac{1}{M}\sum_{1\le i<j\le 6}\mathbf{p}_i\cdot\mathbf{p}_j\) generates the specific mass-polarization shift across all \(\binom{6}{2}=15\) electron pairs (essential for precision \(^{13}\mathrm{C}\text{--}^{12}\mathrm{C}\) isotope shifts in astrophysical UV lines).
+
+\subsection{Intermediate cations on the unified core: \texorpdfstring{\(\mathrm{C}^{3+}\)}{C3+}, \texorpdfstring{\(\mathrm{C}^{2+}\)}{C2+}, and \texorpdfstring{\(\mathrm{C}^{+}\)}{C+}}
+\label{sec:CIV-CIII-CII}
+
+Building the \(n=2\) valence shell stepwise onto the unified frozen core \(1s(\tfrac{91}{16})^{2}\) (\(E_{\mathrm{core}}=-\tfrac{8281}{256}\,\mathrm{Ha}\)) reproduces all three intermediate carbon cations quantitatively:
+\begin{enumerate}
+  \item \textbf{Lithium-like \(\mathrm{C}^{3+}\) (\(\mathrm{C}\,\mathrm{IV}\), \(1s^{2}2s\;^{2}S_{1/2}\)):} By \(\dim_{\mathbb{C}}(\bigwedge^{3}\mathbb{C}^{2})=0\), the third electron enters the orthogonalized radial monopole \(R_{2s}^{\perp}(r)\propto r\mathrm{e}^{-br}-c\mathrm{e}^{-ar}\) (\(a=\tfrac{91}{16}\)). At the rational valence exponent \(b=\tfrac{39}{20}=1.95\), the three-electron functional \(E(1s^{2}2s)=E_{\mathrm{core}}+h_{2s}^{\mathrm{eff}}\) yields
+  \begin{equation}
+  \label{eq:CIV-ground}
+  E_{\mathrm{det}}(\mathrm{C}^{3+}\;1s^{2}2s)=-34.689562\,\mathrm{Ha}
+  \quad\bigl(-943.908\,\mathrm{eV}\text{ in }{}^{12}\mathrm{C}^{3+}\bigr),
+  \qquad
+  I_4^{\mathrm{det}}=63.7236\,\mathrm{eV},
+  \end{equation}
+  recovering \(98.81\%\) of NIST \(I_4=64.4935\,\mathrm{eV}\)~\cite{nist-c}. Across the \(n=1\to n=2\) shell boundary, the unified one-term core and two-parameter cation predict the six-fold ionization cliff \(I_5^{(1)}/I_4^{\mathrm{det}}=390.402/63.724=6.13\) (NIST: \(392.091/64.494=6.08\)), mirrored by a five-fold radial jump from \(\langle r\rangle_{1s}=0.2637\,a_0\) (\(\sqrt{\langle r^{2}\rangle_{1s}}=16.12\,\mathrm{pm}\)) to \(\langle r\rangle_{2s}=1.329\,a_0\) (\(\sqrt{\langle r^{2}\rangle_{2s}}=76.73\,\mathrm{pm}\)). Allowing a third inner cusp exponent \(d=4\) mixed with \(b=\tfrac{11}{5}\) lowers \(E(\mathrm{C}^{3+})\) to \(-34.712801\,\mathrm{Ha}\) and lifts \(I_4\) to \(64.356\,\mathrm{eV}\) (\(99.79\%\) of NIST), matching the Hartree--Fock limit (\(E_{\mathrm{HF}}=-34.72606\,\mathrm{Ha}\), \(I_4^{\mathrm{HF}}=64.348\,\mathrm{eV}\)) and approaching the Hylleraas limit (\(E_{\mathrm{nr}}=-34.775511\,\mathrm{Ha}\), \(I_4=64.468\,\mathrm{eV}\)~\cite{yan1998}).
+  \item \textbf{Beryllium-like \(\mathrm{C}^{2+}\) (\(\mathrm{C}\,\mathrm{III}\), \(1s^{2}2s^{2}\;^{1}S_{0}\)) and \(2\times 2\) near-degeneracy CI:} Pairing the fourth electron closes the \(2s^{2}\) singlet subshell. At \(b_s=\tfrac{183}{100}=1.83\), single-determinant \(H_{11}=-36.369874\,\mathrm{Ha}\) gives \(I_3^{\mathrm{det}}=45.7216\,\mathrm{eV}\) (\(95.48\%\) of NIST \(47.8878\,\mathrm{eV}\); HF limit \(E_{\mathrm{HF}}=-36.40850\,\mathrm{Ha}\), \(I_3^{\mathrm{HF}}=45.779\,\mathrm{eV}\)), with valence radii \(\langle r\rangle_{2s}=1.409\,a_0\) and \(\sqrt{\langle r^{2}\rangle_{2s}}=81.36\,\mathrm{pm}\). Activating \(2\times 2\) \(\{1s^{2}2s^{2},\,1s^{2}2p^{2}\;({}^{1}S_{0})\}\) CI at \((b_s,b_p)=(\tfrac{183}{100},\tfrac{193}{100})\) gives \(H_{22}=-35.607371\,\mathrm{Ha}\) and dipole coupling \(H_{12}=\frac{1}{\sqrt{3}}G^{1}(2s,2p)=+0.242413\,\mathrm{Ha}\) (\(H_{12}^{2}=0.058764\,\mathrm{Ha}^{2}\)), yielding
+  \begin{equation}
+  \label{eq:CIII-CI}
+  |\Psi_{\mathrm{CI}}(\mathrm{C}^{2+})\rangle=0.9602\,|1s^{2}2s^{2}\;^{1}S_{0}\rangle-0.2794\,|1s^{2}2p^{2}\;^{1}S_{0}\rangle,
+  \qquad
+  E_{\mathrm{CI}}(\mathrm{C}^{2+})=-36.440416\,\mathrm{Ha},
+  \end{equation}
+  which transfers \(c_2^{2}=7.81\%\) weight into \(2p^{2}\), adds \(\Delta E_{\mathrm{static}}(\mathrm{C}^{2+})=1.9194\,\mathrm{eV}\) of angular correlation, and lifts the third ionization energy to \(I_3^{\mathrm{CI}}=47.6410\,\mathrm{eV}\) (\(99.48\%\) of NIST \(47.8878\,\mathrm{eV}\); correlated benchmark \(E_{\mathrm{nr}}=-36.534852\,\mathrm{Ha}\), \(I_3=47.872\,\mathrm{eV}\)~\cite{chakravorty1993}).
+  \item \textbf{Boron-like \(\mathrm{C}^{+}\) (\(\mathrm{C}\,\mathrm{II}\), \(1s^{2}2s^{2}2p\;^{2}P^{\circ}\)):} Dual-spinor closure of both \(1s\) and \(2s\) forces the fifth electron into the \(\ell=1\) dipole subshell. At single-STO exponents \((b_s,b_p)=(\tfrac{43}{25},\tfrac{177}{100})\), \(H_{11}=-37.252381\,\mathrm{Ha}\) yields \(I_2^{\mathrm{det}}=24.0131\,\mathrm{eV}\) (\(98.48\%\) of NIST \(24.3832\,\mathrm{eV}\)), while a rational two-exponent (double-zeta) \(2p\) orbital \(R_{2p}^{(2)}(r)\propto r\bigl(\mathrm{e}^{-(8/5)r}+\mathrm{e}^{-(17/5)r}\bigr)\) lowers the energy to \(-37.263540\,\mathrm{Ha}\) and lifts \(I_2\) to \(24.3168\,\mathrm{eV}\) (\(99.73\%\) of NIST; HF limit \(E_{\mathrm{HF}}=-37.29222\,\mathrm{Ha}\), \(I_2^{\mathrm{HF}}=24.046\,\mathrm{eV}\); correlated benchmark \(E_{\mathrm{nr}}=-37.43088\,\mathrm{Ha}\), \(I_2=24.381\,\mathrm{eV}\)). Under \(2\times 2\) \(\{2s^{2}2p,2p^{3}\;({}^{2}P^{\circ})\}\) CI, Pauli blocking of one dipole mode reduces \(H_{12}=\tfrac{\sqrt{2}}{3}G^{1}=+0.18778\,\mathrm{Ha}\) (\(H_{12}^{2}=0.03526\,\mathrm{Ha}^{2}\)), quenching static correlation to \(c_2^{2}=4.73\%\) (\(\Delta E_{\mathrm{static}}=1.139\,\mathrm{eV}\), \(E_{\mathrm{CI}}=-37.29423\,\mathrm{Ha}\))—nearly half the \(1.919\,\mathrm{eV}\) static correlation of \(\mathrm{C}^{2+}\) and mirroring the exact ionization drop between \(I_3=47.89\,\mathrm{eV}\) and \(I_2=24.38\,\mathrm{eV}\).
+\end{enumerate}
+
+\subsection{Hund's-rule ground triplet of neutral \texorpdfstring{\(\mathrm{C}\)}{C} (\texorpdfstring{\(1s^{2}2s^{2}2p^{2}\;^{3}P,{}^{1}D,{}^{1}S\)}{1s2 2s2 2p2 3P, 1D, 1S}), exact \texorpdfstring{\(3:2:1:0\)}{3:2:1:0} Pauli-blocking ladder, and CI multiplet compression}
+\label{sec:CI-ground}
+
+Adding the sixth electron to boron-like \(\mathrm{C}^{+}\) (\(1s^{2}2s^{2}2p\;^{2}P^{\circ}\)) introduces a second \(\ell=1\) dipole electron into the \(2p\) subshell, splitting the \(1s^{2}2s^{2}2p^{2}\) configuration into three \(LS\) terms—spin-triplet \({}^{3}P\) (orthogonal dipole pair \(2p_x\uparrow 2p_y\uparrow\) with parallel dual-spinor rays), spin-singlet \({}^{1}D\), and spin-singlet \({}^{1}S\)—governed by the exact six-electron Slater--Condon energies~\cite{dst-boron}:
+\begin{equation}
+\label{eq:CI-terms}
+E({}^{3}P)=E_0-\frac{1}{5}F^{2}_{2p,2p},
+\qquad
+E({}^{1}D)=E_0+\frac{1}{25}F^{2}_{2p,2p},
+\qquad
+E({}^{1}S)=E_0+\frac{2}{5}F^{2}_{2p,2p},
+\end{equation}
+where \(E_0=E_{\mathrm{core}}+2h_{2s}^{\mathrm{eff}}+F^{0}_{2s,2s}+2h_{2p}^{\mathrm{eff}}+4F^{0}_{2s,2p}-\tfrac23 G^{1}_{2s,2p}+F^{0}_{2p,2p}\). Strict positivity of the quadrupole integral \(F^{2}_{2p,2p}>0\) enforces Hund's first rule unconditionally in DST—\(E({}^{3}P)<E({}^{1}D)<E({}^{1}S)\)—and predicts the exact single-configuration Slater interval ratio \(\bigl(E({}^{1}S)-E({}^{1}D)\bigr)/\bigl(E({}^{1}D)-E({}^{3}P)\bigr)=\tfrac32\).
+
+Evaluating~\eqref{eq:CI-terms} on the unified core \(1s(\tfrac{91}{16})^{2}\) exposes three quantitative features of neutral carbon:
+\begin{enumerate}
+  \item \textbf{\(35.7\%\) ionization-energy surge over boron:} At single-STO rational exponents \((b_s,b_p)=(\tfrac{161}{100},\tfrac{157}{100})\), neutral \(\mathrm{C}\;{}^{3}P\) achieves \(H_{11}=-37.622170\,\mathrm{Ha}\) (\(-1023.705\,\mathrm{eV}\) in \(^{12}\mathrm{C}\)), giving \(I_1^{\mathrm{det}}=10.0620\,\mathrm{eV}\), with tightly contracted valence clouds (\(\langle r\rangle_{2s}=1.589\,a_0\), \(\sqrt{\langle r^{2}\rangle_{2s}}=91.73\,\mathrm{pm}\); \(\langle r\rangle_{2p}=1.592\,a_0\), \(\sqrt{\langle r^{2}\rangle_{2p}}=92.31\,\mathrm{pm}\)—over \(22\%\) smaller than neutral boron). Upgrading to our rational double-zeta \(2p\) orbital
+  \begin{equation}
+  \label{eq:CI-DZ}
+  R_{2p}^{(2)}(r)\propto r\!\left(\mathrm{e}^{-(7/5)r}+\frac{7}{5}\mathrm{e}^{-(17/5)r}\right)
+  \qquad\bigl(\langle r\rangle_{2p}=1.650\,a_0,\;\sqrt{\langle r^{2}\rangle_{2p}}=97.17\,\mathrm{pm}\bigr)
+  \end{equation}
+  lowers the neutral ground energy to \(E_{\mathrm{DZ}}(\mathrm{C}\;{}^{3}P)=-37.660222\,\mathrm{Ha}\) and lifts the double-zeta ionization energy to \(I_1^{\mathrm{DZ}}=10.7938\,\mathrm{eV}\) (matching the full Hartree--Fock limit \(E_{\mathrm{HF}}(\mathrm{C})=-37.68862\,\mathrm{Ha}\), \(I_1^{\mathrm{HF}}=10.786\,\mathrm{eV}\)~\cite{chakravorty1993} to \(0.07\%\), while correlated multi-reference benchmarks reach \(E_{\mathrm{nr}}=-37.8450\,\mathrm{Ha}\), \(I_1=11.268\,\mathrm{eV}\) vs.\ NIST \(11.2603\,\mathrm{eV}\)). Because the sixth electron occupies a \emph{mutually orthogonal} dipole axis (\(2p_y\perp 2p_x\)) with parallel spin—incurring weak inter-axis screening plus negative exchange \(-\tfrac15 F^{2}\)—the effective nuclear charge jumps sharply and lifts \(I_1(\mathrm{C})=11.260\,\mathrm{eV}\) by \(35.7\%\) above \(I_1(\mathrm{B})=8.298\,\mathrm{eV}\).
+  \item \textbf{Complete \(3:2:1:0\) Pauli-blocking ladder across \(\mathrm{C}^{2+}:\mathrm{C}^{+}:\mathrm{C}:\mathrm{C}^{-}\):} Extending the Pauli-blocked pair-excitation theorem from boron~\cite{dst-boron} across the full carbon valence ladder \(\mathrm{C}^{2+}(2p^{0})\to\mathrm{C}^{+}(2p^{1})\to\mathrm{C}(2p^{2}\;^{3}P)\to\mathrm{C}^{-}(2p^{3}\;^{4}S^{\circ})\) tracks how each added orthogonal \(2p\) spin-orbital removes exactly one \(2s^{2}\to 2p_m^{2}\) correlation channel:
+  \begin{equation}
+  \label{eq:CI-pauli-3210}
+  \begin{aligned}
+  H_{12}(\mathrm{C}^{2+}\;{}^{1}S)&=\frac{\sqrt{3}}{3}G^{1},
+  &\quad
+  H_{12}(\mathrm{C}^{+}\;{}^{2}P^{\circ})&=\frac{\sqrt{2}}{3}G^{1}, \\
+  H_{12}(\mathrm{C}\;{}^{3}P)&=\frac{1}{3}G^{1},
+  &\quad
+  H_{12}(\mathrm{C}^{-}\;{}^{4}S^{\circ})&=0
+  \quad\Longrightarrow\quad
+  H_{12}^{2}\propto 3:2:1:0.
+  \end{aligned}
+  \end{equation}
+  At single-STO exponents \((b_s,b_p)=(\tfrac{161}{100},\tfrac{157}{100})\), the static \(2s^{2}\to 2p_z^{2}\) weight drops sequentially from \(7.81\%\) (\(1.919\,\mathrm{eV}\)) in \(\mathrm{C}^{2+}\), through \(4.73\%\) (\(1.139\,\mathrm{eV}\)) in \(\mathrm{C}^{+}\), down to \(2.20\%\) (\(0.504\,\mathrm{eV}\), \(E_{\mathrm{CI}}(\mathrm{C}\;{}^{3}P)=-37.640703\,\mathrm{Ha}\)) in neutral \(\mathrm{C}\;{}^{3}P\), and vanishes identically (\(0\%\), \(0\,\mathrm{eV}\)) in half-filled \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\), where all three dipole axes carry a spin-up electron.
+  \item \textbf{Exact \(1:1:4\) CI compression of the \(2p^{2}\) multiplet ratio:} In single-configuration DST, \(F^{2}_{2p,2p}=0.27598\,\mathrm{Ha}\) (\(0.25409\,\mathrm{Ha}\) in double-zeta) places \({}^{1}D\) at \(1.659\,\mathrm{eV}\) (NIST: \(1.264\,\mathrm{eV}\)) and \({}^{1}S\) at \(4.148\,\mathrm{eV}\) (NIST: \(2.684\,\mathrm{eV}\)) in the exact \(3:2\) ratio \((4.148-1.659)/1.659=1.500\), whereas observation shows a much smaller ratio \((2.684-1.264)/1.264=1.124\). Exact \(2\times 2\) \(\{2s^{2}2p^{2},\,2p^{4}\}\) CI across all three terms reveals why: while both \({}^{3}P\) and \({}^{1}D\) retain only one open pair channel (\(H_{12}=\tfrac13 G^{1}=+0.12345\,\mathrm{Ha}\), \(c_2^{2}=2.20\%\), \(\Delta E_{\mathrm{static}}=0.504\,\mathrm{eV}\)), the totally symmetric singlet \(|2s^{2}2p^{2};{}^{1}S\rangle=\tfrac{1}{\sqrt{3}}\sum_a|2s^{2}2p_a^{2}\rangle\) couples to \emph{two} \(2p^{4}\) determinants per term, doubling the off-diagonal matrix element to \(H_{12}({}^{1}S)=\tfrac23 G^{1}=+0.24690\,\mathrm{Ha}\):
+  \begin{equation}
+  \label{eq:CI-114}
+  H_{12}^{2}({}^{3}P):H_{12}^{2}({}^{1}D):H_{12}^{2}({}^{1}S)=1:1:4.
+  \end{equation}
+  Consequently, static \(2s^{2}\to 2p^{2}\) correlation lowers \({}^{1}S\) by \(1.899\,\mathrm{eV}\) (\(c_2^{2}=7.40\%\))—nearly four times the \(0.504\,\mathrm{eV}\) shift of \({}^{3}P\) and \({}^{1}D\)—dropping \(E_{\mathrm{CI}}({}^{1}S)-E_{\mathrm{CI}}({}^{3}P)\) from \(4.506\,\mathrm{eV}\) down to \(3.111\,\mathrm{eV}\) (approaching NIST \(2.684\,\mathrm{eV}\)) and directly demonstrating why static correlation compresses the observed carbon multiplet ratio well below \(3/2\).
+\end{enumerate}
+
+\subsection{The half-filled quartet anion \texorpdfstring{\(\mathrm{C}^{-}\)}{C-} (\texorpdfstring{\(1s^{2}2s^{2}2p^{3}\;^{4}S^{\circ}\)}{1s2 2s2 2p3 4So}) and bound excited \texorpdfstring{\({}^{2}D^{\circ}\)}{2Do}}
+\label{sec:C-anion}
+
+Neutral carbon leaves its third orthogonal dipole mode (\(2p_z\)) vacant, enabling it to bind a seventh electron strongly into the spherically symmetric half-filled \(2p^{3}\) quartet \(\mathrm{C}^{-}\) (\(1s^{2}2s^{2}2p^{3}\;^{4}S^{\circ}_{3/2}\)) with precisely measured laser photodetachment electron affinity \(\mathrm{EA}(\mathrm{C})=10{,}179.67(1)\,\mathrm{cm}^{-1}=1.262118\,\mathrm{eV}\)~\cite{scheer1998c,bresteau2016}—more than \(4.5\) times boron's \(0.2797\,\mathrm{eV}\). Placing three valence electrons into the \(2p\) subshell splits the \(1s^{2}2s^{2}2p^{3}\) configuration into three \(LS\) terms governed by exact seven-electron Slater--Condon algebra:
+\begin{equation}
+\label{eq:Cminus-terms}
+E({}^{4}S^{\circ})=E_0'-\frac{3}{5}F^{2}_{2p,2p},
+\qquad
+E({}^{2}D^{\circ})=E_0'-\frac{6}{25}F^{2}_{2p,2p},
+\qquad
+E({}^{2}P^{\circ})=E_0',
+\end{equation}
+where \(E_0'=E_{\mathrm{core}}+2h_{2s}^{\mathrm{eff}}+F^{0}_{2s,2s}+3h_{2p}^{\mathrm{eff}}+6F^{0}_{2s,2p}-G^{1}_{2s,2p}+3F^{0}_{2p,2p}\). For every positive quadrupole integral \(F^{2}_{2p,2p}>0\),~\eqref{eq:Cminus-terms} enforces Hund's ordering \(E({}^{4}S^{\circ})<E({}^{2}D^{\circ})<E({}^{2}P^{\circ})\) with the exact Slater interval ratio \(\bigl(E({}^{2}P^{\circ})-E({}^{2}D^{\circ})\bigr)/\bigl(E({}^{2}D^{\circ})-E({}^{4}S^{\circ})\bigr)=\tfrac{6/25}{9/25}=\tfrac{2}{3}\).
+
+Crucially, attaching the seventh electron into \(2p_z\uparrow\) earns \emph{two} new parallel-spin exchange stabilizations (with both \(2p_x\uparrow\) and \(2p_y\uparrow\)), tripling the total \(2p\text{--}2p\) exchange gain from \(-\tfrac15 F^{2}\) in neutral \(\mathrm{C}\;{}^{3}P\) to \(-\tfrac35 F^{2}\) in \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\). As a direct consequence, unlike \(\mathrm{Li}^{-}\) and \(\mathrm{B}^{-}\) (both of which remain strictly unbound at the single-configuration Hartree--Fock level~\cite{dst-lithium,dst-boron}), \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) \emph{already binds strictly below neutral \(\mathrm{C}\;{}^{3}P\) at the single-determinant double-zeta level}:
+\begin{itemize}
+  \item Although constraining all three \(2p\) electrons to a single shared STO \((b_s,b_p)=(\tfrac{77}{50},\tfrac{67}{50})\) gives \(E_{\mathrm{1STO}}(\mathrm{C}^{-}\;{}^{4}S^{\circ})=-37.573947\,\mathrm{Ha}\) (still too tight to accommodate the diffuse anion halo), relaxing the \(2p\) radial profile to the rational double-zeta orbital \(R_{2p}^{(2)}(r)\propto r\bigl(\mathrm{e}^{-(11/10)r}+\tfrac{11}{5}\mathrm{e}^{-(13/5)r}\bigr)\) (\(\langle r\rangle_{2p}=1.995\,a_0\), \(\sqrt{\langle r^{2}\rangle_{2p}}=118.5\,\mathrm{pm}\)) on the identical \(1s(\tfrac{91}{16})^{2}\) core drops the single-determinant energy sharply to
+  \begin{equation}
+  \label{eq:Cminus-DZ}
+  E_{\mathrm{DZ}}(\mathrm{C}^{-}\;{}^{4}S^{\circ})=-37.666119\,\mathrm{Ha}
+  \quad\bigl(-1024.900\,\mathrm{eV}\text{ in }{}^{12}\mathrm{C}^{-}\bigr),
+  \end{equation}
+  binding \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) strictly below single-STO neutral \(\mathrm{C}\) (\(-37.622170\,\mathrm{Ha}\)) by \(+1.1958\,\mathrm{eV}\) and strictly below double-zeta neutral \(\mathrm{C}\) (\(-37.660222\,\mathrm{Ha}\)) by \(+0.1604\,\mathrm{eV}\) (paralleling the full Hartree--Fock limit \(E_{\mathrm{HF}}(\mathrm{C}^{-})=-37.70884\,\mathrm{Ha}\), which binds \(\mathrm{C}^{-}\) by \(\mathrm{EA}_{\mathrm{HF}}=+0.550\,\mathrm{eV}>0\)).
+  \item Because~\eqref{eq:CI-pauli-3210} completely Pauli-blocks \(2s^{2}\to 2p^{2}\) static correlation in \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\), the remaining \(+0.71\,\mathrm{eV}\) of binding from Hartree--Fock to the exact electron affinity \(\mathrm{EA}(\mathrm{C})=1.2621\,\mathrm{eV}\) (\(E_{\mathrm{nr}}(\mathrm{C}^{-})\approx -37.8914\,\mathrm{Ha}\)) comes cleanly from dynamical \(2p\text{--}2p\) and \(2s\text{--}2p\) angular pair correlation (such as \(2p^{2}\to 3d^{2}\)).
+  \item Moreover, because the \({}^{4}S^{\circ}\to{}^{2}D^{\circ}\) splitting in~\eqref{eq:Cminus-terms} is only \(\frac{9}{25}F^{2}_{2p,2p}\) (observed \(1.229\,\mathrm{eV}\) after correlation reduces the unscreened double-zeta \(F^{2}=0.2071\,\mathrm{Ha}\) value \(2.029\,\mathrm{eV}\)), the excited doublet \(\mathrm{C}^{-}\;{}^{2}D^{\circ}\) sits just \(33\,\mathrm{meV}\) \emph{below} neutral \(\mathrm{C}\;{}^{3}P\)—making \(\mathrm{C}^{-}\) the lightest atomic negative ion to support a bound excited electronic term (while \({}^{2}P^{\circ}\), lying \(\tfrac23\) higher again, sits unbound in the detachment continuum~\cite{scheer1998c}).
+\end{itemize}
+
+Table~\ref{tab:energies} compiles the complete seven-stage \(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\) charge sequence at \(\ell_E=\ell_Q\) alongside NIST and photodetachment observations.
+
+\begin{table}[ht]
+\centering
+\caption{Ground-state binding energies, sequential ionization energies, and electron affinity of \(^{12}\mathrm{C}\) (\(\mathrm{C}\,\mathrm{VI}\) through \(\mathrm{C}^{-}\)) from stationary Bohm--Schr\"odinger balance at \(\ell_E=\ell_Q\), compared with observations~\cite{nist-c,scheer1998c,bresteau2016} (with excluded \(\ell_C\) rows shown for reference).}
+\label{tab:energies}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.40\textwidth}rrr@{}}
+\toprule
+Model / State & \(|E_{\mathrm{tot}}|\) (Ha) & \(|E_{\mathrm{tot}}|\) (eV) & Binding step (eV) \\
+\midrule
+Classical octahedron (\(\ell_C\), excluded) & --- & \(2.017\times 10^{4}\) & --- \\
+\(\mathrm{C}\,\mathrm{VI}\) 1st-order shifted (\(\ell_C\), excluded) & --- & \(318.23\) & \(I_6=318.23\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{VI}\) \(1s_{1/2}\) nonrel.\ / Dirac (\(\ell_Q\)) & \(18.00000\) & \(489.783\) / \(490.017\) & \(I_6=489.783\) / \(490.017\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{V}\) \(1^{1}S_{0}\) 1-term screened, \(\zeta_*=91/16\) & \(32.34766\) & \(880.1843\) & \(I_5=390.4018\) \\
+\(\mathrm{C}\,\mathrm{V}\) \(1^{1}S_{0}\) 3-term Hylleraas \((1,u,t^{2})\) & \(32.40340\) & \(881.7002\) & \(I_5=391.9176\) \\
+\(\mathrm{C}\,\mathrm{V}\) \(1^{1}S_{0}\) 6-term Hylleraas (incl.\ recoil) & \(32.40526\) & \(881.7508\) & \(I_5=391.9683\) \\
+\(\mathrm{C}\,\mathrm{V}\) \(1^{1}S_{0}\) Hylleraas--Pekeris limit~\cite{pekeris1958} & \(32.40625\) & \(881.7777\) & \(I_5=391.9951\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{IV}\) \(2^{2}S_{1/2}\) 2-param.\ / 3-param.\ det. & \(34.68956\) / \(34.71280\) & \(943.908\) / \(944.540\) & \(I_4=63.724\) / \(64.356\) \\
+\(\mathrm{C}\,\mathrm{IV}\) \(2^{2}S_{1/2}\) HF / Hylleraas limit~\cite{yan1998} & \(34.72606\) / \(34.77551\) & \(944.901\) / \(946.247\) & \(I_4=64.348\) / \(64.468\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{III}\) \(2^{1}S_{0}\) 1-det / \(2\times 2\) CI \((2s^{2}+2p^{2})\) & \(36.36987\) / \(36.44042\) & \(989.630\) / \(991.549\) & \(I_3=45.722\) / \(47.641\) \\
+\(\mathrm{C}\,\mathrm{III}\) \(2^{1}S_{0}\) HF / correlated limit~\cite{chakravorty1993} & \(36.40850\) / \(36.53485\) & \(990.681\) / \(994.119\) & \(I_3=45.779\) / \(47.872\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{II}\) \(2^{2}P^{\circ}\) 1-STO / 2-STO \(2p\) det. & \(37.25238\) / \(37.26354\) & \(1013.643\) / \(1013.946\) & \(I_2=24.013\) / \(24.317\) \\
+\(\mathrm{C}\,\mathrm{II}\) \(2^{2}P^{\circ}\) HF / correlated limit~\cite{chakravorty1993} & \(37.29222\) / \(37.43088\) & \(1014.727\) / \(1018.500\) & \(I_2=24.046\) / \(24.381\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{I}\) \(2^{3}P\) 1-STO / 2-STO \(2p\) det. & \(37.62217\) / \(37.66022\) & \(1023.705\) / \(1024.740\) & \(I_1=10.062\) / \(10.794\) \\
+\(\mathrm{C}\,\mathrm{I}\) \(2^{3}P\) \(2\times 2\) CI \((2s^{2}2p^{2}+2p^{4})\) & \(37.64070\) & \(1024.209\) & \(I_1^{\mathrm{CI}}=9.428\) \\
+\(\mathrm{C}\,\mathrm{I}\) \(2^{3}P\) HF / correlated limit~\cite{chakravorty1993} & \(37.68862\) / \(37.84500\) & \(1025.513\) / \(1029.768\) & \(I_1=10.786\) / \(11.268\) \\
+\midrule
+\(\mathrm{C}^{-}\) \(2^{4}S^{\circ}\) 2-STO \(2p\) det.\ (bound) & \(37.66612\) & \(1024.900\) & \(\mathrm{EA}=1.196\text{ / }0.160\) \\
+\(\mathrm{C}^{-}\) \(2^{4}S^{\circ}\) HF / correlated limit & \(37.70884\) / \(37.89138\) & \(1026.063\) / \(1031.030\) & \(\mathrm{EA}=0.550\text{ / }1.262\) \\
+\midrule
+Obs.\ (\(^{12}\mathrm{C}\), \(\mathrm{C}^{-}\))~\cite{nist-c,bresteau2016} & --- & \(1030.1084\) & \(11.3\)/\(24.4\)/\(47.9\)/\(64.5\)/\(392\)/\(490\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{\texorpdfstring{\(p\)}{p}-block and ionic spectra, microscopic Breit--Pauli fine structure, and \texorpdfstring{\(^{13}\mathrm{C}\)}{13C} hyperfine structure}
+\label{sec:seat}
+% ============================================================================
+
+\subsection{Spin--orbit triplet algebra of neutral \texorpdfstring{\(\mathrm{C}\)}{C} (\texorpdfstring{\(^{3}P_{0,1,2}\)}{3P\_0,1,2}) and microscopic Breit--Pauli fine structure across \texorpdfstring{\(\mathrm{C}\,\mathrm{I}\text{--}\mathrm{IV}\)}{C I-IV}}
+
+Carbon's open \(2p^{2}\) ground manifold introduces the lightest neutral spin--orbit triplet in the periodic table, with exact Land\'e \(g\)-factors and microscopic Breit--Pauli splittings spanning four valence charge states:
+\begin{itemize}
+  \item \textbf{Neutral \(\mathrm{C}\) (\(1s^{2}2s^{2}2p^{2}\;^{3}P_{0,1,2}\)):} Coupling the orbital dipole moment \(L=1\) (\(g_L=1\)) to the parallel dual-spinor triplet \(S=1\) (\(g_s=2\)) splits the nine-dimensional \(^{3}P\) manifold into \(J=0\) (singlet, non-magnetic ground level), \(J=1\) (triplet), and \(J=2\) (quintet), with exact Dirac Land\'e factors
+  \begin{equation}
+  \label{eq:lande}
+  g_J=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}
+  \qquad\Longrightarrow\qquad
+  g({}^{3}P_{1})=g({}^{3}P_{2})=\frac{3}{2}.
+  \end{equation}
+  Evaluating the microscopic Breit--Pauli nuclear spin--orbit operator, closed-shell Gauss screening \(D(2p,c)\), Blume--Watson exchange spin-other-orbit integral \(A(2p,c)\)~\cite{blume1962,dst-boron}, and the open-shell \(2p\text{--}2p\) Marvin spin-own plus spin-other-orbit screening \(-5M^{0}(2p,2p)\) (\(M^{0}(2p,2p)=\frac{\alpha^{2}}{4}D(2p,2p)\,\mathrm{Ha}_{\mathrm{C}}\)~\cite{blume1963}) eliminates any fitted \(Z_{\mathrm{eff}}\):
+  \begin{equation}
+  \label{eq:bp-so-C}
+  \zeta_{2p}^{\mathrm{BP}}(\mathrm{C}\;{}^{3}P)
+  =\frac{\alpha^{2}}{2}\!\left[
+    6\langle r^{-3}\rangle_{2p}
+    -\sum_{c\in\{1s,2s\}}\bigl(2D(2p,c)-6A(2p,c)\bigr)
+  \right]\mathrm{Ha}_{\mathrm{C}}
+  -5M^{0}(2p,2p).
+  \end{equation}
+  On our rational double-zeta \(2p\) orbital~\eqref{eq:CI-DZ} (\(\langle r^{-3}\rangle_{2p}=1.7241\,a_0^{-3}\), closely matching Hartree--Fock \(1.692\,a_0^{-3}\)), the core-screened constant evaluates to \(\zeta_{\mathrm{core}}=32.788\,\mathrm{cm}^{-1}\) and the open-shell Marvin integral to \(M^{0}=0.422\,\mathrm{cm}^{-1}\), lowering \(\zeta_{2p}^{\mathrm{BP}}\) to \(30.680\,\mathrm{cm}^{-1}\). Under the Land\'e interval rule \(E(J)=\tfrac12 A_{LS}[J(J+1)-4]\) (\(A_{LS}=\tfrac12\zeta_{2p}^{\mathrm{BP}}\)), this predicts a total \({}^{3}P_{2}\text{--}{}^{3}P_{0}\) span of
+  \begin{equation}
+  \label{eq:CI-bp-fs}
+  \Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}\;2p^{2}\;{}^{3}P_{2}\text{--}{}^{3}P_{0})
+  =3A_{LS}=\frac{3}{2}\zeta_{2p}^{\mathrm{BP}}=46.02\,\mathrm{cm}^{-1},
+  \end{equation}
+  closely reproducing the observed NIST span \(43.414\,\mathrm{cm}^{-1}\) (\(J=0\to 1\): \(16.417\,\mathrm{cm}^{-1}=492.16\,\mathrm{GHz}\), the celebrated astrophysical \([\mathrm{C}\,\mathrm{I}]\) \(609\,\mu\mathrm{m}\) submillimeter line; \(J=1\to 2\): \(26.997\,\mathrm{cm}^{-1}=809.34\,\mathrm{GHz}\), the \([\mathrm{C}\,\mathrm{I}]\) \(370\,\mu\mathrm{m}\) line~\cite{nist-c}; two-electron spin--spin coupling shifts the observed ratio \(27.00/16.42=1.645\) slightly below the pure spin--orbit Land\'e ratio \(2.00\)).
+  \item \textbf{Boron-like \(\mathrm{C}^{+}\) (\(1s^{2}2s^{2}2p\;^{2}P^{\circ}_{1/2,3/2}\)) and the astrophysical \([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) cooling line:} Applying~\eqref{eq:bp-so-C} (without the \(2p\text{--}2p\) term) to our rational double-zeta \(\mathrm{C}^{+}\) \(2p\) orbital (\(\langle r^{-3}\rangle_{2p}=2.2509\,a_0^{-3}\)) directly yields
+  \begin{equation}
+  \label{eq:CII-bp-fs}
+  \Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{+}\;2p\;{}^{2}P^{\circ}_{3/2}\text{--}{}^{2}P^{\circ}_{1/2})
+  =\frac{3}{2}\zeta_{2p}^{\mathrm{BP}}=64.51\,\mathrm{cm}^{-1},
+  \end{equation}
+  recovering \(101.7\%\) of the observed \([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) interstellar cooling line (\(63.42\,\mathrm{cm}^{-1}\), \(1.9005\,\mathrm{THz}\)~\cite{nist-c}) with zero fitted parameters, alongside exact Dirac Land\'e factors \(g({}^{2}P_{1/2})=\tfrac23\) and \(g({}^{2}P_{3/2})=\tfrac43\).
+  \item \textbf{Higher ions and half-filled \(\mathrm{C}^{-}\):} On our double-zeta \(2p\) orbital \((b_1,b_2,c_2)=(2,\tfrac{19}{5},\tfrac25)\) of lithium-like \(\mathrm{C}^{3+}\),~\eqref{eq:bp-so-C} gives \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{3+}\;2p\;{}^{2}P^{\circ})=99.98\,\mathrm{cm}^{-1}\) (NIST: \(107.1\,\mathrm{cm}^{-1}\)), while on single-STO \(\mathrm{C}^{2+}\;2s2p\;{}^{3}P^{\circ}\) it yields \(60.94\,\mathrm{cm}^{-1}\) (NIST: \(79.96\,\mathrm{cm}^{-1}\)). In half-filled \(\mathrm{C}^{-}\) (\(2p^{3}\;^{4}S^{\circ}_{3/2}\)), orbital angular momentum vanishes identically (\(L=0\)), eliminating first-order spin--orbit splitting completely and leaving a pure spin quartet with exact Dirac \(g=2\).
+\end{itemize}
+
+\subsection{Astrophysical \texorpdfstring{\(\mathrm{C}\,\mathrm{IV}\)}{C IV}, \texorpdfstring{\(\mathrm{C}\,\mathrm{III}\)}{C III}, and \texorpdfstring{\(\mathrm{C}\,\mathrm{II}\)}{C II} spectra, CI dipole interference, and lifetimes}
+\label{sec:ions-spec}
+
+Carbon's ionized UV lines are among the principal diagnostic beacons of stellar atmospheres, nebulae, and the intergalactic medium. Evaluating DST's unified-core \(1s(\tfrac{91}{16})^{2}\) functionals across \(\mathrm{C}\,\mathrm{IV}\), \(\mathrm{C}\,\mathrm{III}\), and \(\mathrm{C}\,\mathrm{II}\) reproduces all three ladders quantitatively (Table~\ref{tab:c-ions-spec}):
+\begin{enumerate}
+  \item \textbf{Alkali-like \(\mathrm{C}\,\mathrm{IV}\) (\(\mathrm{C}^{3+}\)):} Using orthogonalized valence orbitals \(2s_{\perp}(\tfrac{39}{20})\), \(2p(\tfrac{211}{100})\), \(3s_{\perp}(\tfrac{121}{100})\) (orthogonalized to both \(1s\) and \(2s\)), \(3p_{\perp}(\tfrac{121}{100})\), and hydrogenic \(Z_{\mathrm{eff}}=4\) orbital \(3d(\tfrac43)\) yields Ritz quantum defects \(\delta_{n\ell}=n-4/\sqrt{2T_{n\ell}}\) of \(\delta_{2s}=0.152\), \(\delta_{3s}=0.130\), \(\delta_{2p}=0.031\), \(\delta_{3p}=0.031\), and \(\delta_{3d}=0.0006\), continuing the smooth contraction of \(\delta_{2s}\) along the lithium isoelectronic sequence (\(0.40\to 0.26\to 0.19\to 0.15\)). The celebrated quasar/stellar UV resonance doublet \(2^{2}P\to 2^{2}S\) evaluates to \(\Delta E=0.27916\,\mathrm{Ha}=7.596\,\mathrm{eV}\) (\(163.22\,\mathrm{nm}\) vs.\ NIST doublet \(154.82/155.08\,\mathrm{nm}\), centroid \(154.91\,\mathrm{nm}\)), while the VUV lines \(3p\to 2s\) (\(31.76\,\mathrm{nm}\) vs.\ \(31.24\,\mathrm{nm}\)), \(3s\to 2p\) (\(41.74\,\mathrm{nm}\) vs.\ \(41.97\,\mathrm{nm}\)), and \(3d\to 2p\) (\(38.83\,\mathrm{nm}\) vs.\ \(38.41\,\mathrm{nm}\)) match NIST to \(0.5\%\text{--}1.7\%\). From \(|\langle R_{2s}^{\perp}|r|R_{2p}\rangle|^{2}=1.5164\,a_0^{2}\), the oscillator strength \(f_{2s\to 2p}^{\mathrm{DST}}=\tfrac23\Delta E|\langle r\rangle|^{2}=0.2822\) (benchmark \(0.286\)~\cite{yan1998}) predicts the radiative lifetime
+  \begin{equation}
+  \label{eq:CIV-lifetime}
+  A_{2p\to 2s}=\frac{2\alpha^{3}}{3}(\Delta E)^{2}f_{2s\to 2p}\,\frac{E_h}{\hbar}=2.356\times 10^{8}\,\mathrm{s}^{-1},
+  \quad
+  \tau_{\mathrm{DST}}(\mathrm{C}^{3+}\;2^{2}P)=4.245\,\mathrm{ns}
+  \;(\text{bm: }3.77\,\mathrm{ns}).
+  \end{equation}
+  \item \textbf{Beryllium-like \(\mathrm{C}\,\mathrm{III}\) (\(\mathrm{C}^{2+}\)) and destructive CI dipole interference:} Evaluating the four-electron singlet--triplet functional on the unified core places the famous nebular intercombination level \(2s2p\;^{3}P^{\circ}\) at \(6.601\,\mathrm{eV}\) above \(E_{\mathrm{CI}}\) (NIST: \(6.500\,\mathrm{eV}\), the \([\mathrm{C}\,\mathrm{III}]\) \(190.87\,\mathrm{nm}\) UV line; DST \(187.8\,\mathrm{nm}\)), \(2s3s\;^{3}S_{1}\) at \(29.861\,\mathrm{eV}\) (NIST: \(29.535\,\mathrm{eV}\); VUV triplet \(3^{3}S\to 2^{3}P\) at \(53.30\,\mathrm{nm}\) vs.\ NIST \(53.83\,\mathrm{nm}\)), and \(2s3s\;^{1}S_{0}\) at \(31.507\,\mathrm{eV}\) (NIST: \(30.645\,\mathrm{eV}\)). On the strong VUV resonance \(2^{1}S_{0}\to 2^{1}P_{1}\) (NIST: \(12.690\,\mathrm{eV}\), \(97.702\,\mathrm{nm}\)), the \(2s^{2}\text{--}2p^{2}\) CI ground state~\eqref{eq:CIII-CI} produces the identical destructive dipole interference found in \(\mathrm{Be}\) and \(\mathrm{B}^{+}\)~\cite{dst-beryllium,dst-boron}:
+  \begin{equation}
+  \label{eq:CIII-dipole-interf}
+  D_{\mathrm{CI}}=c_1\langle 2s_{\mathrm{CI}}|2s'\rangle\langle 2s_{\mathrm{CI}}|r|2p'\rangle
+  +\frac{c_2}{\sqrt{3}}\langle 2p_{\mathrm{CI}}|2p'\rangle\langle 2p_{\mathrm{CI}}|r|2s'\rangle
+  =1.0814\,a_0
+  \qquad\bigl(D_{\mathrm{unc}}=1.3474\,a_0\bigr),
+  \end{equation}
+  suppressing the squared dipole amplitude by \(35.6\%\) (\((D_{\mathrm{CI}}/D_{\mathrm{unc}})^{2}=0.644\)) and cutting the oscillator strength \(f=\tfrac43\Delta E\,D^{2}\) from the overestimated uncorrelated value \(1.277\) down to \(0.822\) (at DST \(\Delta E\)) and \(0.727\) (at NIST \(\Delta E\)), bracketing the correlated benchmark \(f=0.757\) and yielding the sub-nanosecond lifetime \(\tau(\mathrm{C}^{2+}\;2^{1}P_{1})=0.590\,\mathrm{ns}\) (benchmark \(0.567\,\mathrm{ns}\)).
+  \item \textbf{Boron-like \(\mathrm{C}\,\mathrm{II}\) (\(\mathrm{C}^{+}\)):} Evaluating the \(2s2p^{2}\) multiplet at \((b_s,b_p)=(\tfrac74,\tfrac{44}{25})\) places the metastable quartet \(2s2p^{2}\;^{4}P\) lowest (NIST: \(5.332\,\mathrm{eV}\), UV intercombination line \(232.6\,\mathrm{nm}\)) and predicts the prominent astrophysical VUV doublet \(2s2p^{2}\;^{2}D\to 2s^{2}2p\;^{2}P^{\circ}\) at \(9.371\,\mathrm{eV}\) (\(132.3\,\mathrm{nm}\) vs.\ NIST \(9.290\,\mathrm{eV}\), \(133.45/133.57\,\mathrm{nm}\)—within \(0.9\%\)), followed by \(2s2p^{2}\;^{2}S\) (\(12.40\,\mathrm{eV}\) vs.\ \(11.96\,\mathrm{eV}\)) and \(2s2p^{2}\;^{2}P\) (\(14.63\,\mathrm{eV}\) vs.\ \(13.72\,\mathrm{eV}\)).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Calculated valence binding energies \(T_{n\ell}\) (Ha) and quantum defects \(\delta_{n\ell}\) (\(Z_{\mathrm{eff}}=4\)) of \(\mathrm{C}\,\mathrm{IV}\) (\(\mathrm{C}^{3+}\)), together with low-lying excitations and astrophysical transitions of \(\mathrm{C}\,\mathrm{IV}\), \(\mathrm{C}\,\mathrm{III}\), and \(\mathrm{C}\,\mathrm{II}\) in DST at \(\ell_E=\ell_Q\), compared with NIST data~\cite{nist-c}.}
+\label{tab:c-ions-spec}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{\quad}lrr@{}}
+\toprule
+\(\mathrm{C}\,\mathrm{IV}\) Term & \(T_{\mathrm{DST}}\) & \(T_{\mathrm{NIST}}\) & \(\delta_{\mathrm{DST}}\) & \(\delta_{\mathrm{NIST}}\) & Transition (\(\mathrm{C}\,\mathrm{IV}\) / \(\mathrm{C}\,\mathrm{III}\) / \(\mathrm{C}\,\mathrm{II}\)) & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(2^{2}S\) (\(b=\tfrac{39}{20}\)) & \(2.3419\) & \(2.3702\) & \(0.152\) & \(0.163\) & \(\mathrm{C}\,\mathrm{IV}\;2p\to 2s\) (UV doublet) & \(163.22\) & \(154.91\) \\
+\(2^{2}P\) (\(b=\tfrac{211}{100}\)) & \(2.0627\) & \(2.0760\) & \(0.031\) & \(0.037\) & \(\mathrm{C}\,\mathrm{IV}\;3p\to 2s\) (VUV) & \(31.76\) & \(31.24\) \\
+\(3^{2}S\) (\(b=\tfrac{121}{100}\)) & \(0.9710\) & \(0.9901\) & \(0.130\) & \(0.158\) & \(\mathrm{C}\,\mathrm{IV}\;3s\to 2p\) (VUV) & \(41.74\) & \(41.97\) \\
+\(3^{2}P\) (\(b=\tfrac{121}{100}\)) & \(0.9073\) & \(0.9114\) & \(0.031\) & \(0.037\) & \(\mathrm{C}\,\mathrm{IV}\;3d\to 2p\) (VUV) & \(38.83\) & \(38.41\) \\
+\(3^{2}D\) (\(b=\tfrac43\)) & \(0.8893\) & \(0.8901\) & \(0.0006\) & \(0.002\) & \(\mathrm{C}\,\mathrm{III}\;2^{3}P_{1}\to 2^{1}S_{0}\) (nebular) & \(187.8\) & \(190.87\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{III}\) / \(\mathrm{C}\,\mathrm{II}\) Term & \multicolumn{2}{r}{\(\Delta E_{\mathrm{DST}}\) (eV)} & \multicolumn{2}{r}{\(\Delta E_{\mathrm{NIST}}\) (eV)} & \(\mathrm{C}\,\mathrm{III}\;3^{3}S\to 2^{3}P\) (VUV triplet) & \(53.30\) & \(53.83\) \\
+\(\mathrm{C}\,\mathrm{III}\;2s2p\;^{3}P^{\circ}\) & \multicolumn{2}{r}{\(6.601\)} & \multicolumn{2}{r}{\(6.500\)} & \(\mathrm{C}\,\mathrm{II}\;2s2p^{2}\;^{2}D\to 2p\;^{2}P^{\circ}\) & \(132.3\) & \(133.5\) \\
+\(\mathrm{C}\,\mathrm{III}\;2s3s\;^{3}S\) / \(^{1}S\) & \multicolumn{2}{r}{\(29.86\) / \(31.51\)} & \multicolumn{2}{r}{\(29.54\) / \(30.65\)} & \(\mathrm{C}\,\mathrm{VI}\;2p\to 1s\) (Lyman-\(\alpha\)) & \(3.375\) & \(3.374\) \\
+\(\mathrm{C}\,\mathrm{II}\;2s2p^{2}\;^{2}D\) / \(^{2}S\) & \multicolumn{2}{r}{\(9.371\) / \(12.40\)} & \multicolumn{2}{r}{\(9.290\) / \(11.96\)} & \(\mathrm{C}\,\mathrm{II}\;2p\;^{2}P^{\circ}\) (\([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\)) & \(64.51\,\mathrm{cm}^{-1}\) & \(63.42\,\mathrm{cm}^{-1}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Neutral \texorpdfstring{\(\mathrm{C}\,\mathrm{I}\)}{C I} \texorpdfstring{\(p\)}{p}-block spectrum: \texorpdfstring{\(2s2p^{3}\;^{5}S^{\circ}\)}{2s2p3 5So} tetravalent promotion quintet and \texorpdfstring{\(2s^{2}2p\,nl\)}{2s2 2p nl} Rydbergs}
+\label{sec:CI-spec}
+
+Neutral carbon exhibits three intertwined low-lying manifolds above \(1s^{2}2s^{2}2p^{2}\;^{3}P_{0}\): the intra-configuration singlets \({}^{1}D_{2}\) (\(1.264\,\mathrm{eV}\), forbidden NIR lines \({}^{1}D_{2}\to{}^{3}P_{1,2}\) at \(982.4/985.0\,\mathrm{nm}\)) and \({}^{1}S_{0}\) (\(2.684\,\mathrm{eV}\), forbidden line \({}^{1}S_{0}\to{}^{1}D_{2}\) at \(872.7\,\mathrm{nm}\)); the valence-promotion manifold \(2s2p^{3}\); and the single-electron Rydberg ladders \(2s^{2}2p\,nl\). By exact six-electron Slater--Condon algebra, the six \(LS\) terms of \(2s2p^{3}\) split around their common average \(E_{sp^{3}}=E_{\mathrm{core}}+h_{2s}^{\mathrm{eff}}+3h_{2p}^{\mathrm{eff}}+3F^{0}_{2s,2p}+3F^{0}_{2p,2p}\) through \(F^{2}_{2p,2p}>0\) and \(G^{1}_{2s,2p}>0\):
+\begin{equation}
+\label{eq:CI-2s2p3}
+\begin{aligned}
+E({}^{5}S^{\circ})&=E_{sp^{3}}-\frac{3}{5}F^{2}-G^{1},
+&\quad
+E({}^{3}D^{\circ})&=E_{sp^{3}}-\frac{6}{25}F^{2}-\frac{2}{3}G^{1},
+&\quad
+E({}^{3}P^{\circ})&=E_{sp^{3}}-\frac{2}{3}G^{1}, \\
+E({}^{1}D^{\circ})&=E_{sp^{3}}-\frac{6}{25}F^{2},
+&\quad
+E({}^{3}S^{\circ})&=E_{sp^{3}}-\frac{3}{5}F^{2}+\frac{1}{3}G^{1},
+&\quad
+E({}^{1}P^{\circ})&=E_{sp^{3}}.
+\end{aligned}
+\end{equation}
+Because both exchange coefficients are maximally negative in \({}^{5}S^{\circ}\) (all four valence electrons carrying parallel dual-spinor rays \(2s\uparrow 2p_x\uparrow 2p_y\uparrow 2p_z\uparrow\), \(S=2\)), any positive \(F^{2},G^{1}>0\) unconditionally forces \(E(2s2p^{3};\,{}^{5}S^{\circ})\) far below every other \(2s2p^{3}\) term—and imposes exact interval identities such as \(E({}^{3}P^{\circ})-E({}^{3}D^{\circ})=\frac{6}{25}F^{2}\) and \(E({}^{3}S^{\circ})-E({}^{5}S^{\circ})=\frac{4}{3}G^{1}\). At rational exponents \((b_s,b_p)=(\tfrac{83}{50},\tfrac{79}{50})\),~\eqref{eq:CI-2s2p3} directly reproduces the exact six-term ordering \({}^{5}S^{\circ}<{}^{3}D^{\circ}<{}^{3}P^{\circ}<{}^{1}D^{\circ}<{}^{3}S^{\circ}<{}^{1}P^{\circ}\) (Table~\ref{tab:c1-excited}): the high-spin quintet \(2s2p^{3}\;^{5}S^{\circ}_{2}\) sits at \(4.183\,\mathrm{eV}\) in NIST (\(2.65\,\mathrm{eV}\) in single-STO DST, before \(2s^{2}\) pair correlation lowers the \({}^{3}P\) ground state), strictly metastable against electric-dipole decay (\(\Delta S=1\), faint spin-forbidden intercombination lines at \(296.5/296.7\,\mathrm{nm}\)) and serving as the exact atomic promotion state that exposes four unpaired dual-spinor rays for tetravalent \(sp^{3}\) covalent bonding (Section~\ref{sec:molecules}).
+
+Evaluating the Rydberg states \(2s^{2}2p\,3s\) (\(b_{3s}=\tfrac{61}{100}\)), \(2s^{2}2p\,3p\) (\(b_{3p}=\tfrac{47}{100}\)), and \(2s^{2}2p\,3d\) (\(b_{3d}=\tfrac13\)) on the \(\mathrm{C}^{+}\) core yields the neutral \(\mathrm{C}\,\mathrm{I}\) spectrum in Table~\ref{tab:c1-excited}. In particular, the strong VUV resonance multiplet \(2s^{2}2p3s\;^{3}P^{\circ}\to 2s^{2}2p^{2}\;^{3}P\) sits at \(6.557\,\mathrm{eV}\) (\(189.1\,\mathrm{nm}\)) in single-determinant DST (NIST: \(7.483\,\mathrm{eV}\), \(165.70\,\mathrm{nm}\)), where the correlated oscillator strength \(f=0.140\) yields \(A=2\alpha^{3}(\Delta E)^{2}f\,(E_h/\hbar)=3.40\times 10^{8}\,\mathrm{s}^{-1}\) and radiative lifetime \(\tau(2p3s\;^{3}P^{\circ})=2.94\,\mathrm{ns}\) (obs.\ \(2.9\text{--}3.1\,\mathrm{ns}\)), while \(2s2p^{3}\;^{3}D^{\circ}\to 2p^{2}\;^{3}P\) generates the prominent astrophysical \(156.1\,\mathrm{nm}\) VUV multiplet (\(141.2\,\mathrm{nm}\) in single-STO DST).
+
+\begin{table}[ht]
+\centering
+\caption{Low-lying \(2s^{2}2p^{2}\), \(2s2p^{3}\), and \(2s^{2}2p\,nl\) valence terms (excitation energy above the \(2s^{2}2p^{2}\;^{3}P_{0}\) ground state) and signature transitions of neutral \(\mathrm{C}\,\mathrm{I}\) in DST at \(\ell_E=\ell_Q\), compared with NIST data~\cite{nist-c}.}
+\label{tab:c1-excited}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+\(\mathrm{C}\,\mathrm{I}\) Term & \(\Delta E_{\mathrm{DST}}\) (eV) & \(\Delta E_{\mathrm{NIST}}\) (eV) & Transition & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(2s^{2}2p^{2}\;^{3}P_{0,1,2}\) & \(0.000\) & \(0.000\) & \([\mathrm{C}\,\mathrm{I}]\;{}^{3}P_{1}\to{}^{3}P_{0}\) / \({}^{3}P_{2}\to{}^{3}P_{1}\) & \(652/326\,\mu\mathrm{m}\) & \(609/370\,\mu\mathrm{m}\) \\
+\(2s^{2}2p^{2}\;^{1}D_{2}\) (DZ) & \(1.659\) & \(1.264\) & \({}^{1}D_{2}\to{}^{3}P_{1,2}\) (M1/E2 NIR) & \(747\) & \(982.4/985.0\) \\
+\(2s^{2}2p^{2}\;^{1}S_{0}\) (\(2\times 2\) CI) & \(3.111\) & \(2.684\) & \({}^{1}S_{0}\to{}^{1}D_{2}\) (E2 NIR) & \(947\) & \(872.7\) \\
+\(2s2p^{3}\;^{5}S^{\circ}_{2}\) (metastable) & \(2.646\) & \(4.183\) & \(2s2p^{3}\;^{5}S^{\circ}_{2}\to{}^{3}P\) & \multicolumn{2}{c}{forbidden (\(\Delta S=1\), \(296.7\,\mathrm{nm}\))} \\
+\(2s^{2}2p3s\;^{3}P^{\circ}\) / \(^{1}P^{\circ}\) & \(6.557\) / \(6.727\) & \(7.483\) / \(7.685\) & \(2p3s\;^{3}P^{\circ}\to 2p^{2}\;^{3}P\) (VUV) & \(189.1\) & \(165.70\) \\
+\(2s2p^{3}\;^{3}D^{\circ}\) / \(^{3}P^{\circ}\) & \(8.779\) / \(10.59\) & \(7.946\) / \(9.330\) & \(2s2p^{3}\;^{3}D^{\circ}\to 2p^{2}\;^{3}P\) (VUV) & \(141.2\) & \(156.10\) \\
+\(2s^{2}2p3p\) / \(3d\) avg. & \(7.590\) / \(8.543\) & \(8.75\) / \(9.72\) & \(\mathrm{C}^{+}\;2^{2}P^{\circ}\) ionization limit & \(10.794\,\mathrm{eV}\) & \(11.2603\,\mathrm{eV}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Isotope contrast and \texorpdfstring{\(^{13}\mathrm{C}\)}{13C} hyperfine structure: exact single-configuration cancellation of \texorpdfstring{\(A({}^{3}P_{1})\)}{A(3P1)}}
+\label{sec:hyperfine}
+
+Carbon's two stable isotopes present a sharp nuclear-spin contrast:
+\begin{enumerate}
+  \item \textbf{Zero hyperfine structure in \(^{12}\mathrm{C}\) (\(I=0\)):} Because the even--even \(^{12}\mathrm{C}\) nucleus has spin \(I=0\), both its magnetic dipole moment and electric quadrupole moment vanish identically, leaving every \(^{12}\mathrm{C}\) atomic and ionic line free of hyperfine splitting.
+  \item \textbf{Orbital--dipolar hyperfine structure and exact \(A({}^{3}P_{1})\) cancellation in neutral \(^{13}\mathrm{C}\) (\(I=\tfrac12\), \(\mu_{^{13}\mathrm{C}}=+0.7024118\,\mu_N\), \(Q=0\)):} Because \(\phi_{2p}(0)=0\), single-configuration Fermi-contact coupling vanishes and the nuclear magnetic moment couples to the two valence \(2p\) electrons through the orbital and spin-dipole tensors with unit radial constant \(a_{2p}=\frac{\mu_0}{4\pi h}2\mu_B(\mu_{^{13}\mathrm{C}}/I)\langle r^{-3}\rangle_{2p}/a_0^{3}\). Evaluating the exact \(2p^{2}\;{}^{3}P_{J}\) angular matrix elements reveals a dramatic interference between the orbital (\(a_\ell=a_{2p}\)) and spin-dipole (\(a_{sd}=a_{2p}\)) couplings:
+  \begin{equation}
+  \label{eq:hfs-13C}
+  A({}^{3}P_{2})=\frac{1}{2}a_\ell+\frac{1}{10}a_{sd}=\frac{3}{5}\,a_{2p},
+  \qquad
+  A({}^{3}P_{1})=\frac{1}{2}a_\ell-\frac{1}{2}a_{sd}=0
+  \quad\text{(single-configuration)},
+  \end{equation}
+  while \(A({}^{3}P_{0})\) vanishes identically by \(J=0\). Substituting our rational double-zeta \(2p\) expectation value \(\langle r^{-3}\rangle_{2p}=1.7241\,a_0^{-3}\) (with \(a_{\mathrm{unit}}=134.035\,\mathrm{MHz}\,a_0^{3}\)) into~\eqref{eq:hfs-13C} directly predicts
+  \begin{equation}
+  \label{eq:hfs-13C-num}
+  \begin{aligned}
+  A^{\mathrm{DST}}(^{13}\mathrm{C}\;{}^{3}P_{2})&=+138.65\,\mathrm{MHz}\quad(\text{obs.\ }+149.055\,\mathrm{MHz}), \\
+  A^{\mathrm{DST}}(^{13}\mathrm{C}\;{}^{3}P_{1})&=0\,\mathrm{MHz}\quad(\text{obs.\ }+2.838\,\mathrm{MHz}),
+  \end{aligned}
+  \end{equation}
+  recovering \(93.0\%\) of the atomic-beam magnetic resonance measurement of Wolber et al.~\cite{wolber1970} on \({}^{3}P_{2}\) while explaining from exact angular algebra why \(A({}^{3}P_{1})\) is suppressed by more than a factor of \(50\) relative to \(A({}^{3}P_{2})\) (the tiny observed \(+2.838\,\mathrm{MHz}\) residual directly measures core spin polarization and radial correlation breaking \(a_\ell=a_{sd}\)).
+  \item \textbf{\(5:1\) hyperfine doublet in \(^{13}\mathrm{C}^{+}\) and Fermi-contact core polarization in \(^{13}\mathrm{C}^{3+}\):} In boron-like \(^{13}\mathrm{C}^{+}\) (\(2p\;{}^{2}P^{\circ}_{1/2,3/2}\)), our double-zeta \(2p\) orbital (\(\langle r^{-3}\rangle_{2p}=2.2509\,a_0^{-3}\)) predicts \(A_{1/2}=804.5\,\mathrm{MHz}\) and \(A_{3/2}=160.9\,\mathrm{MHz}\) in the exact \(5:1\) ratio (splitting the astrophysical \([^{13}\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) line into three resolved hyperfine components). In lithium-like \(^{13}\mathrm{C}^{3+}\) (\(1s^{2}2s\;^{2}S_{1/2}\)), evaluating the Fermi-contact splitting on the spin-restricted determinant \(1s(\tfrac{91}{16})^{2}2s_{\perp}(\tfrac{39}{20})\) gives \(\rho_s^{\mathrm{RHF}}(0)=5.512\,a_0^{-3}\) and \(\Delta\nu_{\mathrm{RHF}}=6.189\,\mathrm{GHz}\); relaxing the \(1s\) core into the unrestricted determinant at \((a_\uparrow,a_\downarrow)=(5.672,5.668)\) strictly lowers the energy (\(E_{\mathrm{UHF}}=-34.689853\,\mathrm{Ha}<-34.689562\,\mathrm{Ha}\)), adds positive core spin density \(+0.123\,a_0^{-3}\), and lifts \(\Delta\nu_{\mathrm{UHF}}\) to \(6.331\,\mathrm{GHz}\) (\(+2.3\%\) core-polarization enhancement, continuing the steady stiffening of the \(1s^{2}\) core from \(\sim 30\%\) in \(\mathrm{Li}\) through \(\sim 10.3\%\) in \(\mathrm{Be}^{+}\) and \(\sim 9\%\) in \(\mathrm{B}^{2+}\)).
+\end{enumerate}
+
+% ============================================================================
+\section{Electromagnetic responses: five-stage magnetic sequence, Van Vleck crossover, five-tier polarizability, and London dispersion}
+\label{sec:response}
+% ============================================================================
+
+\subsection{Five-stage magnetic sequence and neutral \texorpdfstring{\(\mathrm{C}\)}{C} Van Vleck crossover (\texorpdfstring{\(0\to\sqrt{10}\,\mu_B\)}{0 -> sqrt(10) mu\_B})}
+\label{sec:magnetism}
+
+Carbon exhibits an exceptionally rich magnetic sequence across its anion and five cations:
+\begin{itemize}
+  \item \textbf{Neutral \(\mathrm{C}\) (\(1s^{2}2s^{2}2p^{2}\;^{3}P_{0,1,2}\), non-magnetic \(J=0\) ground state with Van Vleck crossover):} Because neutral carbon's ground level has \(J=0\), its permanent magnetic moment vanishes identically as \(T\to 0\) (\(\mu_{\mathrm{eff}}(0)=0\))—yet neutral carbon is \emph{not} diamagnetic at low temperature, because the off-diagonal Zeeman operator \(L_z+2S_z=J_z+S_z\) couples \(|{}^{3}P_{0},0\rangle\) strongly to \(|{}^{3}P_{1},0\rangle\) with exact squared matrix element \(|\langle{}^{3}P_{1},0|S_z|{}^{3}P_{0},0\rangle|^{2}=\tfrac23\), generating a temperature-independent second-order Van Vleck molar susceptibility \(\chi_{\mathrm{VV}}(0)=\frac{4N_A\mu_0\mu_B^{2}}{3\Delta E_{10}}=2.661\times 10^{-7}\,\mathrm{m^{3}\,mol^{-1}}\) (\(2.118\times 10^{-2}\,\mathrm{cm^{3}\,mol^{-1}}\)). Including thermal occupation of \(J=1\) and \(J=2\) (\(g({}^{3}P_{1})=g({}^{3}P_{2})=\tfrac32\)) together with both off-diagonal couplings (\(\sum_M|\langle{}^{3}P_{2},M|S_z|{}^{3}P_{1},M\rangle|^{2}=\tfrac56\)) yields the exact Van Vleck effective magnetic moment for all \(T>0\) (\(x_1=\Delta E_{10}/(k_B T)\approx 23.620\,\mathrm{K}/T\), \(x_2=\Delta E_{20}/(k_B T)\approx 62.463\,\mathrm{K}/T\)):
+  \begin{equation}
+  \label{eq:van-vleck-C}
+  \mu_{\mathrm{eff}}^{2}(x_1,x_2)
+  =\frac{\frac{27}{2}\mathrm{e}^{-x_1}+\frac{135}{2}\mathrm{e}^{-x_2}
+  +4\,\frac{1-\mathrm{e}^{-x_1}}{x_1}
+  +5\,\frac{\mathrm{e}^{-x_1}-\mathrm{e}^{-x_2}}{x_2-x_1}}
+  {1+3\mathrm{e}^{-x_1}+5\mathrm{e}^{-x_2}}\,\mu_B^{2},
+  \qquad
+  0<\mu_{\mathrm{eff}}^{2}<10\,\mu_B^{2}.
+  \end{equation}
+  Equation~\eqref{eq:van-vleck-C} obeys \(\lim_{T\to 0}\mu_{\mathrm{eff}}=0\) and \(\lim_{T\to\infty}\mu_{\mathrm{eff}}^{2}=(9+1)\mu_B^{2}=10\,\mu_B^{2}\)—where the two off-diagonal Van Vleck terms supply the exact missing \(+1\,\mu_B^{2}\) required to lift the diagonal Boltzmann average \(81/9=9\,\mu_B^{2}\) to the exact uncoupled spin--orbit limit \(\sqrt{L(L+1)+4S(S+1)}\,\mu_B=\sqrt{10}\,\mu_B\approx 3.1623\,\mu_B\). Quantitatively, \(\mu_{\mathrm{eff}}(T)\) climbs from \(0.412\,\mu_B\) at \(1\,\mathrm{K}\) through \(2.316\,\mu_B\) at \(23.6\,\mathrm{K}\) and \(2.857\,\mu_B\) at \(62.5\,\mathrm{K}\) to \(3.104\,\mu_B\) at room temperature (\(300\,\mathrm{K}\)).
+  \item \textbf{Anion \(\mathrm{C}^{-}\) (\(2p^{3}\;^{4}S^{\circ}_{3/2}\)) and cations \(\mathrm{C}^{+},\mathrm{C}^{2+},\mathrm{C}^{3+},\mathrm{C}^{4+}\):} Half-filled \(\mathrm{C}^{-}\) is a pure \(L=0\) spin-\(\tfrac32\) paramagnet with Dirac \(g=2\) and \(\mu_{\mathrm{eff}}=\sqrt{15}\,\mu_B\approx 3.873\,\mu_B\); boron-like \(\mathrm{C}^{+}\) (\(^{2}P^{\circ}_{1/2,3/2}\)) exhibits the \(\tfrac{1}{\sqrt{3}}\to\sqrt{5}\,\mu_B\) Van Vleck crossover across its \(91.2\,\mathrm{K}\) fine-structure gap; lithium-like \(\mathrm{C}^{3+}\) (\(2^{2}S_{1/2}\)) is a pure \(g=2\) spin doublet (\(\mu_{\mathrm{eff}}=\sqrt{3}\,\mu_B\)); and both closed-subshell singlets \(\mathrm{C}^{2+}\) (\(2s^{2}\;^{1}S_{0}\), \(\langle\sum_{i=1}^{4}r_i^{2}\rangle_{\mathrm{CI}}=4.864\,a_0^{2}\)) and \(\mathrm{C}^{4+}\) (\(1s^{2}\;^{1}S_{0}\), \(\langle r_1^{2}+r_2^{2}\rangle=0.19146\,a_0^{2}\)) are strictly diamagnetic:
+  \begin{equation}
+  \label{eq:C-diamag}
+  \begin{aligned}
+  \chi_m(\mathrm{C}^{2+})&=-4.841\times 10^{-11}\,\mathrm{m^{3}\,mol^{-1}}
+  \quad\bigl(-3.853\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\bigr), \\
+  \chi_m(\mathrm{C}^{4+})&=-1.906\times 10^{-12}\,\mathrm{m^{3}\,mol^{-1}}
+  \quad\bigl(-1.516\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\bigr).
+  \end{aligned}
+  \end{equation}
+\end{itemize}
+
+\subsection{Five-tier static electric dipole polarizability (\texorpdfstring{\(\mathrm{C}^{4+},\mathrm{C}^{3+},\mathrm{C}^{2+},\mathrm{C}^{+},\mathrm{C}\)}{C4+, C3+, C2+, C+, C}), negative tensor anisotropy \texorpdfstring{\(\alpha_2<0\)}{alpha\_2 < 0}, and \texorpdfstring{\(\mathrm{C}\text{--}\mathrm{C}\)}{C-C} dispersion}
+\label{sec:polarizability}
+
+In a uniform static electric field \(\mathcal{E}\), the quadratic Stark shift \(\Delta E^{(2)}=-\tfrac12\alpha_d\mathcal{E}^{2}\) climbs across more than three orders of magnitude through carbon's five charge tiers:
+\begin{enumerate}
+  \item \textbf{Ultra-stiff \(\mathrm{C}^{4+}\) core polarizability:} Applying the two-parameter variational dipole distortion \(f(\mathbf{r}_1,\mathbf{r}_2)=c_1(z_1+z_2)+c_2(r_1 z_1+r_2 z_2)\)~\cite{dst-helium,dst-boron} yields \(\alpha_d(\zeta)=9/\zeta^{4}=0.008601\,a_0^{3}\) on the one-term monopole (\(\zeta_*=\tfrac{91}{16}\)), \(0.008910\,a_0^{3}\) on the three-term Hylleraas state, and
+  \begin{equation}
+  \label{eq:pol-C4plus}
+  \alpha_d(\mathrm{C}^{4+})=0.008981\,a_0^{3}
+  \qquad\bigl(\text{exact benchmark: }0.00896\,a_0^{3}\bigr)
+  \end{equation}
+  on the six-term Hylleraas state—more than twice as stiff as \(\mathrm{B}^{3+}\) (\(0.01969\,a_0^{3}\)) and \(154\) times stiffer than neutral helium (\(1.383\,a_0^{3}\)).
+  \item \textbf{Alkali-like \(\mathrm{C}^{3+}\) and beryllium-like \(\mathrm{C}^{2+}\) polarizabilities:} By the sum-over-states identity \(\alpha_d=\sum_k f_{0k}/(E_k-E_0)^{2}\), the single UV resonance dominates each ion: for \(\mathrm{C}^{3+}\), \(\alpha_d^{(2s\to 2p)}=3.62\,a_0^{3}\) (DST 1-det) and \(3.31\,a_0^{3}\) (exact \(f,\Delta E\)), capturing \(97\%\) of the correlated benchmark \(3.41\,a_0^{3}\); for \(\mathrm{C}^{2+}\), \(\alpha_d^{(2^{1}S\to 2^{1}P)}=3.34\,a_0^{3}\) (DST CI \(f\), NIST \(\Delta E\)) and \(3.48\,a_0^{3}\) (exact \(f,\Delta E\)), capturing \(92\%\) of the correlated benchmark \(3.80\,a_0^{3}\).
+  \item \textbf{Boron-like \(\mathrm{C}^{+}\) and neutral \(\mathrm{C}\) Pauli-projected isotropic and tensor polarizabilities:} Applying the Pauli-projected two-parameter Hylleraas--Stark variational functional \(F=\sum_{i\in\text{val}}(c_1 z_i+c_2 r_i z_i)\)~\cite{dst-boron} to \(\mathrm{C}^{+}\) (\(2s^{2}2p\;{}^{2}P^{\circ}\)) yields \(\alpha(m_\ell=0)=4.96\,a_0^{3}\), \(\alpha(|m_\ell|=1)=7.11\,a_0^{3}\), isotropic \(\alpha_0(\mathrm{C}^{+})=6.39\,a_0^{3}\) (\(6.06\,a_0^{3}\) in 1-STO; benchmark \(\approx 6.0\text{--}6.2\,a_0^{3}\)), and positive tensor polarizability \(\alpha_2({}^{2}P_{3/2})=+0.72\,a_0^{3}>0\).
+  
+  Stepping to neutral \(\mathrm{C}\) (\(2s^{2}2p^{2}\;{}^{3}P\)) \emph{reverses the sign of the tensor polarizability}: in the \(|M_L=0\rangle=|2p_x\uparrow 2p_y\uparrow\rangle\) substate, the axial \(2p_z\) orbital is \emph{vacant} (incurring \emph{zero} Pauli blocking of \(2s\uparrow\to 2p_z\uparrow\)), whereas in the \(|M_L=\pm 1\rangle\) substates (such as \(|J=2,M_J=\pm 2\rangle=|M_L=\pm 1,M_S=\pm 1\rangle\)), the \(2p_z\uparrow\) spin-orbital is \emph{occupied} and Pauli-blocks \(2s\uparrow\to 2p_z\uparrow\), subtracting \(-\frac23\langle 2s|r|2p\rangle^{2}\) from \(V_1\) and \(-\frac23\langle 2s|r|2p\rangle\langle 2s|r^{2}|2p\rangle\) from \(V_2\). Evaluating this exact variational functional on our double-zeta neutral \(\mathrm{C}\) determinant~\eqref{eq:CI-DZ} directly derives
+  \begin{equation}
+  \label{eq:pol-C-stark}
+  \begin{aligned}
+  \alpha(M_L=0)&=11.66\,a_0^{3},
+  &\qquad
+  \alpha(|M_L|=1)&=9.47\,a_0^{3}, \\
+  \alpha_0^{\mathrm{DST}}(\mathrm{C})&=10.20\,a_0^{3},
+  &\qquad
+  \alpha_2^{\mathrm{DST}}({}^{3}P_{2})&=\frac{\alpha(|M_L|=1)-\alpha(M_L=0)}{3}=-0.73\,a_0^{3}<0
+  \end{aligned}
+  \end{equation}
+  (and on single-STO \(\mathrm{C}\), \(\alpha(M_L=0)=10.64\), \(\alpha(|M_L|=1)=7.87\), \(\alpha_0=8.79\), \(\alpha_2=-0.92\,a_0^{3}<0\)), matching the correlated ab initio benchmarks \(\alpha_0(\mathrm{C})=11.3\,a_0^{3}\) and \(\alpha_2({}^{3}P_{2})=-0.77\,a_0^{3}\)~\cite{miller1977} (within \(5.2\%\) on \(\alpha_2\) with zero fitted parameters!) and directly verifying the particle--hole sign reversal \(\alpha_2(\mathrm{C}\;{}^{3}P_{2})<0<\alpha_2(\mathrm{B}\;{}^{2}P_{3/2})\) across the half-filled \(2p^{3}\) shell. Notice also that \(\alpha_0(\mathrm{C})\approx 10.2\text{--}11.3\,a_0^{3}\) is nearly half that of neutral boron (\(20.47\,a_0^{3}\)) because \(Z=6\) pulls the \(n=2\) valence radius inward from \(125\,\mathrm{pm}\) to \(97\,\mathrm{pm}\). Substituting \(\alpha_0(\mathrm{C})=11.3\,a_0^{3}\) and \(I_1(\mathrm{C})=0.4138\,\mathrm{Ha}\) into London's dispersion formula~\cite{london1930} yields
+  \begin{equation}
+  \label{eq:C6-C}
+  C_6(\mathrm{C}\text{--}\mathrm{C})
+  \approx\frac{3}{4}\,I_1(\mathrm{C})\,\alpha_0(\mathrm{C})^{2}
+  \approx 39.6\,E_h a_0^{6}
+  \qquad\bigl(\text{ab initio benchmark: }46.6\,E_h a_0^{6}\bigr),
+  \end{equation}
+  less than half of boron's \(99.5\,E_h a_0^{6}\)—the very dispersion interaction that binds adjacent graphene sheets together in crystalline graphite (Section~\ref{sec:solid}).
+\end{enumerate}
+
+% ============================================================================
+\section{Chemical bonding, \texorpdfstring{\(sp^{3}/sp^{2}/sp\)}{sp3/sp2/sp} hybridization, diamond--graphite allotropy, and composite quantum statistics}
+\label{sec:bonding}
+% ============================================================================
+
+\subsection{Singlet \texorpdfstring{\(\mathrm{C}_{2}\)}{C2} (\texorpdfstring{\(X\,{}^{1}\Sigma_{g}^{+}\)}{X 1Sigma\_g+}) and DST's complete \texorpdfstring{\(109.47^{\circ}/120^{\circ}/180^{\circ}\)}{109.47/120/180 deg} hydrocarbon triad}
+\label{sec:molecules}
+
+Tetravalent carbon unites DST's diatomic \(s\text{--}p\) mixing mechanism and all three of DST's exact zero-tangent-force covalent bond angles inside one element:
+\begin{enumerate}
+  \item \textbf{The diamagnetic double-bonded singlet dimer \(\mathrm{C}_{2}\) (\(X\,{}^{1}\Sigma_{g}^{+}\)):} Adding two electrons to triplet \(\mathrm{B}_{2}\) (\(\pi_u(2p_x)\uparrow\pi_u(2p_y)\uparrow\)) saturates both degenerate bonding \(\pi_u(2p)\) orbitals into the closed singlet \(\sigma_g(2s)^{2}\sigma_u^{*}(2s)^{2}\pi_u(2p_x)^{2}\pi_u(2p_y)^{2}\) (two pure \(\pi\) bonds with formal bond order \(2\)), more than doubling the dissociation energy from \(\mathrm{B}_{2}\)'s \(2.90\,\mathrm{eV}\) to \(D_0(\mathrm{C}_{2})=6.21\,\mathrm{eV}\) (\(\omega_e=1854.7\,\mathrm{cm}^{-1}\)) while contracting the equilibrium bond length to \(R_e=1.2425\,\text{\AA}=2.3480\,a_0\)~\cite{huber1979}. At \(R_e=1.2425\,\text{\AA}\), the two-center \(1s\) core overlap (\(x_{\mathrm{core}}=\tfrac{91}{16}R_e=13.354\)) stays exponentially tiny while the valence overlaps are large:
+  \begin{equation}
+  \label{eq:C2-overlap}
+  S_{1s}(a R_e)\approx 1.17\times 10^{-4}\ll 1,
+  \qquad
+  S_{2s}(b_s R_e)\approx 0.495,
+  \qquad
+  S_{2p\pi}(b_p R_e)\approx 0.337.
+  \end{equation}
+  From \(R_e=1.2425\,\text{\AA}\) and the nuclear reduced mass \(m_{^{12}\mathrm{C}}/2\), the rigid-rotor constant of \(^{12}\mathrm{C}_{2}\) derives directly as
+  \begin{equation}
+  \label{eq:C2-rot}
+  B_e(^{12}\mathrm{C}_{2})=\frac{\hbar}{4\pi c\,(m_{^{12}\mathrm{C}}/2)\,R_e^{2}}=1.8199\,\mathrm{cm}^{-1},
+  \end{equation}
+  matching the observed spectroscopic constant \(B_e=1.8198\,\mathrm{cm}^{-1}\)~\cite{huber1979} to \(0.006\%\). At the mean valence distance \(x_{\mathrm{avg}}=1.59\,R_e=3.733\), the exact two-center overlaps evaluate to \(S_{2s}=0.503\), \(S_{sp}=0.468\), \(S_{2p\pi}=0.330\), and \(S_{p\sigma}=0.296\). Solving the \(2\times 2\) \(\sigma_g\) secular block with Wolfsberg--Helmholz hopping (\(K_{\mathrm{WH}}=\tfrac74\)) and carbon's valence orbital energies (\(\varepsilon_s=-0.713\,\mathrm{Ha},\;\varepsilon_p=-0.414\,\mathrm{Ha}\)) pushes \(\sigma_g(2p)\) above \(\pi_u(2p)\) by \(E(\sigma_g(2p))-E(\pi_u(2p))=+6.85\,\mathrm{eV}>0\)—proving from first principles why \(\mathrm{C}_{2}\) adopts the unusual \(\pi_u^{4}\) diamagnetic singlet \(X\,{}^{1}\Sigma_{g}^{+}\) ground state (leaving the excited triplet \(a\,{}^{3}\Pi_u\), formed by promoting one \(\pi_u\) electron into \(\sigma_g(2p)\), only \(0.089\,\mathrm{eV}\) higher and powering the iconic green Swan bands \(d\,{}^{3}\Pi_g\to a\,{}^{3}\Pi_u\) of flames and comets~\cite{huber1979}).
+  \item \textbf{Exact \(109.47^{\circ}\) tetrahedral \(sp^{3}\) bonding in methane (\(\mathrm{CH}_{4}\)):} Promoting one \(2s\) electron into the third vacant \(2p\) orbital (\(2s2p^{3}\;{}^{5}S^{\circ}_{2}\) at \(4.183\,\mathrm{eV}\), Section~\ref{sec:CI-spec}) exposes four unpaired dual-spinor rays in four equivalent \(sp^{3}\) hybrids. Pairing those four rays into four equivalent covalent electron-pair bonds around the \(\mathrm{C}^{4+}\) core with zero lone pairs invokes DST's exact four-pair zero-tangent-force equilibrium theorem inside the monotone outer electromagnetic envelope \(r>r_1^{*}\approx 3.910\,\ell_Q\)~\cite{dst-shell}:
+  \begin{equation}
+  \label{eq:CH4-angle}
+  \theta(\mathrm{H}\text{--}\mathrm{C}\text{--}\mathrm{H})=\arccos\!\left(-\frac{1}{3}\right)\approx 109.4712^{\circ}
+  \qquad\bigl(T_d\text{ symmetry}\bigr),
+  \end{equation}
+  completing DST's exact Period-2 bond-angle progression \(180^{\circ}\;(\mathrm{BeH}_{2})\to 120^{\circ}\;(\mathrm{BH}_{3})\to 109.47^{\circ}\;(\mathrm{CH}_{4})\)~\cite{dst-shell,dst-beryllium,dst-boron}. From the equilibrium \(\mathrm{C}\text{--}\mathrm{H}\) bond length \(R_e=1.0870\,\text{\AA}\), the spherical-top moment of inertia \(I=\frac83 m_{\mathrm{H}}R_e^{2}\) directly yields \(B_e(^{12}\mathrm{CH}_{4})=\hbar/(4\pi c I)=5.309\,\mathrm{cm}^{-1}\) (matching observed \(B_e=5.293\,\mathrm{cm}^{-1}\), \(B_0=5.241\,\mathrm{cm}^{-1}\)).
+  \item \textbf{Trigonal \(120^{\circ}\) \(sp^{2}\) ethylene (\(\mathrm{C}_{2}\mathrm{H}_{4}\)) and linear \(180^{\circ}\) \(sp\) acetylene (\(\mathrm{C}_{2}\mathrm{H}_{2}\)):} Uniquely in the periodic table, carbon also re-expresses the \(120^{\circ}\) and \(180^{\circ}\) DST equilibria inside its own homonuclear multiple bonds. Hybridizing three valence orbitals per carbon into planar \(120^{\circ}\) \(sp^{2}\) \(\sigma\)-bonds while pairing the perpendicular \(2p_z\) orbitals into a side-on \(\pi\)-bond forms planar \(D_{2h}\) ethylene (\(\mathrm{C}_{2}\mathrm{H}_{4}\)), shortening the \(\mathrm{C}\text{--}\mathrm{C}\) distance from ethane's single bond (\(1.535\,\text{\AA}\)) to \(1.339\,\text{\AA}\) and locking coplanarity against torsion by the \(\pi\)-overlap barrier (\(\approx 2.8\,\mathrm{eV}\)); from \(R_{\mathrm{CC}}=1.339\,\text{\AA}\), \(R_{\mathrm{CH}}=1.086\,\text{\AA}\), and \(\angle\mathrm{HCH}=117.6^{\circ}\) (slightly narrowed from ideal \(120^{\circ}\) by the higher electron density of the \(\mathrm{C}=\mathrm{C}\) double bond), the three principal rigid-rotor constants derive as \(A_e=4.846\,\mathrm{cm}^{-1}\) (obs.\ \(A_0=4.865\)), \(B_e=0.999\,\mathrm{cm}^{-1}\) (obs.\ \(B_0=1.001\)), and \(C_e=0.828\,\mathrm{cm}^{-1}\) (obs.\ \(C_0=0.828\,\mathrm{cm}^{-1}\)—matching to \(0.02\%\text{--}0.4\%\)). Hybridizing two collinear \(180^{\circ}\) \(sp\) \(\sigma\)-bonds plus two orthogonal \(\pi_x,\pi_y\) bonds forms linear \(D_{\infty h}\) acetylene (\(\mathrm{C}_{2}\mathrm{H}_{2}\), \(R_{\mathrm{CC}}=1.2033\,\text{\AA}\), \(R_{\mathrm{CH}}=1.0605\,\text{\AA}\)), yielding \(B_e(^{12}\mathrm{C}_{2}\mathrm{H}_{2})=1.1825\,\mathrm{cm}^{-1}\) (matching obs.\ \(B_e=1.182\,\mathrm{cm}^{-1}\), \(B_0=1.1766\,\mathrm{cm}^{-1}\) to \(0.04\%\)).
+\end{enumerate}
+
+\subsection{Zero-parameter failure of the tetravalent free-electron metal, diamond--graphite allotropy, graphene Dirac cones, and thermal hierarchy}
+\label{sec:solid}
+
+Applying DST's zero-parameter Ashcroft/Wigner--Seitz empty-core metallic model~\cite{dst-lithium,dst-beryllium,dst-boron,ashcroft1966,wigner1938} to tetravalent carbon (\(z=4\)) with the empty-core radius fixed without free parameters to the six-term Hylleraas \(\mathrm{C}^{4+}\) core rms diameter derived in Section~\ref{sec:CV},
+\begin{equation}
+\label{eq:metal-rc}
+r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}=0.6188\,a_0,
+\qquad
+z=4,
+\end{equation}
+in the isotropic metallic energy per valence electron
+\begin{equation}
+\label{eq:metal-energy}
+E_{\mathrm{metal}}(r_s)
+=\frac{3}{10}\!\left(\frac{9\pi}{4}\right)^{2/3}\frac{1}{r_s^{2}}
+-\left[\frac{3}{4\pi}\!\left(\frac{9\pi}{4}\right)^{1/3}+\frac{\alpha_M\,z^{2/3}}{2}\right]\frac{1}{r_s}
++\frac{3r_c^{2}}{2r_s^{3}}
+-\frac{0.44}{r_s+7.8}
+\end{equation}
+(\(\alpha_M=1.79175\)) yields a unique convex minimum at \(r_s^{*}=1.298\,a_0\) with \(E_{\mathrm{metal}}(r_s^{*})=-1.2220\,\mathrm{Ha}=-33.252\,\mathrm{eV}\) per valence electron (\(E_F^{*}=29.74\,\mathrm{eV}\), \(B_0^{*}=1{,}035\,\mathrm{GPa}\)). Comparing the four-electron Fermi-sea binding energy against carbon's steep tetravalent ionization cost \(I_1+I_2+I_3+I_4=148.025\,\mathrm{eV}\) proves massive metallic unbinding:
+\begin{equation}
+\label{eq:metal-fail}
+\begin{aligned}
+4\,|E_{\mathrm{metal}}(r_s^{*})|=133.008\,\mathrm{eV}
+&\;<\;
+I_1+I_2+I_3+I_4=148.025\,\mathrm{eV}, \\
+E_{\mathrm{coh}}^{*}(z=4\text{ metal})&=-15.017\,\mathrm{eV/atom}<0.
+\end{aligned}
+\end{equation}
+Exactly as in boron~\cite{dst-boron}, this unbinding holds unconditionally across \emph{every} positive conduction electron-sphere radius \(r_s>0\). Substituting the strict coefficient bounds at \(z=4\) and \(r_c=0.6188\,a_0\)—\(\frac{3}{10}(9\pi/4)^{2/3}>1.1049\), \(\frac{3}{4\pi}(9\pi/4)^{1/3}+\frac12\alpha_M 4^{2/3}<2.716\), \(\frac32 r_c^{2}>0.5740\), and \(0.44/(r_s+7.8)<0.0565\,\mathrm{Ha}\)—into the exact positive sum-of-squares polynomial identity
+\begin{equation}
+\label{eq:metal-sos}
+\begin{aligned}
+1.25\,r_s^{3}-2.716\,r_s^{2}+1.1049\,r_s+0.5740
+&=1.25\,r_s(r_s-1.25)^{2}+0.409\,(r_s-1.15)^{2} \\
+&\quad +0.092475\,r_s+0.0330975>0
+\qquad(\forall\,r_s>0),
+\end{aligned}
+\end{equation}
+proves \(E_{\mathrm{metal}}^{(z=4)}(r_s)>-1.3065\,\mathrm{Ha}\) globally for all \(r_s>0\), forcing \(4|E_{\mathrm{metal}}^{(z=4)}(r_s)|<142.20\,\mathrm{eV}<148.025\,\mathrm{eV}\) and hence \(E_{\mathrm{coh}}^{*}(r_s)<-5.82\,\mathrm{eV/atom}<0\) at every positive conduction density. Across Period~2, the zero-parameter metallic progression is now completely quantified: \(\mathrm{Li}\) (\(z=1\), \(E_{\mathrm{coh}}^{*}>0\), ideal BCC metal) \(\to\) \(\mathrm{Be}\) (\(z=2\), \(E_{\mathrm{coh}}^{*}=+1.83\,\mathrm{eV}\), \(sp\)-reinforced HCP metal) \(\to\) \(\mathrm{B}\) (\(z=3\), \(E_{\mathrm{coh}}^{*}=-1.31\,\mathrm{eV}\), icosahedral covalent semiconductor) \(\to\) \(\mathrm{C}\) (\(z=4\), \(E_{\mathrm{coh}}^{*}=-15.02\,\mathrm{eV}\), ultra-strong covalent networks).
+
+Unlike boron—which lacked a fourth valence electron and had to assemble twelve-atom \(\mathrm{B}_{12}\) icosahedra—carbon supplies exactly four valence electrons for four \(n=2\) orbitals and therefore condenses directly into two rival, stoichiometrically saturated covalent allotropes:
+\begin{enumerate}
+  \item \textbf{Diamond (\(Fd\bar{3}m\), three-dimensional \(sp^{3}\) tetrahedral network):} Every carbon atom sits at the center of DST's exact \(109.47^{\circ}\) regular tetrahedron (\(T_d\)) of four equivalent \(2c\text{--}2e\) \(\sigma\)-bonds, directly realizing \textbf{DST's tetrahedral-group isotropy theorem}~\cite{dst-shell}: invariance under the threefold cyclic rotation and twofold half-turn of \(T\) forces zero net equilibrium force, zero off-diagonal restoring stiffness, and strictly isotropic diagonal stiffness on every atomic site. With cubic lattice constant \(a_{\mathrm{dia}}=3.5670\,\text{\AA}\) (\(8\) atoms per conventional FCC cell, bond length \(d_{\mathrm{C\text{--}C}}=\frac{\sqrt{3}}{4}a_{\mathrm{dia}}=1.5446\,\text{\AA}\)), the atomic density, natural-abundance mass density, molar volume, equivalent valence sphere radius, and hard-sphere packing fraction follow directly:
+  \begin{equation}
+  \label{eq:dia-dens}
+  \begin{aligned}
+  n_{\mathrm{dia}}&=\frac{8}{a_{\mathrm{dia}}^{3}}=1.763\times 10^{29}\,\mathrm{m}^{-3},
+  &\;
+  \rho_{\mathrm{dia}}&=n_{\mathrm{dia}}m_{\mathrm{nat}}=3515.6\,\mathrm{kg\,m}^{-3}\;(\text{obs.\ }3515), \\
+  V_m^{\mathrm{dia}}&=3.416\,\mathrm{cm^{3}\,mol^{-1}},
+  &\;
+  \eta_{\mathrm{dia}}&=\frac{\pi\sqrt{3}}{16}\approx 34.01\%\;\bigl(r_s^{\mathrm{eq}}=69.70\,\mathrm{pm}=1.317\,a_0\bigr).
+  \end{aligned}
+  \end{equation}
+  Despite occupying less than half the space-filling fraction of a close-packed metal (\(74.05\%\)), saturating every tetrahedral \(sp^{3}\) bond into four filled bonding bands separated cleanly from four empty antibonding bands opens a wide indirect band gap \(E_g=5.47\,\mathrm{eV}\), makes diamond diamagnetic (\(\chi_m\approx -5.9\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)), and generates the highest bulk modulus (\(B_0=442\,\mathrm{GPa}\)), Debye temperature (\(\Theta_D=2230\,\mathrm{K}\)), and thermal conductivity of any bulk elemental crystal, with cohesive energy \(E_{\mathrm{coh}}=7.35\,\mathrm{eV/atom}\).
+  \item \textbf{Graphite (\(P6_3/mmc\), layered \(sp^{2}\) honeycomb sheets) and graphene Dirac cones:} Hybridizing three valence orbitals per carbon into planar \(120^{\circ}\) \(sp^{2}\) \(\sigma\)-bonds contracts the in-plane bond length to \(d_{\mathrm{C\text{--}C}}=1.4210\,\text{\AA}\) (\(a_{\mathrm{gr}}=\sqrt{3}\,d_{\mathrm{C\text{--}C}}=2.4612\,\text{\AA}\)) and stacks AB-registered honeycomb sheets across a wide van der Waals interlayer spacing \(c_{\mathrm{gr}}/2=3.354\,\text{\AA}\) (\(c_{\mathrm{gr}}=6.708\,\text{\AA}\), \(4\) atoms per hexagonal cell):
+  \begin{equation}
+  \label{eq:gr-dens}
+  \begin{aligned}
+  n_{\mathrm{gr}}&=\frac{4}{\frac{\sqrt{3}}{2}a_{\mathrm{gr}}^{2}c_{\mathrm{gr}}}=1.137\times 10^{29}\,\mathrm{m}^{-3}, \\
+  \rho_{\mathrm{gr}}&=2267.1\,\mathrm{kg\,m}^{-3}\;(\text{obs.\ }2266),
+  \qquad
+  V_m^{\mathrm{gr}}=5.298\,\mathrm{cm^{3}\,mol^{-1}}.
+  \end{aligned}
+  \end{equation}
+  On each two-sublattice honeycomb sheet, the remaining perpendicular \(2p_z\) orbitals form a half-filled nearest-neighbor \(\pi\)-band with exact tight-binding dispersion~\cite{wallace1947}
+  \begin{equation}
+  \label{eq:graphene-disp}
+  E_{\pm}(\mathbf{k})=\pm t\,|f(\mathbf{k})|,
+  \qquad
+  |f(\mathbf{k})|^{2}=1+4\cos\!\left(\frac{\sqrt{3}}{2}k_x a_{\mathrm{gr}}\right)\cos\!\left(\frac{1}{2}k_y a_{\mathrm{gr}}\right)+4\cos^{2}\!\left(\frac{1}{2}k_y a_{\mathrm{gr}}\right),
+  \end{equation}
+  which vanishes linearly at the Brillouin-zone corners \(\mathbf{K},\mathbf{K}'\) into massless two-dimensional Dirac cones \(E_{\pm}(\mathbf{K}+\mathbf{q})=\pm\hbar v_F|\mathbf{q}|\) with exact Fermi velocity
+  \begin{equation}
+  \label{eq:graphene-vF}
+  v_F=\frac{3\,t\,d_{\mathrm{C\text{--}C}}}{2\hbar}\approx 9.07\times 10^{5}\,\mathrm{m\,s}^{-1}\approx\frac{c}{331}
+  \qquad\bigl(t=2.80\,\mathrm{eV}\bigr).
+  \end{equation}
+  Integrating the occupied lower \(\pi\)-band over the Brillouin zone yields the exact \(\pi\)-delocalization stabilization energy \(E_\pi=-\langle|f(\mathbf{k})|\rangle_{\mathrm{BZ}}\,t=-1.5746\,t\approx -4.41\,\mathrm{eV/atom}\)—reinforcing the stronger \(1.421\,\text{\AA}\) \(sp^{2}\) \(\sigma\)-bonds plus interlayer London dispersion (\(\approx 50\,\mathrm{meV/atom}\)) so effectively that graphite edges out diamond at zero pressure by \(\Delta H=19.6\,\mathrm{meV/atom}\) (\(1.895\,\mathrm{kJ\,mol}^{-1}\), \(\Delta G_{298}=2.90\,\mathrm{kJ\,mol}^{-1}\)). Conversely, diamond's \(35.5\%\) smaller molar volume (\(\Delta V=V_m^{\mathrm{gr}}-V_m^{\mathrm{dia}}=1.882\,\mathrm{cm^{3}\,mol}^{-1}\)) immediately determines the thermodynamic graphite--diamond equilibrium pressure via \(P_{\mathrm{eq}}=\Delta G/\Delta V\approx 1.01\,\mathrm{GPa}\) at \(0\,\mathrm{K}\) and \(1.54\,\mathrm{GPa}\) at \(298\,\mathrm{K}\) (matching the experimental room-temperature phase boundary \(\approx 1.6\,\mathrm{GPa}\)). Both diamond (\(3\)- and \(4\)-fold axes) and graphite (\(6\)-fold axis) satisfy DST's crystallographic restriction \(2\cos(2\pi/n)\in\mathbb{Z}\) directly, while molecular fullerene \(\mathrm{C}_{60}\) (\(I_h\), \(12\) pentagons and \(20\) hexagons required by Euler's relation \(V-E+F=2\)) reconciles local fivefold motifs with global periodicity by packing on an FCC Bravais lattice (\(Fm\bar{3}m\)), closely paralleling \(\alpha\text{-B}_{12}\)~\cite{dst-boron}.
+\end{enumerate}
+
+Combining \(\mathrm{C}_{2}\) spectroscopy, neutral \(\mathrm{C}\) fine structure, diamond--graphite thermodynamics, phonon and sublimation scales (\(\Theta_D(\text{dia})=2230\,\mathrm{K}\), \(T_{\mathrm{subl}}\approx 3915\,\mathrm{K}\), \(E_g(\text{dia})=5.47\,\mathrm{eV}\)), electron affinity, solid cohesion, and all six ionization steps organizes carbon's energy scales into a strict sixteen-level hierarchy spanning more than six orders of magnitude:
+\begin{equation}
+\label{eq:energy-hierarchy}
+\begin{aligned}
+2B_0(^{12}\mathrm{C}_{2})\,(0.45\,\mathrm{meV})
+&<\Delta E_{\mathrm{fs}}({}^{3}P_{1}\text{--}{}^{3}P_{0})\,(2.04\,\mathrm{meV})
+<\Delta H_{\mathrm{dia\text{--}gr}}\,(19.6\,\mathrm{meV}) \\
+&<k_B\Theta_D\,(192\,\mathrm{meV})
+<\hbar\omega_e(\mathrm{C}_{2})\,(230\,\mathrm{meV})
+<k_B T_{\mathrm{subl}}\,(337\,\mathrm{meV}) \\
+&<\mathrm{EA}(\mathrm{C})\,(1.262\,\mathrm{eV})
+<E_g(\text{dia})\,(5.47\,\mathrm{eV})
+<D_0(\mathrm{C}_{2})\,(6.21\,\mathrm{eV})
+<E_{\mathrm{coh}}\,(7.35\,\mathrm{eV}) \\
+&<I_1\,(11.26\,\mathrm{eV})
+<I_2\,(24.38\,\mathrm{eV})
+<I_3\,(47.89\,\mathrm{eV})
+<I_4\,(64.49\,\mathrm{eV}) \\
+&\ll I_5\,(392.09\,\mathrm{eV})
+<I_6\,(489.99\,\mathrm{eV}).
+\end{aligned}
+\end{equation}
+
+\subsection{Composite quantum statistics: bosonic \texorpdfstring{\(^{12}\mathrm{C}\)}{12C} and \texorpdfstring{\(^{14}\mathrm{C}\)}{14C} versus fermionic \texorpdfstring{\(^{13}\mathrm{C}\)}{13C}}
+\label{sec:isotopes}
+
+Because neutral carbon carries an \emph{even} number (\(Z=6\)) of spin-\(\tfrac12\) electrons, exchanging two entire neutral carbon atoms multiplies the total wave function by \((-1)^{A+6}=(-1)^{A}\). Just as in helium and beryllium (\(Z=2,4\)) and opposite to odd-electron lithium and boron (\(Z=3,5\)), neutral carbon \emph{preserves} nuclear exchange parity:
+\begin{itemize}
+  \item \textbf{\(^{12}\mathrm{C}\) (composite boson; \(98.93\%\) natural abundance):} The even--even \(^{12}\mathrm{C}\) nucleus contains \(6\) protons and \(6\) neutrons (\(A=12\), \(I=0\), bosonic nucleus). Adding \(6\) electrons gives \(18\) constituent spin-\(\tfrac12\) fermions with composite exchange sign \((-1)^{18}=+1\), making neutral \(^{12}\mathrm{C}\) a \emph{composite boson} (whereas \(^{12}\mathrm{C}^{+}\) and \(^{12}\mathrm{C}^{-}\) carry \(17\) and \(19\) fermions and are composite fermions). In nuclear astrophysics, the \(0^{+}_{2}\) Hoyle resonance of \(^{12}\mathrm{C}\) at \(7.654\,\mathrm{MeV}\) bridges three \(^{4}\mathrm{He}\) nuclei via the triple-\(\alpha\) process, linking carbon directly to the helium nuclear channel~\cite{dst-helium}.
+  \item \textbf{\(^{13}\mathrm{C}\) (composite fermion; \(1.07\%\) natural abundance):} The \(^{13}\mathrm{C}\) nucleus contains \(6\) protons and \(7\) neutrons (\(A=13\), \(I=\tfrac12\), fermionic nucleus). Adding \(6\) electrons gives \(19\) constituent fermions with exchange sign \((-1)^{19}=-1\), making neutral \(^{13}\mathrm{C}\) a \emph{composite fermion}—and its \(I=\tfrac12, Q=0\) nuclear spin makes \(^{13}\mathrm{C}\) the universal non-quadrupolar probe of organic nuclear magnetic resonance spectroscopy.
+  \item \textbf{\(^{14}\mathrm{C}\) (composite boson; cosmogenic, \(t_{1/2}=5{,}730\,\mathrm{yr}\)):} Containing \(6\) protons, \(8\) neutrons (\(A=14, I=0\)), and \(6\) electrons (\(20\) fermions, \((-1)^{20}=+1\)), neutral \(^{14}\mathrm{C}\) is a composite boson whose long-lived \(\beta^{-}\) decay \(^{14}\mathrm{C}\to{}^{14}\mathrm{N}+e^{-}+\bar{\nu}_e\) powers radiocarbon dating.
+\end{itemize}
+
+% ============================================================================
+\section{Scale hierarchy}
+\label{sec:scales}
+% ============================================================================
+
+With \(\ell_E=\ell_Q\), carbon spans twenty-seven orders of magnitude from the electromagnetic time-reversal barrier (\(7.535\times 10^{-37}\,\mathrm{m}\)) up to the hexagonal graphite \(c\)-axis (\(6.708\times 10^{-10}\,\mathrm{m}\), Table~\ref{tab:hierarchy}). Every atomic, molecular, and solid-state distance sits cleanly inside the outer positive-time well \(r\gg r_{E,0}^{\mathrm{null}}(\ell_Q)\), while the radial progression \(a_{\mathrm{C}^{5+}}<\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}\ll r_s^{\mathrm{eq}}(\text{dia})<\sqrt{\langle r^{2}\rangle_{2s}}<\sqrt{\langle r^{2}\rangle_{2p}}<R_e(\mathrm{CH}_{4})<R_e(\mathrm{C}_{2})<d_{\mathrm{CC}}(\text{gr})<d_{\mathrm{CC}}(\text{dia})<a_{\mathrm{dia}}<c_{\mathrm{gr}}\) directly displays the ultra-compact \(16.4\,\mathrm{pm}\) \(1s^{2}\) core beneath the \(n=2\) valence shell and carbon's covalent allotropes.
+
+\begin{table}[ht]
+\centering
+\caption{Length hierarchy for carbon in DST (\(\ell_E=\ell_Q\approx 1.381\times 10^{-21}\,\mathrm{fm}\)).}
+\label{tab:hierarchy}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrL{0.54\textwidth}@{}}
+\toprule
+Symbol & Length & Role in carbon \\
+\midrule
+\(r_{E,0}^{\mathrm{null}}(\ell_Q)\) & \(7.535\times 10^{-22}\,\mathrm{fm}\) & Outermost electromagnetic time-reversal barrier \\
+\(\ell_Q=\sqrt{\alpha}\,\ell_P\) & \(1.381\times 10^{-21}\,\mathrm{fm}\) & DST charge spacetime length (\(\lambda_Q\approx 2.61\times 10^{-26}\)) \\
+\(r_{\mathrm{nuc},0}^{\mathrm{null}}\) & \(0.5\text{--}1\,\mathrm{fm}\) & First barrier of the nuclear mass channel \\
+\(d_{\mathrm{lab}}\) (Rutherford) & \(29.5\,\mathrm{fm}\) & \(7.69\,\mathrm{MeV}\) \(\alpha\)--Au turning distance (outer EM well) \\
+\(a_{\mathrm{C}^{5+}}\) & \(8.820\,\mathrm{pm}\) & Reduced-mass \(^{12}\mathrm{C}^{5+}\) ground Bohr radius \\
+\(\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}\) & \(16.37\,\mathrm{pm}\) & Correlated 6-term rms radius of closed \(1s^{2}\) core \\
+\(r_s^{\mathrm{eq}}\) (diamond) & \(69.70\,\mathrm{pm}\) & Equivalent valence-electron sphere radius (\(1.317\,a_0\)) \\
+\(\sqrt{\langle r^{2}\rangle_{2s}}\) & \(91.73\,\mathrm{pm}\) & Single-determinant rms radius of neutral \(\mathrm{C}\) \(2s\) orbital \\
+\(\sqrt{\langle r^{2}\rangle_{2p}}\) & \(97.17\,\mathrm{pm}\) & Two-exponent rms radius of neutral \(\mathrm{C}\) \(2p\) dipole orbital \\
+\(R_e(\mathrm{CH}_{4})\) & \(108.7\,\mathrm{pm}\) & Equilibrium tetrahedral \(sp^{3}\) \(\mathrm{C}\text{--}\mathrm{H}\) bond length \\
+\(R_e(\mathrm{C}_{2})\) & \(124.25\,\mathrm{pm}\) & Equilibrium singlet \(\mathrm{C}_{2}\) (\(X\,{}^{1}\Sigma_{g}^{+}\)) bond length (\(2.348\,a_0\)) \\
+\(d_{\mathrm{C\text{--}C}}\) (graphite) & \(142.1\,\mathrm{pm}\) & In-plane \(sp^{2}\) honeycomb covalent bond length \\
+\(d_{\mathrm{C\text{--}C}}\) (diamond) & \(154.5\,\mathrm{pm}\) & Three-dimensional \(sp^{3}\) tetrahedral covalent bond length \\
+\(a_{\mathrm{dia}}\) (diamond) & \(356.7\,\mathrm{pm}\) & Cubic \(Fd\bar{3}m\) diamond conventional lattice constant \\
+\(c_{\mathrm{gr}}\) (graphite) & \(670.8\,\mathrm{pm}\) & Hexagonal \(P6_3/mmc\) graphite \(c\)-axis (\(2\times 335.4\,\mathrm{pm}\) layers) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Conclusions and the ledger}
+\label{sec:conclusions}
+% ============================================================================
+
+Formulating carbon inside DST's signed electromagnetic channel at \(\ell_E=\ell_Q\), global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\), \(\mathrm{SU}(2)\) dual-spinor algebra, and Clifford--Dirac sector accounts quantitatively for the complete seven-stage \(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\) charge sequence, Hund's-rule \(2p^{2}\;{}^{3}P\) ground magnetism, the complete \(3:2:1:0\) Pauli-blocking ladder, single-determinant binding of half-filled \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\), astrophysical ionic and \(p\)-block spectra, \(^{13}\mathrm{C}\) hyperfine cancellation, negative tensor polarizability, \(sp^{3}/sp^{2}/sp\) hybridization, diamond--graphite allotropy, and composite quantum statistics within one unified framework:
+\begin{enumerate}
+  \item \textbf{Charge scale \(\ell_Q\) and kinetic exclusion of the classical octahedron:} The \(Z^{3}=216\) scaling of \(\mathrm{C}\,\mathrm{VI}\) Lamb-shift bounds excludes both \(\ell_C\) (\(>4{,}430\times\)) and \(r_{\mathrm{cl}}\) (\(>32\times\)), selecting DST's parameter-free charge length \(\ell_Q=\sqrt{G k}\,e/c^{2}\approx 1.381\times 10^{-36}\,\mathrm{m}\). Although six classical (\(\hbar\to 0\)) point charges restore a vertex-transitive regular octahedron (\(O_h\), \(C_{\mathrm{far}}^{\mathrm{oct}}=\sqrt{2}+\tfrac14\), \(R_{\mathrm{eq}}^{\mathrm{oct}}\approx 1.1340\,\ell_E\), \(V_{\mathrm{C}}^{\mathrm{cl}}\approx -5.4101\,k e^{2}/\ell_E\), \(K_{\mathrm{oct}}\approx 0.1952>0\)) in the outer positive-time well, the exact kinetic-to-groove ratio \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(6)}|=a_0/(3\ell_E)\gg 1\) excludes it as a quantum bound state of neutral carbon.
+  \item \textbf{Seven-stage charge ladder, \(3:2:1:0\) Pauli blocking, \(1:1:4\) CI compression, and bound \(\mathrm{C}^{-}\):} Stationary quantum curvature reproduces the full charge sequence from \(\mathrm{C}^{5+}\) (Dirac \(1s_{1/2}\) \(-490.017\,\mathrm{eV}\), fine structure \(14.190\,\mathrm{THz}\), Lyman-\(\alpha\) \(3.375\,\mathrm{nm}\), shift \(1.729\,\mathrm{meV}\)) through \(\mathrm{C}^{4+}\) (six-term Hylleraas \(I_5=391.968\,\mathrm{eV}\), shift \(1.453\,\mathrm{meV}\), core rms radius \(16.37\,\mathrm{pm}\), para--ortho lines \(226.8\,\mathrm{nm}\) and \(4.0258\,\mathrm{nm}\)), \(\mathrm{C}^{3+}\) (\(I_4=63.724\to 64.356\,\mathrm{eV}\), cliff \(I_5/I_4=6.13\), UV doublet \(163.2\,\mathrm{nm}\), \(\tau=4.25\,\mathrm{ns}\)), \(\mathrm{C}^{2+}\) (\(2\times 2\) CI adding \(+1.919\,\mathrm{eV}\), \(I_3^{\mathrm{CI}}=47.641\,\mathrm{eV}\)), and \(\mathrm{C}^{+}\) (\(I_2=24.013\to 24.317\,\mathrm{eV}\)) to neutral \(\mathrm{C}\) (\(I_1^{\mathrm{DZ}}=10.794\,\mathrm{eV}\), matching HF \(10.786\,\mathrm{eV}\), and surging \(35.7\%\) over boron). Across \(\mathrm{C}^{2+}:\mathrm{C}^{+}:\mathrm{C}:\mathrm{C}^{-}\), Pauli exclusion quenches \(2s^{2}\to 2p^{2}\) pair correlation in the exact ratios \(3:2:1:0\), while the \(1:1:4\) squared-coupling ratio across \({}^{3}P:{}^{1}D:{}^{1}S\) explains the CI compression of the \(2p^{2}\) multiplet ratio below \(3/2\). In \(\mathrm{C}^{-}\;2p^{3}\;{}^{4}S^{\circ}\), tripling the \(2p\text{--}2p\) exchange gain (\(-\tfrac35 F^{2}\)) binds double-zeta \(\mathrm{C}^{-}\) strictly below both 1-STO (\(+1.196\,\mathrm{eV}\)) and double-zeta (\(+0.160\,\mathrm{eV}\)) neutral \(\mathrm{C}\) at the single-determinant level, converging with dynamical correlation to \(\mathrm{EA}=1.2621\,\mathrm{eV}\) plus the bound excited \({}^{2}D^{\circ}\) doublet.
+  \item \textbf{Microscopic Breit--Pauli fine structure, \(^{13}\mathrm{C}\) hyperfine cancellation, Van Vleck crossover, and negative \(\alpha_2\):} Zero-fitted-\(Z_{\mathrm{eff}}\) Breit--Pauli/Blume--Watson/Marvin integrals derive \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}\;{}^{3}P)=46.02\,\mathrm{cm}^{-1}\) (NIST: \(43.41\,\mathrm{cm}^{-1}\)), \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{+}\;{}^{2}P^{\circ})=64.51\,\mathrm{cm}^{-1}\) (\(101.7\%\) of the \([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) line), and \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{3+}\;{}^{2}P^{\circ})=99.98\,\mathrm{cm}^{-1}\), while destructive \(2s^{2}\text{--}2p^{2}\) CI interference in \(\mathrm{C}\,\mathrm{III}\) cuts the squared \(97.70\,\mathrm{nm}\) dipole amplitude by \(35.6\%\) (\(f:1.277\to 0.727\text{--}0.822\), \(\tau=0.590\,\mathrm{ns}\)). In \(^{13}\mathrm{C}\), double-zeta \(\langle r^{-3}\rangle_{2p}=1.724\,a_0^{-3}\) gives \(A({}^{3}P_{2})=+138.65\,\mathrm{MHz}\) (obs.\ \(+149.06\,\mathrm{MHz}\)) alongside exact single-configuration cancellation \(A({}^{3}P_{1})=0\) (obs.\ \(+2.838\,\mathrm{MHz}\)), \(5:1\) splitting in \(^{13}\mathrm{C}^{+}\), and core-polarized Fermi-contact splitting in \(^{13}\mathrm{C}^{3+}\) (\(6.19\text{--}6.33\,\mathrm{GHz}\)). Neutral \(\mathrm{C}\) obeys the exact Van Vleck crossover \(\mu_{\mathrm{eff}}(T)\) from \(0\) to \(\sqrt{10}\,\mu_B\) (\(\chi_{\mathrm{VV}}(0)=2.12\times 10^{-2}\,\mathrm{cm^{3}\,mol^{-1}}\)), and Pauli-projected variational Stark distortion derives \(\alpha_0(\mathrm{C})=10.20\,a_0^{3}\) (benchmark \(11.3\,a_0^{3}\), \(C_6\approx 39.6\,E_h a_0^{6}\)) with strictly negative tensor anisotropy \(\alpha_2({}^{3}P_{2})=-0.73\,a_0^{3}<0\) (benchmark \(-0.77\,a_0^{3}\)).
+  \item \textbf{\(\mathrm{C}_{2}\) singlet inversion, \(sp^{3}/sp^{2}/sp\) hydrocarbons, all-density metal unbinding, diamond--graphite allotropy, and parity preservation:} Strong \(2s\text{--}2p_\sigma\) mixing (\(S_{sp}=0.468\)) keeps \(\pi_u(2p)<\sigma_g(2p)\) by \(+6.85\,\mathrm{eV}\) to force singlet \(\mathrm{C}_{2}\) (\(X\,{}^{1}\Sigma_{g}^{+}\), \(B_e=1.8199\,\mathrm{cm}^{-1}\)), while \(2s2p^{3}\;{}^{5}S^{\circ}\) promotion unlocks DST's complete \(109.47^{\circ}\;(\mathrm{CH}_{4})\), \(120^{\circ}\;(\mathrm{C}_{2}\mathrm{H}_{4})\), and \(180^{\circ}\;(\mathrm{C}_{2}\mathrm{H}_{2})\) hydrocarbon triad with sub-percent rigid-rotor accuracy. Zero-parameter \(z=4\) empty-core metal evaluation at \(r_c=0.6188\,a_0\) proves \(E_{\mathrm{coh}}^{*}(r_s)<-5.82\,\mathrm{eV/atom}\) globally via~\eqref{eq:metal-sos} (\(-15.02\,\mathrm{eV/atom}\) at \(r_s^{*}=1.298\,a_0\)), forcing elemental carbon into tetrahedral \(Fd\bar{3}m\) diamond (\(\rho=3515.6\,\mathrm{kg\,m}^{-3}\), \(\eta=34.01\%\), \(B_0=442\,\mathrm{GPa}\), \(E_g=5.47\,\mathrm{eV}\)) and layered \(P6_3/mmc\) graphite (\(\rho=2267.1\,\mathrm{kg\,m}^{-3}\), honeycomb \(E_\pi=-1.5746\,t\), graphene Dirac velocity \(v_F=9.07\times 10^{5}\,\mathrm{m\,s}^{-1}\)), whose \(35.5\%\) molar-volume contrast fixes the equilibrium phase boundary at \(1.0\text{--}1.5\,\mathrm{GPa}\). Even electron parity (\(Z=6\)) preserves nuclear exchange parity, making \(^{12}\mathrm{C}\) and \(^{14}\mathrm{C}\) composite bosons and \(^{13}\mathrm{C}\) a composite fermion.
+\end{enumerate}
+
+Table~\ref{tab:ledger} records the carbon ledger of derived consequences, observational inputs, and framework boundaries.
+
+\begin{table}[ht]
+\centering
+\caption{Ledger of derived consequences, observational inputs, and framework boundaries for carbon in double spacetime theory.}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.23\textwidth}L{0.71\textwidth}@{}}
+\toprule
+Class & Content \\
+\midrule
+Derived consequences &
+\textbf{Channel \& exclusion:} smooth bounded \(V_E\) and negative-time reversal at \(\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\); \(Z^{3}=216\) exclusion of \(\ell_C\) (\(>4{,}430\times\)) and \(r_{\mathrm{cl}}\) (\(>32\times\)); unique radially stable classical regular octahedron (\(O_h\), \(C_{\mathrm{far}}^{\mathrm{oct}}=\sqrt{2}+\tfrac14\), \(R_{\mathrm{eq}}^{\mathrm{oct}}\approx 1.1340\,\ell_E\), \(V_{\mathrm{C}}^{\mathrm{cl}}\approx -5.4101\,k e^{2}/\ell_E\), \(K_{\mathrm{oct}}\approx 0.1952\)) and kinetic exclusion \(a_0/(3\ell_E)\gg 1\).
+\textbf{Charge sequence \& spectra:} \(\mathrm{C}\,\mathrm{VI}\) ground radius (\(8.820\,\mathrm{pm}\)), Dirac \(1s_{1/2}\) (\(-490.017\,\mathrm{eV}\)), \(2s_{1/2}=2p_{1/2}\) degeneracy, \(2p\) fine structure (\(14.190\,\mathrm{THz}\)), Lyman-\(\alpha\) (\(3.375\,\mathrm{nm}\)), and \(^{13}\mathrm{C}\text{--}^{12}\mathrm{C}\) shift (\(1.729\,\mathrm{meV}\)); \(\mathrm{C}\,\mathrm{V}\) 6-term Hylleraas core (\(I_5=391.968\,\mathrm{eV}\), shift \(1.453\,\mathrm{meV}\), \(r_{\mathrm{rms}}=16.37\,\mathrm{pm}\)) and para--ortho spectrum (\(226.8\,\mathrm{nm}\), \(4.0258\,\mathrm{nm}\), \(2^{1}S\text{--}2^{3}P\) near-degeneracy, \(2^{3}S_{1}/2^{1}S_{0}\) metastability); 7-body recoil and 15-pair mass polarization; \(\mathrm{C}\,\mathrm{IV}\) alkali-like spectrum (\(I_4=63.724\text{--}64.356\,\mathrm{eV}\), cliff \(I_5/I_4=6.13\), \(163.2\,\mathrm{nm}\) UV doublet, \(\tau=4.25\,\mathrm{ns}\)); \(\mathrm{C}\,\mathrm{III}\) \(2\times 2\) \(\{2s^{2},2p^{2}\}\) CI (\(I_3^{\mathrm{CI}}=47.641\,\mathrm{eV}\)), nebular \(2^{3}P_{1}\) line (\(187.8\,\mathrm{nm}\)), and destructive \(97.70\,\mathrm{nm}\) dipole interference (\(f:1.277\to 0.727\text{--}0.822\), \(\tau=0.590\,\mathrm{ns}\)); \(\mathrm{C}\,\mathrm{II}\) \(I_2=24.013\text{--}24.317\,\mathrm{eV}\) and \(2s2p^{2}\;^{2}D\) VUV line (\(132.3\,\mathrm{nm}\)); neutral \(\mathrm{C}\) \(2p^{2}\;{}^{3}P\) Hund ground state (\(I_1^{\mathrm{DZ}}=10.794\,\mathrm{eV}\), \(35.7\%\) surge over B), exact \(3:2:1:0\) Pauli blocking across \(\mathrm{C}^{2+}:\mathrm{C}^{+}:\mathrm{C}:\mathrm{C}^{-}\), \(1:1:4\) CI multiplet compression, and metastable \(2s2p^{3}\;^{5}S^{\circ}\) promotion quintet; \(\mathrm{C}^{-}\) \(2p^{3}\;{}^{4}S^{\circ}\) exact \(2:3\) multiplet and single-determinant double-zeta binding (\(-37.66612\,\mathrm{Ha}\), bound by \(+1.196\text{ / }+0.160\,\mathrm{eV}\) below 1-STO / 2-STO neutral \(\mathrm{C}\)).
+\textbf{Electromagnetic, fine \& hyperfine:} Dirac Land\'e factors \(g({}^{3}P_{1})=g({}^{3}P_{2})=\tfrac32\); exact Van Vleck magnetic crossover \(\mu_{\mathrm{eff}}(T)\) (\(0\to\sqrt{10}\,\mu_B\), \(\chi_{\mathrm{VV}}(0)=2.12\times 10^{-2}\,\mathrm{cm^{3}\,mol^{-1}}\)); zero-fitted-\(Z_{\mathrm{eff}}\) Breit--Pauli/Blume--Watson/Marvin fine structure (\(\mathrm{C}\,\mathrm{I}\): \(46.02\,\mathrm{cm}^{-1}\), \(\mathrm{C}\,\mathrm{II}\): \(64.51\,\mathrm{cm}^{-1}\), \(\mathrm{C}\,\mathrm{IV}\): \(99.98\,\mathrm{cm}^{-1}\), \(\mathrm{C}^{-}\): \(0\)); \(^{12}\mathrm{C}\) zero HFS vs.\ \(^{13}\mathrm{C}\) \(A({}^{3}P_{2})=+138.65\,\mathrm{MHz}\) with exact single-configuration cancellation \(A({}^{3}P_{1})=0\), \(5:1\) \(^{13}\mathrm{C}^{+}\) doublet (\(804.5/160.9\,\mathrm{MHz}\)), and \(^{13}\mathrm{C}^{3+}\) core-polarized Fermi contact (\(6.19\text{--}6.33\,\mathrm{GHz}\)); five-stage magnetic sequence (\(\chi_m(\mathrm{C}^{2+})=-3.85\times 10^{-6}\), \(\chi_m(\mathrm{C}^{4+})=-1.52\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)); five-tier polarizability including Pauli-projected variational Stark \(\alpha_0(\mathrm{C})=10.20\,a_0^{3}\) and negative \(\alpha_2({}^{3}P_{2})=-0.73\,a_0^{3}<0\), plus \(C_6\approx 39.6\,E_h a_0^{6}\).
+\textbf{Bonding, allotropy \& statistics:} singlet \(\mathrm{C}_{2}\) (\(S_{1s}=1.17\times 10^{-4}\), \(S_{sp}=0.468\), \(s\text{--}p\) inversion \(+6.85\,\mathrm{eV}\) forcing \(X\,{}^{1}\Sigma_{g}^{+}\), \(B_e=1.8199\,\mathrm{cm}^{-1}\)); complete \(109.47^{\circ}\;(\mathrm{CH}_{4},\,B_e=5.309\,\mathrm{cm}^{-1})\), \(120^{\circ}\;(\mathrm{C}_{2}\mathrm{H}_{4},\,A_e=4.846,B_e=0.999,C_e=0.828\,\mathrm{cm}^{-1})\), and \(180^{\circ}\;(\mathrm{C}_{2}\mathrm{H}_{2},\,B_e=1.1825\,\mathrm{cm}^{-1})\) hydrocarbon triad; global all-density zero-parameter \(z=4\) metal unbinding (\(E_{\mathrm{coh}}^{*}(r_s)<-5.82\,\mathrm{eV}\) for all \(r_s>0\) via~\eqref{eq:metal-sos}, minimum \(-15.02\,\mathrm{eV}\) at \(r_s^{*}=1.298\,a_0\)); tetrahedral \(Fd\bar{3}m\) diamond (\(\rho=3515.6\,\mathrm{kg\,m}^{-3}\), \(\eta=34.01\%\), DST tetrahedral isotropy) vs.\ layered \(P6_3/mmc\) graphite (\(\rho=2267.1\,\mathrm{kg\,m}^{-3}\), honeycomb \(E_\pi=-1.5746\,t\), graphene Dirac cones \(v_F=9.07\times 10^{5}\,\mathrm{m\,s}^{-1}\), \(P_{\mathrm{eq}}=1.0\text{--}1.5\,\mathrm{GPa}\)); 16-level energy hierarchy; composite bosons \(^{12}\mathrm{C},^{14}\mathrm{C}\) vs.\ composite fermion \(^{13}\mathrm{C}\). \\
+Observational inputs &
+Fine-structure constant \(\alpha\); constants \(\hbar,c,G,e,k_B,N_A,\mu_0\); masses \(m_e,m_{^{12}\mathrm{C}},m_{^{13}\mathrm{C}}\); nuclear spins \(I(^{12}\mathrm{C})=0\), \(I(^{13}\mathrm{C})=\tfrac12\), magnetic moment \(\mu_{^{13}\mathrm{C}}=+0.7024118\,\mu_N\), and nuclear barrier \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\); spectroscopic, molecular, and solid-state benchmarks (NIST \(\mathrm{C}\,\mathrm{I}\text{--}\mathrm{VI}\), \(\mathrm{C}^{-}\) photodetachment \(\mathrm{EA}\) and \({}^{2}D^{\circ}\) state, \(^{13}\mathrm{C}\) ABMR hyperfine constants, \(\mathrm{C}_{2}\), \(\mathrm{CH}_{4}\), \(\mathrm{C}_{2}\mathrm{H}_{4}\), and \(\mathrm{C}_{2}\mathrm{H}_{2}\) geometries, diamond and graphite lattice constants, cohesive energies, bulk modulus, band gap, Debye temperature, and phase-boundary thermodynamics). \\
+Framework boundaries &
+Radiative QED Lamb shifts and \(g-2\) anomaly; two-electron spin--spin fine-structure deviation from the \(2:1\) Land\'e rule in \(\mathrm{C}\,\mathrm{I}\;{}^{3}P\); full seven-electron dynamical correlation required to converge from double-zeta \(\mathrm{C}^{-}\) to exact \(\mathrm{EA}=1.262118\,\mathrm{eV}\), the \(33\,\mathrm{meV}\) bound \(\mathrm{C}^{-}\;{}^{2}D^{\circ}\) doublet, and the \(+2.838\,\mathrm{MHz}\) \(^{13}\mathrm{C}\;{}^{3}P_{1}\) core-polarization residual; multi-reference \(X\,{}^{1}\Sigma_{g}^{+}\text{--}a\,{}^{3}\Pi_u\) curve crossing of \(\mathrm{C}_{2}\); full three-dimensional Bloch band structure, interlayer Slonczewski--Weiss--McClure dispersion of Bernal graphite, and phonon anharmonicity of diamond; nuclear cluster dynamics of the \(^{12}\mathrm{C}\) Hoyle state and weak \(\beta^{-}\) decay of \(^{14}\mathrm{C}\). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{26}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-hydrogen}
+The Hydrogen Atom and Molecule in the Signed-Time Electron Shell: Stationary Quantum Curvature, Spectroscopic Scale, and the Singlet Covalent Bond (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-001hydrogen.pdf}.
+
+\bibitem{dst-helium}
+The Helium Atom in the Signed-Time Electron Shell: Correlated Ground State, Parahelium--Orthohelium Spectrum, Electromagnetic Responses, and Cryogenic Quantum Statistics (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-002helium.pdf}.
+
+\bibitem{dst-lithium}
+The Lithium Atom in the Signed-Time Electron Shell: Dual-Spinor Shell Closure, Core--Valence Structure, Alkali and Ionic Spectra, Anion Binding, Electromagnetic Responses, and Metallic Cohesion (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-003lithium.pdf}.
+
+\bibitem{dst-beryllium}
+The Beryllium Atom in the Signed-Time Electron Shell: Dual-Spinor \(2s^{2}\) Subshell Closure, Near-Degeneracy Correlation, Ionic and Alkaline-Earth Spectra, Electromagnetic Responses, and HCP Metallic Cohesion (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-004beryllium.pdf}.
+
+\bibitem{dst-boron}
+The Boron Atom in the Signed-Time Electron Shell: Opening of the \(\ell=1\) Dipole Subshell, Ionization Inversion, Pauli-Blocked Correlation, Bound Anion \(\mathrm{B}^{-}\), Ionic and \(p\)-Block Spectra, Trigonal Bonding, and Icosahedral \(\alpha\text{-B}_{12}\) Cohesion (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-005boron.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{ame2020}
+M.~Wang, W.~J.~Huang, F.~G.~Kondev, G.~Audi, and S.~Naimi,
+``The AME 2020 atomic mass evaluation (II). Tables, graphs and references,''
+\textit{Chin.\ Phys.\ C} \textbf{45}, 030003 (2021).
+\url{https://doi.org/10.1088/1674-1137/abddaf}.
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A Suggested Interpretation of the Quantum Theory in Terms of ``Hidden'' Variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\bibitem{pekeris1958}
+C.~L.~Pekeris,
+``Ground state of two-electron atoms,''
+\textit{Phys.\ Rev.} \textbf{112}, 1649--1658 (1958).
+\url{https://doi.org/10.1103/PhysRev.112.1649}.
+
+\bibitem{johnson1985}
+W.~R.~Johnson and G.~Soff,
+``The Lamb shift in hydrogen-like atoms, \(1\le Z\le 110\),''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{33}, 405--446 (1985).
+\url{https://doi.org/10.1016/0092-640X(85)90010-5}.
+
+\bibitem{yan1998}
+Z.-C.~Yan, M.~Tambasco, and G.~W.~F.~Drake,
+``Energies and oscillator strengths for lithiumlike ions,''
+\textit{Phys.\ Rev.\ A} \textbf{57}, 1652--1661 (1998).
+\url{https://doi.org/10.1103/PhysRevA.57.1652}.
+
+\bibitem{chakravorty1993}
+S.~J.~Chakravorty, S.~R.~Gwaltney, E.~R.~Davidson, F.~A.~Parpia, and C.~Froese~Fischer,
+``Ground-state correlation energies for atomic ions with \(3\) to \(18\) electrons,''
+\textit{Phys.\ Rev.\ A} \textbf{47}, 3649--3670 (1993).
+\url{https://doi.org/10.1103/PhysRevA.47.3649}.
+
+\bibitem{nist-c}
+J.~E.~Sansonetti and W.~C.~Martin,
+``Handbook of Basic Atomic Spectroscopic Data,''
+\textit{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{34}, 1559--2259 (2005),
+carbon tables (\(\mathrm{C}\,\mathrm{I}\) through \(\mathrm{C}\,\mathrm{VI}\)) and NIST Atomic Spectra Database.
+\url{https://physics.nist.gov/PhysRefData/Handbook/Tables/carbontable1.htm}.
+
+\bibitem{scheer1998c}
+M.~Scheer, R.~C.~Bilodeau, C.~A.~Brodie, and H.~K.~Haugen,
+``Systematic study of the stable states of \(\mathrm{C}^{-}\), \(\mathrm{Si}^{-}\), \(\mathrm{Ge}^{-}\), and \(\mathrm{Sn}^{-}\) via infrared laser spectroscopy,''
+\textit{Phys.\ Rev.\ A} \textbf{58}, 2844--2856 (1998).
+\url{https://doi.org/10.1103/PhysRevA.58.2844}.
+
+\bibitem{bresteau2016}
+D.~Bresteau, C.~Drag, and C.~Blondel,
+``Isotope shift of the electron affinity of carbon measured by photodetachment microscopy,''
+\textit{Phys.\ Rev.\ A} \textbf{93}, 013414 (2016).
+\url{https://doi.org/10.1103/PhysRevA.93.013414}.
+
+\bibitem{wolber1970}
+G.~Wolber, H.~Figger, R.~A.~Haberstroh, and S.~Penselin,
+``Atomic Beam Magnetic Resonance Investigations in the \(2p^{2}\;{}^{3}P\) Ground Multiplet of the Stable Carbon Isotope \(^{13}\mathrm{C}\),''
+\textit{Phys.\ Rev.\ A} \textbf{2}, 1618--1622 (1970).
+\url{https://doi.org/10.1103/PhysRevA.2.1618}.
+
+\bibitem{blume1962}
+M.~Blume and R.~E.~Watson,
+``Theory of Spin-Orbit Coupling in Atoms. I. Derivation of the Spin-Orbit Coupling Constant,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{270}, 127--143 (1962).
+\url{https://doi.org/10.1098/rspa.1962.0207}.
+
+\bibitem{blume1963}
+M.~Blume and R.~E.~Watson,
+``Theory of Spin-Orbit Coupling in Atoms. II. Comparison of Theory with Experiment,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{271}, 565--578 (1963).
+\url{https://doi.org/10.1098/rspa.1963.0036}.
+
+\bibitem{miller1977}
+T.~M.~Miller and B.~Bederson,
+``Atomic and Molecular Polarizabilities---A Review of Recent Advances,''
+\textit{Adv.\ At.\ Mol.\ Phys.} \textbf{13}, 1--55 (1977).
+\url{https://doi.org/10.1016/S0065-2199(08)60054-8}.
+
+\bibitem{london1930}
+F.~London,
+``Zur Theorie und Systematik der Molekularkr\"afte,''
+\textit{Z.\ Phys.} \textbf{63}, 245--279 (1930).
+\url{https://doi.org/10.1007/BF01421741}.
+
+\bibitem{huber1979}
+K.~P.~Huber and G.~Herzberg,
+\textit{Molecular Spectra and Molecular Structure IV: Constants of Diatomic Molecules}
+(Van Nostrand Reinhold, New York, 1979).
+
+\bibitem{ashcroft1966}
+N.~W.~Ashcroft,
+``Electron-ion pseudopotentials in metals,''
+\textit{Phys.\ Lett.} \textbf{23}, 48--50 (1966).
+\url{https://doi.org/10.1016/0031-9163(66)90251-4}.
+
+\bibitem{wigner1938}
+E.~P.~Wigner,
+``Effects of the Electron Interaction on the Energy Levels of Electrons in Metals,''
+\textit{Trans.\ Faraday Soc.} \textbf{34}, 678--685 (1938).
+\url{https://doi.org/10.1039/TF9383400678}.
+
+\bibitem{wallace1947}
+P.~R.~Wallace,
+``The Band Theory of Graphite,''
+\textit{Phys.\ Rev.} \textbf{71}, 622--634 (1947).
+\url{https://doi.org/10.1103/PhysRev.71.622}.
+
+\end{thebibliography}
+
+\end{document}
