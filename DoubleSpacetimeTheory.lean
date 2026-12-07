@@ -52,6 +52,7 @@ import DoubleSpacetimeTheory.ElectronShell.Boron
 import DoubleSpacetimeTheory.ElectronShell.BoronSpectrum
 import DoubleSpacetimeTheory.ElectronShell.BoronNeutral
 import DoubleSpacetimeTheory.ElectronShell.BoronResponse
+import DoubleSpacetimeTheory.ElectronShell.BoronExtended
 import DoubleSpacetimeTheory.ElectronShell.HydrogenMolecule
 import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
 import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
