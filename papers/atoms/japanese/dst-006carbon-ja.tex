@@ -1,0 +1,1046 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{符号付き時間の電子殻における炭素原子：\\
+フント則 \(2p^{2}\;{}^{3}P\) 基底多様体、半充填 \(2p^{3}\;{}^{4}S^{\circ}\) 陰イオン \(\mathrm{C}^{-}\)、七段階電荷系列、イオンおよび \(p\) ブロックスペクトル、\(sp^{3}/sp^{2}/sp\) 混成、およびダイヤモンド--グラファイト同素体}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本稿は、中性炭素（\(^{12}\mathrm{C}\) および \(^{13}\mathrm{C}\)、核電荷 \(Z=6\)）、その完全な陽イオン系列（\(\mathrm{C}^{+}\)、\(\mathrm{C}^{2+}\)、\(\mathrm{C}^{3+}\)、\(\mathrm{C}^{4+}\)、および \(\mathrm{C}^{5+}\)）、ならびに半充填四重項陰イオン（\(\mathrm{C}^{-}\)）を、二重時空理論（DST）の電磁チャンネル、\(\mathrm{SU}(2)\) 双対スピノル量子セクター、およびクリフォード--ディラック・セクターから第一原理的に定式化する。滑らかで有界な符号付き対ポテンシャル \(V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\cos^{4}\beta_E(r)\bigr)\) と符号反転する動径力 \(F_E(r)=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) は、双曲構成則 \(\sinh^{2}(\beta_E/\sqrt{2})=\ell_E/r\) と符号付き時間因子 \(\Omega_E=\cos\beta_E\) から直接従い、この定式化はボーアの惑星軌道（\(pr=n\hbar\)）も単極子状態の遠心力障壁も仮定しない。
+
+一電子イオン上の先頭の短距離符号付きエネルギーずれは \(Z^{3}\) に比例するため、水素様炭素イオン \(\mathrm{C}^{5+}\)（\(Z^{3}=216\)）は原子水素に比べて電磁特性長 \(\ell_E\) のフェムトメートル級候補に対する分光学的排除を \(216\) 倍、\(\mathrm{B}^{4+}\) に比べて \(216/125=1.728\) 倍に増幅する。具体的には、\(\ell_E\) を電子の換算コンプトン波長 \(\ell_C\approx 386.16\,\mathrm{fm}\) に置くと \(\mathrm{C}^{5+}\) の \(2s\text{--}2p\) 分裂は \(\delta E_{2s}-\delta E_{2p}=14.296\,\mathrm{eV}\) となり（\(\approx 3.226\,\mathrm{meV}\) の \(\mathrm{C}^{5+}\) ラム・シフトの \(4{,}430\) 倍超）、\(\ell_E\) を古典電子半径 \(r_{\mathrm{cl}}\approx 2.818\,\mathrm{fm}\) に置いても \(2s\text{--}2p\) 分裂は \(104.33\,\mathrm{meV}\) となる（\(\mathrm{C}^{5+}\) ラム・シフトの \(32\) 倍超、かつ \(\mathrm{C}^{5+}\) の \(2p\) 微細構造全体の \(1.78\) 倍）。したがって双方のフェムトメートル級候補は排除され、DST の自由パラメータなしの電荷時空長 \(\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\)（\(\lambda_Q=\ell_Q/a_0\approx 2.609\times 10^{-26}\)）が補強される。さらに、六個の古典的（\(\hbar\to 0\)）点電荷は \(V_E\) において頂点推移的なプラトン対称を回復し、外側正時間井戸において一意で動径的に安定な正八面体（\(O_h\)、\(C_{\mathrm{far}}^{\mathrm{oct}}=\sqrt{2}+\tfrac14\approx 1.66421\)、\(R_{\mathrm{eq}}^{\mathrm{oct}}\approx 1.1340\,\ell_E\)、\(V_{\mathrm{C}}^{\mathrm{cl}}\approx -5.4101\,k e^{2}/\ell_E\)、\(K_{\mathrm{oct}}\approx 0.1952\)）で閉じるが、厳密な運動エネルギー対溝排除比 \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(6)}|=a_0/(3\ell_E)\gg 1\) は、この古典正八面体を中性炭素の量子束縛状態から排除する。
+
+代わって、DST の平坦ユークリッド図表上の全域的定常ボーム--シュレーディンガー釣り合い \(Q+V_E=E\) が、完全な七段階の \(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\) 電荷系列を支配する。\(\mathrm{C}^{5+}\) では、二体分離とクリフォード--ディラック・セクターが基底ボーア半径 \(a_{\mathrm{C}^{5+}}\approx 8.820\,\mathrm{pm}\)、ディラック \(1s_{1/2}\) 束縛エネルギー \(490.0173\,\mathrm{eV}\)（NIST：\(489.9932\,\mathrm{eV}\)、\(+24.1\,\mathrm{meV}\) の QED \(1s\) ラム・シフトに一致）、軟X線ライマン \(\alpha\) 線 \(3.375\,\mathrm{nm}\)、厳密なディラック \(2s_{1/2}=2p_{1/2}\) 縮退、\(2p_{3/2}\text{--}2p_{1/2}\) 微細構造分裂 \(14.190\,\mathrm{THz}\)（\(58.684\,\mathrm{meV}\)）、および \(^{13}\mathrm{C}^{5+}\text{--}^{12}\mathrm{C}^{5+}\) 通常質量シフト \(1.729\,\mathrm{meV}\) を導く。\(\mathrm{C}^{4+}\) では、六項ヒレロース \(1^{1}S_{0}\) 芯が \(E_{\mathrm{tot}}(^{12}\mathrm{C}^{4+})=-881.751\,\mathrm{eV}\) と \(I_5=391.968\,\mathrm{eV}\)（NIST \(392.091\,\mathrm{eV}\) の \(0.031\%\) 以内、\(^{13}\mathrm{C}^{4+}\text{--}^{12}\mathrm{C}^{4+}\) 同位体シフト \(1.453\,\mathrm{meV}\)、芯の二乗平均平方根半径 \(16.37\,\mathrm{pm}\)）を与え、その一電子励起パラ--オルソ多様体は紫外三重項 \(2^{3}P\to 2^{3}S\) を \(226.8\,\mathrm{nm}\)（NIST：\(227.5\,\mathrm{nm}\)）、軟X線共鳴 \(2^{1}P\to 1^{1}S\) を \(4.0258\,\mathrm{nm}\)（NIST：\(4.0268\,\mathrm{nm}\)）に予言し、\(Z=6\) における \(2^{1}S_{0}\) と \(2^{3}P\) の近縮退を与える。統一芯 \(1s(\tfrac{91}{16})^{2}\) 上で、リチウム様 \(\mathrm{C}^{3+}\) は \(I_4=63.724\,\mathrm{eV}\)（三パラメータの \(2s\) 軌道では \(64.356\,\mathrm{eV}\)、NIST \(64.494\,\mathrm{eV}\) の \(99.79\%\)）を与え、六倍の \(n=1\to n=2\) イオン化の崖 \(I_5/I_4=6.13\)（NIST：\(6.08\)）と天体物理の紫外二重項 \(2^{2}P\to 2^{2}S\)（\(163.2\,\mathrm{nm}\)、NIST：\(154.91\,\mathrm{nm}\)、\(\tau=4.25\,\mathrm{ns}\)）を再現する。ベリリウム様 \(\mathrm{C}^{2+}\)（\(1s^{2}2s^{2}\;^{1}S_{0}\)）は \(2\times 2\) の \(\{2s^{2},2p^{2}\}\) 配置間相互作用（\(2p^{2}\) の重み \(7.81\%\)）から \(1.919\,\mathrm{eV}\) の静的角度相関を得て、\(I_3\) を \(45.722\,\mathrm{eV}\) から \(47.641\,\mathrm{eV}\)（NIST \(47.888\,\mathrm{eV}\) の \(99.48\%\)）へ引き上げ、ホウ素様 \(\mathrm{C}^{+}\)（\(1s^{2}2s^{2}2p\;^{2}P^{\circ}\)）は単一／二重ゼータ \(2p\) 上で \(I_2=24.013\to 24.317\,\mathrm{eV}\)（NIST \(24.383\,\mathrm{eV}\) の \(99.73\%\)）を与える。第六電子を、平行な双対スピノル射線をもつ第二の直交 \(\ell=1\) 双極子モード（\(2p_x\uparrow 2p_y\uparrow\)）へ加えると、中性炭素のスピン三重項基底項 \(1s^{2}2s^{2}2p^{2}\;^{3}P_{0}\) が形成され、\(F^{2}(2p,2p)>0\) が厳密な \(3:2\) スレーター比で \(2p^{2}\) を \({}^{3}P<{}^{1}D<{}^{1}S\) へ分裂させ、第一イオン化エネルギーをホウ素の \(I_1(\mathrm{B})=8.298\,\mathrm{eV}\) から炭素の \(I_1(\mathrm{C})=11.260\,\mathrm{eV}\) へ \(35.7\%\) 急増させる（DST 二重ゼータ \(10.794\,\mathrm{eV}\)、ハートリー--フォック \(10.786\,\mathrm{eV}\) に一致）。\(\mathrm{C}^{2+}:\mathrm{C}^{+}:\mathrm{C}:\mathrm{C}^{-}\) にわたって、パウリ排他は \(2s^{2}\to 2p^{2}\) 静的対相関チャンネルを厳密な二乗結合比 \(3:2:1:0\) で消光し、\(\mathrm{C}^{-}\;^{4}S^{\circ}\) において完全なパウリ閉包に達する。一方、\(\mathrm{C}\;{}^{1}S\) 上の \(1:1:4\) 二乗結合の増強は、静的配置間相互作用が \({}^{1}S\) を \({}^{1}D\) の四倍の速さで下げ、\((E({}^{1}S)-E({}^{1}D))/(E({}^{1}D)-E({}^{3}P))\) を \(1.500\) から観測値 \(1.124\) へ圧縮する理由を説明する。\(\mathrm{C}^{-}\)（\(1s^{2}2s^{2}2p^{3}\)）では、第七電子を第三の直交双極子モード（\(2p_x\uparrow 2p_y\uparrow 2p_z\uparrow\)）へ置くと交換利得は \(-\tfrac35 F^{2}(2p,2p)\) へ倍加し（\({}^{4}S^{\circ}<{}^{2}D^{\circ}<{}^{2}P^{\circ}\) の厳密な \(2:3\) 間隔比）、二重ゼータの \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) は単一行列式の段階ですでに、単一 STO の中性 \(\mathrm{C}\) より \(+1.196\,\mathrm{eV}\)、二重ゼータの中性 \(\mathrm{C}\) より \(+0.160\,\mathrm{eV}\) だけ厳密に下へ束縛され、相関は \(\mathrm{EA}(\mathrm{C})=1.2621\,\mathrm{eV}\) と弱く束縛した励起二重項 \(\mathrm{C}^{-}\;{}^{2}D^{\circ}\) へ収束する。
+
+分光、電磁応答、化学結合、および同素体において、中性 \(\mathrm{C}\) は非磁性の \(J=0\) 基底準位（\(2p^{2}\;^{3}P_{0}\)）を \(J=1,2\) 準位の下に運び、後者は厳密なディラック--ランデ因子 \(g({}^{3}P_{1})=g({}^{3}P_{2})=\tfrac32\) を共有する。その結果、厳密なヴァン・ヴレック磁気交差 \(\mu_{\mathrm{eff}}(T)\) は \(0\)（\(T\to 0\)、一定の零温度磁化率 \(\chi_{\mathrm{VV}}(0)=2.12\times 10^{-2}\,\mathrm{cm^{3}\,mol^{-1}}\)）から \(\sqrt{10}\,\mu_B\)（\(T\to\infty\)）へ橋渡しし、準安定な四価昇位五重項 \(2s2p^{3}\;^{5}S^{\circ}_{2}\)（\(4.183\,\mathrm{eV}\)）と真空紫外共鳴 \(2p3s\;^{3}P^{\circ}\to 2p^{2}\;^{3}P\)（\(165.7\,\mathrm{nm}\)）を与える。適合した \(Z_{\mathrm{eff}}\) を一切置かずに、微視的ブライト--パウリ・スピン--軌道積分、ブルーム--ワトソン交換スピン他軌道積分、および開殻 \(2p\text{--}2p\) マービン遮蔽積分を評価すると、微細構造間隔 \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}\;{}^{3}P)=46.02\,\mathrm{cm}^{-1}\)（NIST：\(43.41\,\mathrm{cm}^{-1}\)、天体物理の \([\mathrm{C}\,\mathrm{I}]\) \(609\,\mu\mathrm{m}\) 線と \(370\,\mu\mathrm{m}\) サブミリ波線を含む）、\(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{+}\;{}^{2}P^{\circ})=64.51\,\mathrm{cm}^{-1}\)（天体物理の \([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) 冷却線 \(63.42\,\mathrm{cm}^{-1}\) の \(101.7\%\)）、\(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{2+}\;2s2p\;{}^{3}P^{\circ})=74.93\,\mathrm{cm}^{-1}\)（NIST \(79.96\,\mathrm{cm}^{-1}\) の \(93.7\%\)）、および \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{3+}\;{}^{2}P^{\circ})=99.98\,\mathrm{cm}^{-1}\)（NIST：\(107.1\,\mathrm{cm}^{-1}\)）が導かれる。スピンをもたない同位体 \(^{12}\mathrm{C}\)（\(I=0\)）の超微細構造は恒等的に零である。一方 \(^{13}\mathrm{C}\)（\(I=\tfrac12\)、\(Q=0\)）では、二重ゼータ \(2p\) 軌道（\(\langle r^{-3}\rangle_{2p}=1.724\,a_0^{-3}\)）が \(A({}^{3}P_{2})=+138.65\,\mathrm{MHz}\)（測定値 \(+149.06\,\mathrm{MHz}\)）を直接導き、あわせて単一配置の軌道--スピン双極子相殺 \(A({}^{3}P_{1})=\tfrac12 a_\ell-\tfrac12 a_{sd}=0\)（測定値がわずか \(+2.838\,\mathrm{MHz}\) である理由）を厳密に与え、\(^{13}\mathrm{C}^{+}\) の \(5:1\) 超微細分裂（\(804.5/160.9\,\mathrm{MHz}\)）と \(^{13}\mathrm{C}^{3+}\) の芯分極フェルミ接触分裂（\(6.19\text{--}6.33\,\mathrm{GHz}\)）を与える。\(\mathrm{C}\,\mathrm{III}\) では、\(2\times 2\) の \(\{2s2p,2p3d\}\;({}^{1}P^{\circ})\) 配置間相互作用が真空紫外共鳴 \(2^{1}P_{1}\to 2^{1}S_{0}\) を \(13.17\,\mathrm{eV}\)（\(94.11\,\mathrm{nm}\)、NIST \(97.70\,\mathrm{nm}\)）へ精密化し、破壊的な \(2s^{2}\text{--}2p^{2}\) 配置間干渉が \(2^{1}S\to 2^{1}P\) の二乗双極子振幅を \(35.6\%\) 削減して、振動子強度 \(f\) を \(1.277\) から \(0.727\text{--}0.822\)（基準値 \(0.757\)、放射寿命 \(\tau=0.590\,\mathrm{ns}\)）へ下げる。\(\mathrm{C}^{4+}\) から中性 \(\mathrm{C}\) にわたって、静電双極子分極率は五段階を登る。すなわち \(0.00898\,a_0^{3}\)（\(\mathrm{C}^{4+}\)）から \(3.31\text{--}3.62\,a_0^{3}\)（\(\mathrm{C}^{3+}\)）、\(3.34\text{--}3.80\,a_0^{3}\)（\(\mathrm{C}^{2+}\)）、\(6.06\text{--}6.39\,a_0^{3}\)（\(\mathrm{C}^{+}\)）を経て中性 \(\mathrm{C}\) へ至る。中性 \(\mathrm{C}\) では、パウリ射影した変分シュタルク歪みが \(\alpha_0(\mathrm{C})=10.20\,a_0^{3}\)（基準値 \(11.3\,a_0^{3}\)、\(C_6(\mathrm{C}\text{--}\mathrm{C})\approx 39.6\,E_h a_0^{6}\) を固定）と、厳密に負なテンソル異方性 \(\alpha_2({}^{3}P_{2})=-0.73\,a_0^{3}<0\)（基準値 \(-0.77\,a_0^{3}\)、\(\mathrm{B}\) および \(\mathrm{C}^{+}\) の \(\alpha_2({}^{2}P_{3/2})>0\) と符号が逆であり、厳密な \(5:3:4\) 価電子 \(2s\to 2p_z\) 状態和分解が \(\alpha_2^{(2s\to 2p)}=-1.07\,a_0^{3}<0\) を与えることによって直接確認される）を導く。化学的には、\(2s\text{--}2p_\sigma\) 軌道混合（\(S_{sp}=0.468\)）が \(\pi_u(2p)\) を \(\sigma_g(2p)\) より \(+6.85\,\mathrm{eV}\) だけ厳密に下へ保ち、反磁性一重項二量体 \(\mathrm{C}_{2}\)（\(X\,{}^{1}\Sigma_{g}^{+}\)、\(R_e=1.2425\,\text{\AA}\)、\(D_0=6.21\,\mathrm{eV}\)、\(B_e=1.8199\,\mathrm{cm}^{-1}\)）を強制する。四価昇位は、炭素自身の炭化水素系列の内部で DST の三つの接線力零共有結合幾何をすべて可能にする。すなわち四面体 \(sp^{3}\) の \(\mathrm{CH}_{4}\)（\(109.47^{\circ}\)、\(B_e=5.309\,\mathrm{cm}^{-1}\)）、三方平面 \(sp^{2}\) の \(\mathrm{C}_{2}\mathrm{H}_{4}\)（\(120^{\circ}\)、\(A_e=4.846,\,B_e=0.999,\,C_e=0.828\,\mathrm{cm}^{-1}\)）、および直線 \(sp\) の \(\mathrm{C}_{2}\mathrm{H}_{2}\)（\(180^{\circ}\)、\(B_e=1.1825\,\mathrm{cm}^{-1}\)）である。価数 \(z=4\)、空芯半径 \(r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}=0.6188\,a_0\) で DST の自由パラメータなしアシュクロフト空芯金属検定を適用すると、あらゆる \(r_s>0\) において金属凝集は大域的に負となる（厳密に正な平方和多項式を通じて \(E_{\mathrm{coh}}^{*}(r_s)<-5.80\,\mathrm{eV/atom}\)、一意な極小 \(r_s^{*}=1.298\,a_0\) で \(-15.02\,\mathrm{eV/atom}\)）。これは元素炭素を、極端に方向性をもつ共有結合同素体へ無条件に駆動する。すなわち四面体 \(Fd\bar{3}m\) ダイヤモンド（\(\rho=3515.6\,\mathrm{kg\,m}^{-3}\)、充填率 \(34.01\%\)、\(B_0=442\,\mathrm{GPa}\)、\(E_g=5.47\,\mathrm{eV}\)、DST の四面体群等方性定理を実現）と層状 \(P6_3/mmc\) グラファイト（\(\rho=2267.1\,\mathrm{kg\,m}^{-3}\)、ハニカム \(2p_z\) の \(\pi\) バンド・エネルギー \(E_\pi=-1.5746\,t\)、厳密に等方な質量零グラフェン・ディラック錐 \(\lim_{q\to 0^{+}}|f(\mathbf{K}+q(\cos\theta,\sin\theta))|^{2}/q^{2}=\tfrac94 d_{\mathrm{CC}}^{2}\)、フェルミ速度 \(v_F=\tfrac32 t d_{\mathrm{CC}}/\hbar\approx 9.07\times 10^{5}\,\mathrm{m\,s}^{-1}\)）であり、その \(35.5\%\) のモル体積差がダイヤモンド--グラファイト平衡圧力を \(1.0\text{--}1.5\,\mathrm{GPa}\) に固定する。最後に、偶数の電子パリティ（\(Z=6\)）は核の交換パリティを保存し、中性 \(^{12}\mathrm{C}\)（\(98.93\%\)）と \(^{14}\mathrm{C}\) を複合ボソン、中性 \(^{13}\mathrm{C}\)（\(1.07\%\)）を複合フェルミオンにする。
+\end{abstract}
+
+% ============================================================================
+\section{はじめに}
+\label{sec:intro}
+% ============================================================================
+
+炭素（\(Z=6\)）は、四価共有結合化学、有機分子の構造、および極端な共有結合同素体の基礎元素である。ホウ素（\(1s^{2}2s^{2}2p\;^{2}P^{\circ}\)）から炭素（\(1s^{2}2s^{2}2p^{2}\;^{3}P_{0}\)）へ進むと、中性原子において初めて、方向性をもつ \(\ell=1\) 双極子副殻へ電子が二個入る。この一電子の付加は、ホウ素に対して四つの決定的な構造現象を開く~\cite{dst-boron}。
+\begin{itemize}
+  \item \textbf{フント則基底三重項と完全な \(3:2:1:0\) パウリ遮断の梯子。} 第五電子と第六電子を、平行な \(\mathrm{SU}(2)\) 双対スピノル射線をもつ二つの直交双極子軸上に置く（\(2p_x\uparrow 2p_y\uparrow\)）と、中性炭素のスピン三重項基底項 \(2p^{2}\;^{3}P_{0}\)（\(S=1\) をもつ最も軽い中性原子）が得られ、\(F^{2}(2p,2p)>0\) が \({}^{3}P<{}^{1}D<{}^{1}S\) を分裂させると同時に、第一イオン化エネルギーをホウ素の \(8.2980\,\mathrm{eV}\) から \(35.7\%\) 上げて炭素の \(11.2603\,\mathrm{eV}\) とする~\cite{nist-c}。同時に、三つの双極子モードを \(\mathrm{C}^{2+}\to\mathrm{C}^{+}\to\mathrm{C}\to\mathrm{C}^{-}\) にわたって順に満たすと、\(2s^{2}\to 2p^{2}\) 静的対相関チャンネルは厳密な二乗結合比 \(3:2:1:0\) で消光され、半充填の \(\mathrm{C}^{-}\;2p^{3}\;^{4}S^{\circ}\) において完全なパウリ閉包に達する。
+  \item \textbf{大きな電子親和力をもつ半充填四重項陰イオン \(\mathrm{C}^{-}\)。} 中性炭素には直交双極子モードの一つ（\(2p_z\)）が空のまま残るため、平行スピンの第七電子を付加する（\(2p_x\uparrow 2p_y\uparrow 2p_z\uparrow\)）と、球対称な半充填四重項 \(\mathrm{C}^{-}\;^{4}S^{\circ}_{3/2}\) が完成し、\(2p\text{--}2p\) 交換利得は倍加する（\(-\tfrac35 F^{2}\) 対 \(-\tfrac15 F^{2}\)）。相関束縛の \(\mathrm{Li}^{-}\) および \(\mathrm{B}^{-}\) と対照的に、炭素の電子親和力はホウ素の \(4.5\) 倍へ跳ね上がって \(\mathrm{EA}(\mathrm{C})=1.262118\,\mathrm{eV}\) となり~\cite{scheer1998c,bresteau2016}、単一行列式の二重ゼータ段階ですでに \(\mathrm{C}^{-}\) を束縛し、さらには中性 \(\mathrm{C}\) の \(\approx 0.033\,\mathrm{eV}\) 下に弱く束縛した励起二重項 \(\mathrm{C}^{-}\;^{2}D^{\circ}\) さえ支える。
+  \item \textbf{四価 \(2s2p^{3}\;^{5}S^{\circ}\) 昇位と完全な \(sp^{3}/sp^{2}/sp\) 幾何。} 一つの \(2s\) 電子を空の第三 \(2p\) 軌道へ昇位すると、四つの \(n=2\) 軌道すべてに対応する四本の不対双対スピノル射線が露出する（\(2s\uparrow 2p_x\uparrow 2p_y\uparrow 2p_z\uparrow\)、\(2s2p^{3}\;^{5}S^{\circ}_{2}\)、\(4.183\,\mathrm{eV}\)）。したがって炭素は、DST の厳密な接線力零共有結合角の三つすべて、すなわち \(109.47^{\circ}\)（\(\mathrm{CH}_{4}\)）、\(120^{\circ}\)（\(\mathrm{C}_{2}\mathrm{H}_{4}\)）、および \(180^{\circ}\)（\(\mathrm{C}_{2}\mathrm{H}_{2}\)）を実現し、強い単結合、二重結合、三重結合の同核 \(\mathrm{C}\text{--}\mathrm{C}\) 結合を形成する。
+  \item \textbf{極端な共有結合同素体（ダイヤモンド対グラファイト）。} 四つの価電子が四つの \(n=2\) 軌道に対応し、急峻な四価イオン化の壁（\(I_1+I_2+I_3+I_4=148.02\,\mathrm{eV}\)）をもつため、元素炭素は自由電子金属結合から \(15\,\mathrm{eV/atom}\) を超えて排除され、互いの \(19\,\mathrm{meV/atom}\) 以内に並ぶ二つの競合する共有結合網へ凝縮する。すなわち等方的な \(sp^{3}\) 四面体ダイヤモンド（\(B_0=442\,\mathrm{GPa}\)、\(E_g=5.47\,\mathrm{eV}\)）と、グラフェン中に質量零ディラック・フェルミオンを宿す半金属 \(\pi\) バンドをもつ層状 \(sp^{2}\) ハニカム・グラファイトである。
+\end{itemize}
+
+二重時空理論（DST）は、電磁対ポテンシャル、電子スピン、パウリ排他、相対論的運動学、および定常波動力学を一つの代数的存在論の内部に据える~\cite{dst-main,dst-qg,dst-shell}。水素、ヘリウム、リチウム、ベリリウム、およびホウ素について確立されたとおり~\cite{dst-hydrogen,dst-helium,dst-lithium,dst-beryllium,dst-boron}、DST の符号付き時間の電磁チャンネルにおける原子構造を支配する構造原理は次の二点である。
+\begin{enumerate}
+  \item 一電子イオン（\(\mathrm{H}\)、\(\mathrm{He}^{+}\)、\(\mathrm{Li}^{2+}\)、\(\mathrm{Be}^{3+}\)、\(\mathrm{B}^{4+}\)、そして今回の \(\mathrm{C}^{5+}\)）の精密分光は、古典ラザフォード散乱と合わせて、電磁特性長 \(\ell_E\) のフェムトメートル級候補（電子の換算コンプトン波長 \(\ell_C=\hbar/(m_e c)\) や古典電子半径 \(r_{\mathrm{cl}}=k e^{2}/(m_e c^{2})\)）を排除し、DST の自由パラメータなしのライスナー--ノルドシュトロム電荷時空長 \(\ell_E=\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\) を選択する。
+  \item 厳密な運動エネルギー対溝排除比 \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(Z)}|=2a_0/(Z\ell_E)\gg 1\) により、量子電子は \(r\sim\ell_E\) にある \(V_E\) の古典的（\(\hbar\to 0\)）静電溝や点電荷多面体には束縛され得ない。原子の束縛エネルギー、殻閉包、フント則多重項、スペクトル、および共有結合網は、DST の平坦ユークリッド図表上の全域的定常ボーム--シュレーディンガー釣り合い \(Q+V_E=E\)~\cite{bohm1952} と \(\mathrm{SU}(2)\) 双対スピノル反対称性に支配される。
+\end{enumerate}
+
+本稿は炭素の観測可能な性質を九つの節にわたって展開する。第\ref{sec:channel}節は核電荷 \(Z=6\) に対する DST の符号付き電磁チャンネルを定式化し、二百十六倍に増幅された \(\mathrm{C}\,\mathrm{VI}\) による \(\ell_C\) と \(r_{\mathrm{cl}}\) の分光学的排除を証明して \(\ell_E=\ell_Q\) を固定する。第\ref{sec:exclusion}節は \(V_E\) 中の厳密な古典的（\(\hbar\to 0\)）六電子正八面体（\(O_h\)）を決定し、\(Z=6\) の部分多面体と比較し、\(Z=6\) の運動エネルギー対溝排除比 \(a_0/(3\ell_E)\gg 1\) を導く。第\ref{sec:stationary}節は完全な七段階電荷系列 \(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\) を導く。すなわち \(\mathrm{C}^{5+}\) のディラック微細構造、ライマン \(\alpha\)、および \(^{13}\mathrm{C}^{5+}\text{--}^{12}\mathrm{C}^{5+}\) シフト、\(\mathrm{C}\,\mathrm{V}\)（\(\mathrm{C}^{4+}\)）の相関六項ヒレロース基底状態と一電子励起パラ--オルソ・スペクトル、厳密な七体重心分離と十五対の質量分極演算子、リチウム様 \(\mathrm{C}^{3+}\)、ベリリウム様 \(\mathrm{C}^{2+}\)（\(2\times 2\) の \(\{2s^{2},2p^{2}\}\) 配置間相互作用を含む）、およびホウ素様 \(\mathrm{C}^{+}\)、中性 \(\mathrm{C}\)（\(1s^{2}2s^{2}2p^{2}\;^{3}P,{}^{1}D,{}^{1}S\)）における厳密な \(3:2:1:0\) パウリ遮断系列と \({}^{1}S\text{--}{}^{1}D\text{--}{}^{3}P\) 多重項の \(1:1:4\) 配置間圧縮、ならびに半充填四重項陰イオン \(\mathrm{C}^{-}\)（\(1s^{2}2s^{2}2p^{3}\;^{4}S^{\circ}\)）とその束縛 \({}^{2}D^{\circ}\) 励起二重項である。第\ref{sec:seat}節は中性 \(\mathrm{C}\) の \(J=0,1,2\) 三重項ランデ代数と、\(\mathrm{C}\,\mathrm{I}\text{--}\mathrm{IV}\) にわたる適合 \(Z_{\mathrm{eff}}\) なしのブライト--パウリ／ブルーム--ワトソン／マービン微細構造を導き、天体物理の \(\mathrm{C}\,\mathrm{IV}\)、\(\mathrm{C}\,\mathrm{III}\)（破壊的配置間双極子干渉を含む）、\(\mathrm{C}\,\mathrm{II}\)、および中性 \(\mathrm{C}\,\mathrm{I}\)（\(2s2p^{3}\;^{5}S^{\circ}\) 昇位五重項を含む）のスペクトルを評価し、\(A({}^{3}P_{1})\) の厳密な単一配置相殺を含む \(^{12}\mathrm{C}\)（\(I=0\)）対 \(^{13}\mathrm{C}\)（\(I=\tfrac12\)）の超微細構造を解析する。第\ref{sec:response}節は五段階の磁気系列、中性 \(\mathrm{C}\) の \(0\) から \(\sqrt{10}\,\mu_B\) への厳密なヴァン・ヴレック磁気交差 \(\mu_{\mathrm{eff}}(T)\)、中性 \(\mathrm{C}\) のパウリ射影した等方 \(\alpha_0\) と負のテンソル分極率 \(\alpha_2({}^{3}P_{2})<0\) を含む五段階の静電双極子分極率の階層、および \(\mathrm{C}\text{--}\mathrm{C}\) ロンドン分散を導く。第\ref{sec:bonding}節は \(\mathrm{C}_{2}\) における \(s\text{--}p\) 一重項安定化、DST の完全な \(109.47^{\circ}/120^{\circ}/180^{\circ}\) 炭化水素三対（\(\mathrm{CH}_{4},\mathrm{C}_{2}\mathrm{H}_{4},\mathrm{C}_{2}\mathrm{H}_{2}\)）、四価金属非束縛の自由パラメータなし全密度証明、ダイヤモンドの四面体等方性とグラファイト／グラフェンのディラック錐 \(\pi\) 結合、十六段階のエネルギー階層、ならびにボソン \(^{12}\mathrm{C}/^{14}\mathrm{C}\) とフェルミオン \(^{13}\mathrm{C}\) にわたる複合量子統計を扱う。最後に第\ref{sec:scales}節は炭素の二十七桁の長さの階層を整理し、第\ref{sec:conclusions}節は結論と台帳を記録する。
+
+% ============================================================================
+\section{符号付き電磁チャンネルと \texorpdfstring{\(\mathrm{C}\,\mathrm{VI}\)}{C VI} の尺度上限}
+\label{sec:channel}
+% ============================================================================
+
+\subsection{構成則と炭素対ポテンシャル}
+
+DST の電磁チャンネル~\cite{dst-main,dst-shell,dst-hydrogen}において、ユークリッド間隔 \(r>0\) にある二電荷 \(q_1\) と \(q_2\) は双曲構成則
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\qquad
+V_1(r)=\frac{1-\cos^{4}\beta_E(r)}{4\ell_E},
+\end{equation}
+を満たす。ここで \(\ell_E>0\) は電磁特性長、\(\beta_E(r)\) は巻き戻された双対枠角、\(\Omega_E(r)\) は絶対値を取らない符号付き時間因子である。式~\eqref{eq:constitutive} は対ポテンシャル \(V_E(r)=k q_1 q_2 V_1(r)\) と動径力 \(F_E(r)=-dV_E/dr=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) を生み、普遍的な解放変調は \(\kappa(\beta)=\cos^{2}\beta\,\sin(2\beta)/\bigl(\sqrt{2}\,\sinh(\sqrt{2}\,\beta)\bigr)\) である。電子が炭素核（\(Z=6\)）と相互作用するとき、引力対ポテンシャル \(-6 k e^{2}V_1(r)\) は \((0,\infty)\) 全域で滑らかであり、あらゆる時間反転障壁 \(r_{E,n}^{\mathrm{null}}=\ell_E/\sinh^{2}((n+\tfrac12)\pi/\sqrt{2})\) において下界 \(-6 k e^{2}/(4\ell_E)=-3 k e^{2}/(2\ell_E)\) で抑えられる。最外殻は \(r_{E,0}^{\mathrm{null}}\approx 0.54577\,\ell_E\) に立つ。弱場 \(U=\ell_E/r\ll 1\) では、電子--核引力は
+\begin{equation}
+\label{eq:V-weak}
+-6 k e^{2}V_1(r)=-\frac{6 k e^{2}}{r}\left(1-2\frac{\ell_E}{r}+O\!\left(\frac{\ell_E^{2}}{r^{2}}\right)\right)
+\end{equation}
+と展開される。
+
+\subsection{\texorpdfstring{\(\ell_C\)}{lC} と \texorpdfstring{\(r_{\mathrm{cl}}\)}{r\_cl} の分光学的排除、および DST の電荷尺度 \texorpdfstring{\(\ell_Q\)}{lQ}}
+\label{sec:scale-lE}
+
+核電荷 \(Z\) の一電子水素様イオン上で、式~\eqref{eq:V-weak} の先頭の短距離符号付き補正 \(+2 Z k e^{2}\ell_E/r^{2}\) は期待値 \(\langle r^{-2}\rangle=Z^{2}/\bigl(n^{3}(\ell+\tfrac12)a_0^{2}\bigr)\) をもって作用し、準位 \((n,\ell)\) を一次で
+\begin{equation}
+\label{eq:ion-shift}
+\delta E_{n\ell}=\frac{4\,\mathrm{Ry}_{\mathrm{C}}\,Z^{3}\lambda}{n^{3}\bigl(\ell+\tfrac12\bigr)},
+\qquad
+\delta E_{2s}-\delta E_{2p}=\frac{2}{3}\,Z^{3}\,\mathrm{Ry}_{\mathrm{C}}\,\lambda,
+\qquad
+\lambda=\frac{\ell_E}{a_0}
+\end{equation}
+だけずらす。式~\eqref{eq:ion-shift} が \(Z^{3}\) で拡大するため、五価炭素イオン \(\mathrm{C}^{5+}\)（\(Z=6\)、\(Z^{3}=216\)）は \(\ell_E\) のフェムトメートル級候補の分光学的排除を、原子水素に対して \(216\) 倍、\(\mathrm{He}^{+}\) に対して \(27\) 倍、\(\mathrm{Li}^{2+}\) に対して \(8\) 倍、\(\mathrm{Be}^{3+}\) に対して \(27/8=3.375\) 倍、\(\mathrm{B}^{4+}\) に対して \(216/125=1.728\) 倍に増幅する~\cite{dst-hydrogen,dst-helium,dst-lithium,dst-beryllium,dst-boron}。
+\begin{itemize}
+  \item 電子の換算コンプトン波長 \(\ell_E=\ell_C=\hbar/(m_e c)\approx 386.16\,\mathrm{fm}\)（\(\lambda=\alpha\)）では、\(\mathrm{C}^{5+}\) の一次の \(1s\)、\(2s\)、および \(2p\) エネルギーずれは \(\alpha^{3}m_e c^{2}\) の厳密な係数 \(864\)、\(108\)、および \(36\) をもち（厳密な比 \(24:3:1\) に立ち）、\(\delta E_{1s}\approx +171.558\,\mathrm{eV}\)（NIST イオン化エネルギー \(489.9932\,\mathrm{eV}\)~\cite{nist-c} の \(35.0\%\)）および \(\delta E_{2s}-\delta E_{2p}\approx 14.296\,\mathrm{eV}\) を与える。この \(2s\text{--}2p\) 分裂は束縛状態 QED の \(\mathrm{C}^{5+}\) \(2s_{1/2}\text{--}2p_{1/2}\) ラム・シフト（\(\approx 780.1\,\mathrm{GHz}\approx 3.226\,\mathrm{meV}\)~\cite{johnson1985}）の \(4{,}430\) 倍超である。リュードベリ・エネルギーの単一の大域的な再尺度づけでは、\(n^{3}(\ell+\tfrac12)\) の値が異なる任意の二つの \(\mathrm{C}^{5+}\) 準位上で、これらの \((n,\ell)\) 依存のずれを同時に吸収できない。
+  \item 古典電子半径 \(\ell_E=r_{\mathrm{cl}}=\alpha\ell_C\approx 2.818\,\mathrm{fm}\)（\(\lambda=\alpha^{2}\)）では、\(\mathrm{C}^{5+}\) イオンはなお \(1s\) ずれ \(\delta E_{1s}\approx +1.2519\,\mathrm{eV}\) と \(2s\text{--}2p\) 分裂 \(104.33\,\mathrm{meV}\) を受け、\(\mathrm{C}^{5+}\) ラム・シフトを \(32\) 倍以上、\(\mathrm{C}^{5+}\) の \(2p_{3/2}\text{--}2p_{1/2}\) 微細構造分裂全体（\(58.68\,\mathrm{meV}\)）を \(1.78\) 倍上回る。
+  \item \(\ell_E=\ell_C\) と置くと、\(7.69\,\mathrm{MeV}\) の \(\alpha\) 粒子の金による古典ラザフォード散乱（最近接距離 \(d_{\mathrm{lab}}\approx 29.5\,\mathrm{fm}\)）は、同符号電荷が引き合う負時間反転層 \((18.6\,\mathrm{fm},210.8\,\mathrm{fm})\) の内部に置かれる~\cite{dst-hydrogen,dst-helium}。
+\end{itemize}
+水素から \(\mathrm{C}^{5+}\) にわたるラム・シフト上限を合わせると、水素の \(2s\text{--}2p\) ラム・シフト総量から \(\ell_E<0.0256\,\mathrm{fm}\)、水素残差 \(10\,\mathrm{kHz}\) から \(\ell_E<2.5\times 10^{-7}\,\mathrm{fm}\) が強制される~\cite{dst-hydrogen}。DST 内部において、重力長 \(\ell_G=GM/c^{2}\) の唯一の自由パラメータなしの電磁的対応物は、ライスナー--ノルドシュトロム電荷時空長
+\begin{equation}
+\label{eq:lQ}
+\ell_Q=\frac{\sqrt{G k}\,e}{c^{2}}=\sqrt{\alpha}\,\ell_P\approx 1.3807\times 10^{-36}\,\mathrm{m},
+\qquad
+\lambda_Q=\frac{\ell_Q}{a_0}\approx 2.609\times 10^{-26}
+\end{equation}
+である。\(\ell_E=\ell_Q\) では、符号付きチャンネルの \(\mathrm{C}^{5+}\) \(1s\) ずれは \(6.13\times 10^{-22}\,\mathrm{eV}\) へ、\(2s\text{--}2p\) ずれは \(5.11\times 10^{-23}\,\mathrm{eV}\) へ縮み、対ポテンシャル \(V_E(r)\) は最外障壁 \(r_{E,0}^{\mathrm{null}}(\ell_Q)\approx 7.535\times 10^{-37}\,\mathrm{m}\) を越えて符号を反転しつつ、至るところ滑らかで有界である。
+
+% ============================================================================
+\section{古典的六電子正八面体の運動エネルギー排除}
+\label{sec:exclusion}
+% ============================================================================
+
+五電子（\(Z=5\)）は球状の頂点推移性を二半径の \(D_{3h}\) 三方両錐へ破った~\cite{dst-boron}。六電子（\(N=6\)）へ進むとその頂点推移的なプラトン平衡が回復する。すなわち正八面体（\(O_h\) 対称）であり、六個の点電荷を電荷 \(+6e\) の核の周りの共通半径 \(R\) の球上の \((\pm R,0,0)\)、\((0,\pm R,0)\)、および \((0,0,\pm R)\) に置く~\cite{dst-shell}。各頂点は弦比 \(c_1=\sqrt{2}>1\) の最近接 \(m_1=4\) 個と、弦比 \(c_2=2>1\) の対蹠隣接 \(m_2=1\) 個を見るため、厳密な遠方幾何反発係数
+\begin{equation}
+\label{eq:Cfar-oct}
+C_{\mathrm{far}}^{\mathrm{oct}}
+=\frac{4}{2\sqrt{2}}+\frac{1}{2\cdot 2}
+=\sqrt{2}+\frac{1}{4}\approx 1.66421
+\end{equation}
+が得られる。あらゆる対の弦比が一を超え、核電荷 \(Z=6\) が \(C_{\mathrm{far}}^{\mathrm{oct}}\) を \(3.61\) 倍上回るため、DST の多面体外側井戸二分定理~\cite{dst-shell}は \((r_{E,0}^{\mathrm{null}},\infty)\) 上に動径的に安定な古典平衡の存在と一意性を保証する。正八面体の厳密なポテンシャル・エネルギーと、電子あたりの共通外向き動径力は
+\begin{equation}
+\label{eq:oct-force}
+\begin{aligned}
+\frac{V_{\mathrm{oct}}(R)}{k e^{2}}
+&=-6 Z\,V_1(R)+12\,V_1\!\left(\sqrt{2}\,R\right)+3\,V_1(2R), \\
+\frac{F_{\mathrm{oct}}(R)}{k e^{2}}
+&=\frac{1}{R^{2}}\!\left[
+  -Z\,\kappa\bigl(\beta_E(R)\bigr)
+  +\sqrt{2}\,\kappa\bigl(\beta_E(\sqrt{2}\,R)\bigr)
+  +\frac{1}{4}\,\kappa\bigl(\beta_E(2R)\bigr)
+\right]
+\end{aligned}
+\end{equation}
+である。核電荷 \(Z=6\) で \(F_{\mathrm{oct}}(R)=0\) を解くと、一意で動径的に安定な古典六電子平衡と、電子あたりの無次元動径剛性 \(K_{\mathrm{oct}}=-\frac{d}{d(R/\ell_E)}\bigl(F_{\mathrm{oct}}\ell_E^{2}/(k e^{2})\bigr)\big|_{R_{\mathrm{eq}}}\) が得られる。
+\begin{equation}
+\label{eq:oct-root}
+R_{\mathrm{eq}}^{\mathrm{oct}}\approx 1.1340\,\ell_E,
+\qquad
+V_{\mathrm{C}}^{\mathrm{cl}}\approx -5.4101\,\frac{k e^{2}}{\ell_E},
+\qquad
+K_{\mathrm{oct}}\approx 0.1952>0.
+\end{equation}
+\(Z=6\) の部分多面体と比較すると、\(\mathrm{C}^{+}\) の緩和した古典五電子三方両錐は \((R_a^{\mathrm{eq}},R_e^{\mathrm{eq}})\approx(1.0255,1.0397)\,\ell_E\)（\(R_a/R_e\approx 0.9864\)、\(V_{\mathrm{C}^{+}}^{\mathrm{cl}}\approx -5.0960\,k e^{2}/\ell_E\)）に立ち、\(\mathrm{C}^{2+}\) の古典四電子正四面体は \(R_{\mathrm{eq}}^{\mathrm{tet}}\approx 0.9529\,\ell_E\)（\(V_{\mathrm{C}^{2+}}^{\mathrm{cl}}\approx -4.5541\,k e^{2}/\ell_E\)、\(K_{\mathrm{tet}}\approx 0.2327\)）に立ち、\(\mathrm{C}^{3+}\) の古典三電子三角形は \(R_{\mathrm{eq}}^{\mathrm{tri}}\approx 0.8692\,\ell_E\)（\(V_{\mathrm{C}^{3+}}^{\mathrm{cl}}\approx -3.7774\,k e^{2}/\ell_E\)、\(K_{\mathrm{tri}}\approx 0.2395\)）に立ち、\(\mathrm{C}^{4+}\) の古典二電子直径は \(R_{\mathrm{eq}}^{\mathrm{diam}}\approx 0.7907\,\ell_E\)（\(V_{\mathrm{C}^{4+}}^{\mathrm{cl}}\approx -2.7625\,k e^{2}/\ell_E\)、\(K_{\mathrm{diam}}\approx 0.2345\)）に立つ。
+
+式~\eqref{eq:oct-root} は \(V_E\) 中の古典的（\(\hbar\to 0\)）点電荷に対して厳密であるが、量子力学はこの正八面体を中性炭素の物理的束縛状態から排除する。量子電子を尺度 \(\ell_E\) へ局在させると特性運動エネルギー \(T_{\mathrm{groove}}=\hbar^{2}/(2m_e\ell_E^{2})\) を要し、一方 \(Z=6\) における一電子--核対の大域的下界は \(|V_{\mathrm{groove}}^{(6)}|=6 k e^{2}/(4\ell_E)=3 k e^{2}/(2\ell_E)\) である。\(a_0=\hbar^{2}/(m_e k e^{2})\) を用いると、\(Z=6\) における両者の厳密な比は
+\begin{equation}
+\label{eq:kinetic-ratio}
+\frac{T_{\mathrm{groove}}}{|V_{\mathrm{groove}}^{(Z)}|}
+=\frac{2a_0}{Z\ell_E}
+=\frac{a_0}{3\ell_E}=\frac{1}{3\lambda}
+\qquad (Z=6)
+\end{equation}
+である。換算コンプトン尺度 \(\ell_E=\ell_C\) においてさえ、運動エネルギー対溝比 \(1/(3\alpha)\approx 45.68\) は一を大きく上回り（そして古典正八面体の深さ \(|V_{\mathrm{C}}^{\mathrm{cl}}|\approx 20.174\,\mathrm{keV}\) は中性炭素の観測全束縛エネルギー \(1030.11\,\mathrm{eV}\) を \(19.6\) 倍上回る）、古典電子半径 \(\ell_E=r_{\mathrm{cl}}\) ではこの比は \(1/(3\alpha^{2})\approx 6.26\times 10^{3}\) に達し、DST の電荷時空長 \(\ell_E=\ell_Q\) では \(1/(3\lambda_Q)\approx 1.278\times 10^{25}\) に達する。さらに正八面体は六電子をすべて \(R\approx 1.134\,\ell_E\) の単一の等価殻に置くため、炭素に観測される \(1s^{2}2s^{2}2p^{2}\) の殻階層、および \(I_4=64.49\,\mathrm{eV}\) と \(I_5=392.09\,\mathrm{eV}\) の間の六倍のイオン化の崖と矛盾する。したがって量子炭素は、\(\mathrm{SU}(2)\) 双対スピノル排他と組んだ全域的な定常量子曲率を通じて、原子半径で束縛されなければならない。
+
+% ============================================================================
+\section{定常量子曲率の釣り合い、\texorpdfstring{\(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\)}{C VI -> C V -> C IV -> C III -> C II -> C I -> C-} 系列、および七体反跳}
+\label{sec:stationary}
+% ============================================================================
+
+\subsection{一電子イオン \texorpdfstring{\(\mathrm{C}^{5+}\)}{C5+}：換算質量、ディラック微細構造、および同位体シフト}
+\label{sec:CVI}
+
+本稿では基礎定数を CODATA~2018~\cite{codata2018} から取り、二つの安定炭素同位体 \(^{12}\mathrm{C}\)（統一原子質量単位の定義により \(12.0000000\,\mathrm{u}\) が厳密、天然存在比 \(98.93\%\)）および \(^{13}\mathrm{C}\)（\(13.003354835\,\mathrm{u}\)、天然存在比 \(1.07\%\)）の AME2020 中性原子質量~\cite{ame2020}を用いる。各中性原子質量から六電子質量を差し引き、\(1030.108\,\mathrm{eV}/c^{2}\) の電子束縛質量欠損を戻すと、裸の核質量 \(m_{^{12}\mathrm{C}}=1.9921005\times 10^{-26}\,\mathrm{kg}\approx 21{,}868.66\,m_e\) および \(m_{^{13}\mathrm{C}}=2.1587115\times 10^{-26}\,\mathrm{kg}\approx 23{,}697.67\,m_e\) が得られる。DST の平坦ユークリッド図表 \(\mathbb{R}^{3}\times\mathbb{R}^{3}\)~\cite{dst-qg}上で自由な重心運動を分離すると、二体換算質量 \(\mu_{^{12}\mathrm{C}}=m_e m_{^{12}\mathrm{C}}/(m_e+m_{^{12}\mathrm{C}})\) と換算質量のリュードベリ・エネルギー \(\mathrm{Ry}_{^{12}\mathrm{C}}\approx 13.605071\,\mathrm{eV}\)（\(\mathrm{Ha}_{^{12}\mathrm{C}}\approx 27.210142\,\mathrm{eV}\)）および \(\mathrm{Ry}_{^{13}\mathrm{C}}\approx 13.605119\,\mathrm{eV}\)（\(\mathrm{Ha}_{^{13}\mathrm{C}}\approx 27.210238\,\mathrm{eV}\)）が固定される。\(\ell_E=\ell_Q\) において試行関数 \(\psi_a(r)=\mathrm{e}^{-r/a}\) 上で定常ボーム--シュレーディンガー汎関数 \(E[\psi]=\langle\psi|Q-6 k e^{2}V_1|\psi\rangle/\langle\psi|\psi\rangle\) を最小化すると、\(^{12}\mathrm{C}^{5+}\) の基底ボーア半径と非相対論的基底エネルギー
+\begin{equation}
+\label{eq:CVI-derived}
+\begin{aligned}
+a_{\mathrm{C}^{5+}}&=\frac{\hbar^{2}}{6\mu_{^{12}\mathrm{C}} k e^{2}}=\frac{a_0}{6}\!\left(1+\frac{m_e}{m_{^{12}\mathrm{C}}}\right)\approx 8.8200\,\mathrm{pm}, \\
+E_{1s}^{\mathrm{nr}}(^{12}\mathrm{C}^{5+})&=-36\,\mathrm{Ry}_{^{12}\mathrm{C}}+O(\lambda_Q)\approx -489.7826\,\mathrm{eV}
+\end{aligned}
+\end{equation}
+が導かれる。非相対論的 \(2p\to 1s\) 間隔 \(\Delta E=27\,\mathrm{Ry}_{^{12}\mathrm{C}}\approx 367.337\,\mathrm{eV}\) は、\(\mathrm{C}\,\mathrm{VI}\) の軟X線ライマン \(\alpha\) 線を \(3.3752\,\mathrm{nm}\) に置く（NIST 値 \(3.3736\,\mathrm{nm}\)~\cite{nist-c}）。\(^{12}\mathrm{C}\) を \(^{13}\mathrm{C}\) に置き換えると、非相対論的 \(1s\) 束縛エネルギー \(36\,\mathrm{Ry}_{\mathrm{C}}\) は \(489.78256\,\mathrm{eV}\) から \(489.78428\,\mathrm{eV}\) へ増え、\(^{13}\mathrm{C}^{5+}\text{--}^{12}\mathrm{C}^{5+}\) の \(1s\) 通常質量同位体シフト \(1.729\,\mathrm{meV}\)（\(418.0\,\mathrm{GHz}\)）が得られる。
+
+DST の最小結合されたクリフォード因数分解ディラック・セクター~\cite{dst-qg}から、\(\kappa=j+\tfrac12\) をもつ水素様準位 \((n,j)\) 上の先頭 \(O((Z\alpha)^{2})\) 相対論的エネルギーずれは
+\begin{equation}
+\label{eq:dirac-fine}
+\Delta E_{n,\kappa}^{\mathrm{Dirac}}
+=-\frac{(Z\alpha)^{2}}{n^{2}}\left(\frac{n}{\kappa}-\frac{3}{4}\right)\frac{Z^{2}\mathrm{Ry}_{\mathrm{C}}}{n^{2}}
+\end{equation}
+である。式~\eqref{eq:dirac-fine} を \(Z=6\) で評価すると、\(\mathrm{C}^{5+}\) に対する三つの鋭い分光学的予言が得られる。
+\begin{enumerate}
+  \item \textbf{\(1s_{1/2}\) の相対論的束縛ずれ。} \(n=1,\kappa=1\) でディラックずれは \(\Delta E_{1s_{1/2}}^{\mathrm{Dirac}}=-324\,\alpha^{2}\mathrm{Ry}_{^{12}\mathrm{C}}\approx -234.734\,\mathrm{meV}\) となり、\(^{12}\mathrm{C}^{5+}\) の \(1s_{1/2}\) 束縛エネルギーは \(490.0173\,\mathrm{eV}\) へ増える。このディラック束縛エネルギーが NIST 基準値 \(489.99318\,\mathrm{eV}\)（\(3{,}952{,}061.7\,\mathrm{cm}^{-1}\)~\cite{nist-c}）を上回る残りの \(24.11\,\mathrm{meV}\) は、\(Z=6\) の束縛状態 QED \(1s\) ラム・シフト \(+24.1\,\mathrm{meV}\) に一致する~\cite{johnson1985}。
+  \item \textbf{ディラックの \(2s_{1/2}\text{--}2p_{1/2}\) 縮退。} \(2s_{1/2}\) と \(2p_{1/2}\) はともに \(n=2,\kappa=1\) を共有し、同一の相対論的ずれ \(-\frac{405}{4}\,\alpha^{2}\mathrm{Ry}_{^{12}\mathrm{C}}\approx -73.355\,\mathrm{meV}\) を受ける。したがって \(\approx 780.1\,\mathrm{GHz}\)（\(3.226\,\mathrm{meV}\)）のラム分裂は、一粒子ディラック・チャンネルの外にある輻射 QED に由来する。
+  \item \textbf{\(2p_{3/2}\text{--}2p_{1/2}\) 微細構造分裂。} \(\Delta E_{2p_{3/2}}^{\mathrm{Dirac}}=-\frac{81}{4}\,\alpha^{2}\mathrm{Ry}_{^{12}\mathrm{C}}\) から \(\Delta E_{2p_{1/2}}^{\mathrm{Dirac}}\) を引くと、厳密な微細構造間隔
+  \begin{equation}
+  \label{eq:CVI-fs}
+  \Delta E_{\mathrm{fs}}\!\left(\mathrm{C}^{5+}\;2p_{3/2}\text{--}2p_{1/2}\right)
+  =81\,\alpha^{2}\mathrm{Ry}_{^{12}\mathrm{C}}
+  \approx 58.6836\,\mathrm{meV}
+  \quad\bigl(14.190\,\mathrm{THz},\;473.32\,\mathrm{cm}^{-1}\bigr)
+  \end{equation}
+  が得られ、原子水素の対応する \(2p_{3/2}\text{--}2p_{1/2}\) 間隔の \(Z^{4}=1{,}296\) 倍に比例する。
+\end{enumerate}
+
+\subsection{閉殻のヘリウム様芯 \texorpdfstring{\(\mathrm{C}^{4+}\)}{C4+}（\texorpdfstring{\(1s^{2}\;^{1}S_{0}\)}{1s2 1S0}）：相関ヒレロース基底状態}
+\label{sec:CV}
+
+第二電子を \(1s\) 単極子の直交双対スピノル射線 \(u_{\perp}\) へ加えると、反対称スピン \(0\) 一重項 \(\Psi_{\mathrm{sing}}=(u\otimes u_{\perp}-u_{\perp}\otimes u)/\sqrt{2}\) と対称な空間振幅 \(\Psi(\mathbf{r}_1,\mathbf{r}_2)=\Psi(\mathbf{r}_2,\mathbf{r}_1)\) が組になり、\(V_E^{\mathrm{C}^{4+}}=k e^{2}\bigl(-6V_1(r_1)-6V_1(r_2)+V_1(r_{12})\bigr)\) の中に閉殻のヘリウム様芯 \(\mathrm{C}^{4+}\)（\(\mathrm{C}\,\mathrm{V}\)）が形成される~\cite{dst-helium,dst-boron}。多項式ヒレロース項 \(\mathrm{e}^{-ks}(ks)^{a}(kt)^{b}(ku)^{c}\)（\(s=r_1+r_2,t=r_1-r_2,u=r_{12}\)、偶数の \(b\)）を \(I(a,b,c)=\frac{2}{b+1}\frac{1}{b+c+2}\frac{(a+b+c+2)!}{2^{a+b+c+3}}\) を通じて閉じた有理形で積分し、大域的尺度 \(k_*=-V/(2T)\)（\(E_*=-V^{2}/(4TS)\)、厳密なビリアル恒等式 \(2\langle T\rangle_*+\langle V\rangle_*=0\)）を最適化すると、\(\mathrm{C}^{4+}\) の急速な収束階層が得られる。
+\begin{enumerate}
+  \item \textbf{一項の遮蔽単極子一重項（\(\Psi_1=\mathrm{e}^{-ks}\)）。} \(S=1\)、\(T=1\)、\(V=-12+\tfrac58=-\tfrac{91}{8}\) のもとで、ビリアル尺度づけは厳密な有理有効電荷、エネルギー、および二乗平均半径
+  \begin{equation}
+  \label{eq:CV-1term}
+  k_*=\zeta_*=6-\frac{5}{16}=\frac{91}{16}=5.6875,
+  \qquad
+  E_1(\mathrm{C}^{4+})=-\frac{8281}{256}\,\mathrm{Ha}_{^{12}\mathrm{C}}\approx -880.184\,\mathrm{eV}
+  \end{equation}
+  を固定し、\(I_5=E_{1s}^{\mathrm{nr}}(\mathrm{C}^{5+})-E_1(\mathrm{C}^{4+})\approx 390.402\,\mathrm{eV}\)（NIST \(392.0905\,\mathrm{eV}\) の \(99.57\%\)）および \(\langle r_1^{2}+r_2^{2}\rangle=\frac{1536}{8281}\,a_0^{2}\approx 0.18549\,a_0^{2}\) を与える。
+  \item \textbf{三項の相関ヒレロース一重項（\(\Psi_3=\mathrm{e}^{-ks}(1+c_1 ku+c_2(kt)^{2})\)）。} 有理パラメータ点 \((c_1,c_2)=(0.045,0.008)\) において、無限核質量のエネルギーは尺度パラメータ \(k_*=5.8359\) で \(E_3=-32.403401\,\mathrm{Ha}\)（ペケリス基準値 \(-32.406247\,\mathrm{Ha}\)~\cite{pekeris1958} の \(99.9912\%\)）まで下がり、\(\langle r_1^{2}+r_2^{2}\rangle=0.19165\,a_0^{2}\)、負の角度相関 \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.00242\,a_0^{2}<0\)、および \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.7985\,\mathrm{a.u.}\) を与える。換算質量の尺度づけと三項の固有質量分極シフト（\(+0.994\,\mathrm{meV}\)）を \(^{12}\mathrm{C}^{4+}\) に含めると \(E_{\mathrm{tot}}=-881.700\,\mathrm{eV}\) および \(I_5=391.918\,\mathrm{eV}\)（NIST の \(0.044\%\) 以内）となる。
+  \item \textbf{六項の相関ヒレロース一重項。} 試行関数を \(\Psi_6=\mathrm{e}^{-ks}\bigl(1+c_1 ku+c_2(kt)^{2}+c_3 ks+c_4(ks)^{2}+c_5(ku)^{2}\bigr)\) へ拡張し、有理パラメータ点 \((c_1,\dots,c_5)=(0.060,0.008,-0.016,0.002,-0.004)\) を取ると、\(\mathrm{C}^{4+}\) の無限核質量のエネルギーは \(k_*=5.8022\) で \(E_6=-32.405260\,\mathrm{Ha}\)（ペケリス値の \(99.9970\%\)）まで下がり、\(\langle r_1^{2}+r_2^{2}\rangle=0.19146\,a_0^{2}\)（芯の二乗平均平方根電子半径 \(\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}=0.3094\,a_0\approx 16.37\,\mathrm{pm}\)）、負の角度相関 \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.00193\,a_0^{2}<0\)、および正の質量分極モーメント \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.7235\,\mathrm{a.u.}\) を与える。二体換算質量因子と固有質量分極シフト \(\Delta E_{\mathrm{mp}}=\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle(m_e/M)\mathrm{Ha}_\infty\)（\(^{12}\mathrm{C}^{4+}\) で \(+0.900\,\mathrm{meV}\)、\(^{13}\mathrm{C}^{4+}\) で \(+0.831\,\mathrm{meV}\)）を含めると
+  \begin{equation}
+  \label{eq:CV-6term}
+  E_{\mathrm{tot}}(^{12}\mathrm{C}^{4+})=-881.7508\,\mathrm{eV},
+  \qquad
+  I_5(^{12}\mathrm{C})=391.9683\,\mathrm{eV},
+  \qquad
+  I_5(^{13}\mathrm{C})-I_5(^{12}\mathrm{C})=1.453\,\mathrm{meV}
+  \end{equation}
+  が得られ、\(I_5(^{12}\mathrm{C})\) は NIST 基準値 \(392.0905\,\mathrm{eV}\)（\(3{,}162{,}423\,\mathrm{cm}^{-1}\)~\cite{nist-c}）の \(0.031\%\) 以内に置かれる。\(1.453\,\mathrm{meV}\) の同位体シフトは、通常質量シフトからの \(1.383\,\mathrm{meV}\) と固有質量分極からの \(0.069\,\mathrm{meV}\) へきれいに分解される。
+  \item \textbf{高次のヒレロース--ペケリス極限~\cite{pekeris1958}。} 同じ対称ヒレロース展開を \(-32.4062466\,\mathrm{Ha}\) へ収束させると \(E_{\mathrm{tot}}(^{12}\mathrm{C}^{4+})=-881.7777\,\mathrm{eV}\) および \(I_5(^{12}\mathrm{C})=391.9951\,\mathrm{eV}\) が得られ、二電子の \(O((Z\alpha)^{2})\) ブライト相対論補正と QED ずれに \(95.4\,\mathrm{meV}\) が残る。
+\end{enumerate}
+\(Z=6\) では、閉じた \(1s^{2}\) 単極子芯は \(392.1\,\mathrm{eV}\) の束縛の壁の背後で \(16.37\,\mathrm{pm}\) へ収縮し（\(\mathrm{B}^{3+}\) の \(19.94\,\mathrm{pm}\)、\(\mathrm{Be}^{2+}\) の \(25.51\,\mathrm{pm}\) から縮小）、あらゆる有機分子、ダイヤモンド、およびグラファイトにわたって化学的に侵され得ないまま残る。
+
+\subsection{\texorpdfstring{\(\mathrm{C}\,\mathrm{V}\)}{C V}（\texorpdfstring{\(\mathrm{C}^{4+}\)}{C4+}）の励起パラ--オルソ・スペクトルと準安定性}
+\label{sec:CV-excited}
+
+\(Z=6\) の二電子ヘリウム様イオンとして、\(\mathrm{C}^{4+}\) は一電子励起の \(1s\,2s\) および \(1s\,2p\) 多様体を、スピン \(0\) のパラ一重項とスピン \(1\) のオルソ三重項へ分裂させる~\cite{dst-helium,dst-boron}。遮蔽なしの \(Z=6\) 水素様軌道（\(1s(6),2s(3),2p(3)\)）上の一次摂動論において、直接および交換スレーター積分は厳密な有理値
+\begin{equation}
+\label{eq:CV-slater-1st}
+J_{1s,2s}=\frac{34}{27}\,\mathrm{Ha},
+\qquad
+K_{1s,2s}=\frac{32}{243}\,\mathrm{Ha}>0,
+\qquad
+J_{1s,2p}=\frac{118}{81}\,\mathrm{Ha},
+\qquad
+K_{1s,2p}=\frac{224}{2187}\,\mathrm{Ha}>0
+\end{equation}
+をとる。双方の交換積分が厳密に正であるため、あらゆるオルソ三重項はその対になるパラ一重項より厳密に下に立つ。内側 \(1s\) 電子に核電荷 \(a=6\) を、外側 \(2p\) 電子に完全遮蔽の水素様電荷 \(b=5\)（動径指数 \(\tfrac52\)）を、適合パラメータなしで割り当てると、厳密な有理エネルギー \(E(2^{3}P)=-\frac{69{,}622{,}891{,}987}{3{,}282{,}709{,}384}\,\mathrm{Ha}\approx -21.20897\,\mathrm{Ha}\) および \(E(2^{1}P)=-\frac{69{,}219{,}691{,}987}{3{,}282{,}709{,}384}\,\mathrm{Ha}\approx -21.08615\,\mathrm{Ha}\) が得られ、いずれも NIST の \(0.05\%\) 以内である。
+
+内側 \(1s(6)\) 芯上の変分パラメータ点は、厳密に直交化された \(2s\) 振幅 \(R_{2s}(r)=\bigl(1-\tfrac{6+b}{3}r\bigr)\mathrm{e}^{-br}\) と \(R_{2p}(r)=r\mathrm{e}^{-(b/2)r}\) を用いて、\(\mathrm{C}^{4+}\) の四つの一電子励起項をすべて精密化する。
+\begin{itemize}
+  \item \textbf{\(2^{3}S_{1}\)（\(a=6,b=\tfrac{11}{4}\)）。} \(E(2^{3}S)=-21.41578\,\mathrm{Ha}\)（NIST：\(-21.4195\,\mathrm{Ha}\)）。
+  \item \textbf{\(2^{1}S_{0}\)（\(a=6,b=\tfrac{51}{20}\) の \(2\times 2\) 配置間相互作用）。} \(\bigl\{1s(6)^{2},\,[1s(6)\,2s_{\perp}(\tfrac{51}{20})]_{+}\bigr\}\) を対角化する。ここで \(h_{12}=0\)、\(H_{11}=-\tfrac{129}{4}\,\mathrm{Ha}=-32.25\,\mathrm{Ha}\)、\(H_{22}=-21.24348\,\mathrm{Ha}\)、\(H_{12}^{2}=2[R^{0}(1s,1s;1s,2s_{\perp})]^{2}=0.34244\,\mathrm{Ha}^{2}\) であり、上側固有値は \(E(2^{1}S)=-21.21245\,\mathrm{Ha}\)（NIST：\(-21.2201\,\mathrm{Ha}\)）に置かれる。
+  \item \textbf{\(2^{3}P\)（\(a=6,b=\tfrac{26}{5}\)）および \(2^{1}P\)（\(a=6,b=\tfrac{49}{10}\)）。} \(E(2^{3}P)=-21.21486\,\mathrm{Ha}\)（NIST：\(-21.2192\,\mathrm{Ha}\)）および \(E(2^{1}P)=-21.08685\,\mathrm{Ha}\)（NIST：\(-21.0909\,\mathrm{Ha}\)）。
+\end{itemize}
+\(Z=6\) において、注目すべき \(Z\) 尺度の徴候が捉えられる。ヘリウム等電子系列に沿って、一重項 \(2^{1}S_{0}\) の交換反発は \(2^{3}P\) の遠心力コストより速く成長し、炭素において \(2^{1}S_{0}\) と \(2^{3}P\) を近縮退へ運ぶ（NIST の \(\mathrm{C}\,\mathrm{V}\) ではわずか \(0.025\,\mathrm{eV}=202\,\mathrm{cm}^{-1}\) の隔たりであり、\(Z=7\) の \(\mathrm{N}\,\mathrm{VI}\) における交差の直前に立つ）。変分パラメータ点はこの近縮退を \(0.065\,\mathrm{eV}\) 以内で再現する。六項ヒレロース \(1^{1}S_{0}\) 基底状態（\(-32.40526\,\mathrm{Ha}\)）と合わせると、これらの準位は \(\mathrm{C}\,\mathrm{V}\) の標識的な天体物理 X 線および紫外線（表~\ref{tab:c5-excited}）を予言する。紫外三重項 \(2^{3}P\to 2^{3}S\) は \(226.79\,\mathrm{nm}\)（NIST 重心 \(227.46\,\mathrm{nm}\) の \(0.3\%\) 以内、成分 \(227.09/227.79\,\mathrm{nm}\)）、軟X線共鳴 \(2^{1}P\to 1^{1}S\) は \(4.0258\,\mathrm{nm}\)（NIST \(4.0268\,\mathrm{nm}\) の \(0.025\%\) 以内）である~\cite{nist-c}。同一の双対スピノルおよびパリティ選択則により、\(2^{3}S_{1}\)（\(\Delta S=1,s\to s\)）と \(2^{1}S_{0}\)（\(s\to s\)）はともに、\(1^{1}S_{0}\) への一光子電気双極子崩壊に対して準安定である。
+
+\begin{table}[ht]
+\centering
+\caption{\(\ell_E=\ell_Q\) における DST の \(\mathrm{C}\,\mathrm{V}\)（\(\mathrm{C}^{4+}\)）の一電子励起パラ--オルソ項と標識的放射遷移。NIST 分光データ~\cite{nist-c}と比較する。}
+\label{tab:c5-excited}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+\(\mathrm{C}\,\mathrm{V}\) 項 & \(E_{\mathrm{DST}}\) (Ha) & \(E_{\mathrm{NIST}}\) (Ha) & 遷移 & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(1^{1}S_{0}\)（六項ヒレロース） & \(-32.40526\) & \(-32.40625\) & \(2^{1}P\to 1^{1}S\)（軟X線） & \(4.0258\) & \(4.0268\) \\
+\(2^{3}S_{1}\)（\(a=6,\,b=\tfrac{11}{4}\)） & \(-21.41578\) & \(-21.4195\) & \(2^{3}P\to 2^{3}S\)（紫外三重項） & \(226.79\) & \(227.46\) \\
+\(2^{1}S_{0}\)（\(2\times 2\) CI、\(b=\tfrac{51}{20}\)） & \(-21.21245\) & \(-21.2201\) & \(2^{3}S_{1}\to 1^{1}S_{0}\) & \multicolumn{2}{c}{禁制（\(\Delta S=1,\,s\to s\)）} \\
+\(2^{3}P\)（\(a=6,\,b=\tfrac{26}{5}\)） & \(-21.21486\) & \(-21.2192\) & \(2^{1}S_{0}\to 1^{1}S_{0}\) & \multicolumn{2}{c}{禁制（\(s\to s\)）} \\
+\(2^{1}P\)（\(a=6,\,b=\tfrac{49}{10}\)） & \(-21.08685\) & \(-21.0909\) & \(\mathrm{C}^{5+}\;1s\) しきい値 & \multicolumn{2}{c}{\(-18.00000\,\mathrm{Ha}\)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{七体重心分離と十五対の質量分極}
+\label{sec:7body}
+
+中性炭素は、DST の平坦ユークリッド図表 \(\mathbb{R}^{3}\times(\mathbb{R}^{3})^{6}\) 上で、\(\mathbf{R}\) にある質量 \(M\) の原子核と \(\mathbf{x}_1,\dots,\mathbf{x}_6\) にある質量 \(m_e\) の六電子からなる。全重心運動量 \(\mathbf{P}\) と、\(\mathbf{r}_i=\mathbf{x}_i-\mathbf{R}\)（\(i=1,\dots,6\)）に共役な相対電子運動量 \(\mathbf{p}_i\) を導入すると、実験室運動量は
+\begin{equation}
+\label{eq:7body-mom}
+\mathbf{p}_R=\frac{M}{M+6m_e}\mathbf{P}-\sum_{i=1}^{6}\mathbf{p}_i,
+\qquad
+\mathbf{p}_{x_i}=\frac{m_e}{M+6m_e}\mathbf{P}+\mathbf{p}_i
+\end{equation}
+と書かれる。七体運動エネルギーを展開すると、厳密な代数的恒等式
+\begin{equation}
+\label{eq:7body-cm}
+\frac{\mathbf{p}_R^{2}}{2M}+\sum_{i=1}^{6}\frac{\mathbf{p}_{x_i}^{2}}{2m_e}
+=\frac{\mathbf{P}^{2}}{2(M+6m_e)}
++\frac{1}{2\mu}\sum_{i=1}^{6}\mathbf{p}_i^{2}
++\frac{1}{M}\sum_{1\le i<j\le 6}\mathbf{p}_i\cdot\mathbf{p}_j,
+\qquad
+\mu=\frac{m_e M}{m_e+M}
+\end{equation}
+が得られる。式~\eqref{eq:7body-cm} は、ヘリウムからホウ素までの三体、四体、五体、および六体の反跳恒等式を炭素へ直接一般化する。\(\mu\) は通常質量シフトを生み、十五対の交差演算子 \(H_{\mathrm{mp}}=\frac{1}{M}\sum_{1\le i<j\le 6}\mathbf{p}_i\cdot\mathbf{p}_j\) は \(\binom{6}{2}=15\) 個の電子対すべてにわたる固有質量分極シフトを生む（天体物理の紫外線における精密な \(^{13}\mathrm{C}\text{--}^{12}\mathrm{C}\) 同位体シフトに不可欠である）。
+
+\subsection{統一芯上の中間陽イオン：\texorpdfstring{\(\mathrm{C}^{3+}\)}{C3+}、\texorpdfstring{\(\mathrm{C}^{2+}\)}{C2+}、および \texorpdfstring{\(\mathrm{C}^{+}\)}{C+}}
+\label{sec:CIV-CIII-CII}
+
+統一凍結芯 \(1s(\tfrac{91}{16})^{2}\)（\(E_{\mathrm{core}}=-\tfrac{8281}{256}\,\mathrm{Ha}\)）の上へ \(n=2\) 価電子殻を段階的に組むと、三つの中間炭素陽イオンがすべて定量的に再現される。
+\begin{enumerate}
+  \item \textbf{リチウム様 \(\mathrm{C}^{3+}\)（\(\mathrm{C}\,\mathrm{IV}\)、\(1s^{2}2s\;^{2}S_{1/2}\)）。} \(\dim_{\mathbb{C}}(\bigwedge^{3}\mathbb{C}^{2})=0\) により、第三電子は直交化された動径単極子 \(R_{2s}^{\perp}(r)\propto r\mathrm{e}^{-br}-c\mathrm{e}^{-ar}\)（\(a=\tfrac{91}{16}\)）へ入る。有理価電子指数 \(b=\tfrac{39}{20}=1.95\) において、三電子汎関数 \(E(1s^{2}2s)=E_{\mathrm{core}}+h_{2s}^{\mathrm{eff}}\) は
+  \begin{equation}
+  \label{eq:CIV-ground}
+  E_{\mathrm{det}}(\mathrm{C}^{3+}\;1s^{2}2s)=-34.689562\,\mathrm{Ha}
+  \quad\bigl({}^{12}\mathrm{C}^{3+}\text{ で }-943.908\,\mathrm{eV}\bigr),
+  \qquad
+  I_4^{\mathrm{det}}=63.7236\,\mathrm{eV}
+  \end{equation}
+  を与え、NIST \(I_4=64.4935\,\mathrm{eV}\) の \(98.81\%\) を回復する~\cite{nist-c}。\(n=1\to n=2\) 殻境界を越えて、統一一項芯と二パラメータ陽イオンは六倍のイオン化の崖 \(I_5^{(1)}/I_4^{\mathrm{det}}=390.402/63.724=6.13\)（NIST：\(392.091/64.494=6.08\)）を予言し、これは \(\langle r\rangle_{1s}=0.2637\,a_0\)（\(\sqrt{\langle r^{2}\rangle_{1s}}=16.12\,\mathrm{pm}\)）から \(\langle r\rangle_{2s}=1.329\,a_0\)（\(\sqrt{\langle r^{2}\rangle_{2s}}=76.73\,\mathrm{pm}\)）への五倍の動径跳躍に対応する。第三の内側カスプ指数 \(d=4\) を \(b=\tfrac{11}{5}\) と混合すると、\(E(\mathrm{C}^{3+})\) は \(-34.712801\,\mathrm{Ha}\) まで下がり、\(I_4\) は \(64.356\,\mathrm{eV}\)（NIST の \(99.79\%\)）へ上がる。これはハートリー--フォック極限（\(E_{\mathrm{HF}}=-34.72606\,\mathrm{Ha}\)、\(I_4^{\mathrm{HF}}=64.348\,\mathrm{eV}\)）に一致し、ヒレロース極限（\(E_{\mathrm{nr}}=-34.775511\,\mathrm{Ha}\)、\(I_4=64.468\,\mathrm{eV}\)~\cite{yan1998}）へ近づく。
+  \item \textbf{ベリリウム様 \(\mathrm{C}^{2+}\)（\(\mathrm{C}\,\mathrm{III}\)、\(1s^{2}2s^{2}\;^{1}S_{0}\)）と \(2\times 2\) 近縮退配置間相互作用。} 第四電子を対にすると \(2s^{2}\) 一重項副殻が閉じる。\(b_s=\tfrac{183}{100}=1.83\) において、単一行列式 \(H_{11}=-36.369874\,\mathrm{Ha}\) は \(I_3^{\mathrm{det}}=45.7216\,\mathrm{eV}\)（NIST \(47.8878\,\mathrm{eV}\) の \(95.48\%\)、ハートリー--フォック極限 \(E_{\mathrm{HF}}=-36.40850\,\mathrm{Ha}\)、\(I_3^{\mathrm{HF}}=45.779\,\mathrm{eV}\)）を与え、価電子半径は \(\langle r\rangle_{2s}=1.409\,a_0\) および \(\sqrt{\langle r^{2}\rangle_{2s}}=81.36\,\mathrm{pm}\) である。\((b_s,b_p)=(\tfrac{183}{100},\tfrac{193}{100})\) で \(2\times 2\) の \(\{1s^{2}2s^{2},\,1s^{2}2p^{2}\;({}^{1}S_{0})\}\) 配置間相互作用を起動すると、\(H_{22}=-35.607371\,\mathrm{Ha}\) および双極子結合 \(H_{12}=\frac{1}{\sqrt{3}}G^{1}(2s,2p)=+0.242413\,\mathrm{Ha}\)（\(H_{12}^{2}=0.058764\,\mathrm{Ha}^{2}\)）が得られ、
+  \begin{equation}
+  \label{eq:CIII-CI}
+  |\Psi_{\mathrm{CI}}(\mathrm{C}^{2+})\rangle=0.9602\,|1s^{2}2s^{2}\;^{1}S_{0}\rangle-0.2794\,|1s^{2}2p^{2}\;^{1}S_{0}\rangle,
+  \qquad
+  E_{\mathrm{CI}}(\mathrm{C}^{2+})=-36.440416\,\mathrm{Ha}
+  \end{equation}
+  となる。これは \(c_2^{2}=7.81\%\) の重みを \(2p^{2}\) へ移し、\(\Delta E_{\mathrm{static}}(\mathrm{C}^{2+})=1.9194\,\mathrm{eV}\) の角度相関を加え、第三イオン化エネルギーを \(I_3^{\mathrm{CI}}=47.6410\,\mathrm{eV}\)（NIST \(47.8878\,\mathrm{eV}\) の \(99.48\%\)、相関基準値 \(E_{\mathrm{nr}}=-36.534852\,\mathrm{Ha}\)、\(I_3=47.872\,\mathrm{eV}\)~\cite{chakravorty1993}）へ引き上げる。
+  \item \textbf{ホウ素様 \(\mathrm{C}^{+}\)（\(\mathrm{C}\,\mathrm{II}\)、\(1s^{2}2s^{2}2p\;^{2}P^{\circ}\)）。} \(1s\) と \(2s\) の双方の双対スピノル閉包は、第五電子を \(\ell=1\) 双極子副殻へ強制する。単一 STO 指数 \((b_s,b_p)=(\tfrac{43}{25},\tfrac{177}{100})\) において \(H_{11}=-37.252381\,\mathrm{Ha}\) は \(I_2^{\mathrm{det}}=24.0131\,\mathrm{eV}\)（NIST \(24.3832\,\mathrm{eV}\) の \(98.48\%\)）を与え、有理二指数（二重ゼータ）\(2p\) 軌道 \(R_{2p}^{(2)}(r)\propto r\bigl(\mathrm{e}^{-(8/5)r}+\mathrm{e}^{-(17/5)r}\bigr)\) はエネルギーを \(-37.263540\,\mathrm{Ha}\) まで下げ、\(I_2\) を \(24.3168\,\mathrm{eV}\)（NIST の \(99.73\%\)、ハートリー--フォック極限 \(E_{\mathrm{HF}}=-37.29222\,\mathrm{Ha}\)、\(I_2^{\mathrm{HF}}=24.046\,\mathrm{eV}\)、相関基準値 \(E_{\mathrm{nr}}=-37.43088\,\mathrm{Ha}\)、\(I_2=24.381\,\mathrm{eV}\)）へ引き上げる。\(2\times 2\) の \(\{2s^{2}2p,2p^{3}\;({}^{2}P^{\circ})\}\) 配置間相互作用のもとでは、一つの双極子モードのパウリ遮断が \(H_{12}=\tfrac{\sqrt{2}}{3}G^{1}=+0.18778\,\mathrm{Ha}\)（\(H_{12}^{2}=0.03526\,\mathrm{Ha}^{2}\)）を減らし、静的相関を \(c_2^{2}=4.73\%\)（\(\Delta E_{\mathrm{static}}=1.139\,\mathrm{eV}\)、\(E_{\mathrm{CI}}=-37.29423\,\mathrm{Ha}\)）へ消光する。これは \(\mathrm{C}^{2+}\) の静的相関 \(1.919\,\mathrm{eV}\) のほぼ半分であり、\(I_3=47.89\,\mathrm{eV}\) と \(I_2=24.38\,\mathrm{eV}\) の間のイオン化エネルギーの低下を映す。
+\end{enumerate}
+
+\subsection{中性 \texorpdfstring{\(\mathrm{C}\)}{C} のフント則基底三重項（\texorpdfstring{\(1s^{2}2s^{2}2p^{2}\;^{3}P,{}^{1}D,{}^{1}S\)}{1s2 2s2 2p2 3P, 1D, 1S}）、厳密な \texorpdfstring{\(3:2:1:0\)}{3:2:1:0} パウリ遮断の梯子、および配置間多重項圧縮}
+\label{sec:CI-ground}
+
+ホウ素様 \(\mathrm{C}^{+}\)（\(1s^{2}2s^{2}2p\;^{2}P^{\circ}\)）へ第六電子を加えると、第二の \(\ell=1\) 双極子電子が \(2p\) 副殻へ入り、\(1s^{2}2s^{2}2p^{2}\) 配置は三つの \(LS\) 項、すなわちスピン三重項 \({}^{3}P\)（平行な双対スピノル射線をもつ直交双極子対 \(2p_x\uparrow 2p_y\uparrow\)）、スピン一重項 \({}^{1}D\)、およびスピン一重項 \({}^{1}S\) へ分裂する。これらは厳密な六電子スレーター--コンドン・エネルギー~\cite{dst-boron}
+\begin{equation}
+\label{eq:CI-terms}
+E({}^{3}P)=E_0-\frac{1}{5}F^{2}_{2p,2p},
+\qquad
+E({}^{1}D)=E_0+\frac{1}{25}F^{2}_{2p,2p},
+\qquad
+E({}^{1}S)=E_0+\frac{2}{5}F^{2}_{2p,2p}
+\end{equation}
+に支配される。ここで \(E_0=E_{\mathrm{core}}+2h_{2s}^{\mathrm{eff}}+F^{0}_{2s,2s}+2h_{2p}^{\mathrm{eff}}+4F^{0}_{2s,2p}-\tfrac23 G^{1}_{2s,2p}+F^{0}_{2p,2p}\) である。四重極積分 \(F^{2}_{2p,2p}>0\) の厳密な正値性は、DST においてフントの第一則 \(E({}^{3}P)<E({}^{1}D)<E({}^{1}S)\) を無条件に強制し、厳密な単一配置スレーター間隔比 \(\bigl(E({}^{1}S)-E({}^{1}D)\bigr)/\bigl(E({}^{1}D)-E({}^{3}P)\bigr)=\tfrac32\) を予言する。
+
+式~\eqref{eq:CI-terms} を統一芯 \(1s(\tfrac{91}{16})^{2}\) 上で評価すると、中性炭素の三つの定量的特徴が現れる。
+\begin{enumerate}
+  \item \textbf{ホウ素に対する \(35.7\%\) のイオン化エネルギー急増。} 単一 STO の有理指数 \((b_s,b_p)=(\tfrac{161}{100},\tfrac{157}{100})\) において、中性 \(\mathrm{C}\;{}^{3}P\) は \(H_{11}=-37.622170\,\mathrm{Ha}\)（\(^{12}\mathrm{C}\) で \(-1023.705\,\mathrm{eV}\)）に達し、\(I_1^{\mathrm{det}}=10.0620\,\mathrm{eV}\) を与える。価電子雲は強く収縮する（\(\langle r\rangle_{2s}=1.589\,a_0\)、\(\sqrt{\langle r^{2}\rangle_{2s}}=91.73\,\mathrm{pm}\)、\(\langle r\rangle_{2p}=1.592\,a_0\)、\(\sqrt{\langle r^{2}\rangle_{2p}}=92.31\,\mathrm{pm}\)。中性ホウ素より \(22\%\) 以上小さい）。有理二重ゼータ \(2p\) 軌道
+  \begin{equation}
+  \label{eq:CI-DZ}
+  R_{2p}^{(2)}(r)\propto r\!\left(\mathrm{e}^{-(7/5)r}+\frac{7}{5}\mathrm{e}^{-(17/5)r}\right)
+  \qquad\bigl(\langle r\rangle_{2p}=1.650\,a_0,\;\sqrt{\langle r^{2}\rangle_{2p}}=97.17\,\mathrm{pm}\bigr)
+  \end{equation}
+  へ上げると、中性基底エネルギーは \(E_{\mathrm{DZ}}(\mathrm{C}\;{}^{3}P)=-37.660222\,\mathrm{Ha}\) まで下がり、二重ゼータ・イオン化エネルギーは \(I_1^{\mathrm{DZ}}=10.7938\,\mathrm{eV}\) へ上がる（完全なハートリー--フォック極限 \(E_{\mathrm{HF}}(\mathrm{C})=-37.68862\,\mathrm{Ha}\)、\(I_1^{\mathrm{HF}}=10.786\,\mathrm{eV}\)~\cite{chakravorty1993} に \(0.07\%\) で一致し、相関多参照基準値は \(E_{\mathrm{nr}}=-37.8450\,\mathrm{Ha}\)、\(I_1=11.268\,\mathrm{eV}\)、NIST \(11.2603\,\mathrm{eV}\) に達する）。第六電子は平行スピンをもって互いに直交する双極子軸（\(2p_y\perp 2p_x\)）を占有し、軸間の弱い遮蔽と負の交換 \(-\tfrac15 F^{2}\) を受けるため、有効核電荷は鋭く跳ね上がり、\(I_1(\mathrm{C})=11.260\,\mathrm{eV}\) を \(I_1(\mathrm{B})=8.298\,\mathrm{eV}\) の \(35.7\%\) 上へ持ち上げる。
+  \item \textbf{\(\mathrm{C}^{2+}:\mathrm{C}^{+}:\mathrm{C}:\mathrm{C}^{-}\) にわたる完全な \(3:2:1:0\) パウリ遮断の梯子。} ホウ素のパウリ遮断対励起定理~\cite{dst-boron}を炭素の価電子梯子全体 \(\mathrm{C}^{2+}(2p^{0})\to\mathrm{C}^{+}(2p^{1})\to\mathrm{C}(2p^{2}\;^{3}P)\to\mathrm{C}^{-}(2p^{3}\;^{4}S^{\circ})\) へ拡張すると、加えられた直交 \(2p\) スピン軌道が \(2s^{2}\to 2p_m^{2}\) 相関チャンネルを一つずつ取り除く様子が追跡される。
+  \begin{equation}
+  \label{eq:CI-pauli-3210}
+  \begin{aligned}
+  H_{12}(\mathrm{C}^{2+}\;{}^{1}S)&=\frac{\sqrt{3}}{3}G^{1},
+  &\quad
+  H_{12}(\mathrm{C}^{+}\;{}^{2}P^{\circ})&=\frac{\sqrt{2}}{3}G^{1}, \\
+  H_{12}(\mathrm{C}\;{}^{3}P)&=\frac{1}{3}G^{1},
+  &\quad
+  H_{12}(\mathrm{C}^{-}\;{}^{4}S^{\circ})&=0
+  \quad\Longrightarrow\quad
+  H_{12}^{2}\propto 3:2:1:0.
+  \end{aligned}
+  \end{equation}
+  単一 STO 指数 \((b_s,b_p)=(\tfrac{161}{100},\tfrac{157}{100})\) において、静的 \(2s^{2}\to 2p_z^{2}\) の重みは \(\mathrm{C}^{2+}\) の \(7.81\%\)（\(1.919\,\mathrm{eV}\)）から \(\mathrm{C}^{+}\) の \(4.73\%\)（\(1.139\,\mathrm{eV}\)）を経て中性 \(\mathrm{C}\;{}^{3}P\) の \(2.20\%\)（\(0.504\,\mathrm{eV}\)、\(E_{\mathrm{CI}}(\mathrm{C}\;{}^{3}P)=-37.640703\,\mathrm{Ha}\)）へ順に下がり、三つの双極子軸すべてがスピン上向き電子を運ぶ半充填 \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) において恒等的に消失する（\(0\%\)、\(0\,\mathrm{eV}\)）。
+  \item \textbf{\(2p^{2}\) 多重項比の厳密な \(1:1:4\) 配置間圧縮。} 単一配置の DST では \(F^{2}_{2p,2p}=0.27598\,\mathrm{Ha}\)（二重ゼータでは \(0.25409\,\mathrm{Ha}\)）が \({}^{1}D\) を \(1.659\,\mathrm{eV}\)（NIST：\(1.264\,\mathrm{eV}\)）、\({}^{1}S\) を \(4.148\,\mathrm{eV}\)（NIST：\(2.684\,\mathrm{eV}\)）に置き、厳密な \(3:2\) 比 \((4.148-1.659)/1.659=1.500\) を与える。観測はこれよりかなり小さい比 \((2.684-1.264)/1.264=1.124\) を示す。三項すべてにわたる厳密な \(2\times 2\) の \(\{2s^{2}2p^{2},\,2p^{4}\}\) 配置間相互作用は、その理由を明らかにする。\({}^{3}P\) と \({}^{1}D\) は開いた対チャンネルを一つだけ保持する（\(H_{12}=\tfrac13 G^{1}=+0.12345\,\mathrm{Ha}\)、\(c_2^{2}=2.20\%\)、\(\Delta E_{\mathrm{static}}=0.504\,\mathrm{eV}\)）のに対し、全対称一重項 \(|2s^{2}2p^{2};{}^{1}S\rangle=\tfrac{1}{\sqrt{3}}\sum_a|2s^{2}2p_a^{2}\rangle\) は項あたり二つの \(2p^{4}\) 行列式へ結合し、非対角行列要素を \(H_{12}({}^{1}S)=\tfrac23 G^{1}=+0.24690\,\mathrm{Ha}\) へ倍加する。
+  \begin{equation}
+  \label{eq:CI-114}
+  H_{12}^{2}({}^{3}P):H_{12}^{2}({}^{1}D):H_{12}^{2}({}^{1}S)=1:1:4.
+  \end{equation}
+  したがって静的 \(2s^{2}\to 2p^{2}\) 相関は \({}^{1}S\) を \(1.899\,\mathrm{eV}\)（\(c_2^{2}=7.40\%\)）下げ、これは \({}^{3}P\) および \({}^{1}D\) の \(0.504\,\mathrm{eV}\) シフトのほぼ四倍である。その結果 \(E_{\mathrm{CI}}({}^{1}S)-E_{\mathrm{CI}}({}^{3}P)\) は \(4.506\,\mathrm{eV}\) から \(3.111\,\mathrm{eV}\)（NIST \(2.684\,\mathrm{eV}\) へ接近）まで下がり、静的相関が観測される炭素多重項比を \(3/2\) より十分下へ圧縮する理由が直接示される。
+\end{enumerate}
+
+\subsection{半充填四重項陰イオン \texorpdfstring{\(\mathrm{C}^{-}\)}{C-}（\texorpdfstring{\(1s^{2}2s^{2}2p^{3}\;^{4}S^{\circ}\)}{1s2 2s2 2p3 4So}）と束縛励起 \texorpdfstring{\({}^{2}D^{\circ}\)}{2Do}}
+\label{sec:C-anion}
+
+中性炭素は第三の直交双極子モード（\(2p_z\)）を空のまま残すため、第七電子を球対称な半充填 \(2p^{3}\) 四重項 \(\mathrm{C}^{-}\)（\(1s^{2}2s^{2}2p^{3}\;^{4}S^{\circ}_{3/2}\)）へ強く束縛できる。レーザー光脱離で精密に測定された電子親和力は \(\mathrm{EA}(\mathrm{C})=10{,}179.67(1)\,\mathrm{cm}^{-1}=1.262118\,\mathrm{eV}\) であり~\cite{scheer1998c,bresteau2016}、ホウ素の \(0.2797\,\mathrm{eV}\) の \(4.5\) 倍を超える。三つの価電子を \(2p\) 副殻へ置くと、\(1s^{2}2s^{2}2p^{3}\) 配置は厳密な七電子スレーター--コンドン代数に支配される三つの \(LS\) 項へ分裂する。
+\begin{equation}
+\label{eq:Cminus-terms}
+E({}^{4}S^{\circ})=E_0'-\frac{3}{5}F^{2}_{2p,2p},
+\qquad
+E({}^{2}D^{\circ})=E_0'-\frac{6}{25}F^{2}_{2p,2p},
+\qquad
+E({}^{2}P^{\circ})=E_0',
+\end{equation}
+ここで \(E_0'=E_{\mathrm{core}}+2h_{2s}^{\mathrm{eff}}+F^{0}_{2s,2s}+3h_{2p}^{\mathrm{eff}}+6F^{0}_{2s,2p}-G^{1}_{2s,2p}+3F^{0}_{2p,2p}\) である。あらゆる正の四重極積分 \(F^{2}_{2p,2p}>0\) に対し、式~\eqref{eq:Cminus-terms} はフントの順序 \(E({}^{4}S^{\circ})<E({}^{2}D^{\circ})<E({}^{2}P^{\circ})\) を、厳密なスレーター間隔比 \(\bigl(E({}^{2}P^{\circ})-E({}^{2}D^{\circ})\bigr)/\bigl(E({}^{2}D^{\circ})-E({}^{4}S^{\circ})\bigr)=\tfrac{6/25}{9/25}=\tfrac{2}{3}\) とともに強制する。
+
+決定的なことに、第七電子を \(2p_z\uparrow\) へ付加すると、新しい平行スピン交換安定化が二つ（\(2p_x\uparrow\) および \(2p_y\uparrow\) の双方との間）得られ、\(2p\text{--}2p\) 交換利得の総量は中性 \(\mathrm{C}\;{}^{3}P\) の \(-\tfrac15 F^{2}\) から \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) の \(-\tfrac35 F^{2}\) へ三倍になる。その直接の帰結として、\(\mathrm{Li}^{-}\) および \(\mathrm{B}^{-}\)（いずれも単一配置ハートリー--フォック段階では厳密に非束縛のまま残る~\cite{dst-lithium,dst-boron}）と異なり、\(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) は単一行列式の二重ゼータ段階ですでに中性 \(\mathrm{C}\;{}^{3}P\) より厳密に下へ束縛される。
+\begin{itemize}
+  \item 三つの \(2p\) 電子をすべて単一の共有 STO \((b_s,b_p)=(\tfrac{77}{50},\tfrac{67}{50})\) に拘束すると \(E_{\mathrm{1STO}}(\mathrm{C}^{-}\;{}^{4}S^{\circ})=-37.573947\,\mathrm{Ha}\) となる（拡散した陰イオンハローを収容するにはなお狭すぎる）。\(2p\) 動径分布を、同一の \(1s(\tfrac{91}{16})^{2}\) 芯上の有理二重ゼータ軌道 \(R_{2p}^{(2)}(r)\propto r\bigl(\mathrm{e}^{-(11/10)r}+\tfrac{11}{5}\mathrm{e}^{-(13/5)r}\bigr)\)（\(\langle r\rangle_{2p}=1.995\,a_0\)、\(\sqrt{\langle r^{2}\rangle_{2p}}=118.5\,\mathrm{pm}\)）へ緩和すると、単一行列式エネルギーは
+  \begin{equation}
+  \label{eq:Cminus-DZ}
+  E_{\mathrm{DZ}}(\mathrm{C}^{-}\;{}^{4}S^{\circ})=-37.666119\,\mathrm{Ha}
+  \quad\bigl({}^{12}\mathrm{C}^{-}\text{ で }-1024.900\,\mathrm{eV}\bigr)
+  \end{equation}
+  まで鋭く下がり、\(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) を単一 STO の中性 \(\mathrm{C}\)（\(-37.622170\,\mathrm{Ha}\)）より \(+1.1958\,\mathrm{eV}\)、二重ゼータの中性 \(\mathrm{C}\)（\(-37.660222\,\mathrm{Ha}\)）より \(+0.1604\,\mathrm{eV}\) だけ厳密に下へ束縛する（完全なハートリー--フォック極限 \(E_{\mathrm{HF}}(\mathrm{C}^{-})=-37.70884\,\mathrm{Ha}\) に並行し、これは \(\mathrm{C}^{-}\) を \(\mathrm{EA}_{\mathrm{HF}}=+0.550\,\mathrm{eV}>0\) だけ束縛する）。
+  \item 式~\eqref{eq:CI-pauli-3210} は \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) における \(2s^{2}\to 2p^{2}\) 静的相関を完全にパウリ遮断するため、ハートリー--フォックから厳密な電子親和力 \(\mathrm{EA}(\mathrm{C})=1.2621\,\mathrm{eV}\)（\(E_{\mathrm{nr}}(\mathrm{C}^{-})\approx -37.8914\,\mathrm{Ha}\)）までの残る \(+0.71\,\mathrm{eV}\) の束縛は、動的な \(2p\text{--}2p\) および \(2s\text{--}2p\) 角度対相関（\(2p^{2}\to 3d^{2}\) など）からきれいに生じる。
+  \item さらに、式~\eqref{eq:Cminus-terms} の \({}^{4}S^{\circ}\to{}^{2}D^{\circ}\) 分裂は \(\frac{9}{25}F^{2}_{2p,2p}\) にすぎない（遮蔽なし二重ゼータの \(F^{2}=0.2071\,\mathrm{Ha}\) に対応する \(2.029\,\mathrm{eV}\) は、相関の後に観測値 \(1.229\,\mathrm{eV}\) まで下がる）。したがって励起二重項 \(\mathrm{C}^{-}\;{}^{2}D^{\circ}\) は中性 \(\mathrm{C}\;{}^{3}P\) のわずか \(33\,\mathrm{meV}\) 下に立ち、\(\mathrm{C}^{-}\) は束縛した励起電子項を支える最も軽い原子負イオンとなる（さらに \(\tfrac23\) 高い \({}^{2}P^{\circ}\) は脱離連続体の中で非束縛である~\cite{scheer1998c}）。
+\end{itemize}
+
+表~\ref{tab:energies} は、\(\ell_E=\ell_Q\) における完全な七段階の \(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\) 電荷系列を、NIST および光脱離の観測と並べてまとめる。
+
+\begin{table}[ht]
+\centering
+\caption{\(\ell_E=\ell_Q\) における定常ボーム--シュレーディンガー釣り合いから得た \(^{12}\mathrm{C}\)（\(\mathrm{C}\,\mathrm{VI}\) から \(\mathrm{C}^{-}\) まで）の基底状態束縛エネルギー、逐次イオン化エネルギー、および電子親和力。観測~\cite{nist-c,scheer1998c,bresteau2016}と比較する（排除された \(\ell_C\) の行は参照として示す）。}
+\label{tab:energies}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}L{0.40\textwidth}rrr@{}}
+\toprule
+模型 / 状態 & \(|E_{\mathrm{tot}}|\) (Ha) & \(|E_{\mathrm{tot}}|\) (eV) & 束縛段 (eV) \\
+\midrule
+古典正八面体（\(\ell_C\)、排除） & --- & \(2.017\times 10^{4}\) & --- \\
+\(\mathrm{C}\,\mathrm{VI}\) 一次ずれ（\(\ell_C\)、排除） & --- & \(318.23\) & \(I_6=318.23\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{VI}\) \(1s_{1/2}\) 非相対論 / ディラック（\(\ell_Q\)） & \(18.00000\) & \(489.783\) / \(490.017\) & \(I_6=489.783\) / \(490.017\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{V}\) \(1^{1}S_{0}\) 一項遮蔽、\(\zeta_*=91/16\) & \(32.34766\) & \(880.1843\) & \(I_5=390.4018\) \\
+\(\mathrm{C}\,\mathrm{V}\) \(1^{1}S_{0}\) 三項ヒレロース \((1,u,t^{2})\) & \(32.40340\) & \(881.7002\) & \(I_5=391.9176\) \\
+\(\mathrm{C}\,\mathrm{V}\) \(1^{1}S_{0}\) 六項ヒレロース（反跳を含む） & \(32.40526\) & \(881.7508\) & \(I_5=391.9683\) \\
+\(\mathrm{C}\,\mathrm{V}\) \(1^{1}S_{0}\) ヒレロース--ペケリス極限~\cite{pekeris1958} & \(32.40625\) & \(881.7777\) & \(I_5=391.9951\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{IV}\) \(2^{2}S_{1/2}\) 二パラメータ / 三パラメータ行列式 & \(34.68956\) / \(34.71280\) & \(943.908\) / \(944.540\) & \(I_4=63.724\) / \(64.356\) \\
+\(\mathrm{C}\,\mathrm{IV}\) \(2^{2}S_{1/2}\) HF / ヒレロース極限~\cite{yan1998} & \(34.72606\) / \(34.77551\) & \(944.901\) / \(946.247\) & \(I_4=64.348\) / \(64.468\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{III}\) \(2^{1}S_{0}\) 単一行列式 / \(2\times 2\) CI \((2s^{2}+2p^{2})\) & \(36.36987\) / \(36.44042\) & \(989.630\) / \(991.549\) & \(I_3=45.722\) / \(47.641\) \\
+\(\mathrm{C}\,\mathrm{III}\) \(2^{1}S_{0}\) HF / 相関極限~\cite{chakravorty1993} & \(36.40850\) / \(36.53485\) & \(990.681\) / \(994.119\) & \(I_3=45.779\) / \(47.872\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{II}\) \(2^{2}P^{\circ}\) 1-STO / 2-STO \(2p\) 行列式 & \(37.25238\) / \(37.26354\) & \(1013.643\) / \(1013.946\) & \(I_2=24.013\) / \(24.317\) \\
+\(\mathrm{C}\,\mathrm{II}\) \(2^{2}P^{\circ}\) HF / 相関極限~\cite{chakravorty1993} & \(37.29222\) / \(37.43088\) & \(1014.727\) / \(1018.500\) & \(I_2=24.046\) / \(24.381\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{I}\) \(2^{3}P\) 1-STO / 2-STO \(2p\) 行列式 & \(37.62217\) / \(37.66022\) & \(1023.705\) / \(1024.740\) & \(I_1=10.062\) / \(10.794\) \\
+\(\mathrm{C}\,\mathrm{I}\) \(2^{3}P\) \(2\times 2\) CI \((2s^{2}2p^{2}+2p^{4})\) & \(37.64070\) & \(1024.209\) & \(I_1^{\mathrm{CI}}=9.428\) \\
+\(\mathrm{C}\,\mathrm{I}\) \(2^{3}P\) HF / 相関極限~\cite{chakravorty1993} & \(37.68862\) / \(37.84500\) & \(1025.513\) / \(1029.768\) & \(I_1=10.786\) / \(11.268\) \\
+\midrule
+\(\mathrm{C}^{-}\) \(2^{4}S^{\circ}\) 2-STO \(2p\) 行列式（束縛） & \(37.66612\) & \(1024.900\) & \(\mathrm{EA}=1.196\text{ / }0.160\) \\
+\(\mathrm{C}^{-}\) \(2^{4}S^{\circ}\) HF / 相関極限 & \(37.70884\) / \(37.89138\) & \(1026.063\) / \(1031.030\) & \(\mathrm{EA}=0.550\text{ / }1.262\) \\
+\midrule
+観測（\(^{12}\mathrm{C}\)、\(\mathrm{C}^{-}\)）~\cite{nist-c,bresteau2016} & --- & \(1030.1084\) & \(11.3\)/\(24.4\)/\(47.9\)/\(64.5\)/\(392\)/\(490\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{\texorpdfstring{\(p\)}{p} ブロックおよびイオンスペクトル、微視的ブライト--パウリ微細構造、および \texorpdfstring{\(^{13}\mathrm{C}\)}{13C} 超微細構造}
+\label{sec:seat}
+% ============================================================================
+
+\subsection{中性 \texorpdfstring{\(\mathrm{C}\)}{C} のスピン--軌道三重項代数（\texorpdfstring{\(^{3}P_{0,1,2}\)}{3P\_0,1,2}）と \texorpdfstring{\(\mathrm{C}\,\mathrm{I}\text{--}\mathrm{IV}\)}{C I-IV} にわたる微視的ブライト--パウリ微細構造}
+
+炭素の開いた \(2p^{2}\) 基底多様体は、周期表で最も軽い中性スピン--軌道三重項を導入し、厳密なランデ \(g\) 因子と、四つの価電子電荷状態にわたる微視的ブライト--パウリ分裂を与える。
+\begin{itemize}
+  \item \textbf{中性 \(\mathrm{C}\)（\(1s^{2}2s^{2}2p^{2}\;^{3}P_{0,1,2}\)）。} 軌道双極子モーメント \(L=1\)（\(g_L=1\)）を平行な双対スピノル三重項 \(S=1\)（\(g_s=2\)）へ結合すると、九次元の \(^{3}P\) 多様体は \(J=0\)（一重項、非磁性基底準位）、\(J=1\)（三重項）、および \(J=2\)（五重項）へ分裂し、厳密なディラック--ランデ因子
+  \begin{equation}
+  \label{eq:lande}
+  g_J=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}
+  \qquad\Longrightarrow\qquad
+  g({}^{3}P_{1})=g({}^{3}P_{2})=\frac{3}{2}
+  \end{equation}
+  をもつ。微視的ブライト--パウリ核スピン--軌道演算子、閉殻ガウス遮蔽 \(D(2p,c)\)、ブルーム--ワトソン交換スピン他軌道積分 \(A(2p,c)\)~\cite{blume1962,dst-boron}、および開殻 \(2p\text{--}2p\) マービン・スピン自身プラス・スピン他軌道遮蔽 \(-5M^{0}(2p,2p)\)（\(M^{0}(2p,2p)=\frac{\alpha^{2}}{4}D(2p,2p)\,\mathrm{Ha}_{\mathrm{C}}\)~\cite{blume1963}）を評価すると、適合した \(Z_{\mathrm{eff}}\) は一切除かれる。
+  \begin{equation}
+  \label{eq:bp-so-C}
+  \zeta_{2p}^{\mathrm{BP}}(\mathrm{C}\;{}^{3}P)
+  =\frac{\alpha^{2}}{2}\!\left[
+    6\langle r^{-3}\rangle_{2p}
+    -\sum_{c\in\{1s,2s\}}\bigl(2D(2p,c)-6A(2p,c)\bigr)
+  \right]\mathrm{Ha}_{\mathrm{C}}
+  -5M^{0}(2p,2p).
+  \end{equation}
+  有理二重ゼータ \(2p\) 軌道~\eqref{eq:CI-DZ}（\(\langle r^{-3}\rangle_{2p}=1.7241\,a_0^{-3}\)、ハートリー--フォック \(1.692\,a_0^{-3}\) に近い）上で、芯遮蔽定数は \(\zeta_{\mathrm{core}}=32.788\,\mathrm{cm}^{-1}\)、開殻マービン積分は \(M^{0}=0.422\,\mathrm{cm}^{-1}\) と評価され、\(\zeta_{2p}^{\mathrm{BP}}\) は \(30.680\,\mathrm{cm}^{-1}\) まで下がる。ランデ間隔則 \(E(J)=\tfrac12 A_{LS}[J(J+1)-4]\)（\(A_{LS}=\tfrac12\zeta_{2p}^{\mathrm{BP}}\)）のもとで、これは \({}^{3}P_{2}\text{--}{}^{3}P_{0}\) の全幅
+  \begin{equation}
+  \label{eq:CI-bp-fs}
+  \Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}\;2p^{2}\;{}^{3}P_{2}\text{--}{}^{3}P_{0})
+  =3A_{LS}=\frac{3}{2}\zeta_{2p}^{\mathrm{BP}}=46.02\,\mathrm{cm}^{-1}
+  \end{equation}
+  を予言し、観測された NIST 幅 \(43.414\,\mathrm{cm}^{-1}\) を近く再現する（\(J=0\to 1\)：\(16.417\,\mathrm{cm}^{-1}=492.16\,\mathrm{GHz}\)、よく知られた天体物理の \([\mathrm{C}\,\mathrm{I}]\) \(609\,\mu\mathrm{m}\) サブミリ波線。\(J=1\to 2\)：\(26.997\,\mathrm{cm}^{-1}=809.34\,\mathrm{GHz}\)、\([\mathrm{C}\,\mathrm{I}]\) \(370\,\mu\mathrm{m}\) 線~\cite{nist-c}。二電子スピン--スピン結合は、観測比 \(27.00/16.42=1.645\) を純粋なスピン--軌道ランデ比 \(2.00\) よりわずかに下へずらす）。
+  \item \textbf{ホウ素様 \(\mathrm{C}^{+}\)（\(1s^{2}2s^{2}2p\;^{2}P^{\circ}_{1/2,3/2}\)）と天体物理の \([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) 冷却線。} 式~\eqref{eq:bp-so-C}（\(2p\text{--}2p\) 項を除く）を有理二重ゼータの \(\mathrm{C}^{+}\) \(2p\) 軌道（\(\langle r^{-3}\rangle_{2p}=2.2509\,a_0^{-3}\)）へ適用すると、
+  \begin{equation}
+  \label{eq:CII-bp-fs}
+  \Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{+}\;2p\;{}^{2}P^{\circ}_{3/2}\text{--}{}^{2}P^{\circ}_{1/2})
+  =\frac{3}{2}\zeta_{2p}^{\mathrm{BP}}=64.51\,\mathrm{cm}^{-1}
+  \end{equation}
+  が直接得られ、適合パラメータなしで観測された \([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) 星間冷却線（\(63.42\,\mathrm{cm}^{-1}\)、\(1.9005\,\mathrm{THz}\)~\cite{nist-c}）の \(101.7\%\) を回復し、あわせて厳密なディラック--ランデ因子 \(g({}^{2}P_{1/2})=\tfrac23\) および \(g({}^{2}P_{3/2})=\tfrac43\) を与える。
+  \item \textbf{より高いイオン（\(\mathrm{C}^{2+}\;2s2p\;{}^{3}P^{\circ}\)、\(\mathrm{C}^{3+}\;2p\;{}^{2}P^{\circ}\)）と半充填 \(\mathrm{C}^{-}\)。} リチウム様 \(\mathrm{C}^{3+}\) の二重ゼータ \(2p\) 軌道 \((b_1,b_2,c_2)=(2,\tfrac{19}{5},\tfrac25)\) 上で、微視的ブライト--パウリ表式~\eqref{eq:bp-so-C}（\(2s\) 項も \(2p\text{--}2p\) 項も含まない）は二重項分裂 \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{3+}\;2p\;{}^{2}P^{\circ})=99.98\,\mathrm{cm}^{-1}\)（NIST：\(107.1\,\mathrm{cm}^{-1}\)）を与える。励起三重項 \(\mathrm{C}^{2+}\;2s2p\;{}^{3}P^{\circ}\) については、開いた平行スピン \(2s\uparrow\) の遮蔽演算子 \(-3D(2p,2s)+6A(2p,2s)\) を二指数 \(2p\) 軌道 \(R_{2p}^{(2)}(r)\propto r\bigl(\mathrm{e}^{-(9/5)r}+\tfrac35\mathrm{e}^{-(17/5)r}\bigr)\) と組むと、予言される三重項全幅は単一 STO 値 \(60.94\,\mathrm{cm}^{-1}\) から \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{2+}\;2s2p\;{}^{3}P^{\circ})=74.93\,\mathrm{cm}^{-1}\) へ上がり、適合パラメータなしで NIST 幅 \(79.96\,\mathrm{cm}^{-1}\) の \(93.7\%\) を回復する。半充填 \(\mathrm{C}^{-}\)（\(2p^{3}\;^{4}S^{\circ}_{3/2}\)）では軌道角運動量が恒等的に消失し（\(L=0\)）、一次のスピン--軌道分裂は完全に消え、厳密なディラック因子 \(g({}^{4}S^{\circ}_{3/2})=2\) をもつ純粋なスピン四重項が残る。
+\end{itemize}
+
+\subsection{天体物理の \texorpdfstring{\(\mathrm{C}\,\mathrm{IV}\)}{C IV}、\texorpdfstring{\(\mathrm{C}\,\mathrm{III}\)}{C III}、および \texorpdfstring{\(\mathrm{C}\,\mathrm{II}\)}{C II} スペクトル、配置間双極子干渉、および寿命}
+\label{sec:ions-spec}
+
+炭素のイオン化紫外線は、恒星大気、星雲、および銀河間物質の主要な診断標識である。DST の統一芯 \(1s(\tfrac{91}{16})^{2}\) 汎関数を \(\mathrm{C}\,\mathrm{IV}\)、\(\mathrm{C}\,\mathrm{III}\)、および \(\mathrm{C}\,\mathrm{II}\) にわたって評価すると、三つの梯子がすべて定量的に再現される（表~\ref{tab:c-ions-spec}）。
+\begin{enumerate}
+  \item \textbf{アルカリ様 \(\mathrm{C}\,\mathrm{IV}\)（\(\mathrm{C}^{3+}\)）。} 直交化価電子軌道 \(2s_{\perp}(\tfrac{39}{20})\)、\(2p(\tfrac{211}{100})\)、\(3s_{\perp}(\tfrac{121}{100})\)（\(1s\) と \(2s\) の双方に直交化）、\(3p_{\perp}(\tfrac{121}{100})\)、および水素様 \(Z_{\mathrm{eff}}=4\) 軌道 \(3d(\tfrac43)\) を用いると、リッツ量子欠損 \(\delta_{n\ell}=n-4/\sqrt{2T_{n\ell}}\) は \(\delta_{2s}=0.152\)、\(\delta_{3s}=0.130\)、\(\delta_{2p}=0.031\)、\(\delta_{3p}=0.031\)、および \(\delta_{3d}=0.0006\) となり、リチウム等電子系列に沿う \(\delta_{2s}\) の滑らかな収縮（\(0.40\to 0.26\to 0.19\to 0.15\)）を続ける。よく知られたクエーサー／恒星の紫外共鳴二重項 \(2^{2}P\to 2^{2}S\) は \(\Delta E=0.27916\,\mathrm{Ha}=7.596\,\mathrm{eV}\)（\(163.22\,\mathrm{nm}\)、NIST 二重項 \(154.82/155.08\,\mathrm{nm}\)、重心 \(154.91\,\mathrm{nm}\)）と評価され、真空紫外線 \(3p\to 2s\)（\(31.76\,\mathrm{nm}\)、NIST \(31.24\,\mathrm{nm}\)）、\(3s\to 2p\)（\(41.74\,\mathrm{nm}\)、NIST \(41.97\,\mathrm{nm}\)）、および \(3d\to 2p\)（\(38.83\,\mathrm{nm}\)、NIST \(38.41\,\mathrm{nm}\)）は NIST に \(0.5\%\text{--}1.7\%\) で一致する。\(|\langle R_{2s}^{\perp}|r|R_{2p}\rangle|^{2}=1.5164\,a_0^{2}\) から、振動子強度 \(f_{2s\to 2p}^{\mathrm{DST}}=\tfrac23\Delta E|\langle r\rangle|^{2}=0.2822\)（基準値 \(0.286\)~\cite{yan1998}）は放射寿命
+  \begin{equation}
+  \label{eq:CIV-lifetime}
+  A_{2p\to 2s}=\frac{2\alpha^{3}}{3}(\Delta E)^{2}f_{2s\to 2p}\,\frac{E_h}{\hbar}=2.356\times 10^{8}\,\mathrm{s}^{-1},
+  \quad
+  \tau_{\mathrm{DST}}(\mathrm{C}^{3+}\;2^{2}P)=4.245\,\mathrm{ns}
+  \;(\text{基準値： }3.77\,\mathrm{ns})
+  \end{equation}
+  を予言する。
+  \item \textbf{ベリリウム様 \(\mathrm{C}\,\mathrm{III}\)（\(\mathrm{C}^{2+}\)）、\(\{2s2p,2p3d\}\) の \(2^{1}P\) 配置間相互作用、および破壊的な配置間双極子干渉。} 統一 \(1s(\tfrac{91}{16})^{2}\) 芯上で四電子の一重項--三重項汎関数を評価すると、星雲の相互結合準位 \(2s2p\;^{3}P^{\circ}\) は配置間相互作用基底状態 \(E_{\mathrm{CI}}(\mathrm{C}^{2+})\) の \(6.601\,\mathrm{eV}\) 上に立つ（NIST：\(6.500\,\mathrm{eV}\)、天体物理の \([\mathrm{C}\,\mathrm{III}]\) \(190.87\,\mathrm{nm}\) 紫外線を生み、DST は \(187.8\,\mathrm{nm}\) を予言する）。三重項 \(2s3s\;^{3}S_{1}\) は \(29.861\,\mathrm{eV}\)（NIST：\(29.535\,\mathrm{eV}\)、真空紫外三重項 \(3^{3}S\to 2^{3}P\) は \(53.30\,\mathrm{nm}\)、NIST \(53.83\,\mathrm{nm}\)）、一重項 \(2s3s\;^{1}S_{0}\) は \(31.507\,\mathrm{eV}\)（NIST：\(30.645\,\mathrm{eV}\)）に立つ。強い真空紫外共鳴 \(2^{1}S_{0}\to 2^{1}P_{1}\)（NIST：\(12.690\,\mathrm{eV}\)、\(97.702\,\mathrm{nm}\)）上で、単一配置の \(2s2p\;{}^{1}P^{\circ}\) は \((b_s,b_p)=(\tfrac{19}{10},\tfrac{19}{10})\) において \(H_{11}=-35.91298\,\mathrm{Ha}\)（\(14.35\,\mathrm{eV}\)、\(86.4\,\mathrm{nm}\)）に立つ。\(b_d=\tfrac{11}{5}\) の \(2\times 2\) \(\{2s2p,2p3d\}\;({}^{1}P^{\circ})\) 配置間相互作用（\(H_{22}=-34.14781\,\mathrm{Ha}\)、二乗結合 \(H_{12}^{2}=0.07829\,\mathrm{Ha}^{2}\)）を起動すると、\(2^{1}P_{1}\) エネルギーは \(E_{\mathrm{CI}}(2^{1}P)=-35.95627\,\mathrm{Ha}\) まで下がり、予言される \(2^{1}P_{1}\to 2^{1}S_{0}\) 遷移は \(13.174\,\mathrm{eV}\)（\(94.11\,\mathrm{nm}\)、NIST 波長 \(97.702\,\mathrm{nm}\) の \(3.7\%\) 以内）へ精密化される。同時に、\(2s^{2}\text{--}2p^{2}\) 配置間相互作用基底状態~\eqref{eq:CIII-CI} は、\(\mathrm{Be}\) および \(\mathrm{B}^{+}\) に見いだされたものと同一の破壊的双極子干渉を生む~\cite{dst-beryllium,dst-boron}。
+  \begin{equation}
+  \label{eq:CIII-dipole-interf}
+  D_{\mathrm{CI}}=c_1\langle 2s_{\mathrm{CI}}|2s'\rangle\langle 2s_{\mathrm{CI}}|r|2p'\rangle
+  +\frac{c_2}{\sqrt{3}}\langle 2p_{\mathrm{CI}}|2p'\rangle\langle 2p_{\mathrm{CI}}|r|2s'\rangle
+  =1.0814\,a_0
+  \qquad\bigl(D_{\mathrm{unc}}=1.3474\,a_0\bigr).
+  \end{equation}
+  これは \(2^{1}S_{0}\to 2^{1}P_{1}\) 遷移の二乗双極子振幅を \(35.6\%\)（\((D_{\mathrm{CI}}/D_{\mathrm{unc}})^{2}=0.644\)）抑制し、吸収振動子強度 \(f=\tfrac43\Delta E\,D^{2}\) を過大評価された無相関値 \(1.277\) から \(0.822\)（単一配置 DST の \(\Delta E\)）および \(0.727\)（NIST の \(\Delta E\)）へ下げ、相関基準値 \(f=0.757\) を挟み、サブナノ秒の放射寿命 \(\tau(\mathrm{C}^{2+}\;2^{1}P_{1})=0.590\,\mathrm{ns}\)（基準値 \(0.567\,\mathrm{ns}\)）を与える。
+  \item \textbf{ホウ素様 \(\mathrm{C}\,\mathrm{II}\)（\(\mathrm{C}^{+}\)）。} \((b_s,b_p)=(\tfrac74,\tfrac{44}{25})\) で \(2s2p^{2}\) 多重項を評価すると、準安定四重項 \(2s2p^{2}\;^{4}P\) が最低に置かれ（NIST：\(5.332\,\mathrm{eV}\)、紫外相互結合線 \(232.6\,\mathrm{nm}\)）、顕著な天体物理の真空紫外二重項 \(2s2p^{2}\;^{2}D\to 2s^{2}2p\;^{2}P^{\circ}\) が \(9.371\,\mathrm{eV}\)（\(132.3\,\mathrm{nm}\)、NIST \(9.290\,\mathrm{eV}\)、\(133.45/133.57\,\mathrm{nm}\)、\(0.9\%\) 以内）に予言され、続いて \(2s2p^{2}\;^{2}S\)（\(12.40\,\mathrm{eV}\)、NIST \(11.96\,\mathrm{eV}\)）および \(2s2p^{2}\;^{2}P\)（\(14.63\,\mathrm{eV}\)、NIST \(13.72\,\mathrm{eV}\)）が続く。
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{\(\mathrm{C}\,\mathrm{IV}\)（\(\mathrm{C}^{3+}\)）の価電子束縛エネルギー \(T_{n\ell}\)（Ha）と量子欠損 \(\delta_{n\ell}\)（\(Z_{\mathrm{eff}}=4\)）、ならびに \(\ell_E=\ell_Q\) における DST の \(\mathrm{C}\,\mathrm{IV}\)、\(\mathrm{C}\,\mathrm{III}\)、および \(\mathrm{C}\,\mathrm{II}\) の低励起と天体物理遷移。NIST データ~\cite{nist-c}と比較する。}
+\label{tab:c-ions-spec}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrr@{\quad}lrr@{}}
+\toprule
+\(\mathrm{C}\,\mathrm{IV}\) 項 & \(T_{\mathrm{DST}}\) & \(T_{\mathrm{NIST}}\) & \(\delta_{\mathrm{DST}}\) & \(\delta_{\mathrm{NIST}}\) & 遷移（\(\mathrm{C}\,\mathrm{IV}\) / \(\mathrm{C}\,\mathrm{III}\) / \(\mathrm{C}\,\mathrm{II}\)） & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(2^{2}S\)（\(b=\tfrac{39}{20}\)） & \(2.3419\) & \(2.3702\) & \(0.152\) & \(0.163\) & \(\mathrm{C}\,\mathrm{IV}\;2p\to 2s\)（紫外二重項） & \(163.22\) & \(154.91\) \\
+\(2^{2}P\)（\(b=\tfrac{211}{100}\)） & \(2.0627\) & \(2.0760\) & \(0.031\) & \(0.037\) & \(\mathrm{C}\,\mathrm{IV}\;3p\to 2s\)（真空紫外） & \(31.76\) & \(31.24\) \\
+\(3^{2}S\)（\(b=\tfrac{121}{100}\)） & \(0.9710\) & \(0.9901\) & \(0.130\) & \(0.158\) & \(\mathrm{C}\,\mathrm{IV}\;3s\to 2p\)（真空紫外） & \(41.74\) & \(41.97\) \\
+\(3^{2}P\)（\(b=\tfrac{121}{100}\)） & \(0.9073\) & \(0.9114\) & \(0.031\) & \(0.037\) & \(\mathrm{C}\,\mathrm{IV}\;3d\to 2p\)（真空紫外） & \(38.83\) & \(38.41\) \\
+\(3^{2}D\)（\(b=\tfrac43\)） & \(0.8893\) & \(0.8901\) & \(0.0006\) & \(0.002\) & \(\mathrm{C}\,\mathrm{III}\;2^{3}P_{1}\to 2^{1}S_{0}\)（星雲） & \(187.8\) & \(190.87\) \\
+\midrule
+\(\mathrm{C}\,\mathrm{III}\) / \(\mathrm{C}\,\mathrm{II}\) 項 & \multicolumn{2}{r}{\(\Delta E_{\mathrm{DST}}\) (eV)} & \multicolumn{2}{r}{\(\Delta E_{\mathrm{NIST}}\) (eV)} & \(\mathrm{C}\,\mathrm{III}\;3^{3}S\to 2^{3}P\)（真空紫外三重項） & \(53.30\) & \(53.83\) \\
+\(\mathrm{C}\,\mathrm{III}\;2s2p\;^{3}P^{\circ}\) / \(^{1}P^{\circ}\)（CI） & \multicolumn{2}{r}{\(6.601\) / \(13.17\)} & \multicolumn{2}{r}{\(6.500\) / \(12.69\)} & \(\mathrm{C}\,\mathrm{III}\;2^{1}P_{1}\to 2^{1}S_{0}\)（CI 真空紫外） & \(94.11\) & \(97.70\) \\
+\(\mathrm{C}\,\mathrm{III}\;2s3s\;^{3}S\) / \(^{1}S\) & \multicolumn{2}{r}{\(29.86\) / \(31.51\)} & \multicolumn{2}{r}{\(29.54\) / \(30.65\)} & \(\mathrm{C}\,\mathrm{III}\;3^{3}S\to 2^{3}P\)（真空紫外三重項） & \(53.30\) & \(53.83\) \\
+\(\mathrm{C}\,\mathrm{II}\;2s2p^{2}\;^{2}D\) / \(^{2}S\) & \multicolumn{2}{r}{\(9.371\) / \(12.40\)} & \multicolumn{2}{r}{\(9.290\) / \(11.96\)} & \(\mathrm{C}\,\mathrm{II}\;2s2p^{2}\;^{2}D\to 2p\;^{2}P^{\circ}\) & \(132.3\) & \(133.5\) \\
+\(\mathrm{C}\,\mathrm{VI}\;2p\to 1s\)（ライマン \(\alpha\)） & \multicolumn{2}{r}{\(367.34\)} & \multicolumn{2}{r}{\(367.51\)} & \(\mathrm{C}\,\mathrm{II}\;2p\;^{2}P^{\circ}\)（\([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\)） & \(64.51\,\mathrm{cm}^{-1}\) & \(63.42\,\mathrm{cm}^{-1}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{中性 \texorpdfstring{\(\mathrm{C}\,\mathrm{I}\)}{C I} の \texorpdfstring{\(p\)}{p} ブロックスペクトル：\texorpdfstring{\(2s2p^{3}\;^{5}S^{\circ}\)}{2s2p3 5So} 四価昇位五重項と \texorpdfstring{\(2s^{2}2p\,nl\)}{2s2 2p nl} リュードベリ系列}
+\label{sec:CI-spec}
+
+中性炭素は、\(1s^{2}2s^{2}2p^{2}\;^{3}P_{0}\) の上に絡み合った三つの低励起多様体を示す。配置内一重項 \({}^{1}D_{2}\)（\(1.264\,\mathrm{eV}\)、禁制近赤外線 \({}^{1}D_{2}\to{}^{3}P_{1,2}\) は \(982.4/985.0\,\mathrm{nm}\)）および \({}^{1}S_{0}\)（\(2.684\,\mathrm{eV}\)、禁制線 \({}^{1}S_{0}\to{}^{1}D_{2}\) は \(872.7\,\mathrm{nm}\)）、価電子昇位多様体 \(2s2p^{3}\)、ならびに一電子リュードベリ梯子 \(2s^{2}2p\,nl\) である。厳密な六電子スレーター--コンドン代数により、\(2s2p^{3}\) の六つの \(LS\) 項は共通平均 \(E_{sp^{3}}=E_{\mathrm{core}}+h_{2s}^{\mathrm{eff}}+3h_{2p}^{\mathrm{eff}}+3F^{0}_{2s,2p}+3F^{0}_{2p,2p}\) の周りで \(F^{2}_{2p,2p}>0\) と \(G^{1}_{2s,2p}>0\) を通じて分裂する。
+\begin{equation}
+\label{eq:CI-2s2p3}
+\begin{aligned}
+E({}^{5}S^{\circ})&=E_{sp^{3}}-\frac{3}{5}F^{2}-G^{1},
+&\quad
+E({}^{3}D^{\circ})&=E_{sp^{3}}-\frac{6}{25}F^{2}-\frac{2}{3}G^{1},
+&\quad
+E({}^{3}P^{\circ})&=E_{sp^{3}}-\frac{2}{3}G^{1}, \\
+E({}^{1}D^{\circ})&=E_{sp^{3}}-\frac{6}{25}F^{2},
+&\quad
+E({}^{3}S^{\circ})&=E_{sp^{3}}-\frac{3}{5}F^{2}+\frac{1}{3}G^{1},
+&\quad
+E({}^{1}P^{\circ})&=E_{sp^{3}}.
+\end{aligned}
+\end{equation}
+双方の交換係数が \({}^{5}S^{\circ}\) において最大限に負であるため（四つの価電子すべてが平行な双対スピノル射線 \(2s\uparrow 2p_x\uparrow 2p_y\uparrow 2p_z\uparrow\) を運び、\(S=2\)）、任意の正積分 \(F^{2},G^{1}>0\) は \(E(2s2p^{3};\,{}^{5}S^{\circ})\) を他のあらゆる \(2s2p^{3}\) 項より下へ無条件に強制し、厳密な間隔恒等式 \(E({}^{3}P^{\circ})-E({}^{3}D^{\circ})=\frac{6}{25}F^{2}\) および \(E({}^{3}S^{\circ})-E({}^{5}S^{\circ})=\frac{4}{3}G^{1}\) を強制し、\(\frac{27}{25}<G^{1}/F^{2}<\frac95\) である限り完全な六項順序 \({}^{5}S^{\circ}<{}^{3}D^{\circ}<{}^{3}P^{\circ}<{}^{1}D^{\circ}<{}^{3}S^{\circ}<{}^{1}P^{\circ}\) を保証する。有理指数 \((b_s,b_p)=(\tfrac{83}{50},\tfrac{79}{50})\)（ここで \(G^{1}/F^{2}=1.355\) はこの窓の中央に立つ）において、式~\eqref{eq:CI-2s2p3} はこの厳密な六項順序を再現する（表~\ref{tab:c1-excited}）。高スピン五重項 \(2s2p^{3}\;^{5}S^{\circ}_{2}\) は NIST で \(4.183\,\mathrm{eV}\)（単一 STO の DST では \(2.65\,\mathrm{eV}\)、\(2s^{2}\) 対相関が \({}^{3}P\) 基底状態を下げる前）に立ち、電気双極子崩壊に対して厳密に準安定のまま残り（\(\Delta S=1\)、\(296.5/296.7\,\mathrm{nm}\) の弱いスピン禁制相互結合線）、四価 \(sp^{3}\) 共有結合のために四本の不対双対スピノル射線を露出する厳密な原子昇位状態として働く（第\ref{sec:molecules}節）。
+
+\(\mathrm{C}^{+}\) 芯上でリュードベリ状態 \(2s^{2}2p\,3s\)（\(b_{3s}=\tfrac{61}{100}\)）、\(2s^{2}2p\,3p\)（\(b_{3p}=\tfrac{47}{100}\)）、および \(2s^{2}2p\,3d\)（\(b_{3d}=\tfrac13\)）を評価すると、表~\ref{tab:c1-excited} の中性 \(\mathrm{C}\,\mathrm{I}\) スペクトルが得られる。特に、強い真空紫外共鳴多重項 \(2s^{2}2p3s\;^{3}P^{\circ}\to 2s^{2}2p^{2}\;^{3}P\) は単一行列式 DST で \(6.557\,\mathrm{eV}\)（\(189.1\,\mathrm{nm}\)）に立つ（NIST：\(7.483\,\mathrm{eV}\)、\(165.70\,\mathrm{nm}\)）。そこでは相関振動子強度 \(f=0.140\) が \(A=2\alpha^{3}(\Delta E)^{2}f\,(E_h/\hbar)=3.40\times 10^{8}\,\mathrm{s}^{-1}\) と放射寿命 \(\tau(2p3s\;^{3}P^{\circ})=2.94\,\mathrm{ns}\)（観測 \(2.9\text{--}3.1\,\mathrm{ns}\)）を与え、\(2s2p^{3}\;^{3}D^{\circ}\to 2p^{2}\;^{3}P\) は顕著な天体物理の \(156.1\,\mathrm{nm}\) 真空紫外多重項（単一 STO の DST では \(141.2\,\mathrm{nm}\)）を生む。
+
+\begin{table}[ht]
+\centering
+\caption{\(\ell_E=\ell_Q\) における DST の中性 \(\mathrm{C}\,\mathrm{I}\) の低励起 \(2s^{2}2p^{2}\)、\(2s2p^{3}\)、および \(2s^{2}2p\,nl\) 価電子項（\(2s^{2}2p^{2}\;^{3}P_{0}\) 基底状態からの励起エネルギー）と標識的遷移。NIST データ~\cite{nist-c}と比較する。}
+\label{tab:c1-excited}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+\(\mathrm{C}\,\mathrm{I}\) 項 & \(\Delta E_{\mathrm{DST}}\) (eV) & \(\Delta E_{\mathrm{NIST}}\) (eV) & 遷移 & DST \(\lambda\) (nm) & NIST \(\lambda\) (nm) \\
+\midrule
+\(2s^{2}2p^{2}\;^{3}P_{0,1,2}\) & \(0.000\) & \(0.000\) & \([\mathrm{C}\,\mathrm{I}]\;{}^{3}P_{1}\to{}^{3}P_{0}\) / \({}^{3}P_{2}\to{}^{3}P_{1}\) & \(652/326\,\mu\mathrm{m}\) & \(609/370\,\mu\mathrm{m}\) \\
+\(2s^{2}2p^{2}\;^{1}D_{2}\)（DZ） & \(1.659\) & \(1.264\) & \({}^{1}D_{2}\to{}^{3}P_{1,2}\)（M1/E2 近赤外） & \(747\) & \(982.4/985.0\) \\
+\(2s^{2}2p^{2}\;^{1}S_{0}\)（\(2\times 2\) CI） & \(3.111\) & \(2.684\) & \({}^{1}S_{0}\to{}^{1}D_{2}\)（E2 近赤外） & \(947\) & \(872.7\) \\
+\(2s2p^{3}\;^{5}S^{\circ}_{2}\)（準安定） & \(2.646\) & \(4.183\) & \(2s2p^{3}\;^{5}S^{\circ}_{2}\to{}^{3}P\) & \multicolumn{2}{c}{禁制（\(\Delta S=1\)、\(296.7\,\mathrm{nm}\)）} \\
+\(2s^{2}2p3s\;^{3}P^{\circ}\) / \(^{1}P^{\circ}\) & \(6.557\) / \(6.727\) & \(7.483\) / \(7.685\) & \(2p3s\;^{3}P^{\circ}\to 2p^{2}\;^{3}P\)（真空紫外） & \(189.1\) & \(165.70\) \\
+\(2s2p^{3}\;^{3}D^{\circ}\) / \(^{3}P^{\circ}\) & \(8.779\) / \(10.59\) & \(7.946\) / \(9.330\) & \(2s2p^{3}\;^{3}D^{\circ}\to 2p^{2}\;^{3}P\)（真空紫外） & \(141.2\) & \(156.10\) \\
+\(2s^{2}2p3p\) / \(3d\) 平均 & \(7.590\) / \(8.543\) & \(8.75\) / \(9.72\) & \(\mathrm{C}^{+}\;2^{2}P^{\circ}\) イオン化限界 & \(10.794\,\mathrm{eV}\) & \(11.2603\,\mathrm{eV}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{同位体対照と \texorpdfstring{\(^{13}\mathrm{C}\)}{13C} 超微細構造：\texorpdfstring{\(A({}^{3}P_{1})\)}{A(3P1)} の厳密な単一配置相殺}
+\label{sec:hyperfine}
+
+炭素の二つの安定同位体は、鋭い核スピンの対照を示す。
+\begin{enumerate}
+  \item \textbf{\(^{12}\mathrm{C}\)（\(I=0\)）における超微細構造の消失。} 偶--偶の \(^{12}\mathrm{C}\) 核はスピン \(I=0\) をもつため、その磁気双極子モーメントと電気四重極モーメントはともに恒等的に消失し、あらゆる \(^{12}\mathrm{C}\) の原子線およびイオン線は超微細分裂をもたない。
+  \item \textbf{中性 \(^{13}\mathrm{C}\)（\(I=\tfrac12\)、\(\mu_{^{13}\mathrm{C}}=+0.7024118\,\mu_N\)、\(Q=0\)）における軌道--双極子超微細構造と \(A({}^{3}P_{1})\) の厳密な相殺。} \(\phi_{2p}(0)=0\) であるため単一配置のフェルミ接触結合は消失し、核磁気モーメントは単位動径定数 \(a_{2p}=\frac{\mu_0}{4\pi h}2\mu_B(\mu_{^{13}\mathrm{C}}/I)\langle r^{-3}\rangle_{2p}/a_0^{3}\) を通じて二つの価電子 \(2p\) 電子へ、軌道テンソルとスピン双極子テンソルによって結合する。厳密な \(2p^{2}\;{}^{3}P_{J}\) 角度行列要素を評価すると、軌道結合（\(a_\ell=a_{2p}\)）とスピン双極子結合（\(a_{sd}=a_{2p}\)）の間に劇的な干渉が現れる。
+  \begin{equation}
+  \label{eq:hfs-13C}
+  A({}^{3}P_{2})=\frac{1}{2}a_\ell+\frac{1}{10}a_{sd}=\frac{3}{5}\,a_{2p},
+  \qquad
+  A({}^{3}P_{1})=\frac{1}{2}a_\ell-\frac{1}{2}a_{sd}=0
+  \quad\text{（単一配置）},
+  \end{equation}
+  一方 \(A({}^{3}P_{0})\) は \(J=0\) により恒等的に消失する。有理二重ゼータ \(2p\) の期待値 \(\langle r^{-3}\rangle_{2p}=1.7241\,a_0^{-3}\)（\(a_{\mathrm{unit}}=134.035\,\mathrm{MHz}\,a_0^{3}\)）を式~\eqref{eq:hfs-13C} へ代入すると、
+  \begin{equation}
+  \label{eq:hfs-13C-num}
+  \begin{aligned}
+  A^{\mathrm{DST}}(^{13}\mathrm{C}\;{}^{3}P_{2})&=+138.65\,\mathrm{MHz}\quad(\text{観測 }+149.055\,\mathrm{MHz}), \\
+  A^{\mathrm{DST}}(^{13}\mathrm{C}\;{}^{3}P_{1})&=0\,\mathrm{MHz}\quad(\text{観測 }+2.838\,\mathrm{MHz})
+  \end{aligned}
+  \end{equation}
+  が直接予言され、ウォルバーらの \({}^{3}P_{2}\) に対する原子線磁気共鳴測定~\cite{wolber1970}の \(93.0\%\) を回復すると同時に、厳密な角度代数から \(A({}^{3}P_{1})\) が \(A({}^{3}P_{2})\) に対して \(50\) 倍を超えて抑制される理由を説明する（観測される微小な \(+2.838\,\mathrm{MHz}\) の残差は、\(a_\ell=a_{sd}\) を破る芯スピン分極と動径相関を直接測る）。
+  \item \textbf{\(^{13}\mathrm{C}^{+}\) の \(5:1\) 超微細二重項と \(^{13}\mathrm{C}^{3+}\) のフェルミ接触芯分極。} ホウ素様 \(^{13}\mathrm{C}^{+}\)（\(2p\;{}^{2}P^{\circ}_{1/2,3/2}\)）では、二重ゼータ \(2p\) 軌道（\(\langle r^{-3}\rangle_{2p}=2.2509\,a_0^{-3}\)）が厳密な \(5:1\) 比で \(A_{1/2}=804.5\,\mathrm{MHz}\) と \(A_{3/2}=160.9\,\mathrm{MHz}\) を予言する（天体物理の \([^{13}\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) 線を三つの分解された超微細成分へ分裂させる）。リチウム様 \(^{13}\mathrm{C}^{3+}\)（\(1s^{2}2s\;^{2}S_{1/2}\)）では、スピン制限行列式 \(1s(\tfrac{91}{16})^{2}2s_{\perp}(\tfrac{39}{20})\) 上でフェルミ接触分裂を評価すると \(\rho_s^{\mathrm{RHF}}(0)=5.512\,a_0^{-3}\) および \(\Delta\nu_{\mathrm{RHF}}=6.189\,\mathrm{GHz}\) が得られる。\(1s\) 芯を \((a_\uparrow,a_\downarrow)=(5.672,5.668)\) の非制限行列式へ緩和するとエネルギーは厳密に下がり（\(E_{\mathrm{UHF}}=-34.689853\,\mathrm{Ha}<-34.689562\,\mathrm{Ha}\)）、正の芯スピン密度 \(+0.123\,a_0^{-3}\) が加わり、\(\Delta\nu_{\mathrm{UHF}}\) は \(6.331\,\mathrm{GHz}\) へ上がる（\(+2.3\%\) の芯分極増強。\(1s^{2}\) 芯の着実な硬化を、\(\mathrm{Li}\) の約 \(30\%\) から \(\mathrm{Be}^{+}\) の約 \(10.3\%\)、\(\mathrm{B}^{2+}\) の約 \(9\%\) を経て続ける）。
+\end{enumerate}
+
+% ============================================================================
+\section{電磁応答：五段階磁気系列、ヴァン・ヴレック交差、五段階分極率、およびロンドン分散}
+\label{sec:response}
+% ============================================================================
+
+\subsection{五段階磁気系列と中性 \texorpdfstring{\(\mathrm{C}\)}{C} のヴァン・ヴレック交差（\texorpdfstring{\(0\to\sqrt{10}\,\mu_B\)}{0 -> sqrt(10) mu\_B}）}
+\label{sec:magnetism}
+
+炭素は、その陰イオンと五つの陽イオンにわたって例外的に豊かな磁気系列を示す。
+\begin{itemize}
+  \item \textbf{中性 \(\mathrm{C}\)（\(1s^{2}2s^{2}2p^{2}\;^{3}P_{0,1,2}\)、ヴァン・ヴレック交差をもつ非磁性 \(J=0\) 基底状態）。} 中性炭素の基底準位は \(J=0\) をもつため、その永久磁気モーメントは \(T\to 0\) で恒等的に消失する（\(\mu_{\mathrm{eff}}(0)=0\)）。それでも中性炭素は低温で反磁性ではない。非対角ゼーマン演算子 \(L_z+2S_z=J_z+S_z\) が \(|{}^{3}P_{0},0\rangle\) を \(|{}^{3}P_{1},0\rangle\) へ、厳密な二乗行列要素 \(|\langle{}^{3}P_{1},0|S_z|{}^{3}P_{0},0\rangle|^{2}=\tfrac23\) をもって強く結合し、温度に依存しない二次のヴァン・ヴレック・モル磁化率 \(\chi_{\mathrm{VV}}(0)=\frac{4N_A\mu_0\mu_B^{2}}{3\Delta E_{10}}=2.661\times 10^{-7}\,\mathrm{m^{3}\,mol^{-1}}\)（\(2.118\times 10^{-2}\,\mathrm{cm^{3}\,mol^{-1}}\)）を生むからである。\(J=1\) と \(J=2\) の熱占有（\(g({}^{3}P_{1})=g({}^{3}P_{2})=\tfrac32\)）と双方の非対角結合（\(\sum_M|\langle{}^{3}P_{2},M|S_z|{}^{3}P_{1},M\rangle|^{2}=\tfrac56\)）を含めると、あらゆる \(T>0\) に対する厳密なヴァン・ヴレック有効磁気モーメントが得られる（\(x_1=\Delta E_{10}/(k_B T)\approx 23.620\,\mathrm{K}/T\)、\(x_2=\Delta E_{20}/(k_B T)\approx 62.463\,\mathrm{K}/T\)）。
+  \begin{equation}
+  \label{eq:van-vleck-C}
+  \mu_{\mathrm{eff}}^{2}(x_1,x_2)
+  =\frac{\frac{27}{2}\mathrm{e}^{-x_1}+\frac{135}{2}\mathrm{e}^{-x_2}
+  +4\,\frac{1-\mathrm{e}^{-x_1}}{x_1}
+  +5\,\frac{\mathrm{e}^{-x_1}-\mathrm{e}^{-x_2}}{x_2-x_1}}
+  {1+3\mathrm{e}^{-x_1}+5\mathrm{e}^{-x_2}}\,\mu_B^{2},
+  \qquad
+  0<\mu_{\mathrm{eff}}^{2}<10\,\mu_B^{2}.
+  \end{equation}
+  式~\eqref{eq:van-vleck-C} は \(\lim_{T\to 0}\mu_{\mathrm{eff}}=0\) および \(\lim_{T\to\infty}\mu_{\mathrm{eff}}^{2}=(9+1)\mu_B^{2}=10\,\mu_B^{2}\) を満たす。二つの非対角ヴァン・ヴレック項は、対角ボルツマン平均 \(81/9=9\,\mu_B^{2}\) を非結合スピン--軌道極限 \(\sqrt{L(L+1)+4S(S+1)}\,\mu_B=\sqrt{10}\,\mu_B\approx 3.1623\,\mu_B\) へ持ち上げるのに必要な、欠けていた \(+1\,\mu_B^{2}\) を厳密に供給する。定量的には、\(\mu_{\mathrm{eff}}(T)\) は \(1\,\mathrm{K}\) の \(0.412\,\mu_B\) から \(23.6\,\mathrm{K}\) の \(2.316\,\mu_B\)、\(62.5\,\mathrm{K}\) の \(2.857\,\mu_B\) を経て室温（\(300\,\mathrm{K}\)）の \(3.104\,\mu_B\) へ登る。
+  \item \textbf{陰イオン \(\mathrm{C}^{-}\)（\(2p^{3}\;^{4}S^{\circ}_{3/2}\)）と陽イオン \(\mathrm{C}^{+},\mathrm{C}^{2+},\mathrm{C}^{3+},\mathrm{C}^{4+}\)。} 半充填 \(\mathrm{C}^{-}\) は純粋な \(L=0\)、スピン \(\tfrac32\) の常磁性体であり、ディラック \(g=2\) と \(\mu_{\mathrm{eff}}=\sqrt{15}\,\mu_B\approx 3.873\,\mu_B\) をもつ。ホウ素様 \(\mathrm{C}^{+}\)（\(^{2}P^{\circ}_{1/2,3/2}\)）は、その \(91.2\,\mathrm{K}\) の微細構造ギャップを越えて \(\tfrac{1}{\sqrt{3}}\to\sqrt{5}\,\mu_B\) のヴァン・ヴレック交差を示す。リチウム様 \(\mathrm{C}^{3+}\)（\(2^{2}S_{1/2}\)）は純粋な \(g=2\) スピン二重項（\(\mu_{\mathrm{eff}}=\sqrt{3}\,\mu_B\)）である。閉副殻一重項の \(\mathrm{C}^{2+}\)（\(2s^{2}\;^{1}S_{0}\)、\(\langle\sum_{i=1}^{4}r_i^{2}\rangle_{\mathrm{CI}}=4.864\,a_0^{2}\)）と \(\mathrm{C}^{4+}\)（\(1s^{2}\;^{1}S_{0}\)、\(\langle r_1^{2}+r_2^{2}\rangle=0.19146\,a_0^{2}\)）はともに厳密に反磁性である。
+  \begin{equation}
+  \label{eq:C-diamag}
+  \begin{aligned}
+  \chi_m(\mathrm{C}^{2+})&=-4.841\times 10^{-11}\,\mathrm{m^{3}\,mol^{-1}}
+  \quad\bigl(-3.853\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\bigr), \\
+  \chi_m(\mathrm{C}^{4+})&=-1.906\times 10^{-12}\,\mathrm{m^{3}\,mol^{-1}}
+  \quad\bigl(-1.516\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\bigr).
+  \end{aligned}
+  \end{equation}
+\end{itemize}
+
+\subsection{五段階の静電双極子分極率（\texorpdfstring{\(\mathrm{C}^{4+},\mathrm{C}^{3+},\mathrm{C}^{2+},\mathrm{C}^{+},\mathrm{C}\)}{C4+, C3+, C2+, C+, C}）、負のテンソル異方性 \texorpdfstring{\(\alpha_2<0\)}{alpha\_2 < 0}、および \texorpdfstring{\(\mathrm{C}\text{--}\mathrm{C}\)}{C-C} 分散}
+\label{sec:polarizability}
+
+一様な静電場 \(\mathcal{E}\) において、二次シュタルク・シフト \(\Delta E^{(2)}=-\tfrac12\alpha_d\mathcal{E}^{2}\) は炭素の五つの電荷段階を通じて三桁を超えて登る。
+\begin{enumerate}
+  \item \textbf{超硬質な \(\mathrm{C}^{4+}\) 芯の分極率。} 二パラメータ変分双極子歪み \(f(\mathbf{r}_1,\mathbf{r}_2)=c_1(z_1+z_2)+c_2(r_1 z_1+r_2 z_2)\)~\cite{dst-helium,dst-boron} を適用すると、一項単極子（\(\zeta_*=\tfrac{91}{16}\)）上で \(\alpha_d(\zeta)=9/\zeta^{4}=0.008601\,a_0^{3}\)、三項ヒレロース状態上で \(0.008910\,a_0^{3}\)、六項ヒレロース状態上で
+  \begin{equation}
+  \label{eq:pol-C4plus}
+  \alpha_d(\mathrm{C}^{4+})=0.008981\,a_0^{3}
+  \qquad\bigl(\text{厳密な基準値： }0.00896\,a_0^{3}\bigr)
+  \end{equation}
+  が得られる。これは \(\mathrm{B}^{3+}\)（\(0.01969\,a_0^{3}\)）の二倍を超えて硬く、中性ヘリウム（\(1.383\,a_0^{3}\)）の \(154\) 倍硬い。
+  \item \textbf{アルカリ様 \(\mathrm{C}^{3+}\) とベリリウム様 \(\mathrm{C}^{2+}\) の分極率。} 状態和恒等式 \(\alpha_d=\sum_k f_{0k}/(E_k-E_0)^{2}\) により、単一の紫外共鳴が各イオンを支配する。\(\mathrm{C}^{3+}\) では \(\alpha_d^{(2s\to 2p)}=3.62\,a_0^{3}\)（DST 単一行列式）および \(3.31\,a_0^{3}\)（厳密な \(f,\Delta E\)）であり、相関基準値 \(3.41\,a_0^{3}\) の \(97\%\) を捕捉する。\(\mathrm{C}^{2+}\) では \(\alpha_d^{(2^{1}S\to 2^{1}P)}=3.34\,a_0^{3}\)（DST の配置間相互作用 \(f\)、NIST の \(\Delta E\)）および \(3.48\,a_0^{3}\)（厳密な \(f,\Delta E\)）であり、相関基準値 \(3.80\,a_0^{3}\) の \(92\%\) を捕捉する。
+  \item \textbf{ホウ素様 \(\mathrm{C}^{+}\) と中性 \(\mathrm{C}\) のパウリ射影した等方およびテンソル分極率。} パウリ射影した二パラメータのヒレロース--シュタルク変分汎関数 \(F=\sum_{i\in\text{val}}(c_1 z_i+c_2 r_i z_i)\)~\cite{dst-boron} を \(\mathrm{C}^{+}\)（\(2s^{2}2p\;{}^{2}P^{\circ}\)）へ適用すると、\(\alpha(m_\ell=0)=4.96\,a_0^{3}\)、\(\alpha(|m_\ell|=1)=7.11\,a_0^{3}\)、等方 \(\alpha_0(\mathrm{C}^{+})=6.39\,a_0^{3}\)（1-STO では \(6.06\,a_0^{3}\)、基準値 \(\approx 6.0\text{--}6.2\,a_0^{3}\)）、および正のテンソル分極率 \(\alpha_2({}^{2}P_{3/2})=+0.72\,a_0^{3}>0\) が得られる。
+
+  中性 \(\mathrm{C}\)（\(2s^{2}2p^{2}\;{}^{3}P\)）へ進むと、テンソル分極率の符号は反転する。\(|M_L=0\rangle=|2p_x\uparrow 2p_y\uparrow\rangle\) 副状態では軸方向の \(2p_z\) 軌道が空であり、\(2s\uparrow\to 2p_z\uparrow\) のパウリ遮断は零である。一方 \(|M_L=\pm 1\rangle\) 副状態（\(|J=2,M_J=\pm 2\rangle=|M_L=\pm 1,M_S=\pm 1\rangle\) など）では \(2p_z\uparrow\) スピン軌道が占有され、\(2s\uparrow\to 2p_z\uparrow\) をパウリ遮断して、\(V_1\) から \(-\frac23\langle 2s|r|2p\rangle^{2}\) を、\(V_2\) から \(-\frac23\langle 2s|r|2p\rangle\langle 2s|r^{2}|2p\rangle\) を引く。この厳密な変分汎関数を二重ゼータ中性 \(\mathrm{C}\) 行列式~\eqref{eq:CI-DZ} 上で評価すると、
+  \begin{equation}
+  \label{eq:pol-C-stark}
+  \begin{aligned}
+  \alpha(M_L=0)&=11.66\,a_0^{3},
+  &\qquad
+  \alpha(|M_L|=1)&=9.47\,a_0^{3}, \\
+  \alpha_0^{\mathrm{DST}}(\mathrm{C})&=10.20\,a_0^{3},
+  &\qquad
+  \alpha_2^{\mathrm{DST}}({}^{3}P_{2})&=\frac{\alpha(|M_L|=1)-\alpha(M_L=0)}{3}=-0.73\,a_0^{3}<0
+  \end{aligned}
+  \end{equation}
+  が直接導かれる（単一 STO の中性 \(\mathrm{C}\) では \(\alpha(M_L=0)=10.64\,a_0^{3}\)、\(\alpha(|M_L|=1)=7.87\,a_0^{3}\)、\(\alpha_0=8.79\,a_0^{3}\)、\(\alpha_2=-0.92\,a_0^{3}<0\)）。これは相関第一原理基準値 \(\alpha_0(\mathrm{C})=11.3\,a_0^{3}\) および \(\alpha_2({}^{3}P_{2})=-0.77\,a_0^{3}\)~\cite{miller1977} に一致し（適合パラメータなしで \(\alpha_2\) は \(5.2\%\) 以内）、開いた \(2p\) 副殻を越える粒子--空孔の符号反転 \(\alpha_2(\mathrm{C}\;{}^{3}P_{2})<0<\alpha_2(\mathrm{C}^{+}\;{}^{2}P_{3/2})\) を直接検証する。この符号反転の背後にある微視的機構は、中性 \(\mathrm{C}\;2p^{2}\;{}^{3}P\) の価電子 \(2s\to 2p_z\) 状態和を、双極子許容の三つの \(2s2p^{3}\) 三重項（\({}^{3}D^{\circ},{}^{3}P^{\circ},{}^{3}S^{\circ}\)）へ厳密に分解することによってきれいに孤立される。\(M_L=0\) では許容遷移の重みは \(\tfrac29({}^{3}D^{\circ})+\tfrac49({}^{3}S^{\circ})\)（総重み \(\tfrac23\)）であるのに対し、\(|M_L|=1\) では \(2s\uparrow\to 2p_z\uparrow\) のパウリ遮断が総重みを半分の \(\tfrac16({}^{3}D^{\circ})+\tfrac16({}^{3}P^{\circ})=\tfrac13\) へ切り、等方線強度は厳密な比 \(S({}^{3}D^{\circ}):S({}^{3}P^{\circ}):S({}^{3}S^{\circ})=5:3:4\) に立つ。この \(2s\to 2p_z\) チャンネルを二重ゼータ遷移モーメント \(|\langle R_{2s}^{\perp}|r|R_{2p}^{(2)}\rangle|^{2}=2.5596\,a_0^{2}\) と NIST 励起エネルギーで評価すると、\(\alpha^{(2s\to 2p)}(M_L=0)=8.615\,a_0^{3}\)、\(\alpha^{(2s\to 2p)}(|M_L|=1)=5.410\,a_0^{3}\)、等方 \(\alpha_0^{(2s\to 2p)}=6.478\,a_0^{3}\)、および厳密に負なテンソル異方性 \(\alpha_2^{(2s\to 2p)}=-1.068\,a_0^{3}<0\) が得られる。さらに、\(\alpha_0(\mathrm{C})\approx 10.2\text{--}11.3\,a_0^{3}\) は中性ホウ素（\(20.47\,a_0^{3}\)）のほぼ半分である。\(Z=6\) が \(n=2\) 価電子半径を \(125\,\mathrm{pm}\) から \(97\,\mathrm{pm}\) へ内側へ引くからである。\(\alpha_0(\mathrm{C})=11.3\,a_0^{3}\) と \(I_1(\mathrm{C})=0.4138\,\mathrm{Ha}\) をロンドンの分散公式~\cite{london1930}へ代入すると
+  \begin{equation}
+  \label{eq:C6-C}
+  C_6(\mathrm{C}\text{--}\mathrm{C})
+  \approx\frac{3}{4}\,I_1(\mathrm{C})\,\alpha_0(\mathrm{C})^{2}
+  \approx 39.6\,E_h a_0^{6}
+  \qquad\bigl(\text{第一原理基準値： }46.6\,E_h a_0^{6}\bigr)
+  \end{equation}
+  が得られ、ホウ素の \(99.5\,E_h a_0^{6}\) の半分未満である。この分散相互作用こそが、結晶グラファイトにおいて隣接するグラフェンシートを束縛する（第\ref{sec:solid}節）。
+\end{enumerate}
+
+% ============================================================================
+\section{化学結合、\texorpdfstring{\(sp^{3}/sp^{2}/sp\)}{sp3/sp2/sp} 混成、ダイヤモンド--グラファイト同素体、および複合量子統計}
+\label{sec:bonding}
+% ============================================================================
+
+\subsection{一重項 \texorpdfstring{\(\mathrm{C}_{2}\)}{C2}（\texorpdfstring{\(X\,{}^{1}\Sigma_{g}^{+}\)}{X 1Sigma\_g+}）と DST の完全な \texorpdfstring{\(109.47^{\circ}/120^{\circ}/180^{\circ}\)}{109.47/120/180 deg} 炭化水素三対}
+\label{sec:molecules}
+
+四価炭素は、DST の二原子 \(s\text{--}p\) 混合機構と、DST の厳密な接線力零共有結合角の三つすべてを、一つの元素の内部で統合する。
+\begin{enumerate}
+  \item \textbf{反磁性の二重結合一重項二量体 \(\mathrm{C}_{2}\)（\(X\,{}^{1}\Sigma_{g}^{+}\)）。} 三重項 \(\mathrm{B}_{2}\)（\(\pi_u(2p_x)\uparrow\pi_u(2p_y)\uparrow\)）へ電子を二つ加えると、縮退した結合 \(\pi_u(2p)\) 軌道の双方が閉じた一重項 \(\sigma_g(2s)^{2}\sigma_u^{*}(2s)^{2}\pi_u(2p_x)^{2}\pi_u(2p_y)^{2}\)（形式結合次数 \(2\) の純粋な \(\pi\) 結合二つ）へ飽和し、解離エネルギーは \(\mathrm{B}_{2}\) の \(2.90\,\mathrm{eV}\) から二倍を超えて \(D_0(\mathrm{C}_{2})=6.21\,\mathrm{eV}\)（\(\omega_e=1854.7\,\mathrm{cm}^{-1}\)）へ増えると同時に、平衡結合長は \(R_e=1.2425\,\text{\AA}=2.3480\,a_0\) へ収縮する~\cite{huber1979}。\(R_e=1.2425\,\text{\AA}\) において、二中心 \(1s\) 芯の重なり（\(x_{\mathrm{core}}=\tfrac{91}{16}R_e=13.354\)）は指数的に微小なまま残り、価電子の重なりは大きい。
+  \begin{equation}
+  \label{eq:C2-overlap}
+  S_{1s}(a R_e)\approx 1.17\times 10^{-4}\ll 1,
+  \qquad
+  S_{2s}(b_s R_e)\approx 0.495,
+  \qquad
+  S_{2p\pi}(b_p R_e)\approx 0.337.
+  \end{equation}
+  \(R_e=1.2425\,\text{\AA}\) と核の換算質量 \(m_{^{12}\mathrm{C}}/2\) から、\(^{12}\mathrm{C}_{2}\) の剛体回転子定数は
+  \begin{equation}
+  \label{eq:C2-rot}
+  B_e(^{12}\mathrm{C}_{2})=\frac{\hbar}{4\pi c\,(m_{^{12}\mathrm{C}}/2)\,R_e^{2}}=1.8199\,\mathrm{cm}^{-1}
+  \end{equation}
+  と直接導かれ、観測された分光定数 \(B_e=1.8198\,\mathrm{cm}^{-1}\)~\cite{huber1979} に \(0.006\%\) で一致する。平均価電子距離 \(x_{\mathrm{avg}}=1.59\,R_e=3.733\) において、厳密な二中心重なりは \(S_{2s}=0.503\)、\(S_{sp}=0.468\)、\(S_{2p\pi}=0.330\)、および \(S_{p\sigma}=0.296\) と評価される。ウォルフスバーグ--ヘルムホルツ跳び（\(K_{\mathrm{WH}}=\tfrac74\)）と炭素の価電子軌道エネルギー（\(\varepsilon_s=-0.713\,\mathrm{Ha},\;\varepsilon_p=-0.414\,\mathrm{Ha}\)）をもって \(2\times 2\) の \(\sigma_g\) 永年ブロックを解くと、\(\sigma_g(2p)\) は \(\pi_u(2p)\) より \(E(\sigma_g(2p))-E(\pi_u(2p))=+6.85\,\mathrm{eV}>0\) だけ上へ押し上げられる。これは、\(\mathrm{C}_{2}\) が特異な \(\pi_u^{4}\) 反磁性一重項 \(X\,{}^{1}\Sigma_{g}^{+}\) 基底状態を採る理由を第一原理から証明する（一つの \(\pi_u\) 電子を \(\sigma_g(2p)\) へ昇位して形成される励起三重項 \(a\,{}^{3}\Pi_u\) はわずか \(0.089\,\mathrm{eV}\) 上に残り、炎と彗星の象徴的な緑色スワン帯 \(d\,{}^{3}\Pi_g\to a\,{}^{3}\Pi_u\) を駆動する~\cite{huber1979}）。
+  \item \textbf{メタン（\(\mathrm{CH}_{4}\)）における厳密な \(109.47^{\circ}\) 四面体 \(sp^{3}\) 結合。} 一つの \(2s\) 電子を空の第三 \(2p\) 軌道へ昇位する（\(2s2p^{3}\;{}^{5}S^{\circ}_{2}\)、\(4.183\,\mathrm{eV}\)、第\ref{sec:CI-spec}節）と、四つの等価な \(sp^{3}\) 混成の中に四本の不対双対スピノル射線が露出する。これら四本の射線を \(\mathrm{C}^{4+}\) 芯の周りで四本の等価な共有電子対結合へ対にし、孤立電子対を零とすると、単調な外側電磁包絡 \(r>r_1^{*}\approx 3.910\,\ell_Q\) の内部で DST の厳密な四対接線力零平衡定理が起動される~\cite{dst-shell}。
+  \begin{equation}
+  \label{eq:CH4-angle}
+  \theta(\mathrm{H}\text{--}\mathrm{C}\text{--}\mathrm{H})=\arccos\!\left(-\frac{1}{3}\right)\approx 109.4712^{\circ}
+  \qquad\bigl(T_d\text{ 対称}\bigr).
+  \end{equation}
+  これは DST の厳密な第2周期結合角の進行 \(180^{\circ}\;(\mathrm{BeH}_{2})\to 120^{\circ}\;(\mathrm{BH}_{3})\to 109.47^{\circ}\;(\mathrm{CH}_{4})\) を完成する~\cite{dst-shell,dst-beryllium,dst-boron}。平衡 \(\mathrm{C}\text{--}\mathrm{H}\) 結合長 \(R_e=1.0870\,\text{\AA}\) から、球形こまの慣性モーメント \(I=\frac83 m_{\mathrm{H}}R_e^{2}\) は \(B_e(^{12}\mathrm{CH}_{4})=\hbar/(4\pi c I)=5.309\,\mathrm{cm}^{-1}\) を直接与える（観測 \(B_e=5.293\,\mathrm{cm}^{-1}\)、\(B_0=5.241\,\mathrm{cm}^{-1}\) に一致）。
+  \item \textbf{三方 \(120^{\circ}\) の \(sp^{2}\) エチレン（\(\mathrm{C}_{2}\mathrm{H}_{4}\)）と直線 \(180^{\circ}\) の \(sp\) アセチレン（\(\mathrm{C}_{2}\mathrm{H}_{2}\)）。} 周期表の中で炭素だけが、\(120^{\circ}\) と \(180^{\circ}\) の DST 平衡を自身の同核多重結合の内部で再表現する。炭素あたり三つの価電子軌道を平面 \(120^{\circ}\) の \(sp^{2}\) \(\sigma\) 結合へ混成し、垂直な \(2p_z\) 軌道を側面 \(\pi\) 結合へ対にすると、平面 \(D_{2h}\) エチレン（\(\mathrm{C}_{2}\mathrm{H}_{4}\)）が形成され、\(\mathrm{C}\text{--}\mathrm{C}\) 距離はエタンの単結合（\(1.535\,\text{\AA}\)）から \(1.339\,\text{\AA}\) へ縮み、\(\pi\) 重なり障壁（\(\approx 2.8\,\mathrm{eV}\)）がねじれに対して共平面性を固定する。\(R_{\mathrm{CC}}=1.339\,\text{\AA}\)、\(R_{\mathrm{CH}}=1.086\,\text{\AA}\)、および \(\angle\mathrm{HCH}=117.6^{\circ}\)（\(\mathrm{C}=\mathrm{C}\) 二重結合のより高い電子密度により理想 \(120^{\circ}\) からわずかに狭まる）から、三つの主剛体回転子定数は \(A_e=4.846\,\mathrm{cm}^{-1}\)（観測 \(A_0=4.865\)）、\(B_e=0.999\,\mathrm{cm}^{-1}\)（観測 \(B_0=1.001\)）、および \(C_e=0.828\,\mathrm{cm}^{-1}\)（観測 \(C_0=0.828\,\mathrm{cm}^{-1}\)、\(0.02\%\text{--}0.4\%\) で一致）と導かれる。共線な \(180^{\circ}\) の \(sp\) \(\sigma\) 結合二つに直交する \(\pi_x,\pi_y\) 結合二つを加えると、直線 \(D_{\infty h}\) アセチレン（\(\mathrm{C}_{2}\mathrm{H}_{2}\)、\(R_{\mathrm{CC}}=1.2033\,\text{\AA}\)、\(R_{\mathrm{CH}}=1.0605\,\text{\AA}\)）が形成され、\(B_e(^{12}\mathrm{C}_{2}\mathrm{H}_{2})=1.1825\,\mathrm{cm}^{-1}\) が得られる（観測 \(B_e=1.182\,\mathrm{cm}^{-1}\)、\(B_0=1.1766\,\mathrm{cm}^{-1}\) に \(0.04\%\) で一致）。
+\end{enumerate}
+
+\subsection{四価自由電子金属の自由パラメータなしの失敗、ダイヤモンド--グラファイト同素体、グラフェン・ディラック錐、および熱的階層}
+\label{sec:solid}
+
+DST の自由パラメータなしアシュクロフト／ウィグナー--ザイツ空芯金属模型~\cite{dst-lithium,dst-beryllium,dst-boron,ashcroft1966,wigner1938}を、四価炭素（\(z=4\)）へ、第\ref{sec:CV}節で導いた六項ヒレロース \(\mathrm{C}^{4+}\) 芯の二乗平均平方根直径に自由パラメータなしで固定した空芯半径
+\begin{equation}
+\label{eq:metal-rc}
+r_c=2\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}=0.6188\,a_0,
+\qquad
+z=4
+\end{equation}
+とともに適用する。価電子あたりの等方金属エネルギー
+\begin{equation}
+\label{eq:metal-energy}
+E_{\mathrm{metal}}(r_s)
+=\frac{3}{10}\!\left(\frac{9\pi}{4}\right)^{2/3}\frac{1}{r_s^{2}}
+-\left[\frac{3}{4\pi}\!\left(\frac{9\pi}{4}\right)^{1/3}+\frac{\alpha_M\,z^{2/3}}{2}\right]\frac{1}{r_s}
++\frac{3r_c^{2}}{2r_s^{3}}
+-\frac{0.44}{r_s+7.8}
+\end{equation}
+（\(\alpha_M=1.79175\)）は、\(r_s^{*}=1.298\,a_0\) に一意な凸極小をもち、\(E_{\mathrm{metal}}(r_s^{*})=-1.2220\,\mathrm{Ha}=-33.252\,\mathrm{eV}\)（価電子あたり、\(E_F^{*}=29.74\,\mathrm{eV}\)、\(B_0^{*}=1{,}035\,\mathrm{GPa}\)）を与える。四電子フェルミ海の束縛エネルギーを、炭素の急峻な四価イオン化コスト \(I_1+I_2+I_3+I_4=148.025\,\mathrm{eV}\) と比較すると、大規模な金属非束縛が証明される。
+\begin{equation}
+\label{eq:metal-fail}
+\begin{aligned}
+4\,|E_{\mathrm{metal}}(r_s^{*})|=133.008\,\mathrm{eV}
+&\;<\;
+I_1+I_2+I_3+I_4=148.025\,\mathrm{eV}, \\
+E_{\mathrm{coh}}^{*}(z=4\text{ の金属})&=-15.017\,\mathrm{eV/atom}<0.
+\end{aligned}
+\end{equation}
+ホウ素におけるのとまったく同様に~\cite{dst-boron}、この非束縛はあらゆる正の伝導電子球半径 \(r_s>0\) にわたって無条件に成立する。\(z=4\) および \(r_c=0.6188\,a_0\) における厳密な係数上限、すなわち \(\frac{3}{10}(9\pi/4)^{2/3}>1.1049\)、\(\frac{3}{4\pi}(9\pi/4)^{1/3}+\frac12\alpha_M 4^{2/3}<2.716\)、\(\frac32 r_c^{2}>0.5740\)、および \(0.44/(r_s+7.8)<0.0565\,\mathrm{Ha}\) を、厳密に正な平方和多項式の恒等式
+\begin{equation}
+\label{eq:metal-sos}
+\begin{aligned}
+1.25\,r_s^{3}-2.716\,r_s^{2}+1.1049\,r_s+0.5740
+&=1.25\,r_s(r_s-1.25)^{2}+0.409\,(r_s-1.15)^{2} \\
+&\quad +0.092475\,r_s+0.0330975>0
+\qquad(\forall\,r_s>0)
+\end{aligned}
+\end{equation}
+へ代入すると、あらゆる \(r_s>0\) に対して大域的に \(E_{\mathrm{metal}}^{(z=4)}(r_s)>-1.3065\,\mathrm{Ha}\) が証明され、\(4|E_{\mathrm{metal}}^{(z=4)}(r_s)|<142.22\,\mathrm{eV}<148.025\,\mathrm{eV}\)、したがってあらゆる正の伝導密度において \(E_{\mathrm{coh}}^{*}(r_s)<-5.80\,\mathrm{eV/atom}<0\) が強制される。第2周期にわたって、自由パラメータなしの金属進行はいま完全に定量化された。すなわち \(\mathrm{Li}\)（\(z=1\)、\(E_{\mathrm{coh}}^{*}>0\)、理想 BCC 金属）\(\to\) \(\mathrm{Be}\)（\(z=2\)、\(E_{\mathrm{coh}}^{*}=+1.83\,\mathrm{eV}\)、\(sp\) 補強 HCP 金属）\(\to\) \(\mathrm{B}\)（\(z=3\)、\(E_{\mathrm{coh}}^{*}=-1.31\,\mathrm{eV}\)、二十面体共有結合半導体）\(\to\) \(\mathrm{C}\)（\(z=4\)、\(E_{\mathrm{coh}}^{*}=-15.02\,\mathrm{eV}\)、超強度の共有結合網）である。
+
+第四の価電子を欠き、十二原子の \(\mathrm{B}_{12}\) 二十面体を組み立てねばならなかったホウ素と異なり、炭素は四つの \(n=2\) 軌道に対して価電子をちょうど四個供給するため、化学量論的に飽和した二つの競合同素体へ直接凝縮する。
+\begin{enumerate}
+  \item \textbf{ダイヤモンド（\(Fd\bar{3}m\)、三次元 \(sp^{3}\) 四面体網）。} 各炭素原子は、四本の等価な \(2c\text{--}2e\) \(\sigma\) 結合からなる DST の厳密な \(109.47^{\circ}\) 正四面体（\(T_d\)）の中心に座り、DST の四面体群等方性定理~\cite{dst-shell}を直接実現する。\(T\) の三回巡回回転と二回半回転の下での不変性は、各原子サイトにおいて正味の平衡力を零に、非対角復元剛性を零に、対角剛性を厳密に等方に強制する。立方格子定数 \(a_{\mathrm{dia}}=3.5670\,\text{\AA}\)（慣用 FCC 胞あたり \(8\) 原子、結合長 \(d_{\mathrm{C\text{--}C}}=\frac{\sqrt{3}}{4}a_{\mathrm{dia}}=1.5446\,\text{\AA}\)）から、原子密度、天然存在比の質量密度、モル体積、等価価電子球半径、および剛体球充填率は直接従う。
+  \begin{equation}
+  \label{eq:dia-dens}
+  \begin{aligned}
+  n_{\mathrm{dia}}&=\frac{8}{a_{\mathrm{dia}}^{3}}=1.763\times 10^{29}\,\mathrm{m}^{-3},
+  &\;
+  \rho_{\mathrm{dia}}&=n_{\mathrm{dia}}m_{\mathrm{nat}}=3515.6\,\mathrm{kg\,m}^{-3}\;(\text{観測 }3515), \\
+  V_m^{\mathrm{dia}}&=3.416\,\mathrm{cm^{3}\,mol^{-1}},
+  &\;
+  \eta_{\mathrm{dia}}&=\frac{\pi\sqrt{3}}{16}\approx 34.01\%\;\bigl(r_s^{\mathrm{eq}}=69.70\,\mathrm{pm}=1.317\,a_0\bigr).
+  \end{aligned}
+  \end{equation}
+  最密充填金属の空間充填率（\(74.05\%\)）の半分未満しか占めないにもかかわらず、あらゆる四面体 \(sp^{3}\) 結合を、四つの空の反結合バンドからきれいに隔てられた四つの満たされた結合バンドへ飽和させると、広い間接バンドギャップ \(E_g=5.47\,\mathrm{eV}\) が開き、ダイヤモンドは反磁性（\(\chi_m\approx -5.9\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)）となり、バルク元素結晶の中で最高の体積弾性率（\(B_0=442\,\mathrm{GPa}\)）、デバイ温度（\(\Theta_D=2230\,\mathrm{K}\)）、および熱伝導率を生み、凝集エネルギーは \(E_{\mathrm{coh}}=7.35\,\mathrm{eV/atom}\) である。
+  \item \textbf{グラファイト（\(P6_3/mmc\)、層状 \(sp^{2}\) ハニカム・シート）とグラフェン・ディラック錐。} 炭素あたり三つの価電子軌道を平面 \(120^{\circ}\) の \(sp^{2}\) \(\sigma\) 結合へ混成すると、面内結合長は \(d_{\mathrm{C\text{--}C}}=1.4210\,\text{\AA}\)（\(a_{\mathrm{gr}}=\sqrt{3}\,d_{\mathrm{C\text{--}C}}=2.4612\,\text{\AA}\)）へ収縮し、AB 整合のハニカム・シートが広いファン・デル・ワールス層間距離 \(c_{\mathrm{gr}}/2=3.354\,\text{\AA}\)（\(c_{\mathrm{gr}}=6.708\,\text{\AA}\)、六方胞あたり \(4\) 原子）を隔てて積層する。
+  \begin{equation}
+  \label{eq:gr-dens}
+  \begin{aligned}
+  n_{\mathrm{gr}}&=\frac{4}{\frac{\sqrt{3}}{2}a_{\mathrm{gr}}^{2}c_{\mathrm{gr}}}=1.137\times 10^{29}\,\mathrm{m}^{-3}, \\
+  \rho_{\mathrm{gr}}&=2267.1\,\mathrm{kg\,m}^{-3}\;(\text{観測 }2266),
+  \qquad
+  V_m^{\mathrm{gr}}=5.298\,\mathrm{cm^{3}\,mol^{-1}}.
+  \end{aligned}
+  \end{equation}
+  各二副格子ハニカム・シート上で、残る垂直な \(2p_z\) 軌道は半充填の最近接 \(\pi\) バンドを形成し、厳密な強束縛分散~\cite{wallace1947}
+  \begin{equation}
+  \label{eq:graphene-disp}
+  \begin{aligned}
+  E_{\pm}(\mathbf{k})&=\pm t\,|f(\mathbf{k})|, \\
+  |f(\mathbf{k})|^{2}&=1+4\cos\!\left(\frac{\sqrt{3}}{2}k_x a_{\mathrm{gr}}\right)\cos\!\left(\frac{1}{2}k_y a_{\mathrm{gr}}\right)+4\cos^{2}\!\left(\frac{1}{2}k_y a_{\mathrm{gr}}\right) \\
+  &=\left[1+2\cos\!\left(\frac{\sqrt{3}}{2}k_x a_{\mathrm{gr}}\right)\cos\!\left(\frac{1}{2}k_y a_{\mathrm{gr}}\right)\right]^{2}
+  +\left[2\sin\!\left(\frac{\sqrt{3}}{2}k_x a_{\mathrm{gr}}\right)\cos\!\left(\frac{1}{2}k_y a_{\mathrm{gr}}\right)\right]^{2}\ge 0
+  \end{aligned}
+  \end{equation}
+  をもつ。式~\eqref{eq:graphene-disp} の平方和分解は \(|f(\mathbf{k})|^{2}\) の大域的非負性を確立し、二つの非等価なブリルアン域の隅 \(\mathbf{K}=\bigl(\tfrac{2\pi}{\sqrt{3}a_{\mathrm{gr}}},\tfrac{2\pi}{3a_{\mathrm{gr}}}\bigr)\) および \(\mathbf{K}'=\bigl(\tfrac{2\pi}{\sqrt{3}a_{\mathrm{gr}}},-\tfrac{2\pi}{3a_{\mathrm{gr}}}\bigr)\) における厳密なバンド接触 \(|f(\mathbf{K})|^{2}=|f(\mathbf{K}')|^{2}=0\) を証明し、あらゆる伝播方向 \(\theta\in\mathbb{R}\) に対する厳密な角度非依存の等方線形錐極限
+  \begin{equation}
+  \label{eq:graphene-vF}
+  \begin{aligned}
+  \lim_{q\to 0^{+}}\frac{|f(\mathbf{K}+q(\cos\theta,\sin\theta))|^{2}}{q^{2}}
+  &=\frac{3}{4}\,a_{\mathrm{gr}}^{2}=\frac{9}{4}\,d_{\mathrm{C\text{--}C}}^{2}, \\
+  v_F=\frac{3\,t\,d_{\mathrm{C\text{--}C}}}{2\hbar}
+  &\approx 9.07\times 10^{5}\,\mathrm{m\,s}^{-1}\approx\frac{c}{331}
+  \qquad\bigl(t=2.80\,\mathrm{eV}\bigr)
+  \end{aligned}
+  \end{equation}
+  を与える。したがって \(\mathbf{K}\) および \(\mathbf{K}'\) 近傍の低エネルギー \(\pi\) バンド励起は、質量零の二次元相対論的分散 \(E_{\pm}(\mathbf{K}+\mathbf{q})\approx\pm\hbar v_F|\mathbf{q}|\) に従う。
+  占有された下側 \(\pi\) バンドをブリルアン域上で積分すると、厳密な \(\pi\) 非局在化安定化エネルギー \(E_\pi=-\langle|f(\mathbf{k})|\rangle_{\mathrm{BZ}}\,t=-1.5746\,t\approx -4.41\,\mathrm{eV/atom}\) が得られる。これはより強い \(1.421\,\text{\AA}\) の \(sp^{2}\) \(\sigma\) 結合と層間ロンドン分散（\(\approx 50\,\mathrm{meV/atom}\)）を効果的に補強し、零圧力においてグラファイトがダイヤモンドを \(\Delta H=19.6\,\mathrm{meV/atom}\)（\(1.895\,\mathrm{kJ\,mol}^{-1}\)、\(\Delta G_{298}=2.90\,\mathrm{kJ\,mol}^{-1}\)）だけ上回る。逆に、ダイヤモンドの \(35.5\%\) 小さいモル体積（\(\Delta V=V_m^{\mathrm{gr}}-V_m^{\mathrm{dia}}=1.882\,\mathrm{cm^{3}\,mol}^{-1}\)）は、熱力学的なグラファイト--ダイヤモンド平衡圧力を \(P_{\mathrm{eq}}=\Delta G/\Delta V\) を通じて直ちに決定し、\(0\,\mathrm{K}\) で \(\approx 1.01\,\mathrm{GPa}\)、\(298\,\mathrm{K}\) で \(1.54\,\mathrm{GPa}\) となる（実験の室温相境界 \(\approx 1.6\,\mathrm{GPa}\) に一致）。ダイヤモンド（\(3\) 回軸と \(4\) 回軸）とグラファイト（\(6\) 回軸）はともに DST の結晶学的制限 \(2\cos(2\pi/n)\in\mathbb{Z}\) を直接満たす。一方、分子フラーレン \(\mathrm{C}_{60}\)（\(I_h\)、オイラーの関係 \(V-E+F=2\) が要求する五角形 \(12\) 個と六角形 \(20\) 個）は、FCC ブラベー格子（\(Fm\bar{3}m\)）上へ充填することによって局所的な五回モチーフを大域的周期性と両立させ、\(\alpha\text{-B}_{12}\) と密接に並行する~\cite{dst-boron}。
+\end{enumerate}
+
+\(\mathrm{C}_{2}\) 分光、中性 \(\mathrm{C}\) 微細構造、ダイヤモンド--グラファイト熱力学、フォノンおよび昇華の尺度（ダイヤモンドの \(\Theta_D=2230\,\mathrm{K}\)、\(T_{\mathrm{subl}}\approx 3915\,\mathrm{K}\)、\(E_g=5.47\,\mathrm{eV}\)）、電子親和力、固体凝集、および六つのイオン化段階をすべて合わせると、炭素のエネルギースケールは六桁を超える厳密な十六段階の階層へ整理される。
+\begin{equation}
+\label{eq:energy-hierarchy}
+\begin{aligned}
+2B_0(^{12}\mathrm{C}_{2})\,(0.45\,\mathrm{meV})
+&<\Delta E_{\mathrm{fs}}({}^{3}P_{1}\text{--}{}^{3}P_{0})\,(2.04\,\mathrm{meV})
+<\Delta H_{\mathrm{dia\text{--}gr}}\,(19.6\,\mathrm{meV}) \\
+&<k_B\Theta_D\,(192\,\mathrm{meV})
+<\hbar\omega_e(\mathrm{C}_{2})\,(230\,\mathrm{meV})
+<k_B T_{\mathrm{subl}}\,(337\,\mathrm{meV}) \\
+&<\mathrm{EA}(\mathrm{C})\,(1.262\,\mathrm{eV})
+<E_g(\text{dia})\,(5.47\,\mathrm{eV})
+<D_0(\mathrm{C}_{2})\,(6.21\,\mathrm{eV}) \\
+&<E_{\mathrm{coh}}(\text{gr})\,(7.37\,\mathrm{eV})
+<I_1\,(11.26\,\mathrm{eV})
+<I_2\,(24.38\,\mathrm{eV})
+<I_3\,(47.89\,\mathrm{eV})
+<I_4\,(64.49\,\mathrm{eV}) \\
+&\ll I_5\,(392.09\,\mathrm{eV})
+<I_6\,(489.99\,\mathrm{eV}).
+\end{aligned}
+\end{equation}
+
+\subsection{複合量子統計：ボソン \texorpdfstring{\(^{12}\mathrm{C}\)}{12C} および \texorpdfstring{\(^{14}\mathrm{C}\)}{14C} 対フェルミオン \texorpdfstring{\(^{13}\mathrm{C}\)}{13C}}
+\label{sec:isotopes}
+
+中性炭素はスピン \(\tfrac12\) の電子を偶数個（\(Z=6\)）運ぶため、中性炭素原子を二つ丸ごと交換すると全波動関数は \((-1)^{A+6}=(-1)^{A}\) 倍される。ヘリウムおよびベリリウム（\(Z=2,4\)）におけるのと同様、奇数電子のリチウムおよびホウ素（\(Z=3,5\)）とは逆に、中性炭素は核の交換パリティを保存する。
+\begin{itemize}
+  \item \textbf{\(^{12}\mathrm{C}\)（複合ボソン、天然存在比 \(98.93\%\)）。} 偶--偶の \(^{12}\mathrm{C}\) 核は陽子 \(6\) 個と中性子 \(6\) 個を含む（\(A=12\)、\(I=0\)、ボソン核）。電子を \(6\) 個加えると、構成スピン \(\tfrac12\) フェルミオンは \(18\) 個となり、複合交換符号は \((-1)^{18}=+1\) である。したがって中性 \(^{12}\mathrm{C}\) は複合ボソンである（一方 \(^{12}\mathrm{C}^{+}\) と \(^{12}\mathrm{C}^{-}\) はフェルミオンを \(17\) 個と \(19\) 個運び、複合フェルミオンである）。原子核天体物理において、\(^{12}\mathrm{C}\) の \(0^{+}_{2}\) ホイル共鳴（\(7.654\,\mathrm{MeV}\)）は三重 \(\alpha\) 過程を通じて三つの \(^{4}\mathrm{He}\) 核を橋渡しし、炭素をヘリウムの核チャンネルへ直接つなぐ~\cite{dst-helium}。
+  \item \textbf{\(^{13}\mathrm{C}\)（複合フェルミオン、天然存在比 \(1.07\%\)）。} \(^{13}\mathrm{C}\) 核は陽子 \(6\) 個と中性子 \(7\) 個を含む（\(A=13\)、\(I=\tfrac12\)、フェルミオン核）。電子を \(6\) 個加えると構成フェルミオンは \(19\) 個となり、交換符号は \((-1)^{19}=-1\) である。したがって中性 \(^{13}\mathrm{C}\) は複合フェルミオンであり、その \(I=\tfrac12, Q=0\) の核スピンは \(^{13}\mathrm{C}\) を有機核磁気共鳴分光の普遍的な非四重極探針にする。
+  \item \textbf{\(^{14}\mathrm{C}\)（複合ボソン、宇宙線生成、\(t_{1/2}=5{,}730\,\mathrm{yr}\)）。} 陽子 \(6\) 個、中性子 \(8\) 個（\(A=14, I=0\)）、および電子 \(6\) 個（フェルミオン \(20\) 個、\((-1)^{20}=+1\)）を含む中性 \(^{14}\mathrm{C}\) は複合ボソンであり、その長寿命 \(\beta^{-}\) 崩壊 \(^{14}\mathrm{C}\to{}^{14}\mathrm{N}+e^{-}+\bar{\nu}_e\) が放射性炭素年代測定を駆動する。
+\end{itemize}
+
+% ============================================================================
+\section{尺度の階層}
+\label{sec:scales}
+% ============================================================================
+
+\(\ell_E=\ell_Q\) において、炭素は電磁時間反転障壁（\(7.535\times 10^{-37}\,\mathrm{m}\)）から六方グラファイトの \(c\) 軸（\(6.708\times 10^{-10}\,\mathrm{m}\)、表~\ref{tab:hierarchy}）まで二十七桁にわたる。あらゆる原子・分子・固体の距離は、外側正時間井戸 \(r\gg r_{E,0}^{\mathrm{null}}(\ell_Q)\) の内部にきれいに収まる。動径の進行 \(a_{\mathrm{C}^{5+}}<\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}\ll r_s^{\mathrm{eq}}(\text{dia})<\sqrt{\langle r^{2}\rangle_{2s}}<\sqrt{\langle r^{2}\rangle_{2p}}<R_e(\mathrm{CH}_{4})<R_e(\mathrm{C}_{2})<d_{\mathrm{CC}}(\text{gr})<d_{\mathrm{CC}}(\text{dia})<a_{\mathrm{dia}}<c_{\mathrm{gr}}\) は、超コンパクトな \(16.4\,\mathrm{pm}\) の \(1s^{2}\) 芯が \(n=2\) 価電子殻と炭素の共有結合同素体の下に立つことを直接示す。
+
+\begin{table}[ht]
+\centering
+\caption{DST における炭素の長さの階層（\(\ell_E=\ell_Q\approx 1.381\times 10^{-21}\,\mathrm{fm}\)）。}
+\label{tab:hierarchy}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrL{0.54\textwidth}@{}}
+\toprule
+記号 & 長さ & 炭素における役割 \\
+\midrule
+\(r_{E,0}^{\mathrm{null}}(\ell_Q)\) & \(7.535\times 10^{-22}\,\mathrm{fm}\) & 最外の電磁時間反転障壁 \\
+\(\ell_Q=\sqrt{\alpha}\,\ell_P\) & \(1.381\times 10^{-21}\,\mathrm{fm}\) & DST の電荷時空長（\(\lambda_Q\approx 2.61\times 10^{-26}\)） \\
+\(r_{\mathrm{nuc},0}^{\mathrm{null}}\) & \(0.5\text{--}1\,\mathrm{fm}\) & 核質量チャンネルの第一障壁 \\
+\(d_{\mathrm{lab}}\)（ラザフォード） & \(29.5\,\mathrm{fm}\) & \(7.69\,\mathrm{MeV}\) の \(\alpha\)--Au 転回距離（外側電磁井戸） \\
+\(a_{\mathrm{C}^{5+}}\) & \(8.820\,\mathrm{pm}\) & 換算質量 \(^{12}\mathrm{C}^{5+}\) の基底ボーア半径 \\
+\(\sqrt{\langle r^{2}\rangle_{\mathrm{C}^{4+}}}\) & \(16.37\,\mathrm{pm}\) & 閉じた \(1s^{2}\) 芯の相関六項二乗平均平方根半径 \\
+\(r_s^{\mathrm{eq}}\)（ダイヤモンド） & \(69.70\,\mathrm{pm}\) & 等価価電子球半径（\(1.317\,a_0\)） \\
+\(\sqrt{\langle r^{2}\rangle_{2s}}\) & \(91.73\,\mathrm{pm}\) & 中性 \(\mathrm{C}\) の \(2s\) 軌道の単一行列式二乗平均平方根半径 \\
+\(\sqrt{\langle r^{2}\rangle_{2p}}\) & \(97.17\,\mathrm{pm}\) & 中性 \(\mathrm{C}\) の \(2p\) 双極子軌道の二指数二乗平均平方根半径 \\
+\(R_e(\mathrm{CH}_{4})\) & \(108.7\,\mathrm{pm}\) & 四面体 \(sp^{3}\) の平衡 \(\mathrm{C}\text{--}\mathrm{H}\) 結合長 \\
+\(R_e(\mathrm{C}_{2})\) & \(124.25\,\mathrm{pm}\) & 一重項 \(\mathrm{C}_{2}\)（\(X\,{}^{1}\Sigma_{g}^{+}\)）の平衡結合長（\(2.348\,a_0\)） \\
+\(d_{\mathrm{C\text{--}C}}\)（グラファイト） & \(142.1\,\mathrm{pm}\) & 面内 \(sp^{2}\) ハニカム共有結合長 \\
+\(d_{\mathrm{C\text{--}C}}\)（ダイヤモンド） & \(154.5\,\mathrm{pm}\) & 三次元 \(sp^{3}\) 四面体共有結合長 \\
+\(a_{\mathrm{dia}}\)（ダイヤモンド） & \(356.7\,\mathrm{pm}\) & 立方 \(Fd\bar{3}m\) ダイヤモンドの慣用格子定数 \\
+\(c_{\mathrm{gr}}\)（グラファイト） & \(670.8\,\mathrm{pm}\) & 六方 \(P6_3/mmc\) グラファイトの \(c\) 軸（\(2\times 335.4\,\mathrm{pm}\) 層） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{結論と台帳}
+\label{sec:conclusions}
+% ============================================================================
+
+\(\ell_E=\ell_Q\) における DST の符号付き電磁チャンネル、全域的定常ボーム--シュレーディンガー釣り合い \(Q+V_E=E\)、\(\mathrm{SU}(2)\) 双対スピノル代数、およびクリフォード--ディラック・セクターの内部で炭素を定式化すると、完全な七段階の \(\mathrm{C}\,\mathrm{VI}\to\mathrm{C}\,\mathrm{V}\to\mathrm{C}\,\mathrm{IV}\to\mathrm{C}\,\mathrm{III}\to\mathrm{C}\,\mathrm{II}\to\mathrm{C}\,\mathrm{I}\to\mathrm{C}^{-}\) 電荷系列、フント則 \(2p^{2}\;{}^{3}P\) 基底磁性、完全な \(3:2:1:0\) パウリ遮断の梯子、半充填 \(\mathrm{C}^{-}\;{}^{4}S^{\circ}\) の単一行列式束縛、天体物理のイオンおよび \(p\) ブロックスペクトル、\(^{13}\mathrm{C}\) 超微細相殺、負のテンソル分極率、\(sp^{3}/sp^{2}/sp\) 混成、ダイヤモンド--グラファイト同素体、および複合量子統計が、一つの統一枠組みの中で定量的に説明される。
+\begin{enumerate}
+  \item \textbf{電荷尺度 \(\ell_Q\) と古典正八面体の運動エネルギー排除。} \(\mathrm{C}\,\mathrm{VI}\) のラム・シフト上限の \(Z^{3}=216\) 尺度は \(\ell_C\)（\(4{,}430\) 倍超）と \(r_{\mathrm{cl}}\)（\(32\) 倍超）の双方を排除し、DST の自由パラメータなし電荷長 \(\ell_Q=\sqrt{G k}\,e/c^{2}\approx 1.381\times 10^{-36}\,\mathrm{m}\) を選択する。六個の古典的（\(\hbar\to 0\)）点電荷は外側正時間井戸において頂点推移的な正八面体（\(O_h\)、\(C_{\mathrm{far}}^{\mathrm{oct}}=\sqrt{2}+\tfrac14\)、\(R_{\mathrm{eq}}^{\mathrm{oct}}\approx 1.1340\,\ell_E\)、\(V_{\mathrm{C}}^{\mathrm{cl}}\approx -5.4101\,k e^{2}/\ell_E\)、\(K_{\mathrm{oct}}\approx 0.1952>0\)）を回復するが、厳密な運動エネルギー対溝比 \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(6)}|=a_0/(3\ell_E)\gg 1\) はこれを中性炭素の量子束縛状態から排除する。
+  \item \textbf{七段階電荷梯子、\(3:2:1:0\) パウリ遮断、\(1:1:4\) 配置間圧縮、および束縛 \(\mathrm{C}^{-}\)。} 定常量子曲率は、\(\mathrm{C}^{5+}\)（ディラック \(1s_{1/2}\) \(-490.017\,\mathrm{eV}\)、微細構造 \(14.190\,\mathrm{THz}\)、ライマン \(\alpha\) \(3.375\,\mathrm{nm}\)、シフト \(1.729\,\mathrm{meV}\)）から、\(\mathrm{C}^{4+}\)（六項ヒレロース \(I_5=391.968\,\mathrm{eV}\)、シフト \(1.453\,\mathrm{meV}\)、芯の二乗平均平方根半径 \(16.37\,\mathrm{pm}\)、パラ--オルソ線 \(226.8\,\mathrm{nm}\) と \(4.0258\,\mathrm{nm}\)）、\(\mathrm{C}^{3+}\)（\(I_4=63.724\to 64.356\,\mathrm{eV}\)、崖 \(I_5/I_4=6.13\)、紫外二重項 \(163.2\,\mathrm{nm}\)、\(\tau=4.25\,\mathrm{ns}\)）、\(\mathrm{C}^{2+}\)（\(2\times 2\) 配置間相互作用が \(+1.919\,\mathrm{eV}\) を加え、\(I_3^{\mathrm{CI}}=47.641\,\mathrm{eV}\)）、および \(\mathrm{C}^{+}\)（\(I_2=24.013\to 24.317\,\mathrm{eV}\)）を経て中性 \(\mathrm{C}\)（\(I_1^{\mathrm{DZ}}=10.794\,\mathrm{eV}\)、ハートリー--フォック \(10.786\,\mathrm{eV}\) に一致し、ホウ素に対して \(35.7\%\) 急増）に至る電荷系列全体を再現する。\(\mathrm{C}^{2+}:\mathrm{C}^{+}:\mathrm{C}:\mathrm{C}^{-}\) にわたって、パウリ排他は \(2s^{2}\to 2p^{2}\) 対相関を厳密な比 \(3:2:1:0\) で消光し、\({}^{3}P:{}^{1}D:{}^{1}S\) にわたる \(1:1:4\) 二乗結合比は \(2p^{2}\) 多重項比の配置間圧縮が \(3/2\) を下回る理由を説明する。\(\mathrm{C}^{-}\;2p^{3}\;{}^{4}S^{\circ}\) では、\(2p\text{--}2p\) 交換利得を三倍にする（\(-\tfrac35 F^{2}\)）ことによって、二重ゼータ \(\mathrm{C}^{-}\) は単一行列式段階で 1-STO（\(+1.196\,\mathrm{eV}\)）と二重ゼータ（\(+0.160\,\mathrm{eV}\)）の双方の中性 \(\mathrm{C}\) より厳密に下へ束縛され、動的相関とともに \(\mathrm{EA}=1.2621\,\mathrm{eV}\) と束縛励起 \({}^{2}D^{\circ}\) 二重項へ収束する。
+  \item \textbf{微視的ブライト--パウリ微細構造、\(\mathrm{C}\,\mathrm{III}\) の \(2^{1}P\) 配置間相互作用、\(^{13}\mathrm{C}\) 超微細相殺、ヴァン・ヴレック交差、および負の \(\alpha_2\)。} 適合 \(Z_{\mathrm{eff}}\) なしのブライト--パウリ／ブルーム--ワトソン／マービン積分は、微細構造幅 \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}\;{}^{3}P)=46.02\,\mathrm{cm}^{-1}\)（NIST：\(43.41\,\mathrm{cm}^{-1}\)）、\(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{+}\;{}^{2}P^{\circ})=64.51\,\mathrm{cm}^{-1}\)（\([\mathrm{C}\,\mathrm{II}]\) \(158\,\mu\mathrm{m}\) 線の \(101.7\%\)）、\(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{2+}\;2s2p\;{}^{3}P^{\circ})=74.93\,\mathrm{cm}^{-1}\)（NIST \(79.96\,\mathrm{cm}^{-1}\) の \(93.7\%\)）、および \(\Delta E_{\mathrm{fs}}^{\mathrm{BP}}(\mathrm{C}^{3+}\;{}^{2}P^{\circ})=99.98\,\mathrm{cm}^{-1}\) を導く。\(\mathrm{C}\,\mathrm{III}\) では、\(2\times 2\) の \(\{2s2p,2p3d\}\;({}^{1}P^{\circ})\) 配置間相互作用が \(2^{1}P_{1}\to 2^{1}S_{0}\) 真空紫外共鳴を \(13.174\,\mathrm{eV}\)（\(94.11\,\mathrm{nm}\)、NIST \(97.70\,\mathrm{nm}\)）へ精密化し、破壊的な \(2s^{2}\text{--}2p^{2}\) 配置間干渉がその二乗双極子振幅を \(35.6\%\) 削減する（\(f:1.277\to 0.727\text{--}0.822\)、\(\tau=0.590\,\mathrm{ns}\)）。\(^{13}\mathrm{C}\) では、二重ゼータ \(\langle r^{-3}\rangle_{2p}=1.724\,a_0^{-3}\) が \(A({}^{3}P_{2})=+138.65\,\mathrm{MHz}\)（測定値 \(+149.06\,\mathrm{MHz}\)）を与えると同時に、厳密な単一配置相殺 \(A({}^{3}P_{1})=0\)（測定値 \(+2.838\,\mathrm{MHz}\)）、\(^{13}\mathrm{C}^{+}\) の \(5:1\) 超微細分裂、および \(^{13}\mathrm{C}^{3+}\) の芯分極フェルミ接触分裂（\(6.19\text{--}6.33\,\mathrm{GHz}\)）を与える。中性 \(\mathrm{C}\) は \(0\) から \(\sqrt{10}\,\mu_B\) への厳密なヴァン・ヴレック交差 \(\mu_{\mathrm{eff}}(T)\) に従い（\(\chi_{\mathrm{VV}}(0)=2.12\times 10^{-2}\,\mathrm{cm^{3}\,mol^{-1}}\)）、パウリ射影した変分シュタルク歪みは \(\alpha_0(\mathrm{C})=10.20\,a_0^{3}\)（基準値 \(11.3\,a_0^{3}\)、\(C_6\approx 39.6\,E_h a_0^{6}\)）と厳密に負なテンソル異方性 \(\alpha_2({}^{3}P_{2})=-0.73\,a_0^{3}<0\)（基準値 \(-0.77\,a_0^{3}\)）を導き、厳密な \(5:3:4\) 価電子 \(2s\to 2p_z\) 状態和分解（\(\alpha_2^{(2s\to 2p)}=-1.07\,a_0^{3}<0\)）によって補強される。
+  \item \textbf{\(\mathrm{C}_{2}\) の一重項反転、\(sp^{3}/sp^{2}/sp\) 炭化水素、全密度の金属非束縛、ダイヤモンド--グラファイト同素体、およびパリティ保存。} 強い \(2s\text{--}2p_\sigma\) 混合（\(S_{sp}=0.468\)）は \(\pi_u(2p)<\sigma_g(2p)\) を \(+6.85\,\mathrm{eV}\) だけ保って一重項 \(\mathrm{C}_{2}\)（\(X\,{}^{1}\Sigma_{g}^{+}\)、\(B_e=1.8199\,\mathrm{cm}^{-1}\)）を強制し、\(2s2p^{3}\;{}^{5}S^{\circ}\) 昇位は DST の完全な \(109.47^{\circ}\;(\mathrm{CH}_{4})\)、\(120^{\circ}\;(\mathrm{C}_{2}\mathrm{H}_{4})\)、および \(180^{\circ}\;(\mathrm{C}_{2}\mathrm{H}_{2})\) 炭化水素三対を、百分の一未満の剛体回転子精度で開く。\(r_c=0.6188\,a_0\) における自由パラメータなしの \(z=4\) 空芯金属評価は、式~\eqref{eq:metal-sos} を通じて大域的に \(E_{\mathrm{coh}}^{*}(r_s)<-5.80\,\mathrm{eV/atom}\) を証明し（一意な極小 \(r_s^{*}=1.298\,a_0\) で \(-15.02\,\mathrm{eV/atom}\)）、元素炭素を四面体 \(Fd\bar{3}m\) ダイヤモンド（\(\rho=3515.6\,\mathrm{kg\,m}^{-3}\)、\(\eta=34.01\%\)、\(B_0=442\,\mathrm{GPa}\)、\(E_g=5.47\,\mathrm{eV}\)）と層状 \(P6_3/mmc\) グラファイト（\(\rho=2267.1\,\mathrm{kg\,m}^{-3}\)、ハニカム \(E_\pi=-1.5746\,t\)、厳密に等方なグラフェン・ディラック錐 \(\lim_{q\to 0^{+}}|f(\mathbf{K}+q\hat{\mathbf{e}}_\theta)|^{2}/q^{2}=\tfrac94 d_{\mathrm{CC}}^{2}\)、フェルミ速度 \(v_F=9.07\times 10^{5}\,\mathrm{m\,s}^{-1}\)）へ強制する。その \(35.5\%\) のモル体積差が平衡相境界を \(1.0\text{--}1.5\,\mathrm{GPa}\) に固定する。偶数の電子パリティ（\(Z=6\)）は核の交換パリティを保存し、中性 \(^{12}\mathrm{C}\) と \(^{14}\mathrm{C}\) を複合ボソン、中性 \(^{13}\mathrm{C}\) を複合フェルミオンにする。
+\end{enumerate}
+
+表~\ref{tab:ledger} は、炭素について導出された帰結、観測入力、および枠組みの境界の台帳を記録する。
+
+\begin{table}[ht]
+\centering
+\caption{二重時空理論における炭素の、導出された帰結、観測入力、および枠組みの境界の台帳。}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.23\textwidth}L{0.71\textwidth}@{}}
+\toprule
+区分 & 内容 \\
+\midrule
+導出された帰結 &
+\textbf{チャンネルと排除：} \(\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\) における滑らかで有界な \(V_E\) と負時間反転。\(Z^{3}=216\) による \(\ell_C\)（\(4{,}430\) 倍超）と \(r_{\mathrm{cl}}\)（\(32\) 倍超）の排除。一意で動径的に安定な古典正八面体（\(O_h\)、\(C_{\mathrm{far}}^{\mathrm{oct}}=\sqrt{2}+\tfrac14\)、\(R_{\mathrm{eq}}^{\mathrm{oct}}\approx 1.1340\,\ell_E\)、\(V_{\mathrm{C}}^{\mathrm{cl}}\approx -5.4101\,k e^{2}/\ell_E\)、\(K_{\mathrm{oct}}\approx 0.1952\)）および運動エネルギー排除 \(a_0/(3\ell_E)\gg 1\)。
+\textbf{電荷系列とスペクトル：} \(\mathrm{C}\,\mathrm{VI}\) の基底半径（\(8.820\,\mathrm{pm}\)）、ディラック \(1s_{1/2}\)（\(-490.017\,\mathrm{eV}\)）、\(2s_{1/2}=2p_{1/2}\) 縮退、\(2p\) 微細構造（\(14.190\,\mathrm{THz}\)）、ライマン \(\alpha\)（\(3.375\,\mathrm{nm}\)）、および \(^{13}\mathrm{C}\text{--}^{12}\mathrm{C}\) シフト（\(1.729\,\mathrm{meV}\)）。\(\mathrm{C}\,\mathrm{V}\) の六項ヒレロース芯（\(I_5=391.968\,\mathrm{eV}\)、シフト \(1.453\,\mathrm{meV}\)、\(r_{\mathrm{rms}}=16.37\,\mathrm{pm}\)）とパラ--オルソ・スペクトル（\(226.8\,\mathrm{nm}\)、\(4.0258\,\mathrm{nm}\)、\(2^{1}S\text{--}2^{3}P\) 近縮退、\(2^{3}S_{1}/2^{1}S_{0}\) の準安定性）。七体反跳と十五対質量分極。\(\mathrm{C}\,\mathrm{IV}\) のアルカリ様スペクトル（\(I_4=63.724\text{--}64.356\,\mathrm{eV}\)、崖 \(I_5/I_4=6.13\)、\(163.2\,\mathrm{nm}\) 紫外二重項、\(\tau=4.25\,\mathrm{ns}\)）。\(\mathrm{C}\,\mathrm{III}\) の \(2\times 2\) \(\{2s^{2},2p^{2}\}\) 配置間相互作用（\(I_3^{\mathrm{CI}}=47.641\,\mathrm{eV}\)）、\(\{2s2p,2p3d\}\;({}^{1}P^{\circ})\) 配置間相互作用共鳴（\(13.174\,\mathrm{eV}\)、\(94.11\,\mathrm{nm}\)）、星雲 \(2^{3}P_{1}\) 線（\(187.8\,\mathrm{nm}\)）、および破壊的な \(97.70\,\mathrm{nm}\) 双極子干渉（\(f:1.277\to 0.727\text{--}0.822\)、\(\tau=0.590\,\mathrm{ns}\)）。\(\mathrm{C}\,\mathrm{II}\) の \(I_2=24.013\text{--}24.317\,\mathrm{eV}\) と \(2s2p^{2}\;^{2}D\) 真空紫外線（\(132.3\,\mathrm{nm}\)）。中性 \(\mathrm{C}\) のフント則 \(2p^{2}\;{}^{3}P\) 基底状態（\(I_1^{\mathrm{DZ}}=10.794\,\mathrm{eV}\)、B に対する \(35.7\%\) の急増）、\(\mathrm{C}^{2+}:\mathrm{C}^{+}:\mathrm{C}:\mathrm{C}^{-}\) にわたる厳密な \(3:2:1:0\) パウリ遮断、\(1:1:4\) 配置間多重項圧縮、および準安定な \(2s2p^{3}\;^{5}S^{\circ}\) 昇位五重項。\(\mathrm{C}^{-}\) の \(2p^{3}\;{}^{4}S^{\circ}\) の厳密な \(2:3\) 多重項と単一行列式二重ゼータ束縛（\(-37.66612\,\mathrm{Ha}\)、1-STO / 2-STO 中性 \(\mathrm{C}\) より \(+1.196\text{ / }+0.160\,\mathrm{eV}\) 下で束縛）。
+\textbf{電磁、微細、超微細：} ディラック--ランデ因子 \(g({}^{3}P_{1})=g({}^{3}P_{2})=\tfrac32\)。厳密なヴァン・ヴレック磁気交差 \(\mu_{\mathrm{eff}}(T)\)（\(0\to\sqrt{10}\,\mu_B\)、\(\chi_{\mathrm{VV}}(0)=2.12\times 10^{-2}\,\mathrm{cm^{3}\,mol^{-1}}\)）。適合 \(Z_{\mathrm{eff}}\) なしのブライト--パウリ／ブルーム--ワトソン／マービン微細構造（\(\mathrm{C}\,\mathrm{I}\)：\(46.02\,\mathrm{cm}^{-1}\)、\(\mathrm{C}\,\mathrm{II}\)：\(64.51\,\mathrm{cm}^{-1}\)、\(\mathrm{C}\,\mathrm{III}\;{}^{3}P^{\circ}\)：\(74.93\,\mathrm{cm}^{-1}\)、\(\mathrm{C}\,\mathrm{IV}\)：\(99.98\,\mathrm{cm}^{-1}\)、\(\mathrm{C}^{-}\)：\(0\)）。\(^{12}\mathrm{C}\) の超微細構造零対 \(^{13}\mathrm{C}\) の \(A({}^{3}P_{2})=+138.65\,\mathrm{MHz}\)（厳密な単一配置相殺 \(A({}^{3}P_{1})=0\) を伴う）、\(5:1\) の \(^{13}\mathrm{C}^{+}\) 二重項（\(804.5/160.9\,\mathrm{MHz}\)）、および \(^{13}\mathrm{C}^{3+}\) の芯分極フェルミ接触（\(6.19\text{--}6.33\,\mathrm{GHz}\)）。五段階の磁気系列（\(\chi_m(\mathrm{C}^{2+})=-3.85\times 10^{-6}\)、\(\chi_m(\mathrm{C}^{4+})=-1.52\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)）。パウリ射影した変分シュタルク \(\alpha_0(\mathrm{C})=10.20\,a_0^{3}\) と負の \(\alpha_2({}^{3}P_{2})=-0.73\,a_0^{3}<0\)（ならびに厳密な \(5:3:4\) の \(2s\to 2p_z\) 状態和 \(\alpha_2^{(2s\to 2p)}=-1.07\,a_0^{3}<0\)）を含む五段階分極率、および \(C_6\approx 39.6\,E_h a_0^{6}\)。
+\textbf{結合、同素体、統計：} 一重項 \(\mathrm{C}_{2}\)（\(S_{1s}=1.17\times 10^{-4}\)、\(S_{sp}=0.468\)、\(s\text{--}p\) 反転 \(+6.85\,\mathrm{eV}\) が \(X\,{}^{1}\Sigma_{g}^{+}\) を強制、\(B_e=1.8199\,\mathrm{cm}^{-1}\)）。完全な \(109.47^{\circ}\;(\mathrm{CH}_{4},\,B_e=5.309\,\mathrm{cm}^{-1})\)、\(120^{\circ}\;(\mathrm{C}_{2}\mathrm{H}_{4},\,A_e=4.846,B_e=0.999,C_e=0.828\,\mathrm{cm}^{-1})\)、および \(180^{\circ}\;(\mathrm{C}_{2}\mathrm{H}_{2},\,B_e=1.1825\,\mathrm{cm}^{-1})\) の炭化水素三対。全密度にわたる自由パラメータなしの \(z=4\) 金属非束縛（式~\eqref{eq:metal-sos} を通じてあらゆる \(r_s>0\) で \(E_{\mathrm{coh}}^{*}(r_s)<-5.80\,\mathrm{eV}\)、一意な極小 \(-15.02\,\mathrm{eV}\) は \(r_s^{*}=1.298\,a_0\)）。四面体 \(Fd\bar{3}m\) ダイヤモンド（\(\rho=3515.6\,\mathrm{kg\,m}^{-3}\)、\(\eta=34.01\%\)、DST の四面体等方性）対層状 \(P6_3/mmc\) グラファイト（\(\rho=2267.1\,\mathrm{kg\,m}^{-3}\)、ハニカム \(E_\pi=-1.5746\,t\)、厳密に等方なグラフェン・ディラック錐 \(\lim_{q\to 0^{+}}|f(\mathbf{K}+q\hat{\mathbf{e}}_\theta)|^{2}/q^{2}=\tfrac94 d_{\mathrm{CC}}^{2}\)、\(v_F=9.07\times 10^{5}\,\mathrm{m\,s}^{-1}\)、\(P_{\mathrm{eq}}=1.0\text{--}1.5\,\mathrm{GPa}\)）。十六段階のエネルギー階層。複合ボソン \(^{12}\mathrm{C},^{14}\mathrm{C}\) 対複合フェルミオン \(^{13}\mathrm{C}\)。 \\
+観測入力 &
+微細構造定数 \(\alpha\)。定数 \(\hbar,c,G,e,k_B,N_A,\mu_0\)。質量 \(m_e,m_{^{12}\mathrm{C}},m_{^{13}\mathrm{C}}\)。核スピン \(I(^{12}\mathrm{C})=0\)、\(I(^{13}\mathrm{C})=\tfrac12\)、磁気モーメント \(\mu_{^{13}\mathrm{C}}=+0.7024118\,\mu_N\)、および核障壁 \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\)。分光、分子、および固体の基準（NIST の \(\mathrm{C}\,\mathrm{I}\text{--}\mathrm{VI}\)、\(\mathrm{C}^{-}\) の光脱離 \(\mathrm{EA}\) と \({}^{2}D^{\circ}\) 状態、\(^{13}\mathrm{C}\) の ABMR 超微細定数、\(\mathrm{C}_{2}\)、\(\mathrm{CH}_{4}\)、\(\mathrm{C}_{2}\mathrm{H}_{4}\)、および \(\mathrm{C}_{2}\mathrm{H}_{2}\) の幾何、ダイヤモンドとグラファイトの格子定数、凝集エネルギー、体積弾性率、バンドギャップ、デバイ温度、ならびに相境界の熱力学）。 \\
+枠組みの境界 &
+輻射 QED のラム・シフトと \(g-2\) 異常。\(\mathrm{C}\,\mathrm{I}\;{}^{3}P\) における \(2:1\) ランデ則からの二電子スピン--スピン微細構造のずれ。二重ゼータ \(\mathrm{C}^{-}\) から厳密な \(\mathrm{EA}=1.262118\,\mathrm{eV}\)、\(33\,\mathrm{meV}\) の束縛 \(\mathrm{C}^{-}\;{}^{2}D^{\circ}\) 二重項、および \(+2.838\,\mathrm{MHz}\) の \(^{13}\mathrm{C}\;{}^{3}P_{1}\) 芯分極残差へ収束するのに必要な、完全な七電子動的相関。\(\mathrm{C}_{2}\) の多参照 \(X\,{}^{1}\Sigma_{g}^{+}\text{--}a\,{}^{3}\Pi_u\) 曲線交差。三次元ブロッホ・バンド構造の全体、バーナル・グラファイトの層間スロンチェフスキー--ワイス--マクルーア分散、およびダイヤモンドのフォノン非調和性。\(^{12}\mathrm{C}\) ホイル状態の核クラスター動力学、および \(^{14}\mathrm{C}\) の弱い \(\beta^{-}\) 崩壊。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{26}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-hydrogen}
+The Hydrogen Atom and Molecule in the Signed-Time Electron Shell: Stationary Quantum Curvature, Spectroscopic Scale, and the Singlet Covalent Bond (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-001hydrogen.pdf}.
+
+\bibitem{dst-helium}
+The Helium Atom in the Signed-Time Electron Shell: Correlated Ground State, Parahelium--Orthohelium Spectrum, Electromagnetic Responses, and Cryogenic Quantum Statistics (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-002helium.pdf}.
+
+\bibitem{dst-lithium}
+The Lithium Atom in the Signed-Time Electron Shell: Dual-Spinor Shell Closure, Core--Valence Structure, Alkali and Ionic Spectra, Anion Binding, Electromagnetic Responses, and Metallic Cohesion (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-003lithium.pdf}.
+
+\bibitem{dst-beryllium}
+The Beryllium Atom in the Signed-Time Electron Shell: Dual-Spinor \(2s^{2}\) Subshell Closure, Near-Degeneracy Correlation, Ionic and Alkaline-Earth Spectra, Electromagnetic Responses, and HCP Metallic Cohesion (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-004beryllium.pdf}.
+
+\bibitem{dst-boron}
+The Boron Atom in the Signed-Time Electron Shell: Opening of the \(\ell=1\) Dipole Subshell, Ionization Inversion, Pauli-Blocked Correlation, Bound Anion \(\mathrm{B}^{-}\), Ionic and \(p\)-Block Spectra, Trigonal Bonding, and Icosahedral \(\alpha\text{-B}_{12}\) Cohesion (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-005boron.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{ame2020}
+M.~Wang, W.~J.~Huang, F.~G.~Kondev, G.~Audi, and S.~Naimi,
+``The AME 2020 atomic mass evaluation (II). Tables, graphs and references,''
+\textit{Chin.\ Phys.\ C} \textbf{45}, 030003 (2021).
+\url{https://doi.org/10.1088/1674-1137/abddaf}.
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A Suggested Interpretation of the Quantum Theory in Terms of ``Hidden'' Variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\bibitem{pekeris1958}
+C.~L.~Pekeris,
+``Ground state of two-electron atoms,''
+\textit{Phys.\ Rev.} \textbf{112}, 1649--1658 (1958).
+\url{https://doi.org/10.1103/PhysRev.112.1649}.
+
+\bibitem{johnson1985}
+W.~R.~Johnson and G.~Soff,
+``The Lamb shift in hydrogen-like atoms, \(1\le Z\le 110\),''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{33}, 405--446 (1985).
+\url{https://doi.org/10.1016/0092-640X(85)90010-5}.
+
+\bibitem{yan1998}
+Z.-C.~Yan, M.~Tambasco, and G.~W.~F.~Drake,
+``Energies and oscillator strengths for lithiumlike ions,''
+\textit{Phys.\ Rev.\ A} \textbf{57}, 1652--1661 (1998).
+\url{https://doi.org/10.1103/PhysRevA.57.1652}.
+
+\bibitem{chakravorty1993}
+S.~J.~Chakravorty, S.~R.~Gwaltney, E.~R.~Davidson, F.~A.~Parpia, and C.~Froese~Fischer,
+``Ground-state correlation energies for atomic ions with \(3\) to \(18\) electrons,''
+\textit{Phys.\ Rev.\ A} \textbf{47}, 3649--3670 (1993).
+\url{https://doi.org/10.1103/PhysRevA.47.3649}.
+
+\bibitem{nist-c}
+J.~E.~Sansonetti and W.~C.~Martin,
+``Handbook of Basic Atomic Spectroscopic Data,''
+\textit{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{34}, 1559--2259 (2005),
+carbon tables (\(\mathrm{C}\,\mathrm{I}\) through \(\mathrm{C}\,\mathrm{VI}\)) and NIST Atomic Spectra Database.
+\url{https://physics.nist.gov/PhysRefData/Handbook/Tables/carbontable1.htm}.
+
+\bibitem{scheer1998c}
+M.~Scheer, R.~C.~Bilodeau, C.~A.~Brodie, and H.~K.~Haugen,
+``Systematic study of the stable states of \(\mathrm{C}^{-}\), \(\mathrm{Si}^{-}\), \(\mathrm{Ge}^{-}\), and \(\mathrm{Sn}^{-}\) via infrared laser spectroscopy,''
+\textit{Phys.\ Rev.\ A} \textbf{58}, 2844--2856 (1998).
+\url{https://doi.org/10.1103/PhysRevA.58.2844}.
+
+\bibitem{bresteau2016}
+D.~Bresteau, C.~Drag, and C.~Blondel,
+``Isotope shift of the electron affinity of carbon measured by photodetachment microscopy,''
+\textit{Phys.\ Rev.\ A} \textbf{93}, 013414 (2016).
+\url{https://doi.org/10.1103/PhysRevA.93.013414}.
+
+\bibitem{wolber1970}
+G.~Wolber, H.~Figger, R.~A.~Haberstroh, and S.~Penselin,
+``Atomic Beam Magnetic Resonance Investigations in the \(2p^{2}\;{}^{3}P\) Ground Multiplet of the Stable Carbon Isotope \(^{13}\mathrm{C}\),''
+\textit{Phys.\ Rev.\ A} \textbf{2}, 1618--1622 (1970).
+\url{https://doi.org/10.1103/PhysRevA.2.1618}.
+
+\bibitem{blume1962}
+M.~Blume and R.~E.~Watson,
+``Theory of Spin-Orbit Coupling in Atoms. I. Derivation of the Spin-Orbit Coupling Constant,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{270}, 127--143 (1962).
+\url{https://doi.org/10.1098/rspa.1962.0207}.
+
+\bibitem{blume1963}
+M.~Blume and R.~E.~Watson,
+``Theory of Spin-Orbit Coupling in Atoms. II. Comparison of Theory with Experiment,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{271}, 565--578 (1963).
+\url{https://doi.org/10.1098/rspa.1963.0036}.
+
+\bibitem{miller1977}
+T.~M.~Miller and B.~Bederson,
+``Atomic and Molecular Polarizabilities---A Review of Recent Advances,''
+\textit{Adv.\ At.\ Mol.\ Phys.} \textbf{13}, 1--55 (1977).
+\url{https://doi.org/10.1016/S0065-2199(08)60054-8}.
+
+\bibitem{london1930}
+F.~London,
+``Zur Theorie und Systematik der Molekularkr\"afte,''
+\textit{Z.\ Phys.} \textbf{63}, 245--279 (1930).
+\url{https://doi.org/10.1007/BF01421741}.
+
+\bibitem{huber1979}
+K.~P.~Huber and G.~Herzberg,
+\textit{Molecular Spectra and Molecular Structure IV: Constants of Diatomic Molecules}
+(Van Nostrand Reinhold, New York, 1979).
+
+\bibitem{ashcroft1966}
+N.~W.~Ashcroft,
+``Electron-ion pseudopotentials in metals,''
+\textit{Phys.\ Lett.} \textbf{23}, 48--50 (1966).
+\url{https://doi.org/10.1016/0031-9163(66)90251-4}.
+
+\bibitem{wigner1938}
+E.~P.~Wigner,
+``Effects of the Electron Interaction on the Energy Levels of Electrons in Metals,''
+\textit{Trans.\ Faraday Soc.} \textbf{34}, 678--685 (1938).
+\url{https://doi.org/10.1039/TF9383400678}.
+
+\bibitem{wallace1947}
+P.~R.~Wallace,
+``The Band Theory of Graphite,''
+\textit{Phys.\ Rev.} \textbf{71}, 622--634 (1947).
+\url{https://doi.org/10.1103/PhysRev.71.622}.
+
+\end{thebibliography}
+
+\end{document}
