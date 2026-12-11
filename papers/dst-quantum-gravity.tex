@@ -533,15 +533,32 @@ E'_{\perp}=\gamma E_{\perp},\qquad
 \end{equation}
 with cross-product coefficient exactly \(1\) in units \(c=1\). The commutator Lorentz force of this bivector is the laboratory force of the pair \((\mathbf{E},-\mathbf{B})\), so the laboratory magnetic field is \(\mathbf{B}_{\mathrm{phys}}=(v/c)\times\mathbf{E}\) with the same coefficient. The force on particle 2 is the existing commutator \(\tfrac12[F,X_{2}]\). The coupling of a spin to that magnetic field is the bridge~\eqref{eq:spin-ham}, which fixes \(g=2\) once \(\mathbf{B}\) is given.
 
-Three dimensionless Hamiltonian coefficients are still free at \(O(v^{2}/c^{2})\). Write \(c_{\mathrm{mag}}\) for the weight of the current--current scalar \(\mathbf{p}_{1}\cdot\mathbf{p}_{2}/r\), \(c_{\mathrm{ret}}\) for the weight of the retardation tensor \((\hat{\mathbf{r}}\cdot\mathbf{p}_{1})(\hat{\mathbf{r}}\cdot\mathbf{p}_{2})\), and \(c_{\mathrm{soo}}\) for the weight of \(\mathbf{s}_{j}\) in the spin-other-orbit operator (the textbook Breit--Pauli form uses \(2\)). Equation~\eqref{eq:boost-faraday} fixes the equal-time magnetic field. It does not fix \(c_{\mathrm{mag}}\), \(c_{\mathrm{ret}}\), or \(c_{\mathrm{soo}}\).
+Three dimensionless Hamiltonian coefficients sit at \(O(v^{2}/c^{2})\). Write \(c_{\mathrm{mag}}\) for the weight of the current--current scalar \(\mathbf{p}_{1}\cdot\mathbf{p}_{2}/r\), \(c_{\mathrm{ret}}\) for the weight of the retardation tensor \((\hat{\mathbf{r}}\cdot\mathbf{p}_{1})(\hat{\mathbf{r}}\cdot\mathbf{p}_{2})\), and \(c_{\mathrm{soo}}\) for the weight of \(\mathbf{s}_{j}\) in the spin-other-orbit operator (the textbook Breit--Pauli form uses \(2\)). Equation~\eqref{eq:boost-faraday} fixes the equal-time magnetic field. It does not fix these three weights.
 
-The retardation coefficient is the piece one might have hoped to read off from the motors already in the theory. None of them supplies it.
+The motors already in the theory do not supply the retardation coefficient.
 \begin{itemize}
   \item The relative motor \(\widetilde{M}_{a}M_{b}=T(b-a)\) is an equal-time translator. It carries no retarded time.
   \item The static factor \(\Omega=\cos\beta\) only rescales the static force, and that rescaling is already contained in \(\kappa(\beta_{E})\).
   \item The parabolic null rotor \(R_{\mathrm{null}}(t)=1+t(iI+J)\) is a Lorentz isometry of a single event. Sandwiching \(F\) preserves the Clifford square \(F^{2}\). An isometry of the field at one event does not insert a universal factor \(\tfrac12\), nor the transverse projector \((\delta_{ij}+\hat{r}_{i}\hat{r}_{j})/2\).
 \end{itemize}
-That factor \(\tfrac12\) and that projector are what separate the Breit orbit--orbit operator from the Gaunt operator. Both can share a magnetic field proportional to \(\mathbf{v}\times\mathbf{E}\). They differ by a choice of gauge and of the Maxwell Green function. The ledger already records that Maxwell's dynamical wave equation is not derived from the static scalar angle. Writing Breit's \(\tfrac12\) into \(c_{\mathrm{ret}}\) would not test the algebra, so the coefficient is left on the boundary. With it, \(c_{\mathrm{mag}}\) as a Hamiltonian weight and \(c_{\mathrm{soo}}\) stay on the boundary. The proved value \(g=2\) is the coupling of a spin to a magnetic field that has already been given. It is not the two-body weight of \(\mathbf{s}_{j}\).
+The orbit--orbit weights are fixed by a separate input, the time-symmetric direct action between worldlines~\cite{fokker1929,wheeler-feynman1945}. Its kernel is the equal-weight average of the retarded and advanced Coulomb propagators,
+\begin{equation}
+\label{eq:fokker-kernel}
+\delta\bigl((x_a-x_b)^{2}\bigr)
+=\frac12\frac{\delta(t-r)}{r}+\frac12\frac{\delta(t+r)}{r}.
+\end{equation}
+The quasistatic expansion of this kernel through order \(v^{2}/c^{2}\) is Darwin's interaction~\cite{darwin1920}. For an electron pair, in atomic units, the momentum-dependent piece of the Hamiltonian is
+\begin{equation}
+\label{eq:h-oo}
+H_{\mathrm{oo}}
+=-\frac12\Bigl[\frac{\mathbf{p}_{1}\cdot\mathbf{p}_{2}}{r}
++\frac{(\hat{\mathbf{r}}\cdot\mathbf{p}_{1})(\hat{\mathbf{r}}\cdot\mathbf{p}_{2})}{r}\Bigr],
+\end{equation}
+so \(c_{\mathrm{mag}}=c_{\mathrm{ret}}=-\tfrac12\). The factor \(\tfrac12\) is the equal weight of the retarded and advanced kernels. The coupling runs between worldlines. It introduces no independent Maxwell oscillator, and the coefficient is not taken from a vacuum zero-point sum. Section~\ref{sec:susy} already refuses to adopt that continuum sum as a vacuum energy. The cosmological constant \(\Lambda\) remains uncomputed.
+
+The same factor and the longitudinal projector separate~\eqref{eq:h-oo} from the Gaunt operator \(-\mathbf{p}_{1}\cdot\mathbf{p}_{2}/r\). Both operators can share a magnetic field proportional to \(\mathbf{v}\times\mathbf{E}\). The equal-time motors above still do not insert the factor: the kernel~\eqref{eq:fokker-kernel} is a direct-action input, distinct from the boost~\eqref{eq:boost-faraday}. Maxwell's dynamical wave equation remains underived from the static scalar angle. The kernel is a worldline interaction, and it is not that field equation.
+
+The weight \(c_{\mathrm{soo}}\) stays on the boundary. The Fokker--Darwin term is orbit--orbit coupling and assigns no textbook weight \(2\) to \(\mathbf{s}_{j}\). The proved value \(g=2\) is the coupling of a spin to a magnetic field that has already been given. It is not the two-body weight of \(\mathbf{s}_{j}\). The spin--spin contact, the Lamb shift, and the \(g-2\) anomaly stay outside this direct action, as radiative corrections.
 
 What the Clifford--Dirac sector does determine, inside the signed Coulomb potential, is the electric Foldy--Wouthuysen piece at \(O(\alpha^{2})\). In atomic units the energy shift is \(\alpha^{2}\langle H_{\mathrm{det}}\rangle\,\mathrm{Ha}\), with
 \begin{equation}
@@ -550,7 +567,7 @@ H_{\mathrm{det}}
 =\sum_{a}\Bigl(-\frac{p_{a}^{4}}{8}+\frac{\pi Z}{2}\delta^{3}(\mathbf{r}_{a})\Bigr)
 -\pi\,\delta^{3}(\mathbf{r}_{12}).
 \end{equation}
-The contact \(-\pi\delta^{3}(\mathbf{r}_{12})\) is the electric Darwin term from the Foldy--Wouthuysen reduction of the Coulomb potential on each electron. Orbit--orbit coupling and the spin--spin contact are magnetic, and they sit in the undetermined window. On a singlet \(^{1}S\) the angular spin--orbit and spin-other-orbit averages vanish. The spin--spin contact does not, and it belongs to that window. Expectations of~\eqref{eq:h-det} on the six-term Hylleraas witnesses of the helium-like sequence are recorded with that series.
+The contact \(-\pi\delta^{3}(\mathbf{r}_{12})\) is the electric Darwin term from the Foldy--Wouthuysen reduction of the Coulomb potential on each electron. The coefficients of the orbit--orbit operator~\eqref{eq:h-oo} are fixed by the kernel above. Its expectation on the six-term Hylleraas witnesses is not evaluated here, so the numerical window recorded with the helium-like series still compares the external full Breit--Pauli coefficient with~\eqref{eq:h-det}, and that window still contains the spin--spin contact. On a singlet \(^{1}S\) the angular spin--orbit and spin-other-orbit averages vanish. The spin--spin contact does not. Expectations of~\eqref{eq:h-det} on those witnesses are recorded with that series.
 
 \subsection{Time Reversal as an Internal Automorphism: Charge Conjugation and the Antiparticle}
 \label{subsec:antiparticle}
@@ -1463,8 +1480,8 @@ Commuting projector \(\frac{1+e_{1}}{2}\frac{1+e_{0}e_{2}}{2}\); \(\mathrm{SU}(2
 No finite-dimensional \([A,B]=iI\); \(N\) is an input; microscopic collapse rate remains open \\
 \addlinespace[4pt]
 Dirac equation, EM \& antiparticle (\S\ref{sec:dirac}) &
-\(\gamma(p)^{2}=Q(p)I_{4}\); rest pair \((u,iu)\) \& timelike current \((2\|u\|^{2},0,0,0)\); polar split \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\), little group \(\mathrm{SU}(2)\), Thomas--Wigner rotation; Gordon identity; conserved Born density \(\rho=\Psi^{\dagger}\Psi\); chart \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\); minimal EM coupling with \(g=2\) dual precession \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\); equal-time boost~\eqref{eq:boost-faraday} of a pure electric Faraday field, magnetic coefficient \(1\); electric Foldy--Wouthuysen operator~\eqref{eq:h-det}; internal antiparticle \(\omega\Psi^{c}\) &
-Inputs: \(m,e,c,\hbar\). Boundaries: \(m\) not derived from torsion/Higgs; no dynamical Maxwell equations; two-body coefficients \(c_{\mathrm{mag}}\), \(c_{\mathrm{ret}}\), \(c_{\mathrm{soo}}\) not fixed \\
+\(\gamma(p)^{2}=Q(p)I_{4}\); rest pair \((u,iu)\) \& timelike current \((2\|u\|^{2},0,0,0)\); polar split \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\), little group \(\mathrm{SU}(2)\), Thomas--Wigner rotation; Gordon identity; conserved Born density \(\rho=\Psi^{\dagger}\Psi\); chart \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\); minimal EM coupling with \(g=2\) dual precession \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\); equal-time boost~\eqref{eq:boost-faraday} of a pure electric Faraday field, magnetic coefficient \(1\); time-symmetric direct action~\eqref{eq:fokker-kernel} giving \(H_{\mathrm{oo}}\) with \(c_{\mathrm{mag}}=c_{\mathrm{ret}}=-\tfrac12\); electric Foldy--Wouthuysen operator~\eqref{eq:h-det}; internal antiparticle \(\omega\Psi^{c}\) &
+Inputs: \(m,e,c,\hbar\) and the direct-action kernel~\eqref{eq:fokker-kernel}. Boundaries: \(m\) not derived from torsion/Higgs; no dynamical Maxwell equations; spin-other-orbit weight \(c_{\mathrm{soo}}\) not fixed; spin--spin contact, Lamb shift, and \(g-2\) lie outside the direct action \\
 \addlinespace[4pt]
 Two-spinor entanglement (\S\ref{sec:entanglement}) &
 Local \(\mathrm{SL}(2,\mathbb{C})\) invariance of \(\det\Psi\); concurrence \(4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}\); universal singlet \(\varepsilon=J(u)\otimes u-u\otimes J(u)\); exchange spin-\(0\)/spin-\(1\) split \& Pauli ray exclusion; exact no-signalling; singlet \(E=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}\) \& CHSH \(2\sqrt{2}>2\) &
@@ -1549,6 +1566,21 @@ E.~C.~G.~Stueckelberg,
 R.~P.~Feynman,
 ``The theory of positrons,''
 \textit{Phys.\ Rev.} \textbf{76}, 749--759 (1949).
+
+\bibitem{darwin1920}
+C.~G.~Darwin,
+``The dynamical motions of charged particles,''
+\textit{Philos.\ Mag.} \textbf{39}, 537--551 (1920).
+
+\bibitem{fokker1929}
+A.~D.~Fokker,
+``Ein invarianter Variationssatz f\"ur die Bewegung mehrerer elektrischer Massenteilchen,''
+\textit{Z.\ Phys.} \textbf{58}, 386--393 (1929).
+
+\bibitem{wheeler-feynman1945}
+J.~A.~Wheeler and R.~P.~Feynman,
+``Interaction with the absorber as the mechanism of radiation,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{17}, 157--181 (1945).
 
 % --- Atomic and quantum foundations ---
 \bibitem{bohr1913}

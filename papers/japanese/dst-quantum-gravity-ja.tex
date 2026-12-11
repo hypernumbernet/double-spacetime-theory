@@ -531,15 +531,32 @@ E'_{\perp}=\gamma E_{\perp},\qquad
 \end{equation}
 であり、外積の係数は \(c=1\) の単位でちょうど \(1\) である。このバイベクトルの交換子ローレンツ力は実験室の組 \((\mathbf{E},-\mathbf{B})\) の力なので、実験室の磁場は同じ係数で \(\mathbf{B}_{\mathrm{phys}}=(v/c)\times\mathbf{E}\) である。粒子 2 への力は既存の交換子 \(\tfrac12[F,X_{2}]\) である。その磁場へのスピンの結合は架橋~\eqref{eq:spin-ham} であり、\(\mathbf{B}\) が与えられれば \(g=2\) を固定する。
 
-\(O(v^{2}/c^{2})\) のハミルトニアン係数は三つ残る。電流--電流スカラー \(\mathbf{p}_{1}\cdot\mathbf{p}_{2}/r\) の重みを \(c_{\mathrm{mag}}\)、遅延テンソル \((\hat{\mathbf{r}}\cdot\mathbf{p}_{1})(\hat{\mathbf{r}}\cdot\mathbf{p}_{2})\) の重みを \(c_{\mathrm{ret}}\)、スピン--他軌道における \(\mathbf{s}_{j}\) の重みを \(c_{\mathrm{soo}}\) と書く（教科書のブライト--パウリ形は \(2\) を置く）。式~\eqref{eq:boost-faraday} が固定するのは等時刻の磁場である。\(c_{\mathrm{mag}}\)、\(c_{\mathrm{ret}}\)、\(c_{\mathrm{soo}}\) は固定しない。
+\(O(v^{2}/c^{2})\) のハミルトニアン係数は三つある。電流--電流スカラー \(\mathbf{p}_{1}\cdot\mathbf{p}_{2}/r\) の重みを \(c_{\mathrm{mag}}\)、遅延テンソル \((\hat{\mathbf{r}}\cdot\mathbf{p}_{1})(\hat{\mathbf{r}}\cdot\mathbf{p}_{2})\) の重みを \(c_{\mathrm{ret}}\)、スピン--他軌道における \(\mathbf{s}_{j}\) の重みを \(c_{\mathrm{soo}}\) と書く（教科書のブライト--パウリ形は \(2\) を置く）。式~\eqref{eq:boost-faraday} が固定するのは等時刻の磁場である。この三つの重みは固定しない。
 
-遅延係数は、理論に既にあるモーターから読み取れると期待しうる唯一の係数である。どれもそれを与えない。
+遅延係数は、理論に既にあるモーターからは読み取れない。
 \begin{itemize}
   \item 相対モーター \(\widetilde{M}_{a}M_{b}=T(b-a)\) は等時刻の並進である。遅延時刻を持たない。
   \item 静的因子 \(\Omega=\cos\beta\) は静的な力を定数倍するだけで、その因子は既に \(\kappa(\beta_{E})\) に含まれている。
   \item 放物ヌル・ローター \(R_{\mathrm{null}}(t)=1+t(iI+J)\) は一つの事象におけるローレンツ等長である。\(F\) を挟んでもクリフォード平方 \(F^{2}\) は保たれる。一つの事象での等長は、普遍的な因子 \(\tfrac12\) も横断射影子 \((\delta_{ij}+\hat{r}_{i}\hat{r}_{j})/2\) も挿入しない。
 \end{itemize}
-この \(\tfrac12\) とこの射影子が、ブライトの軌道--軌道演算子をガウント演算子から分ける。どちらも \(\mathbf{v}\times\mathbf{E}\) に比例する磁場を共有しうる。違うのはゲージとマクスウェル・グリーン関数の選び方である。台帳は既に、静的なスカラー角からマクスウェルの動力学波動方程式が出ないと記している。ブライトの \(\tfrac12\) を \(c_{\mathrm{ret}}\) へ書き写しても代数のテストにはならないので、この係数は境界に残す。それとともに、ハミルトニアンの重みとしての \(c_{\mathrm{mag}}\) と \(c_{\mathrm{soo}}\) も境界に残る。証明済みの \(g=2\) は、既に与えられた磁場へのスピンの結合である。\(\mathbf{s}_{j}\) の二体の重みではない。
+軌道--軌道の重みは、別の入力である世界線の時間対称な直接作用~\cite{fokker1929,wheeler-feynman1945}が定める。その核は、遅延クーロン伝播関数と先進クーロン伝播関数の等重み平均
+\begin{equation}
+\label{eq:fokker-kernel}
+\delta\bigl((x_a-x_b)^{2}\bigr)
+=\frac12\frac{\delta(t-r)}{r}+\frac12\frac{\delta(t+r)}{r}
+\end{equation}
+である。この核の \(v^{2}/c^{2}\) までの準静的展開はダーウィン相互作用~\cite{darwin1920}である。電子対を原子単位で書くと、ハミルトニアンの運動量依存部分は
+\begin{equation}
+\label{eq:h-oo}
+H_{\mathrm{oo}}
+=-\frac12\Bigl[\frac{\mathbf{p}_{1}\cdot\mathbf{p}_{2}}{r}
++\frac{(\hat{\mathbf{r}}\cdot\mathbf{p}_{1})(\hat{\mathbf{r}}\cdot\mathbf{p}_{2})}{r}\Bigr]
+\end{equation}
+であり、したがって \(c_{\mathrm{mag}}=c_{\mathrm{ret}}=-\tfrac12\) である。因子 \(\tfrac12\) は遅延核と先進核の等重みである。結合は世界線のあいだを走る。独立なマクスウェル振動子は導入せず、係数を真空の零点和から取ることもない。第\ref{sec:susy}節は、その連続体の零点和を真空エネルギーとして採用しない。宇宙定数 \(\Lambda\) は計算しない。
+
+同じ因子と縦方向の射影子が、式~\eqref{eq:h-oo} をガウント演算子 \(-\mathbf{p}_{1}\cdot\mathbf{p}_{2}/r\) から分ける。どちらも \(\mathbf{v}\times\mathbf{E}\) に比例する磁場を共有しうる。上に挙げた等時刻のモーターは、なおこの因子を挿入しない。核~\eqref{eq:fokker-kernel} は直接作用の入力であり、ブースト~\eqref{eq:boost-faraday} とは別である。静的なスカラー角からマクスウェルの動力学波動方程式は出ない。核は世界線の相互作用であり、その場の方程式ではない。
+
+重み \(c_{\mathrm{soo}}\) は境界に残る。Fokker--Darwin 項は軌道--軌道結合であり、\(\mathbf{s}_{j}\) に教科書の重み \(2\) を割り当てない。証明済みの \(g=2\) は、既に与えられた磁場へのスピンの結合である。\(\mathbf{s}_{j}\) の二体の重みではない。スピン--スピン接触、ラム・シフト、\(g-2\) 異常もこの直接作用の外に残る。これらは輻射補正である。
 
 クリフォード--ディラック・セクターが符号付きクーロン・ポテンシャルの内部で定めるのは、\(O(\alpha^{2})\) の電気的 Foldy--Wouthuysen 項である。原子単位でエネルギー補正は \(\alpha^{2}\langle H_{\mathrm{det}}\rangle\,\mathrm{Ha}\) であり、
 \begin{equation}
@@ -548,7 +565,7 @@ H_{\mathrm{det}}
 =\sum_{a}\Bigl(-\frac{p_{a}^{4}}{8}+\frac{\pi Z}{2}\delta^{3}(\mathbf{r}_{a})\Bigr)
 -\pi\,\delta^{3}(\mathbf{r}_{12})
 \end{equation}
-である。接触項 \(-\pi\delta^{3}(\mathbf{r}_{12})\) は、各電子上のクーロン・ポテンシャルを Foldy--Wouthuysen 還元して得る電気的ダーウィン項である。軌道--軌道結合とスピン--スピン接触は磁気的であり、未定の窓に入る。一重項 \(^{1}S\) では角運動量を伴うスピン--軌道とスピン--他軌道の平均は消える。スピン--スピン接触は消えず、その窓に属する。式~\eqref{eq:h-det} の期待値は、ヘリウム様系列の六項ヒレラース代表値の上でその系列に記録する。
+である。接触項 \(-\pi\delta^{3}(\mathbf{r}_{12})\) は、各電子上のクーロン・ポテンシャルを Foldy--Wouthuysen 還元して得る電気的ダーウィン項である。軌道--軌道演算子~\eqref{eq:h-oo} の係数は上の核が定める。六項ヒレラース代表値の上でのその期待値はここでは評価しないので、ヘリウム様系列に記録する数値の窓は、外部のブライト--パウリ係数の全体と式~\eqref{eq:h-det} との比較のままであり、その窓にはスピン--スピン接触が残る。一重項 \(^{1}S\) では角運動量を伴うスピン--軌道とスピン--他軌道の平均は消える。スピン--スピン接触は消えない。式~\eqref{eq:h-det} の期待値は、その代表値の上でその系列に記録する。
 
 \subsection{内部自己同型としての時間反転：荷電共役と反粒子}
 \label{subsec:antiparticle}
@@ -1464,8 +1481,8 @@ DST は代数的に根拠づけられた鋭い実験検証と、仮説的な力�
 有限次元 \([A,B]=iI\) は不可；\(N\) は入力；微視的収縮率は未解決 \\
 \addlinespace
 ディラック方程式・電磁結合・反粒子（第\ref{sec:dirac}節） &
-\(\gamma(p)^{2}=Q(p)I_{4}\)；静止対 \((u,iu)\) と時間的流 \((2\|u\|^{2},0,0,0)\)；極分解 \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\)・小群 \(\mathrm{SU}(2)\)・トーマス--ウィグナー回転；ゴードン恒等式；保存ボルン密度 \(\rho=\Psi^{\dagger}\Psi\)；図上の \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\)；\(g=2\) 双対歳差 \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\) の最小電磁結合；純電場ファラデー場の等時刻ブースト~\eqref{eq:boost-faraday}（磁気係数 \(1\)）；電気的 Foldy--Wouthuysen 演算子~\eqref{eq:h-det}；内在的反粒子 \(\omega\Psi^{c}\) &
-入力：\(m,e,c,\hbar\)。境界：\(m\) はねじれ／ヒッグスから導出されない；力学的マクスウェル方程式なし；二体係数 \(c_{\mathrm{mag}}\)、\(c_{\mathrm{ret}}\)、\(c_{\mathrm{soo}}\) は未定 \\
+\(\gamma(p)^{2}=Q(p)I_{4}\)；静止対 \((u,iu)\) と時間的流 \((2\|u\|^{2},0,0,0)\)；極分解 \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\)・小群 \(\mathrm{SU}(2)\)・トーマス--ウィグナー回転；ゴードン恒等式；保存ボルン密度 \(\rho=\Psi^{\dagger}\Psi\)；図上の \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\)；\(g=2\) 双対歳差 \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\) の最小電磁結合；純電場ファラデー場の等時刻ブースト~\eqref{eq:boost-faraday}（磁気係数 \(1\)）；時間対称な直接作用~\eqref{eq:fokker-kernel} が与える \(H_{\mathrm{oo}}\)（\(c_{\mathrm{mag}}=c_{\mathrm{ret}}=-\tfrac12\)）；電気的 Foldy--Wouthuysen 演算子~\eqref{eq:h-det}；内在的反粒子 \(\omega\Psi^{c}\) &
+入力：\(m,e,c,\hbar\) と直接作用の核~\eqref{eq:fokker-kernel}。境界：\(m\) はねじれ／ヒッグスから導出されない；力学的マクスウェル方程式なし；スピン--他軌道の重み \(c_{\mathrm{soo}}\) は未定；スピン--スピン接触、ラム・シフト、\(g-2\) は直接作用の外 \\
 \addlinespace
 二スピノルもつれ（第\ref{sec:entanglement}節） &
 \(\det\Psi\) の局所 \(\mathrm{SL}(2,\mathbb{C})\) 不変性；コンカレンス \(4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}\)；普遍一重項 \(\varepsilon=J(u)\otimes u-u\otimes J(u)\)；交換によるスピン \(0\)/スピン \(1\) 分割とパウリ射線排他；厳密無信号性；一重項 \(E=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}\) と CHSH 値 \(2\sqrt{2}>2\) &
@@ -1550,6 +1567,21 @@ E.~C.~G.~Stueckelberg,
 R.~P.~Feynman,
 ``The theory of positrons,''
 \textit{Phys.\ Rev.} \textbf{76}, 749--759 (1949).
+
+\bibitem{darwin1920}
+C.~G.~Darwin,
+``The dynamical motions of charged particles,''
+\textit{Philos.\ Mag.} \textbf{39}, 537--551 (1920).
+
+\bibitem{fokker1929}
+A.~D.~Fokker,
+``Ein invarianter Variationssatz f\"ur die Bewegung mehrerer elektrischer Massenteilchen,''
+\textit{Z.\ Phys.} \textbf{58}, 386--393 (1929).
+
+\bibitem{wheeler-feynman1945}
+J.~A.~Wheeler and R.~P.~Feynman,
+``Interaction with the absorber as the mechanism of radiation,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{17}, 157--181 (1945).
 
 % --- Atomic and quantum foundations ---
 \bibitem{bohr1913}

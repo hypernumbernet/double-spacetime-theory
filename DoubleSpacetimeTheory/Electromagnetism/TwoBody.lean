@@ -15,8 +15,9 @@ with cross-product coefficient exactly `1` in this module's `(E, B)` convention
 
 The parabolic null rotor is unimodular and fixes both Faraday invariants `F²`.
 It therefore Lorentz-transforms the field at a point and does not insert the
-Breit factor `1/2` or a transverse projector. The relative motor `T(b - a)` is an
+orbit--orbit factor `1/2` or a transverse projector. The relative motor `T(b - a)` is an
 equal-time translator. Neither structure determines the retardation coefficient.
+That factor is the channel average in `DirectAction`, not a consequence of these motors.
 -/
 
 set_option linter.unusedSimpArgs false
