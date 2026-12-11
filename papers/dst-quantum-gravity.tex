@@ -517,6 +517,41 @@ H_{\mathrm{spin}}=-\frac{e}{2m}\,\boldsymbol{\sigma}\cdot\mathbf{B}
 \end{equation}
 which drives spin precession as an exact \(\mathrm{SU}(2)\) dual rotation at the cyclotron angular speed \(|e|\|\mathbf{B}\|/m\), fixing the gyromagnetic ratio at \(g=2\) directly from the first-order Clifford equation, identically on both Weyl blocks, while the chart argument \(x^{\mu}\) hosts the Schr\"odinger domain and canonical operators~\eqref{eq:chart-ccr}.
 
+\subsection{Equal-time two-body reduction of the signed Coulomb field}
+\label{subsec:two-body}
+
+The minimal coupling above introduces \(A_{\mu}\) as an external chart field for one body. The force between two electrons is a different object: it is the signed-Coulomb Faraday field of one particle, read in the frame of the other. No new field equation is added.
+
+In the rest frame of particle 1 the field is the pure electric bivector \(F_{1}=\mathbf{E}_{E}\cdot i\boldsymbol{\Gamma}\). The vector \(\mathbf{E}_{E}\) is the signed Coulomb field of the charge channel. At atomic radii with \(\ell_{E}=\ell_{Q}\), the factor \(\kappa(\beta_{E})-1\) is \(O(10^{-25})\) and cannot source shifts of hundreds of meV, so \(\mathbf{E}_{E}\to ke^{2}\hat{\mathbf{r}}/r^{2}\).
+
+The usual-sector boost rotor of rapidity \(\varphi\) along \(e_{1}\), with \(v/c=\tanh\varphi\) and \(\gamma=\cosh\varphi\), sandwiches this bivector. The identity, proved in the biquaternion module, is
+\begin{equation}
+\label{eq:boost-faraday}
+E'_{\parallel}=E_{\parallel},\qquad
+E'_{\perp}=\gamma E_{\perp},\qquad
+\mathbf{B}'=-(v/c)\times\mathbf{E}',
+\end{equation}
+with cross-product coefficient exactly \(1\) in units \(c=1\). The commutator Lorentz force of this bivector is the laboratory force of the pair \((\mathbf{E},-\mathbf{B})\), so the laboratory magnetic field is \(\mathbf{B}_{\mathrm{phys}}=(v/c)\times\mathbf{E}\) with the same coefficient. The force on particle 2 is the existing commutator \(\tfrac12[F,X_{2}]\). The coupling of a spin to that magnetic field is the bridge~\eqref{eq:spin-ham}, which fixes \(g=2\) once \(\mathbf{B}\) is given.
+
+Three dimensionless Hamiltonian coefficients are still free at \(O(v^{2}/c^{2})\). Write \(c_{\mathrm{mag}}\) for the weight of the current--current scalar \(\mathbf{p}_{1}\cdot\mathbf{p}_{2}/r\), \(c_{\mathrm{ret}}\) for the weight of the retardation tensor \((\hat{\mathbf{r}}\cdot\mathbf{p}_{1})(\hat{\mathbf{r}}\cdot\mathbf{p}_{2})\), and \(c_{\mathrm{soo}}\) for the weight of \(\mathbf{s}_{j}\) in the spin-other-orbit operator (the textbook Breit--Pauli form uses \(2\)). Equation~\eqref{eq:boost-faraday} fixes the equal-time magnetic field. It does not fix \(c_{\mathrm{mag}}\), \(c_{\mathrm{ret}}\), or \(c_{\mathrm{soo}}\).
+
+The retardation coefficient is the piece one might have hoped to read off from the motors already in the theory. None of them supplies it.
+\begin{itemize}
+  \item The relative motor \(\widetilde{M}_{a}M_{b}=T(b-a)\) is an equal-time translator. It carries no retarded time.
+  \item The static factor \(\Omega=\cos\beta\) only rescales the static force, and that rescaling is already contained in \(\kappa(\beta_{E})\).
+  \item The parabolic null rotor \(R_{\mathrm{null}}(t)=1+t(iI+J)\) is a Lorentz isometry of a single event. Sandwiching \(F\) preserves the Clifford square \(F^{2}\). An isometry of the field at one event does not insert a universal factor \(\tfrac12\), nor the transverse projector \((\delta_{ij}+\hat{r}_{i}\hat{r}_{j})/2\).
+\end{itemize}
+That factor \(\tfrac12\) and that projector are what separate the Breit orbit--orbit operator from the Gaunt operator. Both can share a magnetic field proportional to \(\mathbf{v}\times\mathbf{E}\). They differ by a choice of gauge and of the Maxwell Green function. The ledger already records that Maxwell's dynamical wave equation is not derived from the static scalar angle. Writing Breit's \(\tfrac12\) into \(c_{\mathrm{ret}}\) would not test the algebra, so the coefficient is left on the boundary. With it, \(c_{\mathrm{mag}}\) as a Hamiltonian weight and \(c_{\mathrm{soo}}\) stay on the boundary. The proved value \(g=2\) is the coupling of a spin to a magnetic field that has already been given. It is not the two-body weight of \(\mathbf{s}_{j}\).
+
+What the Clifford--Dirac sector does determine, inside the signed Coulomb potential, is the electric Foldy--Wouthuysen piece at \(O(\alpha^{2})\). In atomic units the energy shift is \(\alpha^{2}\langle H_{\mathrm{det}}\rangle\,\mathrm{Ha}\), with
+\begin{equation}
+\label{eq:h-det}
+H_{\mathrm{det}}
+=\sum_{a}\Bigl(-\frac{p_{a}^{4}}{8}+\frac{\pi Z}{2}\delta^{3}(\mathbf{r}_{a})\Bigr)
+-\pi\,\delta^{3}(\mathbf{r}_{12}).
+\end{equation}
+The contact \(-\pi\delta^{3}(\mathbf{r}_{12})\) is the electric Darwin term from the Foldy--Wouthuysen reduction of the Coulomb potential on each electron. Orbit--orbit coupling and the spin--spin contact are magnetic, and they sit in the undetermined window. On a singlet \(^{1}S\) the angular spin--orbit and spin-other-orbit averages vanish. The spin--spin contact does not, and it belongs to that window. Expectations of~\eqref{eq:h-det} on the six-term Hylleraas witnesses of the helium-like sequence are recorded with that series.
+
 \subsection{Time Reversal as an Internal Automorphism: Charge Conjugation and the Antiparticle}
 \label{subsec:antiparticle}
 
@@ -1428,8 +1463,8 @@ Commuting projector \(\frac{1+e_{1}}{2}\frac{1+e_{0}e_{2}}{2}\); \(\mathrm{SU}(2
 No finite-dimensional \([A,B]=iI\); \(N\) is an input; microscopic collapse rate remains open \\
 \addlinespace[4pt]
 Dirac equation, EM \& antiparticle (\S\ref{sec:dirac}) &
-\(\gamma(p)^{2}=Q(p)I_{4}\); rest pair \((u,iu)\) \& timelike current \((2\|u\|^{2},0,0,0)\); polar split \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\), little group \(\mathrm{SU}(2)\), Thomas--Wigner rotation; Gordon identity; conserved Born density \(\rho=\Psi^{\dagger}\Psi\); chart \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\); minimal EM coupling with \(g=2\) dual precession \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\); internal antiparticle \(\omega\Psi^{c}\) &
-Inputs: \(m,e,c,\hbar\). Boundaries: \(m\) not derived from torsion/Higgs; no dynamical Maxwell equations \\
+\(\gamma(p)^{2}=Q(p)I_{4}\); rest pair \((u,iu)\) \& timelike current \((2\|u\|^{2},0,0,0)\); polar split \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\), little group \(\mathrm{SU}(2)\), Thomas--Wigner rotation; Gordon identity; conserved Born density \(\rho=\Psi^{\dagger}\Psi\); chart \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\); minimal EM coupling with \(g=2\) dual precession \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\); equal-time boost~\eqref{eq:boost-faraday} of a pure electric Faraday field, magnetic coefficient \(1\); electric Foldy--Wouthuysen operator~\eqref{eq:h-det}; internal antiparticle \(\omega\Psi^{c}\) &
+Inputs: \(m,e,c,\hbar\). Boundaries: \(m\) not derived from torsion/Higgs; no dynamical Maxwell equations; two-body coefficients \(c_{\mathrm{mag}}\), \(c_{\mathrm{ret}}\), \(c_{\mathrm{soo}}\) not fixed \\
 \addlinespace[4pt]
 Two-spinor entanglement (\S\ref{sec:entanglement}) &
 Local \(\mathrm{SL}(2,\mathbb{C})\) invariance of \(\det\Psi\); concurrence \(4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}\); universal singlet \(\varepsilon=J(u)\otimes u-u\otimes J(u)\); exchange spin-\(0\)/spin-\(1\) split \& Pauli ray exclusion; exact no-signalling; singlet \(E=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}\) \& CHSH \(2\sqrt{2}>2\) &

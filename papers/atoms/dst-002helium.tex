@@ -231,8 +231,38 @@ Evaluating the stationary functional~\eqref{eq:E-He} systematically through~\eqr
   I_1(^{4}\mathrm{He})-I_1(^{3}\mathrm{He})=1.304\,\mathrm{meV},
   \end{equation}
   where \(I_1(^{4}\mathrm{He})\) lies within \(0.045\%\) of the NIST value \(24.587387\,\mathrm{eV}\) and the \(^{4}\mathrm{He}\text{--}^{3}\mathrm{He}\) ionization isotope shift (\(1.304\,\mathrm{meV}\), comprising \(1.103\,\mathrm{meV}\) from the normal mass shift and \(0.201\,\mathrm{meV}\) from specific mass polarization) matches precision helium spectroscopy (\(1.305\,\mathrm{meV}\)).
-  \item \textbf{High-order Hylleraas--Pekeris limit~\cite{pekeris1958}:} Extending the same symmetric Hylleraas basis converges monotonically to \(-2.903724\,\mathrm{Ha}\) at infinite mass, giving \(E_{\mathrm{tot}}(^{4}\mathrm{He})=-79.0029\,\mathrm{eV}\) and \(I_1(^{4}\mathrm{He})=24.5876\,\mathrm{eV}\) (the residual \(2.2\,\mathrm{meV}\) in total energy being the two-electron \(O(\alpha^{2})\) relativistic and QED shifts).
+  \item \textbf{High-order Hylleraas--Pekeris limit~\cite{pekeris1958}:} Extending the same symmetric Hylleraas basis converges monotonically to \(-2.903724\,\mathrm{Ha}\) at infinite mass, giving \(E_{\mathrm{tot}}(^{4}\mathrm{He})=-79.0029\,\mathrm{eV}\) and \(I_1(^{4}\mathrm{He})=24.5876\,\mathrm{eV}\). The \(2.2\,\mathrm{meV}\) total-energy residual against experiment is not a pure two-electron Breit term. Its ionization counterpart is the \(-0.2\,\mathrm{meV}\) difference between this \(I_1\) and NIST \(24.587387\,\mathrm{eV}\), decomposed in Table~\ref{tab:breit-split}.
 \end{enumerate}
+
+The equal-time reduction of the signed Coulomb field~\cite{dst-qg} fixes the magnetic field of a boosted pure electric Faraday bivector with cross-product coefficient \(1\), and it fixes the electric Foldy--Wouthuysen operator
+\begin{equation}
+\label{eq:h-det-he}
+H_{\mathrm{det}}
+=\sum_{a}\Bigl(-\frac{p_{a}^{4}}{8}+\frac{\pi Z}{2}\delta^{3}(\mathbf{r}_{a})\Bigr)
+-\pi\,\delta^{3}(\mathbf{r}_{12})
+\end{equation}
+(atomic units; the energy shift is \(\alpha^{2}\langle H_{\mathrm{det}}\rangle\,\mathrm{Ha}\)). It does not fix the retardation coefficient or the spin-other-orbit weight, so Breit's factor \(\tfrac12\) is not copied in. Table~\ref{tab:breit-split} evaluates~\eqref{eq:h-det-he} on the six-term witnesses of this series (\(\alpha^{-1}=137.035999084\), infinite nuclear mass). The one-body column is the correlated mass-velocity and nuclear Darwin piece minus the one-electron shift \(-Z^{4}\alpha^{2}/8\,\mathrm{Ha}\). The Darwin column is the electric contact \(-\pi\delta^{3}(r_{12})\). The external \(\alpha^{2}\) column is the full Breit--Pauli coefficient of Yerokhin and Pachucki~\cite{yerokhin2010}, used as a benchmark in the same way NIST is used, and not derived here. The magnetic window is that external coefficient minus the determined shift. The last column is the published NIST ionization residual minus the same external coefficient, and is the room left for radiative QED and higher orders. On \(^{1}S\) the angular spin--orbit averages vanish, so the window is carried by orbit--orbit coupling and the spin--spin contact. Gauss quadrature of \(\langle p^{4}\rangle\) on a fixed witness moves the oxygen entry by less than \(1\,\mathrm{meV}\) under refinement, while the six-term energy itself sits \(0.001\,\mathrm{Ha}\) (\(\approx 28\,\mathrm{meV}\)) above the Pekeris limit at \(Z=8\). The window at \(Z=8\) is \(139\,\mathrm{meV}\).
+
+\begin{table}[ht]
+\centering
+\caption{Ionization shifts (meV) of the helium-like ground singlets. \(\Delta I_{\mathrm{one}}\) and \(\Delta I_{D}\) are the determined pieces of~\eqref{eq:h-det-he} on the six-term witnesses. \(\Delta I_{\alpha^{2}}\) is the external full Breit--Pauli shift~\cite{yerokhin2010}. The magnetic window \(\Delta I_{\alpha^{2}}-\Delta I_{\mathrm{det}}\) is the size of the terms the equal-time algebra does not fix. NIST\(-\,I_{\mathrm{nr}}\) is the residual of the nonrelativistic ionization already quoted in this series (for helium, the ionization residual; the \(2.2\,\mathrm{meV}\) figure above is the total-energy residual).}
+\label{tab:breit-split}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+\(Z\) & \(\Delta I_{\mathrm{one}}\) & \(\Delta I_{D}\) & \(\Delta I_{\mathrm{det}}\) & \(\Delta I_{\alpha^{2}}\) & window & NIST\(-\,I_{\mathrm{nr}}\) & remainder \\
+\midrule
+2 & 0.2 & 0.5 & 0.7 & \(-0.1\) & \(-0.8\) & \(-0.2\) & \(-0.1\) \\
+3 & 3.9 & 2.5 & 6.4 & 2.4 & \(-4.0\) & 1.3 & \(-1.1\) \\
+4 & 19.4 & 7.1 & 26.5 & 14.2 & \(-12.3\) & 10.5 & \(-3.7\) \\
+5 & 57.9 & 15.3 & 73.2 & 46.2 & \(-27.0\) & 37.2 & \(-9.0\) \\
+6 & 133.6 & 28.5 & 162.1 & 113.9 & \(-48.2\) & 95.4 & \(-18.5\) \\
+7 & 280.7 & 47.3 & 328.0 & 237.1 & \(-90.9\) & 203.7 & \(-33.4\) \\
+8 & 505.9 & 73.2 & 579.1 & 439.7 & \(-139.4\) & 384.7 & \(-55.0\) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Table~\ref{tab:energies} summarizes the ground-state energies, ionization energies, and correlation expectation values of \(\mathrm{He}\,\mathrm{I}\) and \(\mathrm{He}\,\mathrm{II}\) at \(\ell_E=\ell_Q\) alongside NIST benchmarks. At atomic separations, the gravitational attraction between the two electrons remains smaller than their electric repulsion by the bare coupling ratio \(G m_e^{2}/(k e^{2})\approx 2.400\times 10^{-43}\)~\cite{dst-shell}, while the negative-time repulsive core of the nuclear mass channel acts only at femtometer overlap.
 
@@ -525,11 +555,11 @@ Table~\ref{tab:ledger} records the updated helium ledger.
 Class & Content \\
 \midrule
 Derived consequences &
-Smooth bounded \(V_E\) and negative-time reversal at \(\ell_E=\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\) satisfying Rutherford scattering and Lamb-shift bounds; spectroscopic exclusion of \(\ell_C\) and \(r_{\mathrm{cl}}\); kinetic-to-groove exclusion \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(2)}|=a_0/\ell_E\gg 1\); \(\mathrm{He}\,\mathrm{II}\) ground radius \(a_{\mathrm{He}^{+}}\approx 26.4625\,\mathrm{pm}\), nonrelativistic \(E_{1s}=-54.4153\,\mathrm{eV}\), Dirac \(1s_{1/2}=-54.4182\,\mathrm{eV}\) (NIST: \(-54.417760\,\mathrm{eV}\)), Dirac \(2s_{1/2}=2p_{1/2}\) degeneracy, \(2p_{3/2}\text{--}2p_{1/2}\) fine-structure splitting \(175.17\,\mathrm{GHz}\), Lyman-\(\alpha\) \(30.38\,\mathrm{nm}\), and \(^{4}\mathrm{He}^{+}\text{--}^{3}\mathrm{He}^{+}\) isotope shift \(2.441\,\mathrm{meV}\); three-body center-of-mass separation and mass-polarization operator \((\mathbf{p}_1\cdot\mathbf{p}_2)/M\); neutral \(\mathrm{He}\) \(1^{1}S_{0}\) screened (\(-77.478\,\mathrm{eV}\)), 3-term (\(-78.968\,\mathrm{eV}\)), and 6-term Hylleraas (\(-78.9918\,\mathrm{eV}\), \(I_1=24.5765\,\mathrm{eV}\), \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.06285\,a_0^{2}\), \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.1649\,\mathrm{a.u.}\)) ground states and \(^{4}\mathrm{He}\text{--}^{3}\mathrm{He}\) ionization shift \(1.304\,\mathrm{meV}\); excited parahelium--orthohelium \(1s\,nl\) exchange splitting (\(K>0\)), exact term ordering \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<3^{3}D<3^{1}D<\mathrm{He}^{+}(1s)\), optical/UV/IR wavelengths (\(58.35\), \(1106\), \(606.6\), \(681.8\,\mathrm{nm}\)), and electric-dipole metastability of \(2^{3}S_{1}\) and \(2^{1}S_{0}\); monopole capacity \(2\), vanishing singlet dipole and linear Zeeman shift, triplet Zeeman intervals \(2\mu_B|\mathbf{B}|\) and \(4\mu_B|\mathbf{B}|\), and singlet--triplet dipole selection rule; Langevin diamagnetic susceptibility \(\chi_m=-1.886\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\), static dipole polarizability \(\alpha_d=1.3718\,a_0^{3}\), and STP refractivity \(n-1=3.432\times 10^{-5}\); closed-shell \(\mathrm{He}_{2}\) Pauli antibonding asymmetry \((1+S)/(1-S)>1\), London dispersion \(C_6\approx 1.275\,E_h a_0^{6}\), de Boer parameters \(\Lambda^{*}=2.51,2.89\), bosonic \(^{4}\mathrm{He}\) condensation scale \(T_{\mathrm{BEC}}=3.134\,\mathrm{K}\), and fermionic \(^{3}\mathrm{He}\) degeneracy scale \(T_F=4.959\,\mathrm{K}\). \\
+Smooth bounded \(V_E\) and negative-time reversal at \(\ell_E=\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\) satisfying Rutherford scattering and Lamb-shift bounds; spectroscopic exclusion of \(\ell_C\) and \(r_{\mathrm{cl}}\); kinetic-to-groove exclusion \(T_{\mathrm{groove}}/|V_{\mathrm{groove}}^{(2)}|=a_0/\ell_E\gg 1\); \(\mathrm{He}\,\mathrm{II}\) ground radius \(a_{\mathrm{He}^{+}}\approx 26.4625\,\mathrm{pm}\), nonrelativistic \(E_{1s}=-54.4153\,\mathrm{eV}\), Dirac \(1s_{1/2}=-54.4182\,\mathrm{eV}\) (NIST: \(-54.417760\,\mathrm{eV}\)), Dirac \(2s_{1/2}=2p_{1/2}\) degeneracy, \(2p_{3/2}\text{--}2p_{1/2}\) fine-structure splitting \(175.17\,\mathrm{GHz}\), Lyman-\(\alpha\) \(30.38\,\mathrm{nm}\), and \(^{4}\mathrm{He}^{+}\text{--}^{3}\mathrm{He}^{+}\) isotope shift \(2.441\,\mathrm{meV}\); three-body center-of-mass separation and mass-polarization operator \((\mathbf{p}_1\cdot\mathbf{p}_2)/M\); neutral \(\mathrm{He}\) \(1^{1}S_{0}\) screened (\(-77.478\,\mathrm{eV}\)), 3-term (\(-78.968\,\mathrm{eV}\)), and 6-term Hylleraas (\(-78.9918\,\mathrm{eV}\), \(I_1=24.5765\,\mathrm{eV}\), \(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.06285\,a_0^{2}\), \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.1649\,\mathrm{a.u.}\)) ground states and \(^{4}\mathrm{He}\text{--}^{3}\mathrm{He}\) ionization shift \(1.304\,\mathrm{meV}\); excited parahelium--orthohelium \(1s\,nl\) exchange splitting (\(K>0\)), exact term ordering \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<3^{3}D<3^{1}D<\mathrm{He}^{+}(1s)\), optical/UV/IR wavelengths (\(58.35\), \(1106\), \(606.6\), \(681.8\,\mathrm{nm}\)), and electric-dipole metastability of \(2^{3}S_{1}\) and \(2^{1}S_{0}\); monopole capacity \(2\), vanishing singlet dipole and linear Zeeman shift, triplet Zeeman intervals \(2\mu_B|\mathbf{B}|\) and \(4\mu_B|\mathbf{B}|\), and singlet--triplet dipole selection rule; Langevin diamagnetic susceptibility \(\chi_m=-1.886\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\), static dipole polarizability \(\alpha_d=1.3718\,a_0^{3}\), and STP refractivity \(n-1=3.432\times 10^{-5}\); closed-shell \(\mathrm{He}_{2}\) Pauli antibonding asymmetry \((1+S)/(1-S)>1\), London dispersion \(C_6\approx 1.275\,E_h a_0^{6}\), de Boer parameters \(\Lambda^{*}=2.51,2.89\), bosonic \(^{4}\mathrm{He}\) condensation scale \(T_{\mathrm{BEC}}=3.134\,\mathrm{K}\), and fermionic \(^{3}\mathrm{He}\) degeneracy scale \(T_F=4.959\,\mathrm{K}\); equal-time magnetic field of a boosted signed-Coulomb Faraday bivector with cross-product coefficient \(1\), and the electric operator~\eqref{eq:h-det-he} (Table~\ref{tab:breit-split}). \\
 Observational inputs &
 Fine-structure constant \(\alpha\); constants \(\hbar,c,G,e,k_B,N_A,\mu_0\); masses \(m_e,m_\alpha,m_{^{3}\mathrm{He}}\); nuclear barrier \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\); interatomic van der Waals scale \((\sigma,\varepsilon)\) and saturated liquid densities of \(^{4}\mathrm{He}\) and \(^{3}\mathrm{He}\); NIST \(\mathrm{He}\,\mathrm{I}\) and \(\mathrm{He}\,\mathrm{II}\) spectroscopic benchmarks. \\
 Framework boundaries &
-Radiative QED Lamb shifts and \(g-2\) anomaly; two-electron Breit fine structure of \(2^{3}P_{J}\) and relativistic spin--orbit intercombination decay rates; nuclear magnetic moment of \(^{3}\mathrm{He}\) and quantitative hyperfine constants; interacting many-body shift from \(T_{\mathrm{BEC}}\) to \(T_\lambda\) in liquid \(^{4}\mathrm{He}\) and the millikelvin Cooper-pair gap of superfluid \(^{3}\mathrm{He}\). \\
+Radiative QED Lamb shifts and \(g-2\) anomaly; two-body retardation and spin-other-orbit Hamiltonian coefficients, and therefore the \(2^{3}P_{J}\) Breit fine structure and the relativistic spin--orbit intercombination decay rates; nuclear magnetic moment of \(^{3}\mathrm{He}\) and quantitative hyperfine constants; interacting many-body shift from \(T_{\mathrm{BEC}}\) to \(T_\lambda\) in liquid \(^{4}\mathrm{He}\) and the millikelvin Cooper-pair gap of superfluid \(^{3}\mathrm{He}\). \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -595,6 +625,12 @@ C.~L.~Pekeris,
 ``Ground state of two-electron atoms,''
 \textit{Phys.\ Rev.} \textbf{112}, 1649--1658 (1958).
 \url{https://doi.org/10.1103/PhysRev.112.1649}.
+
+\bibitem{yerokhin2010}
+V.~A.~Yerokhin and K.~Pachucki,
+``Theoretical energies of low-lying states of light helium-like ions,''
+\textit{Phys.\ Rev.\ A} \textbf{81}, 022507 (2010).
+\url{https://doi.org/10.1103/PhysRevA.81.022507}.
 
 \bibitem{korobov2018}
 D.~T.~Aznabaev, A.~K.~Bekbaev, and V.~I.~Korobov,

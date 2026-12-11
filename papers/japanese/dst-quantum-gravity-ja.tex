@@ -515,6 +515,41 @@ H_{\mathrm{spin}}=-\frac{e}{2m}\,\boldsymbol{\sigma}\cdot\mathbf{B}
 \end{equation}
 が分離され、一階クリフォード方程式から直接に磁気回転比 \(g=2\) が固定される。スピン歳差は両ワイル・ブロック上で同一にサイクロトロン角速度 \(|e|\|\mathbf{B}\|/m\) の厳密な \(\mathrm{SU}(2)\) 双対回転として駆動され、一方、図引数 \(x^{\mu}\) がシュレーディンガー領域と正準演算子~\eqref{eq:chart-ccr} を担う。
 
+\subsection{符号付きクーロン場の等時刻二体還元}
+\label{subsec:two-body}
+
+上の最小結合は、一体の外場として図上の \(A_{\mu}\) を導入する。二電子の力は別の対象である。一方の粒子の符号付きクーロン・ファラデー場を、他方の粒子の枠で読む。新しい場の方程式は置かない。
+
+粒子 1 の静止枠では場は純電場バイベクトル \(F_{1}=\mathbf{E}_{E}\cdot i\boldsymbol{\Gamma}\) である。\(\mathbf{E}_{E}\) は電荷チャンネルで既に定めた符号付きクーロン場である。原子半径で \(\ell_{E}=\ell_{Q}\) とすれば \(\kappa(\beta_{E})-1\) は \(O(10^{-25})\) であり、数百 meV の源にはならない。したがって \(\mathbf{E}_{E}\to ke^{2}\hat{\mathbf{r}}/r^{2}\) である。
+
+\(e_{1}\) 方向の通常セクター・ブースト・ローター（ラピディティ \(\varphi\)、\(v/c=\tanh\varphi\)、\(\gamma=\cosh\varphi\)）でこのバイベクトルを挟む。双四元数加群で証明される恒等式は
+\begin{equation}
+\label{eq:boost-faraday}
+E'_{\parallel}=E_{\parallel},\qquad
+E'_{\perp}=\gamma E_{\perp},\qquad
+\mathbf{B}'=-(v/c)\times\mathbf{E}'
+\end{equation}
+であり、外積の係数は \(c=1\) の単位でちょうど \(1\) である。このバイベクトルの交換子ローレンツ力は実験室の組 \((\mathbf{E},-\mathbf{B})\) の力なので、実験室の磁場は同じ係数で \(\mathbf{B}_{\mathrm{phys}}=(v/c)\times\mathbf{E}\) である。粒子 2 への力は既存の交換子 \(\tfrac12[F,X_{2}]\) である。その磁場へのスピンの結合は架橋~\eqref{eq:spin-ham} であり、\(\mathbf{B}\) が与えられれば \(g=2\) を固定する。
+
+\(O(v^{2}/c^{2})\) のハミルトニアン係数は三つ残る。電流--電流スカラー \(\mathbf{p}_{1}\cdot\mathbf{p}_{2}/r\) の重みを \(c_{\mathrm{mag}}\)、遅延テンソル \((\hat{\mathbf{r}}\cdot\mathbf{p}_{1})(\hat{\mathbf{r}}\cdot\mathbf{p}_{2})\) の重みを \(c_{\mathrm{ret}}\)、スピン--他軌道における \(\mathbf{s}_{j}\) の重みを \(c_{\mathrm{soo}}\) と書く（教科書のブライト--パウリ形は \(2\) を置く）。式~\eqref{eq:boost-faraday} が固定するのは等時刻の磁場である。\(c_{\mathrm{mag}}\)、\(c_{\mathrm{ret}}\)、\(c_{\mathrm{soo}}\) は固定しない。
+
+遅延係数は、理論に既にあるモーターから読み取れると期待しうる唯一の係数である。どれもそれを与えない。
+\begin{itemize}
+  \item 相対モーター \(\widetilde{M}_{a}M_{b}=T(b-a)\) は等時刻の並進である。遅延時刻を持たない。
+  \item 静的因子 \(\Omega=\cos\beta\) は静的な力を定数倍するだけで、その因子は既に \(\kappa(\beta_{E})\) に含まれている。
+  \item 放物ヌル・ローター \(R_{\mathrm{null}}(t)=1+t(iI+J)\) は一つの事象におけるローレンツ等長である。\(F\) を挟んでもクリフォード平方 \(F^{2}\) は保たれる。一つの事象での等長は、普遍的な因子 \(\tfrac12\) も横断射影子 \((\delta_{ij}+\hat{r}_{i}\hat{r}_{j})/2\) も挿入しない。
+\end{itemize}
+この \(\tfrac12\) とこの射影子が、ブライトの軌道--軌道演算子をガウント演算子から分ける。どちらも \(\mathbf{v}\times\mathbf{E}\) に比例する磁場を共有しうる。違うのはゲージとマクスウェル・グリーン関数の選び方である。台帳は既に、静的なスカラー角からマクスウェルの動力学波動方程式が出ないと記している。ブライトの \(\tfrac12\) を \(c_{\mathrm{ret}}\) へ書き写しても代数のテストにはならないので、この係数は境界に残す。それとともに、ハミルトニアンの重みとしての \(c_{\mathrm{mag}}\) と \(c_{\mathrm{soo}}\) も境界に残る。証明済みの \(g=2\) は、既に与えられた磁場へのスピンの結合である。\(\mathbf{s}_{j}\) の二体の重みではない。
+
+クリフォード--ディラック・セクターが符号付きクーロン・ポテンシャルの内部で定めるのは、\(O(\alpha^{2})\) の電気的 Foldy--Wouthuysen 項である。原子単位でエネルギー補正は \(\alpha^{2}\langle H_{\mathrm{det}}\rangle\,\mathrm{Ha}\) であり、
+\begin{equation}
+\label{eq:h-det}
+H_{\mathrm{det}}
+=\sum_{a}\Bigl(-\frac{p_{a}^{4}}{8}+\frac{\pi Z}{2}\delta^{3}(\mathbf{r}_{a})\Bigr)
+-\pi\,\delta^{3}(\mathbf{r}_{12})
+\end{equation}
+である。接触項 \(-\pi\delta^{3}(\mathbf{r}_{12})\) は、各電子上のクーロン・ポテンシャルを Foldy--Wouthuysen 還元して得る電気的ダーウィン項である。軌道--軌道結合とスピン--スピン接触は磁気的であり、未定の窓に入る。一重項 \(^{1}S\) では角運動量を伴うスピン--軌道とスピン--他軌道の平均は消える。スピン--スピン接触は消えず、その窓に属する。式~\eqref{eq:h-det} の期待値は、ヘリウム様系列の六項ヒレラース代表値の上でその系列に記録する。
+
 \subsection{内部自己同型としての時間反転：荷電共役と反粒子}
 \label{subsec:antiparticle}
 
@@ -1429,8 +1464,8 @@ DST は代数的に根拠づけられた鋭い実験検証と、仮説的な力�
 有限次元 \([A,B]=iI\) は不可；\(N\) は入力；微視的収縮率は未解決 \\
 \addlinespace
 ディラック方程式・電磁結合・反粒子（第\ref{sec:dirac}節） &
-\(\gamma(p)^{2}=Q(p)I_{4}\)；静止対 \((u,iu)\) と時間的流 \((2\|u\|^{2},0,0,0)\)；極分解 \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\)・小群 \(\mathrm{SU}(2)\)・トーマス--ウィグナー回転；ゴードン恒等式；保存ボルン密度 \(\rho=\Psi^{\dagger}\Psi\)；図上の \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\)；\(g=2\) 双対歳差 \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\) の最小電磁結合；内在的反粒子 \(\omega\Psi^{c}\) &
-入力：\(m,e,c,\hbar\)。境界：\(m\) はねじれ／ヒッグスから導出されない；力学的マクスウェル方程式なし \\
+\(\gamma(p)^{2}=Q(p)I_{4}\)；静止対 \((u,iu)\) と時間的流 \((2\|u\|^{2},0,0,0)\)；極分解 \(M=V(\boldsymbol{\alpha})U(\boldsymbol{\theta})\)・小群 \(\mathrm{SU}(2)\)・トーマス--ウィグナー回転；ゴードン恒等式；保存ボルン密度 \(\rho=\Psi^{\dagger}\Psi\)；図上の \([X^{\nu},P_{\mu}]=i\delta^{\nu}_{\mu}\)；\(g=2\) 双対歳差 \(H_{\mathrm{spin}}=-\frac{e}{2m}\boldsymbol{\sigma}\cdot\mathbf{B}\) の最小電磁結合；純電場ファラデー場の等時刻ブースト~\eqref{eq:boost-faraday}（磁気係数 \(1\)）；電気的 Foldy--Wouthuysen 演算子~\eqref{eq:h-det}；内在的反粒子 \(\omega\Psi^{c}\) &
+入力：\(m,e,c,\hbar\)。境界：\(m\) はねじれ／ヒッグスから導出されない；力学的マクスウェル方程式なし；二体係数 \(c_{\mathrm{mag}}\)、\(c_{\mathrm{ret}}\)、\(c_{\mathrm{soo}}\) は未定 \\
 \addlinespace
 二スピノルもつれ（第\ref{sec:entanglement}節） &
 \(\det\Psi\) の局所 \(\mathrm{SL}(2,\mathbb{C})\) 不変性；コンカレンス \(4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}\)；普遍一重項 \(\varepsilon=J(u)\otimes u-u\otimes J(u)\)；交換によるスピン \(0\)/スピン \(1\) 分割とパウリ射線排他；厳密無信号性；一重項 \(E=-\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}\) と CHSH 値 \(2\sqrt{2}>2\) &
