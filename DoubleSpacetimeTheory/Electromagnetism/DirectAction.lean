@@ -1,4 +1,5 @@
 import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -52,10 +53,7 @@ theorem darwin_ne_gaunt (dot long : ℝ) (h : long ≠ dot) :
   intro hEq
   apply h
   unfold darwinContraction gauntContraction at hEq
-  have hsum : (dot + long) / 2 = dot := neg_injective hEq
-  have h2 : (dot + long) / 2 * 2 = dot * 2 := congrArg (fun t => t * 2) hsum
-  have hclear : dot + long = dot * 2 := by
-    simpa [div_mul_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)] using h2
+  field_simp at hEq
   linarith
 
 end DoubleSpacetimeTheory

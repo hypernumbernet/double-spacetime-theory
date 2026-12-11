@@ -51,17 +51,23 @@ def fourVel (v₁ v₂ v₃ : ℝ) : Bi :=
 
 /-! ### Elementary biquaternion multiplication lemmas for the six bivectors -/
 
-private lemma biI_mul_biJ : biI * biJ = -bK := by
+lemma biI_mul_biJ : biI * biJ = -bK := by
   simp [biI, biJ, bK, pure, tmul_mul_tmul, qI_sq, qI_mul_qJ, neg_tmul]
 
-private lemma biJ_mul_biI : biJ * biI = bK := by
+lemma biJ_mul_biI : biJ * biI = bK := by
   simp [biI, biJ, bK, pure, tmul_mul_tmul, qI_sq, qJ_mul_qI, neg_tmul, tmul_neg, neg_neg]
 
-private lemma biI_mul_biK : biI * biK = bJ := by
+lemma biI_mul_biK : biI * biK = bJ := by
   simp [biI, biK, bJ, pure, tmul_mul_tmul, qI_sq, qI_mul_qK, neg_tmul, tmul_neg, neg_neg]
 
-private lemma biK_mul_biI : biK * biI = -bJ := by
+lemma biK_mul_biI : biK * biI = -bJ := by
   simp [biI, biK, bJ, pure, tmul_mul_tmul, qI_sq, qK_mul_qI, neg_tmul]
+
+lemma bK_mul_biI : bK * biI = biJ := by
+  simp [bK, biI, biJ, pure, tmul_mul_tmul, qI_sq, qK_mul_qI, neg_tmul, tmul_neg, neg_neg]
+
+lemma bJ_mul_biI : bJ * biI = -biK := by
+  simp [bJ, biI, biK, pure, tmul_mul_tmul, qI_sq, qJ_mul_qI, neg_tmul, tmul_neg, neg_neg]
 
 private lemma biJ_mul_biK : biJ * biK = -bI := by
   simp [biJ, biK, bI, pure, tmul_mul_tmul, qI_sq, qJ_mul_qK, neg_tmul]

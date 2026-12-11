@@ -46,17 +46,21 @@ lemma boost_unimodular (φ : ℝ) : boostRotor φ * boostDagger φ = 1 := by
     rw [show -s * s = -(s * s) by ring, pow_two, pow_two, neg_smul, ← sub_eq_add_neg, ← sub_smul]
   rw [hperm, hbiv, hsc, add_zero, hsq, one_smul]
 
-/-- `RR† = 1` and `R†R = 1` make the sandwich preserve a scalar square. -/
-lemma sandwich_preserves_square {R S X : Bi} (hRS : R * S = 1) (hSR : S * R = 1) {c : ℝ}
-    (hX : X * X = c • (1 : Bi)) : (R * X * S) * (R * X * S) = c • 1 := by
+/-- A unimodular sandwich pushes the geometric square through: `(R X S)² = R (X²) S`.
+Only `S * R = 1` is required. -/
+lemma sandwich_conj_square {R S X : Bi} (hSR : S * R = 1) :
+    (R * X * S) * (R * X * S) = R * (X * X) * S := by
   calc (R * X * S) * (R * X * S)
       = R * X * (S * (R * X * S)) := by simp [mul_assoc]
     _ = R * X * ((S * R) * X * S) := by simp [mul_assoc]
     _ = R * X * (X * S) := by rw [hSR]; simp
     _ = R * (X * X) * S := by simp [mul_assoc]
-    _ = R * (c • 1) * S := by rw [hX]
-    _ = c • (R * S) := by simp [smul_mul_assoc, mul_smul_comm]
-    _ = c • 1 := by rw [hRS]
+
+/-- `RR† = 1` and `R†R = 1` make the sandwich preserve a scalar square. -/
+lemma sandwich_preserves_square {R S X : Bi} (hRS : R * S = 1) (hSR : S * R = 1) {c : ℝ}
+    (hX : X * X = c • (1 : Bi)) : (R * X * S) * (R * X * S) = c • 1 := by
+  rw [sandwich_conj_square hSR, hX]
+  simp [smul_mul_assoc, mul_smul_comm, hRS]
 
 lemma boost_dagger_unimodular (φ : ℝ) : boostDagger φ * boostRotor φ = 1 := by
   simp only [boostRotor, boostDagger, mul_add, add_mul, smul_mul_assoc, mul_smul_comm, biI_sq,
