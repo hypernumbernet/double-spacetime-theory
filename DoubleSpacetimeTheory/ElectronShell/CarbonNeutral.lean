@@ -116,8 +116,9 @@ theorem carbon_neutral_ci_slater_exact :
   decide +kernel
 
 /-- Neutral carbon ionization surge above boron (`I₁^DZ = 10.794 eV > I₁^DZ(B) = 8.023 eV`),
-double-zeta `2p²` multiplet (`¹D = 1.659 eV`, `¹S = 4.148 eV`), and `2×2` `{2s² 2p², 2p⁴}` CI
-compression lowering `¹S` by `1.899 eV` (`7.40%` weight) vs `0.504 eV` (`2.20%`) on `³P` and `¹D`. -/
+double-zeta `2p²` multiplet (`¹D = 1.659 eV`, `¹S = 4.148 eV`), `2×2` `{2s² 2p², 2p⁴}` CI
+compression lowering `¹S` by `1.899 eV` (`7.40%` weight) vs `0.504 eV` (`2.20%`) on `³P` and `¹D`,
+and the static CI ionization energy `I₁^CI ∈ (9.42, 9.44) eV` (`E_CI(C⁺) − E_CI(C ³P)`). -/
 theorem carbon_neutral_ionization_and_ci_compression :
     let I1_det : ℝ := ((cIIH11 : ℝ) - (cNeutralH11_3P : ℝ)) * cHa12
     let I1_dz  : ℝ := ((cIIDZ_E : ℝ) - (cNeutralDZ_3P : ℝ)) * cHa12
@@ -127,9 +128,11 @@ theorem carbon_neutral_ionization_and_ci_compression :
       Real.sqrt (((cNeutralH11_3P : ℝ) - (cNeutralH22_3P : ℝ)) ^ 2 + 4 * (cNeutralH12Sq_3P : ℝ))) / 2
     let E_CI_1S : ℝ := ((cNeutralH11_1S : ℝ) + (cNeutralH22_1S : ℝ) -
       Real.sqrt (((cNeutralH11_1S : ℝ) - (cNeutralH22_1S : ℝ)) ^ 2 + 4 * (cNeutralH12Sq_1S : ℝ))) / 2
+    let I1_CI : ℝ := (cIICI_E - E_CI_3P) * cHa12
     10.06 < I1_det ∧ I1_det < 10.07 ∧
       10.79 < I1_dz ∧ I1_dz < 10.80 ∧
       (-37.6408 : ℝ) < E_CI_3P ∧ E_CI_3P < -37.6406 ∧
+      9.42 < I1_CI ∧ I1_CI < 9.44 ∧
       (-37.5265 : ℝ) < E_CI_1S ∧ E_CI_1S < -37.5262 ∧
       0.501 < ((cNeutralH11_3P : ℝ) - E_CI_3P) * cHa12 ∧
         ((cNeutralH11_3P : ℝ) - E_CI_3P) * cHa12 < 0.507 ∧
@@ -143,7 +146,8 @@ theorem carbon_neutral_ionization_and_ci_compression :
       hdz_3P_lo_q, hdz_3P_hi_q, hf2_lo_q, hf2_hi_q, _⟩ := carbon_neutral_slater_exact
   obtain ⟨h22_3P_lo_q, h22_3P_hi_q, _, _, h22_1S_lo_q, h22_1S_hi_q,
       h12_3P_lo_q, h12_3P_hi_q, h12_1S_lo_q, h12_1S_hi_q, _⟩ := carbon_neutral_ci_slater_exact
-  obtain ⟨_, hc2_1_lo_q, hc2_1_hi_q, hc2_dz_lo_q, hc2_dz_hi_q, _⟩ := carbon_ii_slater_exact
+  obtain ⟨_, hc2_1_lo_q, hc2_1_hi_q, hc2_dz_lo_q, hc2_dz_hi_q,
+      hc2_22_lo_q, hc2_22_hi_q, hc2_12_lo_q, hc2_12_hi_q, _⟩ := carbon_ii_slater_exact
   have h11_3P_lo := rat_lt_realCast (x := (-37.62218 : ℝ)) (by norm_num) h11_3P_lo_q
   have h11_3P_hi := realCast_lt_rat h11_3P_hi_q (x := (-37.62216 : ℝ)) (by norm_num)
   have h11_1S_lo := rat_lt_realCast (x := (-37.45659 : ℝ)) (by norm_num) h11_1S_lo_q
@@ -164,6 +168,10 @@ theorem carbon_neutral_ionization_and_ci_compression :
   have hc2_1_hi := realCast_lt_rat hc2_1_hi_q (x := (-37.25238 : ℝ)) (by norm_num)
   have hc2_dz_lo := rat_lt_realCast (x := (-37.26355 : ℝ)) (by norm_num) hc2_dz_lo_q
   have hc2_dz_hi := realCast_lt_rat hc2_dz_hi_q (x := (-37.26354 : ℝ)) (by norm_num)
+  have hc2_22_lo := rat_lt_realCast (x := (-36.45161 : ℝ)) (by norm_num) hc2_22_lo_q
+  have hc2_22_hi := realCast_lt_rat hc2_22_hi_q (x := (-36.45159 : ℝ)) (by norm_num)
+  have hc2_12_lo := rat_lt_realCast (x := (0.03526 : ℝ)) (by norm_num) hc2_12_lo_q
+  have hc2_12_hi := realCast_lt_rat hc2_12_hi_q (x := (0.03527 : ℝ)) (by norm_num)
   obtain ⟨hHa_lo, hHa_hi⟩ := cHa12_bounds
   -- Exact algebraic differences for DZ 1D and 1S:
   have hd_1D_eq : (cNeutralDZ_1D : ℝ) - (cNeutralDZ_3P : ℝ) = (6 / 25 : ℝ) * (radFk cOrb2pDZ 2 : ℝ) := by
@@ -200,12 +208,26 @@ theorem carbon_neutral_ionization_and_ci_compression :
   set E1 := ((cNeutralH11_1S : ℝ) + (cNeutralH22_1S : ℝ) - Real.sqrt d1) / 2
   have hE1_lo : (-37.52640 : ℝ) < E1 := by dsimp only [E1]; linarith only [h11_1S_lo, h22_1S_lo, hsq1_hi]
   have hE1_hi : E1 < (-37.52634 : ℝ) := by dsimp only [E1]; linarith only [h11_1S_hi, h22_1S_hi, hsq1_lo]
+  -- C⁺ `2×2` CI energy, so `I₁^CI = (E_CI(C⁺) − E_CI(C ³P)) · Ha(¹²C)`.
+  have hii_d_lo : (0.80077 : ℝ) < (cIIH22 : ℝ) - (cIIH11 : ℝ) := by linarith only [hc2_22_lo, hc2_1_hi]
+  have hii_d_hi : (cIIH22 : ℝ) - (cIIH11 : ℝ) < (0.80080 : ℝ) := by linarith only [hc2_22_hi, hc2_1_lo]
+  have hii_sq_lo : (0.88446 : ℝ) < Real.sqrt cIICI_disc :=
+    lt_sqrt_of_sq_lt (by norm_num) (by dsimp only [cIICI_disc]; nlinarith only [hii_d_lo, hii_d_hi, hc2_12_lo])
+  have hii_sq_hi : Real.sqrt cIICI_disc < (0.88452 : ℝ) :=
+    sqrt_lt_of_lt_sq (by dsimp only [cIICI_disc]; positivity) (by norm_num)
+      (by dsimp only [cIICI_disc]; nlinarith only [hii_d_lo, hii_d_hi, hc2_12_hi])
+  have hEii_lo : (-37.29426 : ℝ) < cIICI_E := by
+    dsimp only [cIICI_E]; linarith only [hc2_1_lo, hc2_22_lo, hii_sq_hi]
+  have hEii_hi : cIICI_E < (-37.29420 : ℝ) := by
+    dsimp only [cIICI_E]; linarith only [hc2_1_hi, hc2_22_hi, hii_sq_lo]
   rw [hd_1D_eq, hd_1S_eq]
   exact ⟨by nlinarith only [hc2_1_lo, h11_3P_hi, hHa_lo],
     by nlinarith only [hc2_1_hi, h11_3P_lo, hHa_hi],
     by nlinarith only [hc2_dz_lo, hdz_3P_hi, hHa_lo],
     by nlinarith only [hc2_dz_hi, hdz_3P_lo, hHa_hi],
     by linarith only [hE3_lo], by linarith only [hE3_hi],
+    by nlinarith only [hEii_lo, hE3_hi, hHa_lo],
+    by nlinarith only [hEii_hi, hE3_lo, hHa_hi],
     by linarith only [hE1_lo], by linarith only [hE1_hi],
     by nlinarith only [h11_3P_lo, hE3_hi, hHa_lo],
     by nlinarith only [h11_3P_hi, hE3_lo, hHa_hi],

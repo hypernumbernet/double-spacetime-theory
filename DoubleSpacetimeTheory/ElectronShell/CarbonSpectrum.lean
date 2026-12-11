@@ -814,9 +814,11 @@ noncomputable abbrev cIICI_w2p3 : ℝ :=
 theorem carbon_ii_ground_and_excited_brackets :
     let I2_det : ℝ := ((cIIIH11 : ℝ) - (cIIH11 : ℝ)) * cHa12
     let I2_dz : ℝ := ((cIIIH11 : ℝ) - (cIIDZ_E : ℝ)) * cHa12
+    let I2_ci : ℝ := (cIIICI_E - cIICI_E) * cHa12
     let dE_2D : ℝ := (cII_2s2p2Energy (1 / 25) (-1 / 3) : ℝ) - (cIIH11 : ℝ)
     24.01 < I2_det ∧ I2_det < 24.02 ∧
       24.31 < I2_dz ∧ I2_dz < 24.32 ∧
+      23.22 < I2_ci ∧ I2_ci < 23.24 ∧
       (-37.2943 : ℝ) < cIICI_E ∧ cIICI_E < -37.2941 ∧
       0.0472 < cIICI_w2p3 ∧ cIICI_w2p3 < 0.0475 ∧
       1.136 < ((cIIH11 : ℝ) - cIICI_E) * cHa12 ∧ ((cIIH11 : ℝ) - cIICI_E) * cHa12 < 1.142 ∧
@@ -839,6 +841,7 @@ theorem carbon_ii_ground_and_excited_brackets :
   have h2d_lo := rat_lt_realCast (x := (-36.9080 : ℝ)) (by norm_num) h2d_lo_q
   have h2d_hi := realCast_lt_rat h2d_hi_q (x := (-36.9079 : ℝ)) (by norm_num)
   obtain ⟨hHa_lo, hHa_hi⟩ := cHa12_bounds
+  obtain ⟨hiii_lo, hiii_hi, _, _⟩ := cIIICI_E_and_w2p_bounds
   have hd_lo : (0.80077 : ℝ) < (cIIH22 : ℝ) - (cIIH11 : ℝ) := by linarith
   have hd_hi : (cIIH22 : ℝ) - (cIIH11 : ℝ) < 0.80080 := by linarith
   have hsq_lo : (0.88446 : ℝ) < Real.sqrt cIICI_disc :=
@@ -860,6 +863,8 @@ theorem carbon_ii_ground_and_excited_brackets :
     by nlinarith only [hc3_hi, h11_lo, hHa_hi],
     by nlinarith only [hc3_lo, hdz_hi, hHa_lo],
     by nlinarith only [hc3_hi, hdz_lo, hHa_hi],
+    by nlinarith only [hiii_lo, hE_hi, hHa_lo],
+    by nlinarith only [hiii_hi, hE_lo, hHa_hi],
     by linarith only [hE_lo], by linarith only [hE_hi],
     by dsimp only [cIICI_w2p3]; linarith only [hrat_hi], by dsimp only [cIICI_w2p3]; linarith only [hrat_lo],
     by nlinarith only [h11_lo, hE_hi, hHa_lo],
