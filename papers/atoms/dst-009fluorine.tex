@@ -1,0 +1,1586 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{The Fluorine Atom in the Signed-Time Electron Shell:\\
+The \(2p^{5}\;{}^{2}P^{\circ}_{3/2}\) Hole, Closed-Shell Fluoride,
+the Ten-Stage Charge Sequence, Inverted Fine Structure,
+and the Contrasting Bonds of \(\mathrm{F}_{2}\) and \(\mathrm{HF}\)}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fluorine (\(Z=9\)) terminates the open \(2p\) sequence with a single
+vacancy. We follow the ten electronic systems from hydrogen-like
+\(\mathrm{F}^{8+}\) through neutral \(^{19}\mathrm{F}\) to neon-like
+\(\mathrm{F}^{-}\) in the signed electromagnetic channel of double
+spacetime theory (DST). We first separate consequences of the signed
+potential from those of its Coulomb limit. For \(\mathrm{F}\,\mathrm{IX}\)
+the leading \(2s-2p\) shift scales as \(9^3\); a separate comparison
+bound on the nonrelativistic \(1s\) energy remains applicable when
+first-order perturbation theory is inaccurate. Two nine-charge
+geometries reverse their Coulomb ordering in the outer signed well,
+but localization on that scale is energetically unfavorable. With the
+charge length \(\ell_E=\sqrt{\alpha}\,\ell_P\) adopted in this series,
+the predicted \(2s-2p\) correction is only \(1.73\times10^{-22}\,\mathrm{eV}\).
+
+At atomic radii we combine stationary quantum-curvature balance with
+antisymmetry of the electron dual spinors. A six-term Hylleraas function
+gives \(-75.53058\,\mathrm{Ha}\) for the infinite-mass helium-like core.
+Across the valence sequence, a common-core calculation resolves the
+last two additions to \(2p^4\): their nonspherical Coulomb contributions
+are \(-F^2/5\) and \(-2F^2/5\), respectively. The second gain does
+not by itself bind fluoride. Relaxing the radial functions changes
+the calculated affinity from \(-7.656\) to \(+0.081\) and then
+\(+0.712\,\mathrm{eV}\), compared with the photodetachment value
+\(3.40119\,\mathrm{eV}\). We exhibit the missing energy directly.
+
+Hole conjugation puts \(J=3/2\) below \(J=1/2\), while preserving
+the magnetic moment of a time-reversed \(p\) particle. A screened
+Breit--Pauli calculation gives \(380.35\,\mathrm{cm}^{-1}\) for the
+interval (reference \(404.141\,\mathrm{cm}^{-1}\)). The same interval
+separates the two lowest fluoride photodetachment thresholds and
+sets the temperature scale of the atomic magnetic response. We
+derive the \(^{19}\mathrm{F}\) hyperfine and molecular exchange
+multiplicities, compare diamagnetic \(\mathrm{F}_2\) with polar
+\(\mathrm{HF}\), and test the seven-electron metallic model against
+the molecular phases of solid fluorine.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Removing one electron from a filled \(p\) subshell leaves six possible
+holes. They have exactly the dimension of the space occupied by the
+first \(p\) electron in boron~\cite{dst-boron}. Yet boron has
+\({}^{2}P^\circ_{1/2}\) as its ground level and fluorine has
+\({}^{2}P^\circ_{3/2}\). The distinction is measurable even without
+exciting a second electronic configuration: detachment from the
+\({}^{1}S_0\) fluoride ion opens two channels separated by the
+fine structure of the residual atom.
+
+There is a second useful comparison. Oxygen ends its charge sequence
+at the nine-electron ion \(\mathrm{O}^{-}\)~\cite{dst-oxygen}.
+Increasing the nuclear charge by one at fixed electron number
+produces neutral fluorine without changing its term. Adding one
+electron at fixed nuclear charge instead removes the hole and gives
+the first closed \(n=2\) shell among the singly charged anions of this
+series. These are different experiments on the same shell:
+\begin{equation}
+\label{eq:routes}
+\begin{aligned}
+  \mathrm{O}^{-}\;(2p^5)&\xrightarrow{\ \Delta Z=1,\ \Delta N=0\ }
+      \mathrm{F}\;(2p^5),\\
+  \mathrm{F}^{+}\;(2p^4)&\xrightarrow{\ +e^-\ }
+      \mathrm{F}\;(2p^5)\xrightarrow{\ +e^-\ }\mathrm{F}^{-}\;(2p^6).
+\end{aligned}
+\end{equation}
+The first comparison probes radial contraction. The second probes
+the energy required to rearrange the occupied orbitals when another
+electron enters the compact \(2p\) cloud.
+
+We use the signed-time electromagnetic law of
+DST~\cite{dst-main,dst-shell}, its flat spatial chart and dual-spinor
+description~\cite{dst-qg}, and the stationary prescription developed
+for hydrogen through oxygen~\cite{dst-hydrogen,dst-helium,dst-lithium,
+dst-beryllium,dst-boron,dst-carbon,dst-nitrogen,dst-oxygen}.
+Three levels of description must be distinguished. The signed
+short-distance kernel is specific to the model. At the adopted
+charge length, the variational and angular calculations reduce, to
+the precision shown, to ordinary Coulomb quantum mechanics and its
+leading relativistic corrections. Tabulated ionization energies,
+spectroscopic intervals and crystal dimensions are independent
+reference data. Agreement in the Coulomb regime cannot by itself
+identify a microscopic length.
+
+Sections~\ref{sec:channel} and~\ref{sec:exclusion} examine the
+short-distance problem. Section~\ref{sec:stationary} constructs the
+charge sequence and compares successive variational spaces.
+Sections~\ref{sec:seat} and~\ref{sec:response} use the same orbitals
+for spectroscopy and field response. Section~\ref{sec:bonding}
+connects the atom to molecules and solids.
+Sections~\ref{sec:scales} and~\ref{sec:conclusions} collect the scales
+and the numerical ledger.
+
+% ============================================================================
+\section{The signed electromagnetic channel and \texorpdfstring{\(\mathrm{F}\,\mathrm{IX}\)}{F IX} scale bounds}
+\label{sec:channel}
+% ============================================================================
+
+\subsection{Constitutive law and the fluorine pair potential}
+
+For an unwrapped angle \(\beta_E\) and signed time factor \(\Omega_E\),
+the electromagnetic prescription is
+\begin{equation}
+\label{eq:constitutive}
+ \sinh^2\!\left(\frac{\beta_E}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+ \qquad \Omega_E=\cos\beta_E,\qquad
+ V_1(r)=\frac{1-\Omega_E^4}{4\ell_E},\qquad
+ V_E(r)=kq_1q_2 V_1(r),
+\end{equation}
+where \(k=1/(4\pi\epsilon_0)\). Differentiating at \(r>0\) gives
+\begin{equation}
+\label{eq:force}
+ F_E(r)=\frac{kq_1q_2}{r^2}\kappa(\beta_E),\qquad
+ \kappa(\beta)=\frac{\cos^2\beta\,\sin(2\beta)}
+                         {\sqrt{2}\sinh(\sqrt{2}\beta)}.
+\end{equation}
+The force reverses sign; the pair energy does not change sign.
+The kernel is bounded on \(r>0\), although the unwrapped angle
+prevents a unique limiting value at the origin. In coordinates
+relative to a point nucleus the \(N\)-electron potential is
+\begin{equation}
+\label{eq:many}
+ V_E^{(N)}=ke^2\left[-9\sum_{i=1}^N V_1(r_i)
+                     +\sum_{i<j}V_1(r_{ij})\right],
+ \qquad r_{ij}=|\mathbf r_i-\mathbf r_j|.
+\end{equation}
+Each attractive term is bounded below by \(-9ke^2/(4\ell_E)\);
+each repulsive term is nonnegative. The outermost zero of
+\(\Omega_E\) occurs at
+\(r_{E,0}^{\rm null}=\ell_E/\sinh^2(\pi/(2\sqrt{2}))
+=0.545772\,\ell_E\).
+
+Writing \(U=\ell_E/r\), expansion of Eq.~\eqref{eq:constitutive}
+gives \(V_1=r^{-1}(1-2U+O(U^2))\). The leading correction to the
+Coulomb energy thus has \emph{opposite} signs for the two kinds of pair:
+\begin{equation}
+\label{eq:pairshift}
+ \delta V^{(N)}=2ke^2\ell_E\left(9\sum_i r_i^{-2}
+                                  -\sum_{i<j}r_{ij}^{-2}\right).
+\end{equation}
+This is a fixed-separation expansion. In particular one cannot
+integrate subsequent singular powers term by term through an
+\(s\)-wave coalescence. The one-electron ion avoids the cancellation
+between the two sums and gives the cleanest length test.
+
+\subsection{The hydrogenic differential shift}
+\label{sec:scale-lE}
+
+Let \(M\) denote the nuclear mass, \(\mu=m_e M/(m_e+M)\),
+\(\eta=\mu/m_e\), \(a_\mu=a_0/\eta\), and
+\(\mathrm{Ry}_\mu=\eta\,\mathrm{Ry}_\infty=ke^2/(2a_\mu)\).
+For orbital angular momentum \(l\),
+\(\langle r^{-2}\rangle=Z^2/[a_\mu^2 n^3(l+1/2)]\). Hence
+\begin{equation}
+\label{eq:shift}
+ \delta E_{nl}^{(1)}
+ =\frac{4 Z^3\mathrm{Ry}_\mu}{n^3(l+1/2)}
+      \frac{\ell_E}{a_\mu},\qquad
+ \delta E_{2s}^{(1)}-\delta E_{2p}^{(1)}
+ =\frac{2}{3}Z^3\mathrm{Ry}_\mu\frac{\ell_E}{a_\mu}.
+\end{equation}
+Both the energy and inverse radius carry a reduced-mass factor.
+At common mass the amplification over hydrogen is \(729\); over
+\(\mathrm{O}^{7+}\) it is \(729/512=1.42383\).
+The ratios \(\delta E_{1s}:\delta E_{2s}:\delta E_{2p}=24:3:1\)
+show why a change in a common Rydberg constant cannot absorb the
+effect. The \(2s_{1/2}\) and \(2p_{1/2}\) point-Coulomb Dirac
+levels are degenerate; a comparison at that accuracy also requires
+radiative, recoil and finite-size terms~\cite{johnson1985}.
+
+\begin{table}[ht]
+\centering
+\caption{Leading signed corrections for \(^{19}\mathrm{F}^{8+}\).
+The first row is a scale diagnostic, not a converged perturbative energy.}
+\label{tab:length}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Length prescription & \(\ell_E/a_0\) & \(\delta E_{1s}^{(1)}\) (eV)
+ & \(\delta E_{2s}^{(1)}-\delta E_{2p}^{(1)}\) (eV)\\
+\midrule
+\(\ell_C=\hbar/(m_ec)\) & \(\alpha\) & \(579.00\) & \(48.250\)\\
+\(r_{\rm cl}=ke^2/(m_ec^2)\) & \(\alpha^2\) & \(4.2252\) & \(0.35210\)\\
+\(\ell_Q=\sqrt{Gk}\,e/c^2\) & \(2.609\times10^{-26}\)
+ & \(2.07\times10^{-21}\) & \(1.73\times10^{-22}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A ground-state comparison independent of the weak-field expansion}
+
+The first entry in Table~\ref{tab:length} exceeds half the unperturbed
+binding. A lower bound on the shift is more useful here than an
+extrapolation of first-order theory. Put \(a=a_\mu/Z\) and
+\(B=Z^2\mathrm{Ry}_\mu=Zke^2/(2a)\). For \(r\geq2\ell_E\),
+\(\sin^2\beta_E\leq\beta_E^2\leq2U\leq1\). Since \(2y-y^2\)
+increases on \([0,1]\), Eq.~\eqref{eq:constitutive} implies
+\begin{equation}
+ V_1(r)\leq\frac{4U-4U^2}{4\ell_E}
+          =\frac1r-\frac{\ell_E}{r^2}.
+\end{equation}
+For \(r<2\ell_E\), \(1/r-V_1(r)\geq1/(4\ell_E)\).
+Thus whenever \(2\ell_E\leq a\), the signed Hamiltonian is bounded
+below by a Coulomb Hamiltonian with a positive step inside one
+hydrogenic radius:
+\begin{equation}
+ H_E\ \geq\ H_{\rm C}+wB\,{\bf 1}_{r\leq a}\equiv H_b,
+ \qquad w=\frac{2\ell_E}{a}.
+\end{equation}
+In the Coulomb \(1s\) state the interior probability is
+\(p=1-5\exp(-2)\). The expectation and variance of \(H_b\) are
+\(-B+pwB\) and \(p(1-p)w^2B^2\). Its second spatial eigenvalue
+is at least \(-B/4\) by the variational principle (fix one spin).
+For a mean below this edge, the spectral variance is at least the
+product of the distances from the mean to the ground energy and
+to the edge. Rearrangement gives
+\begin{equation}
+\label{eq:lower}
+ E_0(H_E)+B\ \geq\
+ B\left[pw-\frac{p(1-p)w^2}{3/4-pw}\right],
+ \qquad pw<3/4 .
+\end{equation}
+The lower bounds are \(40.92\,\mathrm{eV}\) at \(\ell_C\) and
+\(0.3412\,\mathrm{eV}\) at \(r_{\rm cl}\). Both exceed the
+\(0.103\,\mathrm{eV}\) difference between the reduced-mass Dirac
+and reference bindings in Section~\ref{sec:FIX}. Equation~\eqref{eq:lower}
+is a nonrelativistic comparison, not a bound on the full radiative
+Hamiltonian. With the usual small relativistic and radiative
+corrections to the Coulomb reference, neither large length is
+consistent with that energy budget.
+
+Following the preceding atoms we therefore evaluate the microscopic
+channel at the charge length
+\begin{equation}
+\label{eq:lQ}
+ \ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P
+       =\frac{\sqrt{Gk}\,e}{c^2}\simeq1.381\times10^{-36}\,\mathrm{m}.
+\end{equation}
+This is a choice supplied by DST, not a measurement of \(\ell_Q\)
+from fluorine. Spectroscopy also permits other sufficiently small lengths.
+
+% ============================================================================
+\section{Nine classical charges: the tricapped trigonal prism and heptagonal bipyramid}
+\label{sec:exclusion}
+% ============================================================================
+
+The eight-electron comparison of cube and square antiprism in
+oxygen~\cite{dst-oxygen} has a nine-electron counterpart with
+inequivalent vertices. To keep the constraints explicit, place all
+nine points on a common sphere of radius \(R\). Write \(x=R/\ell_E\),
+\(v(x)=\ell_E V_1(\ell_E x)\), and let \(d\) be a chord in units of \(R\)
+with multiplicity \(m_d\). The dimensionless energy and far-field
+coefficient per electron are
+\begin{equation}
+\label{eq:poly}
+ {\cal V}(x)=\frac{\ell_E V_E^{(9)}}{ke^2}
+   =-81v(x)+\sum_d m_d v(dx),\qquad
+ C_{\rm far}=\frac19\sum_d\frac{m_d}{d}.
+\end{equation}
+In particular \({\cal V}(x)\sim9(C_{\rm far}-9)/x\).
+
+For the tricapped trigonal prism (\(D_{3h}\)), put two aligned
+equilateral triangles at heights \(\pm hR\), with cylindrical radius
+\(bR\), \(b=\sqrt{1-h^2}\). Three equatorial caps bisect the
+azimuths of consecutive prism vertices. For the heptagonal bipyramid
+(\(D_{7h}\)), use a regular equatorial heptagon and two poles. The
+complete chord lists, written as \((m_d,d)\), are
+\begin{equation}
+\label{eq:chords}
+\begin{aligned}
+ D_{3h}:&\quad (6,\sqrt3\,b),\ (3,\sqrt3),\ (3,2h),\
+          (6,\sqrt{3+h^2}),\\
+        &\quad (12,\sqrt{2-b}),\ (6,\sqrt{2+2b}),\\
+ D_{7h}:&\quad (1,2),\ (14,\sqrt2),\
+             (7,2\sin(j\pi/7))\quad(j=1,2,3).
+\end{aligned}
+\end{equation}
+Each list counts \(36\) pairs. Minimizing \(C_{\rm far}\) for the
+prism gives \(h=0.7036484\). Holding this angle fixed, we evaluate
+Eq.~\eqref{eq:poly} without expanding \(v\) and solve
+\(-81v'(x)+\sum_d m_d d\,v'(dx)=0\) in the outer well.
+
+\begin{table}[ht]
+\centering
+\caption{Common-radius stationary configurations at \(Z=N=9\).
+The last column is the curvature with respect to \(x\) alone.}
+\label{tab:poly}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & \(C_{\rm far}\) & \(x_*\) & \(\min_d dx_*\)
+ & \({\cal V}(x_*)\) & \({\cal V}''(x_*)\)\\
+\midrule
+Tricapped prism & 2.86222 & 1.11692 & 1.26831 & \(-11.58872\) & 2.541\\
+Heptagonal bipyramid & 2.94809 & 1.11025 & 0.96344 & \(-11.59554\) & 2.635\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Coulomb energy favors the prism, but the signed energy at the
+two radial minima favors the bipyramid. At equal radii the difference
+\({\cal V}_{3h}-{\cal V}_{7h}\) is \(-0.04177\) at \(x=3\), vanishes
+near \(1.38050\), and is \(+0.00670\) at \(1.12\). The seven short
+equatorial edges are less costly in the softened kernel. All the
+chords in Table~\ref{tab:poly} remain outside the first time zero.
+Unlike a regular polyhedron, neither trial geometry has just one
+vertex orbit. A positive common-radius curvature does not establish
+stability against independent displacements of the caps or poles.
+
+The energy required to localize one electron over \(\ell_E\) in
+the nonrelativistic functional, relative to the maximum attractive
+depth of one nuclear pair, has the scale
+\begin{equation}
+\label{eq:kinetic}
+ \frac{\hbar^2/(2m_e\ell_E^2)}{9ke^2/(4\ell_E)}
+ =\frac{2a_0}{9\ell_E}
+ =\begin{cases}
+  30.45 &(\ell_C),\\
+  4.173\times10^3 &(r_{\rm cl}),\\
+  8.52\times10^{24} &(\ell_Q).
+ \end{cases}
+\end{equation}
+The quadratic kinetic law cannot be extrapolated literally below
+\(\ell_C\). Even the relativistic scale \(pc\) at \(p=\hbar/\ell_E\)
+gives a ratio \(4/(9\alpha)\simeq60.9\) in the ultrarelativistic
+limit. These estimates explain why the point-charge minima do not
+determine an atomic radius. Within the nonrelativistic model there
+is also a direct comparison: \(V_1\leq1/r\), electron repulsion
+is nonnegative, and nuclear recoil contributes the positive operator
+\((\sum_i\mathbf p_i)^2/(2M)\) relative to a fixed nucleus.
+Dropping repulsion and recoil and restoring the full Coulomb
+attraction gives \(E_N\geq-NZ^2\mathrm{Ry}_\infty\), uniformly
+in \(\ell_E\). No binding proportional to \(-1/\ell_E\) survives
+as \(\ell_E\to0\).
+
+% ============================================================================
+\section{Stationary quantum-curvature balance, ten charge stages and nuclear recoil}
+\label{sec:stationary}
+% ============================================================================
+
+\subsection{Internal coordinates and dual-spinor exclusion}
+
+After removing the translational center of mass of the nucleus
+and \(N\) electrons, the internal operator on the flat chart is
+\begin{equation}
+\label{eq:internal}
+ H_N=\sum_i\frac{\mathbf p_i^2}{2\mu}
+     +\frac1M\sum_{i<j}\mathbf p_i\cdot\mathbf p_j+V_E^{(N)},
+ \qquad \mathbf p_i=-i\hbar\nabla_i .
+\end{equation}
+The neutral ten-body problem has \(36\) specific mass-polarization
+terms; the eleven-body fluoride ion has \(45\). Multiplying an
+infinite-mass energy by \(\eta\) accounts for the normal mass
+scaling of a Coulomb system but not these cross terms.
+
+In a real stationary component of fixed spin, away from its nodes,
+the amplitude \(A\) obeys the quantum-curvature balance~\cite{bohm1952}
+\begin{equation}
+\label{eq:balance}
+ Q[A]+V_E^{(N)}=E,\qquad
+ Q[A]=-\frac{\hbar^2}{A}\left[
+   \frac1{2\mu}\sum_i\nabla_i^2 A+
+   \frac1M\sum_{i<j}\nabla_i\cdot\nabla_j A\right].
+\end{equation}
+For a complex component \(A\exp(iS/\hbar)\) the real equation
+also contains the kinetic quadratic form of \(\nabla_i S\).
+We use the Rayleigh quotient of Eq.~\eqref{eq:internal} throughout;
+it applies across nodes and to complex angular functions. The
+antisymmetric product of the two orthogonal \(\mathrm{SU}(2)\)
+spinors \(u,u_\perp\) permits two electrons in each spatial
+monopole. The three dipole components \(m=-1,0,1\) admit six
+spin orbitals. This counting supplies the shell capacities;
+it does not assign a binding energy to the sixth \(p\) electron.
+
+\subsection{Hydrogen-like \texorpdfstring{\(\mathrm{F}^{8+}\)}{F8+}: radius, binding and Lyman doublet}
+\label{sec:FIX}
+
+For the sole stable isotope \(^{19}\mathrm{F}\) we use
+\(m_{\rm at}=18.998403163\,\mathrm{u}\) and the CODATA 2018
+constants~\cite{ame2020,codata2018}. Restoring the electronic binding
+mass after subtracting nine electron masses gives
+\begin{equation}
+ M=m_{\rm at}-9m_e+\frac{\sum_{j=1}^9 I_j}{c^2}
+ \simeq34622.98\,m_e,\qquad \eta=0.9999711183 .
+\end{equation}
+Here \(I_j\) removes an electron from charge \(+(j-1)\);
+the reference sum is \(2715.89135\,\mathrm{eV}\)~\cite{nist-asd}.
+For a normalized exponential of radius \(a'\), the Coulomb energy
+\(\hbar^2/(2\mu a'^2)-9ke^2/a'\) has its minimum at
+\begin{equation}
+ a_{\mathrm{F}^{8+}}=\frac{a_\mu}{9}=5.87992\,\mathrm{pm},
+ \qquad E_{1s}^{\rm nr}=-81\mathrm{Ry}_\mu=-1102.02931\,\mathrm{eV}.
+\end{equation}
+No planetary orbit or \(s\)-state centrifugal term occurs.
+
+In the point-nucleus Clifford--Dirac sector we use the reduced-mass
+approximation to the positive binding energy
+\begin{equation}
+\label{eq:dirac}
+ B_{nj}^{\rm D}=\mu c^2\left[1-
+  \left(1+\frac{(9\alpha)^2}
+  {(n-j-1/2+\sqrt{(j+1/2)^2-(9\alpha)^2})^2}\right)^{-1/2}\right].
+\end{equation}
+This gives \(B_{1,1/2}^{\rm D}=1103.22025\,\mathrm{eV}\), versus
+the evaluated \(1103.11753\,\mathrm{eV}\)~\cite{nist-asd}. The
+excess \(0.10272\,\mathrm{eV}\) includes corrections beyond
+Eq.~\eqref{eq:dirac}; it is not an observed signed-time shift.
+The \(2s_{1/2}\) and \(2p_{1/2}\) bindings are both
+\(275.87953\,\mathrm{eV}\); \(2p_{3/2}\) binds by
+\(275.58164\,\mathrm{eV}\). Their \(0.29789\,\mathrm{eV}\) interval
+is smaller than the leading \(r_{\rm cl}\) differential shift
+in Table~\ref{tab:length}. The two \(2p_j\to1s_{1/2}\) wavelengths
+are \(1.49859\) and \(1.49805\,\mathrm{nm}\), respectively, before
+radiative corrections.
+
+\subsection{Helium-like \texorpdfstring{\(\mathrm{F}^{7+}\)}{F7+}: correlated monopole core}
+\label{sec:FVIII}
+
+Use infinite-mass atomic units (\(a_0,\mathrm{Ha}\)) unless specified.
+The two-electron singlet has a symmetric spatial factor. A product
+of \(1s\) exponentials has energy
+\begin{equation}
+ E_1(\zeta)=\zeta^2-18\zeta+\tfrac58\zeta,\qquad
+ \zeta_*=9-\tfrac5{16}=\tfrac{139}{16},\qquad
+ E_1(\zeta_*)=-\frac{19321}{256}.
+\end{equation}
+To include angular and radial correlation, set
+\(s=q(r_1+r_2),\ t=q(r_1-r_2),\ u=qr_{12}\), and use the
+Hylleraas space of the helium paper~\cite{dst-helium,pekeris1958}:
+\begin{equation}
+\label{eq:hylleraas}
+ \Psi=\exp(-s)P,\qquad
+ P=1+c_1u+c_2t^2+c_3s+c_4s^2+c_5u^2.
+\end{equation}
+The coefficients in Table~\ref{tab:core} are explicit trial values,
+not fitted spectroscopic parameters. To reproduce the integrals
+define \({\cal I}\) by integration with weight \(\exp(-2s)\)
+over \(-u\le t\le u\le s<\infty\), \(u\ge0\).
+For even \(j\) its moments are
+\begin{equation}
+ {\cal I}(s^it^ju^k)=
+ \frac{2(i+j+k+2)!}{(j+1)(j+k+2)\,2^{i+j+k+3}},
+\end{equation}
+and odd \(j\) gives zero. Set \(W=u(s^2-t^2)\),
+\(P_s=\partial_sP-P,\ P_t=\partial_tP,\ P_u=\partial_uP\).
+Suppressing a common angular factor, the three forms are
+\begin{align}
+ S&={\cal I}(WP^2),\qquad
+ V={\cal I}\bigl[(s^2-t^2-36su)P^2\bigr],\\
+ T&={\cal I}\bigl[W(P_s^2+P_t^2+P_u^2)
+       +2s(u^2-t^2)P_sP_u+2t(s^2-u^2)P_tP_u\bigr].
+\end{align}
+Thus \(E(q)=(q^2T+qV)/S\), \(q_*=-V/(2T)\), and
+\(E_*=-V^2/(4TS)\). The mean square radius per electron is
+\({\cal I}[W(s^2+t^2)P^2]/(4q_*^2 S)\).
+
+\begin{table}[ht]
+\centering
+\caption{Variational singlet core of \(\mathrm{F}\,\mathrm{VIII}\).
+The final column uses the same infinite-mass nonrelativistic
+one-electron reference, \(-40.5\,\mathrm{Ha}\), in every row.}
+\label{tab:core}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(10^3(c_1,c_2,c_3,c_4,c_5)\) & \(q_*\) & \(E_*\) (Ha)
+ & \(r_{\rm rms}\) (pm) & \(I_8^{\rm nr}\) (eV)\\
+\midrule
+\((0,0,0,0,0)\) & 8.68750 & \(-75.472656\) & 10.550 & 951.654\\
+\((29,5,0,0,0)\) & 8.83757 & \(-75.528458\) & 10.664 & 953.173\\
+\((42,5,14,3,-3)\) & 9.07525 & \(-75.530576\) & 10.658 & 953.231\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the last row the cross-gradient expectation
+\(\langle\mathbf p_1\cdot\mathbf p_2\rangle=1.101\) in atomic
+units raises the two-electron energy by \(0.865\,\mathrm{meV}\).
+Including normal and first-order specific recoil gives
+\(I_8^{\rm nr}(^{19}\mathrm{F})=953.202\,\mathrm{eV}\), about
+\(0.696\,\mathrm{eV}\) below the evaluated \(953.8983\,\mathrm{eV}\).
+Improving the singlet polynomial alone cannot account for relativistic
+effects in either member of this difference.
+
+For singly excited \(1s\,2l\), the orthogonal spin combinations
+require spatial sums and differences of the two orbital assignments.
+With frozen orbitals the singlet--triplet separation is \(2K_{1s,2l}\),
+where \(K\) is the Coulomb exchange integral. The allowed
+\(1s2p\,{}^1P_1^\circ\to1s^2\,{}^1S_0\) resonance, the
+spin-mixed \(1s2p\,{}^3P_1^\circ\) intercombination line and the
+metastable \(1s2s\,{}^3S_1\) magnetic-dipole decay consequently
+probe different operators. The ground-state function in
+Eq.~\eqref{eq:hylleraas} does not predict their lifetimes.
+
+\subsection{A common core from lithium-like \texorpdfstring{\(\mathrm{F}^{6+}\)}{F6+} to fluoride}
+\label{sec:orbital}
+
+For energy \emph{differences} it is important to apply comparable
+approximations on both sides. We now use the same one-term \(1s^2\)
+core \(C\) with exponent \(a=139/16\) in all valence configurations,
+including the reference for \(I_7\). Inserting the correlated core
+only on one side would change that threshold by \(1.58\,\mathrm{eV}\).
+Let the real radial functions, normalized in \(r^2dr\), be
+\begin{equation}
+\label{eq:radial}
+ R_C\propto e^{-ar},\quad
+ R_s\propto\left(r-\frac{3}{a+b}\right)e^{-br},\quad
+ R_p\propto r\left(e^{-cr}+d e^{-fr}\right).
+\end{equation}
+Here \(s,p\) label \(2s,2p\). The node makes
+\(\langle C|s\rangle=0\) identically. We call \(d=0\) single-zeta
+(SZ) and \(d>0,\ f>c\) double-zeta (DZ) for the \(p\) orbital.
+
+For \(P_i=rR_i\) define radial Slater integrals by
+\begin{equation}
+\label{eq:slater}
+ {\cal R}^k(X,Y)=\int_0^\infty\!\!\int_0^\infty
+ X(r)Y(t)\frac{r_<^k}{r_>^{k+1}}\,dr\,dt,\quad
+ F^k_{ij}={\cal R}^k(P_i^2,P_j^2),\quad
+ G^k_{ij}={\cal R}^k(P_iP_j,P_iP_j).
+\end{equation}
+Here \(r_<\) and \(r_>\) are the lesser and greater of \(r,t\).
+For reproducibility, the contribution from \(r>t\) for
+\(X=r^i e^{-Br},\,Y=t^j e^{-Dt}\) is
+\begin{equation}
+\label{eq:ordered}
+ \sum_{m=0}^{i-k-1}\binom{i-k-1}{m}
+ \frac{m!\,(i+j-1-m)!}{B^{m+1}(B+D)^{i+j-m}} .
+\end{equation}
+This follows by writing \(r=t+v\) and integrating the binomial
+in \(v\). Interchanging the two monomials adds the other triangle.
+The one-electron matrix element is
+\begin{equation}
+ h_i=\int_0^\infty\left[\frac{(P_i')^2}{2}
+ +\left(\frac{l_i(l_i+1)}{2r^2}-\frac9r\right)P_i^2\right]dr .
+\end{equation}
+With \(E_C=-a^2\) at the fixed optimum, define
+\begin{align}
+ h_s'&=h_s+2F^0_{Cs}-G^0_{Cs},&
+ h_p'&=h_p+2F^0_{Cp}-\tfrac13G^1_{Cp},\\
+ E_{ss}&=E_C+2h_s'+F^0_{ss},&
+ g&=h_p'+2F^0_{sp}-\tfrac13G^1_{sp}.
+\end{align}
+The \(1s^22s\) energy is \(E_C+h_s'\). For \(1s^22s^22p^n\)
+in its lowest Hund term, the diagonal energy reduces to
+\begin{equation}
+\label{eq:pn}
+ E_n=E_{ss}+ng+\binom{n}{2}F^0_{pp}-\frac{b_n}{5}F^2_{pp},
+ \qquad (b_0,\ldots,b_6)=(0,0,1,3,3,4,6).
+\end{equation}
+Here \(b_n\) is an angular integer, distinct from the \(2s\) exponent
+\(b\). To see the origin of the integers, choose real
+\(p_x,p_y,p_z\). In units of \(F^2_{pp}/25\) the direct corrections
+are \(+4\) on the same axis and \(-2\) on distinct axes. Exchange
+subtracts another \(3\) for parallel spins on distinct axes.
+For \(p^5\) there are two same-axis pairs, eight different-axis
+pairs and four parallel pairs, giving \(8-16-12=-20\).
+For \(p^6\) the count becomes \(12-24-18=-30\).
+Thus the angular gain includes direct as well as exchange terms.
+
+\begin{table}[ht]
+\centering
+\caption{Trial parameters in Eq.~\eqref{eq:radial} and resulting
+infinite-mass energies. Each row is varied independently with no
+spectroscopic input. For the two \(s\)-only rows \(b\) is given
+in the DZ column and applies to both calculations.}
+\label{tab:orbitals}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{SZ} & \multicolumn{4}{c}{DZ} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Ion & \(b\) & \(c\) & \(b\) & \(c\) & \(d\) & \(f\) & \(E_{\rm DZ}\) (Ha)\\
+\midrule
+\(\mathrm{F}^{6+}\) & --- & --- & 3.90146 & --- & --- & --- & \(-82.253981\)\\
+\(\mathrm{F}^{5+}\) & --- & --- & 3.77894 & --- & --- & --- & \(-87.877424\)\\
+\(\mathrm{F}^{4+}\) & 3.64819 & 3.32547 & 3.64865 & 3.09842 & 0.55011 & 5.93598 & \(-92.042000\)\\
+\(\mathrm{F}^{3+}\) & 3.51893 & 3.14272 & 3.52043 & 2.81741 & 0.88498 & 5.37934 & \(-95.201455\)\\
+\(\mathrm{F}^{2+}\) & 3.39253 & 2.95875 & 3.39628 & 2.53303 & 1.35426 & 4.95870 & \(-97.452902\)\\
+\(\mathrm{F}^{+}\) & 3.27999 & 2.73961 & 3.28941 & 2.16633 & 2.35009 & 4.51680 & \(-98.635537\)\\
+\(\mathrm{F}\) & 3.18003 & 2.52975 & 3.20131 & 1.82273 & 3.86364 & 4.15033 & \(-99.170105\)\\
+\(\mathrm{F}^{-}\) & 3.10147 & 2.32082 & 3.14597 & 1.47493 & 6.60914 & 3.79127 & \(-99.173080\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The ten-stage binding sequence in eV. Each step removes
+one electron from the species on its row. The first two rows use
+the indicated one- and two-electron models. The other rows are
+differences in the common-core spaces of Table~\ref{tab:orbitals}.
+Reference thresholds are evaluated ASD values~\cite{nist-asd}
+(including theoretical entries) and photodetachment~\cite{blondel2001}.}
+\label{tab:energies}
+\small
+\begin{tabular}{@{}llclrrr@{}}
+\toprule
+Stage & Configuration & Ground level & Step & SZ & DZ & Reference\\
+\midrule
+\(\mathrm{F}\,\mathrm{IX}\) & \(1s\) & \({}^{2}S_{1/2}\) & \(I_9\)
+ & \multicolumn{2}{r}{Dirac \(1103.220\)} & 1103.11753\\
+\(\mathrm{F}\,\mathrm{VIII}\) & \(1s^2\) & \({}^{1}S_0\) & \(I_8\)
+ & \multicolumn{2}{r}{Hylleraas \(953.202\)} & 953.8983\\
+\midrule
+\(\mathrm{F}\,\mathrm{VII}\) & \([{\rm He}]\,2s\) & \({}^{2}S_{1/2}\) & \(I_7\) & 184.529 & 184.529 & 185.1868\\
+\(\mathrm{F}\,\mathrm{VI}\) & \([{\rm He}]\,2s^2\) & \({}^{1}S_0\) & \(I_6\) & 153.022 & 153.022 & 157.16311\\
+\(\mathrm{F}\,\mathrm{V}\) & \([{\rm Be}]\,2p\) & \({}^{2}P^\circ_{1/2}\) & \(I_5\) & 112.972 & 113.324 & 114.249\\
+\(\mathrm{F}\,\mathrm{IV}\) & \([{\rm Be}]\,2p^2\) & \({}^{3}P_0\) & \(I_4\) & 85.127 & 85.973 & 87.175\\
+\(\mathrm{F}\,\mathrm{III}\) & \([{\rm Be}]\,2p^3\) & \({}^{4}S^\circ_{3/2}\) & \(I_3\) & 59.687 & 61.265 & 62.70798\\
+\(\mathrm{F}\,\mathrm{II}\) & \([{\rm Be}]\,2p^4\) & \({}^{3}P_2\) & \(I_2\) & 28.756 & 32.181 & 34.97081\\
+\(\mathrm{F}\,\mathrm{I}\) & \([{\rm Be}]\,2p^5\) & \({}^{2}P^\circ_{3/2}\) & \(I_1\) & 9.311 & 14.546 & 17.42282\\
+\(\mathrm{F}^{-}\) & \([{\rm Be}]\,2p^6\) & \({}^{1}S_0\) & EA & \(-7.656\) & 0.081 & 3.40119\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The evaluated ratio \(I_8/I_7=5.1510\) distinguishes loss of a
+compact \(1s\) electron from removal of the last \(n=2\) electron.
+Within the latter shell, \(I_6\) is underestimated by
+\(4.14\,\mathrm{eV}\). The closed \(2s^2\) determinant omits the
+near-degenerate \(2p^2\,{}^1S_0\) configuration discussed for
+beryllium~\cite{dst-beryllium}. The number of empty Cartesian
+axes accepting a complete \(2s\) pair falls from three to zero
+as \(n=0,1,2,3\). This blocks one particular double excitation in
+the high-spin determinants, not all correlation. At \(n=4\) the
+excited \({}^1S_0\) can still couple to \(2p^6\), as shown below.
+
+\subsection{One hole, the last two addition energies and the binding of fluoride}
+\label{sec:anion}
+
+The \(2p^4\) ground term of \(\mathrm{F}^+\) has occupations
+\((2,1,1)\). The last two additions give \((2,2,1)\) and \((2,2,2)\).
+There is only one term in each of the latter configurations:
+\(\binom65=6=(2L+1)(2S+1)\) for \({}^{2}P^\circ\), and
+\(\binom66=1\) for \({}^{1}S\). From Eq.~\eqref{eq:pn}, with all
+radial functions held at their neutral values,
+\begin{align}
+ E_5-E_4 &=g+4F^0_{pp}-\tfrac15F^2_{pp},\\
+ E_6-E_5 &=g+5F^0_{pp}-\tfrac25F^2_{pp},\\
+ I_1-\mathrm{EA}&=E_4-2E_5+E_6=F^0_{pp}-\tfrac15F^2_{pp}.
+ \label{eq:gap}
+\end{align}
+The subscripts here count \(p\) electrons, not total electrons.
+The last identity eliminates the nucleus, the core and the linear
+one-particle energy in the frozen-orbital approximation.
+
+For neutral DZ fluorine, \(g=-3.976123,\ F^0_{pp}=0.853664\)
+and \(F^2_{pp}=0.377462\) in hartrees. The last angular gain is
+\(4.109\,\mathrm{eV}\), yet the predicted frozen affinity is
+\(-3.843\,\mathrm{eV}\). The new electron pays the monopole
+repulsion of five others. Independent DZ relaxation increases the
+\(2p\) rms radius from \(57.93\,\mathrm{pm}\) in \(\mathrm{F}^+\)
+through \(65.56\,\mathrm{pm}\) in \(\mathrm{F}\) to
+\(76.61\,\mathrm{pm}\) in \(\mathrm{F}^-\). The energy gained by
+fluoride relative to frozen attachment is \(3.924\,\mathrm{eV}\),
+enough to reverse the sign in this trial space.
+
+For a further test, release the core exponent \(a\) and replace the
+fixed-node \(2s\) function by
+\begin{equation}
+\label{eq:project}
+ |s\rangle={\cal N}(1-|C\rangle\langle C|)|s_0\rangle,\qquad
+ R_{s_0}=(r-t)e^{-br},\qquad E_C=a^2-18a+\tfrac58a .
+\end{equation}
+The projection uses the normalized \(1s\) orbital with the new
+exponent. Varying the six parameters gives the following trial
+functions in the order \((a,b,t,c,d,f)\):
+\begin{align*}
+ \mathrm{F}^{+}:&\quad(8.658777,2.828324,0.093437,2.181861,2.317823,4.528533),\\
+ \mathrm{F}:&\quad(8.653780,2.689546,0.065036,1.847032,3.751351,4.176595),\\
+ \mathrm{F}^{-}:&\quad(8.650822,2.584465,0.037571,1.511054,6.262477,3.831984).
+\end{align*}
+Their energies are \(-98.796741,\ -99.360867,\ -99.387029\,\mathrm{Ha}\).
+Table~\ref{tab:affinity} separates the changes in the two thresholds.
+
+\begin{table}[ht]
+\centering
+\caption{Sensitivity of the two neutral thresholds and their difference
+to orbital relaxation. All entries are in eV.}
+\label{tab:affinity}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Radial prescription & \(I_1\) & EA & \(I_1-\mathrm{EA}\)\\
+\midrule
+Frozen neutral DZ orbitals & 17.333 & \(-3.843\) & 21.175\\
+Independently varied SZ & 9.311 & \(-7.656\) & 16.967\\
+Independently varied DZ & 14.546 & 0.081 & 14.465\\
+Projected \(2s\), variable \(1s\), DZ \(2p\) & 15.351 & 0.712 & 14.639\\
+Reference~\cite{nist-asd,blondel2001} & 17.423 & 3.401 & 14.022\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each variational total energy bounds its own ground energy from
+above. Their difference is not a variational bound on the affinity.
+In particular, \(+0.081\,\mathrm{eV}\) is not a proof of binding.
+Even the projected calculation misses \(2.689\,\mathrm{eV}\) of the
+observed attachment energy. Larger Hartree--Fock spaces already
+give a positive affinity of about \(1.36\,\mathrm{eV}\) for
+fluorine~\cite{atomic-hf,chakravorty1993}, unlike the oxygen
+case~\cite{dst-oxygen}. The remaining discrepancy involves
+differential correlation and smaller relativistic and recoil effects.
+It cannot be identified with the microscopic correction of
+Eq.~\eqref{eq:pairshift}. The relatively good DZ value of
+\(I_1-\mathrm{EA}\) results partly from cancellation of errors in
+the two separate thresholds.
+
+% ============================================================================
+\section{Ionic spectra, inverted fine structure and \texorpdfstring{\(^{19}\mathrm{F}\)}{19F} hyperfine structure}
+\label{sec:seat}
+% ============================================================================
+
+\subsection{Two holes in \texorpdfstring{\(\mathrm{F}\,\mathrm{II}\)}{F II}: selective singlet mixing}
+
+The \(15\) states of \(2p^4\) decompose into \(9+5+1\) states of
+\({}^3P,{}^1D,{}^1S\), as in the \(2p^2\) carbon
+configuration~\cite{dst-carbon}. Relative to the triplet centroid
+the single-configuration singlet energies are
+\begin{equation}
+ \Delta_D=\frac6{25}F^2_{pp},\qquad
+ \Delta_S=\frac35 F^2_{pp},\qquad
+ \frac{\Delta_S-\Delta_D}{\Delta_D}=\frac32 .
+\end{equation}
+Using the \(\mathrm{F}^{+}\) DZ row gives \(F^2_{pp}=0.428674\,\mathrm{Ha}\)
+and \((\Delta_D,\Delta_S)=(2.800,6.999)\,\mathrm{eV}\).
+Only the singlet \(S\) term can mix electrostatically with
+\(1s^22p^6\,{}^1S_0\), in which the \(2s\) pair has been promoted.
+This eight-electron configuration is distinct from ten-electron fluoride.
+
+On the same orbitals its diagonal energy is
+\(E_C+6h_p'+15F^0_{pp}-6F^2_{pp}/5\).
+Measured from the triplet centroid, the two-state matrix is
+\begin{equation}
+ H({}^1S)=
+ \begin{pmatrix}\Delta_S&G^1_{sp}/\sqrt3\\G^1_{sp}/\sqrt3&\Delta_{\rm prom}\end{pmatrix}
+ \simeq\begin{pmatrix}6.999&9.359\\9.359&47.486\end{pmatrix}\,\mathrm{eV}.
+\end{equation}
+The lower eigenvalue is \(4.940\,\mathrm{eV}\), with a promoted
+weight of \(4.62\%\). The evaluated \({}^3P_{2,1,0}\) positions
+\((0,341.1400,489.6845)\,\mathrm{cm}^{-1}\) put the weighted
+centroid at \(168.123\,\mathrm{cm}^{-1}\). Subtracting it from
+\(20873.4\) and \(44918.1\,\mathrm{cm}^{-1}\)~\cite{nist-f}
+gives \(2.567\) and \(5.548\,\mathrm{eV}\). The mixing compresses
+the ratio in the right direction but overshoots: it gives \(0.765\)
+instead of \(1.161\). Independent radial correlation of the two
+singlets is absent from this matrix.
+
+\subsection{From a particle to a hole: the sign and size of the doublet}
+\label{sec:spinorbit}
+
+In a filled \(p^6\) shell the trace of
+\(\sum_i\mathbf l_i\cdot\mathbf s_i\) vanishes. Removing a
+time-reversed orbital reverses the contribution of this time-even
+operator. In contrast, \(\mathbf l+2\mathbf s\) is time-odd:
+time reversal and removal supply two minus signs. Thus the
+\({}^{2}P^\circ\) hole has the particle Land\'e factors but the
+opposite spin--orbit energy. In units with angular momenta in
+\(\hbar\), for a positive radial coefficient \(\zeta_h\),
+\begin{equation}
+\label{eq:hole}
+ E_J-E_{\rm cg}=-\frac{\zeta_h}{2}
+       [J(J+1)-2-\tfrac34],\quad
+ E_{3/2}-E_{\rm cg}=-\frac{\zeta_h}{2},\quad
+ E_{1/2}-E_{\rm cg}=+\zeta_h .
+\end{equation}
+The interval is \(3\zeta_h/2\). In particular, comparing a
+spin-free term affinity with the ground-level threshold requires
+remembering that the \(\mathrm{F}\) centroid is \(\Delta/3\)
+above the ground level, where \(\Delta=E_{1/2}-E_{3/2}\).
+
+For a radial estimate we use the Breit--Pauli reduction and
+closed-shell exchange convention of the boron and oxygen
+papers~\cite{dst-boron,dst-oxygen,blume1962,blume1963}. With the
+radial normalization of Eq.~\eqref{eq:radial}, set
+\begin{align}
+ D(p,i)&=\int_0^\infty\frac{R_p(r)^2}{r}
+                 \int_0^r R_i(t)^2t^2\,dt\,dr,\\
+ A(p,i)&=\tfrac13{\cal R}^1\bigl(rR_p R_i',r^2R_i R_p\bigr),\\
+ \zeta_c&=\frac{\alpha^2}{2}\left[9\langle r^{-3}\rangle_p
+      -\sum_{i=C,s}\bigl(2D(p,i)-6A(p,i)\bigr)\right]\mathrm{Ha},
+ \qquad M^0=\frac{\alpha^2}{4}D(p,p)\,\mathrm{Ha}.
+ \label{eq:screen}
+\end{align}
+Here \(R_i'\) denotes the radial derivative. For the \(p^5\)
+doublet the open-shell correction gives
+\(\zeta_h=\zeta_c-6M^0\); there is no diagonal rank-two spin
+tensor for \(S=1/2\). We deliberately retain the common-core DZ
+orbitals of Table~\ref{tab:orbitals} for all the following radial
+matrix elements.
+
+For neutral fluorine \(\langle r^{-3}\rangle_p=7.18595\),
+\((D(p,C),D(p,s))=(5.01154,0.55554)\) and
+\((A(p,C),A(p,s))=(-1.44338,0.04131)\) in atomic units.
+Writing energies as wavenumbers, the nuclear term alone gives
+\(377.93\,\mathrm{cm}^{-1}\) for the \emph{coefficient}, before
+the angular factor \(3/2\). The screened values are
+\begin{equation}
+\label{eq:fs}
+ \frac{\zeta_c}{hc}=263.71\,\mathrm{cm}^{-1},\qquad
+ \frac{M^0}{hc}=1.690\,\mathrm{cm}^{-1},\qquad
+ \frac{\Delta_{\rm DZ}}{hc}=380.35\,\mathrm{cm}^{-1}.
+\end{equation}
+The calculated interval is \(5.89\%\) below the reference
+\(404.141\,\mathrm{cm}^{-1}\)~\cite{nist-f}. Using
+\(\zeta_h/(hc)=269.427\,\mathrm{cm}^{-1}\) would reproduce the
+interval by inversion of Eq.~\eqref{eq:hole}; that is an empirical
+coefficient, not the calculation in Eq.~\eqref{eq:fs}.
+
+\begin{table}[ht]
+\centering
+\caption{Spin--orbit sequence for the open \(2p\) ground terms.
+Entries are in \(\mathrm{cm}^{-1}\); the two \(p^4\) intervals are
+listed in order of increasing level energy.}
+\label{tab:so}
+\small
+\begin{tabular}{@{}llrrlr@{}}
+\toprule
+Stage & Term & \(\zeta_c/(hc)\) & \(M^0/(hc)\) & Interval & DZ\\
+\midrule
+\(\mathrm{F}\,\mathrm{V}\) & \(p^1\,{}^2P^\circ\) & 500.48 & 3.889
+ & \(3/2-1/2\) & 750.72\\
+\(\mathrm{F}\,\mathrm{IV}\) & \(p^2\,{}^3P\) & 435.31 & 3.277
+ & \(2-0\) & 605.78\\
+\(\mathrm{F}\,\mathrm{III}\) & \(p^3\,{}^4S^\circ\) & --- & ---
+ & Single \(J=3/2\) & ---\\
+\(\mathrm{F}\,\mathrm{II}\) & \(p^4\,{}^3P\) & 315.85 & 2.159
+ & \(1-2,\ 0-1\) & \(333.98,\ 151.45\)\\
+\(\mathrm{F}\,\mathrm{I}\) & \(p^5\,{}^2P^\circ\) & 263.71 & 1.690
+ & \(1/2-3/2\) & 380.35\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For clarity, the \(p^2\) span in Table~\ref{tab:so} uses
+\(\tfrac32(\zeta_c-12M^0)+\tfrac{18}{5}M^0\), and the two \(p^4\)
+intervals use \(\zeta_c+\tfrac{42}{5}M^0\) and
+\(\zeta_c/2-3M^0\)~\cite{dst-oxygen}. The latter compare with
+\(341.140\) and \(148.545\,\mathrm{cm}^{-1}\), corresponding to
+\(29.31\) and \(67.32\,\mu\mathrm{m}\). The intervening half-filled
+quartet has \(L=0\)~\cite{dst-nitrogen}. At the other end of the
+sequence the fluoride singlet has neither spin nor orbital
+degeneracy. These two absences of a fine-structure multiplet have
+different magnetic consequences.
+
+\subsection{The infrared line, vacuum ultraviolet quartet and photodetachment edges}
+
+The measured neutral interval gives
+\begin{equation}
+\label{eq:delta}
+ \Delta=50.1071\,\mathrm{meV},\qquad
+ \Delta/h=12.1158\,\mathrm{THz},\qquad
+ hc/\Delta=24.7438\,\mu\mathrm{m}.
+\end{equation}
+The two levels have the same parity. Their electric-dipole (E1)
+matrix element vanishes, whereas the magnetic-dipole (M1) element
+does not. In \(LS\) coupling \(\mathbf L+2\mathbf S=\mathbf J+\mathbf S\);
+only the second term connects different \(J\)'s. The squared
+off-diagonal \(z\) matrix element is \(2/9\) for each of
+\(M_J=\pm1/2\), giving reduced line strength \(4/3\) in
+\(\mu_B^2\). With the observed wavelength and upper \(J_u=1/2\),
+the magnetic-dipole rate~\cite{nist-rates} is
+\begin{equation}
+ A_{\rm M1}=\frac{2.69735\times10^{13}}{(2J_u+1)\lambda_{\text{\AA}}^3}
+                   \frac43\,\mathrm{s}^{-1}
+ \simeq1.19\times10^{-3}\,\mathrm{s}^{-1}.
+\end{equation}
+Here \(\lambda_{\text{\AA}}\) is the numerical wavelength in angstroms.
+The isolated M1 lifetime is about \(842\,\mathrm{s}\), excluding
+collisions, stimulated transitions and other radiative channels.
+
+Promoting a \(2p\) electron to \(3s\) instead changes parity.
+Coupling \(2p^4\,{}^3P\) to the new \(s\) spin produces \({}^4P\)
+and \({}^2P\). The lowest quartet begins at
+\(102405.714\,\mathrm{cm}^{-1}\), below the doublet, but is
+spin-forbidden from the ground term in pure \(LS\) coupling.
+The doublet gives four E1 components. The wavelengths in
+Table~\ref{tab:vuv} use level differences, not a fitted Rydberg series.
+
+\begin{table}[ht]
+\centering
+\caption{Vacuum wavelengths in nm to
+\(2p^4({}^3P)3s\,{}^2P_J\) from the two levels of
+\(2p^5\,{}^2P^\circ\), using the handbook levels~\cite{nist-f}.}
+\label{tab:vuv}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Upper \(J\) & Upper level (\(\mathrm{cm}^{-1}\)) &
+ From \(J=3/2\) & From \(J=1/2\)\\
+\midrule
+\(3/2\) & 104731.048 & 95.4827 & 95.8525\\
+\(1/2\) & 105056.283 & 95.1871 & 95.5547\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+There is a second way to measure precisely the same hole splitting.
+The initial negative ion has only one electronic level in its
+ground configuration. Neglecting hyperfine shifts and photon recoil,
+the final-state thresholds are
+\begin{equation}
+\label{eq:edges}
+\begin{aligned}
+ h\nu_{3/2}&=\mathrm{EA}=3.4011895\,\mathrm{eV}
+                  &&(\lambda=364.532\,\mathrm{nm}),\\
+ h\nu_{1/2}&=\mathrm{EA}+\Delta=3.451297\,\mathrm{eV}
+                  &&(\lambda=359.239\,\mathrm{nm}).
+\end{aligned}
+\end{equation}
+The first energy is the laser value of Blondel, Delsart and
+Goldfarb~\cite{blondel2001}. The difference eliminates the entire
+fluoride ground energy, including its difficult correlation
+contribution. The outgoing electron can have \(l=0\) or \(2\)
+under E1 detachment of a \(p\) electron. The allowed \(s\) wave
+gives a leading square-root onset in excess energy in the Wigner
+threshold approximation~\cite{wigner1948}.
+
+\subsection{Magnetic hyperfine structure of \texorpdfstring{\(^{19}\mathrm{F}\)}{19F}}
+
+The nuclear spin is \(I=1/2\), with magnetic moment
+\(\mu_I=+2.628868\,\mu_N\)~\cite{aourir2018}. A rank-two nuclear
+quadrupole moment is forbidden. Write \({\cal F}\) for the total
+atomic angular momentum to avoid confusion with the chemical
+symbol. To first order, for \(A_J\) in frequency units,
+\begin{equation}
+ \frac{E_{\cal F}-E_J}{h}=\frac{A_J}{2}
+ \bigl[{\cal F}({\cal F}+1)-I(I+1)-J(J+1)\bigr].
+\end{equation}
+The \(J=3/2\) levels \({\cal F}=1,2\) have shifts
+\(-5A_{3/2}/4,+3A_{3/2}/4\); the \(J=1/2\) levels
+\({\cal F}=0,1\) have shifts \(-3A_{1/2}/4,+A_{1/2}/4\).
+Both weighted centroids vanish.
+
+In the nonrelativistic one-hole approximation the \(p\)-electron
+contact term is zero and the closed \(s\) pairs are unpolarized.
+Projecting \(\mathbf L+3\hat{\mathbf r}
+(\hat{\mathbf r}\cdot\mathbf S)-\mathbf S\) on \(\mathbf J\)
+gives factors \(8/15\) and \(8/3\) for \(J=3/2,1/2\), respectively,
+at \(g_s=2\). For instance, in the stretched \(J=3/2\) state
+\(\langle\cos^2\theta\rangle_{1,1}=1/5\), so the \(z\) component
+is \(1+(3/5-1)/2=4/5\). Dividing by \(3/2\) gives \(8/15\).
+With \(g_I=\mu_I/(I\mu_N)\), the common radial prediction is
+\begin{equation}
+ A_{3/2}^{\rm DZ}=
+ \frac{\alpha^2g_I}{2}\frac{m_e}{m_p}
+ \frac{\mathrm{Ha}}{h}\frac8{15}\langle r^{-3}\rangle_p
+ =1922.6\,\mathrm{MHz},\qquad A_{1/2}^{\rm DZ}=5A_{3/2}^{\rm DZ}.
+\end{equation}
+Measured constants \(2009.99\) and \(10244.21\,\mathrm{MHz}\)
+give intervals \(4019.98\) and \(10244.21\,\mathrm{MHz}\) at
+first order~\cite{radford1961,harvey1965,aourir2018}. In particular,
+\(A_{1/2}-5A_{3/2}=194.26\,\mathrm{MHz}\). No rescaling of the
+single radial integral can remove this residual. Spin polarization,
+configuration mixing and relativistic corrections enter the two
+levels differently. In \(\mathrm{F}^-\), \(J=0\) leaves only
+\({\cal F}=1/2\), with no first-order electronic hyperfine interval.
+
+% ============================================================================
+\section{Electromagnetic responses of an open and a closed dipole shell}
+\label{sec:response}
+% ============================================================================
+
+\subsection{The magnetic sequence and the temperature dependence of atomic fluorine}
+
+For an isolated fine-structure level the electronic Curie moment is
+\(\mu_{\rm eff}=g_J\sqrt{J(J+1)}\,\mu_B\). Reading the ground
+levels of Table~\ref{tab:energies} from hydrogen-like fluorine
+to fluoride gives the following squared moments in units of \(\mu_B^2\):
+\begin{equation}
+\label{eq:moments}
+ 3,\quad0,\quad3,\quad0,\quad\tfrac13,\quad0,\quad15,\quad
+ \tfrac{27}{2},\quad\tfrac{20}{3},\quad0 .
+\end{equation}
+Here \(g_s=2\), the magnetic field is weak, and hyperfine structure
+is unresolved. A zero in this list means no permanent electronic
+Curie moment. In particular the \(p^2\,{}^3P_0\) ion can have a
+Van Vleck susceptibility through its nearby \(J=1\) level.
+
+For neutral fluorine the factors \(g_{3/2}=4/3,\ g_{1/2}=2/3\)
+give diagonal squared moments \(20/3\) and \(1/3\). Put
+\(x=\Delta/(k_BT)\), \(y=e^{-x}\), and define
+\(\mu_{\rm eff}^2=3k_BT\,\partial\langle\mu_z\rangle/\partial B_z\)
+per atom at zero field. The two off-diagonal matrix elements of
+Section~\ref{sec:seat} contribute twice in the static susceptibility.
+The resulting two-level expression is
+\begin{equation}
+\label{eq:mag}
+ \frac{\mu_{\rm eff}^2}{\mu_B^2}
+ =\frac{4(20/3)+2y(1/3)+(8/3)(1-y)/x}{4+2y}.
+\end{equation}
+The first two terms are the population average. The last is the
+field-induced mixing contribution. Omitting it gives the wrong
+high-temperature limit: Eq.~\eqref{eq:mag} tends to
+\(L(L+1)+4S(S+1)=5\) when both levels are thermally occupied
+but the \(3s\) manifold is still inaccessible.
+
+With the measured \(\Delta/k_B=581.47\,\mathrm{K}\), the low-temperature
+electronic limit is \(\sqrt{20/3}=2.582\); the moment first rises
+to \(2.602\,\mu_B\) at \(100\,\mathrm{K}\), then falls to
+\(2.553\,\mu_B\) at \(300\,\mathrm{K}\) and \(2.383\,\mu_B\) at
+\(1000\,\mathrm{K}\). The low-temperature limit here means
+\(h A_J\ll k_BT\ll\Delta\), not the strict zero-temperature
+limit of a hyperfine-resolved atom. These are atomic values; a
+thermal sample of molecular fluorine has a singlet ground state.
+
+\subsection{Pauli-projected Stark response and dispersion}
+
+With a static field along \(z\), the second-order energy in atomic
+units is \(-\alpha(J,M_J){\cal E}^2/2\). For \(J\ge1\) write
+\begin{equation}
+ \alpha(J,M_J)=\alpha_0+\alpha_2
+       \frac{3M_J^2-J(J+1)}{J(2J-1)},\qquad
+ \alpha(J,M_J)=2\sum_{k\ne0}
+       \frac{|\langle k|\sum_i z_i|0\rangle|^2}{E_k-E_0}.
+\end{equation}
+Parity excludes a direct electric-dipole coupling of the two
+fine-structure levels. There is no tensor term for \(J=1/2\)
+or \(0\). In the hydrogenic limit the exact ground polarizability
+of \(\mathrm{F}^{8+}\) at infinite nuclear mass is
+\(9/(2Z^4)=6.86\times10^{-4}\,a_0^3\).
+
+One contribution at the opposite end of the sequence can be seen
+without a continuum calculation. The operator \(z\) connects \(2s\)
+only to \(2p_0\) within the \(n=2\) dipole manifold. A
+\(|M_J|=3/2\) hole has \(|m|=1\), so both \(2p_0\) spin orbitals
+are occupied. A \(|J=3/2,M_J=1/2\rangle\) hole has probability
+\(2/3\) of \(m=0\). Write
+\(d_{sp}=\int r^3R_sR_p\,dr/\sqrt3=0.92235/\sqrt3\) in atomic
+units and let \(D>0\) be a common promotion energy. This restricted
+channel gives
+\begin{equation}
+ \delta\alpha_{|M_J|=3/2}=0,\qquad
+ \delta\alpha_{|M_J|=1/2}=\frac{4d_{sp}^2}{3D},\qquad
+ \delta\alpha_2=-\delta\alpha_0=-\frac{2d_{sp}^2}{3D}.
+\end{equation}
+It reverses the positive \(p^4\) contribution of
+oxygen~\cite{dst-oxygen}, completing the projected sequence
+\((+,-,0,+,-,0)\) for \(p^1\) through \(p^6\) in the orbital
+or stretched coupled terms. The \(p^1\) sign refers to its
+\(J=3/2\) component, not its \(J=1/2\) ground level.
+Other excitations, including \(p\to s,d\), are needed to establish
+the total tensor response. Blocking \(2s\to2p\) in fluoride does
+not make its scalar polarizability vanish.
+
+For an order-of-magnitude dispersion comparison, the recommended
+neutral scalar value is \(3.74(8)\,a_0^3\)~\cite{schwerdtfeger2019}.
+Replacing the dynamic response by a single oscillator with energy
+\(I_1\) gives the isotropic London estimate~\cite{london1930}
+\begin{equation}
+ C_6^{\rm L}=\frac34\alpha_0^2 I_1
+       \simeq6.72\,\mathrm{Ha}\,a_0^6,\qquad
+ V_{\rm disp}(R)\simeq-\frac{C_6^{\rm L}}{R^6}.
+\end{equation}
+This uses two reference inputs. It is neither the full anisotropic
+atom--atom interaction nor a calculation of the short covalent bond.
+
+% ============================================================================
+\section{Chemical bonding, molecular solids and composite quantum statistics}
+\label{sec:bonding}
+% ============================================================================
+
+\subsection{Filling the antibonding pair: diamagnetic \texorpdfstring{\(\mathrm{F}_2\)}{F2}}
+
+In the two-center version of Eq.~\eqref{eq:many}, each electron
+couples to both nuclei and the nuclei contribute \(+81ke^2 V_1(R)\).
+At molecular separations Eq.~\eqref{eq:lQ} makes this indistinguishable
+from the Coulomb repulsion. The fourteen valence electrons of
+\(\mathrm{F}_2\) occupy
+\begin{equation}
+ (\sigma_g2s)^2(\sigma_u^*2s)^2
+ (\sigma_g2p_z)^2(\pi_u2p_{x,y})^4(\pi_g^*2p_{x,y})^4 .
+\end{equation}
+The \(2s\) contributions cancel in the bond count. Relative to
+triplet \(\mathrm{O}_2\), two additional electrons pair the
+formerly parallel spins in the two \(\pi_g^*\) orbitals. The
+bond order is \((8-6)/2=1\) and the ground term is
+\(X\,{}^1\Sigma_g^+\). The progression from \(\mathrm{N}_2\)
+through \(\mathrm{O}_2\) to \(\mathrm{F}_2\) thus lowers the formal
+bond order from three through two to one while the spin changes
+from zero through one back to zero~\cite{dst-nitrogen,dst-oxygen}.
+
+This count does not give a dissociation energy. In particular an
+orbital product that remains doubly occupied as \(R\to\infty\)
+contains ionic terms with both active electrons on the same atom.
+For normalized localized orbitals \(A,B\) of overlap \(S_{AB}\),
+the spatial singlet and triplet combinations are
+\begin{equation}
+ \Phi_\pm=\frac{A(1)B(2)\pm B(1)A(2)}
+                   {\sqrt{2(1\pm S_{AB}^2)}}.
+\end{equation}
+The plus sign, paired with the antisymmetric dual-spinor singlet,
+gives neutral fragments at large \(R\). Near equilibrium the ionic
+configurations can mix back in, while overlap with three occupied
+lone pairs on each atom increases the cost of antisymmetrization.
+The measured ground-state dissociation threshold is
+\(D_0/(hc)=12939.95(40)\,\mathrm{cm}^{-1}\), or
+\(D_0=1.60435\,\mathrm{eV}\)~\cite{wang2024}. This is measured
+from the vibrational ground state, not the potential minimum.
+
+\subsection{Ionic limits and the polar bond of hydrogen fluoride}
+
+The charge-transfer cost of separating a neutral fluorine pair
+as \(\mathrm{F}^{+}+\mathrm{F}^{-}\) is precisely the atomic
+difference in Eq.~\eqref{eq:gap}. For \(\mathrm{H}^{+}+\mathrm{F}^{-}\)
+the donor ionization energy changes. The two asymptotic costs
+relative to the respective neutral atoms are
+\begin{align}
+ \Delta_\infty(\mathrm{F}_2)&=I_1(\mathrm{F})-\mathrm{EA}(\mathrm{F})
+                      =14.02163\,\mathrm{eV},\\
+ \Delta_\infty(\mathrm{HF})&=I_1(\mathrm{H})-\mathrm{EA}(\mathrm{F})
+                      =10.19724\,\mathrm{eV},
+\end{align}
+using \(I_1(\mathrm{H})=13.59843\,\mathrm{eV}\)~\cite{nist-asd}.
+In a point-ion asymptote the ionic diagonal falls as
+\(\Delta_\infty-ke^2/R\). Its nominal zero is at \(1.027\,\text{\AA}\)
+for \(\mathrm{F}_2\) and \(1.412\,\text{\AA}\) for \(\mathrm{HF}\).
+The former lies inside the measured equilibrium distance, the latter
+outside it. These zeros are not computed crossing geometries:
+short-range repulsion, polarization and orbital overlap are omitted.
+The ordering illustrates why the lower charge-transfer cost of
+hydrogen matters.
+
+For a neutral and an ionic configuration of the same symmetry,
+diagonal energies \(E_n,E_i\) and coupling \(T\) give
+\begin{equation}
+ E_-=\frac{E_n+E_i}{2}
+ -\sqrt{\left(\frac{E_i-E_n}{2}\right)^2+|T|^2}.
+\end{equation}
+In \(\mathrm{F}_2\) the two ionic orientations are equivalent and
+inversion forbids a permanent electric dipole. In HF the
+\(\mathrm{H}^{+}\mathrm{F}^{-}\) orientation is favored, and only
+one \(2p\) axis is required for the bond. The other three valence
+pairs remain predominantly on fluorine. Unlike the two bonds of
+\(\mathrm{H}_2\mathrm{O}\), a single H--F bond leaves no bond angle
+to be fixed by the lone-pair geometry.
+
+\begin{table}[ht]
+\centering
+\caption{Ground-state diatomic comparison. \(R_e\) and the harmonic
+wavenumber \(\omega_e\) are spectroscopic inputs~\cite{huber1979};
+\(B_e\) and the stretching constant \(K_e\) are calculated from them.
+The \(D_0\) values are independent dissociation data~\cite{wang2024,hf1973}.}
+\label{tab:molecular}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Molecule & \(R_e\) (\AA) & \(\omega_e\) (\(\mathrm{cm}^{-1}\))
+ & \(B_e\) (\(\mathrm{cm}^{-1}\)) & \(K_e\) (\(\mathrm{N/m}\)) & \(D_0\) (eV)\\
+\midrule
+\(^{19}\mathrm{F}_2\) & 1.41193 & 916.64 & 0.89019 & 470 & 1.60435\\
+\({}^{1}\mathrm{H}^{19}\mathrm{F}\) & 0.91680 & 4138.32 & 20.956 & 966 & 5.87\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For molecular reduced mass \(\mu_{\rm mol}\) we used
+\(B_e=h/(8\pi^2c\mu_{\rm mol}R_e^2)\) and
+\(K_e=\mu_{\rm mol}(2\pi c\omega_e)^2\), with consistent length
+units. The HF stretching wavenumber is \(4.51\) times larger,
+but the force constant is only \(2.05\) times larger: much of the
+frequency difference comes from the light hydrogen mass.
+
+\subsection{Seven-electron metallic trial versus molecular fluorine}
+\label{sec:solid}
+
+We can test the same empty-core electron-gas model used from
+lithium to oxygen~\cite{dst-lithium,dst-beryllium,dst-boron,
+dst-carbon,dst-nitrogen,dst-oxygen,ashcroft1966,wigner1938}.
+Here \(z=7\) counts all \(n=2\) electrons, not the chemical
+valence of fluorine. Use the series prescription
+\(r_c=2r_{\rm rms}(\mathrm{F}^{7+})=0.402799\,a_0\) from the last
+row of Table~\ref{tab:core}. With radii in Bohr units, set
+\(x=1/r_s\). The energy per delocalized electron in hartrees is
+\begin{align}
+ \varepsilon(x)&=A x^2-Bx+Cx^3-\frac{0.44x}{1+7.8x},\\
+ A&=\frac3{10}\left(\frac{9\pi}{4}\right)^{2/3}=1.104951,\qquad
+ B=\frac3{4\pi}\left(\frac{9\pi}{4}\right)^{1/3}
+                      +\frac{1.79175}{2}7^{2/3}=3.736446,\nonumber\\
+ C&=\frac32 r_c^2=0.243370.\nonumber
+\end{align}
+In this variable
+\(\varepsilon''=2A+6Cx+2(0.44)(7.8)/(1+7.8x)^3>0\).
+The unique minimum is at \(x=1.20938\), \(r_s=0.82687\,a_0\),
+with \(\varepsilon_*=-2.52320\,\mathrm{Ha}\).
+To compare to free atoms one must first pay all seven ionizations:
+\begin{equation}
+ W_7=\sum_{j=1}^7 I_j=658.876\,\mathrm{eV},\qquad
+ E_{\rm coh}^{\rm trial}=-7\varepsilon_*\mathrm{Ha}-W_7
+       =480.619\,\mathrm{eV}-658.876\,\mathrm{eV}
+       =-178.257\,\mathrm{eV}.
+\end{equation}
+We count positive cohesion as binding. There is an independent
+all-density check. The polynomial alone has its minimum at
+\(x_0=(\sqrt{A^2+3BC}-A)/(3C)=1.20837\), and the last term is
+greater than \(-0.44/7.8\). Therefore
+\begin{equation}
+ \varepsilon(x)> Ax_0^2-Bx_0+Cx_0^3-0.44/7.8
+ \simeq-2.52861\qquad (x>0).
+\end{equation}
+The maximum possible gain in this model falls short by more than
+\(177\,\mathrm{eV}\) per atom. This rejects the particular
+seven-electron trial at zero external pressure. It does not rule
+out pressure-induced transitions or compare the enthalpies of
+arbitrary crystal structures.
+
+Neutron diffraction instead resolves two molecular
+phases~\cite{ivlev2019}. Below about \(45.6\,\mathrm{K}\),
+monoclinic \(\alpha\)-\(\mathrm{F}_2\) has space group \(C2/c\),
+with four molecules in \(127.26\,\text{\AA}^3\) at \(10\,\mathrm{K}\).
+The cubic \(\beta\) phase (\(Pm\bar3n\)) has eight molecules in
+\(278.62\,\text{\AA}^3\) at \(48\,\mathrm{K}\) and melts near
+\(53.53\,\mathrm{K}\). From the number \(Z_{\rm cell}\) of molecules,
+\begin{equation}
+ \rho=\frac{2 Z_{\rm cell}m_{\rm at}}{V_{\rm cell}},\qquad
+ \rho_\alpha=1.983\,\mathrm{g\,cm}^{-3},\qquad
+ \rho_\beta=1.812\,\mathrm{g\,cm}^{-3}.
+\end{equation}
+The measured intramolecular distance \(1.404(12)\,\text{\AA}\)
+in the low-temperature phase agrees with the gas-phase value.
+The thermal scale at the solid transition,
+\(k_BT\simeq3.93\,\mathrm{meV}\), is small compared with
+\(D_0=1604\,\mathrm{meV}\). The transition rearranges molecules
+whose \(\pi_g^*\) spins have already paired, unlike the triplet
+molecular units in solid oxygen.
+
+\subsection{Composite statistics and alternating rotational weights}
+
+The \(^{19}\mathrm{F}\) nucleus is a fermion. Adding nine electrons
+reverses the exchange parity, making the neutral atom a composite
+boson with integer \({\cal F}\); adding ten gives a fermionic
+\(^{19}\mathrm{F}^-\) ion. The exchange relevant to rotations
+of \(^{19}\mathrm{F}_2\), however, exchanges the two identical
+\emph{nuclei} in a fixed molecular electronic state.
+
+In \(X\,{}^1\Sigma_g^+\) the electronic and vibrational factors
+are symmetric under nuclear interchange. A rotational level of
+quantum number \(N_{\rm rot}\) contributes \((-1)^{N_{\rm rot}}\).
+The two spin-\(1/2\) nuclei supply one antisymmetric singlet and
+three symmetric triplet functions. Overall nuclear antisymmetry gives
+\begin{equation}
+\label{eq:weights}
+ g_{\rm ns}(N_{\rm rot})=
+ \begin{cases}
+ 1,&N_{\rm rot}\ \text{even},\\
+ 3,&N_{\rm rot}\ \text{odd}.
+ \end{cases}
+\end{equation}
+Both parities occur, unlike the missing even rotational levels of
+\(^{16}\mathrm{O}_2\). The \(1:3\) weights multiply the rotational
+degeneracy and the thermal factor; they are not a universal ratio
+of adjacent line intensities. Homonuclear \(\mathrm{F}_2\) has
+no permanent electric-dipole rotational spectrum. Raman transitions
+can sample the two ladders, whereas heteronuclear HF has allowed
+electric-dipole rotational transitions without this interchange rule.
+
+% ============================================================================
+\section{Scale hierarchy}
+\label{sec:scales}
+% ============================================================================
+
+Table~\ref{tab:scales} distinguishes the microscopic length from
+the radii of the quantum orbitals. Even within the atomic sector
+the radius parameter of a hydrogenic exponential, a many-electron
+rms radius and a spectroscopic internuclear distance are different
+observables. The large extent of the anion is a relaxation effect,
+not a second classical time-reversal layer.
+
+\begin{table}[ht]
+\centering
+\caption{Length hierarchy for \(^{19}\mathrm{F}\). The \(2p\) entries
+use the common-core DZ orbitals, not empirical atomic radii.}
+\label{tab:scales}
+\small
+\begin{tabular}{@{}L{0.42\textwidth}rL{0.31\textwidth}@{}}
+\toprule
+Quantity & Length (m) & Origin\\
+\midrule
+Outermost time zero & \(7.54\times10^{-37}\) & Eq.~\eqref{eq:constitutive}\\
+Charge length \(\ell_Q\) & \(1.38\times10^{-36}\) & DST prescription\\
+Classical electron radius & \(2.82\times10^{-15}\) & Large-length test\\
+Reduced Compton wavelength & \(3.86\times10^{-13}\) & Large-length test\\
+\(\mathrm{F}^{8+}\) exponential radius & \(5.88\times10^{-12}\) & Reduced mass\\
+\(\mathrm{F}^{7+}\) core rms radius & \(1.066\times10^{-11}\) & Six-term singlet\\
+\(\mathrm{F}^{+}\) \(2p\) rms radius & \(5.79\times10^{-11}\) & \(2p^4\,{}^3P\)\\
+\(\mathrm{F}\) \(2p\) rms radius & \(6.56\times10^{-11}\) & \(2p^5\,{}^2P^\circ\)\\
+\(\mathrm{F}^{-}\) \(2p\) rms radius & \(7.66\times10^{-11}\) & \(2p^6\,{}^1S\)\\
+HF equilibrium separation & \(9.168\times10^{-11}\) & Molecular spectroscopy\\
+\(\mathrm{F}_2\) equilibrium separation & \(1.412\times10^{-10}\) & Molecular spectroscopy\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corresponding energies separate in a different order.
+Removing a \(1s\) electron from \(\mathrm{F}^{7+}\) costs about
+\(954\,\mathrm{eV}\), ionizing neutral fluorine costs
+\(17.42\,\mathrm{eV}\), and detaching fluoride costs
+\(3.40\,\mathrm{eV}\). The one-hole interval is
+\(50.11\,\mathrm{meV}\), whereas the magnetic ground hyperfine
+interval is only \(16.63\,\mu\mathrm{eV}\). The same hole is
+therefore visible in three experiments with distinct energy scales:
+photodetachment, infrared spectroscopy and microwave resonance.
+
+\clearpage
+% ============================================================================
+\section{Conclusions and the ledger}
+\label{sec:conclusions}
+% ============================================================================
+
+The ninth electron provides a stringent distinction between the
+two roles of the signed-time shell. The bounded pair law changes
+the ordering of two constrained nine-charge geometries and admits
+the independent ground-energy comparison in Eq.~\eqref{eq:lower}.
+At the adopted \(\ell_Q\), however, its differential spectroscopic
+effect is far below current atomic resolution. Neither the
+classical geometry nor an adjustable microscopic length is needed
+to assign the one-hole term.
+
+At atomic distances the most useful exact cancellation is
+Eq.~\eqref{eq:gap}: with frozen orbitals the difference between
+ionization and attachment removes every one-body term. Its failure
+by over \(7\,\mathrm{eV}\) measures the importance of relaxing the
+shell. The same cancellation works differently in the two
+photodetachment edges: their separation removes the entire initial
+anion energy without freezing any orbital. This makes the edge
+difference a cleaner test of the hole Hamiltonian than the absolute
+affinity.
+
+\begin{table}[ht]
+\centering
+\caption{Fluorine ledger. Reference values are not used to vary the
+atomic orbitals. The final two rows state consequences conditional
+on the indicated molecular state or metallic trial.}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}L{0.30\textwidth}L{0.32\textwidth}L{0.32\textwidth}@{}}
+\toprule
+Quantity & Calculation & Reference or scope\\
+\midrule
+\(\mathrm{F}\,\mathrm{IX}\) binding & \(1103.220\,\mathrm{eV}\), reduced-mass Dirac & \(1103.118\,\mathrm{eV}\)\\
+\(\mathrm{F}\,\mathrm{VIII}\) removal & \(953.202\,\mathrm{eV}\), singlet with recoil & \(953.898\,\mathrm{eV}\)\\
+Neutral ionization & \(15.351\,\mathrm{eV}\), projected orbitals & \(17.423\,\mathrm{eV}\)\\
+Fluoride attachment energy & \(0.712\,\mathrm{eV}\), projected orbitals & \(3.40119\,\mathrm{eV}\)\\
+Neutral hole interval & \(380.35\,\mathrm{cm}^{-1}\), screened DZ & \(404.141\,\mathrm{cm}^{-1}\)\\
+\(^{19}\mathrm{F}\) ground \(A_{3/2}\) & \(1922.6\,\mathrm{MHz}\), one hole & \(2009.99\,\mathrm{MHz}\)\\
+Rotational spin weights & Even : odd \(=1:3\) & \(^{19}\mathrm{F}_2\), \(X\,{}^1\Sigma_g^+\)\\
+Seven-electron metal & \(E_{\rm coh}<-177\,\mathrm{eV/atom}\) & Empty-core model, all \(r_s>0\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest relative deficiency in Table~\ref{tab:ledger} is the
+absolute electron affinity. A systematic improvement would correlate
+the \(2s\) and \(2p\) pairs of \(\mathrm{F}^{+},\mathrm{F}\) and
+\(\mathrm{F}^{-}\) in balanced spaces with diffuse orbitals and
+compare the two thresholds separately. In contrast, the inverted
+order of the neutral doublet, disappearance of the electronic
+moment at closure, and rotational spin weights follow already
+from the angular and exchange structure.
+
+\clearpage
+\begin{thebibliography}{36}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-hydrogen}
+The Hydrogen Atom and Molecule in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-001hydrogen.pdf}.
+
+\bibitem{dst-helium}
+The Helium Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-002helium.pdf}.
+
+\bibitem{dst-lithium}
+The Lithium Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-003lithium.pdf}.
+
+\bibitem{dst-beryllium}
+The Beryllium Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-004beryllium.pdf}.
+
+\bibitem{dst-boron}
+The Boron Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-005boron.pdf}.
+
+\bibitem{dst-carbon}
+The Carbon Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-006carbon.pdf}.
+
+\bibitem{dst-nitrogen}
+The Nitrogen Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-007nitrogen.pdf}.
+
+\bibitem{dst-oxygen}
+The Oxygen Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-008oxygen.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{ame2020}
+M.~Wang, W.~J.~Huang, F.~G.~Kondev, G.~Audi, and S.~Naimi,
+``The AME 2020 atomic mass evaluation (II). Tables, graphs and references,''
+\textit{Chin.\ Phys.\ C} \textbf{45}, 030003 (2021).
+\url{https://doi.org/10.1088/1674-1137/abddaf}.
+
+\bibitem{bohm1952}
+D.~Bohm, ``A Suggested Interpretation of the Quantum Theory in Terms of
+`Hidden' Variables. I,'' \textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\bibitem{johnson1985}
+W.~R.~Johnson and G.~Soff,
+``The Lamb shift in hydrogen-like atoms, \(1\le Z\le110\),''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{33}, 405--446 (1985).
+\url{https://doi.org/10.1016/0092-640X(85)90010-5}.
+
+\bibitem{pekeris1958}
+C.~L.~Pekeris, ``Ground state of two-electron atoms,''
+\textit{Phys.\ Rev.} \textbf{112}, 1649--1658 (1958).
+\url{https://doi.org/10.1103/PhysRev.112.1649}.
+
+\bibitem{nist-asd}
+A.~Kramida, Yu.~Ralchenko, J.~Reader, and NIST ASD Team,
+\textit{NIST Atomic Spectra Database}, version 5.12 (2024),
+ionization energies for H and F I--IX.
+\url{https://doi.org/10.18434/T4W30F}.
+
+\bibitem{nist-f}
+J.~E.~Sansonetti and W.~C.~Martin,
+``Handbook of Basic Atomic Spectroscopic Data,''
+\textit{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{34}, 1559--2259 (2005),
+energy levels of F I and F II.
+\url{https://physics.nist.gov/PhysRefData/Handbook/Tables/fluorinetable5.htm};
+\url{https://physics.nist.gov/PhysRefData/Handbook/Tables/fluorinetable6.htm}.
+
+\bibitem{atomic-hf}
+E.~Clementi and C.~Roetti, \textit{Roothaan--Hartree--Fock Atomic
+Wavefunctions: Basis Functions and Their Coefficients for Ground and
+Certain Excited States of Neutral and Ionized Atoms, \(Z\le54\)},
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{14}, 177--478 (1974).
+\url{https://doi.org/10.1016/S0092-640X(74)80016-1}.
+
+\bibitem{chakravorty1993}
+S.~J.~Chakravorty, S.~R.~Gwaltney, E.~R.~Davidson, F.~A.~Parpia, and C.~Froese Fischer,
+``Ground-state correlation energies for atomic ions with \(3\) to \(18\) electrons,''
+\textit{Phys.\ Rev.\ A} \textbf{47}, 3649--3670 (1993).
+\url{https://doi.org/10.1103/PhysRevA.47.3649}.
+
+\bibitem{blondel2001}
+C.~Blondel, C.~Delsart, and F.~Goldfarb,
+``Electron spectrometry at the \(\mu\mathrm{eV}\) level and the electron affinities of Si and F,''
+\textit{J.\ Phys.\ B} \textbf{34}, L281--L288 (2001).
+\url{https://doi.org/10.1088/0953-4075/34/9/101}.
+
+\bibitem{blume1962}
+M.~Blume and R.~E.~Watson, ``Theory of Spin-Orbit Coupling in Atoms.
+I. Derivation of the Spin-Orbit Coupling Constant,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{270}, 127--143 (1962).
+\url{https://doi.org/10.1098/rspa.1962.0207}.
+
+\bibitem{blume1963}
+M.~Blume and R.~E.~Watson, ``Theory of Spin-Orbit Coupling in Atoms.
+II. Comparison of Theory with Experiment,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{271}, 565--578 (1963).
+\url{https://doi.org/10.1098/rspa.1963.0036}.
+
+\bibitem{nist-rates}
+NIST, \textit{Atomic Spectroscopy: Spectral Lines, Selection Rules,
+Intensities, Transition Probabilities, Values, and Line Strengths}.
+\url{https://physics.nist.gov/Pubs/AtSpec/node17.html}.
+
+\bibitem{wigner1948}
+E.~P.~Wigner, ``On the Behavior of Cross Sections Near Thresholds,''
+\textit{Phys.\ Rev.} \textbf{73}, 1002--1009 (1948).
+\url{https://doi.org/10.1103/PhysRev.73.1002}.
+
+\bibitem{radford1961}
+H.~E.~Radford, V.~W.~Hughes, and V.~Beltr\'an-L\'opez,
+``Microwave Zeeman Spectrum of Atomic Fluorine,''
+\textit{Phys.\ Rev.} \textbf{123}, 153 (1961).
+\url{https://doi.org/10.1103/PhysRev.123.153}.
+
+\bibitem{harvey1965}
+J.~S.~M.~Harvey, ``Hyperfine structure in ground multiplets of
+\(^{17}\mathrm{O}\) and \(^{19}\mathrm{F}\),''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{285}, 581--596 (1965).
+\url{https://doi.org/10.1098/rspa.1965.0126}.
+
+\bibitem{aourir2018}
+N.~Aourir, M.~Nemouchi, M.~Godefroid, and P.~J\"onsson,
+``Theoretical hyperfine structures of \(^{19}\mathrm{F}\) I and \(^{17}\mathrm{O}\) I,''
+\textit{Phys.\ Rev.\ A} \textbf{97}, 032506 (2018), Table II.
+\url{https://doi.org/10.1103/PhysRevA.97.032506}.
+
+\bibitem{schwerdtfeger2019}
+P.~Schwerdtfeger and J.~K.~Nagle,
+``2018 Table of static dipole polarizabilities of the neutral elements in the periodic table,''
+\textit{Mol.\ Phys.} \textbf{117}, 1200--1225 (2019).
+\url{https://doi.org/10.1080/00268976.2018.1535143}.
+
+\bibitem{london1930}
+F.~London, ``Zur Theorie und Systematik der Molekularkr\"afte,''
+\textit{Z.\ Phys.} \textbf{63}, 245--279 (1930).
+\url{https://doi.org/10.1007/BF01421741}.
+
+\bibitem{huber1979}
+K.~P.~Huber and G.~Herzberg,
+\textit{Molecular Spectra and Molecular Structure IV: Constants of Diatomic Molecules}
+(Van Nostrand Reinhold, New York, 1979), as compiled in the NIST Chemistry WebBook:
+\url{https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782414&Mask=1000};
+\url{https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664393&Mask=1000}.
+
+\bibitem{wang2024}
+P.~Wang, S.~Gong, and Y.~Mo,
+``Bond Dissociation Energy of \(\mathrm{F}_2\) with Spectroscopic Accuracy Measured
+Using Predissociation and Threshold Fragment Yield Spectroscopy,''
+\textit{J.\ Phys.\ Chem.\ Lett.} \textbf{15}, 12594--12600 (2024).
+\url{https://doi.org/10.1021/acs.jpclett.4c03256}.
+
+\bibitem{hf1973}
+G.~Di Lonardo and A.~E.~Douglas,
+``The Electronic Spectrum of HF. I. The \(B\,{}^1\Sigma^+-X\,{}^1\Sigma^+\) Band System,''
+\textit{Can.\ J.\ Phys.} \textbf{51}, 434--445 (1973).
+\url{https://doi.org/10.1139/p73-057}.
+
+\bibitem{ashcroft1966}
+N.~W.~Ashcroft, ``Electron-ion pseudopotentials in metals,''
+\textit{Phys.\ Lett.} \textbf{23}, 48--50 (1966).
+\url{https://doi.org/10.1016/0031-9163(66)90251-4}.
+
+\bibitem{wigner1938}
+E.~Wigner, ``Effects of the Electron Interaction on the Energy Levels of Electrons in Metals,''
+\textit{Trans.\ Faraday Soc.} \textbf{34}, 678--685 (1938).
+\url{https://doi.org/10.1039/TF9383400678}.
+
+\bibitem{ivlev2019}
+S.~I.~Ivlev, A.~J.~Karttunen, M.~Hoelzel, M.~Conrad, and F.~Kraus,
+``The Crystal Structures of \(\alpha\)- and \(\beta\)-\(\mathrm{F}_2\) Revisited,''
+\textit{Chem.\ Eur.\ J.} \textbf{25}, 3310--3317 (2019).
+\url{https://doi.org/10.1002/chem.201805298}.
+
+\end{thebibliography}
+
+\end{document}
