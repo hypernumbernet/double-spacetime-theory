@@ -232,7 +232,7 @@ I(a,b,c)
   I_1(^{4}\mathrm{He})-I_1(^{3}\mathrm{He})=1.304\,\mathrm{meV}
   \end{equation}
   が得られる。\(I_1(^{4}\mathrm{He})\) は NIST 値 \(24.587387\,\mathrm{eV}\) の \(0.045\%\) 以内にあり、\(^{4}\mathrm{He}\text{--}^{3}\mathrm{He}\) イオン化同位体シフト（\(1.304\,\mathrm{meV}\)。うち通常質量シフト \(1.103\,\mathrm{meV}\)、固有質量分極 \(0.201\,\mathrm{meV}\)）は精密ヘリウム分光（\(1.305\,\mathrm{meV}\)）と一致する。
-  \item \textbf{高次ヒレラース--ペケリス極限~\cite{pekeris1958}。} 同じ対称ヒレラース基底を拡張すると、無限核質量で \(-2.903724\,\mathrm{Ha}\) へ単調に収束し、\(E_{\mathrm{tot}}(^{4}\mathrm{He})=-79.0029\,\mathrm{eV}\)、\(I_1(^{4}\mathrm{He})=24.5876\,\mathrm{eV}\) を与える。実験との全エネルギー残差 \(2.2\,\mathrm{meV}\) は純粋な二電子ブライト項ではない。そのイオン化エネルギー側の対応は、この \(I_1\) と NIST \(24.587387\,\mathrm{eV}\) の差 \(-0.2\,\mathrm{meV}\) であり、表~\ref{tab:breit-split} で分割する。
+  \item \textbf{高次ヒレラース--ペケリス極限~\cite{pekeris1958}。} 同じ対称ヒレラース基底を拡張すると、無限核質量で \(-2.903724\,\mathrm{Ha}\) へ単調に収束する。換算質量因子と質量分極シフトを含めると、\(E_{\mathrm{tot}}(^{4}\mathrm{He})=-79.0029\,\mathrm{eV}\)、\(I_1(^{4}\mathrm{He})=24.5876\,\mathrm{eV}\) を与える。NIST の全束縛 \(79.005147\,\mathrm{eV}\) は \(|E_{\mathrm{tot}}|\) より \(2.2\,\mathrm{meV}\) 高く、NIST \(24.587387\,\mathrm{eV}\) はこの \(I_1\) より \(0.2\,\mathrm{meV}\) 低い。表~\ref{tab:breit-split} が分割するのは、六項代表値上の無限核質量ブライト・イオン化補正である。\(Z=2\) では \(\Delta I_{\mathrm{DST}}=\Delta I_{\alpha^{2}}=-0.1\,\mathrm{meV}\) である。
 \end{enumerate}
 
 符号付きクーロン場の等時刻還元~\cite{dst-qg} は、純電場ファラデー・バイベクトルをブーストした磁場を外積係数 \(1\) で定め、電気的 Foldy--Wouthuysen 演算子
@@ -250,7 +250,7 @@ H_{\mathrm{det}}
 
 \begin{table}[ht]
 \centering
-\caption{ヘリウム様基底一重項のイオン化補正（meV）。六項代表値、\(\alpha^{-1}=137.035999084\)、無限核質量。各列は \(0.1\,\mathrm{meV}\) へ丸め、\(\Delta I_{\mathrm{DST}}\) と窓は丸める前の和から丸める。\(\Delta I_{\mathrm{one}}\) は、相関した質量速度項と核ダーウィン項から一電子の補正 \(-Z^{4}\alpha^{2}/8\,\mathrm{Ha}\) を引いた差分である。\(\Delta I_{D}\) は電気的接触 \(-\pi\delta^{3}(r_{12})\) である。\(\Delta I_{\mathrm{oo}}\) はイオン化補正 \(-\alpha^{2}\langle H_{\mathrm{oo}}\rangle\,\mathrm{Ha}\) である。\(\Delta I_{\mathrm{ss}}=-2\Delta I_{D}\) は一重項接触である。\(\Delta I_{\mathrm{DST}}=\Delta I_{\mathrm{one}}+\Delta I_{D}+\Delta I_{\mathrm{oo}}+\Delta I_{\mathrm{ss}}\)。\(\Delta I_{\alpha^{2}}\) は Yerokhin と Pachucki のブライト--パウリ係数の全体~\cite{yerokhin2010} であり、外部基準であってここでは導出しない。窓は \(\Delta I_{\alpha^{2}}-\Delta I_{\mathrm{DST}}\) である。NIST\(-\,I_{\mathrm{nr}}\) と、その残差から外部係数を引いた輻射の残余は変えない（\(Z=8\) では \(384.7\) と \(-55.0\)。ヘリウムについて上の \(2.2\,\mathrm{meV}\) は全エネルギーの残差）。}
+\caption{ヘリウム様基底一重項のイオン化補正（meV）。六項代表値、\(\alpha^{-1}=137.035999084\)、無限核質量。各列は \(0.1\,\mathrm{meV}\) へ丸め、\(\Delta I_{\mathrm{DST}}\) と窓は丸める前の和から丸める。\(\Delta I_{\mathrm{one}}\) は、一電子の補正 \(-Z^{4}\alpha^{2}/8\,\mathrm{Ha}\) から、相関した質量速度項と核ダーウィン項の期待値を引いた差分である。\(\Delta I_{D}\) は電気的接触 \(-\pi\delta^{3}(r_{12})\) のイオン化補正である。\(\Delta I_{\mathrm{oo}}\) はイオン化補正 \(-\alpha^{2}\langle H_{\mathrm{oo}}\rangle\,\mathrm{Ha}\) である。\(\Delta I_{\mathrm{ss}}=-2\Delta I_{D}\) は一重項接触である。\(\Delta I_{\mathrm{DST}}=\Delta I_{\mathrm{one}}+\Delta I_{D}+\Delta I_{\mathrm{oo}}+\Delta I_{\mathrm{ss}}\)。\(\Delta I_{\alpha^{2}}\) は Yerokhin と Pachucki のブライト--パウリ係数の全体~\cite{yerokhin2010} であり、外部基準であってここでは導出しない。窓は \(\Delta I_{\alpha^{2}}-\Delta I_{\mathrm{DST}}\) である。\(^{4}\mathrm{He}\) について上に記した有限質量の残差は、全エネルギーの \(2.2\,\mathrm{meV}\) と \(\mathrm{NIST}-I_1=-0.2\,\mathrm{meV}\) であり、この表の \(Z=2\) 行は \(\Delta I_{\mathrm{DST}}=\Delta I_{\alpha^{2}}=-0.1\,\mathrm{meV}\) である。\(Z=8\) では \(\mathrm{NIST}-I_{\mathrm{nr}}=384.7\,\mathrm{meV}\)、輻射の残余 \(\mathrm{NIST}-I_{\mathrm{nr}}-\Delta I_{\alpha^{2}}=-55.0\,\mathrm{meV}\) である。}
 \label{tab:breit-split}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -287,7 +287,7 @@ H_{\mathrm{det}}
 \(1^{1}S_{0}\) 一項遮蔽、\(\zeta_*=27/16\) & \(77.4781\) & \(23.0627\) & \(2.1070\) & \(0.0000\) \\
 \(1^{1}S_{0}\) 三項ヒレラース \((1,u,t^{2})\) & \(78.9677\) & \(24.5524\) & \(2.3605\) & \(-0.0728\) \\
 \(1^{1}S_{0}\) 六項ヒレラース（反跳を含む） & \(78.9918\) & \(24.5765\) & \(2.3809\) & \(-0.0629\) \\
-\(1^{1}S_{0}\) ヒレラース--ペケリス極限~\cite{pekeris1958} & \(79.0029\) & \(24.5876\) & \(2.3870\) & \(-0.0647\) \\
+\(1^{1}S_{0}\) ヒレラース--ペケリス極限（反跳を含む）~\cite{pekeris1958} & \(79.0029\) & \(24.5876\) & \(2.3870\) & \(-0.0647\) \\
 \(\mathrm{He}\,\mathrm{II}\) \(1s_{1/2}\) 非相対論／ディラック（\(\ell_Q\)） & --- & \(54.4153\) / \(54.4182\) & --- & --- \\
 \midrule
 NIST 観測値~\cite{nist-he} & \(79.005147\) & \(24.587387\)（\(\mathrm{He}^{+}\)：\(54.417760\)） & \(2.387\) & \(-0.065\) \\
