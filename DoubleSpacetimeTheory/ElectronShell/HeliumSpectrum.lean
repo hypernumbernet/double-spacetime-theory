@@ -415,6 +415,101 @@ def hyllMPEntry (bi bj : ℕ × ℕ × ℕ) : ℚ :=
     hyllPolyScale (-1) (hyllPolyMul wTU p3) ++
     hyllPolyScale (-1) (hyllPolyMul wVol p4))
 
+/-! ### Orbit--orbit on an `S`-state Hylleraas polynomial
+
+`H_oo = -1/2 [p₁·p₂/r + (n̂·p₁)(n̂·p₂)/r]`. For a real wavefunction the expectation is
+the gradient form. In scaled Hylleraas coordinates the integrand of
+`(∇₁ψ·∇₂ψ + (n·∇₁ψ)(n·∇₂ψ)) / u` against `dV/π²` is a quadratic form in
+`(∂_s, ∂_t, ∂_u)` with weights
+
+* `(∂_s² - ∂_t²)`: `s² + t² - 3u² + s² t² / u²`
+* `∂_u²`: `-2(s² - t²)`
+* `(∂_s ∂_u + ∂_u ∂_s)`: `-2s(u² - t²)/u`
+* `(∂_t ∂_u + ∂_u ∂_t)`: `-2t(s² - u²)/u`
+
+Negative powers of `u` stay integrable on `|t| ≤ u`. After the virial scale,
+`⟨H_oo⟩ = k³ (-Q / 2) / S`. -/
+
+abbrev HyllPolyZ := List (ℚ × ℕ × ℕ × ℤ)
+
+def hyllLift (p : HyllPoly) : HyllPolyZ :=
+  p.map fun (v, a, b, c) => (v, a, b, (c : ℤ))
+
+def hyllPolyMulZ (p q : HyllPolyZ) : HyllPolyZ :=
+  p.flatMap fun (v1, a1, b1, c1) =>
+    q.map fun (v2, a2, b2, c2) => (v1 * v2, a1 + a2, b1 + b2, c1 + c2)
+
+def hyllPolyScaleZ (k : ℚ) (p : HyllPolyZ) : HyllPolyZ :=
+  p.map fun (v, a, b, c) => (k * v, a, b, c)
+
+/-- Monomial integral extended to a negative power of `u`, zero when the power is odd in `t`
+or the origin is not integrable. -/
+def hyllIntZ (a b : ℕ) (c : ℤ) : ℚ :=
+  if b % 2 = 1 then 0
+  else
+    let denom : ℤ := (b : ℤ) + c + 2
+    let power : ℤ := (a : ℤ) + ↑b + c + 2
+    let exp2 : ℤ := (a : ℤ) + ↑b + c + 3
+    if denom ≤ 0 ∨ power < 0 ∨ exp2 < 0 then 0
+    else
+      (2 / ((b + 1 : ℕ) : ℚ)) * (1 / (denom.toNat : ℚ)) *
+        (((power.toNat.factorial : ℕ) : ℚ) / (2 : ℚ) ^ exp2.toNat)
+
+def hyllPolyIntZ (p : HyllPolyZ) : ℚ :=
+  p.foldl (fun acc (v, a, b, c) => acc + v * hyllIntZ a b c) 0
+
+def wOOA : HyllPolyZ := [(1, 2, 0, 0), (1, 0, 2, 0), (-3, 0, 0, 2), (1, 2, 2, -2)]
+def wOOU : HyllPolyZ := [(-2, 2, 0, 0), (2, 0, 2, 0)]
+def wOOS : HyllPolyZ := [(-2, 1, 0, 1), (2, 1, 2, -1)]
+def wOOT : HyllPolyZ := [(-2, 2, 1, -1), (2, 0, 1, 1)]
+
+/-- Numerator of `⟨∇₁ψ·∇₂ψ + (n·∇₁ψ)(n·∇₂ψ)⟩ / u` in scaled coordinates.
+`⟨H_oo⟩ = k³ (-this / 2) / S` on a normalized witness. -/
+def hyllOOEntry (bi bj : ℕ × ℕ × ℕ) : ℚ :=
+  let (a1, b1, c1) := bi
+  let (a2, b2, c2) := bj
+  let dsi := hyllLift (hyllDerivS a1 b1 c1)
+  let dti := hyllLift (hyllDerivT a1 b1 c1)
+  let dui := hyllLift (hyllDerivU a1 b1 c1)
+  let dsj := hyllLift (hyllDerivS a2 b2 c2)
+  let dtj := hyllLift (hyllDerivT a2 b2 c2)
+  let duj := hyllLift (hyllDerivU a2 b2 c2)
+  let p1 := hyllPolyMulZ dsi dsj ++ hyllPolyScaleZ (-1) (hyllPolyMulZ dti dtj)
+  let p2 := hyllPolyMulZ dsi duj ++ hyllPolyMulZ dui dsj
+  let p3 := hyllPolyMulZ dti duj ++ hyllPolyMulZ dui dtj
+  let p4 := hyllPolyMulZ dui duj
+  hyllPolyIntZ (hyllPolyMulZ wOOA p1 ++ hyllPolyMulZ wOOU p4 ++
+    hyllPolyMulZ wOOS p2 ++ hyllPolyMulZ wOOT p3)
+
+def wDotA : HyllPolyZ := [(1, 2, 0, 0), (1, 0, 2, 0), (-2, 0, 0, 2)]
+def wDotU : HyllPolyZ := [(-1, 2, 0, 0), (1, 0, 2, 0)]
+def wDotS : HyllPolyZ := [(-1, 1, 0, 1), (1, 1, 2, -1)]
+def wDotT : HyllPolyZ := [(-1, 2, 1, -1), (1, 0, 1, 1)]
+
+/-- Numerator of `⟨∇₁ψ·∇₂ψ⟩ / u` alone. On the one-term product this is `1/8`, not zero. -/
+def hyllOODotEntry (bi bj : ℕ × ℕ × ℕ) : ℚ :=
+  let (a1, b1, c1) := bi
+  let (a2, b2, c2) := bj
+  let dsi := hyllLift (hyllDerivS a1 b1 c1)
+  let dti := hyllLift (hyllDerivT a1 b1 c1)
+  let dui := hyllLift (hyllDerivU a1 b1 c1)
+  let dsj := hyllLift (hyllDerivS a2 b2 c2)
+  let dtj := hyllLift (hyllDerivT a2 b2 c2)
+  let duj := hyllLift (hyllDerivU a2 b2 c2)
+  let p1 := hyllPolyMulZ dsi dsj ++ hyllPolyScaleZ (-1) (hyllPolyMulZ dti dtj)
+  let p2 := hyllPolyMulZ dsi duj ++ hyllPolyMulZ dui dsj
+  let p3 := hyllPolyMulZ dti duj ++ hyllPolyMulZ dui dtj
+  let p4 := hyllPolyMulZ dui duj
+  hyllPolyIntZ (hyllPolyMulZ wDotA p1 ++ hyllPolyMulZ wDotU p4 ++
+    hyllPolyMulZ wDotS p2 ++ hyllPolyMulZ wDotT p3)
+
+/-- `∫₀^∞ s² f(s,0,0)² e^{-2s} ds` for `f = c₀ + c_s s + c_{s²} s²`.
+`⟨δ³(r₁₂)⟩_scaled = this / (2π S)`. -/
+def hyllContactRaw (c0 cs cs2 : ℚ) : ℚ :=
+  let lap : ℕ → ℚ := fun n => (n.factorial : ℚ) / (2 : ℚ) ^ (n + 1)
+  c0 ^ 2 * lap 2 + (2 * c0 * cs) * lap 3 + (2 * c0 * cs2 + cs ^ 2) * lap 4 +
+    (2 * cs * cs2) * lap 5 + cs2 ^ 2 * lap 6
+
 def hyllWeightedEntry (w : HyllPoly) (bi bj : ℕ × ℕ × ℕ) : ℚ :=
   hyllPolyInt (hyllPolyMul w [(1, bi.1 + bj.1, bi.2.1 + bj.2.1, bi.2.2 + bj.2.2)])
 
@@ -432,6 +527,16 @@ def hyllBasis6 : List (ℕ × ℕ × ℕ) :=
 def hyllCoeffs3 : List ℚ := [1, 4 / 25, 1 / 25]
 def hyllCoeffs6 : List ℚ :=
   [1, 193 / 1000, 37 / 1000, -72 / 1000, 8 / 1000, -11 / 1000]
+
+def hyllCoeffsZ3 : List ℚ := [1, 127 / 1000, 20 / 1000, -46 / 1000, 5 / 1000, -9 / 1000]
+def hyllCoeffsZ4 : List ℚ := [1, 95 / 1000, 14 / 1000, -28 / 1000, 4 / 1000, -7 / 1000]
+def hyllCoeffsZ5 : List ℚ := [1, 76 / 1000, 10 / 1000, -18 / 1000, 3 / 1000, -5 / 1000]
+def hyllCoeffsZ6 : List ℚ := [1, 60 / 1000, 8 / 1000, -16 / 1000, 2 / 1000, -4 / 1000]
+def hyllCoeffsZ7 : List ℚ := [1, 54 / 1000, 7 / 1000, -7 / 1000, 3 / 1000, -4 / 1000]
+def hyllCoeffsZ8 : List ℚ := [1, 47 / 1000, 6 / 1000, 15 / 1000, 3 / 1000, -3 / 1000]
+
+/-- Potential weight `-Z/r₁ - Z/r₂ + 1/r₁₂` in the scaled Hylleraas measure. -/
+def wPotZ (Z : ℚ) : HyllPoly := [(-4 * Z, 1, 0, 1), (1, 2, 0, 0), (-1, 0, 2, 0)]
 
 /-- Verification of the 1-term screened monopole singlet (`(0,0,0)`) directly from the
 Hylleraas integral algebra: `S = 1`, `T = 1`, `V = -27/8` (`-4 + 5/8`), `MP = 0`, `R² = 6`,
@@ -470,6 +575,86 @@ theorem helium_hylleraas_6term_exact :
     hyllQuadForm hyllBasis6 hyllCoeffs6 (hyllWeightedEntry wB1) = 9558699 / 800000 ∧
     hyllQuadForm hyllBasis6 hyllCoeffs6 (hyllWeightedEntry wB2) = 565300509 / 8000000 := by
   decide +kernel
+
+/-- On the one-term product the full orbit--orbit numerator vanishes, while `⟨∇₁·∇₂⟩/u` is `1/8`. -/
+theorem helium_orbit_orbit_one_term :
+    hyllOOEntry (0, 0, 0) (0, 0, 0) = 0 ∧
+      hyllOODotEntry (0, 0, 0) (0, 0, 0) = 1 / 8 := by
+  decide +kernel
+
+/-- Orbit--orbit numerator `Q`, norm, kinetic and potential integrals, and the contact raw moment.
+`⟨H_oo⟩ = k³ (-Q/2)/S` and `π ⟨δ³⟩ = k³ I/(2S)`, with `k = -V/(2T)`. -/
+theorem helium_orbit_orbit_witnesses :
+    hyllQuadForm hyllBasis3 hyllCoeffs3 hyllOOEntry = 956 / 9375 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffs6 hyllOOEntry = 881981 / 10000000 ∧
+    hyllContactRaw 1 (-72 / 1000) (8 / 1000) = 26261 / 125000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ3 hyllOOEntry = 114151 / 2000000 ∧
+    hyllContactRaw 1 (-46 / 1000) (5 / 1000) = 1790921 / 8000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ4 hyllOOEntry = 25973 / 600000 ∧
+    hyllContactRaw 1 (-28 / 1000) (4 / 1000) = 117629 / 500000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ5 hyllOOEntry = 44077 / 1200000 ∧
+    hyllContactRaw 1 (-18 / 1000) (3 / 1000) = 1928729 / 8000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ6 hyllOOEntry = 454 / 15625 ∧
+    hyllContactRaw 1 (-16 / 1000) (2 / 1000) = 482189 / 2000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ7 hyllOOEntry = 126979 / 5000000 ∧
+    hyllContactRaw 1 (-7 / 1000) (3 / 1000) = 1994069 / 8000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ8 hyllOOEntry = 1428947 / 60000000 ∧
+    hyllContactRaw 1 (15 / 1000) (3 / 1000) = 425821 / 1600000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ3 (hyllWeightedEntry wVol) = 1377609 / 1000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ3 hyllKinEntry = 2604869 / 2000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ3 (hyllWeightedEntry (wPotZ 3)) = -28911783 / 4000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ4 (hyllWeightedEntry wVol) = 10546997 / 8000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ4 hyllKinEntry = 9961917 / 8000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ4 (hyllWeightedEntry (wPotZ 4)) = -15150891 / 1600000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ5 (hyllWeightedEntry wVol) = 159951 / 125000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ5 hyllKinEntry = 604963 / 500000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ5 (hyllWeightedEntry (wPotZ 5)) = -37377103 / 3200000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ6 (hyllWeightedEntry wVol) = 298993 / 250000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ6 hyllKinEntry = 575603 / 500000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ6 (hyllWeightedEntry (wPotZ 6)) = -26718051 / 2000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ7 (hyllWeightedEntry wVol) = 9979169 / 8000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ7 hyllKinEntry = 9412019 / 8000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ7 (hyllWeightedEntry (wPotZ 7)) = -2026669 / 125000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ8 (hyllWeightedEntry wVol) = 22025847 / 16000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ8 hyllKinEntry = 20080269 / 16000000 ∧
+    hyllQuadForm hyllBasis6 hyllCoeffsZ8 (hyllWeightedEntry (wPotZ 8)) = -323503371 / 16000000 := by
+  decide +kernel
+
+/-- Ionization coefficients in units of `α² Ha`, from `k = -V/(2T)`.
+`ΔI_oo = k³ Q/(2S)` and `ΔI_D = k³ I/(2S)`; the singlet contact is `ΔI_ss = -2 ΔI_D`. -/
+theorem helium_breit_ionization_coefficients :
+    let oo (S T V Q : ℚ) : ℚ := (-V / (2 * T)) ^ 3 * Q / (2 * S)
+    let dD (S T V I : ℚ) : ℚ := (-V / (2 * T)) ^ 3 * I / (2 * S)
+    oo (671083 / 400000) (3084893 / 2000000) (-87712273 / 16000000) (881981 / 10000000)
+      = 595169032588284480044181276077 / 4034841739028979524721342668800 ∧
+    dD (671083 / 400000) (3084893 / 2000000) (-87712273 / 16000000) (26261 / 125000)
+      = 17721168556693328688985640837 / 50435521737862244059016783360 ∧
+    oo (22025847 / 16000000) (20080269 / 16000000) (-323503371 / 16000000) (1428947 / 60000000)
+      = 66362849290086579805335332273 / 14677933625284883453718251220 ∧
+    dD (22025847 / 16000000) (20080269 / 16000000) (-323503371 / 16000000) (425821 / 1600000)
+      = 8989039687506050227350405745 / 177914346973150102469312136 := by
+  decide +kernel
+
+/-- The same coefficients in meV (`α⁻¹ = 137.035999084`, CODATA 2018 `m_e, c, e`, infinite mass).
+At `Z = 8`, `ΔI_oo` is about `6.6 meV` and `ΔI_ss = -2 ΔI_D` is about `-146.4 meV`. -/
+theorem helium_breit_mev_brackets :
+    let α : ℝ := 1 / 137.035999084
+    let me : ℝ := 9.1093837015e-31
+    let c : ℝ := 299792458
+    let e : ℝ := 1.602176634e-19
+    let conv : ℝ := α ^ 2 * (α ^ 2 * me * c ^ 2 / e) * 1000
+    let oo2 : ℝ := 595169032588284480044181276077 / 4034841739028979524721342668800
+    let d2 : ℝ := 17721168556693328688985640837 / 50435521737862244059016783360
+    let oo8 : ℝ := 66362849290086579805335332273 / 14677933625284883453718251220
+    let d8 : ℝ := 8989039687506050227350405745 / 177914346973150102469312136
+    (0.21 : ℝ) < conv * oo2 ∧ conv * oo2 < 0.22 ∧
+      0.50 < conv * d2 ∧ conv * d2 < 0.52 ∧
+      -1.02 < conv * (-2 * d2) ∧ conv * (-2 * d2) < -1.01 ∧
+      6.55 < conv * oo8 ∧ conv * oo8 < 6.56 ∧
+      73.2 < conv * d8 ∧ conv * d8 < 73.3 ∧
+      -146.5 < conv * (-2 * d8) ∧ conv * (-2 * d8) < -146.4 := by
+  dsimp only
+  norm_num
 
 /-- Virial-optimized Rayleigh–Ritz energy, expectation values, mass-polarization shift,
 first ionization energy, and `⁴He–³He` isotope shift for the 3-term and 6-term Hylleraas

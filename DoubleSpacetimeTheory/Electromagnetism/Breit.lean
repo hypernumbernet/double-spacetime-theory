@@ -19,8 +19,10 @@ is `darwinContraction` with velocity replaced by `α`. The Gordon split
 `α ~ p/m + (σ × q)/(2m)` then feeds that one tensor and returns orbit--orbit,
 spin-other-orbit, and spin--spin together. The parenthesis weight `c_soo = 2`
 is the proved gyromagnetic ratio, not an extra coefficient. The contact weight
-`8π/3` is the angular average of the transverse projector times the named
-Coulomb Fourier weight `4π`; the distribution `δ³` is not constructed.
+`-8π/3` of `s₁·s₂ δ³` is the angular average of the transverse projector times
+the named Coulomb Fourier weight `4π`. The second vertex transfers `-q`, so the
+Gordon pair is `+1/4` before the Breit minus sign. The distribution `δ³` is not
+constructed.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -235,7 +237,7 @@ theorem scalar_triple (s q v : Fin 3 → ℝ) :
   simp [vecDot, cross3]
   ring
 
-/-! ### `c_soo = g` and the contact weight `8π/3` -/
+/-! ### `c_soo = g` and the contact weight `-8π/3` -/
 
 /-- Thomas-corrected spin-own weight, in units of `α²`: Larmor `g/2` minus `1/2`. -/
 noncomputable def spinOwnAlpha2 (g : ℝ) : ℝ := g / 2 - 1 / 2
@@ -289,22 +291,38 @@ theorem dipole_tensor_traceless (n : Fin 3 → ℝ) (hn : vecDot n n = 1) :
 `δ³` is not constructed; only this Fourier coefficient is used. -/
 noncomputable def coulombFourierWeight : ℝ := 4 * π
 
-/-- Gordon pair `(i/2)·(i/2)` contributes `-1/4`; the Breit minus sign flips it. -/
-theorem gordon_pair_sign : -((-1 : ℝ) / 4) = 1 / 4 := by ring
+/-- The second vertex transfers `-q`, so the Gordon pair is `(i/2)·(-i/2) = +1/4`.
+The Breit minus sign then yields `-1/4`. -/
+theorem gordon_pair_opposite_momentum : -((1 : ℝ) / 4) = -1 / 4 := by ring
 
 /-- `σ = 2s`, so `σ₁·σ₂ = 4 s₁·s₂`. -/
 theorem sigma_dot_four_spin (sDot : ℝ) : (2 * 2) * sDot = 4 * sDot := by ring
 
 /-- Contact coefficient of `s₁·s₂ δ³`.
-`4π · (1/4) · ⟨δ - nn⟩_{00} · 4 = 8π/3`, with `⟨δ - nn⟩_{00} = 2/3`. -/
+`4π · (-1/4) · ⟨δ - nn⟩_{00} · 4 = -8π/3`, with `⟨δ - nn⟩_{00} = 2/3`. -/
 theorem fermi_contact_from_average :
-    coulombFourierWeight * (1 / 4) *
+    coulombFourierWeight * (-1 / 4) *
         ((if 0 = 0 then (1 : ℝ) else 0) - angularSecondMoment 0 0) * 4 =
-      8 * π / 3 := by
+      -(8 * π / 3) := by
   have havg := transverse_average 0 0
   simp only [ite_true] at havg ⊢
   unfold coulombFourierWeight
   rw [havg]
   ring
+
+/-- Singlet `⟨s₁·s₂⟩ = -3/4`, so the contact collapses to `+2π δ³`. -/
+theorem singlet_contact_two_pi :
+    (-(8 * π / 3)) * (-(3 : ℝ) / 4) = 2 * π := by ring
+
+/-- The singlet magnetic contact is `-2` times the electric contact `-π δ³`.
+An operator present only on the atom changes the ionization energy by `-α² ⟨H⟩`,
+so the ionization shifts satisfy `ΔI_ss = -2 ΔI_D`. -/
+theorem singlet_contact_vs_electric :
+    (-(8 * π / 3)) * (-(3 : ℝ) / 4) = -2 * (-π) := by ring
+
+/-- Isotropic singlet correlation `⟨s₁ᵢ s₂ⱼ⟩ = -δᵢⱼ/4` kills the dipole on every direction. -/
+theorem singlet_dipole_vanishes (n0 n1 n2 : ℝ) (hn : n0 ^ 2 + n1 ^ 2 + n2 ^ 2 = 1) :
+    (-(1 : ℝ) / 4) * ((1 - 3 * n0 ^ 2) + (1 - 3 * n1 ^ 2) + (1 - 3 * n2 ^ 2)) = 0 := by
+  nlinarith
 
 end DoubleSpacetimeTheory
