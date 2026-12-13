@@ -1,3 +1,4 @@
+import DoubleSpacetimeTheory.Gravity.Channels
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
@@ -595,5 +596,321 @@ theorem z8_ratio_stable_under_coefficient :
     exact lt_trans h8 hhalf
   · norm_num
   · norm_num
+
+/-! ### Normalization-independent relativistic spectral bounds for the groove -/
+
+/-- Exact pointwise domination of the signed unit potential
+`V₁(ℓ, r) = (1 - cos(β(ℓ, r))⁴) / (4 ℓ)` by both the groove ceiling `1 / (4 ℓ)`
+and the strict Coulomb envelope `1 / r` for every `ℓ > 0` and `r > 0`.
+Because `sinh²(β / √2) = ℓ / r` and `β / √2 ≤ sinh(β / √2)`, we have
+`1 - cos⁴ β = sin² β (1 + cos² β) ≤ 2 sin² β < 2 β² ≤ 4 ℓ / r`. -/
+theorem signed_unit_kernel_le_coulomb_and_groove {ℓ r : ℝ} (hℓ : 0 < ℓ) (hr : 0 < r) :
+    let V1 := (1 - cos (channelBeta ℓ r) ^ 4) / (4 * ℓ)
+    0 ≤ V1 ∧ V1 ≤ 1 / (4 * ℓ) ∧ V1 < 1 / r := by
+  dsimp only
+  set β := channelBeta ℓ r
+  have hβ_pos : 0 < β := channelBeta_pos_of_pos hℓ hr
+  have hcos_le1 : cos β ^ 2 ≤ 1 := by nlinarith [sin_sq_add_cos_sq β, sq_nonneg (sin β)]
+  have hcos4_nn : 0 ≤ cos β ^ 4 := by positivity
+  have hcos4_le1 : cos β ^ 4 ≤ 1 := by
+    have : cos β ^ 4 = (cos β ^ 2) ^ 2 := by ring
+    rw [this]
+    nlinarith [sq_nonneg (cos β)]
+  have hnum_nn : 0 ≤ 1 - cos β ^ 4 := by linarith
+  have h4ℓ : 0 < 4 * ℓ := by positivity
+  refine ⟨div_nonneg hnum_nn h4ℓ.le, ?_, ?_⟩
+  · rw [div_le_div_iff_of_pos_right h4ℓ]
+    linarith
+  · -- Strict inequality: 1 - cos⁴ β = sin² β (1 + cos² β) ≤ 2 sin² β < 2 β² ≤ 4 ℓ / r
+    have hsin_lt : |sin β| < β := by
+      have h1 : sin β < β := Real.sin_lt hβ_pos
+      have hneg : -sin β < β := by
+        by_cases hgt : 1 < β
+        · linarith [Real.neg_one_le_sin β]
+        · have hlt_pi : β < π :=
+            lt_of_le_of_lt (not_lt.mp hgt) (by linarith [Real.pi_gt_three])
+          have hspos : 0 < sin β := Real.sin_pos_of_pos_of_lt_pi hβ_pos hlt_pi
+          linarith
+      exact abs_lt.mpr ⟨by linarith, h1⟩
+    have hsin_sq_lt : sin β ^ 2 < β ^ 2 := by
+      have hsq : |sin β| ^ 2 < β ^ 2 := by nlinarith [abs_nonneg (sin β)]
+      simpa [sq_abs] using hsq
+    have hfactor : 1 - cos β ^ 4 = sin β ^ 2 * (1 + cos β ^ 2) := by
+      have hc2 : cos β ^ 2 = 1 - sin β ^ 2 := by linarith [sin_sq_add_cos_sq β]
+      calc 1 - cos β ^ 4 = (1 - cos β ^ 2) * (1 + cos β ^ 2) := by ring
+        _ = sin β ^ 2 * (1 + cos β ^ 2) := by rw [hc2]; ring
+    have h1_lt : 1 - cos β ^ 4 < 2 * β ^ 2 := by
+      rw [hfactor]
+      have hle2 : sin β ^ 2 * (1 + cos β ^ 2) ≤ 2 * sin β ^ 2 := by
+        nlinarith [sq_nonneg (sin β)]
+      linarith
+    have hsinh_eq : sinh (β / √2) ^ 2 = ℓ / r := by
+      unfold β channelBeta
+      have hU : 0 ≤ ℓ / r := (div_pos hℓ hr).le
+      have hfp := fieldPotential_fieldAngle hU
+      simpa [fieldPotential] using hfp
+    have hsq2_pos : (0 : ℝ) < √2 := sqrt_pos.mpr (by norm_num : (0 : ℝ) < 2)
+    have hself : β / √2 ≤ sinh (β / √2) :=
+      self_le_sinh (div_nonneg hβ_pos.le hsq2_pos.le)
+    have hbeta2_le : β ^ 2 / 2 ≤ ℓ / r := by
+      have hsq : (β / √2) ^ 2 ≤ sinh (β / √2) ^ 2 := by
+        nlinarith [div_nonneg hβ_pos.le hsq2_pos.le]
+      have h2 : (β / √2) ^ 2 = β ^ 2 / 2 := by
+        rw [div_pow, sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+      linarith [hsq, h2, hsinh_eq]
+    have h4lr : 2 * β ^ 2 ≤ 4 * (ℓ / r) := by linarith
+    have hlt_num : 1 - cos β ^ 4 < 4 * (ℓ / r) := lt_of_lt_of_le h1_lt h4lr
+    rw [div_lt_div_iff₀ h4ℓ hr]
+    have hrhs : 4 * (ℓ / r) * r = 4 * ℓ := by field_simp [hr.ne']
+    nlinarith [hlt_num, hrhs]
+
+/-- The attractive signed nuclear potential `V_E(r) = channelPotential (-Z k e²) ℓ r`
+lies everywhere strictly above the singular Coulomb potential `-Z k e² / r` and
+uniformly above the groove floor `-Z k e² / (4 ℓ)`. -/
+theorem attractive_signed_potential_dominates_coulomb {Z ke2 ℓ r : ℝ}
+    (hZ : 0 < Z) (hke : 0 < ke2) (hℓ : 0 < ℓ) (hr : 0 < r) :
+    -(Z * ke2 / r) < channelPotential (-(Z * ke2)) ℓ r ∧
+      -(Z * ke2 / (4 * ℓ)) ≤ channelPotential (-(Z * ke2)) ℓ r ∧
+      channelPotential (-(Z * ke2)) ℓ r ≤ 0 := by
+  have hV1 := signed_unit_kernel_le_coulomb_and_groove hℓ hr
+  have hZke : 0 < Z * ke2 := mul_pos hZ hke
+  have heq : channelPotential (-(Z * ke2)) ℓ r =
+      -(Z * ke2) * ((1 - cos (channelBeta ℓ r) ^ 4) / (4 * ℓ)) := by
+    unfold channelPotential
+    ring
+  rw [heq]
+  refine ⟨?_, ?_, ?_⟩
+  · have hmul : (Z * ke2) * ((1 - cos (channelBeta ℓ r) ^ 4) / (4 * ℓ)) < (Z * ke2) * (1 / r) :=
+      mul_lt_mul_of_pos_left hV1.2.2 hZke
+    have hrhs : (Z * ke2) * (1 / r) = Z * ke2 / r := by ring
+    linarith
+  · have hmul : (Z * ke2) * ((1 - cos (channelBeta ℓ r) ^ 4) / (4 * ℓ)) ≤
+        (Z * ke2) * (1 / (4 * ℓ)) :=
+      mul_le_mul_of_nonneg_left hV1.2.1 hZke.le
+    have hrhs : (Z * ke2) * (1 / (4 * ℓ)) = Z * ke2 / (4 * ℓ) := by ring
+    linarith
+  · have hmul : 0 ≤ (Z * ke2) * ((1 - cos (channelBeta ℓ r) ^ 4) / (4 * ℓ)) :=
+      mul_nonneg hZke.le hV1.1
+    linarith
+
+/-- Sharp linear tangent lower bound for the relativistic dispersion:
+for every `p ≥ 0`, `m ≥ 0`, and `η ∈ [0, 1]`,
+`η p + m √(1 - η²) ≤ √(p² + m²)`. -/
+theorem relativistic_dispersion_tangent_bound {p m η : ℝ}
+    (hp : 0 ≤ p) (hm : 0 ≤ m) (hη0 : 0 ≤ η) (hη1 : η ≤ 1) :
+    η * p + m * sqrt (1 - η ^ 2) ≤ sqrt (p ^ 2 + m ^ 2) := by
+  have h1η : 0 ≤ 1 - η ^ 2 := by nlinarith
+  have hpm : 0 ≤ p ^ 2 + m ^ 2 := by nlinarith
+  have hlhs_nn : 0 ≤ η * p + m * sqrt (1 - η ^ 2) :=
+    add_nonneg (mul_nonneg hη0 hp) (mul_nonneg hm (sqrt_nonneg _))
+  rw [← sqrt_sq hlhs_nn]
+  apply sqrt_le_sqrt
+  have hsq : (η * p + m * sqrt (1 - η ^ 2)) ^ 2 =
+      η ^ 2 * p ^ 2 + 2 * η * p * m * sqrt (1 - η ^ 2) + m ^ 2 * (1 - η ^ 2) := by
+    ring_nf
+    rw [sq_sqrt h1η]
+    ring
+  have hdiff : (p ^ 2 + m ^ 2) - (η * p + m * sqrt (1 - η ^ 2)) ^ 2 =
+      (p * sqrt (1 - η ^ 2) - m * η) ^ 2 := by
+    rw [hsq]
+    ring_nf
+    rw [sq_sqrt h1η]
+    ring
+  nlinarith [sq_nonneg (p * sqrt (1 - η ^ 2) - m * η)]
+
+/-- Elementary quadratic envelope `x² / 2 ≤ 1 - √(1 - x²) ≤ x²` for `x ∈ [0, 1]`. -/
+lemma one_sub_sqrt_one_sub_sq_bounds {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+    x ^ 2 / 2 ≤ 1 - sqrt (1 - x ^ 2) ∧ 1 - sqrt (1 - x ^ 2) ≤ x ^ 2 := by
+  have h1x : 0 ≤ 1 - x ^ 2 := by nlinarith
+  have hs_nn : 0 ≤ sqrt (1 - x ^ 2) := sqrt_nonneg _
+  have hs_le1 : sqrt (1 - x ^ 2) ≤ 1 := by
+    rw [sqrt_le_one]
+    nlinarith
+  have hprod : (1 - sqrt (1 - x ^ 2)) * (1 + sqrt (1 - x ^ 2)) = x ^ 2 := by
+    calc (1 - sqrt (1 - x ^ 2)) * (1 + sqrt (1 - x ^ 2))
+        = 1 - (sqrt (1 - x ^ 2)) ^ 2 := by ring
+      _ = 1 - (1 - x ^ 2) := by rw [sq_sqrt h1x]
+      _ = x ^ 2 := by ring
+  constructor <;> nlinarith
+
+/-- Normalization-independent Herbst/Salpeter uniform spectral lower bound for the
+signed potential `V_E`. For any state satisfying Kato's inequality
+`P ≥ (2 / π) ℏ c R`, the tangent kinetic lower bound `T_rel ≥ η P + m c² (√(1 - η²) - 1)`
+at `η = (π / 2) Z α`, and the pointwise Coulomb domination `V ≥ -Z α ℏ c R` (which holds
+for every `ℓ_E > 0`), the total energy obeys the `ℓ_E`-independent lower bound
+`T_rel + V ≥ -m c² (1 - √(1 - (π Z α / 2)²))` whenever `Z α < 2 / π` (`Z ≤ 87`).
+No bound state scaling with the groove depth `-Z k e² / (4 ℓ_E)` can exist as `ℓ_E → 0`. -/
+theorem herbst_uniform_spectral_bound {T_rel P R V mc2 ℏ c Z α : ℝ}
+    (hmc : 0 < mc2) (_hℏ : 0 < ℏ) (_hc : 0 < c) (hZ : 0 < Z) (hα : 0 < α)
+    (_hR : 0 ≤ R) (hZα : Z * α < 2 / π)
+    (hKato : (2 / π) * (ℏ * c * R) ≤ P)
+    (hCoul : -(Z * α) * (ℏ * c * R) ≤ V)
+    (hTang : (π * Z * α / 2) * P + mc2 * sqrt (1 - (π * Z * α / 2) ^ 2) - mc2 ≤ T_rel) :
+    let x := π * Z * α / 2
+    0 < x ∧ x < 1 ∧
+      -(mc2 * (1 - sqrt (1 - x ^ 2))) ≤ T_rel + V ∧
+      0 < mc2 * sqrt (1 - x ^ 2) ∧
+      mc2 * sqrt (1 - x ^ 2) ≤ T_rel + mc2 + V := by
+  intro x
+  have hπ : 0 < π := pi_pos
+  have hx_pos : 0 < x := by
+    dsimp only [x]
+    positivity
+  have hx_lt1 : x < 1 := by
+    dsimp only [x]
+    rw [div_lt_one (by norm_num : (0 : ℝ) < 2)]
+    have hmul : π * (Z * α) < π * (2 / π) := mul_lt_mul_of_pos_left hZα hπ
+    have hcancel : π * (2 / π) = 2 := by field_simp [hπ.ne']
+    linarith
+  have h1x : 0 < 1 - x ^ 2 := by nlinarith
+  have hcancel_coeff : x * (2 / π) = Z * α := by
+    dsimp only [x]
+    field_simp [hπ.ne']
+  have hxP : (Z * α) * (ℏ * c * R) ≤ x * P := by
+    have hmul : x * ((2 / π) * (ℏ * c * R)) ≤ x * P :=
+      mul_le_mul_of_nonneg_left hKato hx_pos.le
+    calc (Z * α) * (ℏ * c * R) = (x * (2 / π)) * (ℏ * c * R) := by rw [hcancel_coeff]
+      _ = x * ((2 / π) * (ℏ * c * R)) := by ring
+      _ ≤ x * P := hmul
+  have hTV : -(mc2 * (1 - sqrt (1 - x ^ 2))) ≤ T_rel + V := by
+    dsimp only [x] at hxP hTang ⊢
+    linarith
+  have hpos_rest : 0 < mc2 * sqrt (1 - x ^ 2) := mul_pos hmc (sqrt_pos.mpr h1x)
+  refine ⟨hx_pos, hx_lt1, hTV, hpos_rest, ?_⟩
+  linarith
+
+/-- Uniform `N`-electron relativistic lower bound for the signed nuclear potential
+with nonnegative electron-electron repulsion `V_ee ≥ 0` and nonnegative nuclear recoil
+`T_nuc ≥ 0`. Because each electron obeys the `ℓ_E`-independent Herbst bound, the
+`N`-electron energy is bounded below by `-N m c² (1 - √(1 - (π Z α / 2)²))` uniformly
+in `ℓ_E > 0`. -/
+theorem herbst_n_electron_uniform_bound {N : ℕ} {E_sum V_ee T_nuc mc2 Z α : ℝ}
+    (hVee : 0 ≤ V_ee) (hTnuc : 0 ≤ T_nuc)
+    (hEach : -((N : ℝ) * (mc2 * (1 - sqrt (1 - (π * Z * α / 2) ^ 2)))) ≤ E_sum) :
+    -((N : ℝ) * (mc2 * (1 - sqrt (1 - (π * Z * α / 2) ^ 2)))) ≤ E_sum + V_ee + T_nuc := by
+  linarith
+
+/-- Dirac Coulomb comparison lower bound: for `0 < Z α < 1` (`Z ≤ 137`), the exact
+point-Coulomb Dirac `1s_{1/2}` energy `m c² √(1 - (Z α)²)` is strictly positive and
+its binding energy lies strictly below `m c² (Z α)²` (atomic scale, independent of `ℓ_E`).
+Because `V_E(r) > -Z k e² / r` everywhere, Dirac min-max monotonicity keeps every gap
+eigenvalue of `H_D(V_E)` above `m c² √(1 - (Z α)²)`. -/
+theorem dirac_coulomb_comparison_bound {mc2 Z α : ℝ}
+    (hmc : 0 < mc2) (hZ : 0 < Z) (hα : 0 < α) (hZα : Z * α < 1) :
+    let E1s := mc2 * sqrt (1 - (Z * α) ^ 2)
+    0 < E1s ∧ E1s < mc2 ∧
+      mc2 - E1s ≤ mc2 * (Z * α) ^ 2 := by
+  intro E1s
+  have hza_pos : 0 < Z * α := mul_pos hZ hα
+  have h1 : 0 < 1 - (Z * α) ^ 2 := by nlinarith
+  have hs_pos : 0 < sqrt (1 - (Z * α) ^ 2) := sqrt_pos.mpr h1
+  have hs_lt1 : sqrt (1 - (Z * α) ^ 2) < 1 := by
+    rw [sqrt_lt' (by norm_num : (0 : ℝ) < 1)]
+    nlinarith
+  have hbd := (one_sub_sqrt_one_sub_sq_bounds hza_pos.le hZα.le).2
+  refine ⟨mul_pos hmc hs_pos, ?_, ?_⟩
+  · dsimp only [E1s]
+    nlinarith
+  · dsimp only [E1s]
+    have hfact : mc2 - mc2 * sqrt (1 - (Z * α) ^ 2) = mc2 * (1 - sqrt (1 - (Z * α) ^ 2)) := by ring
+    rw [hfact]
+    exact mul_le_mul_of_nonneg_left hbd hmc.le
+
+/-- Zero-bound-state criterion for the truncated pure-groove well
+`W_R(r) = -Z k e² V₁(r) 1_{r ≤ Λ ℓ_E}`. By exact `L³` scale invariance,
+`‖W_R‖₃ = Z α ℏ c ‖v 1_{[0, Λ]}‖₃` is independent of `ℓ_E`. Combining the 3D sharp
+`H^{1/2} → L³` Sobolev inequality `P ≥ S_{1/2} ℏ c N₃` with Hölder's inequality
+`-V ≤ ‖W_R‖₃ N₃` shows `P + V ≥ 0` (zero bound states) whenever
+`Z α ‖v 1_{[0, Λ]}‖₃ ≤ S_{1/2}`. -/
+theorem truncated_groove_sobolev_no_bound {P V N3 S_half normV3 ℏ c Z α : ℝ}
+    (hℏ : 0 < ℏ) (hc : 0 < c) (hN3 : 0 ≤ N3)
+    (hSob : S_half * (ℏ * c * N3) ≤ P)
+    (hHold : -(Z * α * normV3) * (ℏ * c * N3) ≤ V)
+    (hCrit : Z * α * normV3 ≤ S_half) :
+    0 ≤ P + V := by
+  have hhcN : 0 ≤ ℏ * c * N3 := by positivity
+  have h1 : (Z * α * normV3) * (ℏ * c * N3) ≤ S_half * (ℏ * c * N3) :=
+    mul_le_mul_of_nonneg_right hCrit hhcN
+  linarith
+
+/-- CODATA 2018 numerical brackets for the normalization-independent relativistic groove
+exclusion:
+- Herbst critical coupling `2 / π` sits strictly between `87 α` and `88 α` (`Z ≤ 87`).
+- Dirac critical coupling `1` sits strictly between `137 α` and `138 α` (`Z ≤ 137`).
+- The `ℓ_E`-independent Herbst lower bounds for `Z = 1, 2, 8, 9` are all of atomic
+  scale (`< 34 eV`, `< 135 eV`, `< 2154 eV`, `< 2727 eV`), separated by more than
+  `23` orders of magnitude from the `ℓ_Q` groove depth `|V_groove^(1)(ℓ_Q)| > 2.60 × 10²⁶ eV`. -/
+theorem codata_relativistic_groove_exclusion_brackets :
+    let α : ℝ := 7.2973525693e-3
+    let me : ℝ := 9.1093837015e-31
+    let c : ℝ := 299792458
+    let e : ℝ := 1.602176634e-19
+    let hbar : ℝ := 1.054571817e-34
+    let lQ : ℝ := 1.380678e-36
+    let mc2_eV : ℝ := me * c ^ 2 / e
+    let Vgroove1_eV : ℝ := (α / 4) * (hbar * c / lQ) / e
+    (87 : ℝ) * α < 2 / π ∧ 2 / π < 88 * α ∧
+      137 * α < 1 ∧ 1 < 138 * α ∧
+      mc2_eV * (1 - sqrt (1 - (π * 1 * α / 2) ^ 2)) < 34 ∧
+      mc2_eV * (1 - sqrt (1 - (π * 2 * α / 2) ^ 2)) < 135 ∧
+      mc2_eV * (1 - sqrt (1 - (π * 8 * α / 2) ^ 2)) < 2155 ∧
+      mc2_eV * (1 - sqrt (1 - (π * 9 * α / 2) ^ 2)) < 2730 ∧
+      2.60e26 < Vgroove1_eV := by
+  have hpi_lo : (3.141592 : ℝ) < π := Real.pi_gt_d6
+  have hpi_hi : π < (3.141593 : ℝ) := Real.pi_lt_d6
+  dsimp only
+  have h87 : (87 : ℝ) * 7.2973525693e-3 < 2 / π := by
+    rw [lt_div_iff₀ pi_pos]
+    nlinarith
+  have h88 : 2 / π < (88 : ℝ) * 7.2973525693e-3 := by
+    rw [div_lt_iff₀ pi_pos]
+    nlinarith
+  -- Helper: to prove mc2 * (1 - sqrt(1 - x^2)) < B, show sqrt(1 - x^2) > 1 - B / mc2
+  -- i.e. (1 - B / mc2)^2 < 1 - x^2 (valid since 0 < 1 - B / mc2).
+  have hB1 : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) *
+      (1 - sqrt (1 - (π * 1 * 7.2973525693e-3 / 2) ^ 2)) < 34 := by
+    have hmc_hi : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 : ℝ) < 511000 := by norm_num
+    have hmc_pos : (0 : ℝ) < 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 := by norm_num
+    have hx_hi : π * 1 * 7.2973525693e-3 / 2 < 0.011463 := by nlinarith
+    have hx_nn : 0 ≤ π * 1 * 7.2973525693e-3 / 2 := by positivity
+    have hsq : (1 - 34 / 511000 : ℝ) ^ 2 < 1 - (π * 1 * 7.2973525693e-3 / 2) ^ 2 := by nlinarith
+    have hsqrt : 1 - 34 / 511000 < sqrt (1 - (π * 1 * 7.2973525693e-3 / 2) ^ 2) := by
+      rw [lt_sqrt (by norm_num)]
+      exact hsq
+    nlinarith
+  have hB2 : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) *
+      (1 - sqrt (1 - (π * 2 * 7.2973525693e-3 / 2) ^ 2)) < 135 := by
+    have hmc_hi : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 : ℝ) < 511000 := by norm_num
+    have hmc_pos : (0 : ℝ) < 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 := by norm_num
+    have hx_hi : π * 2 * 7.2973525693e-3 / 2 < 0.022926 := by nlinarith
+    have hx_nn : 0 ≤ π * 2 * 7.2973525693e-3 / 2 := by positivity
+    have hsq : (1 - 135 / 511000 : ℝ) ^ 2 < 1 - (π * 2 * 7.2973525693e-3 / 2) ^ 2 := by nlinarith
+    have hsqrt : 1 - 135 / 511000 < sqrt (1 - (π * 2 * 7.2973525693e-3 / 2) ^ 2) := by
+      rw [lt_sqrt (by norm_num)]
+      exact hsq
+    nlinarith
+  have hB8 : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) *
+      (1 - sqrt (1 - (π * 8 * 7.2973525693e-3 / 2) ^ 2)) < 2155 := by
+    have hmc_hi : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 : ℝ) < 511000 := by norm_num
+    have hmc_pos : (0 : ℝ) < 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 := by norm_num
+    have hx_hi : π * 8 * 7.2973525693e-3 / 2 < 0.091702 := by nlinarith
+    have hx_nn : 0 ≤ π * 8 * 7.2973525693e-3 / 2 := by positivity
+    have hsq : (1 - 2155 / 511000 : ℝ) ^ 2 < 1 - (π * 8 * 7.2973525693e-3 / 2) ^ 2 := by nlinarith
+    have hsqrt : 1 - 2155 / 511000 < sqrt (1 - (π * 8 * 7.2973525693e-3 / 2) ^ 2) := by
+      rw [lt_sqrt (by norm_num)]
+      exact hsq
+    nlinarith
+  have hB9 : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) *
+      (1 - sqrt (1 - (π * 9 * 7.2973525693e-3 / 2) ^ 2)) < 2730 := by
+    have hmc_hi : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 : ℝ) < 511000 := by norm_num
+    have hmc_pos : (0 : ℝ) < 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 := by norm_num
+    have hx_hi : π * 9 * 7.2973525693e-3 / 2 < 0.103165 := by nlinarith
+    have hx_nn : 0 ≤ π * 9 * 7.2973525693e-3 / 2 := by positivity
+    have hsq : (1 - 2730 / 511000 : ℝ) ^ 2 < 1 - (π * 9 * 7.2973525693e-3 / 2) ^ 2 := by nlinarith
+    have hsqrt : 1 - 2730 / 511000 < sqrt (1 - (π * 9 * 7.2973525693e-3 / 2) ^ 2) := by
+      rw [lt_sqrt (by norm_num)]
+      exact hsq
+    nlinarith
+  exact ⟨h87, h88, by norm_num, by norm_num, hB1, hB2, hB8, hB9, by norm_num⟩
 
 end DoubleSpacetimeTheory

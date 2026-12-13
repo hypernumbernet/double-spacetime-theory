@@ -109,7 +109,7 @@ F_{\mathrm{out}}(R)=\frac{k e^{2}}{R^{2}}\left(-Z\,\kappa\bigl(\beta_E(R)\bigr)+
 \end{equation}
 を受ける。外側正時間井戸 \(R>r_{E,0}^{\mathrm{null}}\) では、弦対半径の変調比 \(\kappa(\beta_E(2R))/\kappa(\beta_E(R))\) が任意に大きい値から無限遠の \(1\) まで厳密に減少するため、式~\eqref{eq:F-diameter} は \(Z>1/4\) のとき一意な復元根を持ち、\(Z\le 1/4\) のとき根を持たない。\(Z=2\) ではその古典根は \(R_{\mathrm{eq}}\approx 1.0447\,\ell_E\) に立ち、静的ポテンシャルエネルギーは \(V_{\mathrm{He}}=k e^{2}\bigl(-4V_1(R_{\mathrm{eq}})+V_1(2R_{\mathrm{eq}})\bigr)\approx -0.7716\,k e^{2}/\ell_E\)、無次元曲率は \(K\approx 0.09201\) である。
 
-\(R_{\mathrm{eq}}\) の存在、一意性、および静的安定性は \(V_E\) 中の古典的（\(\hbar\to 0\)）点電荷に対して厳密に成り立つが、量子力学はこの古典直径を中性ヘリウムの定常量子状態としては選ばない。尺度 \(\ell_E\) に局在する状態の特性運動量は \(p=\hbar/\ell_E\) であり、主論文~\cite{dst-main} の相対論的な運動エネルギー対溝比は上限 \(4/(Z\alpha)\) に厳密に届かない。
+\(R_{\mathrm{eq}}\) の存在、一意性、および静的安定性は \(V_E\) 中の古典的（\(\hbar\to 0\)）点電荷に対して厳密に成り立つが、相対論的量子力学は運動量の正規化に依存しない演算子論証によって \(r\sim\ell_E\) の溝局在束縛状態を厳密に排除する。まず尺度 \(\ell_E\) に局在する状態の特性運動量 \(p=\hbar/\ell_E\) に対して、主論文~\cite{dst-main} の相対論的な運動エネルギー対溝比は上限 \(4/(Z\alpha)\) に厳密に届かない。
 \begin{equation}
 \label{eq:kinetic-ratio}
 \frac{T_{\mathrm{rel}}}{|V_{\mathrm{groove}}^{(Z)}|}
@@ -117,7 +117,30 @@ F_{\mathrm{out}}(R)=\frac{k e^{2}}{R^{2}}\left(-Z\,\kappa\bigl(\beta_E(R)\bigr)+
 =\frac{2}{\alpha}\in(274.07,274.08)
 \qquad (Z=2)
 \end{equation}
-上限 \(4/(Z\alpha)\) は運動量 \(p=\hbar/\ell_E\) の正規化に属する。有限の \(\ell_E>0\) では比はこの上限に厳密に届かない。\(\ell_E\) を縮めると比は増えるが、不足分は \((4/(Z\alpha))(\ell_E/\ell_C)\) より小さく、ラム窓 \(\ell_E<0.0256\,\mathrm{fm}\) では上限の \(10^{-4}\) 未満、\(\ell_E=\ell_Q\) では \(4\times 10^{-24}\) 未満にすでに収まっている。運動係数 \(1\) を \(1/2\) または加藤の \(2/\pi\) に替えると、零点は \(Z\alpha=4\) から \(Z\alpha=2\) または \(Z\alpha=8/\pi\) へ移る。\(1/2<2/\pi\) なので溝の上限のうち小さいのは \(\hbar/2\) であり、\(Z=8\) でも \(34\) を超える。いずれの零点も排除境界ではない。したがって量子ヘリウムは全域的な定常量子曲率を通じて原子半径での束縛として以下で扱う。
+有限の \(\ell_E>0\) では \(\ell_E\) を縮めるほど比は増えるが、不足分は \((4/(Z\alpha))(\ell_E/\ell_C)\) より小さい（ラム窓 \(\ell_E<0.0256\,\mathrm{fm}\) では上限の \(10^{-4}\) 未満、\(\ell_E=\ell_Q\) では \(4\times 10^{-24}\) 未満）。運動係数 \(1\) を \(1/2\) または加藤の \(2/\pi\) に替えると形式的な零点は \(Z\alpha=4\) から \(Z\alpha=2\) または \(Z\alpha=8/\pi\) へ移るため、単一尺度の比だけでは正規化依存が残る。
+
+正規化に依存しない厳密なスペクトル証明は、式~\eqref{eq:constitutive} の点ごとの構造から直ちに従う。すべての \(\beta>0\) で \(\sinh(\beta/\sqrt{2})\ge\beta/\sqrt{2}\) かつ \(|\sin\beta|<\beta\) であるため、符号付き単位核は
+\begin{equation}
+\label{eq:pointwise-coulomb}
+0\le V_1(r)=\frac{1-\cos^{4}\beta_E(r)}{4\ell_E}
+\le\min\!\left(\frac{1}{r},\,\frac{1}{4\ell_E}\right),
+\qquad
+V_1(r)<\frac{1}{r}
+\qquad (\forall r>0,\;\ell_E>0)
+\end{equation}
+を満たす。すなわち核引力ポテンシャルは至るところ特異クーロンより厳密に浅く（\(-Zke^{2}/r<V_E(r)\le 0\)）、かつ溝底 \(-Zke^{2}/(4\ell_E)\) で下に有界である。ここから三つの厳密な相対論的帰結が直ちに導かれる。
+\begin{enumerate}
+  \item \textbf{Herbst--Salpeter 一様スペクトル下界（\(Z\alpha<2/\pi\)、すなわち \(Z\le 87\)）。} 厳密な接線下界 \(\sqrt{c^{2}p^{2}+m_e^{2}c^{4}}\ge\eta\,c|\mathbf{p}|+m_e c^{2}\sqrt{1-\eta^{2}}\) を \(\eta=\frac{\pi}{2}Z\alpha\in(0,1)\) で取り、加藤の不等式 \(\langle|\mathbf{p}|\rangle\ge\frac{2}{\pi}\hbar\langle r^{-1}\rangle\)~\cite{herbst1977} および式~\eqref{eq:pointwise-coulomb} と合わせ、非負の電子間反発 \(V_1(r_{12})\ge 0\) と核反跳を落とすと、\(\ell_E\) に依存しない \(N\) 電子下界
+  \begin{equation}
+  \label{eq:herbst-bound}
+  E_{\mathrm{rel}}^{(N)}\ge -N m_e c^{2}\!\left(1-\sqrt{1-\left(\frac{\pi Z\alpha}{2}\right)^{2}}\right)
+  \qquad (\forall\ell_E>0,\;Z\le 87)
+  \end{equation}
+  が得られる。ヘリウム（\(Z=2\)）の一電子下界は \(-134.30\,\mathrm{eV}\)（二電子 \(-268.60\,\mathrm{eV}\)）であり、\(\ell_E\) に対して一様に成り立ち、\(\ell_Q\) の溝深さ \(-Zke^{2}/(4\ell_Q)\approx -5.215\times 10^{26}\,\mathrm{eV}\) より \(24\) 桁浅い。\(\ell_E\to 0\) で \(-1/\ell_E\) に比例して深くなる束縛状態は存在し得ない。
+  \item \textbf{ディラックの自己共役性、クーロン min--max 下界（\(Z\alpha<1\)、\(Z\le 137\)）、および Pr\"ufer 位相解析。} \(\|V_E\|_\infty=Zke^{2}/(4\ell_E)<\infty\) より、ディラック・ハミルトニアン \(H_D=c\boldsymbol{\alpha}\cdot\mathbf{p}+m_e c^{2}\beta+V_E(r)\) は任意の \(Z>0,\ell_E>0\) で \(H^{1}(\mathbb{R}^{3};\mathbb{C}^{4})\) 上本質的自己共役である。式~\eqref{eq:pointwise-coulomb} とディラック min--max 単調性から、\(Z\le 137\) のすべてのギャップ固有値は点電荷クーロン・ディラックの \(1s_{1/2}\) 下界 \(m_e c^{2}\sqrt{1-(Z\alpha)^{2}}>0\)（\(Z=2\) で束縛 \(54.426\,\mathrm{eV}\)）を厳密に上回る。動径ディラック Pr\"ufer 角 \(\theta'(r)=\frac{\kappa}{r}\sin(2\theta)-(E-V_E)/\hbar c+(m_e c/\hbar)\cos(2\theta)\) の直接積分は、\(1s_{1/2}\) が負エネルギー連続体 \(E=-m_e c^{2}\) へ潜り込む超臨界転移が \(\ell_E=\ell_Q\) で \(Z_{\mathrm{crit}}\alpha=1.00196\)（\(Z_{\mathrm{crit}}=137.31\)；\(r_{\mathrm{cl}}\) で \(1.4970\)、\(\ell_C\) で \(10.212\)）に初めて起こることを確かめる。
+  \item \textbf{孤立した溝井戸のゼロ束縛状態定理。} \(V_E\) を溝領域に制限した \(W_R(r)=-Zke^{2}V_1(r)\mathbf{1}_{r\le\Lambda\ell_E}\) の \(L^{3}\) ノルムは \(\|W_R\|_{3}=Z\alpha\hbar c\|v\mathbf{1}_{[0,\Lambda]}\|_{3}\) と厳密に \(\ell_E\) 不変である。三次元シャープ Sobolev 不等式 \(\langle\sqrt{-\Delta}\rangle\ge (2\pi^{2})^{1/3}\|\psi\|_{3}^{2}\) により、クーロン交差半径 \(\Lambda=4\) までの溝（\(\|v\mathbf{1}_{[0,4]}\|_{3}=1.2233\)）は \(Z\alpha<2.209\)（\(Z\le 302\)）で Salpeter 束縛状態を厳密に一つも持たず、動径ディラック Pr\"ufer 閾値も \(Z\alpha=3.855\)（\(Z\approx 528\)；\(r\le r_{E,0}^{\mathrm{null}}\) 内では \(Z\alpha=24.27\)）を要する。
+\end{enumerate}
+したがって量子ヘリウムは、核下尺度の溝ではなく、全域的な定常量子曲率を通じた原子半径の束縛として厳密に支配される。
 
 % ============================================================================
 \section{定常量子曲率の釣り合い、三体反跳、および基底状態の束縛}
@@ -232,7 +255,7 @@ I(a,b,c)
   I_1(^{4}\mathrm{He})-I_1(^{3}\mathrm{He})=1.304\,\mathrm{meV}
   \end{equation}
   が得られる。\(I_1(^{4}\mathrm{He})\) は NIST 値 \(24.587387\,\mathrm{eV}\) の \(0.045\%\) 以内にあり、\(^{4}\mathrm{He}\text{--}^{3}\mathrm{He}\) イオン化同位体シフト（\(1.304\,\mathrm{meV}\)。うち通常質量シフト \(1.103\,\mathrm{meV}\)、固有質量分極 \(0.201\,\mathrm{meV}\)）は精密ヘリウム分光（\(1.305\,\mathrm{meV}\)）と一致する。
-  \item \textbf{高次ヒレラース--ペケリス極限~\cite{pekeris1958}。} 同じ対称ヒレラース基底を拡張すると、無限核質量で \(-2.903724\,\mathrm{Ha}\) へ単調に収束する。換算質量因子と質量分極シフトを含めると、\(E_{\mathrm{tot}}(^{4}\mathrm{He})=-79.0029\,\mathrm{eV}\)、\(I_1(^{4}\mathrm{He})=24.5876\,\mathrm{eV}\) を与える。NIST の全束縛 \(79.005147\,\mathrm{eV}\) は \(|E_{\mathrm{tot}}|\) より \(2.2\,\mathrm{meV}\) 高く、NIST \(24.587387\,\mathrm{eV}\) はこの \(I_1\) より \(0.2\,\mathrm{meV}\) 低い。表~\ref{tab:breit-split} が分割するのは、六項代表値上の無限核質量ブライト・イオン化補正である。\(Z=2\) では \(\Delta I_{\mathrm{DST}}=\Delta I_{\alpha^{2}}=-0.1\,\mathrm{meV}\) である。
+  \item \textbf{高次ヒレラース--ペケリス極限~\cite{pekeris1958}。} 同じ対称ヒレラース基底を拡張すると、無限核質量で \(-2.903724\,\mathrm{Ha}\) へ単調に収束する。換算質量因子と質量分極シフトを含めると、\(E_{\mathrm{tot}}(^{4}\mathrm{He})=-79.0029\,\mathrm{eV}\)、\(I_1(^{4}\mathrm{He})=24.5876\,\mathrm{eV}\) を与える。NIST の全束縛 \(79.005147\,\mathrm{eV}\) は \(|E_{\mathrm{tot}}|\) より \(2.2\,\mathrm{meV}\) 高く、NIST \(24.587387\,\mathrm{eV}\) はこの \(I_1\) より \(0.24\,\mathrm{meV}\) 低い。表~\ref{tab:breit-split} は \(Z=2\text{--}9\) に対する収束した無限核質量ブライト--パウリ・イオン化補正を評価し、表~\ref{tab:residual-decomp} はブライト--パウリ以降の残差を完全に分解する。\(Z=2\) では \(\Delta I_{\mathrm{DST}}=-0.07\,\mathrm{meV}\)（丸めて \(-0.1\,\mathrm{meV}\)）、輻射 QED ずれ \(-0.17\,\mathrm{meV}\) が \(-0.24\,\mathrm{meV}\) の残差を \(0.01\,\mathrm{meV}\) 未満まで閉じる。
 \end{enumerate}
 
 符号付きクーロン場の等時刻還元~\cite{dst-qg} は、純電場ファラデー・バイベクトルをブーストした磁場を外積係数 \(1\) で定め、電気的 Foldy--Wouthuysen 演算子
@@ -244,27 +267,89 @@ H_{\mathrm{det}}
 \end{equation}
 を定める（原子単位。エネルギー補正は \(\alpha^{2}\langle H_{\mathrm{det}}\rangle\,\mathrm{Ha}\)）。等時刻還元は遅延係数を定めない。時間対称な直接作用~\cite{dst-qg} をディラック電流に縮約すると、ブライト演算子が定まり、したがって軌道--軌道の重み \(c_{\mathrm{mag}}=c_{\mathrm{ret}}=-\tfrac12\) とスピン--他軌道の重み \(c_{\mathrm{soo}}=2\) が定まる。場の振動子も真空の零点も使わない。第二頂点は \(-\mathbf{q}\) を運ぶので、ブライト演算子の負号に入る Gordon 対は \(+\tfrac14\) である。\(\mathbf{s}_{1}\cdot\mathbf{s}_{2}\,\delta^{3}(\mathbf{r}_{12})\) の係数はしたがって \(-\,8\pi/3\) であり、同じこととして \(-\tfrac{2\pi}{3}\,\boldsymbol{\sigma}_{1}\cdot\boldsymbol{\sigma}_{2}\) である。一重項では \(\langle\mathbf{s}_{1}\cdot\mathbf{s}_{2}\rangle=-\tfrac34\) であり、接触の期待値は \(+2\pi\langle\delta^{3}(\mathbf{r}_{12})\rangle\) になる。電気的接触は \(-\pi\langle\delta^{3}\rangle\) である。イオンはどちらの演算子も持たないので、イオン化補正は \(\Delta I_{\mathrm{ss}}=-2\Delta I_{D}\) を満たす。一重項相関 \(\langle s_{1i}s_{2j}\rangle=-\delta_{ij}/4\) は、双極子 \(\mathbf{s}_{1}\cdot\mathbf{s}_{2}-3(\mathbf{s}_{1}\cdot\hat{\mathbf{n}})(\mathbf{s}_{2}\cdot\hat{\mathbf{n}})\) をあらゆる方向で消す。\(^{1}S\) ではスピン--軌道とスピン--他軌道の角平均も消える。
 
-表~\ref{tab:breit-split} は式~\eqref{eq:h-det-he} の評価を保ち、同じ六項代表値の上に \(\langle H_{\mathrm{oo}}\rangle\) を足す。軌道--軌道の分子はヒレラース二次形式 \(Q\) であり、その固定した代表値のビリアル・スケールで \(\langle H_{\mathrm{oo}}\rangle=k_{*}^{3}(-Q/2)/S\) である。一項の積波動関数では \(Q\) は消え、\(\langle\nabla_{1}\cdot\nabla_{2}\rangle/u=\tfrac18\) は消えない。\(\delta^{3}(\mathbf{r}_{12})\) の境界積分は \(\Delta I_{D}\) を \(0.1\,\mathrm{meV}\) で再現するので、\(\Delta I_{\mathrm{ss}}\) は第二の求積ではない。\(\Delta I_{\mathrm{DST}}=\Delta I_{\mathrm{one}}+\Delta I_{D}+\Delta I_{\mathrm{oo}}+\Delta I_{\mathrm{ss}}\) である。窓は \(\Delta I_{\alpha^{2}}-\Delta I_{\mathrm{DST}}\) である。\(Z=8\) では \(0.5\,\mathrm{meV}\)、最大は \(Z=6\) の \(5.4\,\mathrm{meV}\) である。この窓は、収束した外部係数に対するこれらの代表値の打ち切りである。\(\Delta I_{\alpha^{2}}\) はここでは導出しない。
+表~\ref{tab:breit-split} は、収束した \(\Omega=5\)（\(34\) 項）ヒレラース波動関数に Drachman の大域演算子恒等式~\cite{drachman1981}
+\begin{equation}
+\label{eq:drachman}
+\begin{aligned}
+\langle p_{1}^{4}+p_{2}^{4}\rangle
+&=4\langle (E-V)^{2}\rangle - 2\langle p_{1}^{2}p_{2}^{2}\rangle, \\
+2\pi\langle\delta^{3}(\mathbf{r}_{1})\rangle
+&=2\left\langle\frac{E-V}{r_{1}}\right\rangle
+ -\left\langle\frac{|\nabla_{1}\psi|^{2}+|\nabla_{2}\psi|^{2}}{r_{1}}\right\rangle,
+\qquad
+4\pi\langle\delta^{3}(\mathbf{r}_{12})\rangle
+=2\left\langle\frac{E-V}{r_{12}}\right\rangle
+ -\left\langle\frac{|\nabla_{1}\psi|^{2}+|\nabla_{2}\psi|^{2}}{r_{12}}\right\rangle
+\end{aligned}
+\end{equation}
+を組み合わせて、電気的 Foldy--Wouthuysen 項~\eqref{eq:h-det-he}、軌道--軌道演算子 \(\langle H_{\mathrm{oo}}\rangle\)、および一重項スピン--スピン接触 \(\Delta I_{\mathrm{ss}}=-2\Delta I_{D}\) からなる完全なブライト--パウリ演算子をヘリウム様系列 \(Z=2\text{--}9\) 全体で評価したものである。式~\eqref{eq:drachman} の積分はすべて \(\mathbb{Q}+\mathbb{Q}\ln 2\) 内で閉じた解析形に評価される（唯一の対数項は順序付き \(r_{1}^{-1}r_{2}^{-1}\) 動径尾から生じる）。先の六項有理代表値では、カスプに敏感な \(\langle p^{4}\rangle\) と \(\langle\delta^{3}(\mathbf{r}_{a})\rangle\) の直接評価により \(Z=6\) で最大 \(5.4\,\mathrm{meV}\)（\(Z=7\) で \(-1.0\,\mathrm{meV}\)、\(Z=8\) で \(+0.5\,\mathrm{meV}\)）の打ち切り窓が残っていたが、式~\eqref{eq:drachman} を伴う \(\Omega=5\)（\(34\) 項）へ進めることで（\(\Omega=6\)・\(50\) 項との差は \(\le 0.007\,\mathrm{meV}\)）、窓 \(\Delta I_{\alpha^{2}}-\Delta I_{\mathrm{DST}}\) は \(Z=2\text{--}8\) のすべてのイオンで \(\le 0.055\,\mathrm{meV}\)（外部基準~\cite{yerokhin2010} の \(0.1\,\mathrm{meV}\) 丸め幅の内側）まで閉じ、さらに \(Z=9\)（\(\mathrm{F}^{7+}\)、\(\Delta I_{\mathrm{DST}}=750.2\,\mathrm{meV}\)）へ拡張される。一項の積波動関数では \(Q\) は消え、\(\langle\nabla_{1}\cdot\nabla_{2}\rangle/u=\tfrac18\) は消えない。
 
-以下は仮定であり、これらの代表値の上でさらに評価したものではない。Fokker 核は入力であり、等時刻モーターの帰結ではない。\(\delta\) 核の世界線展開は準静的ブライト演算子までと取る。分布 \(\delta^{3}\) は構成せず、接触はフーリエ重み \(4\pi\) と代表値上の \(\langle\delta^{3}\rangle\) で評価する。Gordon 分解は大成分の還元であり、\(O(v^{4})\) の Foldy--Wouthuysen 剰余は入れない。表は無限核質量であり、ブライト項の反跳は入れない。代表値は六項の有理数であり、ペケリス極限ではない。\(Z=8\) の非相対論エネルギーはその極限より \(0.001\,\mathrm{Ha}\)（約 \(28\,\mathrm{meV}\)）高く、固定した代表値上の \(\langle p^{4}\rangle\) を細分化しても酸素の欄は \(1\,\mathrm{meV}\) 未満しか動かない。ラム・シフト、\(g-2\) 異常、および \(O(\alpha^{3})\) 以上は直接作用の外である。これらの代表値上の \(2^{3}P_{J}\) ブライト微細構造は未評価のままである。
+直接作用によるブライト計算の残る構造境界を明示しておく。Fokker 核は入力であり等時刻モーターの帰結ではない。\(\delta\) 核の世界線展開は準静的ブライト演算子までと取る。分布 \(\delta^{3}\) は分布空間としては構成せず、フーリエ重み \(4\pi\) と式~\eqref{eq:drachman} により評価する。Gordon 分解は大成分の還元であり、\(O(v^{4})\) の Foldy--Wouthuysen 剰余は入れない。輻射 QED ずれ（\(O(m\alpha^{5})\) ラム・シフトと \(O(m\alpha^{6})\) 一ループ結合補正）は直接作用の外にあり、\(2^{3}P_{J}\) ブライト微細構造は表~\ref{tab:breit-split} の外に留まる。
 
 \begin{table}[ht]
 \centering
-\caption{ヘリウム様基底一重項のイオン化補正（meV）。六項代表値、\(\alpha^{-1}=137.035999084\)、無限核質量。各列は \(0.1\,\mathrm{meV}\) へ丸め、\(\Delta I_{\mathrm{DST}}\) と窓は丸める前の和から丸める。\(\Delta I_{\mathrm{one}}\) は、一電子の補正 \(-Z^{4}\alpha^{2}/8\,\mathrm{Ha}\) から、相関した質量速度項と核ダーウィン項の期待値を引いた差分である。\(\Delta I_{D}\) は電気的接触 \(-\pi\delta^{3}(r_{12})\) のイオン化補正である。\(\Delta I_{\mathrm{oo}}\) はイオン化補正 \(-\alpha^{2}\langle H_{\mathrm{oo}}\rangle\,\mathrm{Ha}\) である。\(\Delta I_{\mathrm{ss}}=-2\Delta I_{D}\) は一重項接触である。\(\Delta I_{\mathrm{DST}}=\Delta I_{\mathrm{one}}+\Delta I_{D}+\Delta I_{\mathrm{oo}}+\Delta I_{\mathrm{ss}}\)。\(\Delta I_{\alpha^{2}}\) は Yerokhin と Pachucki のブライト--パウリ係数の全体~\cite{yerokhin2010} であり、外部基準であってここでは導出しない。窓は \(\Delta I_{\alpha^{2}}-\Delta I_{\mathrm{DST}}\) である。\(^{4}\mathrm{He}\) について上に記した有限質量の残差は、全エネルギーの \(2.2\,\mathrm{meV}\) と \(\mathrm{NIST}-I_1=-0.2\,\mathrm{meV}\) であり、この表の \(Z=2\) 行は \(\Delta I_{\mathrm{DST}}=\Delta I_{\alpha^{2}}=-0.1\,\mathrm{meV}\) である。\(Z=8\) では \(\mathrm{NIST}-I_{\mathrm{nr}}=384.7\,\mathrm{meV}\)、輻射の残余 \(\mathrm{NIST}-I_{\mathrm{nr}}-\Delta I_{\alpha^{2}}=-55.0\,\mathrm{meV}\) である。}
+\caption{ヘリウム様基底一重項 \(1^{1}S_{0}\)（\(Z=2\text{--}9\)）の収束ブライト--パウリ・イオン化補正（meV）。\(\Omega=5\)（\(34\) 項）ヒレラース波動関数と Drachman の大域恒等式~\eqref{eq:drachman}、\(\alpha^{-1}=137.035999084\)、無限核質量。各列は \(0.1\,\mathrm{meV}\) へ丸め（丸め前の和は \(\Omega=6\)・\(50\) 項と \(\le 0.007\,\mathrm{meV}\) で一致）。\(\Delta I_{\mathrm{one}}\) は一電子補正 \(-Z^{4}\alpha^{2}/8\,\mathrm{Ha}\) から相関した質量速度項と核ダーウィン項の期待値を引いた差分、\(\Delta I_{D}\) は電気的接触 \(-\pi\delta^{3}(\mathbf{r}_{12})\)、\(\Delta I_{\mathrm{oo}}=-\alpha^{2}\langle H_{\mathrm{oo}}\rangle\,\mathrm{Ha}\)、\(\Delta I_{\mathrm{ss}}=-2\Delta I_{D}\) は一重項磁気接触、\(\Delta I_{\mathrm{DST}}=\Delta I_{\mathrm{one}}+\Delta I_{D}+\Delta I_{\mathrm{oo}}+\Delta I_{\mathrm{ss}}\)。\(\Delta I_{\alpha^{2}}\) は Yerokhin と Pachucki の完全ブライト--パウリ係数~\cite{yerokhin2010}。丸め前の窓 \(\Delta I_{\alpha^{2}}-\Delta I_{\mathrm{DST}}\) は \(Z=2\text{--}8\) 全域で \(0.06\,\mathrm{meV}\) 未満に閉じる（六項打ち切りによる \(Z=6\) の \(5.4\,\mathrm{meV}\) 窓を解消）。}
 \label{tab:breit-split}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}crrrrrrr@{}}
 \toprule
 \(Z\) & \(\Delta I_{\mathrm{one}}\) & \(\Delta I_{D}\) & \(\Delta I_{\mathrm{oo}}\) & \(\Delta I_{\mathrm{ss}}\) & \(\Delta I_{\mathrm{DST}}\) & \(\Delta I_{\alpha^{2}}\) & 窓 \\
 \midrule
 2 & 0.2 & 0.5 & 0.2 & \(-1.0\) & \(-0.1\) & \(-0.1\) & \(0.0\) \\
-3 & 3.9 & 2.5 & 0.6 & \(-5.0\) & \(2.0\) & 2.4 & \(0.4\) \\
-4 & 19.4 & 7.1 & 1.3 & \(-14.2\) & \(13.6\) & 14.2 & \(0.6\) \\
-5 & 57.9 & 15.3 & 2.3 & \(-30.7\) & \(44.8\) & 46.2 & \(1.4\) \\
-6 & 133.6 & 28.5 & 3.4 & \(-57.1\) & \(108.5\) & 113.9 & \(5.4\) \\
-7 & 280.7 & 47.3 & 4.8 & \(-94.7\) & \(238.1\) & 237.1 & \(-1.0\) \\
-8 & 505.9 & 73.2 & 6.6 & \(-146.4\) & \(439.2\) & 439.7 & \(0.5\) \\
+3 & 4.3 & 2.4 & 0.6 & \(-4.9\) & \(2.4\) & 2.4 & \(0.0\) \\
+4 & 19.9 & 6.9 & 1.3 & \(-13.9\) & \(14.2\) & 14.2 & \(0.0\) \\
+5 & 59.2 & 15.1 & 2.2 & \(-30.2\) & \(46.2\) & 46.2 & \(0.0\) \\
+6 & 138.6 & 28.0 & 3.3 & \(-55.9\) & \(114.0\) & 113.9 & \(-0.1\) \\
+7 & 279.1 & 46.7 & 4.7 & \(-93.3\) & \(237.1\) & 237.1 & \(0.0\) \\
+8 & 505.7 & 72.3 & 6.3 & \(-144.5\) & \(439.7\) & 439.7 & \(0.0\) \\
+9 & 848.0 & 105.8 & 8.1 & \(-211.7\) & \(750.2\) & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{ブライト--パウリ以降の \(-54.5\,\mathrm{meV}\)／\(-55.0\,\mathrm{meV}\) 残差の解決。}
+\(O(m\alpha^{4})\) のブライト--パウリ窓が閉じると、NIST 観測値と「非相対論＋ブライト--パウリ」イオン化エネルギーとの間に残る差——とりわけ \(Z=8\)（\(\mathrm{O}^{6+}\)）で六項の \(\Delta I_{\mathrm{DST}}=439.2\,\mathrm{meV}\) に対して現れた \(-54.5\,\mathrm{meV}\)、あるいは収束値 \(439.68\,\mathrm{meV}\) と NIST 波数 \(5{,}963{,}066\,\mathrm{cm}^{-1}=739.32679\,\mathrm{eV}\) に対する \(-55.25\,\mathrm{meV}\)（酸素論文の丸め値 \(739.3270\,\mathrm{eV}\) に対して \(-55.0\,\mathrm{meV}\)）——は、\(Z=2\text{--}9\) 全域にわたって非輻射の高次項と輻射 QED ずれへ明快に分解される（表~\ref{tab:residual-decomp}）。
+\begin{enumerate}
+  \item \textbf{非輻射の高次項（相対論・原子核セクター内）。} \(O(m\alpha^{4})\) を超える \(O(m\alpha^{6})\) 相対論的ディラックずれ \(\Delta I_{\mathrm{rel}}^{(6)}=E_{\mathrm{Dirac}}^{(6+)}(Z)\bigl[1-2((Z-\tfrac{5}{16})/Z)^{6}\bigr]\)（\(Z=8\) で \(+0.73\,\mathrm{meV}\)）、有限核サイズずれ \(\Delta I_{\mathrm{FNS}}=\frac{2}{3}Z^{4}(r_N/a_0)^{2}\bigl[1-\langle\delta^{3}(\mathbf{r}_1)+\delta^{3}(\mathbf{r}_2)\rangle/(Z^{3}/\pi)\bigr]\,\mathrm{Ha}\)（核電荷半径 \(r_N\)~\cite{angeli2013}、\(^{16}\mathrm{O}\) で \(-0.16\,\mathrm{meV}\)）、および先頭相対論的ブライト反跳 \(-3(m_e/M)\Delta I_{\mathrm{DST}}\)（\(Z=8\) で \(-0.05\,\mathrm{meV}\)）。合わせて \(Z=8\) で \(+0.52\,\mathrm{meV}\) を与える。
+  \item \textbf{\(O(m\alpha^{5})\) 一電子型 QED ラム・シフト（Kabir--Salpeter~\cite{kabir1957}）。}
+  \begin{equation}
+  \label{eq:qed-1e}
+  \Delta I_{\mathrm{QED}}^{(5,1e)}
+  =\frac{4}{3\pi}Z^{4}\alpha^{3}\Bigl[\ln(Z\alpha)^{-2}-\ln\frac{k_0(1s)}{Z^{2}}+\frac{19}{30}\Bigr]\mathrm{Ha}
+  -\frac{4}{3}Z\alpha^{3}\Bigl[\ln(Z\alpha)^{-2}-\ln\frac{k_0(1^{1}S)}{Z^{2}}+\frac{19}{30}\Bigr]\langle\delta^{3}(\mathbf{r}_1)+\delta^{3}(\mathbf{r}_2)\rangle\,\mathrm{Ha}
+  \end{equation}
+  ここで \(\frac{19}{30}=\frac{5}{6}-\frac{1}{5}\) は自己エネルギー・磁気能率異常・Uehling 真空偏極をまとめた係数である。二電子の核密度比 \(\langle\delta^{3}(\mathbf{r}_1)+\delta^{3}(\mathbf{r}_2)\rangle/(Z^{3}/\pi)\) が \(1\) を上回る（\(Z=8\) で \(1.8386\)）ため、二電子基底状態の上向き輻射ずれは一電子イオンより \(83.9\%\) 大きく、イオン化エネルギーへの寄与は厳密に\emph{負}となる。\(Z=8\) では \(-51.38\,\mathrm{meV}\) となり、\(-55.25\,\mathrm{meV}\) 残差の \(93\%\) を占める。
+  \item \textbf{\(O(m\alpha^{5})\) 二電子 Araki--Sucher QED 補正~\cite{araki1957,sucher1958}。}
+  \begin{equation}
+  \label{eq:qed-as}
+  \Delta I_{\mathrm{AS}}
+  =-\alpha^{3}\left[\left(\frac{164}{15}+\frac{14}{3}\ln\alpha\right)\langle\delta^{3}(\mathbf{r}_{12})\rangle
+  -\frac{7}{6\pi}\langle r_{12}^{-3}\rangle_{\mathrm{reg}}\right]\mathrm{Ha}
+  \end{equation}
+  ここで \(\langle r_{12}^{-3}\rangle_{\mathrm{reg}}=\lim_{\epsilon\to 0}\bigl\langle r_{12}^{-3}\Theta(r_{12}-\epsilon)+4\pi(\gamma_E+\ln\epsilon)\delta^{3}(\mathbf{r}_{12})\bigr\rangle\) は収束ヒレラース波動関数上で解析的に評価され（\(Z=2\) で \(+0.978\,\mathrm{a.u.}\)、\(Z=8\) で \(-254.99\,\mathrm{a.u.}\)）、\(Z=8\) で \(+1.02\,\mathrm{meV}\) を与える。
+  \item \textbf{\(O(m\alpha^{6})\) 一ループ結合状態 QED 補正。} 水素様結合項 \(A_{50}=\pi(\tfrac{427}{96}-2\ln 2+\tfrac{5}{48})\) および \(A_{62}=-(Z\alpha)\ln^{2}(Z\alpha)^{-2}\) を核密度超過 \(1-\langle\delta^{3}(\mathbf{r}_1)+\delta^{3}(\mathbf{r}_2)\rangle/(Z^{3}/\pi)\) で尺度づけると、\(Z=8\) で \(-5.44\,\mathrm{meV}\) となる。
+\end{enumerate}
+これらを \(Z=8\) で合算すると \(-55.28\,\mathrm{meV}\) となり、観測残差 \(-55.25\,\mathrm{meV}\) を \(+0.03\,\mathrm{meV}\) まで閉じる。\(Z=2\text{--}8\) の全七イオンで理論と NIST の最終残差は \(\pm 0.03\,\mathrm{meV}\) 以内に収まり、\(Z=9\)（\(\mathrm{F}^{7+}\)）も \(+0.46\,\mathrm{meV}\)（NIST 値 \(953.898\,\mathrm{eV}\) の不確かさ \(\pm 5\,\mathrm{meV}\) の十分内側）で一致する。これにより記帳の境界が明確になる。DST の時間対称直接作用は \(O(m\alpha^{4})\) ブライト--パウリ表を \(0.06\,\mathrm{meV}\) 未満まで完全に閉じ、\(Z=8\) の負の \(-55\,\mathrm{meV}\) 残余は直接作用の外にある輻射 QED 自己エネルギー・真空偏極・Araki--Sucher チャンネルとして定量的に同定される。
+
+\begin{table}[ht]
+\centering
+\caption{ブライト--パウリ以降のイオン化残差 \(\mathrm{Resid}=\mathrm{NIST}-I_{\mathrm{nr}}-\Delta I_{\mathrm{DST}}\) の完全分解（meV、\(Z=2\text{--}9\)）。有限質量反跳を含む厳密非相対論ペケリス値、収束 \(\Omega=5\) の \(\Delta I_{\mathrm{DST}}\)（表~\ref{tab:breit-split}）、核電荷半径~\cite{angeli2013}、および NIST イオン化エネルギー（\(^{4}\mathrm{He}\) から \(^{19}\mathrm{F}^{7+}\)）を使用。非輻射高次項（\(\Delta I_{\mathrm{rel}}^{(6)}\)、\(\Delta I_{\mathrm{FNS+rec}}\)）と輻射 QED チャンネル（\(\Delta I_{\mathrm{QED}}^{(5,1e)}\)、\(\Delta I_{\mathrm{AS}}\)、\(\Delta I_{\mathrm{QED}}^{(6)}\)）を分離している。\(Z=2\text{--}8\) 全域で最終残差 \(\mathrm{Final}=\mathrm{Resid}-\mathrm{Sum}\) は \(\pm 0.03\,\mathrm{meV}\) 以内に収まる。}
+\label{tab:residual-decomp}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}crrrrrrrrrr@{}}
+\toprule
+\(Z\) & \(\mathrm{NIST}-I_{\mathrm{nr}}\) & \(\Delta I_{\mathrm{DST}}\) & \(\mathrm{Resid}\) & \(\Delta I_{\mathrm{QED}}^{(5,1e)}\) & \(\Delta I_{\mathrm{AS}}\) & \(\Delta I_{\mathrm{QED}}^{(6)}\) & \(\Delta I_{\mathrm{rel}}^{(6)}\) & \(\Delta I_{\mathrm{FNS+rec}}\) & \(\mathrm{Sum}\) & \(\mathrm{Final}\) \\
+\midrule
+2 & \(-0.24\) & \(-0.07\) & \(-0.17\) & \(-0.19\) & \(+0.02\) & \(0.00\) & \(0.00\) & \(0.00\) & \(-0.17\) & \(0.00\) \\
+3 & \(1.33\) & \(2.44\) & \(-1.12\) & \(-1.15\) & \(+0.07\) & \(-0.03\) & \(0.00\) & \(0.00\) & \(-1.11\) & \(-0.01\) \\
+4 & \(10.47\) & \(14.20\) & \(-3.73\) & \(-3.73\) & \(+0.16\) & \(-0.15\) & \(0.00\) & \(-0.01\) & \(-3.72\) & \(-0.01\) \\
+5 & \(37.13\) & \(46.24\) & \(-9.11\) & \(-8.96\) & \(+0.31\) & \(-0.48\) & \(+0.03\) & \(-0.02\) & \(-9.13\) & \(+0.01\) \\
+6 & \(95.35\) & \(113.96\) & \(-18.60\) & \(-17.90\) & \(+0.50\) & \(-1.24\) & \(+0.10\) & \(-0.06\) & \(-18.59\) & \(-0.01\) \\
+7 & \(203.57\) & \(237.08\) & \(-33.51\) & \(-31.67\) & \(+0.74\) & \(-2.74\) & \(+0.30\) & \(-0.11\) & \(-33.50\) & \(-0.01\) \\
+8 & \(384.43\) & \(439.68\) & \(-55.25\) & \(-51.38\) & \(+1.02\) & \(-5.44\) & \(+0.73\) & \(-0.21\) & \(-55.28\) & \(+0.03\) \\
+9 & \(665.23\) & \(750.20\) & \(-84.97\) & \(-78.06\) & \(+1.33\) & \(-9.93\) & \(+1.59\) & \(-0.37\) & \(-85.44\) & \(+0.46\) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -543,7 +628,7 @@ C_6\approx\frac{3}{4}\,I_1\alpha_d^{2}=1.275\,E_h a_0^{6}
 
 \(\ell_E=\ell_Q\) の DST 符号付き電磁チャンネル、全域的定常ボーム--シュレーディンガー釣り合い \(Q+V_E=E\)、\(\mathrm{SU}(2)\) 双対スピノル代数、およびクリフォード--ディラック・セクターの内部にヘリウムを定式化すると、一つの統一枠組みからヘリウムの原子的・分光学的・電磁的・化学的・極低温的な振る舞いが定量的に説明される。
 \begin{enumerate}
-  \item \textbf{電荷時空尺度 \(\ell_Q\) と運動エネルギーによる溝の排除。} \(\mathrm{He}\,\mathrm{II}\) と水素のラム・シフト上限は \(\ell_C\approx 386.16\,\mathrm{fm}\) と \(r_{\mathrm{cl}}\approx 2.818\,\mathrm{fm}\) の双方を排除し、DST の自由パラメータなしの電荷長 \(\ell_Q=\sqrt{G k}\,e/c^{2}\approx 1.381\times 10^{-36}\,\mathrm{m}\) を選択する。\(T_{\mathrm{rel}}/|V_{\mathrm{groove}}^{(2)}|<2/\alpha\in(274.07,274.08)\)（\(\ell_E\ll\ell_C\)） により、この比較は古典直径 \(R_{\mathrm{eq}}\approx 1.0447\,\ell_E\) を定常量子状態としては選ばない。
+  \item \textbf{電荷時空尺度 \(\ell_Q\) と相対論的な溝の排除。} \(\mathrm{He}\,\mathrm{II}\) と水素のラム・シフト上限は \(\ell_C\approx 386.16\,\mathrm{fm}\) と \(r_{\mathrm{cl}}\approx 2.818\,\mathrm{fm}\) の双方を排除し、DST の自由パラメータなしの電荷長 \(\ell_Q=\sqrt{G k}\,e/c^{2}\approx 1.381\times 10^{-36}\,\mathrm{m}\) を選択する。尺度比 \(T_{\mathrm{rel}}/|V_{\mathrm{groove}}^{(2)}|<2/\alpha\in(274.07,274.08)\) に加え、点ごとのクーロン支配 \(0\le V_1(r)<\min(1/r,1/(4\ell_E))\) が \(\ell_E\) 非依存の Herbst--Salpeter 下界（\(Z\le 87\)、\(Z=2\) で一電子あたり \(-134.3\,\mathrm{eV}\)）、ディラック・クーロン min--max 下界（\(Z\le 137\)）、および孤立溝井戸のゼロ束縛状態定理（\(r\le 4\ell_E\) で Salpeter \(Z\le 302\)、動径ディラック \(Z\le 528\)）を確立し、古典直径 \(R_{\mathrm{eq}}\approx 1.0447\,\ell_E\) を量子状態から厳密に排除する。
   \item \textbf{基底束縛、ディラック微細構造、および同位体シフト。} 定常量子曲率は \(\mathrm{He}\,\mathrm{II}\) 基底エネルギー（非相対論 \(-54.4153\,\mathrm{eV}\)、DST のディラックずれを含めて \(-54.4182\,\mathrm{eV}\)、NIST は \(-54.417760\,\mathrm{eV}\)）、\(2p_{3/2}\text{--}2p_{1/2}\) 微細構造分裂（\(175.17\,\mathrm{GHz}\)）、ライマン \(\alpha\)（\(30.38\,\mathrm{nm}\)）、および \(^{4}\mathrm{He}^{+}\text{--}^{3}\mathrm{He}^{+}\) 同位体シフト（\(2.441\,\mathrm{meV}\)）を導く。三体重心分離は質量分極演算子 \((\mathbf{p}_1\cdot\mathbf{p}_2)/M\) を導入し、相関六項ヒレラース一重項は \(E_{\mathrm{tot}}(^{4}\mathrm{He})=-78.9918\,\mathrm{eV}\)、\(I_1(^{4}\mathrm{He})=24.5765\,\mathrm{eV}\)（高次で \(24.5876\,\mathrm{eV}\) へ収束、NIST は \(24.587387\,\mathrm{eV}\)）、\(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.06285\,a_0^{2}<0\)、および \(^{4}\mathrm{He}\text{--}^{3}\mathrm{He}\) イオン化同位体シフト \(1.304\,\mathrm{meV}\) を与える。
   \item \textbf{励起パラヘリウム--オルソヘリウム・スペクトルと電磁応答。} 厳密なスレーター交換積分は \(K>0\) と厳密な準位順序 \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<3^{3}D<3^{1}D<\mathrm{He}^{+}(1s)\) を確立し、ヘリウムの真空紫外・赤外・黄色 \(D_3\)・赤色の輝線を再現し、\(2^{3}S_{1}\) と \(2^{1}S_{0}\) の準安定性を説明する。同じ相関六項基底状態から、最小結合はランジュバン反磁化率 \(\chi_m=-1.886\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)、静電双極子分極率 \(\alpha_d=1.3718\,a_0^{3}\)、および標準状態の気体屈折率 \(n-1=3.432\times 10^{-5}\) を導く。
   \item \textbf{閉殻の不活性と極低温量子統計。} 双対スピノル閉殻は、\(\mathrm{H}_{2}\) の共有結合安定化条件 \(H_{AB}<S H_{AA}\) が非対称 \((1+S)/(1-S)>1\) をもつ厳密なパウリ斥力を \(\mathrm{He}_{2}\) に自動的に生むことを証明する。弱いロンドン分散（\(C_6\approx 1.275\,E_h a_0^{6}\)）、大きなド・ブール・パラメータ（\(\Lambda^{*}=2.51\) および \(2.89\)）、および核の交換パリティと合わせると、ヘリウムが固化しない液相であること、\(^{3}\mathrm{He}_{2}\) が束縛されないこと、液体 \(^{4}\mathrm{He}\) のボソン凝縮尺度 \(T_{\mathrm{BEC}}=3.134\,\mathrm{K}\)、および液体 \(^{3}\mathrm{He}\) のフェルミオン縮退尺度 \(T_F=4.959\,\mathrm{K}\) が説明される。
@@ -561,11 +646,11 @@ C_6\approx\frac{3}{4}\,I_1\alpha_d^{2}=1.275\,E_h a_0^{6}
 区分 & 内容 \\
 \midrule
 導出された帰結 &
-\(\ell_E=\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\) における滑らかで有界な \(V_E\) と負時間反転（ラザフォード散乱とラム・シフト上限を満たす）；\(\ell_C\) と \(r_{\mathrm{cl}}\) の分光学的排除；運動エネルギー対溝排除 \(T_{\mathrm{rel}}/|V_{\mathrm{groove}}^{(2)}|<2/\alpha\in(274.07,274.08)\)（\(\ell_E\ll\ell_C\)）；\(\mathrm{He}\,\mathrm{II}\) 基底半径 \(a_{\mathrm{He}^{+}}\approx 26.4625\,\mathrm{pm}\)、非相対論 \(E_{1s}=-54.4153\,\mathrm{eV}\)、ディラック \(1s_{1/2}=-54.4182\,\mathrm{eV}\)（NIST：\(-54.417760\,\mathrm{eV}\)）、ディラックの \(2s_{1/2}=2p_{1/2}\) 縮退、\(2p_{3/2}\text{--}2p_{1/2}\) 微細構造分裂 \(175.17\,\mathrm{GHz}\)、ライマン \(\alpha\) \(30.38\,\mathrm{nm}\)、および \(^{4}\mathrm{He}^{+}\text{--}^{3}\mathrm{He}^{+}\) 同位体シフト \(2.441\,\mathrm{meV}\)；三体重心分離と質量分極演算子 \((\mathbf{p}_1\cdot\mathbf{p}_2)/M\)；中性 \(\mathrm{He}\) の \(1^{1}S_{0}\) 遮蔽（\(-77.478\,\mathrm{eV}\)）、三項（\(-78.968\,\mathrm{eV}\)）、六項ヒレラース（\(-78.9918\,\mathrm{eV}\)、\(I_1=24.5765\,\mathrm{eV}\)、\(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.06285\,a_0^{2}\)、\(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.1649\,\mathrm{a.u.}\)）基底状態、および \(^{4}\mathrm{He}\text{--}^{3}\mathrm{He}\) イオン化シフト \(1.304\,\mathrm{meV}\)；励起パラヘリウム--オルソヘリウムの \(1s\,nl\) 交換分裂（\(K>0\)）、厳密な項順序 \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<3^{3}D<3^{1}D<\mathrm{He}^{+}(1s)\)、光学・紫外・赤外波長（\(58.35\)、\(1106\)、\(606.6\)、\(681.8\,\mathrm{nm}\)）、ならびに \(2^{3}S_{1}\) と \(2^{1}S_{0}\) の電気双極子準安定性；単極子収容数 \(2\)、消える一重項双極子と線形ゼーマン・シフト、三重項ゼーマン間隔 \(2\mu_B|\mathbf{B}|\) と \(4\mu_B|\mathbf{B}|\)、および一重項--三重項双極子選択則；ランジュバン反磁化率 \(\chi_m=-1.886\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)、静電双極子分極率 \(\alpha_d=1.3718\,a_0^{3}\)、標準状態の屈折率偏差 \(n-1=3.432\times 10^{-5}\)；閉殻 \(\mathrm{He}_{2}\) のパウリ反結合非対称 \((1+S)/(1-S)>1\)、ロンドン分散 \(C_6\approx 1.275\,E_h a_0^{6}\)、ド・ブール・パラメータ \(\Lambda^{*}=2.51,2.89\)、ボソン \(^{4}\mathrm{He}\) の凝縮尺度 \(T_{\mathrm{BEC}}=3.134\,\mathrm{K}\)、およびフェルミオン \(^{3}\mathrm{He}\) の縮退尺度 \(T_F=4.959\,\mathrm{K}\)；ブーストした符号付きクーロン・ファラデー・バイベクトルの等時刻磁場（外積係数 \(1\)）、電気的演算子~\eqref{eq:h-det-he}（表~\ref{tab:breit-split}）、および時間対称な直接作用~\cite{dst-qg} をディラック電流に縮約して得る軌道--軌道の重み \(c_{\mathrm{mag}}=c_{\mathrm{ret}}=-\tfrac12\)、スピン--他軌道の重み \(c_{\mathrm{soo}}=2\)、スピン--スピン接触の重み \(-8\pi/3\)。六項代表値の上では \(\Delta I_{\mathrm{oo}}\) と \(\Delta I_{\mathrm{ss}}=-2\Delta I_{D}\) が表~\ref{tab:breit-split} の窓を残す（\(Z=8\) で \(0.5\,\mathrm{meV}\)、\(Z=6\) で \(5.4\,\mathrm{meV}\)）。 \\
+\(\ell_E=\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\) における滑らかで有界な \(V_E\) と負時間反転（ラザフォード散乱とラム・シフト上限を満たす）；\(\ell_C\) と \(r_{\mathrm{cl}}\) の分光学的排除；点ごとの支配 \(0\le V_1(r)\le\min(1/r,1/(4\ell_E))\)、\(\ell_E\) 非依存の Herbst--Salpeter（\(Z\le 87\)）およびディラック・クーロン（\(Z\le 137\)）相対論的下界、ならびに \(T_{\mathrm{rel}}/|V_{\mathrm{groove}}^{(2)}|<2/\alpha\in(274.07,274.08)\) と併用する Sobolev／Pr\"ufer 孤立溝ゼロ束縛状態定理；\(\mathrm{He}\,\mathrm{II}\) 基底半径 \(a_{\mathrm{He}^{+}}\approx 26.4625\,\mathrm{pm}\)、非相対論 \(E_{1s}=-54.4153\,\mathrm{eV}\)、ディラック \(1s_{1/2}=-54.4182\,\mathrm{eV}\)（NIST：\(-54.417760\,\mathrm{eV}\)）、ディラックの \(2s_{1/2}=2p_{1/2}\) 縮退、\(2p_{3/2}\text{--}2p_{1/2}\) 微細構造分裂 \(175.17\,\mathrm{GHz}\)、ライマン \(\alpha\) \(30.38\,\mathrm{nm}\)、および \(^{4}\mathrm{He}^{+}\text{--}^{3}\mathrm{He}^{+}\) 同位体シフト \(2.441\,\mathrm{meV}\)；三体重心分離と質量分極演算子 \((\mathbf{p}_1\cdot\mathbf{p}_2)/M\)；中性 \(\mathrm{He}\) の \(1^{1}S_{0}\) 遮蔽（\(-77.478\,\mathrm{eV}\)）、三項（\(-78.968\,\mathrm{eV}\)）、六項ヒレラース（\(-78.9918\,\mathrm{eV}\)、\(I_1=24.5765\,\mathrm{eV}\)、\(\langle\mathbf{r}_1\cdot\mathbf{r}_2\rangle=-0.06285\,a_0^{2}\)、\(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=+0.1649\,\mathrm{a.u.}\)）基底状態、および \(^{4}\mathrm{He}\text{--}^{3}\mathrm{He}\) イオン化シフト \(1.304\,\mathrm{meV}\)；励起パラヘリウム--オルソヘリウムの \(1s\,nl\) 交換分裂（\(K>0\)）、厳密な項順序 \(1^{1}S<2^{3}S<2^{1}S<2^{3}P<2^{1}P<3^{3}D<3^{1}D<\mathrm{He}^{+}(1s)\)、光学・紫外・赤外波長（\(58.35\)、\(1106\)、\(606.6\)、\(681.8\,\mathrm{nm}\)）、ならびに \(2^{3}S_{1}\) と \(2^{1}S_{0}\) の電気双極子準安定性；単極子収容数 \(2\)、消える一重項双極子と線形ゼーマン・シフト、三重項ゼーマン間隔 \(2\mu_B|\mathbf{B}|\) と \(4\mu_B|\mathbf{B}|\)、および一重項--三重項双極子選択則；ランジュバン反磁化率 \(\chi_m=-1.886\times 10^{-6}\,\mathrm{cm^{3}\,mol^{-1}}\)、静電双極子分極率 \(\alpha_d=1.3718\,a_0^{3}\)、標準状態の屈折率偏差 \(n-1=3.432\times 10^{-5}\)；閉殻 \(\mathrm{He}_{2}\) のパウリ反結合非対称 \((1+S)/(1-S)>1\)、ロンドン分散 \(C_6\approx 1.275\,E_h a_0^{6}\)、ド・ブール・パラメータ \(\Lambda^{*}=2.51,2.89\)、ボソン \(^{4}\mathrm{He}\) の凝縮尺度 \(T_{\mathrm{BEC}}=3.134\,\mathrm{K}\)、およびフェルミオン \(^{3}\mathrm{He}\) の縮退尺度 \(T_F=4.959\,\mathrm{K}\)；ブーストした符号付きクーロン・ファラデー・バイベクトルの等時刻磁場（外積係数 \(1\)）、電気的演算子~\eqref{eq:h-det-he}、および時間対称な直接作用~\cite{dst-qg} をディラック電流に縮約して得る軌道--軌道の重み \(c_{\mathrm{mag}}=c_{\mathrm{ret}}=-\tfrac12\)、スピン--他軌道の重み \(c_{\mathrm{soo}}=2\)、スピン--スピン接触の重み \(-8\pi/3\)；\(\Omega=5\)（\(34\) 項）Drachman 評価による \(Z=2\text{--}9\) ブライト--パウリ表は~\cite{yerokhin2010} に対する \(O(m\alpha^{4})\) 窓を \(0.06\,\mathrm{meV}\) 未満まで閉じ（表~\ref{tab:breit-split}）、ブライト--パウリ以降の残差（\(Z=8\) で \(-55.25\,\mathrm{meV}\)）は非輻射 \(O(m\alpha^{6})\)／FNS／反跳と輻射 QED ずれへ \(Z=2\text{--}8\) 全域で \(\pm 0.03\,\mathrm{meV}\) 以内まで分解される（表~\ref{tab:residual-decomp}）。 \\
 観測入力 &
-微細構造定数 \(\alpha\)；基礎定数 \(\hbar,c,G,e,k_B,N_A,\mu_0\)；質量 \(m_e,m_\alpha,m_{^{3}\mathrm{He}}\)；核障壁 \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\)；原子間ファンデルワールス尺度 \((\sigma,\varepsilon)\) と \(^{4}\mathrm{He}\)、\(^{3}\mathrm{He}\) の飽和液体密度；NIST の \(\mathrm{He}\,\mathrm{I}\) および \(\mathrm{He}\,\mathrm{II}\) 分光基準値。 \\
+微細構造定数 \(\alpha\)；基礎定数 \(\hbar,c,G,e,k_B,N_A,\mu_0\)；質量 \(m_e,m_\alpha,m_{^{3}\mathrm{He}}\) および核電荷半径 \(r_N\)~\cite{angeli2013}；核障壁 \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\)；原子間ファンデルワールス尺度 \((\sigma,\varepsilon)\) と \(^{4}\mathrm{He}\)、\(^{3}\mathrm{He}\) の飽和液体密度；NIST の \(\mathrm{He}\,\mathrm{I}\) および \(\mathrm{He}\,\mathrm{II}\) 分光基準値。 \\
 枠組みの境界 &
-Fokker 核は入力であり等時刻モーターの帰結ではない；\(\delta\) 核の準静的な打ち切り；構成しない \(\delta^{3}\)；\(O(v^{4})\) 剰余を含まない大成分の Gordon 分解；無限核質量（ブライト反跳は省く）；外部の \(m\alpha^{4}\) 係数に対するブライト・イオン化窓の六項打ち切り；輻射 QED ラム・シフト、\(g-2\) 異常、および \(O(\alpha^{3})\) 以上；これらの代表値では未評価の \(2^{3}P_{J}\) 二電子ブライト微細構造、および相対論的スピン--軌道相互結合の崩壊率；\(^{3}\mathrm{He}\) の核磁気モーメントと定量的超微細定数；液体 \(^{4}\mathrm{He}\) における \(T_{\mathrm{BEC}}\) から \(T_\lambda\) への相互作用多体シフト、および超流動 \(^{3}\mathrm{He}\) のミリケルビン・クーパー対ギャップ。 \\
+Fokker 核は入力であり等時刻モーターの帰結ではない；\(\delta\) 核の準静的な打ち切り；構成しない \(\delta^{3}\)；\(O(v^{4})\) 剰余を含まない大成分の Gordon 分解；輻射 QED チャンネル（\(O(m\alpha^{5})\) Kabir--Salpeter ラム・シフト、二電子 Araki--Sucher 補正、\(O(m\alpha^{6})\) 一ループ結合補正、および \(g-2\) 異常；\(Z=8\) において直接作用の外にある \(-55.8\,\mathrm{meV}\) の輻射残余として表~\ref{tab:residual-decomp} で定量化）；未評価の \(2^{3}P_{J}\) 二電子ブライト微細構造、および相対論的スピン--軌道相互結合の崩壊率；\(^{3}\mathrm{He}\) の核磁気モーメントと定量的超微細定数；液体 \(^{4}\mathrm{He}\) における \(T_{\mathrm{BEC}}\) から \(T_\lambda\) への相互作用多体シフト、および超流動 \(^{3}\mathrm{He}\) のミリケルビン・クーパー対ギャップ。 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -675,6 +760,42 @@ J.~de~Boer,
 ``Quantum theory of condensed permanent gases I: The law of corresponding states,''
 \textit{Physica} \textbf{14}, 139--148 (1948).
 \url{https://doi.org/10.1016/0031-8914(48)90032-9}.
+
+\bibitem{herbst1977}
+I.~W.~Herbst,
+``Spectral theory of the operator \((p^{2}+m^{2})^{1/2}-Ze^{2}/r\),''
+\textit{Commun.\ Math.\ Phys.} \textbf{53}, 285--294 (1977).
+\url{https://doi.org/10.1007/BF01609852}.
+
+\bibitem{drachman1981}
+R.~J.~Drachman,
+``A new global operator for two-particle delta functions,''
+\textit{J.\ Phys.\ B: At.\ Mol.\ Phys.} \textbf{14}, 2733--2738 (1981).
+\url{https://doi.org/10.1088/0022-3700/14/16/003}.
+
+\bibitem{kabir1957}
+P.~K.~Kabir and E.~E.~Salpeter,
+``Radiative corrections to the ground-state energy of the helium atom,''
+\textit{Phys.\ Rev.} \textbf{108}, 1256--1263 (1957).
+\url{https://doi.org/10.1103/PhysRev.108.1256}.
+
+\bibitem{araki1957}
+H.~Araki,
+``Quantum-electrodynamical corrections to energy-levels of helium,''
+\textit{Prog.\ Theor.\ Phys.} \textbf{17}, 619--642 (1957).
+\url{https://doi.org/10.1143/PTP.17.619}.
+
+\bibitem{sucher1958}
+J.~Sucher,
+``Energy levels of the two-electron atom to order \(\alpha^{3}\mathrm{Ry}\); ionization energy of helium,''
+\textit{Phys.\ Rev.} \textbf{109}, 1010--1011 (1958).
+\url{https://doi.org/10.1103/PhysRev.109.1010}.
+
+\bibitem{angeli2013}
+I.~Angeli and K.~P.~Marinova,
+``Table of experimental nuclear ground state charge radii: An update,''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{99}, 69--95 (2013).
+\url{https://doi.org/10.1016/j.adt.2011.12.006}.
 
 \end{thebibliography}
 

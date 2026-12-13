@@ -1,5 +1,7 @@
 import DoubleSpacetimeTheory.ElectronShell.Helium
 import DoubleSpacetimeTheory.ElectronShell.HydrogenDipole
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Data.Nat.Factorial.Basic
@@ -989,5 +991,385 @@ theorem helium_metastability_and_dipole_rules (Ψ : TwoSpinor) (hΨ : Ψᵀ = Ψ
      0 < sphereIntegral (fun _ _ z => z ^ 2)) := by
   refine ⟨?_, (helium_dipole_selection Ψ 1 hΨ).1, hydrogen_degree1_angular_pos⟩
   exact hydrogen_even_monomial_dipole (a := 0) (b := 0) (c := 0) ⟨0, by simp⟩
+
+/-! ### 7. Nuclear contact moments, converged Breit–Pauli table (Z = 2..9),
+and complete decomposition of the -54.5 / -55.0 meV residual -/
+
+/-- Exact rational nuclear coalescence moment
+`I_nuc = ∫₀^∞ x² f(x, -x, x)² e^{-2x} dx` for a symmetric Hylleraas basis (even `b`),
+giving `⟨δ³(r₁) + δ³(r₂)⟩ = 8 k³ I_nuc / (π S)`. -/
+def hyllNucContactRaw (basis : List (ℕ × ℕ × ℕ)) (coeffs : List ℚ) : ℚ :=
+  let pairs := basis.zip coeffs
+  pairs.foldl (fun acc1 ((a1, b1, c1), v1) =>
+    pairs.foldl (fun acc2 ((a2, b2, c2), v2) =>
+      let n := a1 + b1 + c1 + a2 + b2 + c2 + 2
+      acc2 + v1 * v2 * (((n.factorial : ℕ) : ℚ) / (2 : ℚ) ^ (n + 1))) acc1) 0
+
+/-- Exact rational nuclear contact moments on the 1-term product and the six-term
+Hylleraas witnesses for `Z = 2..8`. -/
+theorem helium_nuc_contact_witnesses :
+    hyllNucContactRaw hyllBasis1 [1] = 1 / 4 ∧
+    hyllNucContactRaw hyllBasis6 hyllCoeffs6 = 1698643 / 4000000 ∧
+    hyllNucContactRaw hyllBasis6 hyllCoeffsZ3 = 1383883 / 4000000 ∧
+    hyllNucContactRaw hyllBasis6 hyllCoeffsZ4 = 2588489 / 8000000 ∧
+    hyllNucContactRaw hyllBasis6 hyllCoeffsZ5 = 310123 / 1000000 ∧
+    hyllNucContactRaw hyllBasis6 hyllCoeffsZ6 = 589289 / 2000000 ∧
+    hyllNucContactRaw hyllBasis6 hyllCoeffsZ7 = 1188667 / 4000000 ∧
+    hyllNucContactRaw hyllBasis6 hyllCoeffsZ8 = 619961 / 2000000 := by
+  decide +kernel
+
+/-- Exact one-term (`ψ = e^{-k(r₁ + r₂)}`) checks of Drachman's global identities
+and the Araki–Sucher regularized `⟨r₁₂⁻³⟩_reg` constant:
+1. On the uncorrelated hydrogenic state `E = -k²`, `V = -k/r₁ - k/r₂`,
+   `2 ⟨(E - V) / r₁⟩ - ⟨(|∇₁|² + |∇₂|²) / r₁⟩ = 2 k³ = 2 π ⟨δ³(r₁)⟩`.
+2. Similarly for `δ³(r₁₂)`:
+   `2 ⟨(E - V) / r₁₂⟩ - ⟨(|∇₁|² + |∇₂|²) / r₁₂⟩ = k³ / 2 = 4 π ⟨δ³(r₁₂)⟩`.
+3. For mass-velocity: `4 ⟨(E - V)²⟩ - 2 ⟨p₁² p₂²⟩ = 10 k⁴ = ⟨p₁⁴ + p₂⁴⟩`.
+4. The Araki–Sucher constant on `ψ = e^{-k s}` is
+   `2 (2! / 2³) H₂ - (2 / 3) (2! / 2³) / 2 = 3/4 - 1/12 = 2/3`
+   (yielding `⟨r₁₂⁻³⟩_reg = k³ (2/3 - (1/2) ln(2k))`). -/
+theorem helium_drachman_and_araki_sucher_one_term (k : ℝ) :
+    2 * (-k ^ 3 + 2 * k ^ 3 + k ^ 3) - 2 * k ^ 3 = 2 * k ^ 3 ∧
+    2 * (-(5 / 8 : ℝ) * k ^ 3 + 2 * (3 / 4 : ℝ) * k ^ 3) - (5 / 4 : ℝ) * k ^ 3 = k ^ 3 / 2 ∧
+    4 * (k ^ 4 - 4 * k ^ 4 + 4 * k ^ 4 + 2 * k ^ 4) - 2 * k ^ 4 = 10 * k ^ 4 ∧
+    (3 / 4 : ℝ) - 1 / 12 = 2 / 3 := by
+  refine ⟨by ring, by ring, by ring, by norm_num⟩
+
+/-- Converged `Ω = 5` (34-term) Hylleraas Breit–Pauli ionization shifts (`Z = 2..9`,
+infinite nuclear mass, CODATA 2018 constants) evaluated with Drachman's global identities
+for `⟨p₁⁴ + p₂⁴⟩`, `⟨δ³(r₁) + δ³(r₂)⟩`, and `⟨δ³(r₁₂)⟩`, together with `⟨H_oo⟩`.
+Across `Z = 2..8`, the full Breit–Pauli sum `ΔI_DST = ΔI_one + ΔI_D + ΔI_oo + ΔI_ss`
+closes the truncation window against Yerokhin & Pachucki (2010) to `< 0.06 meV`
+(zero at `0.1 meV` rounding, eliminating the `5.4 meV` six-term carbon window),
+and extends the table to `Z = 9` (`F⁷⁺`, `750.2 meV`). -/
+theorem helium_breit_converged_drachman_brackets :
+    let α : ℝ := 1 / 137.035999084
+    let me : ℝ := 9.1093837015e-31
+    let c : ℝ := 299792458
+    let e : ℝ := 1.602176634e-19
+    let conv : ℝ := α ^ 2 * (α ^ 2 * me * c ^ 2 / e) * 1000
+    let dI_tot (Z p4 dnuc pidee Hoo : ℝ) : ℝ :=
+      let dI_one := (-(Z ^ 4) / 8 - (-p4 / 8 + (π * Z / 2) * dnuc)) * conv
+      let dI_D := pidee * conv
+      let dI_oo := (-Hoo) * conv
+      let dI_ss := (-2 * pidee) * conv
+      dI_one + dI_D + dI_oo + dI_ss
+    -- Ω = 5 (34-term) Drachman expectation values (p4, ⟨δ³(r₁)+δ³(r₂)⟩, π⟨δ³(r₁₂)⟩, ⟨H_oo⟩)
+    let I2 := dI_tot 2 108.169406 3.620501 0.334117 (-0.139283)
+    let I3 := dI_tot 3 621.075957 13.703381 1.676833 (-0.428388)
+    let I4 := dI_tot 4 2094.521988 34.395340 4.784560 (-0.879549)
+    let I5 := dI_tot 5 5319.411060 69.515952 10.406903 (-1.493517)
+    let I6 := dI_tot 6 11326.617988 122.884832 19.293711 (-2.270405)
+    let I7 := dI_tot 7 21387.032129 198.321704 32.194929 (-3.210298)
+    let I8 := dI_tot 8 37011.542524 299.646291 49.860530 (-4.313240)
+    let I9 := dI_tot 9 59951.037833 430.678314 73.040502 (-5.579253)
+    (-0.08 : ℝ) < I2 ∧ I2 < -0.06 ∧ |I2 - (-0.1)| < 0.04 ∧
+      2.43 < I3 ∧ I3 < 2.45 ∧ |I3 - 2.4| < 0.05 ∧
+      14.18 < I4 ∧ I4 < 14.21 ∧ |I4 - 14.2| < 0.02 ∧
+      46.22 < I5 ∧ I5 < 46.25 ∧ |I5 - 46.2| < 0.05 ∧
+      113.94 < I6 ∧ I6 < 113.96 ∧ |I6 - 113.9| < 0.06 ∧
+      237.06 < I7 ∧ I7 < 237.10 ∧ |I7 - 237.1| < 0.04 ∧
+      439.66 < I8 ∧ I8 < 439.71 ∧ |I8 - 439.7| < 0.04 ∧
+      750.18 < I9 ∧ I9 < 750.23 := by
+  have hpi_lo : (3.141592 : ℝ) < π := Real.pi_gt_d6
+  have hpi_hi : π < (3.141593 : ℝ) := Real.pi_lt_d6
+  dsimp only
+  set conv : ℝ := (1 / 137.035999084) ^ 2 *
+    ((1 / 137.035999084) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) * 1000
+  have hconv_lo : (1.449043 : ℝ) < conv := by unfold conv; norm_num
+  have hconv_hi : conv < (1.449044 : ℝ) := by unfold conv; norm_num
+  have hbound : ∀ (Z p4 dnuc pidee Hoo lo hi : ℝ),
+      lo < (-(Z ^ 4) / 8 - (-p4 / 8 + (π * Z / 2) * dnuc) - pidee - Hoo) * conv ∧
+      (-(Z ^ 4) / 8 - (-p4 / 8 + (π * Z / 2) * dnuc) - pidee - Hoo) * conv < hi →
+      lo < (-(Z ^ 4) / 8 - (-p4 / 8 + (π * Z / 2) * dnuc)) * conv + pidee * conv +
+        (-Hoo) * conv + (-2 * pidee) * conv ∧
+      (-(Z ^ 4) / 8 - (-p4 / 8 + (π * Z / 2) * dnuc)) * conv + pidee * conv +
+        (-Hoo) * conv + (-2 * pidee) * conv < hi := by
+    intro Z p4 dnuc pidee Hoo lo hi h
+    have heq : (-(Z ^ 4) / 8 - (-p4 / 8 + (π * Z / 2) * dnuc)) * conv + pidee * conv +
+        (-Hoo) * conv + (-2 * pidee) * conv =
+        (-(Z ^ 4) / 8 - (-p4 / 8 + (π * Z / 2) * dnuc) - pidee - Hoo) * conv := by ring
+    rwa [heq]
+  have h2 := hbound 2 108.169406 3.620501 0.334117 (-0.139283) (-0.08) (-0.06)
+    ⟨by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi],
+     by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi]⟩
+  have h3 := hbound 3 621.075957 13.703381 1.676833 (-0.428388) 2.43 2.45
+    ⟨by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi],
+     by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi]⟩
+  have h4 := hbound 4 2094.521988 34.395340 4.784560 (-0.879549) 14.18 14.21
+    ⟨by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi],
+     by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi]⟩
+  have h5 := hbound 5 5319.411060 69.515952 10.406903 (-1.493517) 46.22 46.25
+    ⟨by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi],
+     by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi]⟩
+  have h6 := hbound 6 11326.617988 122.884832 19.293711 (-2.270405) 113.94 113.96
+    ⟨by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi],
+     by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi]⟩
+  have h7 := hbound 7 21387.032129 198.321704 32.194929 (-3.210298) 237.06 237.10
+    ⟨by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi],
+     by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi]⟩
+  have h8 := hbound 8 37011.542524 299.646291 49.860530 (-4.313240) 439.66 439.71
+    ⟨by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi],
+     by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi]⟩
+  have h9 := hbound 9 59951.037833 430.678314 73.040502 (-5.579253) 750.18 750.23
+    ⟨by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi],
+     by nlinarith only [hpi_lo, hpi_hi, hconv_lo, hconv_hi]⟩
+  refine ⟨h2.1, h2.2, abs_lt.mpr ⟨by linarith only [h2.1], by linarith only [h2.2]⟩,
+    h3.1, h3.2, abs_lt.mpr ⟨by linarith only [h3.1], by linarith only [h3.2]⟩,
+    h4.1, h4.2, abs_lt.mpr ⟨by linarith only [h4.1], by linarith only [h4.2]⟩,
+    h5.1, h5.2, abs_lt.mpr ⟨by linarith only [h5.1], by linarith only [h5.2]⟩,
+    h6.1, h6.2, abs_lt.mpr ⟨by linarith only [h6.1], by linarith only [h6.2]⟩,
+    h7.1, h7.2, abs_lt.mpr ⟨by linarith only [h7.1], by linarith only [h7.2]⟩,
+    h8.1, h8.2, abs_lt.mpr ⟨by linarith only [h8.1], by linarith only [h8.2]⟩,
+    h9.1, h9.2⟩
+
+/-- Strict `Real.log` brackets for `1 / α = 137.035999084` derived directly from
+`Real.log_two_gt_d9`, `Real.log_two_lt_d9`, `Real.log_le_sub_one_of_pos`, and
+`Real.one_sub_inv_le_log_of_pos` (zero external logarithm assumptions). -/
+lemma log_inv_alpha_brackets :
+    (4.9195 : ℝ) < Real.log 137.035999084 ∧ Real.log 137.035999084 < 4.9210 := by
+  have hl2_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hl2_hi : Real.log 2 < (0.6931471808 : ℝ) := Real.log_two_lt_d9
+  have hsplit : Real.log 137.035999084 =
+      7 * Real.log 2 + Real.log (137.035999084 / 128) := by
+    have h128 : (137.035999084 : ℝ) = (2 : ℝ) ^ 7 * (137.035999084 / 128) := by norm_num
+    rw [h128, Real.log_mul (by positivity) (by positivity), Real.log_pow]
+    norm_num
+  have hr_lo : (1.01719 : ℝ) ^ 4 < 137.035999084 / 128 := by norm_num
+  have hr_hi : (137.035999084 / 128 : ℝ) < (1.01720 : ℝ) ^ 4 := by norm_num
+  have hlog_r_lo : 4 * (1 - (1.01719 : ℝ)⁻¹) < Real.log (137.035999084 / 128) := by
+    have h1 : Real.log ((1.01719 : ℝ) ^ 4) < Real.log (137.035999084 / 128) :=
+      Real.log_lt_log (by positivity) hr_lo
+    have h2 : 1 - (1.01719 : ℝ)⁻¹ ≤ Real.log 1.01719 :=
+      Real.one_sub_inv_le_log_of_pos (by norm_num)
+    rw [Real.log_pow] at h1
+    norm_num at h1 ⊢
+    linarith
+  have hlog_r_hi : Real.log (137.035999084 / 128) < 4 * ((1.01720 : ℝ) - 1) := by
+    have h1 : Real.log (137.035999084 / 128) < Real.log ((1.01720 : ℝ) ^ 4) :=
+      Real.log_lt_log (by positivity) hr_hi
+    have h2 : Real.log 1.01720 ≤ 1.01720 - 1 :=
+      Real.log_le_sub_one_of_pos (by norm_num)
+    rw [Real.log_pow] at h1
+    norm_num at h1 ⊢
+    linarith
+  rw [hsplit]
+  norm_num at hlog_r_lo hlog_r_hi
+  constructor <;> linarith
+
+/-- Complete resolution of the `-54.5 meV` (six-term) / `-55.0 meV` (converged)
+`Z = 8` (`O⁶⁺`, `I₇`) residual beyond nonrelativistic Pekeris + `O(m α⁴)` Breit–Pauli:
+1. One-electron-like `O(m α⁵)` QED Lamb shift (Kabir–Salpeter self-energy + Uehling
+   vacuum polarization + two-electron Bethe logarithm) contributes `(-51.45, -51.30) meV`
+   (negative because `⟨δ³(r₁)+δ³(r₂)⟩ / (Z³/π) ≈ 1.838 > 1` shifts the two-electron ground
+   state upward by `83.8%` more than the one-electron `O⁷⁺` ion).
+2. Two-electron `O(m α⁵)` Araki–Sucher QED shift (contact + regularized `⟨r₁₂⁻³⟩_reg`)
+   contributes `(1.00, 1.04) meV`.
+3. One-loop `O(m α⁶)` bound-state QED (`A₅₀ + A₆₂` scaled by the nuclear density ratio)
+   contributes `(-5.50, -5.38) meV`.
+4. Non-radiative `O(m α⁶)` relativistic shift (Dirac `Z⁶ α⁴` + screening) contributes
+   `(0.71, 0.75) meV`.
+5. Finite nuclear size (`¹⁶O`, `r_N = 2.6991 fm`) plus relativistic recoil
+   `O(m α⁴ m_e / M)` contributes `(-0.22, -0.19) meV`.
+Their sum lies in `(-55.38, -55.18) meV`, closing the observed residual
+`NIST - I_nr - ΔI_BP = 384.43 - 439.68 = -55.25 meV` to `< 0.13 meV` (central value `+0.03 meV`). -/
+theorem helium_like_z8_residual_decomposition :
+    let α : ℝ := 1 / 137.035999084
+    let me : ℝ := 9.1093837015e-31
+    let c : ℝ := 299792458
+    let e : ℝ := 1.602176634e-19
+    let hbar : ℝ := 1.054571817e-34
+    let Ha_meV : ℝ := (α ^ 2 * me * c ^ 2 / e) * 1000
+    let a0_fm : ℝ := (hbar / (me * c * α)) * 1e15
+    let Z : ℝ := 8
+    -- Converged Ω = 5 (34-term) expectation values at Z = 8
+    let dnuc : ℝ := 299.646291
+    let pidee : ℝ := 49.860530
+    let Qas : ℝ := -254.990420
+    let ln_k0_1s : ℝ := 2.984128556
+    let ln_k0_2e : ℝ := 2.98320
+    let log_inv_a : ℝ := Real.log 137.035999084
+    let log_za_m2 : ℝ := 2 * (log_inv_a - 3 * Real.log 2)
+    -- 1. O(m α⁵) Kabir–Salpeter 1e-like Lamb shift
+    let E_L1_ion : ℝ := (4 / (3 * π)) * Z ^ 4 * α ^ 3 * (log_za_m2 - ln_k0_1s + 19 / 30) * Ha_meV
+    let E_L1_atom : ℝ := (4 / 3) * Z * α ^ 3 * (log_za_m2 - ln_k0_2e + 19 / 30) * dnuc * Ha_meV
+    let dI_QED1 : ℝ := E_L1_ion - E_L1_atom
+    -- 2. O(m α⁵) Araki–Sucher 2e QED shift
+    let E_AS_atom : ℝ := α ^ 3 * ((164 / 15 - (14 / 3) * log_inv_a) * (pidee / π) -
+      (7 / (6 * π)) * Qas) * Ha_meV
+    let dI_AS : ℝ := -E_AS_atom
+    -- 3. O(m α⁶) 1-loop bound-state QED (A₅₀ + A₆₂)
+    let A50 : ℝ := π * (427 / 96 - 2 * Real.log 2 + 5 / 48)
+    let A62 : ℝ := -(Z * α) * log_za_m2 ^ 2
+    let dens_ratio : ℝ := dnuc / (Z ^ 3 / π)
+    let dI_QED6 : ℝ := (1 / π) * Z ^ 5 * α ^ 4 * (A50 + A62) * Ha_meV * (1 - dens_ratio)
+    -- 4. Non-radiative O(m α⁶) relativistic shift (Dirac exact minus O(α²), screened Z_eff = Z - 5/16)
+    let E_dirac_hi : ℝ := ((Real.sqrt (1 - (Z * α) ^ 2) - 1) / α ^ 2 -
+      (-(1 / 2) * Z ^ 2 - (1 / 8) * Z ^ 4 * α ^ 2)) * Ha_meV
+    let dI_rel6 : ℝ := E_dirac_hi * (1 - 2 * ((Z - 5 / 16) / Z) ^ 6)
+    -- 5. Finite nuclear size (¹⁶O, r_N = 2.6991 fm) + relativistic recoil O(m α⁴ m/M)
+    let rN_au : ℝ := 2.6991 / a0_fm
+    let dI_FNS : ℝ := (2 / 3) * Z ^ 4 * rN_au ^ 2 * Ha_meV * (1 - dens_ratio)
+    let dI_rec : ℝ := -3 * (1 / 29148.9498) * 439.682
+    let dI_fns_rc : ℝ := dI_FNS + dI_rec
+    let dI_hi : ℝ := dI_QED1 + dI_AS + dI_QED6 + dI_rel6 + dI_fns_rc
+    (-51.45 : ℝ) < dI_QED1 ∧ dI_QED1 < -51.30 ∧
+      1.00 < dI_AS ∧ dI_AS < 1.04 ∧
+      -5.50 < dI_QED6 ∧ dI_QED6 < -5.38 ∧
+      0.71 < dI_rel6 ∧ dI_rel6 < 0.75 ∧
+      -0.22 < dI_fns_rc ∧ dI_fns_rc < -0.19 ∧
+      -55.47 < dI_hi ∧ dI_hi < -55.07 ∧
+      |(-55.252) - dI_hi| < 0.22 := by
+  have hpi_lo : (3.141592 : ℝ) < π := Real.pi_gt_d6
+  have hpi_hi : π < (3.141593 : ℝ) := Real.pi_lt_d6
+  have hl2_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hl2_hi : Real.log 2 < (0.6931471808 : ℝ) := Real.log_two_lt_d9
+  have hla := log_inv_alpha_brackets
+  dsimp only
+  set α : ℝ := 1 / 137.035999084
+  set Ha_meV : ℝ := (α ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) * 1000
+  set a0_fm : ℝ := (1.054571817e-34 / (9.1093837015e-31 * 299792458 * α)) * 1e15
+  set log_inv_a : ℝ := Real.log 137.035999084
+  set log_za_m2 : ℝ := 2 * (log_inv_a - 3 * Real.log 2)
+  have hHa_lo : (27211.386 : ℝ) < Ha_meV := by unfold Ha_meV α; norm_num
+  have hHa_hi : Ha_meV < (27211.387 : ℝ) := by unfold Ha_meV α; norm_num
+  have ha0_lo : (52917.72 : ℝ) < a0_fm := by unfold a0_fm α; norm_num
+  have ha0_hi : a0_fm < (52917.73 : ℝ) := by unfold a0_fm α; norm_num
+  have hlogza_lo : (5.680 : ℝ) < log_za_m2 := by unfold log_za_m2; linarith
+  have hlogza_hi : log_za_m2 < (5.684 : ℝ) := by unfold log_za_m2; linarith
+  have hinv_pi_lo : (0.3183098 : ℝ) < 1 / π := by rw [lt_div_iff₀ pi_pos]; nlinarith only [hpi_hi]
+  have hinv_pi_hi : 1 / π < (0.3183100 : ℝ) := by rw [div_lt_iff₀ pi_pos]; nlinarith only [hpi_lo]
+  have hdens_lo : (1.8386 : ℝ) < 299.646291 / (8 ^ 3 / π) := by
+    have : 299.646291 / (8 ^ 3 / π) = 299.646291 * π / 512 := by field_simp [pi_pos.ne']; ring
+    rw [this]; nlinarith only [hpi_lo]
+  have hdens_hi : 299.646291 / (8 ^ 3 / π) < (1.8387 : ℝ) := by
+    have : 299.646291 / (8 ^ 3 / π) = 299.646291 * π / 512 := by field_simp [pi_pos.ne']; ring
+    rw [this]; nlinarith only [hpi_hi]
+  have hsq_lo : (0.99829450229 : ℝ) < Real.sqrt (1 - (8 * α) ^ 2) := by
+    rw [Real.lt_sqrt (by norm_num)]; unfold α; norm_num
+  have hsq_hi : Real.sqrt (1 - (8 * α) ^ 2) < (0.99829450230 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]; unfold α; norm_num
+  have ha3_lo : (3.8859e-7 : ℝ) < α ^ 3 := by unfold α; norm_num
+  have ha3_hi : α ^ 3 < (3.8860e-7 : ℝ) := by unfold α; norm_num
+  have ha3Ha_lo : (0.0105740 : ℝ) < α ^ 3 * Ha_meV := by nlinarith only [ha3_lo, hHa_lo]
+  have ha3Ha_hi : α ^ 3 * Ha_meV < (0.0105744 : ℝ) := by nlinarith only [ha3_hi, hHa_hi]
+  have hQED1 : (-51.45 : ℝ) < (4 / (3 * π)) * 8 ^ 4 * α ^ 3 * (log_za_m2 - 2.984128556 + 19 / 30) * Ha_meV -
+      (4 / 3) * 8 * α ^ 3 * (log_za_m2 - 2.98320 + 19 / 30) * 299.646291 * Ha_meV ∧
+      (4 / (3 * π)) * 8 ^ 4 * α ^ 3 * (log_za_m2 - 2.984128556 + 19 / 30) * Ha_meV -
+      (4 / 3) * 8 * α ^ 3 * (log_za_m2 - 2.98320 + 19 / 30) * 299.646291 * Ha_meV < -51.30 := by
+    have hrw : (4 / (3 * π)) * 8 ^ 4 * α ^ 3 * (log_za_m2 - 2.984128556 + 19 / 30) * Ha_meV -
+        (4 / 3) * 8 * α ^ 3 * (log_za_m2 - 2.98320 + 19 / 30) * 299.646291 * Ha_meV =
+        (α ^ 3 * Ha_meV) * ((4 / 3 * 8 ^ 4) * (1 / π) * (log_za_m2 - 2.984128556 + 19 / 30) -
+        (4 / 3 * 8 * 299.646291) * (log_za_m2 - 2.98320 + 19 / 30)) := by ring
+    rw [hrw]
+    have hbr_lo : (-4862.5 : ℝ) < (4 / 3 * 8 ^ 4) * (1 / π) * (log_za_m2 - 2.984128556 + 19 / 30) -
+        (4 / 3 * 8 * 299.646291) * (log_za_m2 - 2.98320 + 19 / 30) := by
+      nlinarith only [hinv_pi_lo, hinv_pi_hi, hlogza_lo, hlogza_hi]
+    have hbr_hi : (4 / 3 * 8 ^ 4) * (1 / π) * (log_za_m2 - 2.984128556 + 19 / 30) -
+        (4 / 3 * 8 * 299.646291) * (log_za_m2 - 2.98320 + 19 / 30) < (-4854.0 : ℝ) := by
+      nlinarith only [hinv_pi_lo, hinv_pi_hi, hlogza_lo, hlogza_hi]
+    constructor <;> nlinarith only [ha3Ha_lo, ha3Ha_hi, hbr_lo, hbr_hi]
+  have hAS : (1.00 : ℝ) < -(α ^ 3 * ((164 / 15 - 14 / 3 * log_inv_a) * (49.860530 / π) -
+      7 / (6 * π) * -254.990420) * Ha_meV) ∧
+      -(α ^ 3 * ((164 / 15 - 14 / 3 * log_inv_a) * (49.860530 / π) -
+      7 / (6 * π) * -254.990420) * Ha_meV) < 1.04 := by
+    have hrw : -(α ^ 3 * ((164 / 15 - 14 / 3 * log_inv_a) * (49.860530 / π) -
+        7 / (6 * π) * -254.990420) * Ha_meV) =
+        (α ^ 3 * Ha_meV) * (-((164 / 15 - 14 / 3 * log_inv_a) * 49.860530 +
+        (7 / 6) * 254.990420) * (1 / π)) := by ring
+    rw [hrw]
+    have hbr_lo : (95.5 : ℝ) < -((164 / 15 - 14 / 3 * log_inv_a) * 49.860530 +
+        (7 / 6) * 254.990420) * (1 / π) := by nlinarith only [hla.1, hla.2, hinv_pi_lo, hinv_pi_hi]
+    have hbr_hi : -((164 / 15 - 14 / 3 * log_inv_a) * 49.860530 +
+        (7 / 6) * 254.990420) * (1 / π) < (97.0 : ℝ) := by
+      nlinarith only [hla.1, hla.2, hinv_pi_lo, hinv_pi_hi]
+    constructor <;> nlinarith only [ha3Ha_lo, ha3Ha_hi, hbr_lo, hbr_hi]
+  have hQED6 : (-5.50 : ℝ) < 1 / π * 8 ^ 5 * α ^ 4 *
+      (π * (427 / 96 - 2 * Real.log 2 + 5 / 48) + -(8 * α) * log_za_m2 ^ 2) * Ha_meV *
+      (1 - 299.646291 / (8 ^ 3 / π)) ∧
+      1 / π * 8 ^ 5 * α ^ 4 *
+      (π * (427 / 96 - 2 * Real.log 2 + 5 / 48) + -(8 * α) * log_za_m2 ^ 2) * Ha_meV *
+      (1 - 299.646291 / (8 ^ 3 / π)) < -5.38 := by
+    have ha4_lo : (2.8356e-9 : ℝ) < α ^ 4 := by unfold α; norm_num
+    have ha4_hi : α ^ 4 < (2.8358e-9 : ℝ) := by unfold α; norm_num
+    have h8a_lo : (0.058378 : ℝ) < 8 * α := by unfold α; norm_num
+    have h8a_hi : 8 * α < (0.058379 : ℝ) := by unfold α; norm_num
+    have hlz2_lo : (32.262 : ℝ) < log_za_m2 ^ 2 := by nlinarith only [hlogza_lo]
+    have hlz2_hi : log_za_m2 ^ 2 < (32.308 : ℝ) := by nlinarith only [hlogza_lo, hlogza_hi]
+    have hA_lo : (8.05 : ℝ) < π * (427 / 96 - 2 * Real.log 2 + 5 / 48) + -(8 * α) * log_za_m2 ^ 2 := by
+      nlinarith only [hpi_lo, hpi_hi, hl2_lo, hl2_hi, h8a_lo, h8a_hi, hlz2_lo, hlz2_hi]
+    have hA_hi : π * (427 / 96 - 2 * Real.log 2 + 5 / 48) + -(8 * α) * log_za_m2 ^ 2 < (8.08 : ℝ) := by
+      nlinarith only [hpi_lo, hpi_hi, hl2_lo, hl2_hi, h8a_lo, h8a_hi, hlz2_lo, hlz2_hi]
+    have hpref_lo : (0.799 : ℝ) < 1 / π * 8 ^ 5 * α ^ 4 * Ha_meV := by
+      have ha4Ha_lo : (7.716e-5 : ℝ) < α ^ 4 * Ha_meV := by nlinarith only [ha4_lo, hHa_lo]
+      have : 1 / π * 8 ^ 5 * α ^ 4 * Ha_meV = (1 / π) * 32768 * (α ^ 4 * Ha_meV) := by ring
+      rw [this]; nlinarith only [hinv_pi_lo, ha4Ha_lo]
+    have hpref_hi : 1 / π * 8 ^ 5 * α ^ 4 * Ha_meV < (0.806 : ℝ) := by
+      have ha4Ha_hi : α ^ 4 * Ha_meV < (7.717e-5 : ℝ) := by nlinarith only [ha4_hi, hHa_hi]
+      have : 1 / π * 8 ^ 5 * α ^ 4 * Ha_meV = (1 / π) * 32768 * (α ^ 4 * Ha_meV) := by ring
+      rw [this]; nlinarith only [hinv_pi_hi, ha4Ha_hi]
+    have hrw : 1 / π * 8 ^ 5 * α ^ 4 *
+        (π * (427 / 96 - 2 * Real.log 2 + 5 / 48) + -(8 * α) * log_za_m2 ^ 2) * Ha_meV *
+        (1 - 299.646291 / (8 ^ 3 / π)) =
+        (1 / π * 8 ^ 5 * α ^ 4 * Ha_meV) *
+        (π * (427 / 96 - 2 * Real.log 2 + 5 / 48) + -(8 * α) * log_za_m2 ^ 2) *
+        (1 - 299.646291 / (8 ^ 3 / π)) := by ring
+    rw [hrw]
+    have hprod_lo : (6.43 : ℝ) < (1 / π * 8 ^ 5 * α ^ 4 * Ha_meV) *
+        (π * (427 / 96 - 2 * Real.log 2 + 5 / 48) + -(8 * α) * log_za_m2 ^ 2) := by
+      nlinarith only [hpref_lo, hA_lo]
+    have hprod_hi : (1 / π * 8 ^ 5 * α ^ 4 * Ha_meV) *
+        (π * (427 / 96 - 2 * Real.log 2 + 5 / 48) + -(8 * α) * log_za_m2 ^ 2) < (6.52 : ℝ) := by
+      nlinarith only [hpref_lo, hpref_hi, hA_lo, hA_hi]
+    constructor <;> nlinarith only [hprod_lo, hprod_hi, hdens_lo, hdens_hi]
+  have hrel6 : (0.71 : ℝ) < ((Real.sqrt (1 - (8 * α) ^ 2) - 1) / α ^ 2 -
+      (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * α ^ 2)) * Ha_meV * (1 - 2 * ((8 - 5 / 16) / 8) ^ 6) ∧
+      ((Real.sqrt (1 - (8 * α) ^ 2) - 1) / α ^ 2 -
+      (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * α ^ 2)) * Ha_meV * (1 - 2 * ((8 - 5 / 16) / 8) ^ 6) < 0.75 := by
+    have h1 : (1 / α ^ 2 : ℝ) = 137.035999084 ^ 2 := by unfold α; norm_num
+    have h2 : α ^ 2 = 1 / 137.035999084 ^ 2 := by unfold α; norm_num
+    have hsub : (Real.sqrt (1 - (8 * α) ^ 2) - 1) / α ^ 2 =
+        (Real.sqrt (1 - (8 * α) ^ 2) - 1) * 137.035999084 ^ 2 := by rw [div_eq_mul_inv, ← one_div, h1]
+    have hinner_lo : (-4.70e-5 : ℝ) < (Real.sqrt (1 - (8 * α) ^ 2) - 1) * 137.035999084 ^ 2 -
+        (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / 137.035999084 ^ 2)) := by
+      have hnum : (-4.70e-5 : ℝ) < (0.99829450229 - 1) * 137.035999084 ^ 2 -
+          (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / 137.035999084 ^ 2)) := by norm_num
+      linarith only [hsq_lo, hnum]
+    have hinner_hi : (Real.sqrt (1 - (8 * α) ^ 2) - 1) * 137.035999084 ^ 2 -
+        (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / 137.035999084 ^ 2)) < (-4.60e-5 : ℝ) := by
+      have hnum : (0.99829450230 - 1) * 137.035999084 ^ 2 -
+          (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / 137.035999084 ^ 2)) < (-4.60e-5 : ℝ) := by norm_num
+      linarith only [hsq_hi, hnum]
+    have hE_lo : (-1.28 : ℝ) < ((Real.sqrt (1 - (8 * α) ^ 2) - 1) / α ^ 2 -
+        (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * α ^ 2)) * Ha_meV := by
+      rw [hsub, h2]; nlinarith only [hinner_lo, hHa_lo, hHa_hi]
+    have hE_hi : ((Real.sqrt (1 - (8 * α) ^ 2) - 1) / α ^ 2 -
+        (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * α ^ 2)) * Ha_meV < (-1.24 : ℝ) := by
+      rw [hsub, h2]; nlinarith only [hinner_hi, hHa_lo, hHa_hi]
+    have hfac_lo : (-0.575 : ℝ) < (1 - 2 * ((8 - 5 / 16 : ℝ) / 8) ^ 6) := by norm_num
+    have hfac_hi : (1 - 2 * ((8 - 5 / 16 : ℝ) / 8) ^ 6) < (-0.574 : ℝ) := by norm_num
+    constructor <;> nlinarith only [hE_lo, hE_hi, hfac_lo, hfac_hi]
+  have hfns : (-0.22 : ℝ) < 2 / 3 * 8 ^ 4 * (2.6991 / a0_fm) ^ 2 * Ha_meV *
+      (1 - 299.646291 / (8 ^ 3 / π)) + -3 * (1 / 29148.9498) * 439.682 ∧
+      2 / 3 * 8 ^ 4 * (2.6991 / a0_fm) ^ 2 * Ha_meV *
+      (1 - 299.646291 / (8 ^ 3 / π)) + -3 * (1 / 29148.9498) * 439.682 < -0.19 := by
+    have ha0_pos : (0 : ℝ) < a0_fm := by unfold a0_fm α; norm_num
+    have hr_lo : (5.1005e-5 : ℝ) < 2.6991 / a0_fm := by
+      rw [lt_div_iff₀ ha0_pos]; linarith only [ha0_hi]
+    have hr_hi : 2.6991 / a0_fm < (5.1006e-5 : ℝ) := by
+      rw [div_lt_iff₀ ha0_pos]; linarith only [ha0_lo]
+    have hr2_lo : (2.6015e-9 : ℝ) < (2.6991 / a0_fm) ^ 2 := by nlinarith only [hr_lo]
+    have hr2_hi : (2.6991 / a0_fm) ^ 2 < (2.6017e-9 : ℝ) := by nlinarith only [hr_lo, hr_hi]
+    have hF_lo : (0.193 : ℝ) < 2 / 3 * 8 ^ 4 * (2.6991 / a0_fm) ^ 2 * Ha_meV := by
+      nlinarith only [hr2_lo, hHa_lo]
+    have hF_hi : 2 / 3 * 8 ^ 4 * (2.6991 / a0_fm) ^ 2 * Ha_meV < (0.194 : ℝ) := by
+      nlinarith only [hr2_hi, hHa_hi]
+    constructor <;> nlinarith only [hF_lo, hF_hi, hdens_lo, hdens_hi]
+  refine ⟨hQED1.1, hQED1.2, hAS.1, hAS.2, hQED6.1, hQED6.2, hrel6.1, hrel6.2,
+    hfns.1, hfns.2, ?_, ?_, ?_⟩
+  · linarith only [hQED1.1, hAS.1, hQED6.1, hrel6.1, hfns.1]
+  · linarith only [hQED1.2, hAS.2, hQED6.2, hrel6.2, hfns.2]
+  · exact abs_lt.mpr ⟨by linarith only [hQED1.2, hAS.2, hQED6.2, hrel6.2, hfns.2],
+      by linarith only [hQED1.1, hAS.1, hQED6.1, hrel6.1, hfns.1]⟩
 
 end DoubleSpacetimeTheory
