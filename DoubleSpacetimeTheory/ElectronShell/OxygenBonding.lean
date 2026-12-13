@@ -914,7 +914,7 @@ theorem oxygen_hexavalent_sum_of_squares (rs : ℝ) :
   ring
 
 lemma oMetalEx_bounds :
-    (3.410 : ℝ) < oMetalEx ∧ oMetalEx < 3.421 := by
+    (3.4161 : ℝ) < oMetalEx ∧ oMetalEx < 3.4165 := by
   have hpi_lo : (3.14159 : ℝ) < π := pi_gt_d6.trans_le' (by norm_num)
   have hpi_hi : π < (3.14160 : ℝ) := by linarith [pi_lt_d4]
   have h9pi_pos : 0 < 9 * π / 4 := by positivity
@@ -928,16 +928,16 @@ lemma oMetalEx_bounds :
       Real.rpow_lt_rpow h9pi_pos.le (by nlinarith only [hpi_hi]) (by norm_num)
     rwa [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((3 : ℕ) : ℝ) * ((1 : ℝ) / 3) = 1 by norm_num, Real.rpow_one] at h1
-  have h6_lo : (3.301 : ℝ) < (6 : ℝ) ^ ((2 : ℝ) / 3) := by
-    have h1 : ((3.301 : ℝ) ^ (3 : ℕ)) ^ ((1 : ℝ) / 3) < ((6 : ℝ) ^ (2 : ℕ)) ^ ((1 : ℝ) / 3) :=
+  have h6_lo : (3.3019 : ℝ) < (6 : ℝ) ^ ((2 : ℝ) / 3) := by
+    have h1 : ((3.3019 : ℝ) ^ (3 : ℕ)) ^ ((1 : ℝ) / 3) < ((6 : ℝ) ^ (2 : ℕ)) ^ ((1 : ℝ) / 3) :=
       Real.rpow_lt_rpow (by positivity) (by norm_num) (by norm_num)
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((3 : ℕ) : ℝ) * ((1 : ℝ) / 3) = 1 by norm_num, Real.rpow_one] at h1
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((2 : ℕ) : ℝ) * ((1 : ℝ) / 3) = (2 : ℝ) / 3 by norm_num] at h1
     exact h1
-  have h6_hi : (6 : ℝ) ^ ((2 : ℝ) / 3) < (3.302 : ℝ) := by
-    have h1 : ((6 : ℝ) ^ (2 : ℕ)) ^ ((1 : ℝ) / 3) < ((3.302 : ℝ) ^ (3 : ℕ)) ^ ((1 : ℝ) / 3) :=
+  have h6_hi : (6 : ℝ) ^ ((2 : ℝ) / 3) < (3.3020 : ℝ) := by
+    have h1 : ((6 : ℝ) ^ (2 : ℕ)) ^ ((1 : ℝ) / 3) < ((3.3020 : ℝ) ^ (3 : ℕ)) ^ ((1 : ℝ) / 3) :=
       Real.rpow_lt_rpow (by positivity) (by norm_num) (by norm_num)
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num),
       show ((2 : ℕ) : ℝ) * ((1 : ℝ) / 3) = (2 : ℝ) / 3 by norm_num] at h1
@@ -950,10 +950,10 @@ lemma oMetalEx_bounds :
   have hfermi_hi : (3 / (4 * π)) * (9 * π / 4) ^ ((1 : ℝ) / 3) < (0.4583 : ℝ) := by
     rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity : (0 : ℝ) < 4 * π)]
     nlinarith only [hcube_hi, hpi_lo]
-  have hmad_lo : (2.957 : ℝ) < (1.79175 : ℝ) * (6 : ℝ) ^ ((2 : ℝ) / 3) / 2 := by
+  have hmad_lo : (2.9580 : ℝ) < (1.79175 : ℝ) * (6 : ℝ) ^ ((2 : ℝ) / 3) / 2 := by
     rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
     nlinarith only [h6_lo]
-  have hmad_hi : (1.79175 : ℝ) * (6 : ℝ) ^ ((2 : ℝ) / 3) / 2 < (2.959 : ℝ) := by
+  have hmad_hi : (1.79175 : ℝ) * (6 : ℝ) ^ ((2 : ℝ) / 3) / 2 < (2.9582 : ℝ) := by
     rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 2)]
     nlinarith only [h6_hi]
   unfold oMetalEx
@@ -1064,5 +1064,162 @@ theorem oxygen_length_hierarchy :
       (3.429e-10 : ℝ) < 5.403e-10 ∧
       (5.403e-10 : ℝ) < 7.705e-10 := by
   norm_num
+
+/-! ### Additional verified molecular and condensed-matter observables -/
+
+/-- Exact `O₂` harmonic vibrational isotope shifts (`¹⁶O¹⁷O`, `¹⁶O¹⁸O`, `¹⁷O₂`, `¹⁸O₂`)
+relative to `¹⁶O₂` (`ω_e = 1580.193 cm⁻¹`) and their zero-point energy shifts (`+1.46` to
+`+5.62 meV`), together with the water isotopologue rotational constants (`H₂¹⁸O` and `D₂¹⁶O`)
+and exact oxygen-mass invariance of water's `b`-axis moment of inertia (`I_b` depends solely
+on `m_H` because the `C₂` symmetry axis passes through the oxygen nucleus). -/
+theorem oxygen_isotopologues_vib_and_water :
+    let m16 : ℝ := 15.99491461957
+    let m17 : ℝ := 16.99913175650
+    let m18 : ℝ := 17.99915961286
+    let mH : ℝ := 1.007825032 * oUAmu
+    let mD : ℝ := 2.014101778 * oUAmu
+    let mO16 : ℝ := m16 * oUAmu
+    let mO18 : ℝ := m18 * oUAmu
+    let we16 : ℝ := 1580.193
+    let we_1617 : ℝ := we16 * Real.sqrt ((m16 / 2) / (m16 * m17 / (m16 + m17)))
+    let we_1618 : ℝ := we16 * Real.sqrt ((m16 / 2) / (m16 * m18 / (m16 + m18)))
+    let we_1717 : ℝ := we16 * Real.sqrt (m16 / m17)
+    let we_1818 : ℝ := we16 * Real.sqrt (m16 / m18)
+    let cosW : ℝ := 0.612355272
+    let rot (I : ℝ) : ℝ := oHbar / (4 * π * oC * I) / 100
+    let Ia_18 : ℝ := (2 * mH * mO18 / (mO18 + 2 * mH)) * (0.9575e-10) ^ 2 * cosW ^ 2
+    let Ib_18 : ℝ := 2 * mH * (0.9575e-10) ^ 2 * (1 - cosW ^ 2)
+    let Ic_18 : ℝ := Ia_18 + Ib_18
+    let Ia_D : ℝ := (2 * mD * mO16 / (mO16 + 2 * mD)) * (0.9575e-10) ^ 2 * cosW ^ 2
+    let Ib_D : ℝ := 2 * mD * (0.9575e-10) ^ 2 * (1 - cosW ^ 2)
+    let Ic_D : ℝ := Ia_D + Ib_D
+    1556.6 < we_1617 ∧ we_1617 < 1556.8 ∧
+      1535.5 < we_1618 ∧ we_1618 < 1535.7 ∧
+      1532.7 < we_1717 ∧ we_1717 < 1532.9 ∧
+      1489.5 < we_1818 ∧ we_1818 < 1489.7 ∧
+      2.76e-3 < (1 / 2 : ℝ) * (we16 - we_1618) * oCmToEv ∧
+        (1 / 2 : ℝ) * (we16 - we_1618) * oCmToEv < 2.78e-3 ∧
+      5.60e-3 < (1 / 2 : ℝ) * (we16 - we_1818) * oCmToEv ∧
+        (1 / 2 : ℝ) * (we16 - we_1818) * oCmToEv < 5.63e-3 ∧
+      27.04 < rot Ia_18 ∧ rot Ia_18 < 27.06 ∧
+      14.59 < rot Ib_18 ∧ rot Ib_18 < 14.60 ∧
+      9.47 < rot Ic_18 ∧ rot Ic_18 < 9.49 ∧
+      15.23 < rot Ia_D ∧ rot Ia_D < 15.25 ∧
+      7.30 < rot Ib_D ∧ rot Ib_D < 7.31 ∧
+      4.93 < rot Ic_D ∧ rot Ic_D < 4.95 := by
+  dsimp only
+  have hpi_lo : (3.14159 : ℝ) < π := pi_gt_d6.trans_le' (by norm_num)
+  have hpi_hi : π < (3.14160 : ℝ) := by linarith [pi_lt_d4]
+  have hs1617_lo : (0.98511 : ℝ) < Real.sqrt ((15.99491461957 / 2) / (15.99491461957 * 16.99913175650 / (15.99491461957 + 16.99913175650))) :=
+    Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hs1617_hi : Real.sqrt ((15.99491461957 / 2) / (15.99491461957 * 16.99913175650 / (15.99491461957 + 16.99913175650))) < (0.98513 : ℝ) :=
+    sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)
+  have hs1618_lo : (0.97175 : ℝ) < Real.sqrt ((15.99491461957 / 2) / (15.99491461957 * 17.99915961286 / (15.99491461957 + 17.99915961286))) :=
+    Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hs1618_hi : Real.sqrt ((15.99491461957 / 2) / (15.99491461957 * 17.99915961286 / (15.99491461957 + 17.99915961286))) < (0.97177 : ℝ) :=
+    sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)
+  have hs17_lo : (0.97000 : ℝ) < Real.sqrt (15.99491461957 / 16.99913175650) :=
+    Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hs17_hi : Real.sqrt (15.99491461957 / 16.99913175650) < (0.97003 : ℝ) :=
+    sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)
+  have hs18_lo : (0.94267 : ℝ) < Real.sqrt (15.99491461957 / 17.99915961286) :=
+    Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hs18_hi : Real.sqrt (15.99491461957 / 17.99915961286) < (0.94270 : ℝ) :=
+    sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)
+  have hcm_lo : (1.2398e-4 : ℝ) < oCmToEv := by norm_num
+  have hcm_hi : oCmToEv < (1.2399e-4 : ℝ) := by norm_num
+  have hd_Ia18 : (0 : ℝ) < 4 * π * oC * ((2 * (1.007825032 * oUAmu) * (17.99915961286 * oUAmu) /
+      (17.99915961286 * oUAmu + 2 * (1.007825032 * oUAmu))) * (0.9575e-10) ^ 2 * (0.612355272 : ℝ) ^ 2) := by positivity
+  have hd_Ib18 : (0 : ℝ) < 4 * π * oC * (2 * (1.007825032 * oUAmu) * (0.9575e-10) ^ 2 * (1 - (0.612355272 : ℝ) ^ 2)) := by positivity
+  have hd_Ic18 : (0 : ℝ) < 4 * π * oC * ((2 * (1.007825032 * oUAmu) * (17.99915961286 * oUAmu) /
+      (17.99915961286 * oUAmu + 2 * (1.007825032 * oUAmu))) * (0.9575e-10) ^ 2 * (0.612355272 : ℝ) ^ 2 +
+      2 * (1.007825032 * oUAmu) * (0.9575e-10) ^ 2 * (1 - (0.612355272 : ℝ) ^ 2)) := by positivity
+  have hd_IaD : (0 : ℝ) < 4 * π * oC * ((2 * (2.014101778 * oUAmu) * (15.99491461957 * oUAmu) /
+      (15.99491461957 * oUAmu + 2 * (2.014101778 * oUAmu))) * (0.9575e-10) ^ 2 * (0.612355272 : ℝ) ^ 2) := by positivity
+  have hd_IbD : (0 : ℝ) < 4 * π * oC * (2 * (2.014101778 * oUAmu) * (0.9575e-10) ^ 2 * (1 - (0.612355272 : ℝ) ^ 2)) := by positivity
+  have hd_IcD : (0 : ℝ) < 4 * π * oC * ((2 * (2.014101778 * oUAmu) * (15.99491461957 * oUAmu) /
+      (15.99491461957 * oUAmu + 2 * (2.014101778 * oUAmu))) * (0.9575e-10) ^ 2 * (0.612355272 : ℝ) ^ 2 +
+      2 * (2.014101778 * oUAmu) * (0.9575e-10) ^ 2 * (1 - (0.612355272 : ℝ) ^ 2)) := by positivity
+  refine ⟨by nlinarith only [hs1617_lo], by nlinarith only [hs1617_hi],
+    by nlinarith only [hs1618_lo], by nlinarith only [hs1618_hi],
+    by nlinarith only [hs17_lo], by nlinarith only [hs17_hi],
+    by nlinarith only [hs18_lo], by nlinarith only [hs18_hi],
+    by nlinarith only [hs1618_hi, hcm_lo], by nlinarith only [hs1618_lo, hcm_hi],
+    by nlinarith only [hs18_hi, hcm_lo], by nlinarith only [hs18_lo, hcm_hi],
+    by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd_Ia18]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd_Ia18]; nlinarith only [hpi_lo],
+    by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd_Ib18]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd_Ib18]; nlinarith only [hpi_lo],
+    by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd_Ic18]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd_Ic18]; nlinarith only [hpi_lo],
+    by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd_IaD]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd_IaD]; nlinarith only [hpi_lo],
+    by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd_IbD]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd_IbD]; nlinarith only [hpi_lo],
+    by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd_IcD]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd_IcD]; nlinarith only [hpi_lo]⟩
+
+/-- Carbon–oxygen benchmark rotors (`¹²C¹⁶O`, `¹²C¹⁸O`, and linear `¹²C¹⁶O₂`) and complementary
+bosonic nuclear-spin selection rule: because `¹²C¹⁶O₂` has a symmetric `X ¹Σ_g⁺` electronic
+ground state and spin-0 bosonic `¹⁶O` end nuclei, exchange requires `(+1)·(-1)^J = +1`,
+allowing strictly even `J = 0, 2, 4, …`—the exact mirror of `¹⁶O₂` (`X ³Σ_g⁻`, odd `N` only). -/
+theorem oxygen_carbon_oxides_rotors_and_selection :
+    let m12C : ℝ := 12 * oUAmu
+    let m16 : ℝ := 15.99491461957 * oUAmu
+    let m18 : ℝ := 17.99915961286 * oUAmu
+    let I_CO16 : ℝ := (m12C * m16 / (m12C + m16)) * (1.128323e-10) ^ 2
+    let I_CO18 : ℝ := (m12C * m18 / (m12C + m18)) * (1.128323e-10) ^ 2
+    let I_CO2 : ℝ := 2 * m16 * (1.1600e-10) ^ 2
+    let rot (I : ℝ) : ℝ := oHbar / (4 * π * oC * I) / 100
+    1.9312 < rot I_CO16 ∧ rot I_CO16 < 1.9314 ∧
+      1.8390 < rot I_CO18 ∧ rot I_CO18 < 1.8392 ∧
+      0.3915 < rot I_CO2 ∧ rot I_CO2 < 0.3917 ∧
+      (∀ J : ℕ, Even J → (1 : ℤ) * (-1 : ℤ) ^ J = 1) ∧
+      (∀ J : ℕ, Odd J → (1 : ℤ) * (-1 : ℤ) ^ J = -1) := by
+  dsimp only
+  have hpi_lo : (3.14159 : ℝ) < π := pi_gt_d6.trans_le' (by norm_num)
+  have hpi_hi : π < (3.14160 : ℝ) := by linarith [pi_lt_d4]
+  have hd1 : (0 : ℝ) < 4 * π * oC * ((12 * oUAmu * (15.99491461957 * oUAmu) /
+      (12 * oUAmu + 15.99491461957 * oUAmu)) * (1.128323e-10) ^ 2) := by positivity
+  have hd2 : (0 : ℝ) < 4 * π * oC * ((12 * oUAmu * (17.99915961286 * oUAmu) /
+      (12 * oUAmu + 17.99915961286 * oUAmu)) * (1.128323e-10) ^ 2) := by positivity
+  have hd3 : (0 : ℝ) < 4 * π * oC * (2 * (15.99491461957 * oUAmu) * (1.1600e-10) ^ 2) := by positivity
+  refine ⟨by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd1]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd1]; nlinarith only [hpi_lo],
+    by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd2]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd2]; nlinarith only [hpi_lo],
+    by rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 100), lt_div_iff₀ hd3]; nlinarith only [hpi_hi],
+    by rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 100), div_lt_iff₀ hd3]; nlinarith only [hpi_lo],
+    ?_, ?_⟩
+  · intro J hJ; obtain ⟨k, hk⟩ := hJ; rw [hk, ← two_mul, pow_mul]; norm_num
+  · intro J hJ; obtain ⟨k, hk⟩ := hJ; rw [hk, pow_add, pow_mul]; norm_num
+
+/-- Optimal `z = 6` metal energy at `r_s* = 0.9375 a₀` (`E_metal ∈ (-2.0595, -2.0585) Ha`,
+`E_coh* ∈ (-97.05, -96.85) eV/atom`) and molar volumes of `α-O₂` (`20.91 cm³/mol`) and
+`ε-O₈` (`10.41 cm³/mol O₂`). -/
+theorem oxygen_metal_optimum_and_molar_volumes :
+    (-2.0595 : ℝ) < oMetalEnergy 0.9375 ∧ oMetalEnergy 0.9375 < -2.0585 ∧
+      (-97.05 : ℝ) < (-433.106 : ℝ) - 6 * oMetalEnergy 0.9375 * oHa16 ∧
+      (-433.106 : ℝ) - 6 * oMetalEnergy 0.9375 * oHa16 < -96.85 ∧
+      20.90 < 69.44e-24 * oNA / 2 ∧ 69.44e-24 * oNA / 2 < 20.92 ∧
+      10.40 < 138.26e-24 * oNA / 8 ∧ 138.26e-24 * oNA / 8 < 10.42 := by
+  obtain ⟨_, _, hkin_lo, hkin_hi, _, _⟩ := nMetal_coeff_brackets
+  obtain ⟨hex_lo, hex_hi⟩ := oMetalEx_bounds
+  obtain ⟨hHa_lo, hHa_hi⟩ := oHa16_bounds
+  have hE_eq : oMetalEnergy 0.9375 =
+      (256 / 225 : ℝ) * nMetalKinCoeff - (16 / 15 : ℝ) * oMetalEx +
+      ((3 / 2 : ℝ) * (0.4559 : ℝ) ^ 2 / (0.9375 : ℝ) ^ 3 - 0.44 / (0.9375 + 7.8)) := by
+    unfold oMetalEnergy; ring
+  have hc_lo : (0.32799 : ℝ) <
+      (3 / 2 : ℝ) * (0.4559 : ℝ) ^ 2 / (0.9375 : ℝ) ^ 3 - 0.44 / (0.9375 + 7.8) := by norm_num
+  have hc_hi :
+      (3 / 2 : ℝ) * (0.4559 : ℝ) ^ 2 / (0.9375 : ℝ) ^ 3 - 0.44 / (0.9375 + 7.8) < (0.32802 : ℝ) := by norm_num
+  have hE_lo : (-2.0595 : ℝ) < oMetalEnergy 0.9375 := by
+    rw [hE_eq]; linarith only [hkin_lo, hex_hi, hc_lo]
+  have hE_hi : oMetalEnergy 0.9375 < (-2.0585 : ℝ) := by
+    rw [hE_eq]; linarith only [hkin_hi, hex_lo, hc_hi]
+  refine ⟨hE_lo, hE_hi,
+    by nlinarith only [hE_hi, hHa_lo], by nlinarith only [hE_lo, hHa_lo, hHa_hi],
+    by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 end DoubleSpacetimeTheory

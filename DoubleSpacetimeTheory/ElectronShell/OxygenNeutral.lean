@@ -423,7 +423,7 @@ theorem oxygen_17_hyperfine_uhf_exact :
 - Neutral `¹⁷O (³P₁)`: UHF lowering `65.46 meV`, `ρ₁s(0) = -0.8943 a₀⁻³`,
   `ρ₂s(0) = +0.7946 a₀⁻³` (`88.8%` cancellation), net `ρ_tot(0) = -0.0997 a₀⁻³`,
   positive Fermi-contact shift `ΔA_fc = +15.10 MHz`.
-- Ionic sequence: `¹⁷O²⁺ A(³P₂) = -312.2 MHz`; `¹⁷O³⁺ A_{1/2}/A_{3/2} = -1569.5/-313.9 MHz` (`5:1`);
+- Ionic sequence: `¹⁷O²⁺ A(³P₂) = -312.2 MHz`; `¹⁷O³⁺ A_{1/2}/A_{3/2} = -1569.5 / -313.9 MHz` (`5:1`);
   `¹⁷O⁵⁺` `F = 3–2` splitting `3|A_RHF| = 30.027 GHz → 3|A_UHF| = 30.449 GHz` (`+1.40%`). -/
 theorem oxygen_17_hyperfine_brackets :
     let mu17 : ℝ := -1.893796 * oMuN
