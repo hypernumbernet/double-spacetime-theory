@@ -1,0 +1,17 @@
+[[quantity]]
+id = "Be_I1"
+ion = "Be I"
+quantity = "I1"
+value = "9.323"
+unit = "eV"
+kind = "NIST"
+cite = "nist-be"
+
+[[quantity]]
+id = "Be_I4"
+ion = "Be IV"
+quantity = "I4"
+value = "217.719"
+unit = "eV"
+kind = "NIST"
+cite = "nist-be"

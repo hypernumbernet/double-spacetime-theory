@@ -1,0 +1,12 @@
+% 溝の排除の基準文。第1引数は核電荷 Z、第2引数は電子数 N。
+\newcommand{\GrooveExclusion}[2]{%
+古典的（\(\hbar\to 0\)）な溝と点電荷多面体は、定常量子状態としては排除される。
+その排除は、\(\ell_E\) に依存しない Herbst--Salpeter 下界
+\begin{equation}
+E_{\mathrm{rel}}^{(#2)}\ge -#2\, m_e c^{2}\Bigl(1-\sqrt{1-\Bigl(\frac{\pi\, #1\,\alpha}{2}\Bigr)^{2}}\Bigr)
+\qquad (Z\le 87)
+\end{equation}
+であり、これに \(Z\le 137\) のディラック・クーロン min--max 下界と、孤立溝 \(r\le 4\ell_E\) が \(Z\le 302\)（Salpeter の Sobolev）および \(Z\le 528\)（動径ディラックの Pr\"ufer）で束縛状態を持たないという定理が加わる。
+NIST または文献との残差は結果表における整合の陳述であり、この排除ではない。
+\(\ell_E=\ell_Q\) と置くことは現在研究中の仮定であり、系列の仮定表に記す。%
+}

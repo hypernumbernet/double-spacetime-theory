@@ -1,0 +1,26 @@
+[[quantity]]
+id = "F_I1"
+ion = "F I"
+quantity = "I1"
+value = "17.42282"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "F_EA"
+ion = "F-"
+quantity = "EA"
+value = "3.40119"
+unit = "eV"
+kind = "literature"
+cite = "blondel2001"
+
+[[quantity]]
+id = "F_I9"
+ion = "F IX"
+quantity = "I9"
+value = "1103.11753"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

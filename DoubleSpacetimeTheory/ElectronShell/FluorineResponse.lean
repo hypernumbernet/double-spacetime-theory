@@ -65,9 +65,8 @@ def fBreitPauliEff (R1s R2s R2p : RadPoly) : ℚ :=
     6 * (radBlumeWatsonA R2p R1s + radBlumeWatsonA R2p R2s) -
     3 * radGaussScreenD R2p R2p
 
-/-- Fine-structure conversion factor `α² R_∞` in `cm⁻¹` (CODATA 2022). -/
-noncomputable def fAlpha2RyCm : ℝ :=
-  (7.2973525643e-3 : ℝ) ^ 2 * (109737.31568157 : ℝ)
+/-- Fine-structure conversion `α² R_∞` in `cm⁻¹`, CODATA 2018 (`alpha`, `rydbergCm`). -/
+noncomputable abbrev fAlpha2RyCm : ℝ := alpha ^ 2 * rydbergCm
 
 /-- Magnetic-dipole hyperfine radial factor `(8/15) a_dip(¹⁹F)` in `MHz`, where
 `a_dip = (μ₀/4π)(2 μ_B μ_N g_I)/(h a₀³) ≈ 501.644067 MHz`. -/
@@ -104,7 +103,7 @@ theorem fluorine_breit_pauli_and_hyperfine_convergence :
       1913.6 < A32_DZ ∧ A32_DZ < 1913.8 ∧
       2003.8 < A32_RHF ∧ A32_RHF < 2003.9 ∧
       A32_DZ < A32_RHF ∧ A32_RHF < 2009.99 := by
-  dsimp only [fAlpha2RyCm, fHyperfineFactorMHz]
+  dsimp only [fAlpha2RyCm, alpha, rydbergCm, fHyperfineFactorMHz]
   obtain ⟨hrDZ_lo_q, hrDZ_hi_q, heDZ_lo_q, heDZ_hi_q⟩ := fluorine_breit_pauli_DZ_exact
   obtain ⟨hrR_lo_q, hrR_hi_q, heR_lo_q, heR_hi_q⟩ := fluorine_breit_pauli_RHF_exact
   have hrDZ_lo := rat_lt_realCast (x := (7.15313 : ℝ)) (by norm_num) hrDZ_lo_q

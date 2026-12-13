@@ -43,33 +43,13 @@ namespace DoubleSpacetimeTheory
 
 /-! ### 0. Canonical CODATA 2018 & beryllium isotope constants -/
 
-noncomputable abbrev beMe : ℝ := liMe
-noncomputable abbrev beMp : ℝ := liMp
 noncomputable abbrev beM9 : ℝ := 1.4961439e-26
 noncomputable abbrev beM10 : ℝ := 1.6624223e-26
-noncomputable abbrev beHbar : ℝ := liHbar
-noncomputable abbrev beH : ℝ := liH
-noncomputable abbrev beC : ℝ := liC
-noncomputable abbrev beAlpha : ℝ := liAlpha
-noncomputable abbrev beE : ℝ := liE
-noncomputable abbrev beKB : ℝ := liKB
-noncomputable abbrev beNA : ℝ := liNA
-noncomputable abbrev beMu0 : ℝ := liMu0
-noncomputable abbrev beUAmu : ℝ := liUAmu
 
-noncomputable abbrev beA0 : ℝ := liA0
-noncomputable abbrev beHaJ : ℝ := liHaJ
-noncomputable abbrev beHaInf : ℝ := liHaInf
 noncomputable abbrev beHa9 : ℝ := beHaInf / (1 + beMe / beM9)
 noncomputable abbrev beHa10 : ℝ := beHaInf / (1 + beMe / beM10)
-noncomputable abbrev beRyInf : ℝ := liRyInf
 noncomputable abbrev beRy9 : ℝ := beRyInf / (1 + beMe / beM9)
 noncomputable abbrev beRy10 : ℝ := beRyInf / (1 + beMe / beM10)
-noncomputable abbrev beHcNm : ℝ := liHcNm
-noncomputable abbrev beCmToEv : ℝ := beH * beC * 100 / beE
-noncomputable abbrev beRadRatePref : ℝ := (2 / 3 : ℝ) * beAlpha ^ 3 * (beHaJ / beHbar)
-noncomputable abbrev beMuB : ℝ := liMuB
-noncomputable abbrev beMuN : ℝ := liMuN
 
 lemma beHa9_bounds : (27.2097 : ℝ) < beHa9 ∧ beHa9 < 27.2098 := by norm_num
 lemma beHa10_bounds : (27.2098 : ℝ) < beHa10 ∧ beHa10 < 27.2100 := by norm_num
@@ -97,37 +77,17 @@ lemma beWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
     (hlam_lo : 0 ≤ lam_lo)
     (h1 : lam_lo * (dE_hi * 27.2098) < 1239.84)
     (h2 : 1239.85 < lam_hi * (dE_lo * 27.2097)) :
-    lam_lo < beHcNm / (dE * beHa9) ∧ beHcNm / (dE * beHa9) < lam_hi := by
-  obtain ⟨hHa_lo, hHa_hi⟩ := beHa9_bounds
-  obtain ⟨hhc_lo, hhc_hi⟩ := liHcNm_bounds
-  have hdE_pos : 0 < dE := lt_trans hpos hlo
-  have hHa_pos : 0 < beHa9 := lt_trans (by norm_num) hHa_lo
-  have hden : 0 < dE * beHa9 := mul_pos hdE_pos hHa_pos
-  have hprod_hi : dE * beHa9 < dE_hi * 27.2098 := by nlinarith only [hhi, hHa_hi, hdE_pos, hHa_pos]
-  have hprod_lo : dE_lo * 27.2097 < dE * beHa9 := by nlinarith only [hpos, hlo, hHa_lo]
-  have hlam_hi_pos : 0 < lam_hi := by nlinarith only [hpos, h2]
-  refine ⟨?_, ?_⟩
-  · rw [lt_div_iff₀ hden]
-    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hprod_hi.le hlam_lo) (lt_trans h1 hhc_lo)
-  · rw [div_lt_iff₀ hden]
-    exact lt_trans hhc_hi (lt_trans h2 (mul_lt_mul_of_pos_left hprod_lo hlam_hi_pos))
+    lam_lo < beHcNm / (dE * beHa9) ∧ beHcNm / (dE * beHa9) < lam_hi :=
+  wavelength_bounds (ha := beHa9) (hc := beHcNm) beHa9_bounds hcNm_bounds
+    hpos hlo hhi hlam_lo h1 h2 (by norm_num) (by norm_num)
 
 /-! ### 1. Be IV (`Z = 4`) spectroscopic scale bounds -/
 
 /-- At nuclear charge `Z = 4`, `4 · (1/2) · Z³ = 128`, so the first-order `1s`, `2s`, and `2p`
 shifts of `α³ m_e c²` carry exact coefficients `256`, `32`, and `32/3` standing in the exact
 ratios `24 : 3 : 1` (`64×` hydrogen, `8×` `He⁺`, and `64/27×` `Li²⁺`). -/
-theorem beryllium_ion_shift_coefficients :
-    ((4 : ℚ) * (1 / 2) * 4 ^ 3 = 128) ∧
-      ((128 : ℚ) / (1 / 2) = 256) ∧
-      ((128 : ℚ) / 4 = 32) ∧
-      ((128 : ℚ) / 12 = 32 / 3) ∧
-      ((256 : ℚ) / 32 = 8) ∧
-      ((256 : ℚ) / (32 / 3) = 24) ∧
-      ((32 : ℚ) / (32 / 3) = 3) ∧
-      ((4 : ℚ) ^ 3 / 2 ^ 3 = 8) ∧
-      ((4 : ℚ) ^ 3 / 3 ^ 3 = 64 / 27) := by
-  norm_num
+theorem beryllium_ion_shift_coefficients : ionShiftStatement (4 : ℚ) :=
+  ionShiftRatios (4 : ℚ) (by norm_num)
 
 /-- No common rescaling factor `ε` can cancel DST's first-order signed-channel shifts across any
 two of the `1s`, `2s`, and `2p` levels of `Be³⁺`. -/

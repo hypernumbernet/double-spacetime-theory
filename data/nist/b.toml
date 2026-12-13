@@ -1,0 +1,26 @@
+[[quantity]]
+id = "B_I1"
+ion = "B I"
+quantity = "I1"
+value = "8.30"
+unit = "eV"
+kind = "NIST"
+cite = "nist-b"
+
+[[quantity]]
+id = "B_EA"
+ion = "B-"
+quantity = "EA"
+value = "0.2797"
+unit = "eV"
+kind = "literature"
+cite = "scheer1998"
+
+[[quantity]]
+id = "B_I5"
+ion = "B V"
+quantity = "I5"
+value = "340.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-b"

@@ -1,3 +1,5 @@
+import DoubleSpacetimeTheory.ElectronShell.ShellCalculus
+import DoubleSpacetimeTheory.ElectronShell.Nist
 import DoubleSpacetimeTheory.Gravity.Channels
 import DoubleSpacetimeTheory.Quantum.Entanglement
 
@@ -228,11 +230,11 @@ theorem electron_proton_same_sign_no_cancel {κG κE G me mp ke2 r : ℝ}
 and `e⁻ e⁻`, together with the Bohr attraction cap `ℓ_E < U_0^null a₀`. -/
 theorem codata_coupling_and_bohr_cap :
     let G : ℝ := 6.67430e-11
-    let me : ℝ := 9.1093837015e-31
-    let mp : ℝ := 1.67262192369e-27
-    let hbar : ℝ := 1.054571817e-34
-    let c : ℝ := 299792458
-    let alpha : ℝ := 7.2973525693e-3
+    let me : ℝ := me
+    let mp : ℝ := mp
+    let hbar : ℝ := hbar
+    let c : ℝ := cLight
+    let alpha : ℝ := alpha
     let ke2 : ℝ := alpha * hbar * c
     let lE : ℝ := hbar / (me * c)
     let a0 : ℝ := lE / alpha

@@ -29,9 +29,6 @@ namespace DoubleSpacetimeTheory
 /-- Potential weight `-4 Z s u + (s² - t²)` at `Z = 4` (`-16 s u + s² - t²`). -/
 def wPotBe : HyllPoly := [(-16, 1, 0, 1), (1, 2, 0, 0), (-1, 0, 2, 0)]
 
-def beHyllCoeffs3 : List ℚ := [1, 70 / 1000, 13 / 1000]
-def beHyllCoeffs6 : List ℚ :=
-  [1, 95 / 1000, 14 / 1000, -28 / 1000, 4 / 1000, -7 / 1000]
 
 /-- Shared canonical Hylleraas `Be²⁺` core values (certified by the exact rational theorems below
 and reused across `BerylliumNeutral` and `BerylliumResponse`). -/

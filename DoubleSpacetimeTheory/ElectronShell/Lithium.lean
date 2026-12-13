@@ -45,35 +45,16 @@ namespace DoubleSpacetimeTheory
 
 /-! ### 0. Canonical CODATA 2018 & lithium isotope constants and shared helpers -/
 
-noncomputable abbrev liMe : ℝ := 9.1093837015e-31
-noncomputable abbrev liMp : ℝ := 1.67262192369e-27
 noncomputable abbrev liM7 : ℝ := 1.1647615346e-26
 noncomputable abbrev liM6 : ℝ := 9.9856140926e-27
-noncomputable abbrev liHbar : ℝ := 1.054571817e-34
-noncomputable abbrev liH : ℝ := 6.62607015e-34
-noncomputable abbrev liC : ℝ := 299792458
-noncomputable abbrev liAlpha : ℝ := 7.2973525693e-3
-noncomputable abbrev liE : ℝ := 1.602176634e-19
-noncomputable abbrev liKB : ℝ := 1.380649e-23
-noncomputable abbrev liNA : ℝ := 6.02214076e23
-noncomputable abbrev liMu0 : ℝ := 1.25663706212e-6
-noncomputable abbrev liUAmu : ℝ := 1.66053906660e-27
 
-noncomputable abbrev liA0 : ℝ := liHbar / (liMe * liC * liAlpha)
-noncomputable abbrev liHaJ : ℝ := liMe * (liAlpha * liC) ^ 2
-noncomputable abbrev liHaInf : ℝ := liAlpha ^ 2 * liMe * liC ^ 2 / liE
 noncomputable abbrev liHa7 : ℝ := liHaInf / (1 + liMe / liM7)
 noncomputable abbrev liHa6 : ℝ := liHaInf / (1 + liMe / liM6)
-noncomputable abbrev liRyInf : ℝ := liHaInf / 2
 noncomputable abbrev liRy7 : ℝ := liRyInf / (1 + liMe / liM7)
 noncomputable abbrev liRy6 : ℝ := liRyInf / (1 + liMe / liM6)
-noncomputable abbrev liHcNm : ℝ := liH * liC / liE * 1e9
-noncomputable abbrev liMuB : ℝ := liE * liHbar / (2 * liMe)
-noncomputable abbrev liMuN : ℝ := liE * liHbar / (2 * liMp)
 
 lemma liHaInf_bounds : (27.211 : ℝ) < liHaInf ∧ liHaInf < 27.212 := by norm_num
 lemma liHa7_bounds : (27.209 : ℝ) < liHa7 ∧ liHa7 < 27.210 := by norm_num
-lemma liHcNm_bounds : (1239.84 : ℝ) < liHcNm ∧ liHcNm < 1239.85 := by norm_num
 lemma liA0_pm_bounds : (52.917 : ℝ) < liA0 * 1e12 ∧ liA0 * 1e12 < 52.918 := by norm_num
 lemma liA0_A_bounds : (0.52917 : ℝ) < liA0 * 1e10 ∧ liA0 * 1e10 < 0.52918 := by norm_num
 
@@ -90,16 +71,8 @@ lemma realCast_lt_rat {x : ℝ} {r q : ℚ} (h : r < q) (hx : (q : ℝ) = x) : (
 /-- At nuclear charge `Z = 3`, `4 · (1/2) · Z³ = 54`, so the first-order `1s`, `2s`, and `2p`
 shifts of `α³ m_e c²` carry exact coefficients `108`, `27/2`, and `9/2` standing in the exact
 ratios `24 : 3 : 1` (27 times hydrogen and `27/8` times `He⁺`). -/
-theorem lithium_ion_shift_coefficients :
-    ((4 : ℚ) * (1 / 2) * 3 ^ 3 = 54) ∧
-      ((54 : ℚ) / (1 / 2) = 108) ∧
-      ((54 : ℚ) / 4 = 27 / 2) ∧
-      ((54 : ℚ) / 12 = 9 / 2) ∧
-      ((108 : ℚ) / (27 / 2) = 8) ∧
-      ((108 : ℚ) / (9 / 2) = 24) ∧
-      ((27 / 2 : ℚ) / (9 / 2) = 3) ∧
-      ((3 : ℚ) ^ 3 / 2 ^ 3 = 27 / 8) := by
-  norm_num
+theorem lithium_ion_shift_coefficients : ionShiftStatement (3 : ℚ) :=
+  ionShiftRatios (3 : ℚ) (by norm_num)
 
 /-- No common rescaling factor `eps` can cancel the first-order short-range signed shift across
 any two of the `1s`, `2s`, and `2p` levels of `Li²⁺`. -/

@@ -197,11 +197,11 @@ SI value. The temperatures and the spectroscopic constants are the handbook
 inputs named in the paper. The molar mass is the value used with that
 equation of state. -/
 theorem hydrogen_molecule_energy_brackets :
-    let k : ℝ := 1.380649e-23
-    let h : ℝ := 6.62607015e-34
-    let c : ℝ := 299792458
-    let e : ℝ := 1.602176634e-19
-    let NA : ℝ := 6.02214076e23
+    let k : ℝ := kB
+    let h : ℝ := hPlanck
+    let c : ℝ := cLight
+    let e : ℝ := eCharge
+    let NA : ℝ := nA
     let kTtrip := k * 13.8033 / e
     let kTboil := k * 20.271 / e
     let kTcrit := k * 32.938 / e
@@ -294,10 +294,10 @@ The proton-diagonal inertia is `m_p / 2`, and the mass ratio lies below the
 CODATA 2018 upper value `1836.153`. The curvatures are the floors of the
 window already used for the wavelength ratio. -/
 theorem hydrogen_square_quantum_floors :
-    let me : ℝ := 9.1093837015e-31
-    let c : ℝ := 299792458
-    let e : ℝ := 1.602176634e-19
-    let α : ℝ := 7.2973525693e-3
+    let me : ℝ := me
+    let c : ℝ := cLight
+    let e : ℝ := eCharge
+    let α : ℝ := alpha
     let qe2 := (me * c ^ 2 / e) ^ 2 * (0.038273 * α)
     let qp2 := (me * c ^ 2 / e) ^ 2 * (0.016327 * α * 2 / 1836.153)
     (8500 : ℝ) ^ 2 < qe2 ∧ (184 : ℝ) ^ 2 < qp2 := by
@@ -328,9 +328,9 @@ and `159.1`. Here `ℓ_E = ℏ / (m_e c)` at the CODATA 2018 values. The inequal
 records the separation. It is not a rescaling of `ℓ_E` onto the handbook
 distance. -/
 theorem hydrogen_bond_square_ratio :
-    let me : ℝ := 9.1093837015e-31
-    let hbar : ℝ := 1.054571817e-34
-    let c : ℝ := 299792458
+    let me : ℝ := me
+    let hbar : ℝ := hbar
+    let c : ℝ := cLight
     let lE : ℝ := hbar / (me * c)
     let r : ℝ := 0.74144e-10
     386.159e-15 < lE ∧ lE < 386.160e-15 ∧
@@ -429,12 +429,12 @@ both the Compton length `ℓ_C = ℏ / (m_e c) ≈ 386.16 fm` and the classical 
 `r_cl = k e² / (m_e c²) = α ℓ_C ≈ 2.818 fm`. Requiring the splitting to stay below a
 `10 kHz` residual (`< 4.14 × 10⁻¹¹ eV`) forces `ℓ_E < 2.5 × 10⁻⁷ fm`. -/
 theorem hydrogen_lamb_shift_length_bound {lE : ℝ} (hlE : 0 < lE) :
-    let me : ℝ := 9.1093837015e-31
-    let mp : ℝ := 1.67262192369e-27
-    let hbar : ℝ := 1.054571817e-34
-    let c : ℝ := 299792458
-    let e : ℝ := 1.602176634e-19
-    let α : ℝ := 7.2973525693e-3
+    let me : ℝ := me
+    let mp : ℝ := mp
+    let hbar : ℝ := hbar
+    let c : ℝ := cLight
+    let e : ℝ := eCharge
+    let α : ℝ := alpha
     let lC : ℝ := hbar / (me * c)
     let a0 : ℝ := lC / α
     let rcl : ℝ := α * lC
@@ -451,20 +451,20 @@ theorem hydrogen_lamb_shift_length_bound {lE : ℝ} (hlE : 0 < lE) :
     -- 10 kHz residual (< 4.14e-11 eV) forces lE < 2.5e-7 fm
     ((2 / 3 : ℝ) * RyH * (lE / a0) < 4.14e-11 → lE < 2.5e-22) := by
   dsimp only
-  have hRy : (13.5982 : ℝ) < (0.5 * (7.2973525693e-3 : ℝ) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 /
-      1.602176634e-19) / (1 + 9.1093837015e-31 / 1.67262192369e-27) ∧
-      (0.5 * (7.2973525693e-3 : ℝ) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 /
-      1.602176634e-19) / (1 + 9.1093837015e-31 / 1.67262192369e-27) < 13.5984 := by
+  have hRy : (13.5982 : ℝ) < (0.5 * (alpha : ℝ) ^ 2 * me * cLight ^ 2 /
+      eCharge) / (1 + me / mp) ∧
+      (0.5 * (alpha : ℝ) ^ 2 * me * cLight ^ 2 /
+      eCharge) / (1 + me / mp) < 13.5984 := by
     norm_num
-  have ha0 : (52.917e-12 : ℝ) < ((1.054571817e-34 : ℝ) / (9.1093837015e-31 * 299792458)) /
-      7.2973525693e-3 ∧
-      ((1.054571817e-34 : ℝ) / (9.1093837015e-31 * 299792458)) / 7.2973525693e-3 < 52.918e-12 := by
+  have ha0 : (52.917e-12 : ℝ) < ((hbar : ℝ) / (me * cLight)) /
+      alpha ∧
+      ((hbar : ℝ) / (me * cLight)) / alpha < 52.918e-12 := by
     norm_num
   refine ⟨hRy, ha0, by norm_num, ?_, by norm_num, by norm_num, ?_⟩
   · intro hbound
-    set a0v : ℝ := (1.054571817e-34 / (9.1093837015e-31 * 299792458)) / 7.2973525693e-3
-    set Ryv : ℝ := (0.5 * (7.2973525693e-3 : ℝ) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 /
-      1.602176634e-19) / (1 + 9.1093837015e-31 / 1.67262192369e-27)
+    set a0v : ℝ := (hbar / (me * cLight)) / alpha
+    set Ryv : ℝ := (0.5 * (alpha : ℝ) ^ 2 * me * cLight ^ 2 /
+      eCharge) / (1 + me / mp)
     have ha0pos : 0 < a0v := lt_trans (by norm_num) ha0.1
     have hlampos : 0 < lE / a0v := div_pos hlE ha0pos
     have hlam : lE / a0v < 4.83e-7 := by
@@ -476,9 +476,9 @@ theorem hydrogen_lamb_shift_length_bound {lE : ℝ} (hlE : 0 < lE) :
       nlinarith [ha0.2]
     exact ⟨hlam, hlE_lt⟩
   · intro hbound
-    set a0v : ℝ := (1.054571817e-34 / (9.1093837015e-31 * 299792458)) / 7.2973525693e-3
-    set Ryv : ℝ := (0.5 * (7.2973525693e-3 : ℝ) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 /
-      1.602176634e-19) / (1 + 9.1093837015e-31 / 1.67262192369e-27)
+    set a0v : ℝ := (hbar / (me * cLight)) / alpha
+    set Ryv : ℝ := (0.5 * (alpha : ℝ) ^ 2 * me * cLight ^ 2 /
+      eCharge) / (1 + me / mp)
     have ha0pos : 0 < a0v := lt_trans (by norm_num) ha0.1
     have hlampos : 0 < lE / a0v := div_pos hlE ha0pos
     have hlam : lE / a0v < 4.6e-12 := by
@@ -496,9 +496,9 @@ inside the first negative-time reversed layer `(r_{E,0}^eq, r_{E,0}^null)`, wher
 charges attract rather than repel. -/
 theorem hydrogen_rutherford_contradicts_compton_scale {d_lab : ℝ}
     (hd0 : 29e-15 < d_lab) (hd1 : d_lab < 30e-15) :
-    let me : ℝ := 9.1093837015e-31
-    let hbar : ℝ := 1.054571817e-34
-    let c : ℝ := 299792458
+    let me : ℝ := me
+    let hbar : ℝ := hbar
+    let c : ℝ := cLight
     let lC : ℝ := hbar / (me * c)
     0.04818 * lC < d_lab ∧ d_lab < 0.5457 * lC := by
   dsimp only
@@ -510,11 +510,11 @@ On CODATA 2018 values, `1.380 × 10⁻³⁶ m < ℓ_Q < 1.382 × 10⁻³⁶ m`,
 `2.60 × 10⁻²⁶ < ℓ_Q / a₀ < 2.62 × 10⁻²⁶`, and the resulting first-order `2s–2p` signed
 shift lies strictly below `10⁻²⁴ eV`. -/
 theorem hydrogen_charge_spacetime_length_bounds :
-    let hbar : ℝ := 1.054571817e-34
+    let hbar : ℝ := hbar
     let G : ℝ := 6.67430e-11
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let me : ℝ := 9.1093837015e-31
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let me : ℝ := me
     let a0 : ℝ := (hbar / (me * c)) / α
     let lQ2 : ℝ := α * hbar * G / c ^ 3
     (1.380e-36 : ℝ) ^ 2 < lQ2 ∧ lQ2 < (1.382e-36 : ℝ) ^ 2 ∧
@@ -531,11 +531,11 @@ within `0.8%` of `0.74144 Å`, and the equilibrium rotational constant
 lies strictly between `60.85 cm⁻¹` and `60.86 cm⁻¹` (matching Huber–Herzberg
 `60.8530 cm⁻¹`). -/
 theorem hydrogen_molecule_bo_bond_and_rotational_constant :
-    let me : ℝ := 9.1093837015e-31
-    let mp : ℝ := 1.67262192369e-27
-    let hbar : ℝ := 1.054571817e-34
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
+    let me : ℝ := me
+    let mp : ℝ := mp
+    let hbar : ℝ := hbar
+    let c : ℝ := cLight
+    let α : ℝ := alpha
     let a0 : ℝ := (hbar / (me * c)) / α
     let reObs : ℝ := 0.74144e-10
     let ReBO : ℝ := 1.40112 * a0

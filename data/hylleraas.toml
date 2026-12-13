@@ -1,0 +1,128 @@
+# Rational Hylleraas witnesses. Edit this file, then run scripts/hylleraas_coeffs.py
+# or scripts/emit_data.py.
+#
+# The 3-term basis is (1, u, t^2). The 6-term basis is (1, u, t^2, s, s^2, u^2),
+# in that order. Entries with denominator 1000, and the helium 3-term denominators
+# 25, are truncated variational witnesses. Lean does not derive them. It checks
+# expectation values of these fixed lists with hyllQuadForm and `decide +kernel`
+# (kernel rational arithmetic).
+#
+# E. A. Hylleraas, Z. Phys. 54 (1929) 347.
+# The converged limit quoted in the papers is C. L. Pekeris, Phys. Rev. 112 (1958) 1649.
+# This file does not store that limit, and the script does not re-optimize the lists.
+
+[[series]]
+name = "hyllCoeffs3"
+z = 2
+basis = "3"
+terms = ["1", "4/25", "1/25"]
+
+[[series]]
+name = "hyllCoeffs6"
+z = 2
+basis = "6"
+terms = ["1", "193/1000", "37/1000", "-72/1000", "8/1000", "-11/1000"]
+
+[[series]]
+name = "hyllCoeffsZ3"
+z = 3
+basis = "6"
+terms = ["1", "127/1000", "20/1000", "-46/1000", "5/1000", "-9/1000"]
+
+[[series]]
+name = "hyllCoeffsZ4"
+z = 4
+basis = "6"
+terms = ["1", "95/1000", "14/1000", "-28/1000", "4/1000", "-7/1000"]
+
+[[series]]
+name = "hyllCoeffsZ5"
+z = 5
+basis = "6"
+terms = ["1", "76/1000", "10/1000", "-18/1000", "3/1000", "-5/1000"]
+
+[[series]]
+name = "hyllCoeffsZ6"
+z = 6
+basis = "6"
+terms = ["1", "60/1000", "8/1000", "-16/1000", "2/1000", "-4/1000"]
+
+[[series]]
+name = "hyllCoeffsZ7"
+z = 7
+basis = "6"
+terms = ["1", "54/1000", "7/1000", "-7/1000", "3/1000", "-4/1000"]
+
+[[series]]
+name = "hyllCoeffsZ8"
+z = 8
+basis = "6"
+terms = ["1", "47/1000", "6/1000", "15/1000", "3/1000", "-3/1000"]
+
+[[series]]
+name = "liHyllCoeffs3"
+z = 3
+basis = "3"
+terms = ["1", "1/10", "1/50"]
+
+[[series]]
+name = "beHyllCoeffs3"
+z = 4
+basis = "3"
+terms = ["1", "70/1000", "13/1000"]
+
+[[series]]
+name = "bHyllCoeffs3"
+z = 5
+basis = "3"
+terms = ["1", "55/1000", "10/1000"]
+
+[[series]]
+name = "cHyllCoeffs3"
+z = 6
+basis = "3"
+terms = ["1", "45/1000", "8/1000"]
+
+[[series]]
+name = "nHyllCoeffs3"
+z = 7
+basis = "3"
+terms = ["1", "38/1000", "6/1000"]
+
+[[series]]
+name = "oHyllCoeffs3"
+z = 8
+basis = "3"
+terms = ["1", "32/1000", "6/1000"]
+
+[[series]]
+name = "fHyllCoeffs3"
+z = 9
+basis = "3"
+terms = ["1", "29/1000", "5/1000"]
+
+[[series]]
+name = "fHyllCoeffs6"
+z = 9
+basis = "6"
+terms = ["1", "42/1000", "5/1000", "14/1000", "3/1000", "-3/1000"]
+
+[[alias]]
+name = "liHyllCoeffs6"
+target = "hyllCoeffsZ3"
+
+[[alias]]
+name = "beHyllCoeffs6"
+target = "hyllCoeffsZ4"
+
+[[alias]]
+name = "bHyllCoeffs6"
+target = "hyllCoeffsZ5"
+
+[[alias]]
+name = "cHyllCoeffs6"
+target = "hyllCoeffsZ6"
+
+[[alias]]
+name = "nHyllCoeffs6"
+target = "hyllCoeffsZ7"

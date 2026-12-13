@@ -26,7 +26,6 @@ Algebraic verification of the bridge quartic, the level curve
 -/
 
 set_option linter.unusedSimpArgs false
-set_option linter.style.native false
 set_option linter.unusedSectionVars false
 set_option linter.unusedDecidableInType false
 
@@ -387,12 +386,12 @@ lemma X_sub_one_sq : (X - C (1 : R)) ^ 2 = C 1 * X ^ 2 + C (-(2 : R)) * X + C 1 
 lemma quadMinus_two_sq : quadMinus (2 : R) = (X - C 1) ^ 2 := by
   rw [quadMinus_quadratic, X_sub_one_sq]
   congr 2
-  ring
+  ring_nf
 
 lemma quadPlus_zero_sq : quadPlus (0 : R) = (X - C 1) ^ 2 := by
   rw [quadPlus_quadratic, X_sub_one_sq]
   congr 2
-  ring
+  ring_nf
 
 lemma X_add_one_sq : (X + C (1 : R)) ^ 2 = C 1 * X ^ 2 + C (2 : R) * X + C 1 := by
   ring_nf
@@ -412,12 +411,12 @@ lemma X_add_one_sq : (X + C (1 : R)) ^ 2 = C 1 * X ^ 2 + C (2 : R) * X + C 1 := 
 lemma quadMinus_zero_sq : quadMinus (0 : R) = (X + C 1) ^ 2 := by
   rw [quadMinus_quadratic, X_add_one_sq]
   congr 2
-  ring
+  ring_nf
 
 lemma quadPlus_neg_two_sq : quadPlus (-(2 : R)) = (X + C 1) ^ 2 := by
   rw [quadPlus_quadratic, X_add_one_sq]
   congr 2
-  ring
+  ring_nf
 
 /-- The bridge quartic is separable exactly away from the three degenerate moduli. -/
 lemma bridge_discr_eq_zero_iff (k : R) [Nontrivial R] [NoZeroDivisors R] (h2 : (2 : R) ≠ 0) :
@@ -946,9 +945,9 @@ lemma two_torsion_distinct (g : F) [hE : (levelCurve g).IsElliptic]
       Point.mk (W' := levelCurve g) (unit_equation g) ≠
         Point.mk (W' := levelCurve g) (square_equation g) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa [Point.mk] using some_ne_zero (W' := levelCurve g) _
-  · simpa [Point.mk] using some_ne_zero (W' := levelCurve g) _
-  · simpa [Point.mk] using some_ne_zero (W' := levelCurve g) _
+  · simp [Point.mk]
+  · simp [Point.mk]
+  · simp [Point.mk]
   · intro h
     simp only [Point.mk, Point.some.injEq] at h
     exact absurd h.1 (by norm_num : (0 : F) ≠ 1)
@@ -967,7 +966,12 @@ lemma translate_branch {g t s : F} (hg : g ≠ 0) (ht : t ≠ 0) :
 
 end GroupLaw
 
-/-! ## Points over a prime field -/
+/-! ## Points over a prime field
+
+The eight counting lemmas below are finite checks on `ZMod p` for `p ≤ 23`.
+They use the kernel tactic `decide`, which evaluates the `Finset.filter`
+cardinality inside the trusted kernel.
+-/
 
 def egAffineCount (n : ℕ) [NeZero n] (g : ZMod n) : ℕ :=
   (Finset.univ.filter fun p : ZMod n × ZMod n =>
@@ -977,34 +981,34 @@ def egCount (n : ℕ) [NeZero n] (g : ZMod n) : ℕ :=
   egAffineCount n g + 1
 
 lemma egCount_p7 : ∀ g : ZMod 7, g ≠ 0 → g ≠ 1 → g ≠ -1 → egCount 7 g = 8 := by
-  native_decide
+  decide
 
 lemma egCount_image_p11 :
     (Finset.univ.filter fun g : ZMod 11 => g ≠ 0 ∧ g ≠ 1 ∧ g ≠ -1).image (egCount 11) =
       ({8, 16} : Finset ℕ) := by
-  native_decide
+  decide
 
 lemma egCount_image_p19 :
     (Finset.univ.filter fun g : ZMod 19 => g ≠ 0 ∧ g ≠ 1 ∧ g ≠ -1).image (egCount 19) =
       ({16, 24} : Finset ℕ) := by
-  native_decide
+  decide
 
 lemma egCount_image_p23 :
     (Finset.univ.filter fun g : ZMod 23 => g ≠ 0 ∧ g ≠ 1 ∧ g ≠ -1).image (egCount 23) =
       ({16, 24, 32} : Finset ℕ) := by
-  native_decide
+  decide
 
 lemma egCount_four_p7 : ∀ g : ZMod 7, g ≠ 0 → g ≠ 1 → g ≠ -1 → 4 ∣ egCount 7 g := by
-  native_decide
+  decide
 
 lemma egCount_four_p11 : ∀ g : ZMod 11, g ≠ 0 → g ≠ 1 → g ≠ -1 → 4 ∣ egCount 11 g := by
-  native_decide
+  decide
 
 lemma egCount_four_p19 : ∀ g : ZMod 19, g ≠ 0 → g ≠ 1 → g ≠ -1 → 4 ∣ egCount 19 g := by
-  native_decide
+  decide
 
 lemma egCount_four_p23 : ∀ g : ZMod 23, g ≠ 0 → g ≠ 1 → g ≠ -1 → 4 ∣ egCount 23 g := by
-  native_decide
+  decide
 
 lemma sqrt_neg_one_iff (p : ℕ) [Fact p.Prime] :
     IsSquare (-1 : ZMod p) ↔ p % 4 ≠ 3 :=

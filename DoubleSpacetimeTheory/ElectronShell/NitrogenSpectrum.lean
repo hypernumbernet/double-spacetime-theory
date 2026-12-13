@@ -44,9 +44,6 @@ namespace DoubleSpacetimeTheory
 /-- Potential weight `-4 Z s u + (s² - t²)` at `Z = 7` (`-28 s u + s² - t²`). -/
 def wPotN : HyllPoly := [(-28, 1, 0, 1), (1, 2, 0, 0), (-1, 0, 2, 0)]
 
-def nHyllCoeffs3 : List ℚ := [1, 38 / 1000, 6 / 1000]
-def nHyllCoeffs6 : List ℚ :=
-  [1, 54 / 1000, 7 / 1000, -7 / 1000, 3 / 1000, -4 / 1000]
 
 /-- Shared canonical Hylleraas `N⁵⁺` core values (certified by the exact rational theorems below
 and reused across `NitrogenNeutral`, `NitrogenResponse`, and `NitrogenBonding`). -/

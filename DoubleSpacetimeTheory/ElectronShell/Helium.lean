@@ -1121,7 +1121,7 @@ theorem helium_two_center_no_square {ℓ R ρ : ℝ}
 
 /-- The two handbook ionization energies sum to `79.005147 eV`. -/
 theorem helium_handbook_sum :
-    (24.587387 : ℝ) + 54.417760 = 79.005147 := by
+    (nist_He_I1 : ℝ) + nist_He_I2 = 79.005147 := by
   norm_num
 
 /-- Degree-2 reciprocal of the weak-field truncation
@@ -1137,7 +1137,7 @@ theorem helium_lengthening_coefficient :
 the truncation `1 + 8α + (152/5) α²` lies strictly between `1.059997` and
 `1.059998`. -/
 theorem helium_lengthening_truncation_bracket :
-    let α : ℝ := 7.2973525693e-3
+    let α : ℝ := alpha
     (1.059997 : ℝ) < 1 + 8 * α + (152 / 5) * α ^ 2 ∧
       1 + 8 * α + (152 / 5) * α ^ 2 < 1.059998 := by
   norm_num
@@ -1150,11 +1150,11 @@ the hydrogen coupling bounds.
 The groove depth `α m_e c² / 4` lies strictly between `932.23 eV` and
 `932.24 eV`. The handbook sum lies strictly below that groove depth. -/
 theorem helium_codata_scales :
-    let me : ℝ := 9.1093837015e-31
-    let hbar : ℝ := 1.054571817e-34
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let e : ℝ := 1.602176634e-19
+    let me : ℝ := me
+    let hbar : ℝ := hbar
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let e : ℝ := eCharge
     let lE : ℝ := hbar / (me * c)
     let ke2_over_lE : ℝ := α * me * c ^ 2 / e
     let groove : ℝ := ke2_over_lE / 4
@@ -1171,18 +1171,8 @@ theorem helium_codata_scales :
 `n³ (ℓ + 1/2)` equals `1/2`, `4`, and `12` on `1s`, `2s`, and `2p`.
 The prefactor `4 · (1/2) · Z³` equals `16`, and the three shifts of
 `α³ m c²` therefore stand in the ratios `24 : 3 : 1`. -/
-theorem helium_ion_shift_coefficients :
-    ((4 : ℚ) * (1 / 2) * 2 ^ 3 = 16) ∧
-      ((1 : ℚ) ^ 3 * (0 + 1 / 2) = 1 / 2) ∧
-      ((2 : ℚ) ^ 3 * (0 + 1 / 2) = 4) ∧
-      ((2 : ℚ) ^ 3 * (1 + 1 / 2) = 12) ∧
-      ((16 : ℚ) / (1 / 2) = 32) ∧
-      ((16 : ℚ) / 4 = 4) ∧
-      ((16 : ℚ) / 12 = 4 / 3) ∧
-      ((32 : ℚ) / 4 = 8) ∧
-      ((32 : ℚ) / (4 / 3) = 24) ∧
-      ((4 : ℚ) / (4 / 3) = 3) := by
-  norm_num
+theorem helium_ion_shift_coefficients : ionShiftStatement (2 : ℚ) :=
+  ionShiftRatios (2 : ℚ) (by norm_num)
 
 /-- The three shift coefficients remain in the ratios `8`, `24`, and `3`
 after multiplication by the common energy factor. -/
@@ -1208,13 +1198,13 @@ theorem helium_ion_shift_obstruction {lam eps : ℚ} :
 `32 α³ m c²`, `4 α³ m c²`, and `(4/3) α³ m c²` are the `1s`, `2s`, and `2p`
 shifts in joules per elementary charge. `2 α² m c²` is the infinite-mass
 Coulomb term `4 Ry`. The Coulomb term lies strictly above the handbook
-ionization `54.417760 eV`, and the Coulomb term minus the `1s` shift lies
+ionization `nist_He_I2 eV`, and the Coulomb term minus the `1s` shift lies
 strictly below it. -/
 theorem helium_ion_first_order_bracket :
-    let me : ℝ := 9.1093837015e-31
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let e : ℝ := 1.602176634e-19
+    let me : ℝ := me
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let e : ℝ := eCharge
     let shift1 : ℝ := 32 * α ^ 3 * me * c ^ 2 / e
     let shift2 : ℝ := 4 * α ^ 3 * me * c ^ 2 / e
     let shiftp : ℝ := (4 / 3) * α ^ 3 * me * c ^ 2 / e
@@ -1225,12 +1215,12 @@ theorem helium_ion_first_order_bracket :
       0.2647 < shiftp ∧ shiftp < 0.2648 ∧
       54.4227 < coulomb ∧ coulomb < 54.4228 ∧
       48.0684 < shifted ∧ shifted < 48.0685 ∧
-      (54.417760 : ℝ) < coulomb ∧
-      0.0050 < coulomb - 54.417760 ∧
-      coulomb - 54.417760 < 0.0051 ∧
-      shifted < 54.417760 ∧
-      6.349 < 54.417760 - shifted ∧
-      54.417760 - shifted < 6.350 := by
+      (nist_He_I2 : ℝ) < coulomb ∧
+      0.0050 < coulomb - nist_He_I2 ∧
+      coulomb - nist_He_I2 < 0.0051 ∧
+      shifted < nist_He_I2 ∧
+      6.349 < nist_He_I2 - shifted ∧
+      nist_He_I2 - shifted < 6.350 := by
   dsimp only
   norm_num
 
@@ -1272,18 +1262,18 @@ theorem helium_screened_singlet_variational_min (Z ζ : ℝ) :
 /-- CODATA 2018 spectroscopic brackets for the revised helium account (`⁴He` nuclear mass
 `m_α = 6.6446573357 × 10⁻²⁷ kg`):
 - Reduced-mass He II ground energy `4 Ry_He` lies strictly in `(54.4152, 54.4154) eV`
-  (within `2.5 meV` of NIST `54.417760 eV`, the remainder being relativistic + Lamb shift).
+  (within `2.5 meV` of NIST `nist_He_I2 eV`, the remainder being relativistic + Lamb shift).
 - Screened monopole singlet binding `(729/256) Ha_He` lies strictly in `(77.47, 77.48) eV`
   (within `2%` of the NIST sum `79.005147 eV`).
 - First-order He II `2s–2p` splitting `(16/3) Ry_He λ` exceeds `9000×` the observed
   `58.07 μeV` He II Lamb shift at `λ = α` (`ℓ_C`) and exceeds `66×` it at `λ = α²` (`r_cl`),
   while staying strictly below `10⁻²³ eV` at `λ_Q < 2.62 × 10⁻²⁶` (`ℓ_Q`). -/
 theorem helium_revised_spectroscopic_brackets :
-    let me : ℝ := 9.1093837015e-31
+    let me : ℝ := me
     let mα : ℝ := 6.6446573357e-27
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let e : ℝ := 1.602176634e-19
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let e : ℝ := eCharge
     let HaHe : ℝ := (α ^ 2 * me * c ^ 2 / e) / (1 + me / mα)
     let RyHe : ℝ := HaHe / 2
     let HeII : ℝ := 4 * RyHe

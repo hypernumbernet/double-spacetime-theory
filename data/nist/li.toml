@@ -1,0 +1,35 @@
+[[quantity]]
+id = "Li_I1"
+ion = "Li I"
+quantity = "I1"
+value = "5.392"
+unit = "eV"
+kind = "NIST"
+cite = "nist-li"
+
+[[quantity]]
+id = "Li_I2"
+ion = "Li II"
+quantity = "I2"
+value = "75.640"
+unit = "eV"
+kind = "NIST"
+cite = "nist-li"
+
+[[quantity]]
+id = "Li_I3"
+ion = "Li III"
+quantity = "I3"
+value = "122.454"
+unit = "eV"
+kind = "NIST"
+cite = "nist-li"
+
+[[quantity]]
+id = "Li_EA"
+ion = "Li-"
+quantity = "EA"
+value = "0.6180"
+unit = "eV"
+kind = "literature"
+cite = "haeffler1996"

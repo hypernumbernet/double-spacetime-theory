@@ -65,13 +65,13 @@ theorem helium_diamagnetic_spherical_reduction {x2 y2 z2 e me B : ℝ}
 1-term screened singlet (`⟨r₁² + r₂²⟩ = 6 / (27/16)²`), 3-term Hylleraas (`2.36049 a₀²`),
 and 6-term Hylleraas (`2.38093 a₀²`) ground states, in both SI (`m³/mol`) and cgs (`cm³/mol`). -/
 theorem helium_diamagnetic_susceptibility_brackets :
-    let me : ℝ := 9.1093837015e-31
-    let hbar : ℝ := 1.054571817e-34
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let e : ℝ := 1.602176634e-19
-    let NA : ℝ := 6.02214076e23
-    let mu0 : ℝ := 1.25663706212e-6
+    let me : ℝ := me
+    let hbar : ℝ := hbar
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let e : ℝ := eCharge
+    let NA : ℝ := nA
+    let mu0 : ℝ := mu0
     let a0 : ℝ := hbar / (me * c * α)
     let pref : ℝ := NA * mu0 * e ^ 2 * a0 ^ 2 / (6 * me)
     -- Exact 6-term Hylleraas <r1^2 + r2^2> from HeliumSpectrum
@@ -201,11 +201,11 @@ theorem helium_polarizability_refraction_dispersion_brackets :
     let D : ℝ := A11 * A22 - A12 ^ 2
     let alpha_d : ℝ := 4 * (A22 * b1 ^ 2 - 2 * A12 * b1 * b2 + A11 * b2 ^ 2) / D
     -- STP ideal gas number density (P = 101325 Pa, T = 273.15 K)
-    let me : ℝ := 9.1093837015e-31
-    let hbar : ℝ := 1.054571817e-34
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let kB : ℝ := 1.380649e-23
+    let me : ℝ := me
+    let hbar : ℝ := hbar
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let kB : ℝ := kB
     let a0 : ℝ := hbar / (me * c * α)
     let nSTP : ℝ := 101325 / (kB * 273.15)
     let nMinus1 : ℝ := 2 * π * nSTP * alpha_d * a0 ^ 3
@@ -347,12 +347,12 @@ theorem helium_isotope_exchange_statistics :
    `(4.95, 4.97) K`, exceeding the Cooper-pair superfluid transition `T_c ≈ 2.5 mK` by more
    than `1900×`. -/
 theorem helium_cryogenic_quantum_scales :
-    let me : ℝ := 9.1093837015e-31
+    let me : ℝ := me
     let m4 : ℝ := 6.6446573357e-27 + 2 * me
     let m3 : ℝ := 5.0064127796e-27 + 2 * me
-    let hbar : ℝ := 1.054571817e-34
-    let h : ℝ := 6.62607015e-34
-    let kB : ℝ := 1.380649e-23
+    let hbar : ℝ := hbar
+    let h : ℝ := hPlanck
+    let kB : ℝ := kB
     -- de Boer parameter squared: (Λ*)² = h² / (σ² m ε)
     let sigma : ℝ := 2.637e-10
     let eps : ℝ := 10.95 * kB
@@ -384,36 +384,36 @@ theorem helium_cryogenic_quantum_scales :
   have hpi4_hi : π ^ 4 < (3.1416 : ℝ) ^ 4 := pow_lt_pow_left₀ hpi_hi (by linarith) (by norm_num)
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num,
     ?_, ?_, by norm_num, by norm_num, by norm_num, ?_, ?_, by norm_num⟩
-  · have hrew : (2 * π * 1.054571817e-34 ^ 2 /
-        ((6.6446573357e-27 + 2 * 9.1093837015e-31) * 1.380649e-23)) ^ 3 *
-        (145 / (6.6446573357e-27 + 2 * 9.1093837015e-31) / 2.61237535) ^ 2 =
-        π ^ 3 * ((2 * 1.054571817e-34 ^ 2 /
-          ((6.6446573357e-27 + 2 * 9.1093837015e-31) * 1.380649e-23)) ^ 3 *
-          (145 / (6.6446573357e-27 + 2 * 9.1093837015e-31) / 2.61237535) ^ 2) := by ring
+  · have hrew : (2 * π * hbar ^ 2 /
+        ((6.6446573357e-27 + 2 * me) * kB)) ^ 3 *
+        (145 / (6.6446573357e-27 + 2 * me) / 2.61237535) ^ 2 =
+        π ^ 3 * ((2 * hbar ^ 2 /
+          ((6.6446573357e-27 + 2 * me) * kB)) ^ 3 *
+          (145 / (6.6446573357e-27 + 2 * me) / 2.61237535) ^ 2) := by ring
     rw [hrew]
     nlinarith
-  · have hrew : (2 * π * 1.054571817e-34 ^ 2 /
-        ((6.6446573357e-27 + 2 * 9.1093837015e-31) * 1.380649e-23)) ^ 3 *
-        (145 / (6.6446573357e-27 + 2 * 9.1093837015e-31) / 2.61237535) ^ 2 =
-        π ^ 3 * ((2 * 1.054571817e-34 ^ 2 /
-          ((6.6446573357e-27 + 2 * 9.1093837015e-31) * 1.380649e-23)) ^ 3 *
-          (145 / (6.6446573357e-27 + 2 * 9.1093837015e-31) / 2.61237535) ^ 2) := by ring
+  · have hrew : (2 * π * hbar ^ 2 /
+        ((6.6446573357e-27 + 2 * me) * kB)) ^ 3 *
+        (145 / (6.6446573357e-27 + 2 * me) / 2.61237535) ^ 2 =
+        π ^ 3 * ((2 * hbar ^ 2 /
+          ((6.6446573357e-27 + 2 * me) * kB)) ^ 3 *
+          (145 / (6.6446573357e-27 + 2 * me) / 2.61237535) ^ 2) := by ring
     rw [hrew]
     nlinarith
-  · have hrew : (1.054571817e-34 ^ 2 /
-        (2 * (5.0064127796e-27 + 2 * 9.1093837015e-31) * 1.380649e-23)) ^ 3 *
-        (3 * π ^ 2 * (81.9 / (5.0064127796e-27 + 2 * 9.1093837015e-31))) ^ 2 =
-        π ^ 4 * ((1.054571817e-34 ^ 2 /
-          (2 * (5.0064127796e-27 + 2 * 9.1093837015e-31) * 1.380649e-23)) ^ 3 *
-          (3 * (81.9 / (5.0064127796e-27 + 2 * 9.1093837015e-31))) ^ 2) := by ring
+  · have hrew : (hbar ^ 2 /
+        (2 * (5.0064127796e-27 + 2 * me) * kB)) ^ 3 *
+        (3 * π ^ 2 * (81.9 / (5.0064127796e-27 + 2 * me))) ^ 2 =
+        π ^ 4 * ((hbar ^ 2 /
+          (2 * (5.0064127796e-27 + 2 * me) * kB)) ^ 3 *
+          (3 * (81.9 / (5.0064127796e-27 + 2 * me))) ^ 2) := by ring
     rw [hrew]
     nlinarith
-  · have hrew : (1.054571817e-34 ^ 2 /
-        (2 * (5.0064127796e-27 + 2 * 9.1093837015e-31) * 1.380649e-23)) ^ 3 *
-        (3 * π ^ 2 * (81.9 / (5.0064127796e-27 + 2 * 9.1093837015e-31))) ^ 2 =
-        π ^ 4 * ((1.054571817e-34 ^ 2 /
-          (2 * (5.0064127796e-27 + 2 * 9.1093837015e-31) * 1.380649e-23)) ^ 3 *
-          (3 * (81.9 / (5.0064127796e-27 + 2 * 9.1093837015e-31))) ^ 2) := by ring
+  · have hrew : (hbar ^ 2 /
+        (2 * (5.0064127796e-27 + 2 * me) * kB)) ^ 3 *
+        (3 * π ^ 2 * (81.9 / (5.0064127796e-27 + 2 * me))) ^ 2 =
+        π ^ 4 * ((hbar ^ 2 /
+          (2 * (5.0064127796e-27 + 2 * me) * kB)) ^ 3 *
+          (3 * (81.9 / (5.0064127796e-27 + 2 * me))) ^ 2) := by ring
     rw [hrew]
     nlinarith
 

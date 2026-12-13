@@ -1,0 +1,26 @@
+[[quantity]]
+id = "C_I1"
+ion = "C I"
+quantity = "I1"
+value = "11.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-c"
+
+[[quantity]]
+id = "C_EA"
+ion = "C-"
+quantity = "EA"
+value = "1.262"
+unit = "eV"
+kind = "literature"
+cite = "bresteau2016"
+
+[[quantity]]
+id = "C_I6"
+ion = "C VI"
+quantity = "I6"
+value = "490"
+unit = "eV"
+kind = "NIST"
+cite = "nist-c"

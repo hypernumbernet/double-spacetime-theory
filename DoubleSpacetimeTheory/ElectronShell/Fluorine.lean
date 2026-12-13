@@ -38,33 +38,13 @@ namespace DoubleSpacetimeTheory
 
 /-! ### 0. Canonical CODATA 2018 & `¹⁹F` constants -/
 
-noncomputable abbrev fMe : ℝ := cMe
-noncomputable abbrev fMp : ℝ := cMp
 /-- Bare nuclear mass of `¹⁹F` in kg (`18.998403163 u - 9 m_e + 2715.89135 eV/c²`). -/
 noncomputable abbrev fM19 : ℝ :=
   18.998403163 * cUAmu - 9 * cMe + 2715.89135 * cE / cC ^ 2
-noncomputable abbrev fHbar : ℝ := cHbar
-noncomputable abbrev fH : ℝ := cH
-noncomputable abbrev fC : ℝ := cC
-noncomputable abbrev fAlpha : ℝ := cAlpha
-noncomputable abbrev fE : ℝ := cE
-noncomputable abbrev fKB : ℝ := cKB
-noncomputable abbrev fNA : ℝ := cNA
-noncomputable abbrev fMu0 : ℝ := cMu0
-noncomputable abbrev fUAmu : ℝ := cUAmu
 
-noncomputable abbrev fA0 : ℝ := cA0
-noncomputable abbrev fHaJ : ℝ := cHaJ
-noncomputable abbrev fHaInf : ℝ := cHaInf
 noncomputable abbrev fEta : ℝ := 1 / (1 + fMe / fM19)
 noncomputable abbrev fHa19 : ℝ := fHaInf * fEta
-noncomputable abbrev fRyInf : ℝ := cRyInf
 noncomputable abbrev fRy19 : ℝ := fRyInf * fEta
-noncomputable abbrev fHcNm : ℝ := cHcNm
-noncomputable abbrev fCmToEv : ℝ := cCmToEv
-noncomputable abbrev fRadRatePref : ℝ := cRadRatePref
-noncomputable abbrev fMuB : ℝ := cMuB
-noncomputable abbrev fMuN : ℝ := cMuN
 
 lemma fMassRatio_bounds :
     (34622.97 : ℝ) < fM19 / fMe ∧ fM19 / fMe < 34622.98 ∧
@@ -83,38 +63,17 @@ lemma fWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
     (hlam_lo : 0 ≤ lam_lo)
     (h1 : lam_lo * (dE_hi * 27.210601) < 1239.84)
     (h2 : 1239.85 < lam_hi * (dE_lo * 27.210600)) :
-    lam_lo < fHcNm / (dE * fHa19) ∧ fHcNm / (dE * fHa19) < lam_hi := by
-  obtain ⟨hHa_lo, hHa_hi⟩ := fHa19_bounds
-  obtain ⟨hhc_lo, hhc_hi⟩ := liHcNm_bounds
-  have hdE_pos : 0 < dE := lt_trans hpos hlo
-  have hHa_pos : 0 < fHa19 := lt_trans (by norm_num) hHa_lo
-  have hden : 0 < dE * fHa19 := mul_pos hdE_pos hHa_pos
-  have hprod_hi : dE * fHa19 < dE_hi * 27.210601 := by nlinarith only [hhi, hHa_hi, hdE_pos, hHa_pos]
-  have hprod_lo : dE_lo * 27.210600 < dE * fHa19 := by nlinarith only [hpos, hlo, hHa_lo]
-  have hlam_hi_pos : 0 < lam_hi := by nlinarith only [hpos, h2]
-  refine ⟨?_, ?_⟩
-  · rw [lt_div_iff₀ hden]
-    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hprod_hi.le hlam_lo) (lt_trans h1 hhc_lo)
-  · rw [div_lt_iff₀ hden]
-    exact lt_trans hhc_hi (lt_trans h2 (mul_lt_mul_of_pos_left hprod_lo hlam_hi_pos))
+    lam_lo < fHcNm / (dE * fHa19) ∧ fHcNm / (dE * fHa19) < lam_hi :=
+  wavelength_bounds (ha := fHa19) (hc := fHcNm) fHa19_bounds hcNm_bounds
+    hpos hlo hhi hlam_lo h1 h2 (by norm_num) (by norm_num)
 
 /-! ### 1. F IX (`Z = 9`) spectroscopic scale bounds and non-perturbative ground-state lower bound -/
 
 /-- At nuclear charge `Z = 9`, `4 · (1/2) · Z³ = 1458`, so the first-order `1s`, `2s`, and `2p`
 shifts of `α³ m_e c²` carry exact coefficients `2916`, `729/2`, and `243/2` in the exact
 ratios `24 : 3 : 1` (`729×` hydrogen and `729/512×` `O⁷⁺`). -/
-theorem fluorine_ion_shift_coefficients :
-    ((4 : ℚ) * (1 / 2) * 9 ^ 3 = 1458) ∧
-      ((1458 : ℚ) / (1 / 2) = 2916) ∧
-      ((1458 : ℚ) / 4 = 729 / 2) ∧
-      ((1458 : ℚ) / 12 = 243 / 2) ∧
-      ((2916 : ℚ) / (729 / 2) = 8) ∧
-      ((2916 : ℚ) / (243 / 2) = 24) ∧
-      ((729 / 2 : ℚ) / (243 / 2) = 3) ∧
-      ((9 : ℚ) ^ 3 / 1 ^ 3 = 729) ∧
-      ((9 : ℚ) ^ 3 / 8 ^ 3 = 729 / 512) ∧
-      (1.42382 < (729 / 512 : ℚ) ∧ (729 / 512 : ℚ) < 1.42383) := by
-  norm_num
+theorem fluorine_ion_shift_coefficients : ionShiftStatement (9 : ℚ) :=
+  ionShiftRatios (9 : ℚ) (by norm_num)
 
 /-- No common rescaling `1 + ε` of the Rydberg energy can simultaneously absorb the
 `(n, ℓ)`-dependent first-order signed shift of `F⁸⁺` across `(2s, 2p)`. -/
@@ -1493,10 +1452,10 @@ theorem fluorine_herbst_salpeter_and_groove_depth :
   have hpi_lo : (3.141592 : ℝ) < π := pi_gt_d6
   have hpi_hi : π < (3.141593 : ℝ) := pi_lt_d6
   have heta_lo : (0.1031637 : ℝ) < π * 9 * fAlpha / 2 := by
-    have : fAlpha = 7.2973525693e-3 := rfl
+    have : fAlpha = alpha := rfl
     rw [this]; nlinarith only [hpi_lo]
   have heta_hi : π * 9 * fAlpha / 2 < (0.1031640 : ℝ) := by
-    have : fAlpha = 7.2973525693e-3 := rfl
+    have : fAlpha = alpha := rfl
     rw [this]; nlinarith only [hpi_hi]
   have hsq_lo : (0.9946643 : ℝ) < Real.sqrt (1 - (π * 9 * fAlpha / 2) ^ 2) := by
     rw [Real.lt_sqrt (by norm_num)]; nlinarith only [heta_lo, heta_hi]
@@ -1520,14 +1479,14 @@ theorem fluorine_herbst_salpeter_and_groove_depth :
     have hpos : (9 * (fAlpha * fHbar * fC) /
         (4 * Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3))) < 2.348e27 * fE := by
       rw [div_lt_iff₀ (by positivity)]
-      have hfE_val : fE = 1.602176634e-19 := rfl
+      have hfE_val : fE = eCharge := rfl
       rw [hfE_val]; nlinarith only [hke2_hi, hlQ_lo]
     linarith
   · rw [div_lt_iff₀ hfE_pos]
     have hpos : 2.345e27 * fE < (9 * (fAlpha * fHbar * fC) /
         (4 * Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3))) := by
       rw [lt_div_iff₀ (by positivity)]
-      have hfE_val : fE = 1.602176634e-19 := rfl
+      have hfE_val : fE = eCharge := rfl
       rw [hfE_val]; nlinarith only [hke2_lo, hlQ_hi]
     linarith
 

@@ -26,7 +26,6 @@ namespace DoubleSpacetimeTheory
 
 /-! ### 1. Correlated Hylleraas `O⁶⁺` (`1s² ¹S₀`) ground state (`Z = 8`) -/
 
-def oHyllCoeffs3 : List ℚ := [1, 32 / 1000, 6 / 1000]
 
 /-- One-term screened monopole exponent and frozen-core energy of `O⁶⁺`. -/
 abbrev oCoreExpQ : ℚ := 123 / 16

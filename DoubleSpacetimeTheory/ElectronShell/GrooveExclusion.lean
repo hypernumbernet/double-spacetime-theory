@@ -1,3 +1,4 @@
+import DoubleSpacetimeTheory.ElectronShell.Codata
 import DoubleSpacetimeTheory.Gravity.Channels
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Real.Sqrt
@@ -538,7 +539,7 @@ theorem element_ultrarelativistic_reductions {α : ℝ} (hα : α ≠ 0) :
 `Z α = 4` of that normalization sits near `Z = 548`. It is not an exclusion
 boundary. -/
 theorem codata_exclusion_ratio_brackets :
-    let α : ℝ := 7.2973525693e-3
+    let α : ℝ := alpha
     (548.14 : ℝ) < 4 / α ∧ 4 / α < 548.15 ∧
       274.07 < 2 / α ∧ 2 / α < 274.08 ∧
       182.71 < 4 / (3 * α) ∧ 4 / (3 * α) < 182.72 ∧
@@ -565,10 +566,10 @@ above the groove for `Z ≤ 9`. That normalization is not the exclusion
 boundary. The coefficient-stable statement is
 `z8_ratio_stable_under_coefficient`. -/
 theorem lamb_window_inside_ultrarelativistic :
-    let hbar : ℝ := 1.054571817e-34
-    let me : ℝ := 9.1093837015e-31
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
+    let hbar : ℝ := hbar
+    let me : ℝ := me
+    let c : ℝ := cLight
+    let α : ℝ := alpha
     let lC : ℝ := hbar / (me * c)
     (3.861e-13 : ℝ) < lC ∧ lC < 3.862e-13 ∧
       0.0256e-15 / lC < 1e-4 ∧
@@ -583,7 +584,7 @@ The half-ℏ groove ceiling `2/(Zα)` exceeds `34` and is smaller than Kato's
 groove ceiling because `2/π > 1/2`. Even the singular-Coulomb reading
 `Zα < 2/π` still holds, and its ratio exceeds `8`. -/
 theorem z8_ratio_stable_under_coefficient :
-    let α : ℝ := 7.2973525693e-3
+    let α : ℝ := alpha
     (8 : ℝ) * α < 1 / 2 ∧ 1 / 2 < 2 / π ∧
       8 * α < 2 / π ∧
       34 < 2 / (8 * α) ∧
@@ -592,7 +593,7 @@ theorem z8_ratio_stable_under_coefficient :
   dsimp only
   refine ⟨?_, hhalf, ?_, ?_, ?_⟩
   · norm_num
-  · have h8 : (8 : ℝ) * 7.2973525693e-3 < 1 / 2 := by norm_num
+  · have h8 : (8 : ℝ) * alpha < 1 / 2 := by norm_num
     exact lt_trans h8 hhalf
   · norm_num
   · norm_num
@@ -841,11 +842,11 @@ exclusion:
   scale (`< 34 eV`, `< 135 eV`, `< 2154 eV`, `< 2727 eV`), separated by more than
   `23` orders of magnitude from the `ℓ_Q` groove depth `|V_groove^(1)(ℓ_Q)| > 2.60 × 10²⁶ eV`. -/
 theorem codata_relativistic_groove_exclusion_brackets :
-    let α : ℝ := 7.2973525693e-3
-    let me : ℝ := 9.1093837015e-31
-    let c : ℝ := 299792458
-    let e : ℝ := 1.602176634e-19
-    let hbar : ℝ := 1.054571817e-34
+    let α : ℝ := alpha
+    let me : ℝ := me
+    let c : ℝ := cLight
+    let e : ℝ := eCharge
+    let hbar : ℝ := hbar
     let lQ : ℝ := 1.380678e-36
     let mc2_eV : ℝ := me * c ^ 2 / e
     let Vgroove1_eV : ℝ := (α / 4) * (hbar * c / lQ) / e
@@ -859,57 +860,67 @@ theorem codata_relativistic_groove_exclusion_brackets :
   have hpi_lo : (3.141592 : ℝ) < π := Real.pi_gt_d6
   have hpi_hi : π < (3.141593 : ℝ) := Real.pi_lt_d6
   dsimp only
-  have h87 : (87 : ℝ) * 7.2973525693e-3 < 2 / π := by
+  have h87 : (87 : ℝ) * alpha < 2 / π := by
     rw [lt_div_iff₀ pi_pos]
+    dsimp only [alpha]
     nlinarith
-  have h88 : 2 / π < (88 : ℝ) * 7.2973525693e-3 := by
+  have h88 : 2 / π < (88 : ℝ) * alpha := by
     rw [div_lt_iff₀ pi_pos]
+    dsimp only [alpha]
     nlinarith
   -- Helper: to prove mc2 * (1 - sqrt(1 - x^2)) < B, show sqrt(1 - x^2) > 1 - B / mc2
   -- i.e. (1 - B / mc2)^2 < 1 - x^2 (valid since 0 < 1 - B / mc2).
-  have hB1 : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) *
-      (1 - sqrt (1 - (π * 1 * 7.2973525693e-3 / 2) ^ 2)) < 34 := by
-    have hmc_hi : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 : ℝ) < 511000 := by norm_num
-    have hmc_pos : (0 : ℝ) < 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 := by norm_num
-    have hx_hi : π * 1 * 7.2973525693e-3 / 2 < 0.011463 := by nlinarith
-    have hx_nn : 0 ≤ π * 1 * 7.2973525693e-3 / 2 := by positivity
-    have hsq : (1 - 34 / 511000 : ℝ) ^ 2 < 1 - (π * 1 * 7.2973525693e-3 / 2) ^ 2 := by nlinarith
-    have hsqrt : 1 - 34 / 511000 < sqrt (1 - (π * 1 * 7.2973525693e-3 / 2) ^ 2) := by
+  have hB1 : (me * cLight ^ 2 / eCharge) *
+      (1 - sqrt (1 - (π * 1 * alpha / 2) ^ 2)) < 34 := by
+    have hmc_hi : (me * cLight ^ 2 / eCharge : ℝ) < 511000 := by norm_num
+    have hmc_pos : (0 : ℝ) < me * cLight ^ 2 / eCharge := by norm_num
+    have hx_hi : π * 1 * alpha / 2 < 0.011463 := by dsimp only [alpha]; nlinarith
+    have hx_nn : 0 ≤ π * 1 * alpha / 2 := by positivity
+    have hsq : (1 - 34 / 511000 : ℝ) ^ 2 < 1 - (π * 1 * alpha / 2) ^ 2 := by
+      dsimp only [alpha]; nlinarith
+    have hsqrt : 1 - 34 / 511000 < sqrt (1 - (π * 1 * alpha / 2) ^ 2) := by
       rw [lt_sqrt (by norm_num)]
       exact hsq
+    dsimp only [alpha]
     nlinarith
-  have hB2 : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) *
-      (1 - sqrt (1 - (π * 2 * 7.2973525693e-3 / 2) ^ 2)) < 135 := by
-    have hmc_hi : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 : ℝ) < 511000 := by norm_num
-    have hmc_pos : (0 : ℝ) < 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 := by norm_num
-    have hx_hi : π * 2 * 7.2973525693e-3 / 2 < 0.022926 := by nlinarith
-    have hx_nn : 0 ≤ π * 2 * 7.2973525693e-3 / 2 := by positivity
-    have hsq : (1 - 135 / 511000 : ℝ) ^ 2 < 1 - (π * 2 * 7.2973525693e-3 / 2) ^ 2 := by nlinarith
-    have hsqrt : 1 - 135 / 511000 < sqrt (1 - (π * 2 * 7.2973525693e-3 / 2) ^ 2) := by
+  have hB2 : (me * cLight ^ 2 / eCharge) *
+      (1 - sqrt (1 - (π * 2 * alpha / 2) ^ 2)) < 135 := by
+    have hmc_hi : (me * cLight ^ 2 / eCharge : ℝ) < 511000 := by norm_num
+    have hmc_pos : (0 : ℝ) < me * cLight ^ 2 / eCharge := by norm_num
+    have hx_hi : π * 2 * alpha / 2 < 0.022926 := by dsimp only [alpha]; nlinarith
+    have hx_nn : 0 ≤ π * 2 * alpha / 2 := by positivity
+    have hsq : (1 - 135 / 511000 : ℝ) ^ 2 < 1 - (π * 2 * alpha / 2) ^ 2 := by
+      dsimp only [alpha]; nlinarith
+    have hsqrt : 1 - 135 / 511000 < sqrt (1 - (π * 2 * alpha / 2) ^ 2) := by
       rw [lt_sqrt (by norm_num)]
       exact hsq
+    dsimp only [alpha]
     nlinarith
-  have hB8 : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) *
-      (1 - sqrt (1 - (π * 8 * 7.2973525693e-3 / 2) ^ 2)) < 2155 := by
-    have hmc_hi : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 : ℝ) < 511000 := by norm_num
-    have hmc_pos : (0 : ℝ) < 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 := by norm_num
-    have hx_hi : π * 8 * 7.2973525693e-3 / 2 < 0.091702 := by nlinarith
-    have hx_nn : 0 ≤ π * 8 * 7.2973525693e-3 / 2 := by positivity
-    have hsq : (1 - 2155 / 511000 : ℝ) ^ 2 < 1 - (π * 8 * 7.2973525693e-3 / 2) ^ 2 := by nlinarith
-    have hsqrt : 1 - 2155 / 511000 < sqrt (1 - (π * 8 * 7.2973525693e-3 / 2) ^ 2) := by
+  have hB8 : (me * cLight ^ 2 / eCharge) *
+      (1 - sqrt (1 - (π * 8 * alpha / 2) ^ 2)) < 2155 := by
+    have hmc_hi : (me * cLight ^ 2 / eCharge : ℝ) < 511000 := by norm_num
+    have hmc_pos : (0 : ℝ) < me * cLight ^ 2 / eCharge := by norm_num
+    have hx_hi : π * 8 * alpha / 2 < 0.091702 := by dsimp only [alpha]; nlinarith
+    have hx_nn : 0 ≤ π * 8 * alpha / 2 := by positivity
+    have hsq : (1 - 2155 / 511000 : ℝ) ^ 2 < 1 - (π * 8 * alpha / 2) ^ 2 := by
+      dsimp only [alpha]; nlinarith
+    have hsqrt : 1 - 2155 / 511000 < sqrt (1 - (π * 8 * alpha / 2) ^ 2) := by
       rw [lt_sqrt (by norm_num)]
       exact hsq
+    dsimp only [alpha]
     nlinarith
-  have hB9 : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) *
-      (1 - sqrt (1 - (π * 9 * 7.2973525693e-3 / 2) ^ 2)) < 2730 := by
-    have hmc_hi : (9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 : ℝ) < 511000 := by norm_num
-    have hmc_pos : (0 : ℝ) < 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19 := by norm_num
-    have hx_hi : π * 9 * 7.2973525693e-3 / 2 < 0.103165 := by nlinarith
-    have hx_nn : 0 ≤ π * 9 * 7.2973525693e-3 / 2 := by positivity
-    have hsq : (1 - 2730 / 511000 : ℝ) ^ 2 < 1 - (π * 9 * 7.2973525693e-3 / 2) ^ 2 := by nlinarith
-    have hsqrt : 1 - 2730 / 511000 < sqrt (1 - (π * 9 * 7.2973525693e-3 / 2) ^ 2) := by
+  have hB9 : (me * cLight ^ 2 / eCharge) *
+      (1 - sqrt (1 - (π * 9 * alpha / 2) ^ 2)) < 2730 := by
+    have hmc_hi : (me * cLight ^ 2 / eCharge : ℝ) < 511000 := by norm_num
+    have hmc_pos : (0 : ℝ) < me * cLight ^ 2 / eCharge := by norm_num
+    have hx_hi : π * 9 * alpha / 2 < 0.103165 := by dsimp only [alpha]; nlinarith
+    have hx_nn : 0 ≤ π * 9 * alpha / 2 := by positivity
+    have hsq : (1 - 2730 / 511000 : ℝ) ^ 2 < 1 - (π * 9 * alpha / 2) ^ 2 := by
+      dsimp only [alpha]; nlinarith
+    have hsqrt : 1 - 2730 / 511000 < sqrt (1 - (π * 9 * alpha / 2) ^ 2) := by
       rw [lt_sqrt (by norm_num)]
       exact hsq
+    dsimp only [alpha]
     nlinarith
   exact ⟨h87, h88, by norm_num, by norm_num, hB1, hB2, hB8, hB9, by norm_num⟩
 

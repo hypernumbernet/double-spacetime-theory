@@ -45,35 +45,15 @@ namespace DoubleSpacetimeTheory
 
 /-! ### 0. Canonical CODATA 2018 & nitrogen isotope constants -/
 
-noncomputable abbrev nMe : ℝ := cMe
-noncomputable abbrev nMp : ℝ := cMp
 /-- Bare nuclear mass of `¹⁴N` in kg (`14.00307400443 u - 7 m_e + 1486.057828 eV/c²`). -/
 noncomputable abbrev nM14 : ℝ := 2.3246277517e-26
 /-- Bare nuclear mass of `¹⁵N` in kg (`15.00010889888 u - 7 m_e + 1486.057828 eV/c²`). -/
 noncomputable abbrev nM15 : ℝ := 2.4901892910e-26
-noncomputable abbrev nHbar : ℝ := cHbar
-noncomputable abbrev nH : ℝ := cH
-noncomputable abbrev nC : ℝ := cC
-noncomputable abbrev nAlpha : ℝ := cAlpha
-noncomputable abbrev nE : ℝ := cE
-noncomputable abbrev nKB : ℝ := cKB
-noncomputable abbrev nNA : ℝ := cNA
-noncomputable abbrev nMu0 : ℝ := cMu0
-noncomputable abbrev nUAmu : ℝ := cUAmu
 
-noncomputable abbrev nA0 : ℝ := cA0
-noncomputable abbrev nHaJ : ℝ := cHaJ
-noncomputable abbrev nHaInf : ℝ := cHaInf
 noncomputable abbrev nHa14 : ℝ := nHaInf / (1 + nMe / nM14)
 noncomputable abbrev nHa15 : ℝ := nHaInf / (1 + nMe / nM15)
-noncomputable abbrev nRyInf : ℝ := cRyInf
 noncomputable abbrev nRy14 : ℝ := nRyInf / (1 + nMe / nM14)
 noncomputable abbrev nRy15 : ℝ := nRyInf / (1 + nMe / nM15)
-noncomputable abbrev nHcNm : ℝ := cHcNm
-noncomputable abbrev nCmToEv : ℝ := cCmToEv
-noncomputable abbrev nRadRatePref : ℝ := cRadRatePref
-noncomputable abbrev nMuB : ℝ := cMuB
-noncomputable abbrev nMuN : ℝ := cMuN
 
 lemma nHa14_bounds : (27.2103 : ℝ) < nHa14 ∧ nHa14 < 27.2104 := by norm_num
 lemma nHa15_bounds : (27.2103 : ℝ) < nHa15 ∧ nHa15 < 27.2104 := by norm_num
@@ -89,20 +69,9 @@ lemma nWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
     (hlam_lo : 0 ≤ lam_lo)
     (h1 : lam_lo * (dE_hi * 27.2104) < 1239.84)
     (h2 : 1239.85 < lam_hi * (dE_lo * 27.2103)) :
-    lam_lo < nHcNm / (dE * nHa14) ∧ nHcNm / (dE * nHa14) < lam_hi := by
-  obtain ⟨hHa_lo, hHa_hi⟩ := nHa14_bounds
-  obtain ⟨hhc_lo, hhc_hi⟩ := liHcNm_bounds
-  have hdE_pos : 0 < dE := lt_trans hpos hlo
-  have hHa_pos : 0 < nHa14 := lt_trans (by norm_num) hHa_lo
-  have hden : 0 < dE * nHa14 := mul_pos hdE_pos hHa_pos
-  have hprod_hi : dE * nHa14 < dE_hi * 27.2104 := by nlinarith only [hhi, hHa_hi, hdE_pos, hHa_pos]
-  have hprod_lo : dE_lo * 27.2103 < dE * nHa14 := by nlinarith only [hpos, hlo, hHa_lo]
-  have hlam_hi_pos : 0 < lam_hi := by nlinarith only [hpos, h2]
-  refine ⟨?_, ?_⟩
-  · rw [lt_div_iff₀ hden]
-    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hprod_hi.le hlam_lo) (lt_trans h1 hhc_lo)
-  · rw [div_lt_iff₀ hden]
-    exact lt_trans hhc_hi (lt_trans h2 (mul_lt_mul_of_pos_left hprod_lo hlam_hi_pos))
+    lam_lo < nHcNm / (dE * nHa14) ∧ nHcNm / (dE * nHa14) < lam_hi :=
+  wavelength_bounds (ha := nHa14) (hc := nHcNm) nHa14_bounds hcNm_bounds
+    hpos hlo hhi hlam_lo h1 h2 (by norm_num) (by norm_num)
 
 /-! ### 1. N VII (`Z = 7`) spectroscopic scale bounds -/
 
@@ -110,20 +79,8 @@ lemma nWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
 shifts of `α³ m_e c²` carry exact coefficients `1372`, `343/2`, and `343/6` standing in the exact
 ratios `24 : 3 : 1` (`343×` hydrogen, `343/8×` `He⁺`, `343/27×` `Li²⁺`, `343/64×` `Be³⁺`,
 `343/125×` `B⁴⁺`, `343/216×` `C⁵⁺`). -/
-theorem nitrogen_ion_shift_coefficients :
-    ((4 : ℚ) * (1 / 2) * 7 ^ 3 = 686) ∧
-      ((686 : ℚ) / (1 / 2) = 1372) ∧
-      ((686 : ℚ) / 4 = 343 / 2) ∧
-      ((686 : ℚ) / 12 = 343 / 6) ∧
-      ((1372 : ℚ) / (343 / 2) = 8) ∧
-      ((1372 : ℚ) / (343 / 6) = 24) ∧
-      ((343 / 2 : ℚ) / (343 / 6) = 3) ∧
-      ((7 : ℚ) ^ 3 / 2 ^ 3 = 343 / 8) ∧
-      ((7 : ℚ) ^ 3 / 3 ^ 3 = 343 / 27) ∧
-      ((7 : ℚ) ^ 3 / 4 ^ 3 = 343 / 64) ∧
-      ((7 : ℚ) ^ 3 / 5 ^ 3 = 343 / 125) ∧
-      ((7 : ℚ) ^ 3 / 6 ^ 3 = 343 / 216) := by
-  norm_num
+theorem nitrogen_ion_shift_coefficients : ionShiftStatement (7 : ℚ) :=
+  ionShiftRatios (7 : ℚ) (by norm_num)
 
 /-- No common rescaling `1 + ε` of the Rydberg energy can simultaneously absorb the
 `(n, ℓ)`-dependent first-order signed shift of `N⁶⁺` across `(1s, 2s, 2p)`. -/

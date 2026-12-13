@@ -40,9 +40,6 @@ namespace DoubleSpacetimeTheory
 /-- Potential weight `-4 Z s u + (s² - t²)` at `Z = 6` (`-24 s u + s² - t²`). -/
 def wPotC : HyllPoly := [(-24, 1, 0, 1), (1, 2, 0, 0), (-1, 0, 2, 0)]
 
-def cHyllCoeffs3 : List ℚ := [1, 45 / 1000, 8 / 1000]
-def cHyllCoeffs6 : List ℚ :=
-  [1, 60 / 1000, 8 / 1000, -16 / 1000, 2 / 1000, -4 / 1000]
 
 /-- Shared canonical Hylleraas `C⁴⁺` core values (certified by the exact rational theorems below
 and reused across `CarbonNeutral`, `CarbonResponse`, and `CarbonBonding`). -/

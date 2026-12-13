@@ -1,5 +1,9 @@
 /.lake
 
+# Python bytecode (scripts/emit_data.py imports hylleraas_coeffs)
+__pycache__/
+*.py[cod]
+
 # LaTeX intermediate files
 *.aux
 *.log

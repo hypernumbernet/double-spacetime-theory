@@ -27,9 +27,6 @@ namespace DoubleSpacetimeTheory
 /-- Potential weight `-4 Z s u + (s² - t²)` at `Z = 3` (`-12 s u + s² - t²`). -/
 def wPotLi : HyllPoly := [(-12, 1, 0, 1), (1, 2, 0, 0), (-1, 0, 2, 0)]
 
-def liHyllCoeffs3 : List ℚ := [1, 1 / 10, 1 / 50]
-def liHyllCoeffs6 : List ℚ :=
-  [1, 127 / 1000, 20 / 1000, -46 / 1000, 5 / 1000, -9 / 1000]
 
 /-- Shared canonical Hylleraas `Li⁺` core values (certified by the exact rational theorems below
 and reused across `LithiumResponse` and `LithiumExtended`). -/

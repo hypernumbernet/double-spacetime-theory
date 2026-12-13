@@ -1,0 +1,8 @@
+[[quantity]]
+id = "H_I1"
+ion = "H I"
+quantity = "I1"
+value = "13.598433"
+unit = "eV"
+kind = "NIST"
+cite = "nist-h"

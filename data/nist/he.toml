@@ -1,0 +1,17 @@
+[[quantity]]
+id = "He_I1"
+ion = "He I"
+quantity = "I1"
+value = "24.587387"
+unit = "eV"
+kind = "NIST"
+cite = "nist-he"
+
+[[quantity]]
+id = "He_I2"
+ion = "He II"
+quantity = "I2"
+value = "54.417760"
+unit = "eV"
+kind = "NIST"
+cite = "nist-he"

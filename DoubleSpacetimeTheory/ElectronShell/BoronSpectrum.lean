@@ -36,9 +36,6 @@ namespace DoubleSpacetimeTheory
 /-- Potential weight `-4 Z s u + (s² - t²)` at `Z = 5` (`-20 s u + s² - t²`). -/
 def wPotB : HyllPoly := [(-20, 1, 0, 1), (1, 2, 0, 0), (-1, 0, 2, 0)]
 
-def bHyllCoeffs3 : List ℚ := [1, 55 / 1000, 10 / 1000]
-def bHyllCoeffs6 : List ℚ :=
-  [1, 76 / 1000, 10 / 1000, -18 / 1000, 3 / 1000, -5 / 1000]
 
 /-- Shared canonical Hylleraas `B³⁺` core values (certified by the exact rational theorems below
 and reused across `BoronNeutral` and `BoronResponse`). -/

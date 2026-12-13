@@ -35,39 +35,19 @@ namespace DoubleSpacetimeTheory
 
 /-! ### 0. Canonical CODATA 2018 & oxygen isotope constants -/
 
-noncomputable abbrev oMe : ℝ := cMe
-noncomputable abbrev oMp : ℝ := cMp
 /-- Bare nuclear mass of `¹⁶O` in kg (`15.994914619 u - 8 m_e + 2043.843 eV/c²`). -/
 noncomputable abbrev oM16 : ℝ := 2.6552897e-26
 /-- Bare nuclear mass of `¹⁷O` in kg (`16.999131756 u - 8 m_e + 2043.843 eV/c²`). -/
 noncomputable abbrev oM17 : ℝ := 2.8220439e-26
 /-- Bare nuclear mass of `¹⁸O` in kg (`17.999159612 u - 8 m_e + 2043.843 eV/c²`). -/
 noncomputable abbrev oM18 : ℝ := 2.9881024e-26
-noncomputable abbrev oHbar : ℝ := cHbar
-noncomputable abbrev oH : ℝ := cH
-noncomputable abbrev oC : ℝ := cC
-noncomputable abbrev oAlpha : ℝ := cAlpha
-noncomputable abbrev oE : ℝ := cE
-noncomputable abbrev oKB : ℝ := cKB
-noncomputable abbrev oNA : ℝ := cNA
-noncomputable abbrev oMu0 : ℝ := cMu0
-noncomputable abbrev oUAmu : ℝ := cUAmu
 
-noncomputable abbrev oA0 : ℝ := cA0
-noncomputable abbrev oHaJ : ℝ := cHaJ
-noncomputable abbrev oHaInf : ℝ := cHaInf
 noncomputable abbrev oHa16 : ℝ := oHaInf / (1 + oMe / oM16)
 noncomputable abbrev oHa17 : ℝ := oHaInf / (1 + oMe / oM17)
 noncomputable abbrev oHa18 : ℝ := oHaInf / (1 + oMe / oM18)
-noncomputable abbrev oRyInf : ℝ := cRyInf
 noncomputable abbrev oRy16 : ℝ := oRyInf / (1 + oMe / oM16)
 noncomputable abbrev oRy17 : ℝ := oRyInf / (1 + oMe / oM17)
 noncomputable abbrev oRy18 : ℝ := oRyInf / (1 + oMe / oM18)
-noncomputable abbrev oHcNm : ℝ := cHcNm
-noncomputable abbrev oCmToEv : ℝ := cCmToEv
-noncomputable abbrev oRadRatePref : ℝ := cRadRatePref
-noncomputable abbrev oMuB : ℝ := cMuB
-noncomputable abbrev oMuN : ℝ := cMuN
 
 /-- Square-antiprism polar cosine at the rational Thomson witness `cos θ = 14011/25000`. -/
 noncomputable abbrev oSapCos : ℝ := 14011 / 25000
@@ -93,20 +73,9 @@ lemma oWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
     (hlam_lo : 0 ≤ lam_lo)
     (h1 : lam_lo * (dE_hi * 27.21046) < 1239.84)
     (h2 : 1239.85 < lam_hi * (dE_lo * 27.21045)) :
-    lam_lo < oHcNm / (dE * oHa16) ∧ oHcNm / (dE * oHa16) < lam_hi := by
-  obtain ⟨hHa_lo, hHa_hi⟩ := oHa16_bounds
-  obtain ⟨hhc_lo, hhc_hi⟩ := liHcNm_bounds
-  have hdE_pos : 0 < dE := lt_trans hpos hlo
-  have hHa_pos : 0 < oHa16 := lt_trans (by norm_num) hHa_lo
-  have hden : 0 < dE * oHa16 := mul_pos hdE_pos hHa_pos
-  have hprod_hi : dE * oHa16 < dE_hi * 27.21046 := by nlinarith only [hhi, hHa_hi, hdE_pos, hHa_pos]
-  have hprod_lo : dE_lo * 27.21045 < dE * oHa16 := by nlinarith only [hpos, hlo, hHa_lo]
-  have hlam_hi_pos : 0 < lam_hi := by nlinarith only [hpos, h2]
-  refine ⟨?_, ?_⟩
-  · rw [lt_div_iff₀ hden]
-    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hprod_hi.le hlam_lo) (lt_trans h1 hhc_lo)
-  · rw [div_lt_iff₀ hden]
-    exact lt_trans hhc_hi (lt_trans h2 (mul_lt_mul_of_pos_left hprod_lo hlam_hi_pos))
+    lam_lo < oHcNm / (dE * oHa16) ∧ oHcNm / (dE * oHa16) < lam_hi :=
+  wavelength_bounds (ha := oHa16) (hc := oHcNm) oHa16_bounds hcNm_bounds
+    hpos hlo hhi hlam_lo h1 h2 (by norm_num) (by norm_num)
 
 /-! ### 1. O VIII (`Z = 8`) spectroscopic scale bounds -/
 
@@ -114,22 +83,8 @@ lemma oWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
 shifts of `α³ m_e c²` carry exact coefficients `2048`, `256`, and `256/3` standing in the exact
 ratios `24 : 3 : 1` (`512×` hydrogen, `64×` `He⁺`, `512/27×` `Li²⁺`, `8×` `Be³⁺`,
 `512/125×` `B⁴⁺`, `64/27×` `C⁵⁺`, `512/343×` `N⁶⁺`). -/
-theorem oxygen_ion_shift_coefficients :
-    ((4 : ℚ) * (1 / 2) * 8 ^ 3 = 1024) ∧
-      ((1024 : ℚ) / (1 / 2) = 2048) ∧
-      ((1024 : ℚ) / 4 = 256) ∧
-      ((1024 : ℚ) / 12 = 256 / 3) ∧
-      ((2048 : ℚ) / 256 = 8) ∧
-      ((2048 : ℚ) / (256 / 3) = 24) ∧
-      ((256 : ℚ) / (256 / 3) = 3) ∧
-      ((8 : ℚ) ^ 3 / 1 ^ 3 = 512) ∧
-      ((8 : ℚ) ^ 3 / 2 ^ 3 = 64) ∧
-      ((8 : ℚ) ^ 3 / 3 ^ 3 = 512 / 27) ∧
-      ((8 : ℚ) ^ 3 / 4 ^ 3 = 8) ∧
-      ((8 : ℚ) ^ 3 / 5 ^ 3 = 512 / 125) ∧
-      ((8 : ℚ) ^ 3 / 6 ^ 3 = 64 / 27) ∧
-      ((8 : ℚ) ^ 3 / 7 ^ 3 = 512 / 343) := by
-  norm_num
+theorem oxygen_ion_shift_coefficients : ionShiftStatement (8 : ℚ) :=
+  ionShiftRatios (8 : ℚ) (by norm_num)
 
 /-- No common rescaling `1 + ε` of the Rydberg energy can simultaneously absorb the
 `(n, ℓ)`-dependent first-order signed shift of `O⁷⁺` across `(2s, 2p)`. -/

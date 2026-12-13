@@ -674,8 +674,8 @@ theorem oxygen_polarizability_tiers_and_mulliken :
     let eta_C : ℝ := (11.260288 - 1.2621226) / 2
     let chi_N : ℝ := (14.53413 + 0) / 2
     let eta_N : ℝ := (14.53413 - 0) / 2
-    let chi_O : ℝ := (13.618055 + 1.4611136) / 2
-    let eta_O : ℝ := (13.618055 - 1.4611136) / 2
+    let chi_O : ℝ := (nist_O_I1 + nist_O_EA) / 2
+    let eta_O : ℝ := (nist_O_I1 - nist_O_EA) / 2
     let chi_F : ℝ := (17.42282 + 3.4011898) / 2
     let eta_F : ℝ := (17.42282 - 3.4011898) / 2
     0.002649 < pol_3 ∧ pol_3 < 0.002652 ∧

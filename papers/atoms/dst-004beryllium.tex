@@ -1,17 +1,4 @@
-\documentclass[a4paper]{article}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{array}
-\usepackage{booktabs}
-\usepackage{geometry}
-\usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
-
-\geometry{margin=25mm}
-\emergencystretch=3em
-\hfuzz=0.5pt
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\input{common/preamble}
 
 \title{The Beryllium Atom in the Signed-Time Electron Shell:\\
 Dual-Spinor \(2s^{2}\) Subshell Closure, Near-Degeneracy Correlation, Ionic and Alkaline-Earth Spectra, Electromagnetic Responses, and HCP Metallic Cohesion}
@@ -41,8 +28,8 @@ Beryllium (\(Z=4\)) is the lightest alkaline-earth element and the opening bench
 
 Double spacetime theory (DST) anchors the electromagnetic pair potential, electron spin, Pauli exclusion, relativistic kinematics, and stationary wave mechanics inside one algebraic ontology~\cite{dst-main,dst-qg,dst-shell}. As established for hydrogen, helium, and lithium~\cite{dst-hydrogen,dst-helium,dst-lithium}, two foundational principles govern atomic structure in DST's signed-time electromagnetic channel:
 \begin{enumerate}
-  \item Precision spectroscopy of one-electron ions (\(\mathrm{H}\), \(\mathrm{He}^{+}\), \(\mathrm{Li}^{2+}\), and now \(\mathrm{Be}^{3+}\)) together with classical Rutherford scattering exclude femtometer-scale candidates for the electromagnetic characteristic length \(\ell_E\) such as the electron reduced Compton wavelength \(\ell_C=\hbar/(m_e c)\) and the classical electron radius \(r_{\mathrm{cl}}=k e^{2}/(m_e c^{2})\), selecting DST's parameter-free Reissner--Nordstr\"om charge spacetime length \(\ell_E=\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\).
-  \item By the relativistic kinetic-to-groove ratio \(T_{\mathrm{rel}}/|V_{\mathrm{groove}}^{(4)}|<1/\alpha\in(137.03,137.04)\) for \(\ell_E\ll\ell_C\), the comparison does not select, as a stationary quantum state, the classical (\(\hbar\to 0\)) electrostatic grooves or point-charge Platonic polyhedra of \(V_E\) at \(r\sim\ell_E\); atomic binding energies, subshell closure, near-degeneracy correlation, spectra, and chemical bonding are instead governed by the global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\)~\cite{bohm1952} on DST's flat Euclidean chart paired with \(\mathrm{SU}(2)\) dual-spinor antisymmetry.
+  \item Precision spectroscopy of one-electron ions (\(\mathrm{H}\), \(\mathrm{He}^{+}\), \(\mathrm{Li}^{2+}\), and now \(\mathrm{Be}^{3+}\)) together with classical Rutherford scattering exclude femtometer-scale candidates for the electromagnetic characteristic length \(\ell_E\) such as the electron reduced Compton wavelength \(\ell_C=\hbar/(m_e c)\) and the classical electron radius \(r_{\mathrm{cl}}=k e^{2}/(m_e c^{2})\), adopting as an assumption under investigation DST's parameter-free Reissner--Nordstr\"om charge spacetime length \(\ell_E=\ell_Q=\sqrt{G k}\,e/c^{2}=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\).
+  \item By the relativistic kinetic-to-groove ratio \(T_{\mathrm{rel}}/|V_{\mathrm{groove}}^{(4)}|<1/\alpha\in(137.03,137.04)\) for \(\ell_E\ll\ell_C\), the Herbst--Salpeter bound excludes, as a stationary quantum state, the classical (\(\hbar\to 0\)) electrostatic grooves or point-charge Platonic polyhedra of \(V_E\) at \(r\sim\ell_E\); atomic binding energies, subshell closure, near-degeneracy correlation, spectra, and chemical bonding are instead governed by the global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\)~\cite{bohm1952} on DST's flat Euclidean chart paired with \(\mathrm{SU}(2)\) dual-spinor antisymmetry.
 \end{enumerate}
 
 The present paper develops the observable properties of beryllium across nine sections. Section~\ref{sec:channel} formulates DST's signed electromagnetic channel for nuclear charge \(Z=4\), proves the sixty-four-fold amplified \(\mathrm{Be}\,\mathrm{IV}\) spectroscopic exclusion of \(\ell_C\) and \(r_{\mathrm{cl}}\), and fixes \(\ell_E=\ell_Q\). Section~\ref{sec:exclusion} classifies the classical (\(\hbar\to 0\)) four-electron regular tetrahedron in \(V_E\), proves the uniqueness of its outer-well restoring equilibrium for \(Z>3\sqrt{6}/8\), and proves the \(Z=4\) kinetic-to-groove ratio. Section~\ref{sec:stationary} derives the complete charge sequence \(\mathrm{Be}\,\mathrm{IV}\to\mathrm{Be}\,\mathrm{III}\to\mathrm{Be}\,\mathrm{II}\to\mathrm{Be}\,\mathrm{I}\) together with the strict all-exponent unbinding of \(\mathrm{Be}^{-}\): it treats the \(\mathrm{Be}^{3+}\) reduced-mass ground state, Clifford--Dirac fine structure, Lyman-\(\alpha\) line, and \(^{10}\mathrm{Be}^{3+}\text{--}^{9}\mathrm{Be}^{3+}\) shift; the correlated Hylleraas ground state and singly excited para--ortho spectrum and metastability of \(\mathrm{Be}\,\mathrm{III}\) (\(\mathrm{Be}^{2+}\)); the exact five-body center-of-mass separation and six-pair mass-polarization operator; the lithium-like \(\mathrm{Be}^{+}\) ion forced by \(1s^{2}\) dual-spinor closure; the doubly closed \(1s^{2}2s^{2}\) neutral \(\mathrm{Be}\) ground state stabilized by \(2\times 2\) near-degeneracy configuration interaction \(\{1s^{2}2s^{2},1s^{2}2p^{2}\}\); and the analytical unbinding of the five-electron ground-state anion \(\mathrm{Be}^{-}\). Section~\ref{sec:seat} establishes the contrasting spin algebras of neutral \(\mathrm{Be}\) and \(\mathrm{Be}^{+}\), evaluates the alkali-like spectrum, quantum defects, fine structure, and UV laser-cooling lifetime of \(\mathrm{Be}\,\mathrm{II}\), derives neutral \(\mathrm{Be}\)'s singlet--triplet spectrum, \(2s2p\text{--}2p3d\) correlation, and CI dipole interference suppression of the \(2^{1}S\to 2^{1}P\) oscillator strength and lifetime, and evaluates the \(^{9}\mathrm{Be}^{+}\) \(2^{2}S_{1/2}\) Fermi-contact hyperfine splitting including exchange-driven core spin polarization. Section~\ref{sec:response} analyzes the magnetic trichotomy (diamagnetic \(\mathrm{Be}\) and \(\mathrm{Be}^{2+}\) versus paramagnetic \(\mathrm{Be}^{+}\)), the three-tier static electric dipole polarizability hierarchy, and \(\mathrm{Be}\text{--}\mathrm{Be}\) London dispersion. Section~\ref{sec:bonding} connects closed-\(2s^{2}\) Pauli repulsion and \(2s\text{--}2p\) correlation to the fragile \(\mathrm{Be}_{2}\) dimer, links linear \(\mathrm{BeH}_{2}\) to DST's \(180^{\circ}\) two-pair bond-angle theorem, derives HCP metallic beryllium's zero-parameter core-exclusion equilibrium, \(sp\)-hybridized stiffening, Fermi sea, and twelve-level energy hierarchy, and examines composite quantum statistics across \(^{9}\mathrm{Be}\), unbound \(^{8}\mathrm{Be}\), and cosmogenic \(^{10}\mathrm{Be}\). Finally, Section~\ref{sec:scales} orders beryllium's twenty-seven-decade length hierarchy, and Section~\ref{sec:conclusions} records the conclusions and ledger.
@@ -99,6 +86,8 @@ At \(\ell_E=\ell_Q\), the signed-channel \(\mathrm{Be}^{3+}\) \(1s\) shift shrin
 % ============================================================================
 \section{Kinetic exclusion of the classical four-electron regular tetrahedron}
 \label{sec:exclusion}
+
+\GrooveExclusion{4}{4}
 % ============================================================================
 
 In the static classical (\(\hbar\to 0\)) point-charge classification of \(V_E\)~\cite{dst-shell}, placing four point electrons at the vertices of a regular tetrahedron of circumradius \(R\) centered on a charge-\(+Ze\) nucleus gives each electron \(m_1=3\) equidistant neighbors at chord length \(d_1=\sqrt{8/3}\,R\) (\(c_1=\sqrt{8/3}\approx 1.63299>1\)). Because the radial projection of each unit chord vector is \(c_1/2=\sqrt{2/3}\), the outward radial force on each electron is
@@ -119,7 +108,7 @@ K_{\mathrm{tet}}\approx 0.14293,
 \end{equation}
 where \(K\equiv -(\ell_E^{3}/(k e^{2}))F_{\mathrm{out}}'(R_{\mathrm{eq}})>0\) is the dimensionless radial stiffness. (For comparison at \(Z=4\), the classical three-electron equilateral triangle of \(\mathrm{Be}^{+}\) has \(C_{\mathrm{far}}=1/\sqrt{3}\) and stands at \(R_{\mathrm{eq}}^{\mathrm{tri}}\approx 0.9843\,\ell_E\), \(V_{\mathrm{Be}^{+}}^{\mathrm{cl}}\approx -2.2865\,k e^{2}/\ell_E\), \(K_{\mathrm{tri}}\approx 0.16489\); the classical two-electron diameter of \(\mathrm{Be}^{2+}\) has \(C_{\mathrm{far}}=1/4\) and stands at \(R_{\mathrm{eq}}^{\mathrm{diam}}\approx 0.8569\,\ell_E\), \(V_{\mathrm{Be}^{2+}}^{\mathrm{cl}}\approx -1.7649\,k e^{2}/\ell_E\), \(K_{\mathrm{diam}}\approx 0.17567\).)
 
-Although~\eqref{eq:tet-root} is exact for classical (\(\hbar\to 0\)) point charges in \(V_E\), the kinetic comparison does not select this classical tetrahedron as the stationary quantum state of neutral beryllium. For a state localized on scale \(\ell_E\) with characteristic momentum \(p=\hbar/\ell_E\), the relativistic kinetic-to-groove ratio of the main text~\cite{dst-main} lies strictly below the ceiling \(4/(Z\alpha)\):
+Although~\eqref{eq:tet-root} is exact for classical (\(\hbar\to 0\)) point charges in \(V_E\), the Herbst--Salpeter bound excludes this classical tetrahedron as the stationary quantum state of neutral beryllium. For a state localized on scale \(\ell_E\) with characteristic momentum \(p=\hbar/\ell_E\), the relativistic kinetic-to-groove ratio of the main text~\cite{dst-main} lies strictly below the ceiling \(4/(Z\alpha)\):
 \begin{equation}
 \label{eq:kinetic-ratio}
 \frac{T_{\mathrm{rel}}}{|V_{\mathrm{groove}}^{(Z)}|}
@@ -380,39 +369,11 @@ Table~\ref{tab:energies} compiles the complete \(\mathrm{Be}\,\mathrm{IV}\to\mat
 
 \begin{table}[ht]
 \centering
-\caption{Ground-state binding energies, sequential ionization energies, and anion unbinding of \(^{9}\mathrm{Be}\) (\(\mathrm{Be}\,\mathrm{IV}\) through \(\mathrm{Be}^{-}\)) from stationary Bohm--Schr\"odinger balance at \(\ell_E=\ell_Q\), compared with NIST data~\cite{nist-be} (with excluded \(\ell_C\) rows shown for reference).}
+\caption{Ionization energies and electron affinities on the series columns: nuclear charge, ion, DST value, reference with source, residual (DST minus reference), and method.}
 \label{tab:energies}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}L{0.42\textwidth}rrr@{}}
-\toprule
-Model / State & \(|E_{\mathrm{tot}}|\) (Ha) & \(|E_{\mathrm{tot}}|\) (eV) & Binding step (eV) \\
-\midrule
-Classical tetrahedron (\(\ell_C\), excluded) & --- & \(9.617\times 10^{3}\) & --- \\
-\(\mathrm{Be}\,\mathrm{IV}\) 1st-order shifted (\(\ell_C\), excluded) & --- & \(166.85\) & \(I_4=166.85\) \\
-\midrule
-\(\mathrm{Be}\,\mathrm{IV}\) \(1s_{1/2}\) nonrel.\ / Dirac (\(\ell_Q\)) & \(8.00000\) & \(217.678\) / \(217.724\) & \(I_4=217.678\) / \(217.724\) \\
-\midrule
-\(\mathrm{Be}\,\mathrm{III}\) \(1^{1}S_{0}\) 1-term screened, \(\zeta_*=59/16\) & \(13.59766\) & \(369.9885\) & \(I_3=152.3107\) \\
-\(\mathrm{Be}\,\mathrm{III}\) \(1^{1}S_{0}\) 3-term Hylleraas \((1,u,t^{2})\) & \(13.65325\) & \(371.5003\) & \(I_3=153.8225\) \\
-\(\mathrm{Be}\,\mathrm{III}\) \(1^{1}S_{0}\) 6-term Hylleraas (incl.\ recoil) & \(13.65478\) & \(371.5421\) & \(I_3=153.8643\) \\
-\(\mathrm{Be}\,\mathrm{III}\) \(1^{1}S_{0}\) Hylleraas--Pekeris limit~\cite{pekeris1958} & \(13.65557\) & \(371.5636\) & \(I_3=153.8857\) \\
-\midrule
-\(\mathrm{Be}\,\mathrm{II}\) \(2^{2}S_{1/2}\) 2-param.\ single determinant & \(14.25833\) & \(387.9652\) & \(I_2=17.9767\) \\
-\(\mathrm{Be}\,\mathrm{II}\) \(2^{2}S_{1/2}\) 3-param.\ single determinant & \(14.26341\) & \(388.1035\) & \(I_2=18.1150\) \\
-\(\mathrm{Be}\,\mathrm{II}\) \(2^{2}S_{1/2}\) Hartree--Fock limit & \(14.27739\) & \(388.4839\) & \(I_2=18.124\) \\
-\(\mathrm{Be}\,\mathrm{II}\) \(2^{2}S_{1/2}\) Hylleraas limit~\cite{yan1996hfs} & \(14.32476\) & \(389.7729\) & \(I_2=18.209\) \\
-\midrule
-\(\mathrm{Be}\,\mathrm{I}\) \(2^{1}S_{0}\) 2-param.\ single determinant & \(14.55671\) & \(396.0842\) & \(I_1=8.1190\) \\
-\(\mathrm{Be}\,\mathrm{I}\) \(2^{1}S_{0}\) Hartree--Fock limit & \(14.57302\) & \(396.5280\) & \(I_1=8.044\) \\
-\(\mathrm{Be}\,\mathrm{I}\) \(2^{1}S_{0}\) \(2\times 2\) CI \((2s^{2}+2p^{2})\) & \(14.59957\) & \(397.2504\) & \(I_1=9.2851\) \\
-\(\mathrm{Be}\,\mathrm{I}\) \(2^{1}S_{0}\) ECG limit~\cite{pachucki2004} & \(14.66736\) & \(399.0948\) & \(I_1=9.3220\) \\
-\midrule
-\(\mathrm{Be}^{-}\) \(1s^{2}2s^{2}2p\;^{2}P\) (all \(b_p>0\)) & \(<14.5567\) & \(<396.084\) & unbound (\(\mathrm{EA}<0\)) \\
-\midrule
-Observation (\(^{9}\mathrm{Be}\))~\cite{nist-be} & --- & \(399.1486\) & \(9.323\)/\(18.211\)/\(153.896\)/\(217.719\) \\
-\bottomrule
-\end{tabular}
+\input{common/ionization/be.tex}
 \end{table}
 
 % ============================================================================
@@ -795,7 +756,7 @@ Symbol & Length & Role in beryllium \\
 
 Formulating beryllium inside DST's signed electromagnetic channel at \(\ell_E=\ell_Q\), global stationary Bohm--Schr\"odinger balance \(Q+V_E=E\), \(\mathrm{SU}(2)\) dual-spinor algebra, and Clifford--Dirac sector accounts quantitatively for the \(\mathrm{Be}\,\mathrm{IV}\to\mathrm{Be}\,\mathrm{III}\to\mathrm{Be}\,\mathrm{II}\to\mathrm{Be}\,\mathrm{I}\) charge sequence, the unbinding of \(\mathrm{Be}^{-}\), near-degeneracy \(2s^{2}\leftrightarrow 2p^{2}\) correlation, ionic and alkaline-earth spectra, radiative lifetimes, \(^{9}\mathrm{Be}^{+}\) hyperfine core polarization, electromagnetic responses, \(\mathrm{Be}_{2}/\mathrm{BeH}_{2}\) bonding, HCP metallic cohesion, and composite quantum statistics within one unified framework:
 \begin{enumerate}
-  \item \textbf{Charge scale \(\ell_Q\) and kinetic groove exclusion:} The \(Z^{3}=64\) scaling of \(\mathrm{Be}\,\mathrm{IV}\) Lamb-shift bounds excludes both \(\ell_C\) (\(>5{,}690\times\)) and \(r_{\mathrm{cl}}\) (\(>41\times\)), selecting DST's parameter-free charge length \(\ell_Q=\sqrt{G k}\,e/c^{2}\approx 1.381\times 10^{-36}\,\mathrm{m}\). Although the classical (\(\hbar\to 0\)) four-electron regular tetrahedron has a unique restoring outer-well root \(R_{\mathrm{eq}}^{\mathrm{tet}}\approx 1.1348\,\ell_E\) for \(Z>3\sqrt{6}/8\), the ratio \(T_{\mathrm{rel}}/|V_{\mathrm{groove}}^{(4)}|<1/\alpha\in(137.03,137.04)\) for \(\ell_E\ll\ell_C\) keeps it distinct from the stationary quantum state.
+  \item \textbf{Charge scale \(\ell_Q\) and kinetic groove exclusion:} The \(Z^{3}=64\) scaling of \(\mathrm{Be}\,\mathrm{IV}\) Lamb-shift bounds excludes both \(\ell_C\) (\(>5{,}690\times\)) and \(r_{\mathrm{cl}}\) (\(>41\times\)), adopting as an assumption under investigation DST's parameter-free charge length \(\ell_Q=\sqrt{G k}\,e/c^{2}\approx 1.381\times 10^{-36}\,\mathrm{m}\). Although the classical (\(\hbar\to 0\)) four-electron regular tetrahedron has a unique restoring outer-well root \(R_{\mathrm{eq}}^{\mathrm{tet}}\approx 1.1348\,\ell_E\) for \(Z>3\sqrt{6}/8\), the ratio \(T_{\mathrm{rel}}/|V_{\mathrm{groove}}^{(4)}|<1/\alpha\in(137.03,137.04)\) for \(\ell_E\ll\ell_C\) excludes it as the stationary quantum state.
   \item \textbf{Complete charge sequence, \(2s^{2}\) subshell closure, near-degeneracy CI, and \(\mathrm{Be}^{-}\) unbinding:} Stationary quantum curvature reproduces the full charge ladder from \(\mathrm{Be}^{3+}\) (Dirac \(1s_{1/2}\) energy \(-217.724\,\mathrm{eV}\), fine structure \(2.803\,\mathrm{THz}\), Lyman-\(\alpha\) wavelength \(7.594\,\mathrm{nm}\)) through \(\mathrm{Be}^{2+}\) (six-term Hylleraas third ionization energy \(I_3=153.864\,\mathrm{eV}\), excited para--ortho lines at \(371.3\,\mathrm{nm}\) and \(10.017\,\mathrm{nm}\), and \(2^{3}S_{1}/2^{1}S_{0}\) metastability) and alkali-like \(\mathrm{Be}^{+}\) (second ionization energy \(I_2=17.977\to 18.209\,\mathrm{eV}\), \(315.9\,\mathrm{nm}\) cooling resonance, lifetime \(\tau=8.41\to 8.86\,\mathrm{ns}\)) to neutral \(\mathrm{Be}\). Closing the \(2s^{2}\) subshell raises the first ionization energy to \(I_1^{\mathrm{det}}=8.119\,\mathrm{eV}\) (uncorrelated) and—through exact \(2\times 2\) \(\{1s^{2}2s^{2},1s^{2}2p^{2}\}\) near-degeneracy CI (\(9.55\%\) \(2p^{2}\) weight, \(+1.166\,\mathrm{eV}\) static correlation)—to \(I_1^{\mathrm{CI}}=9.285\,\mathrm{eV}\) (\(99.60\%\) of NIST \(9.3227\,\mathrm{eV}\)). Meanwhile, dual-spinor closure of both \(1s\) and \(2s\) pushes any fifth electron into the screened centrifugal \(2p\) channel, where exact closed-form screening and exchange identities prove strict unbinding \(\Delta E(b_p)>0\) for every radial exponent \(b_p>0\) of ground-state \(\mathrm{Be}^{-}\).
   \item \textbf{Spectroscopy, dipole interference, hyperfine polarization, and electromagnetic responses:} Neutral \(\mathrm{Be}\) obeys strict singlet--triplet ordering \(2^{1}S<2^{3}P<2^{1}P<3^{3}S<3^{1}S<\mathrm{Be}^{+}<0\). Destructive \(2s^{2}\text{--}2p^{2}\) CI interference cuts the squared \(2^{1}S\to 2^{1}P\) dipole amplitude by \(31\%\), suppressing the oscillator strength from \(2.135\) down to \(1.474\) at the interval \(E(2s2p\;^{1}P)-E_{\mathrm{CI}}(2^{1}S)\) (and \(1.250\) at the NIST interval, bracketing the correlated value \(1.375\) with lifetime \(\tau=1.805\,\mathrm{ns}\)), while \(2s2p\text{--}2p3d\) CI refines the \(234.86\,\mathrm{nm}\) UV resonance. Exchange-driven core spin polarization in \(^{9}\mathrm{Be}^{+}\) strictly lowers the unrestricted determinant energy and brackets the measured \(1250.018\,\mathrm{MHz}\) hyperfine splitting between \(1120.9\,\mathrm{MHz}\) and \(1348.2\,\mathrm{MHz}\). Magnetically, neutral \(\mathrm{Be}\) and \(\mathrm{Be}^{2+}\) are diamagnetic while \(\mathrm{Be}^{+}\) is paramagnetic; electrically, the static dipole polarizability climbs across three tiers from \(0.0528\,a_0^{3}\) (\(\mathrm{Be}^{2+}\)) through \(23.5\text{--}25.7\,a_0^{3}\) (\(\mathrm{Be}^{+}\)) to \(36.6\,a_0^{3}\) (\(\mathrm{Be}\)), fixing \(\mathrm{Be}\text{--}\mathrm{Be}\) London dispersion at \(C_6\approx 207\,E_h a_0^{6}\).
   \item \textbf{Molecular bonding, zero-parameter HCP stiffness, and even-electron statistics:} Closed-\(2s^{2}\) Pauli antibonding asymmetry (\((1+S_{2s})/(1-S_{2s})=2.24\)) competes with \(2s\text{--}2p\) correlation to leave the dimer \(\mathrm{Be}_{2}\) tenuously bound (\(D_0=0.100\,\mathrm{eV}\), \(B_e=0.621\,\mathrm{cm}^{-1}\)), whereas linear \(\mathrm{BeH}_{2}\) realizes DST's exact \(180^{\circ}\) two-pair zero-tangent bond angle. Identifying the divalent empty-core radius with the Hylleraas \(\mathrm{Be}^{2+}\) rms diameter \(r_c=0.9640\,a_0\) derives HCP metallic beryllium's strictly convex equilibrium (\(r_s^{*}=2.174\,a_0\), \(a_{\mathrm{HCP}}^{*}=2.623\,\text{\AA}\), \(E_{\mathrm{coh}}^{*}=1.83\,\mathrm{eV}\)) and seven-fold bulk-modulus jump (\(B_0^{*}=98.4\,\mathrm{GPa}\)), while directional \(sp\) hybridization in the real crystal supplies the remaining contraction to \(r_s=1.869\,a_0\) and sub-ideal \(c/a=1.568\). Even electron parity (\(Z=4\)) equates atomic and nuclear exchange parity, making sole stable \(^{9}\mathrm{Be}\) a composite fermion, \(^{10}\mathrm{Be}\) a composite boson, and \(^{8}\mathrm{Be}\) an unbound two-\(\alpha\) resonance.
@@ -803,27 +764,11 @@ Formulating beryllium inside DST's signed electromagnetic channel at \(\ell_E=\e
 
 Table~\ref{tab:ledger} records the beryllium ledger of derived consequences, observational inputs, and framework boundaries.
 
-\begin{table}[ht]
-\centering
-\caption{Ledger of derived consequences, observational inputs, and framework boundaries for beryllium in double spacetime theory.}
-\label{tab:ledger}
-\footnotesize
-\begin{tabular}{@{}L{0.23\textwidth}L{0.71\textwidth}@{}}
-\toprule
-Class & Content \\
-\midrule
-Derived consequences &
-\textbf{Channel \& exclusion:} smooth bounded \(V_E\) and negative-time reversal at \(\ell_Q\approx 1.381\times 10^{-36}\,\mathrm{m}\); \(Z^{3}=64\) exclusion of \(\ell_C\) and \(r_{\mathrm{cl}}\); unique classical tetrahedron root \(R_{\mathrm{eq}}^{\mathrm{tet}}\approx 1.1348\,\ell_E\) (\(Z>3\sqrt{6}/8\)) and kinetic exclusion \(1/\alpha\approx 137\) for \(\ell_E\ll\ell_C\).
-\textbf{Charge sequence \& spectra:} \(\mathrm{Be}\,\mathrm{IV}\) ground radius (\(13.230\,\mathrm{pm}\)), Dirac \(1s_{1/2}\) (\(-217.724\,\mathrm{eV}\)), \(2s_{1/2}=2p_{1/2}\) degeneracy, \(2p\) fine structure (\(2.803\,\mathrm{THz}\)), Lyman-\(\alpha\) (\(7.594\,\mathrm{nm}\)), and \(^{10}\mathrm{Be}\text{--}^{9}\mathrm{Be}\) shift (\(1.326\,\mathrm{meV}\)); \(\mathrm{Be}\,\mathrm{III}\) 6-term Hylleraas core (\(I_3=153.864\,\mathrm{eV}\), shift \(1.007\,\mathrm{meV}\)) and para--ortho spectrum (\(371.3\,\mathrm{nm}\), \(10.017\,\mathrm{nm}\), \(2^{3}S_{1}/2^{1}S_{0}\) metastability); 5-body recoil and 6-pair mass polarization; \(\mathrm{Be}\,\mathrm{II}\) alkali-like spectrum (\(I_2=17.977\text{--}18.115\,\mathrm{eV}\), \(315.9\,\mathrm{nm}\) cooling line, \(\tau=8.41\text{--}8.86\,\mathrm{ns}\), \(T_D\approx 0.431\,\mathrm{mK}\)); neutral \(\mathrm{Be}\) \(2s^{2}\) subshell closure and \(2\times 2\) \(\{2s^{2},2p^{2}\}\) CI (\(9.55\%\) \(2p^{2}\) weight, \(I_1^{\mathrm{CI}}=9.285\,\mathrm{eV}\)); analytical all-exponent (\(b_p>0\)) unbinding of \(\mathrm{Be}^{-}\) (\(1s^{2}2s^{2}2p\)) via exact closed-form screening/exchange identities and positive rational numerator \(b_p^{2}P_{23}(b_p)\); neutral \(\mathrm{Be}\) singlet--triplet ordering, \(2s2p\text{--}2p3d\) CI (\(216.3\,\mathrm{nm}\)), and CI dipole interference suppression (\(f:2.135\to 1.474\), \(\tau_{\mathrm{corr}}=1.805\,\mathrm{ns}\)).
-\textbf{Electromagnetic \& hyperfine:} \(^{9}\mathrm{Be}^{+}\) \(g=2\) Zeeman rate (\(27.9925\,\mathrm{GHz\,T^{-1}}\)) and core spin polarization bracketing the \(1250.018\,\mathrm{MHz}\) hyperfine splitting (\(1120.9\text{--}1348.2\,\mathrm{MHz}\)); diamagnetism of \(\mathrm{Be}\) (\(-1.35\times 10^{-5}\,\mathrm{cm^{3}\,mol^{-1}}\)) and \(\mathrm{Be}^{2+}\) (\(-3.68\times 10^{-7}\,\mathrm{cm^{3}\,mol^{-1}}\)); three-tier polarizability (\(0.0528\), \(23.5\text{--}25.7\), \(36.6\,a_0^{3}\)) and \(C_6\approx 207\,E_h a_0^{6}\).
-\textbf{Bonding, metal \& statistics:} \(\mathrm{Be}_{2}\) core suppression (\(S_{1s}=4.33\times 10^{-6}\)), closed-\(2s^{2}\) Pauli asymmetry (\(2.24\)), and \(B_e=0.621\,\mathrm{cm}^{-1}\); exact \(180^{\circ}\) linear \(\mathrm{BeH}_{2}\) (\(B_e=4.754\,\mathrm{cm}^{-1}\)); zero-parameter HCP equilibrium from \(r_c=2r_{\mathrm{rms}}(\mathrm{Be}^{2+})\) (\(r_s^{*}=2.174\,a_0\), \(a_{\mathrm{HCP}}^{*}=2.623\,\text{\AA}\), \(E_{\mathrm{coh}}^{*}=1.83\,\mathrm{eV}\), \(B_0^{*}=98.4\,\mathrm{GPa}\), \(E_F^{*}=10.60\,\mathrm{eV}\)), Fermi sea (\(E_F=14.34\,\mathrm{eV}\)), and 12-level energy hierarchy; composite fermion \(^{9}\mathrm{Be}\) vs.\ composite boson \(^{10}\mathrm{Be}\). \\
-Observational inputs &
-Fine-structure constant \(\alpha\); constants \(\hbar,c,G,e,k_B,N_A,\mu_0\); masses \(m_e,m_{^{9}\mathrm{Be}},m_{^{10}\mathrm{Be}}\); nuclear spin \(I(^{9}\mathrm{Be})=\tfrac32\), nuclear magnetic moment \(\mu_{^{9}\mathrm{Be}}=-1.177432\,\mu_N\), and nuclear barrier \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\); spectroscopic, molecular, and solid-state benchmarks (NIST \(\mathrm{Be}\,\mathrm{I}\text{--}\mathrm{IV}\), \(^{9}\mathrm{Be}^{+}\) trapped-ion hyperfine frequency, \(\mathrm{Be}_{2}\) and \(\mathrm{BeH}_{2}\) equilibrium geometries, room-temperature HCP lattice constants \(a,c\), Debye temperature, and melting/boiling points). \\
-Framework boundaries &
-Radiative QED Lamb shifts and \(g-2\) anomaly; multi-electron Breit relativistic fine structure of \(\mathrm{Be}\,\mathrm{I}\;2s2p\;^{3}P_{0,1,2}\) and the spin--orbit intercombination decay rate \(2^{3}P_{1}\to 2^{1}S_{0}\); continuum scattering resonance width of \(\mathrm{Be}^{-}\) (\(2s^{2}\varepsilon p\;^{2}P\)) and metastable quartet \(\mathrm{Be}^{-}\) (\(1s^{2}2s2p^{2}\;^{4}P\)); high-order multi-reference ab initio potential curve of \(\mathrm{Be}_{2}\) and solid \(\mathrm{BeH}_{2}\) polymer bridges; full Bloch \(sp\) band-structure derivation of HCP beryllium's sub-ideal \(c/a=1.568\), excess cohesion, and anomalous Landau--Peierls orbital diamagnetism; microscopic nuclear cluster dynamics of \(^{8}\mathrm{Be}\to 2\alpha\) decay. \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{common/assumptions}
+
+\paragraph{Element-specific boundaries.}
+No bound \(\mathrm{Be}^{-}\) is claimed. A channel that would bind it remains an assumption under investigation.
+
 
 \clearpage
 \begin{thebibliography}{24}

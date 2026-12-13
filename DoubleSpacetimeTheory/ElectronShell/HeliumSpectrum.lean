@@ -1,3 +1,4 @@
+import DoubleSpacetimeTheory.ElectronShell.HylleraasCoeffs
 import DoubleSpacetimeTheory.ElectronShell.Helium
 import DoubleSpacetimeTheory.ElectronShell.HydrogenDipole
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -39,10 +40,10 @@ one-electron ion (`He⁺`):
    - negative angular correlation `⟨r₁ · r₂⟩ < 0` (`∈ (-0.0629, -0.0628) a₀²` at 6 terms),
    - positive mass polarization `⟨p₁ · p₂⟩ > 0` (`∈ (0.1648, 0.1650) a.u.` at 6 terms),
    - `⁴He` first ionization energy `I₁ ∈ (24.576, 24.577) eV` (within `0.045%` of NIST
-     `24.587387 eV`) and `⁴He–³He` ionization isotope shift `∈ (1.30, 1.31) meV`.
+     `nist_He_I1 eV`) and `⁴He–³He` ionization isotope shift `∈ (1.30, 1.31) meV`.
 4. **He II Dirac relativistic fine structure and isotope shift.**
    From DST's Dirac sector, the `O((Zα)²)` relativistic shifts place `1s₁/₂` at
-   `-54.4182 eV` (within `0.46 meV` of NIST `-54.417760 eV`), preserve the Dirac
+   `-54.4182 eV` (within `0.46 meV` of NIST `-nist_He_I2 eV`), preserve the Dirac
    `2s₁/₂ = 2p₁/₂` degeneracy, fix the `2p₃/₂ – 2p₁/₂` fine-structure splitting at
    `α² Ry_He ∈ (0.724, 0.725) meV` (`∈ (175.1, 175.2) GHz`), place `He II` Lyman-`α`
    in `(30.37, 30.39) nm`, and give the `⁴He⁺–³He⁺` `1s` isotope shift `∈ (2.440, 2.442) meV`.
@@ -526,16 +527,7 @@ def hyllBasis3 : List (ℕ × ℕ × ℕ) := [(0, 0, 0), (0, 0, 1), (0, 2, 0)]
 def hyllBasis6 : List (ℕ × ℕ × ℕ) :=
   [(0, 0, 0), (0, 0, 1), (0, 2, 0), (1, 0, 0), (2, 0, 0), (0, 0, 2)]
 
-def hyllCoeffs3 : List ℚ := [1, 4 / 25, 1 / 25]
-def hyllCoeffs6 : List ℚ :=
-  [1, 193 / 1000, 37 / 1000, -72 / 1000, 8 / 1000, -11 / 1000]
 
-def hyllCoeffsZ3 : List ℚ := [1, 127 / 1000, 20 / 1000, -46 / 1000, 5 / 1000, -9 / 1000]
-def hyllCoeffsZ4 : List ℚ := [1, 95 / 1000, 14 / 1000, -28 / 1000, 4 / 1000, -7 / 1000]
-def hyllCoeffsZ5 : List ℚ := [1, 76 / 1000, 10 / 1000, -18 / 1000, 3 / 1000, -5 / 1000]
-def hyllCoeffsZ6 : List ℚ := [1, 60 / 1000, 8 / 1000, -16 / 1000, 2 / 1000, -4 / 1000]
-def hyllCoeffsZ7 : List ℚ := [1, 54 / 1000, 7 / 1000, -7 / 1000, 3 / 1000, -4 / 1000]
-def hyllCoeffsZ8 : List ℚ := [1, 47 / 1000, 6 / 1000, 15 / 1000, 3 / 1000, -3 / 1000]
 
 /-- Potential weight `-Z/r₁ - Z/r₂ + 1/r₁₂` in the scaled Hylleraas measure. -/
 def wPotZ (Z : ℚ) : HyllPoly := [(-4 * Z, 1, 0, 1), (1, 2, 0, 0), (-1, 0, 2, 0)]
@@ -637,13 +629,13 @@ theorem helium_breit_ionization_coefficients :
       = 8989039687506050227350405745 / 177914346973150102469312136 := by
   decide +kernel
 
-/-- The same coefficients in meV (`α⁻¹ = 137.035999084`, CODATA 2018 `m_e, c, e`, infinite mass).
+/-- The same coefficients in meV (`α⁻¹ = alphaInv`, CODATA 2018 `m_e, c, e`, infinite mass).
 At `Z = 8`, `ΔI_oo` is about `6.6 meV` and `ΔI_ss = -2 ΔI_D` is about `-146.4 meV`. -/
 theorem helium_breit_mev_brackets :
-    let α : ℝ := 1 / 137.035999084
-    let me : ℝ := 9.1093837015e-31
-    let c : ℝ := 299792458
-    let e : ℝ := 1.602176634e-19
+    let α : ℝ := 1 / alphaInv
+    let me : ℝ := me
+    let c : ℝ := cLight
+    let e : ℝ := eCharge
     let conv : ℝ := α ^ 2 * (α ^ 2 * me * c ^ 2 / e) * 1000
     let oo2 : ℝ := 595169032588284480044181276077 / 4034841739028979524721342668800
     let d2 : ℝ := 17721168556693328688985640837 / 50435521737862244059016783360
@@ -683,12 +675,12 @@ theorem helium_hylleraas_ground_brackets :
     let u2_6 : ℝ := (53121141 / 4000000 : ℝ) / (S6 * k6 ^ 2)
     let r1r2_6 : ℝ := (r2_6 - u2_6) / 2
     -- CODATA 2018 constants (`⁴He` and `³He`)
-    let me : ℝ := 9.1093837015e-31
+    let me : ℝ := me
     let m4 : ℝ := 6.6446573357e-27
     let m3 : ℝ := 5.0064127796e-27
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let e : ℝ := 1.602176634e-19
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let e : ℝ := eCharge
     let HaInf : ℝ := α ^ 2 * me * c ^ 2 / e
     let Ha4 : ℝ := HaInf / (1 + me / m4)
     let Ha3 : ℝ := HaInf / (1 + me / m3)
@@ -737,19 +729,19 @@ theorem helium_ion_dirac_identities (α Ry : ℝ) :
 /-- CODATA 2018 spectroscopic brackets for `He II` (`⁴He⁺` and `³He⁺`):
 - `1s₁/₂` relativistic Dirac shift lies in `(-2.899, -2.897) meV`, placing the total
   `1s₁/₂` Dirac binding energy in `(54.4181, 54.4183) eV` (within `0.46 meV` of NIST
-  `54.417760 eV`, the residual matching the `+0.44 meV` QED `1s` Lamb shift).
+  `nist_He_I2 eV`, the residual matching the `+0.44 meV` QED `1s` Lamb shift).
 - `2p₃/₂ – 2p₁/₂` fine-structure splitting lies in `(0.724, 0.725) meV` and in
   `(175.1, 175.2) GHz`.
 - `He II` Lyman-`α` (`2p → 1s`) wavelength lies in `(30.37, 30.39) nm`.
 - `⁴He⁺ – ³He⁺` `1s` reduced-mass isotope shift lies in `(2.440, 2.442) meV`. -/
 theorem helium_ion_dirac_and_isotope_brackets :
-    let me : ℝ := 9.1093837015e-31
+    let me : ℝ := me
     let m4 : ℝ := 6.6446573357e-27
     let m3 : ℝ := 5.0064127796e-27
-    let h : ℝ := 6.62607015e-34
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let e : ℝ := 1.602176634e-19
+    let h : ℝ := hPlanck
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let e : ℝ := eCharge
     let RyInf : ℝ := (α ^ 2 * me * c ^ 2 / e) / 2
     let Ry4 : ℝ := RyInf / (1 + me / m4)
     let Ry3 : ℝ := RyInf / (1 + me / m3)
@@ -761,7 +753,7 @@ theorem helium_ion_dirac_and_isotope_brackets :
     let iso1s_eV : ℝ := 4 * Ry4 - 4 * Ry3
     (-0.002899 : ℝ) < dE1s ∧ dE1s < -0.002897 ∧
       54.4181 < E1s_dirac ∧ E1s_dirac < 54.4183 ∧
-      0.0004 < E1s_dirac - 54.417760 ∧ E1s_dirac - 54.417760 < 0.0005 ∧
+      0.0004 < E1s_dirac - nist_He_I2 ∧ E1s_dirac - nist_He_I2 < 0.0005 ∧
       0.000724 < fs2p_eV ∧ fs2p_eV < 0.000725 ∧
       175.1 < fs2p_GHz ∧ fs2p_GHz < 175.2 ∧
       30.37 < lyA_nm ∧ lyA_nm < 30.39 ∧
@@ -931,12 +923,12 @@ CODATA 2018 wavelength brackets for helium's VUV resonance line (`2¹P → 1¹S`
 line (`2³P → 2³S`), yellow `D₃` solar discovery line (`3³D → 2³P`), and red parahelium line
 (`3¹D → 2¹P`). -/
 theorem helium_term_ordering_and_wavelengths :
-    let me : ℝ := 9.1093837015e-31
+    let me : ℝ := me
     let m4 : ℝ := 6.6446573357e-27
-    let h : ℝ := 6.62607015e-34
-    let c : ℝ := 299792458
-    let α : ℝ := 7.2973525693e-3
-    let e : ℝ := 1.602176634e-19
+    let h : ℝ := hPlanck
+    let c : ℝ := cLight
+    let α : ℝ := alpha
+    let e : ℝ := eCharge
     let Ha4 : ℝ := (α ^ 2 * me * c ^ 2 / e) / (1 + me / m4)
     let E_11S : ℝ := -2.9033167
     let E_23S : ℝ := -2.171907
@@ -1043,10 +1035,10 @@ closes the truncation window against Yerokhin & Pachucki (2010) to `< 0.06 meV`
 (zero at `0.1 meV` rounding, eliminating the `5.4 meV` six-term carbon window),
 and extends the table to `Z = 9` (`F⁷⁺`, `750.2 meV`). -/
 theorem helium_breit_converged_drachman_brackets :
-    let α : ℝ := 1 / 137.035999084
-    let me : ℝ := 9.1093837015e-31
-    let c : ℝ := 299792458
-    let e : ℝ := 1.602176634e-19
+    let α : ℝ := 1 / alphaInv
+    let me : ℝ := me
+    let c : ℝ := cLight
+    let e : ℝ := eCharge
     let conv : ℝ := α ^ 2 * (α ^ 2 * me * c ^ 2 / e) * 1000
     let dI_tot (Z p4 dnuc pidee Hoo : ℝ) : ℝ :=
       let dI_one := (-(Z ^ 4) / 8 - (-p4 / 8 + (π * Z / 2) * dnuc)) * conv
@@ -1074,8 +1066,8 @@ theorem helium_breit_converged_drachman_brackets :
   have hpi_lo : (3.141592 : ℝ) < π := Real.pi_gt_d6
   have hpi_hi : π < (3.141593 : ℝ) := Real.pi_lt_d6
   dsimp only
-  set conv : ℝ := (1 / 137.035999084) ^ 2 *
-    ((1 / 137.035999084) ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) * 1000
+  set conv : ℝ := (1 / alphaInv) ^ 2 *
+    ((1 / alphaInv) ^ 2 * me * cLight ^ 2 / eCharge) * 1000
   have hconv_lo : (1.449043 : ℝ) < conv := by unfold conv; norm_num
   have hconv_hi : conv < (1.449044 : ℝ) := by unfold conv; norm_num
   have hbound : ∀ (Z p4 dnuc pidee Hoo lo hi : ℝ),
@@ -1123,30 +1115,30 @@ theorem helium_breit_converged_drachman_brackets :
     h8.1, h8.2, abs_lt.mpr ⟨by linarith only [h8.1], by linarith only [h8.2]⟩,
     h9.1, h9.2⟩
 
-/-- Strict `Real.log` brackets for `1 / α = 137.035999084` derived directly from
+/-- Strict `Real.log` brackets for `1 / α = alphaInv` derived directly from
 `Real.log_two_gt_d9`, `Real.log_two_lt_d9`, `Real.log_le_sub_one_of_pos`, and
 `Real.one_sub_inv_le_log_of_pos` (zero external logarithm assumptions). -/
 lemma log_inv_alpha_brackets :
-    (4.9195 : ℝ) < Real.log 137.035999084 ∧ Real.log 137.035999084 < 4.9210 := by
+    (4.9195 : ℝ) < Real.log alphaInv ∧ Real.log alphaInv < 4.9210 := by
   have hl2_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
   have hl2_hi : Real.log 2 < (0.6931471808 : ℝ) := Real.log_two_lt_d9
-  have hsplit : Real.log 137.035999084 =
-      7 * Real.log 2 + Real.log (137.035999084 / 128) := by
-    have h128 : (137.035999084 : ℝ) = (2 : ℝ) ^ 7 * (137.035999084 / 128) := by norm_num
+  have hsplit : Real.log alphaInv =
+      7 * Real.log 2 + Real.log (alphaInv / 128) := by
+    have h128 : (alphaInv : ℝ) = (2 : ℝ) ^ 7 * (alphaInv / 128) := by norm_num
     rw [h128, Real.log_mul (by positivity) (by positivity), Real.log_pow]
     norm_num
-  have hr_lo : (1.01719 : ℝ) ^ 4 < 137.035999084 / 128 := by norm_num
-  have hr_hi : (137.035999084 / 128 : ℝ) < (1.01720 : ℝ) ^ 4 := by norm_num
-  have hlog_r_lo : 4 * (1 - (1.01719 : ℝ)⁻¹) < Real.log (137.035999084 / 128) := by
-    have h1 : Real.log ((1.01719 : ℝ) ^ 4) < Real.log (137.035999084 / 128) :=
+  have hr_lo : (1.01719 : ℝ) ^ 4 < alphaInv / 128 := by norm_num
+  have hr_hi : (alphaInv / 128 : ℝ) < (1.01720 : ℝ) ^ 4 := by norm_num
+  have hlog_r_lo : 4 * (1 - (1.01719 : ℝ)⁻¹) < Real.log (alphaInv / 128) := by
+    have h1 : Real.log ((1.01719 : ℝ) ^ 4) < Real.log (alphaInv / 128) :=
       Real.log_lt_log (by positivity) hr_lo
     have h2 : 1 - (1.01719 : ℝ)⁻¹ ≤ Real.log 1.01719 :=
       Real.one_sub_inv_le_log_of_pos (by norm_num)
     rw [Real.log_pow] at h1
     norm_num at h1 ⊢
     linarith
-  have hlog_r_hi : Real.log (137.035999084 / 128) < 4 * ((1.01720 : ℝ) - 1) := by
-    have h1 : Real.log (137.035999084 / 128) < Real.log ((1.01720 : ℝ) ^ 4) :=
+  have hlog_r_hi : Real.log (alphaInv / 128) < 4 * ((1.01720 : ℝ) - 1) := by
+    have h1 : Real.log (alphaInv / 128) < Real.log ((1.01720 : ℝ) ^ 4) :=
       Real.log_lt_log (by positivity) hr_hi
     have h2 : Real.log 1.01720 ≤ 1.01720 - 1 :=
       Real.log_le_sub_one_of_pos (by norm_num)
@@ -1174,11 +1166,11 @@ lemma log_inv_alpha_brackets :
 Their sum lies in `(-55.38, -55.18) meV`, closing the observed residual
 `NIST - I_nr - ΔI_BP = 384.43 - 439.68 = -55.25 meV` to `< 0.13 meV` (central value `+0.03 meV`). -/
 theorem helium_like_z8_residual_decomposition :
-    let α : ℝ := 1 / 137.035999084
-    let me : ℝ := 9.1093837015e-31
-    let c : ℝ := 299792458
-    let e : ℝ := 1.602176634e-19
-    let hbar : ℝ := 1.054571817e-34
+    let α : ℝ := 1 / alphaInv
+    let me : ℝ := me
+    let c : ℝ := cLight
+    let e : ℝ := eCharge
+    let hbar : ℝ := hbar
     let Ha_meV : ℝ := (α ^ 2 * me * c ^ 2 / e) * 1000
     let a0_fm : ℝ := (hbar / (me * c * α)) * 1e15
     let Z : ℝ := 8
@@ -1188,7 +1180,7 @@ theorem helium_like_z8_residual_decomposition :
     let Qas : ℝ := -254.990420
     let ln_k0_1s : ℝ := 2.984128556
     let ln_k0_2e : ℝ := 2.98320
-    let log_inv_a : ℝ := Real.log 137.035999084
+    let log_inv_a : ℝ := Real.log alphaInv
     let log_za_m2 : ℝ := 2 * (log_inv_a - 3 * Real.log 2)
     -- 1. O(m α⁵) Kabir–Salpeter 1e-like Lamb shift
     let E_L1_ion : ℝ := (4 / (3 * π)) * Z ^ 4 * α ^ 3 * (log_za_m2 - ln_k0_1s + 19 / 30) * Ha_meV
@@ -1226,10 +1218,10 @@ theorem helium_like_z8_residual_decomposition :
   have hl2_hi : Real.log 2 < (0.6931471808 : ℝ) := Real.log_two_lt_d9
   have hla := log_inv_alpha_brackets
   dsimp only
-  set α : ℝ := 1 / 137.035999084
-  set Ha_meV : ℝ := (α ^ 2 * 9.1093837015e-31 * 299792458 ^ 2 / 1.602176634e-19) * 1000
-  set a0_fm : ℝ := (1.054571817e-34 / (9.1093837015e-31 * 299792458 * α)) * 1e15
-  set log_inv_a : ℝ := Real.log 137.035999084
+  set α : ℝ := 1 / alphaInv
+  set Ha_meV : ℝ := (α ^ 2 * me * cLight ^ 2 / eCharge) * 1000
+  set a0_fm : ℝ := (hbar / (me * cLight * α)) * 1e15
+  set log_inv_a : ℝ := Real.log alphaInv
   set log_za_m2 : ℝ := 2 * (log_inv_a - 3 * Real.log 2)
   have hHa_lo : (27211.386 : ℝ) < Ha_meV := by unfold Ha_meV α; norm_num
   have hHa_hi : Ha_meV < (27211.387 : ℝ) := by unfold Ha_meV α; norm_num
@@ -1326,19 +1318,19 @@ theorem helium_like_z8_residual_decomposition :
       (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * α ^ 2)) * Ha_meV * (1 - 2 * ((8 - 5 / 16) / 8) ^ 6) ∧
       ((Real.sqrt (1 - (8 * α) ^ 2) - 1) / α ^ 2 -
       (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * α ^ 2)) * Ha_meV * (1 - 2 * ((8 - 5 / 16) / 8) ^ 6) < 0.75 := by
-    have h1 : (1 / α ^ 2 : ℝ) = 137.035999084 ^ 2 := by unfold α; norm_num
-    have h2 : α ^ 2 = 1 / 137.035999084 ^ 2 := by unfold α; norm_num
+    have h1 : (1 / α ^ 2 : ℝ) = alphaInv ^ 2 := by unfold α; norm_num
+    have h2 : α ^ 2 = 1 / alphaInv ^ 2 := by unfold α; norm_num
     have hsub : (Real.sqrt (1 - (8 * α) ^ 2) - 1) / α ^ 2 =
-        (Real.sqrt (1 - (8 * α) ^ 2) - 1) * 137.035999084 ^ 2 := by rw [div_eq_mul_inv, ← one_div, h1]
-    have hinner_lo : (-4.70e-5 : ℝ) < (Real.sqrt (1 - (8 * α) ^ 2) - 1) * 137.035999084 ^ 2 -
-        (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / 137.035999084 ^ 2)) := by
-      have hnum : (-4.70e-5 : ℝ) < (0.99829450229 - 1) * 137.035999084 ^ 2 -
-          (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / 137.035999084 ^ 2)) := by norm_num
+        (Real.sqrt (1 - (8 * α) ^ 2) - 1) * alphaInv ^ 2 := by rw [div_eq_mul_inv, ← one_div, h1]
+    have hinner_lo : (-4.70e-5 : ℝ) < (Real.sqrt (1 - (8 * α) ^ 2) - 1) * alphaInv ^ 2 -
+        (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / alphaInv ^ 2)) := by
+      have hnum : (-4.70e-5 : ℝ) < (0.99829450229 - 1) * alphaInv ^ 2 -
+          (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / alphaInv ^ 2)) := by norm_num
       linarith only [hsq_lo, hnum]
-    have hinner_hi : (Real.sqrt (1 - (8 * α) ^ 2) - 1) * 137.035999084 ^ 2 -
-        (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / 137.035999084 ^ 2)) < (-4.60e-5 : ℝ) := by
-      have hnum : (0.99829450230 - 1) * 137.035999084 ^ 2 -
-          (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / 137.035999084 ^ 2)) < (-4.60e-5 : ℝ) := by norm_num
+    have hinner_hi : (Real.sqrt (1 - (8 * α) ^ 2) - 1) * alphaInv ^ 2 -
+        (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / alphaInv ^ 2)) < (-4.60e-5 : ℝ) := by
+      have hnum : (0.99829450230 - 1) * alphaInv ^ 2 -
+          (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * (1 / alphaInv ^ 2)) < (-4.60e-5 : ℝ) := by norm_num
       linarith only [hsq_hi, hnum]
     have hE_lo : (-1.28 : ℝ) < ((Real.sqrt (1 - (8 * α) ^ 2) - 1) / α ^ 2 -
         (-(1 / 2) * 8 ^ 2 - 1 / 8 * 8 ^ 4 * α ^ 2)) * Ha_meV := by

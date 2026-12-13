@@ -1,0 +1,26 @@
+[[quantity]]
+id = "O_I1"
+ion = "O I"
+quantity = "I1"
+value = "13.618055"
+unit = "eV"
+kind = "NIST"
+cite = "nist-o"
+
+[[quantity]]
+id = "O_EA"
+ion = "O-"
+quantity = "EA"
+value = "1.4611136"
+unit = "eV"
+kind = "literature"
+cite = "blondel2005"
+
+[[quantity]]
+id = "O_I8"
+ion = "O VIII"
+quantity = "I8"
+value = "871.40991"
+unit = "eV"
+kind = "NIST"
+cite = "nist-o"

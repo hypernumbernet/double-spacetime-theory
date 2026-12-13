@@ -34,8 +34,6 @@ namespace DoubleSpacetimeTheory
 
 /-! ### 1. Correlated Hylleraas `F⁷⁺` (`1s² ¹S₀`) ground state (`Z = 9`) -/
 
-def fHyllCoeffs3 : List ℚ := [1, 29 / 1000, 5 / 1000]
-def fHyllCoeffs6 : List ℚ := [1, 42 / 1000, 5 / 1000, 14 / 1000, 3 / 1000, -3 / 1000]
 
 /-- One-term screened monopole exponent and frozen-core energy of `F⁷⁺`. -/
 abbrev fCoreExpQ : ℚ := 139 / 16

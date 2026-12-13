@@ -858,8 +858,8 @@ private lemma zeeman_quot_anti {e m π₀ π₁ : ℝ}
 interval `2 μ_B |B|` lies strictly between `27.992486 GHz` and `27.992496 GHz`.
 The quotient is `e / (2 π m_e)`. -/
 theorem hydrogen_zeeman_frequency_bracket :
-    let e : ℝ := 1.602176634e-19
-    let me : ℝ := 9.1093837015e-31
+    let e : ℝ := eCharge
+    let me : ℝ := me
     27.992486e9 < e / (2 * π * me) ∧ e / (2 * π * me) < 27.992496e9 := by
   intro e me
   have he : (0 : ℝ) < e := by norm_num

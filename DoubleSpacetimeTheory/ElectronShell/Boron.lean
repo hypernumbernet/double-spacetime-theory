@@ -45,33 +45,13 @@ namespace DoubleSpacetimeTheory
 
 /-! ### 0. Canonical CODATA 2018 & boron isotope constants -/
 
-noncomputable abbrev bMe : ℝ := beMe
-noncomputable abbrev bMp : ℝ := beMp
 noncomputable abbrev bM11 : ℝ := 1.8276828151e-26
 noncomputable abbrev bM10 : ℝ := 1.6622319481e-26
-noncomputable abbrev bHbar : ℝ := beHbar
-noncomputable abbrev bH : ℝ := beH
-noncomputable abbrev bC : ℝ := beC
-noncomputable abbrev bAlpha : ℝ := beAlpha
-noncomputable abbrev bE : ℝ := beE
-noncomputable abbrev bKB : ℝ := beKB
-noncomputable abbrev bNA : ℝ := beNA
-noncomputable abbrev bMu0 : ℝ := beMu0
-noncomputable abbrev bUAmu : ℝ := beUAmu
 
-noncomputable abbrev bA0 : ℝ := beA0
-noncomputable abbrev bHaJ : ℝ := beHaJ
-noncomputable abbrev bHaInf : ℝ := beHaInf
 noncomputable abbrev bHa11 : ℝ := bHaInf / (1 + bMe / bM11)
 noncomputable abbrev bHa10 : ℝ := bHaInf / (1 + bMe / bM10)
-noncomputable abbrev bRyInf : ℝ := beRyInf
 noncomputable abbrev bRy11 : ℝ := bRyInf / (1 + bMe / bM11)
 noncomputable abbrev bRy10 : ℝ := bRyInf / (1 + bMe / bM10)
-noncomputable abbrev bHcNm : ℝ := beHcNm
-noncomputable abbrev bCmToEv : ℝ := beCmToEv
-noncomputable abbrev bRadRatePref : ℝ := beRadRatePref
-noncomputable abbrev bMuB : ℝ := beMuB
-noncomputable abbrev bMuN : ℝ := beMuN
 
 lemma bHa11_bounds : (27.2100 : ℝ) < bHa11 ∧ bHa11 < 27.2101 := by norm_num
 lemma bHa10_bounds : (27.2098 : ℝ) < bHa10 ∧ bHa10 < 27.2100 := by norm_num
@@ -87,38 +67,17 @@ lemma bWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
     (hlam_lo : 0 ≤ lam_lo)
     (h1 : lam_lo * (dE_hi * 27.2101) < 1239.84)
     (h2 : 1239.85 < lam_hi * (dE_lo * 27.2100)) :
-    lam_lo < bHcNm / (dE * bHa11) ∧ bHcNm / (dE * bHa11) < lam_hi := by
-  obtain ⟨hHa_lo, hHa_hi⟩ := bHa11_bounds
-  obtain ⟨hhc_lo, hhc_hi⟩ := liHcNm_bounds
-  have hdE_pos : 0 < dE := lt_trans hpos hlo
-  have hHa_pos : 0 < bHa11 := lt_trans (by norm_num) hHa_lo
-  have hden : 0 < dE * bHa11 := mul_pos hdE_pos hHa_pos
-  have hprod_hi : dE * bHa11 < dE_hi * 27.2101 := by nlinarith only [hhi, hHa_hi, hdE_pos, hHa_pos]
-  have hprod_lo : dE_lo * 27.2100 < dE * bHa11 := by nlinarith only [hpos, hlo, hHa_lo]
-  have hlam_hi_pos : 0 < lam_hi := by nlinarith only [hpos, h2]
-  refine ⟨?_, ?_⟩
-  · rw [lt_div_iff₀ hden]
-    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hprod_hi.le hlam_lo) (lt_trans h1 hhc_lo)
-  · rw [div_lt_iff₀ hden]
-    exact lt_trans hhc_hi (lt_trans h2 (mul_lt_mul_of_pos_left hprod_lo hlam_hi_pos))
+    lam_lo < bHcNm / (dE * bHa11) ∧ bHcNm / (dE * bHa11) < lam_hi :=
+  wavelength_bounds (ha := bHa11) (hc := bHcNm) bHa11_bounds hcNm_bounds
+    hpos hlo hhi hlam_lo h1 h2 (by norm_num) (by norm_num)
 
 /-! ### 1. B V (`Z = 5`) spectroscopic scale bounds -/
 
 /-- At nuclear charge `Z = 5`, `4 · (1/2) · Z³ = 250`, so the first-order `1s`, `2s`, and `2p`
 shifts of `α³ m_e c²` carry exact coefficients `500`, `125/2`, and `125/6` standing in the exact
 ratios `24 : 3 : 1` (`125×` hydrogen, `125/8×` `He⁺`, `125/27×` `Li²⁺`, and `125/64×` `Be³⁺`). -/
-theorem boron_ion_shift_coefficients :
-    ((4 : ℚ) * (1 / 2) * 5 ^ 3 = 250) ∧
-      ((250 : ℚ) / (1 / 2) = 500) ∧
-      ((250 : ℚ) / 4 = 125 / 2) ∧
-      ((250 : ℚ) / 12 = 125 / 6) ∧
-      ((500 : ℚ) / (125 / 2) = 8) ∧
-      ((500 : ℚ) / (125 / 6) = 24) ∧
-      ((125 / 2 : ℚ) / (125 / 6) = 3) ∧
-      ((5 : ℚ) ^ 3 / 2 ^ 3 = 125 / 8) ∧
-      ((5 : ℚ) ^ 3 / 3 ^ 3 = 125 / 27) ∧
-      ((5 : ℚ) ^ 3 / 4 ^ 3 = 125 / 64) := by
-  norm_num
+theorem boron_ion_shift_coefficients : ionShiftStatement (5 : ℚ) :=
+  ionShiftRatios (5 : ℚ) (by norm_num)
 
 /-- No common rescaling factor `ε` can cancel DST's first-order signed-channel shifts across any
 two of the `1s`, `2s`, and `2p` levels of `B⁴⁺`. -/
