@@ -1048,12 +1048,29 @@ For an electron in the field of a nucleus of charge \(+Ze\) (\(q_1 q_2=-Ze^{2}\)
 -\frac{Z k e^{2}}{4\ell_E}\le V_E(r)\le 0,
 \label{eq:electron-groove-depth}
 \end{equation}
-avoiding the singular \(-1/r\) collapse of classical electrostatics. In the classical limit (\(\hbar\to 0\)), every time-reversal barrier \(r_{E,n}^{\mathrm{null}}\) (\(\beta_E=(n+\frac12)\pi\)) forms a smooth flat-bottomed quartic \emph{spherical groove} where outer attraction meets inner negative-time repulsion. For a quantum electron, however, localizing to scale \(\ell_E\) carries kinetic energy \(T_{\mathrm{groove}}=\hbar^{2}/(2m_e\ell_E^{2})\) against the groove depth \(|V_{\mathrm{groove}}^{(Z)}|=Zke^{2}/(4\ell_E)\), giving the exact exclusion ratio
+avoiding the singular \(-1/r\) collapse of classical electrostatics. In the classical limit (\(\hbar\to 0\)), every time-reversal barrier \(r_{E,n}^{\mathrm{null}}\) (\(\beta_E=(n+\frac12)\pi\)) forms a smooth flat-bottomed quartic \emph{spherical groove} where outer attraction meets inner negative-time repulsion. A quantum electron localized on the scale \(\ell_E\) carries the characteristic momentum \(p=\hbar/\ell_E\). The groove selected by spectroscopy lies far below the reduced Compton wavelength \(\ell_C=\hbar/(m_e c)\), so the kinetic cost is the relativistic dispersion at that momentum,
 \begin{equation}
-\frac{T_{\mathrm{groove}}}{|V_{\mathrm{groove}}^{(Z)}|}=\frac{2a_0}{Z\ell_E}\gg 1 \qquad (\ell_E\ll a_0).
+T_{\mathrm{rel}}
+=\sqrt{\left(\frac{\hbar c}{\ell_E}\right)^{2}+(m_e c^{2})^{2}}-m_e c^{2},
+\label{eq:t-rel}
+\end{equation}
+rather than the quadratic estimate \(\hbar^{2}/(2m_e\ell_E^{2})\), which is the opposite asymptotic \(\ell_E\gg\ell_C\). Against the groove depth \(|V_{\mathrm{groove}}^{(Z)}|=Zke^{2}/(4\ell_E)=(Z\alpha/4)\,\hbar c/\ell_E\), the ratio is
+\begin{equation}
+\frac{T_{\mathrm{rel}}}{|V_{\mathrm{groove}}^{(Z)}|}
+=\frac{4}{Z\alpha}\left[\sqrt{1+\left(\frac{\ell_E}{\ell_C}\right)^{2}}-\frac{\ell_E}{\ell_C}\right].
 \label{eq:kinetic-exclusion}
 \end{equation}
-A quantum electron therefore cannot bind in the sub-nuclear groove at \(r\sim\ell_Q\). Instead, atomic and molecular length scales are selected on DST's flat Euclidean chart by the \textbf{global stationary Bohm--Schr\"odinger balance}~\cite{bohm1952} at zero velocity (\(\nabla S=0\)), with no classical Bohr orbits \(pr=n\hbar\) and no ground centrifugal term \(L^{2}/(m_e r^{3})\):
+Throughout the regime \(\ell_E\ll\ell_C\) required by the Lamb-shift bound, and in particular at \(\ell_E=\ell_Q\), the length cancels and the exclusion ratio is the dimensionless value \(4/(Z\alpha)\approx 548/Z\). Shrinking \(\ell_E\) does not enlarge it. The opposite asymptotic \(\ell_E\gg\ell_C\) recovers \(2a_0/(Z\ell_E)\), but the groove does not sit there. Exclusion holds for \(Z\alpha<4\) (\(Z\lesssim 548\)). Near \(Z\sim 1/\alpha\approx 137\) the ratio has already fallen to about \(4\). For \(Z=1\text{--}8\) it is about \(548,274,183,137,110,91.4,78.3,68.5\), each greater than unity, so a quantum electron still cannot bind in the sub-nuclear groove.
+
+The same threshold is the leading radial lower bound of the Dirac kinetic term. For a spinor of radial width \(\ell_E\), \(\langle c|\boldsymbol{\alpha}\cdot\mathbf{p}|\rangle\) is bounded below by \(\hbar c/\ell_E\), while \(V_E\ge -(Z\alpha/4)\,\hbar c/\ell_E\), and therefore
+\begin{equation}
+\langle H-m_e c^{2}\rangle
+\ge\frac{\hbar c}{\ell_E}\left(1-\frac{Z\alpha}{4}\right)
+\label{eq:dirac-groove-bound}
+\end{equation}
+to leading order, which is positive for \(Z\alpha<4\). An \(\mathcal{O}(1)\) factor from the uncertainty relation, \(\hbar/2\) in place of \(\hbar\), shifts the threshold \(Z\sim 4/\alpha\) by an order-unity amount. It leaves the cancellation of \(\ell_E\) and the conclusion for \(Z\le 8\) unchanged.
+
+Atomic and molecular length scales are selected on DST's flat Euclidean chart by the \textbf{global stationary Bohm--Schr\"odinger balance}~\cite{bohm1952} at zero velocity (\(\nabla S=0\)), with no classical Bohr orbits \(pr=n\hbar\) and no ground centrifugal term \(L^{2}/(m_e r^{3})\):
 \begin{equation}
 Q(\mathbf{r})+V_E(r)=E=\mathrm{const},
 \qquad

@@ -1039,12 +1039,29 @@ F_r(r)=-\kappa\bigl(\beta_G(r)\bigr)\,\frac{G m_e m_p}{r^{2}}-\kappa\bigl(\beta_
 -\frac{Z k e^{2}}{4\ell_E}\le V_E(r)\le 0.
 \label{eq:electron-groove-depth}
 \end{equation}
-これにより古典静電気学の \(-1/r\) 発散が回避される。古典極限（\(\hbar\to 0\)）では、各時間反転障壁 \(r_{E,n}^{\mathrm{null}}\)（\(\beta_E=(n+\frac12)\pi\)）が外側の引力と内側の負時間斥力とが滑らかに出会う平底の四次\emph{球面溝}（spherical groove）をなす。しかし量子電子を尺度 \(\ell_E\) に局在させる運動エネルギー \(T_{\mathrm{groove}}=\hbar^{2}/(2m_e\ell_E^{2})\) は単一対の溝深さ \(|V_{\mathrm{groove}}^{(Z)}|=Zke^{2}/(4\ell_E)\) に対し厳密比
+これにより古典静電気学の \(-1/r\) 発散が回避される。古典極限（\(\hbar\to 0\)）では、各時間反転障壁 \(r_{E,n}^{\mathrm{null}}\)（\(\beta_E=(n+\frac12)\pi\)）が外側の引力と内側の負時間斥力とが滑らかに出会う平底の四次\emph{球面溝}（spherical groove）をなす。尺度 \(\ell_E\) に局在する量子電子の特性運動量は \(p=\hbar/\ell_E\) である。分光が選ぶ溝は換算コンプトン波長 \(\ell_C=\hbar/(m_e c)\) よりはるかに内側にあるため、運動エネルギーは同じ運動量での相対論的分散
 \begin{equation}
-\frac{T_{\mathrm{groove}}}{|V_{\mathrm{groove}}^{(Z)}|}=\frac{2a_0}{Z\ell_E}\gg 1 \qquad (\ell_E\ll a_0)
+T_{\mathrm{rel}}
+=\sqrt{\left(\frac{\hbar c}{\ell_E}\right)^{2}+(m_e c^{2})^{2}}-m_e c^{2}
+\label{eq:t-rel}
+\end{equation}
+であり、二次評価 \(\hbar^{2}/(2m_e\ell_E^{2})\) は反対側の漸近 \(\ell_E\gg\ell_C\) に属する。溝深さ \(|V_{\mathrm{groove}}^{(Z)}|=Zke^{2}/(4\ell_E)=(Z\alpha/4)\,\hbar c/\ell_E\) との比は
+\begin{equation}
+\frac{T_{\mathrm{rel}}}{|V_{\mathrm{groove}}^{(Z)}|}
+=\frac{4}{Z\alpha}\left[\sqrt{1+\left(\frac{\ell_E}{\ell_C}\right)^{2}}-\frac{\ell_E}{\ell_C}\right]
 \label{eq:kinetic-exclusion}
 \end{equation}
-を持つ。ゆえに量子電子は \(r\sim\ell_Q\) の核下溝には束縛されない。原子・分子の長さ尺度は、DST の平坦ユークリッド図上で古典ボーア軌道 \(pr=n\hbar\) も基底遠心力項 \(L^{2}/(m_e r^{3})\) も用いず、速度零（\(\nabla S=0\)）における\textbf{全域的定常ボーム--シュレーディンガー釣り合い}~\cite{bohm1952}によって選ばれる。
+である。ラム・シフト上限が要求する領域 \(\ell_E\ll\ell_C\)、とくに \(\ell_E=\ell_Q\) では長さが相殺され、排除比は無次元量 \(4/(Z\alpha)\approx 548/Z\) になる。\(\ell_E\) を小さくしてもこの比は増えない。反対の漸近 \(\ell_E\gg\ell_C\) では \(2a_0/(Z\ell_E)\) に戻るが、溝はその領域にない。排除が成り立つのは \(Z\alpha<4\)（\(Z\lesssim 548\)）のときである。\(Z\sim 1/\alpha\approx 137\) では比はすでに約 \(4\) まで落ちる。\(Z=1\text{--}8\) では約 \(548,274,183,137,110,91.4,78.3,68.5\) であり、いずれも一より大きいので、量子電子は核下溝には束縛されない。
+
+同じ閾値は、ディラック運動項の動径下界の先頭でもある。動径幅 \(\ell_E\) のスピノルに対し \(\langle c|\boldsymbol{\alpha}\cdot\mathbf{p}|\rangle\) は \(\hbar c/\ell_E\) を下回らず、\(V_E\ge -(Z\alpha/4)\,\hbar c/\ell_E\) であるから、先頭の評価は
+\begin{equation}
+\langle H-m_e c^{2}\rangle
+\ge\frac{\hbar c}{\ell_E}\left(1-\frac{Z\alpha}{4}\right)
+\label{eq:dirac-groove-bound}
+\end{equation}
+となり、\(Z\alpha<4\) で正である。不確定性関係の \(\mathcal{O}(1)\) 係数（\(\hbar\) の代わりに \(\hbar/2\)）は閾値 \(Z\sim 4/\alpha\) を一のオーダーだけ動かす。\(\ell_E\) の相殺と \(Z\le 8\) の結論は変わらない。
+
+原子・分子の長さ尺度は、DST の平坦ユークリッド図上で古典ボーア軌道 \(pr=n\hbar\) も基底遠心力項 \(L^{2}/(m_e r^{3})\) も用いず、速度零（\(\nabla S=0\)）における\textbf{全域的定常ボーム--シュレーディンガー釣り合い}~\cite{bohm1952}によって選ばれる。
 \begin{equation}
 Q(\mathbf{r})+V_E(r)=E=\text{一定},
 \qquad
