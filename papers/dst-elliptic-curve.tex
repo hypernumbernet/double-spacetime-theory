@@ -29,7 +29,7 @@ Hyperbolic--Elliptic Sector Bridging, Jacobi Doubly Periodic Orbits,\\
 and Finite-Field Dual Lattices}
 
 \author{https://github.com/hypernumbernet}
-\date{\today}
+\date{December 13, 2026}
 
 \begin{document}
 
@@ -38,7 +38,7 @@ and Finite-Field Dual Lattices}
 \begin{abstract}
 In Double Spacetime Theory (DST), every massive particle carries an intrinsic pair of Minkowski frames inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)\): a non-compact hyperbolic \emph{usual spacetime} and a compact elliptic \emph{dual spacetime}. This paper establishes by algebraic geometry that bridging the hyperbolic sector (hyperbolas and hyperboloids) and the elliptic sector (circles and spheres) via a single linear hyperplane condition generically yields a strict \textbf{elliptic curve of genus \(g_{\mathrm{genus}} = 1\)} rather than a genus-\(0\) conic section. Moreover, the contour lines of DST's fundamental single-axis effective Lorentz factor \(\gamma_{\mathrm{eff}}(\alpha, \theta) = \cosh\alpha - \sinh\alpha\sin\theta = g\) are intrinsically birational to the Legendre-form elliptic curve \(E_g : s^2 = t(t-g)(gt-1)\) for all excited levels \(g > 0,\; g \neq 1\).
 
-In the continuum, solving \(E_g\) analytically via Jacobi elliptic functions of modulus \(k = \min(g, 1/g) = e^{-|\ln g|}\) reveals a doubly periodic orbit on \(\mathbb{C}/\Lambda\): the real period \(2K(k)\) synchronizes usual boost deceleration and re-acceleration with dual rotation within a single boost branch---passing cleanly through the null point \(\cos\theta = 0\) at the turnaround to invert the sign of the conjugate norm---while the imaginary half-period \(iK'(k)\) bridges the positive and negative boost branches (\(\alpha \mapsto -\alpha\)) simultaneously with a dual half-rotation (\(\theta \mapsto \theta + \pi\)). At the special-relativistic boundary \(g \to 1\) (\(k \to 1\)), the trajectory degenerates into a \(\tanh/\mathrm{sech}\) separatrix isomorphic to the Dzhanibekov separatrix on the dual \(S^3\) log-chart. Promoting the compact dual lattice \(\mathbb{Z}/N\mathbb{Z}\) to a prime finite field \(\mathbb{F}_p\) (\(N = p\)), we show that primes \(p \equiv 3 \pmod 4\) uniquely preserve the geometric distinction between hyperbolas (\(p-1\) points) and circles (\(p+1\) points) because \(\sqrt{-1} \notin \mathbb{F}_p\). Over \(\mathbb{F}_p\), \(E_g(\mathbb{F}_p)\) exhibits full \(2\)-torsion enforcing a multiple-of-\(4\) point-count rule, Hasse-bound spectral fluctuations of order \(\pm 2\sqrt{p}\), and the Weil pairing \(e_m : E[m] \times E[m] \to \mu_m\) generalizing DST's finite Weyl commutation relation, alongside a unified summary ledger of derivations, inputs, and ontological boundaries.
+In the continuum, solving \(E_g\) analytically via Jacobi elliptic functions of modulus \(k = \min(g, 1/g) = e^{-|\ln g|}\) shows that the real period \(2K(k)\) synchronizes usual boost deceleration and re-acceleration with dual rotation within a single boost branch, passing through the null point \(\cos\theta = 0\) at the turnaround and reversing the sign of the conjugate norm there. Translation by the \(2\)-torsion point \((0,0)\) joins the positive and negative boost branches by \(\alpha \mapsto -\alpha\) and \(\theta \mapsto -\theta\). That translation preserves the sign of the conjugate norm \(\cos\theta\). At the special-relativistic boundary \(g \to 1\) (\(k \to 1\)), the trajectory degenerates into a \(\tanh/\mathrm{sech}\) separatrix isomorphic to the Dzhanibekov separatrix on the dual \(S^3\) log-chart. Promoting the compact dual lattice \(\mathbb{Z}/N\mathbb{Z}\) to a prime finite field \(\mathbb{F}_p\) (\(N = p\)), we show that primes \(p \equiv 3 \pmod 4\) uniquely preserve the geometric distinction between hyperbolas (\(p-1\) points) and circles (\(p+1\) points) because \(\sqrt{-1} \notin \mathbb{F}_p\). Over \(\mathbb{F}_p\), \(E_g(\mathbb{F}_p)\) exhibits full \(2\)-torsion enforcing a multiple-of-\(4\) point-count rule, Hasse-bound spectral fluctuations of order \(\pm 2\sqrt{p}\), and the Weil pairing \(e_m : E[m] \times E[m] \to \mu_m\) generalizing DST's finite Weyl commutation relation, alongside a unified summary ledger of derivations, inputs, and ontological boundaries.
 \end{abstract}
 
 % ============================================================================
@@ -54,7 +54,7 @@ Double Spacetime Theory (DST) rejects an autonomous curved spacetime manifold as
 
 This architecture raises a natural geometric question: \emph{if one bridges a paired hyperbola (or three-dimensional hyperboloid) from the usual sector and a circle (or three-sphere) from the dual sector with a single linear hyperplane, does an elliptic curve emerge?} This paper verifies that intuition rigorously and demonstrates that elliptic curves and doubly periodic trajectories are not merely external overlays, but reside natively inside DST's kinematic effective Lorentz factor \(\gamma_{\mathrm{eff}}(\alpha, \theta)\) and its discrete dual lattice \(\mathbb{Z}/N\mathbb{Z}\).
 
-The paper is organized as follows. Section~\ref{sec:bridge} establishes the algebraic-geometric conditions under which a linear bridge across a hyperbola--circle pair or hyperboloid--sphere pair yields a genus-\(1\) elliptic curve, highlighting the necessity of generic position (symmetry breaking). Section~\ref{sec:gamma} proves that the constant-\(\gamma_{\mathrm{eff}}\) contours of DST are birational to the elliptic curve \(E_g : s^2 = t(t-g)(gt-1)\). Section~\ref{sec:jacobi} solves \(E_g\) explicitly in Jacobi elliptic functions and analyzes the physical roles of the real period, the imaginary half-period, and the \(g \to 1\) separatrix limit. Section~\ref{sec:finite} explores the arithmetic geometry of \(E_g(\mathbb{F}_p)\) on a prime dual lattice \(N = p\), detailing the special role of \(p \equiv 3 \pmod 4\), the multiple-of-\(4\) rule, Hasse spectral fluctuations, the Weil pairing, and unitary information scrambling. Section~\ref{sec:ledger} records the complete summary ledger of derivations, inputs, and framework boundaries.
+The paper is organized as follows. Section~\ref{sec:bridge} establishes the algebraic-geometric conditions under which a linear bridge across a hyperbola--circle pair or hyperboloid--sphere pair yields a genus-\(1\) elliptic curve, highlighting the necessity of generic position (symmetry breaking). Section~\ref{sec:gamma} proves that the constant-\(\gamma_{\mathrm{eff}}\) contours of DST are birational to the elliptic curve \(E_g : s^2 = t(t-g)(gt-1)\). Section~\ref{sec:jacobi} solves \(E_g\) explicitly in Jacobi elliptic functions and analyzes the real period, translation by the \(2\)-torsion point \((0,0)\), and the \(g \to 1\) separatrix limit. Section~\ref{sec:finite} explores the arithmetic geometry of \(E_g(\mathbb{F}_p)\) on a prime dual lattice \(N = p\), detailing the special role of \(p \equiv 3 \pmod 4\), the multiple-of-\(4\) rule, Hasse spectral fluctuations, the Weil pairing, and unitary information scrambling. Section~\ref{sec:ledger} records the complete summary ledger of derivations, inputs, and framework boundaries.
 
 % ============================================================================
 \section{Hyperplane Bridging of Hyperbolic and Circular Pairs}
@@ -88,8 +88,8 @@ The discriminant of the right-hand quartic polynomial in \(t\) is
 \end{equation}
 This immediately yields a sharp geometric classification:
 \begin{itemize}
-    \item \textbf{Generic position (\(k \neq 0, \pm 2\)):} The quartic has four distinct roots, so the projective closure of~\eqref{eq:bridge_quartic} is a \textbf{nonsingular curve of genus \(g_{\mathrm{genus}} = 1\)---a strict elliptic curve} (possessing nonempty real branches whenever \(k > 0,\; k \neq 2\)).
-    \item \textbf{Degenerate alignment (\(k = 0\) or \(k = \pm 2\)):} When the centers coincide (\(k = 0\)) or the slices are tangent (\(k = \pm 2\)), \(\Delta_{\mathrm{bridge}} = 0\) produces repeated roots and the curve \textbf{degenerates into a rational curve of genus \(0\)}.
+    \item \textbf{Generic position (\(k \neq 0, \pm 2\)):} The quartic has four distinct roots. The naive plane projective closure of~\eqref{eq:bridge_quartic} is singular at infinity. The nonsingular complete model of this square-free quartic is a \textbf{curve of genus \(g_{\mathrm{genus}} = 1\)} (with nonempty real branches whenever \(k > 0,\; k \neq 2\)).
+    \item \textbf{Degenerate alignment (\(k = 0\) or \(k = \pm 2\)):} When the centers coincide (\(k = 0\)) or the slices are tangent (\(k = \pm 2\)), \(\Delta_{\mathrm{bridge}} = 0\). Explicitly, \(k = 0\) produces the square factor \((t-1)^2(t+1)^2\), \(k = 2\) produces \((t-1)^2\), and \(k = -2\) produces \((t+1)^2\). The curve \textbf{degenerates into a rational curve of genus \(0\)}.
 \end{itemize}
 
 \subsection{Dimensional Counting for Three-Dimensional Hyperboloids and Spheres}
@@ -191,7 +191,9 @@ which verifies \(t(t-g)(gt-1) = g\,t(t-k)(t-1/k) = gk\,\mathrm{sn}^2 u\,\mathrm{
 \subsection{Real Period \texorpdfstring{\(2K(k)\)}{2K(k)}: Synchronization of Usual Boost and Dual Rotation}
 \label{sec:real-period}
 
-As the real parameter \(u\) runs from \(0\) to the real period \(2K(k)\) (twice the complete elliptic integral of the first kind), the half-period identities \(\mathrm{sn}(u+2K) = -\mathrm{sn}\,u,\; \mathrm{cn}(u+2K) = -\mathrm{cn}\,u,\; \mathrm{dn}(u+2K) = \mathrm{dn}\,u\) return both \(t(u)\) and \(s(u)\) to their starting values. Across one full real period, the trajectory synchronizes the deceleration, turnaround, and re-acceleration of the usual boost \(\alpha(u)\) with the rotation and sign reversal of the dual angle \(\theta(u)\) (and conjugate norm \(\cos\theta\)), dividing qualitatively into time-dilation (\(g > 1\)) and time-contraction (\(0 < g < 1\)) regimes (Table~\ref{tab:real_period}).
+As the real parameter \(u\) runs from \(0\) to the real period \(2K(k)\) (twice the complete elliptic integral of the first kind), the half-period identities \(\mathrm{sn}(u+2K) = -\mathrm{sn}\,u,\; \mathrm{cn}(u+2K) = -\mathrm{cn}\,u,\; \mathrm{dn}(u+2K) = \mathrm{dn}\,u\) return both \(t(u)\) and \(s(u)\) to their starting values. Each row of Table~\ref{tab:real_period} is first a statement about \(\alpha = \ln t\) and \(\theta\) at the corresponding algebraic point \(t\). The limits \(u \to 0^+\) and \(u \to 2K^-\) are \(t \to 0\), the turnaround \(u = K\) is \(t = k\), and, for \(g > 1\), the rows \(u = K/2\) and \(u = 3K/2\) are the point \(t = g - \sqrt{g^2 - 1} = k/(1+k')\). These values of \(t\) are the quarter-periods of the Jacobi parameter \(u\).
+
+On the whole negative-boost branch with \(0 < g < 1\), the numerator \(t^2 - 2gt + 1\) is positive and the denominator \(t^2 - 1\) is negative, so \(\sin\theta < 0\) at every point of that branch. The equation \(\sin\theta = 0\) has no solution on it.
 
 \begin{table}[ht]
 \centering
@@ -217,32 +219,29 @@ Two sharp physical features emerge from Table~\ref{tab:real_period}:
     \item \textbf{Topological separation between \(g > 1\) and \(0 < g < 1\):} For \(g > 1\), the orbit passes cleanly through the unexcited special-relativistic state (\(\theta = 0,\; \cosh\alpha = g\)) at \(u = \frac{3}{2}K\) and its phase-inverted partner (\(\theta = \pi,\; \cos\theta = -1\)) at \(u = \frac{1}{2}K\). Conversely, for \(0 < g < 1\), because \(\cosh\alpha \ge 1\) whenever \(\theta = 0\), the orbit can never touch \(\theta = 0\) or \(\theta = \pi\) (maintaining \(\sin\theta < 0\) throughout) and remains confined to a purely dual-excited regime sustained by destructive boost--rotation interference.
 \end{enumerate}
 
-\subsection{Imaginary Period \texorpdfstring{\(2iK'(k)\)}{2iK'(k)}: Bridging Positive and Negative Boost Branches}
+\subsection{Translation by the \texorpdfstring{\(2\)}{2}-Torsion Point \texorpdfstring{\((0,0)\)}{(0,0)}}
 \label{sec:imag-period}
 
-Shifting the complex uniformizing parameter by the imaginary half-period \(iK'(k)\) associated with the complementary modulus \(k' = \sqrt{1 - k^2}\) invokes the Jacobi transformation \(\mathrm{sn}(u + iK', k) = \frac{1}{k\,\mathrm{sn}(u, k)}\), yielding
+On the curve \(E_g : s^2 = t(t-g)(gt-1)\), the point \((0,0)\) has order \(2\). Translation by this point, under the group law, is
 \begin{equation}
-    t(u + iK') = k \cdot \frac{1}{k^2\,\mathrm{sn}^2(u, k)} = \frac{1}{t(u)}.
+    (t,\, s) \longmapsto \bigl(t^{-1},\; -s/t^{2}\bigr).
+    \label{eq:torsion_translate}
 \end{equation}
-Taking logarithms and substituting into~\eqref{eq:sin_theta_t} and~\eqref{eq:cos_theta_t} gives
-\begin{equation}
-    \alpha(u + iK') = -\alpha(u), \qquad \sin\theta(u + iK') = -\sin\theta(u), \qquad \cos\theta(u + iK') = -\cos\theta(u),
-\end{equation}
-that is, \(\theta(u + iK') = \theta(u) + \pi\).
+Since \(t = e^{\alpha}\), the map sends the rapidity to \(\alpha \mapsto -\alpha\). Substituting into~\eqref{eq:sin_theta_t} and~\eqref{eq:cos_theta_t} gives \(\sin\theta \mapsto -\sin\theta\) and \(\cos\theta \mapsto \cos\theta\), so the dual angle transforms by \(\theta \mapsto -\theta\). The sign of the conjugate norm \(\cos\theta\) is unchanged. Applying the same translation twice returns \((\alpha, \theta)\) to its original value. The negative-boost branch \(0 < t \le k\) and the positive-boost branch \(t \ge 1/k\) are exchanged by this map.
 
-Thus the complex torus \(\mathbb{C}/\Lambda\) spanned by the period lattice \(\Lambda = 2K(k)\mathbb{Z} \oplus 2iK'(k)\mathbb{Z}\) assigns complementary physical roles to its two cycles: the real period \(2K(k)\) traces a complete real trajectory inside a single boost branch, whereas the imaginary half-period \(iK'(k)\) simultaneously reverses the spatial boost direction (\(\alpha \mapsto -\alpha\)) and advances the dual angle by a half-turn (\(\theta \mapsto \theta + \pi\), inverting \(\cos\theta\)), connecting the two disjoint real branches through the complex domain. A full imaginary period \(2iK'(k)\) advances \(\theta\) by \(2\pi\), which reverses the sign of an \(\mathrm{SU}(2)\) dual spinor; full spinor identity is restored at \(4iK'(k)\)~\cite{dst-main, dst-qg}.
+The sign of the conjugate norm reverses at the real turning point \(t = k\), where \(\cos\theta = 0\). The orbit crosses that null point as the boost passes from deceleration to re-acceleration.
 
 \subsection{Limiting Regimes and Resonance with the Dzhanibekov Separatrix}
 \label{sec:limits}
 
 The boundary limits of the modulus \(k = e^{-|\ln g|}\) connect directly to known structures in DST:
 \begin{itemize}
-    \item \textbf{Special-relativistic limit \(g \to 1\) (\(k \to 1\)):} The real period diverges (\(2K(k) \to \infty\)) while the imaginary period converges to \(2iK'(k) \to \pi i\), degenerating the Jacobi elliptic functions into hyperbolic functions:
+    \item \textbf{Special-relativistic limit \(g \to 1\) (\(k \to 1\)):} The real period diverges (\(2K(k) \to \infty\)). For the parameter \(u\),
     \begin{equation}
-        \mathrm{sn}(u, 1) = \tanh u, \qquad \mathrm{cn}(u, 1) = \mathrm{dn}(u, 1) = \mathrm{sech}\,u.
+        t = \tanh^{2} u, \qquad s = \tanh u\,\mathrm{sech}^{2} u
     \end{equation}
-    In Section~10.3 of the foundational DST paper~\cite{dst-main}, rigid-body rotation on the log-chart of the compact dual three-sphere \(S^3\) yields precisely the \(\mathrm{sech}\)/\(\tanh\) \emph{Dzhanibekov separatrix}. Because general torque-free Euler equations are solved by Jacobi elliptic functions \((\mathrm{cn}, \mathrm{sn}, \mathrm{dn})\), the same elliptic-to-separatrix geometry underlies both DST kinematics (\(\gamma_{\mathrm{eff}} = g\)) and dual-\(S^3\) rotational dynamics.
-    \item \textbf{Extreme-interference limit \(g \to \infty\) or \(g \to 0\) (\(k \to 0\)):} The real period shrinks to \(2K(0) = \pi\) with pure trigonometric oscillations (\(\mathrm{sn} \to \sin,\; \mathrm{cn} \to \cos,\; \mathrm{dn} \to 1\)), while the imaginary period \(2iK'(k) \to i\infty\) pushes the positive and negative boost branches infinitely far apart.
+    lies on the singular curve \(s^2 = t(t-1)^2\). The same formulae are the hyperbolic degeneration \(\mathrm{sn}(u, 1) = \tanh u\) and \(\mathrm{cn}(u, 1) = \mathrm{dn}(u, 1) = \mathrm{sech}\,u\). Section~10.3 of the foundational DST paper~\cite{dst-main} derives the \(\mathrm{sech}\)/\(\tanh\) Dzhanibekov separatrix as rigid-body rotation on the log-chart of the compact dual three-sphere \(S^3\). The limit \(g \to 1\) of the contour \(\gamma_{\mathrm{eff}} = g\) is written with those same hyperbolic functions.
+    \item \textbf{Extreme-interference limit \(g \to \infty\) or \(g \to 0\) (\(k \to 0\)):} The real period shrinks to \(2K(0) = \pi\). The same algebraic relation degenerates to \(t = k\sin^{2} u\), with \(\mathrm{sn} \to \sin,\; \mathrm{cn} \to \cos,\; \mathrm{dn} \to 1\).
 \end{itemize}
 
 % ============================================================================
@@ -281,7 +280,7 @@ By Lagrange's theorem, the total point count \(\#E_g(\mathbb{F}_p)\) is \textbf{
     \(p = 7\) & \(8\) & \(6\) & \(8\) (for all \(g\)) \\
     \(p = 11\) & \(12\) & \(10\) & \(8\) or \(16\) \\
     \(p = 19\) & \(20\) & \(18\) & \(16\) or \(24\) \\
-    \(p = 23\) & \(24\) & \(22\) & \(16, 20, 28, 32\) \\
+    \(p = 23\) & \(24\) & \(22\) & \(16, 24, 32\) \\
     \bottomrule
 \end{tabular}
 \end{table}
@@ -290,7 +289,7 @@ Furthermore, whereas the isolated circle (\(p+1\)) and hyperbola (\(p-1\)) have 
 \begin{equation}
     \bigl|\#E_g(\mathbb{F}_p) - (p + 1)\bigr| \le 2\sqrt{p}
 \end{equation}
-by the Frobenius trace \(a_p(g) = p + 1 - \#E_g(\mathbb{F}_p)\). Non-trivial interference between the usual and dual sectors (\(g \neq 0, \pm 1\)) thus induces arithmetic spectral fluctuations of scale \(\pm 2\sqrt{p}\).
+by the Frobenius trace \(a_p(g) = p + 1 - \#E_g(\mathbb{F}_p)\). The Hasse interval for \(p = 23\) also contains \(20\) and \(28\), but the family \(E_g\) with \(g \in \mathbb{F}_{23} \setminus \{0, \pm 1\}\) attains only \(16\), \(24\), and \(32\). Non-trivial interference between the usual and dual sectors (\(g \neq 0, \pm 1\)) induces arithmetic spectral fluctuations of scale \(\pm 2\sqrt{p}\).
 
 \subsection{Finite Weyl Duality, the Weil Pairing, and Information Scrambling}
 \label{sec:weil}
@@ -333,7 +332,7 @@ Table~\ref{tab:ledger} summarizes the algebraic derivations, inputs, and explici
     Genus-\(1\) elliptic curves from generic linear hyperplane bridging (\(k \neq 0, \pm 2\)) of hyperbola--circle pairs and quadric intersections in \(\mathbb{P}^3\);
     birational equivalence of DST contours \(\gamma_{\mathrm{eff}}(\alpha,\theta) = g\) (\(g > 0,\; g \neq 1\)) with \(E_g : s^2 = t(t-g)(gt-1)\);
     exact Jacobi elliptic solution \(t(u) = k\,\mathrm{sn}^2(u, k)\) of modulus \(k = e^{-|\ln g|}\);
-    real period \(2K(k)\) (null crossing \(\cos\theta = 0\) and conjugate-norm sign flip at turnaround \(u = K\); topological split between \(g > 1\) and \(0 < g < 1\)) and imaginary half-period \(iK'(k)\) (\(\alpha \mapsto -\alpha,\; \theta \mapsto \theta + \pi\));
+    real period \(2K(k)\) (null crossing \(\cos\theta = 0\) and conjugate-norm sign flip at the turning point \(t = k\); \(\sin\theta < 0\) throughout the negative branch when \(0 < g < 1\); split between \(g > 1\) and \(0 < g < 1\)) and translation by the \(2\)-torsion point \((0,0)\) (\(\alpha \mapsto -\alpha,\; \theta \mapsto -\theta\), with the sign of \(\cos\theta\) preserved);
     degeneration to a \(\tanh/\mathrm{sech}\) separatrix as \(g \to 1\);
     preservation of the hyperbola--circle split over \(\mathbb{F}_p\) (\(p \equiv 3 \pmod 4\)), full \(2\)-torsion multiple-of-\(4\) rule, Hasse fluctuations \(\pm 2\sqrt{p}\), and Weil-pairing generalization of finite Weyl duality. \\
     \midrule
@@ -354,7 +353,7 @@ Table~\ref{tab:ledger} summarizes the algebraic derivations, inputs, and explici
 
 In Double Spacetime Theory, the pairing of a hyperbolic usual sector and an elliptic dual sector is far more than a juxtaposition of two geometries. Bridging them via a generic linear hyperplane produces a genus-\(1\) elliptic curve, and DST's own kinematic effective Lorentz factor \(\gamma_{\mathrm{eff}}(\alpha, \theta) = g\) defines the exact elliptic curve \(E_g : s^2 = t(t-g)(gt-1)\) for every excited level \(g > 0,\; g \neq 1\).
 
-Solving \(E_g\) in Jacobi elliptic functions exposes a clean doubly periodic architecture: the real period \(2K(k)\) synchronizes usual boost deceleration and re-acceleration with dual rotation and conjugate-norm sign reversal across the null turnaround \(\cos\theta = 0\), while the imaginary half-period \(iK'(k)\) links the positive and negative boost branches via \(\alpha \mapsto -\alpha\) and \(\theta \mapsto \theta + \pi\). At the special-relativistic boundary \(g \to 1\), the orbit connects smoothly to the \(\tanh/\mathrm{sech}\) Dzhanibekov separatrix of the dual \(S^3\) log-chart, whereas over a prime dual lattice \(\mathbb{F}_p\) (\(p \equiv 3 \pmod 4\)) the same curve preserves the hyperbola--circle dichotomy and generalizes finite Weyl duality through the Weil pairing.
+Solving \(E_g\) in Jacobi elliptic functions shows that the real period \(2K(k)\) synchronizes usual boost deceleration and re-acceleration with dual rotation, and that the conjugate norm changes sign at the turning point \(t = k\). Translation by the \(2\)-torsion point \((0,0)\), namely \((t, s) \mapsto (t^{-1}, -s/t^2)\), joins the positive and negative boost branches by \(\alpha \mapsto -\alpha\) and \(\theta \mapsto -\theta\). At \(g \to 1\), the curve degenerates to \(t = \tanh^2 u\) and \(s = \tanh u\,\mathrm{sech}^2 u\) on the singular curve \(s^2 = t(t-1)^2\), written with the same hyperbolic functions as the Dzhanibekov separatrix of the dual \(S^3\) log-chart. Over a prime dual lattice \(\mathbb{F}_p\) with \(p \equiv 3 \pmod 4\), the same curve preserves the hyperbola--circle split and carries the Weil pairing that extends finite Weyl duality.
 
 \clearpage
 \begin{thebibliography}{9}
