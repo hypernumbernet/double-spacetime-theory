@@ -31,7 +31,8 @@ of `papers/atoms/dst-007nitrogen.tex` inside double spacetime theory (DST):
    - Outer-well existence and **uniqueness** for both `D_{5h}` common-sphere orbit classes (`N = 7`)
      and all `Z = 7` sub-polyhedra (`N⁺` octahedron, `N²⁺` TBP, `N³⁺` tetrahedron, `N⁴⁺` triangle,
      `N⁵⁺` diameter).
-   - Exact kinetic-to-groove exclusion ratio `T_groove / |V_groove^(7)| = 2 a₀ / (7 ℓ_E) = 2 / (7 λ)`.
+   - Quadratic asymptotic `ℏ² / (2 m_e ℓ_E²)` gives `2 a₀ / (7 ℓ_E) = 2 / (7 λ)` (`ℓ_E ≫ ℓ_C`).
+     The relativistic groove ratio is `4 / (7 α)` (`GrooveExclusion`).
 4. **N VII (`N⁶⁺`) reduced mass, Clifford–Dirac fine structure, Lyman-α, and `¹⁵N⁶⁺–¹⁴N⁶⁺` shift.**
 5. **Exact eight-body center-of-mass separation and twenty-one-pair mass-polarization operator.**
 6. **Dirac Landé `g`-factors (`g(⁴S°_{3/2}) = 2`, `g(³P₁) = g(³P₂) = 3/2`, `g(²P_{1/2,3/2}) = 2/3, 4/3`)
@@ -358,14 +359,15 @@ theorem nitrogen_classical_ion_equilibria_exist {ℓ : ℝ} (hℓ : 0 < ℓ) :
     intro p hp; simp only [List.mem_singleton] at hp; rw [hp]; exact ⟨by norm_num, by norm_num⟩) hdiam_cfar
   exact ⟨hpbp_ax, hpbp_eq, hoct, htbp_ax, htbp_eq, htet, htri, hdiam⟩
 
-/-- Exact kinetic-to-groove exclusion ratio at `Z = 7`:
-`T_groove / |V_groove^(7)| = (ℏ² / (2 m_e ℓ_E²)) / (7 k e² / (4 ℓ_E)) = 2 a₀ / (7 ℓ_E)`. -/
+/-- Quadratic kinetic ratio at `Z = 7`, the asymptotic `ℓ_E ≫ ℓ_C`:
+`ℏ² / (2 m_e ℓ_E²)` over `7 k e² / (4 ℓ_E)` equals `2 a₀ / (7 ℓ_E)`. -/
 theorem nitrogen_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
     (hme : 0 < me) (hke2 : 0 < ke2) (hlE : 0 < lE) (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :
     (ℏ ^ 2 / (2 * me * lE ^ 2)) / (7 * ke2 / (4 * lE)) = 2 * a0 / (7 * lE) := by
   rw [ha0]; field_simp [hme.ne', hke2.ne', hlE.ne']; ring
 
-/-- Quantitative kinetic-to-groove exclusion brackets at `Z = 7` across `ℓ_C`, `r_cl`, and `ℓ_Q`. -/
+/-- Brackets for the quadratic estimate at `Z = 7` on `ℓ_C`, `r_cl`, and `ℓ_Q`.
+The relativistic groove ratio is not this `1 / ℓ_E` family. -/
 theorem nitrogen_kinetic_exclusion_brackets :
     let ratio_lC : ℝ := 2 / (7 * nAlpha)
     let ratio_rcl : ℝ := 2 / (7 * nAlpha ^ 2)

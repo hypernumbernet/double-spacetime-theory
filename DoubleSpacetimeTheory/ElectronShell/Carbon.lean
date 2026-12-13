@@ -29,7 +29,8 @@ of `papers/atoms/dst-006carbon.tex` inside double spacetime theory (DST):
    - Outer-well existence, **uniqueness**, and restoring radial force for the `C` regular
      octahedron (`N = 6`) and all `Z = 6` sub-polyhedra (`C⁺` TBP, `C²⁺` tetrahedron,
      `C³⁺` triangle, `C⁴⁺` diameter).
-   - Exact kinetic-to-groove exclusion ratio `T_groove / |V_groove^(6)| = a₀ / (3 ℓ_E) = 1 / (3 λ)`.
+   - Quadratic asymptotic `ℏ² / (2 m_e ℓ_E²)` gives `a₀ / (3 ℓ_E) = 1 / (3 λ)` (`ℓ_E ≫ ℓ_C`).
+     The relativistic groove ratio is `2 / (3 α)` (`GrooveExclusion`).
 4. **C VI (`C⁵⁺`) reduced mass, Clifford–Dirac fine structure, Lyman-α, and `¹³C⁵⁺–¹²C⁵⁺` shift.**
 5. **Exact seven-body center-of-mass separation and fifteen-pair mass-polarization operator.**
 6. **Dirac Landé `g`-factors for neutral `C` (`g(³P₁) = g(³P₂) = 3/2`) and `C⁺` (`2/3, 4/3`).**
@@ -306,14 +307,15 @@ theorem carbon_classical_ion_equilibria_exist {ℓ : ℝ} (hℓ : 0 < ℓ) :
     intro p hp; simp only [List.mem_singleton] at hp; rw [hp]; exact ⟨by norm_num, by norm_num⟩) hdiam_cfar
   exact ⟨hoct, htbp_ax, htbp_eq, htet, htri, hdiam⟩
 
-/-- Exact kinetic-to-groove exclusion ratio at `Z = 6`:
-`T_groove / |V_groove^(6)| = (ℏ² / (2 m_e ℓ_E²)) / (6 k e² / (4 ℓ_E)) = a₀ / (3 ℓ_E)`. -/
+/-- Quadratic kinetic ratio at `Z = 6`, the asymptotic `ℓ_E ≫ ℓ_C`:
+`ℏ² / (2 m_e ℓ_E²)` over `6 k e² / (4 ℓ_E)` equals `a₀ / (3 ℓ_E)`. -/
 theorem carbon_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
     (hme : 0 < me) (hke2 : 0 < ke2) (hlE : 0 < lE) (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :
     (ℏ ^ 2 / (2 * me * lE ^ 2)) / (6 * ke2 / (4 * lE)) = a0 / (3 * lE) := by
   rw [ha0]; field_simp [hme.ne', hke2.ne', hlE.ne']; ring
 
-/-- Quantitative kinetic-to-groove exclusion brackets at `Z = 6` across `ℓ_C`, `r_cl`, and `ℓ_Q`. -/
+/-- Brackets for the quadratic estimate at `Z = 6` on `ℓ_C`, `r_cl`, and `ℓ_Q`.
+The relativistic groove ratio is not this `1 / ℓ_E` family. -/
 theorem carbon_kinetic_exclusion_brackets :
     let ratio_lC : ℝ := 1 / (3 * cAlpha)
     let ratio_rcl : ℝ := 1 / (3 * cAlpha ^ 2)

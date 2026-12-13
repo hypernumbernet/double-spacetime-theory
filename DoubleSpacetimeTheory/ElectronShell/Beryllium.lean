@@ -30,7 +30,8 @@ theory (DST):
      tetrahedron (`m₁ = 3`, chord ratio `c₁ = √(8/3) > 1`).
    - Complete outer-well existence, **uniqueness**, and restoring force for `Z > 3 √6 / 8`
      (in particular `Z = 4`), and non-existence for `Z ≤ 3 √6 / 8`.
-   - Exact kinetic-to-groove exclusion ratio `T_groove / |V_groove^(4)| = a₀ / (2 ℓ_E) = 1 / (2 λ)`.
+   - Quadratic asymptotic `ℏ² / (2 m_e ℓ_E²)` gives `a₀ / (2 ℓ_E) = 1 / (2 λ)` (`ℓ_E ≫ ℓ_C`).
+     The relativistic groove ratio is `1 / α` (`GrooveExclusion`).
 4. **Be IV (`Be³⁺`) reduced mass, Clifford–Dirac fine structure, Lyman-α, and `¹⁰Be–⁹Be` shift.**
 5. **Exact five-body center-of-mass separation and six-pair mass-polarization operator.**
 6. **Doubly closed singlet spin algebra of neutral `Be` (`1s² 2s² ¹S₀`) vs. spin-doublet `Be⁺`.**
@@ -266,8 +267,8 @@ theorem beryllium_tetrahedron_outer_well {Z ℓ : ℝ} (hℓ : 0 < ℓ) :
       have hlt := hanti hReq_gt hR_gt hR_gt_eq
       exact mul_neg_of_pos_of_neg (hκ_pos R hR_gt) (by nlinarith)
 
-/-- Exact kinetic-to-groove exclusion ratio at `Z = 4`:
-`T_groove / |V_groove^(4)| = a₀ / (2 ℓ_E)`. -/
+/-- Quadratic kinetic ratio at `Z = 4`, the asymptotic `ℓ_E ≫ ℓ_C`:
+`ℏ² / (2 m_e ℓ_E²)` over `4 k e² / (4 ℓ_E)` equals `a₀ / (2 ℓ_E)`. -/
 theorem beryllium_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
     (hme : 0 < me) (hke : 0 < ke2) (hlE : 0 < lE)
     (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :

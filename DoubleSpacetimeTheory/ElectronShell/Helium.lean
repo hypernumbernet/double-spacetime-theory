@@ -1236,12 +1236,10 @@ theorem helium_ion_first_order_bracket :
 
 /-! ### Foundational revision: kinetic exclusion, screened singlet, and He II bounds -/
 
-/-- Kinetic-to-groove energy ratio for nuclear charge `Z > 0`:
-localizing an electron to scale `ℓ_E` carries kinetic energy `T = ℏ² / (2 m_e ℓ_E²)`,
-whereas the signed single-pair groove depth is `|V_groove^(Z)| = Z k e² / (4 ℓ_E)`.
-With `a₀ = ℏ² / (m_e k e²)`, the exact ratio is `2 a₀ / (Z ℓ_E)`, which at `Z = 2`
-simplifies to `a₀ / ℓ_E`. For every `0 < ℓ_E < a₀`, the kinetic cost strictly exceeds
-the groove depth, excluding the classical point-charge diameter as a quantum bound state. -/
+/-- Quadratic kinetic estimate `ℏ² / (2 m_e ℓ_E²)` over the groove depth `Z k e² / (4 ℓ_E)`.
+With `a₀ = ℏ² / (m_e k e²)` the ratio is exactly `2 a₀ / (Z ℓ_E)`, and at `Z = 2` this is
+`a₀ / ℓ_E`. This is the opposite asymptotic `ℓ_E ≫ ℓ_C`. The relativistic groove ratio,
+used for `ℓ_E ≪ ℓ_C`, is `relativistic_groove_ratio`. -/
 theorem helium_kinetic_to_groove_ratio {ℏ me ke2 lE a0 Z : ℝ}
     (hme : 0 < me) (hke : 0 < ke2) (hlE : 0 < lE) (hZ : 0 < Z)
     (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :

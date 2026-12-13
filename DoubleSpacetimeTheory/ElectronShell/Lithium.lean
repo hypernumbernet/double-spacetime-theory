@@ -32,7 +32,8 @@ foundational theorems of `papers/atoms/dst-lithium.tex` inside double spacetime 
    - Strict monotonicity of the general chord-to-radius modulation ratio `κ(β(c R)) / κ(β(R))`
      for every `c > 1`, yielding complete outer-well existence, **uniqueness**, and restoring
      force for `Z > 1 / √3` (in particular `Z = 3`), and non-existence for `Z ≤ 1 / √3`.
-   - Exact kinetic-to-groove exclusion ratio `T_groove / |V_groove^(3)| = 2 a₀ / (3 ℓ_E) = 2 / (3 λ)`.
+   - Quadratic asymptotic `ℏ² / (2 m_e ℓ_E²)` gives `2 a₀ / (3 ℓ_E) = 2 / (3 λ)` (`ℓ_E ≫ ℓ_C`).
+     The relativistic groove ratio is `4 / (3 α)` (`GrooveExclusion`).
 4. **Li III (`Li²⁺`) reduced mass, Clifford–Dirac fine structure, Lyman-α, and isotope shift.**
 5. **Exact four-body center-of-mass separation and three-pair mass-polarization operator.**
 6. **Dual-spinor shell closure (`⋀³ ℂ² = {0}`) and core–valence doublet spin algebra.**
@@ -421,8 +422,8 @@ theorem lithium_triangle_outer_well {Z ℓ : ℝ} (hℓ : 0 < ℓ) :
       have hlt := hanti hReq_gt hR_gt hR_gt_eq
       exact mul_neg_of_pos_of_neg (hκ_pos R hR_gt) (by nlinarith)
 
-/-- Exact kinetic-to-groove exclusion ratio at `Z = 3`:
-`T_groove / |V_groove^(3)| = 2 a₀ / (3 ℓ_E)`. -/
+/-- Quadratic kinetic ratio at `Z = 3`, the asymptotic `ℓ_E ≫ ℓ_C`:
+`ℏ² / (2 m_e ℓ_E²)` over `3 k e² / (4 ℓ_E)` equals `2 a₀ / (3 ℓ_E)`. -/
 theorem lithium_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
     (hme : 0 < me) (hke : 0 < ke2) (hlE : 0 < lE)
     (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :

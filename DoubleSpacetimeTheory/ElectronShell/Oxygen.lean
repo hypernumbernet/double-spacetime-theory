@@ -21,7 +21,8 @@ of `papers/atoms/dst-008oxygen.tex` inside double spacetime theory (DST):
    At `cos θ = 14011/25000`, `C_far^sap ∈ (2.4593, 2.4595) < C_far^cube < 8`,
    so both figures have a unique outer-well equilibrium, and the far-field Thomson order
    places the square antiprism strictly below the cube.
-4. **Kinetic-to-groove exclusion** `T_groove / |V_groove^(8)| = a₀ / (4 ℓ_E)`.
+4. **Quadratic kinetic asymptotic** `ℏ² / (2 m_e ℓ_E²)` gives `a₀ / (4 ℓ_E)` (`ℓ_E ≫ ℓ_C`).
+   The relativistic groove ratio is `1 / (2 α)` (`GrooveExclusion`).
 5. **O VIII reduced mass, Clifford–Dirac fine structure, Lyman-α, and isotope shifts.**
 6. **Exact nine-body center-of-mass separation and twenty-eight-pair mass polarization.**
 7. **Dirac Landé `g`-factors** across oxygen's open-`2p` charge states, including
@@ -460,14 +461,15 @@ theorem oxygen_classical_ion_equilibria_exist {ℓ : ℝ} (hℓ : 0 < ℓ) :
   exact ⟨hcube, hsap, hpbp_ax, hpbp_eq, hoct, htbp_all.1 hax_lt, htbp_all.2.1 heq_lt, htet,
     htri, hdiam⟩
 
-/-- Exact kinetic-to-groove exclusion ratio at `Z = 8`:
-`T_groove / |V_groove^(8)| = (ℏ² / (2 m_e ℓ_E²)) / (8 k e² / (4 ℓ_E)) = a₀ / (4 ℓ_E)`. -/
+/-- Quadratic kinetic ratio at `Z = 8`, the asymptotic `ℓ_E ≫ ℓ_C`:
+`ℏ² / (2 m_e ℓ_E²)` over `8 k e² / (4 ℓ_E)` equals `a₀ / (4 ℓ_E)`. -/
 theorem oxygen_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
     (hme : 0 < me) (hke2 : 0 < ke2) (hlE : 0 < lE) (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :
     (ℏ ^ 2 / (2 * me * lE ^ 2)) / (8 * ke2 / (4 * lE)) = a0 / (4 * lE) := by
   rw [ha0]; field_simp [hme.ne', hke2.ne', hlE.ne']; ring
 
-/-- Quantitative kinetic-to-groove exclusion brackets at `Z = 8` across `ℓ_C`, `r_cl`, and `ℓ_Q`. -/
+/-- Brackets for the quadratic estimate at `Z = 8` on `ℓ_C`, `r_cl`, and `ℓ_Q`.
+The relativistic groove ratio is not this `1 / ℓ_E` family. -/
 theorem oxygen_kinetic_exclusion_brackets :
     let ratio_lC : ℝ := 1 / (4 * oAlpha)
     let ratio_rcl : ℝ := 1 / (4 * oAlpha ^ 2)

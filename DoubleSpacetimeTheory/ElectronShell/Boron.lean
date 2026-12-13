@@ -31,7 +31,8 @@ of `papers/atoms/dst-005boron.tex` inside double spacetime theory (DST):
      (`Z > C_far^ax` and `Z > C_far^eq`) and for the `B⁺` tetrahedron, `B²⁺` triangle, and
      `B³⁺` diameter at `Z = 5`, together with the exact orbit-force difference identity showing
      why near-field `κ` suppression drives oblate relaxation (`R_a < R_e`).
-   - Exact kinetic-to-groove exclusion ratio `T_groove / |V_groove^(5)| = 2 a₀ / (5 ℓ_E) = 2 / (5 λ)`.
+   - Quadratic asymptotic `ℏ² / (2 m_e ℓ_E²)` gives `2 a₀ / (5 ℓ_E) = 2 / (5 λ)` (`ℓ_E ≫ ℓ_C`).
+     The relativistic groove ratio is `4 / (5 α)` (`GrooveExclusion`).
 4. **B V (`B⁴⁺`) reduced mass, Clifford–Dirac fine structure, Lyman-α, and `¹¹B⁴⁺–¹⁰B⁴⁺` shift.**
 5. **Exact six-body center-of-mass separation and ten-pair mass-polarization operator.**
 6. **Dirac Landé `g`-factors (`g(²P_{1/2}) = 2/3`, `g(²P_{3/2}) = 4/3`) and closed `1s² 2s²`
@@ -379,8 +380,8 @@ theorem boron_classical_ion_equilibria_exist {ℓ : ℝ} (hℓ : 0 < ℓ) :
     intro p hp; simp only [List.mem_singleton] at hp; rw [hp]; exact ⟨by norm_num, by norm_num⟩)).1 hdiam_cfar
   exact ⟨htet, htri, hdiam⟩
 
-/-- Exact kinetic-to-groove exclusion ratio at `Z = 5`:
-`T_groove / |V_groove^(5)| = 2 a₀ / (5 ℓ_E)`. -/
+/-- Quadratic kinetic ratio at `Z = 5`, the asymptotic `ℓ_E ≫ ℓ_C`:
+`ℏ² / (2 m_e ℓ_E²)` over `5 k e² / (4 ℓ_E)` equals `2 a₀ / (5 ℓ_E)`. -/
 theorem boron_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
     (hme : 0 < me) (hke : 0 < ke2) (hlE : 0 < lE)
     (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :

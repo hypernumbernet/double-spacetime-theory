@@ -369,12 +369,10 @@ theorem hydrogen_bond_ratio_in_window {lE a r : ℝ}
 
 /-! ### Foundational revision: kinetic exclusion, spectroscopic scale bounds, and H₂ singlet bond -/
 
-/-- Kinetic-to-groove energy ratio at the electromagnetic characteristic length `ℓ_E`:
-localizing an electron to scale `ℓ_E` carries kinetic energy `T = ℏ² / (2 m_e ℓ_E²)`,
-whereas the signed electrostatic groove depth is `|V_groove| = k e² / (4 ℓ_E)`.
-With the Bohr radius `a₀ = ℏ² / (m_e k e²)`, their exact ratio is `2 a₀ / ℓ_E`.
-Whenever `0 < ℓ_E < a₀`, the kinetic cost strictly exceeds twice the groove depth,
-so a quantum electron cannot localize in the classical point-lump groove or square. -/
+/-- Quadratic kinetic estimate `ℏ² / (2 m_e ℓ_E²)` over the groove depth `k e² / (4 ℓ_E)`.
+With `a₀ = ℏ² / (m_e k e²)` the ratio is exactly `2 a₀ / ℓ_E`. This is the opposite
+asymptotic `ℓ_E ≫ ℓ_C`. On the groove, `ℓ_E ≪ ℓ_C`, the ratio is
+`relativistic_groove_ratio`. -/
 theorem hydrogen_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
     (hℏ : 0 < ℏ) (hme : 0 < me) (hke : 0 < ke2) (hlE : 0 < lE)
     (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :
@@ -383,7 +381,8 @@ theorem hydrogen_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
   field_simp [hme.ne', hke.ne', hlE.ne']
   ring
 
-/-- Whenever `0 < ℓ_E < a₀`, the groove kinetic-to-potential ratio `2 a₀ / ℓ_E` exceeds `2`. -/
+/-- Whenever `0 < ℓ_E < a₀`, the quadratic ratio `2 a₀ / ℓ_E` exceeds `2`.
+The relativistic groove ratio is bounded above by `4 / α` instead. -/
 theorem hydrogen_kinetic_exceeds_groove {lE a0 : ℝ} (hlE : 0 < lE) (hlt : lE < a0) :
     2 < 2 * a0 / lE := by
   rw [lt_div_iff₀ hlE]

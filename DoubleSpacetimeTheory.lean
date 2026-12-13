@@ -38,6 +38,7 @@ import DoubleSpacetimeTheory.Quantum.CollapseGravity
 import DoubleSpacetimeTheory.Quantum.QuantumGravity
 import DoubleSpacetimeTheory.Quantum.PaperVerification
 import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
+import DoubleSpacetimeTheory.ElectronShell.GrooveExclusion
 import DoubleSpacetimeTheory.ElectronShell.Hydrogen
 import DoubleSpacetimeTheory.ElectronShell.HydrogenDipole
 import DoubleSpacetimeTheory.ElectronShell.Helium

@@ -24,7 +24,8 @@ of `papers/atoms/dst-009fluorine.tex` inside double spacetime theory (DST):
    heptagonal bipyramid) and `Z = 9` kinetic exclusion.**
    Both configurations have `C(9, 2) = 36` electron–electron pairs, with far-field coefficients
    `C_far(D_{3h}) ∈ (2.8622, 2.8623) < C_far(D_{7h}) ∈ (2.9480, 2.9482) < 9`.
-   The kinetic-to-groove ratio is `2 a₀ / (9 ℓ_E)`.
+   The quadratic asymptotic `ℓ_E ≫ ℓ_C` gives `2 a₀ / (9 ℓ_E)`. The relativistic
+   groove ratio is `4 / (9 α)` (`GrooveExclusion`).
 4. **F IX reduced mass, exact point-Coulomb Dirac bindings, and Lyman doublet.**
 5. **Exact ten-body (`F`, 36 pairs) and eleven-body (`F⁻`, 45 pairs) center-of-mass separation.**
 6. **Ten-stage Dirac Landé `g`-factors and electronic Curie moment sequence**
@@ -485,15 +486,15 @@ theorem fluorine_nine_charge_far_coefficients :
   refine ⟨by norm_num, by norm_num, by decide, hc3h_lo, hc3h_hi, hc7h_lo, hc7h_hi,
     by linarith only [hc3h_hi, hc7h_lo], by linarith only [hc7h_hi]⟩
 
-/-- Exact kinetic-to-groove exclusion ratio at `Z = 9`:
-`T_groove / |V_groove^(9)| = (ℏ² / (2 m_e ℓ_E²)) / (9 k e² / (4 ℓ_E)) = 2 a₀ / (9 ℓ_E)`. -/
+/-- Quadratic kinetic ratio at `Z = 9`, the asymptotic `ℓ_E ≫ ℓ_C`:
+`ℏ² / (2 m_e ℓ_E²)` over `9 k e² / (4 ℓ_E)` equals `2 a₀ / (9 ℓ_E)`. -/
 theorem fluorine_kinetic_to_groove_ratio {ℏ me ke2 lE a0 : ℝ}
     (hme : 0 < me) (hke2 : 0 < ke2) (hlE : 0 < lE) (ha0 : a0 = ℏ ^ 2 / (me * ke2)) :
     (ℏ ^ 2 / (2 * me * lE ^ 2)) / (9 * ke2 / (4 * lE)) = 2 * a0 / (9 * lE) := by
   rw [ha0]; field_simp [hme.ne', hke2.ne', hlE.ne']; ring
 
-/-- Quantitative kinetic-to-groove exclusion brackets at `Z = 9` across `ℓ_C`, `r_cl`, and `ℓ_Q`,
-plus the ultrarelativistic ratio `4 / (9 α) ≈ 60.9`. -/
+/-- Brackets for the quadratic estimate at `Z = 9` on `ℓ_C`, `r_cl`, and `ℓ_Q`,
+together with the relativistic ceiling `4 / (9 α) ≈ 60.9`. -/
 theorem fluorine_kinetic_exclusion_brackets :
     let ratio_lC : ℝ := 2 / (9 * fAlpha)
     let ratio_rcl : ℝ := 2 / (9 * fAlpha ^ 2)
