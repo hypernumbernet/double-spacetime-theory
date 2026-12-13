@@ -830,4 +830,705 @@ theorem fluorine_ten_stage_lande_and_curie :
     Real.lt_sqrt_of_sq_lt (by norm_num),
     sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)⟩
 
+/-! ### 6. Outermost time zero, exact step-potential domination, signed-kernel geometry reversal,
+and relativistic Herbst–Salpeter / groove-depth scales at `Z = 9` -/
+
+/-- Exact signed unit potential in dimensionless radius `u = r / ℓ_E > 0`:
+`v(u) = (1 - cos⁴(√2 arsinh(1 / √u))) / 4`. -/
+noncomputable def fSignedV (u : ℝ) : ℝ :=
+  (1 - Real.cos (Real.sqrt 2 * Real.arsinh (1 / Real.sqrt u)) ^ 4) / 4
+
+/-- Elementary `cos` Taylor bounds of degree 8 on `t ≥ 0`. -/
+private lemma cos_taylor_deg8_bounds {t : ℝ} (ht : 0 ≤ t) :
+    1 - t ^ 2 / 2 + t ^ 4 / 24 - t ^ 6 / 720 ≤ Real.cos t ∧
+    Real.cos t ≤ 1 - t ^ 2 / 2 + t ^ 4 / 24 - t ^ 6 / 720 + t ^ 8 / 40320 := by
+  have step : ∀ (f f' : ℝ → ℝ), (∀ x, HasDerivAt f (f' x) x) → f 0 = 0 →
+      (∀ x ≥ 0, 0 ≤ f' x) → ∀ x ≥ 0, 0 ≤ f x := by
+    intro f f' hderiv hf0 hnonneg x hx
+    have hcont : ContinuousOn f (Set.Icc 0 x) :=
+      (continuous_iff_continuousAt.mpr fun u => (hderiv u).continuousAt).continuousOn
+    have hdiff : DifferentiableOn ℝ f (interior (Set.Icc 0 x)) :=
+      fun u _ => (hderiv u).differentiableAt.differentiableWithinAt
+    have hmono := monotoneOn_of_deriv_nonneg (convex_Icc 0 x) hcont hdiff (fun u hu => by
+      rw [(hderiv u).deriv]
+      rw [interior_Icc] at hu
+      exact hnonneg u hu.1.le)
+    have := hmono (Set.left_mem_Icc.mpr hx) (Set.right_mem_Icc.mpr hx) hx
+    linarith
+  have h1 : ∀ x ≥ (0 : ℝ), 0 ≤ x - Real.sin x := fun x hx => by linarith [Real.sin_le hx]
+  have h2 : ∀ x ≥ (0 : ℝ), 0 ≤ Real.cos x - (1 - x ^ 2 / 2) :=
+    step _ (fun u => u - Real.sin u) (fun u => by
+      have := (Real.hasDerivAt_cos u).sub
+        ((hasDerivAt_const u (1 : ℝ)).sub ((hasDerivAt_pow 2 u).div_const 2))
+      convert this using 1; ring) (by simp) h1
+  have h3 : ∀ x ≥ (0 : ℝ), 0 ≤ Real.sin x - (x - x ^ 3 / 6) :=
+    step _ (fun u => Real.cos u - (1 - u ^ 2 / 2)) (fun u => by
+      have := (Real.hasDerivAt_sin u).sub
+        ((hasDerivAt_id' u).sub ((hasDerivAt_pow 3 u).div_const 6))
+      convert this using 1; ring) (by simp) h2
+  have h4 : ∀ x ≥ (0 : ℝ), 0 ≤ (1 - x ^ 2 / 2 + x ^ 4 / 24) - Real.cos x :=
+    step _ (fun u => Real.sin u - (u - u ^ 3 / 6)) (fun u => by
+      have := (((hasDerivAt_const u (1 : ℝ)).sub ((hasDerivAt_pow 2 u).div_const 2)).add
+        ((hasDerivAt_pow 4 u).div_const 24)).sub (Real.hasDerivAt_cos u)
+      convert this using 1; ring) (by simp) h3
+  have h5 : ∀ x ≥ (0 : ℝ), 0 ≤ (x - x ^ 3 / 6 + x ^ 5 / 120) - Real.sin x :=
+    step _ (fun u => (1 - u ^ 2 / 2 + u ^ 4 / 24) - Real.cos u) (fun u => by
+      have := (((hasDerivAt_id' u).sub ((hasDerivAt_pow 3 u).div_const 6)).add
+        ((hasDerivAt_pow 5 u).div_const 120)).sub (Real.hasDerivAt_sin u)
+      convert this using 1; ring) (by simp) h4
+  have h6 : ∀ x ≥ (0 : ℝ), 0 ≤ Real.cos x - (1 - x ^ 2 / 2 + x ^ 4 / 24 - x ^ 6 / 720) :=
+    step _ (fun u => (u - u ^ 3 / 6 + u ^ 5 / 120) - Real.sin u) (fun u => by
+      have := (Real.hasDerivAt_cos u).sub
+        ((((hasDerivAt_const u (1 : ℝ)).sub ((hasDerivAt_pow 2 u).div_const 2)).add
+          ((hasDerivAt_pow 4 u).div_const 24)).sub ((hasDerivAt_pow 6 u).div_const 720))
+      convert this using 1; ring) (by simp) h5
+  have h7 : ∀ x ≥ (0 : ℝ), 0 ≤ Real.sin x - (x - x ^ 3 / 6 + x ^ 5 / 120 - x ^ 7 / 5040) :=
+    step _ (fun u => Real.cos u - (1 - u ^ 2 / 2 + u ^ 4 / 24 - u ^ 6 / 720)) (fun u => by
+      have := (Real.hasDerivAt_sin u).sub
+        ((((hasDerivAt_id' u).sub ((hasDerivAt_pow 3 u).div_const 6)).add
+          ((hasDerivAt_pow 5 u).div_const 120)).sub ((hasDerivAt_pow 7 u).div_const 5040))
+      convert this using 1; ring) (by simp) h6
+  have h8 : ∀ x ≥ (0 : ℝ),
+      0 ≤ (1 - x ^ 2 / 2 + x ^ 4 / 24 - x ^ 6 / 720 + x ^ 8 / 40320) - Real.cos x :=
+    step _ (fun u => Real.sin u - (u - u ^ 3 / 6 + u ^ 5 / 120 - u ^ 7 / 5040)) (fun u => by
+      have := (((((hasDerivAt_const u (1 : ℝ)).sub ((hasDerivAt_pow 2 u).div_const 2)).add
+        ((hasDerivAt_pow 4 u).div_const 24)).sub ((hasDerivAt_pow 6 u).div_const 720)).add
+        ((hasDerivAt_pow 8 u).div_const 40320)).sub (Real.hasDerivAt_cos u)
+      convert this using 1; ring) (by simp) h7
+  exact ⟨by linarith [h6 t ht], by linarith [h8 t ht]⟩
+
+/-- Elementary `sinh` Taylor bounds on `0 ≤ t ≤ 1.3`:
+`t + t³/6 + t⁵/120 + t⁷/5040 ≤ sinh t ≤ t + t³/6 + t⁵/120 + t⁷/5040 + (5/2) t⁹/362880`. -/
+private lemma sinh_taylor_deg7_bounds {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1.3) :
+    t + t ^ 3 / 6 + t ^ 5 / 120 + t ^ 7 / 5040 ≤ Real.sinh t ∧
+    Real.sinh t ≤ t + t ^ 3 / 6 + t ^ 5 / 120 + t ^ 7 / 5040 + (5 / 2 : ℝ) * t ^ 9 / 362880 := by
+  have step : ∀ (f f' : ℝ → ℝ) (B : ℝ), (∀ x, HasDerivAt f (f' x) x) → f 0 = 0 →
+      (∀ x, 0 ≤ x → x ≤ B → 0 ≤ f' x) → ∀ x, 0 ≤ x → x ≤ B → 0 ≤ f x := by
+    intro f f' B hderiv hf0 hnonneg x hx0 hxB
+    have hcont : ContinuousOn f (Set.Icc 0 x) :=
+      (continuous_iff_continuousAt.mpr fun u => (hderiv u).continuousAt).continuousOn
+    have hdiff : DifferentiableOn ℝ f (interior (Set.Icc 0 x)) :=
+      fun u _ => (hderiv u).differentiableAt.differentiableWithinAt
+    have hmono := monotoneOn_of_deriv_nonneg (convex_Icc 0 x) hcont hdiff (fun u hu => by
+      rw [(hderiv u).deriv]
+      rw [interior_Icc] at hu
+      exact hnonneg u hu.1.le (le_trans hu.2.le hxB))
+    have := hmono (Set.left_mem_Icc.mpr hx0) (Set.right_mem_Icc.mpr hx0) hx0
+    linarith
+  -- Lower bound chain (valid on [0, 1.3])
+  have l0 : ∀ x, 0 ≤ x → x ≤ 1.3 → 0 ≤ Real.cosh x - 1 := fun x _ _ => by
+    linarith [Real.one_le_cosh x]
+  have l1 := step _ (fun u => Real.cosh u - 1) 1.3 (fun u => by
+    have := (Real.hasDerivAt_sinh u).sub (hasDerivAt_id' u); convert this using 1) (by simp) l0
+  have l2 := step _ (fun u => Real.sinh u - u) 1.3 (fun u => by
+    have := (Real.hasDerivAt_cosh u).sub ((hasDerivAt_const u (1 : ℝ)).add ((hasDerivAt_pow 2 u).div_const 2))
+    convert this using 1; ring) (by simp) l1
+  have l3 := step _ (fun u => Real.cosh u - (1 + u ^ 2 / 2)) 1.3 (fun u => by
+    have := (Real.hasDerivAt_sinh u).sub ((hasDerivAt_id' u).add ((hasDerivAt_pow 3 u).div_const 6))
+    convert this using 1; ring) (by simp) l2
+  have l4 := step _ (fun u => Real.sinh u - (u + u ^ 3 / 6)) 1.3 (fun u => by
+    have := (Real.hasDerivAt_cosh u).sub
+      (((hasDerivAt_const u (1 : ℝ)).add ((hasDerivAt_pow 2 u).div_const 2)).add ((hasDerivAt_pow 4 u).div_const 24))
+    convert this using 1; ring) (by simp) l3
+  have l5 := step _ (fun u => Real.cosh u - (1 + u ^ 2 / 2 + u ^ 4 / 24)) 1.3 (fun u => by
+    have := (Real.hasDerivAt_sinh u).sub
+      (((hasDerivAt_id' u).add ((hasDerivAt_pow 3 u).div_const 6)).add ((hasDerivAt_pow 5 u).div_const 120))
+    convert this using 1; ring) (by simp) l4
+  have l6 := step _ (fun u => Real.sinh u - (u + u ^ 3 / 6 + u ^ 5 / 120)) 1.3 (fun u => by
+    have := (Real.hasDerivAt_cosh u).sub
+      ((((hasDerivAt_const u (1 : ℝ)).add ((hasDerivAt_pow 2 u).div_const 2)).add
+        ((hasDerivAt_pow 4 u).div_const 24)).add ((hasDerivAt_pow 6 u).div_const 720))
+    convert this using 1; ring) (by simp) l5
+  have l7 := step _ (fun u => Real.cosh u - (1 + u ^ 2 / 2 + u ^ 4 / 24 + u ^ 6 / 720)) 1.3 (fun u => by
+    have := (Real.hasDerivAt_sinh u).sub
+      ((((hasDerivAt_id' u).add ((hasDerivAt_pow 3 u).div_const 6)).add
+        ((hasDerivAt_pow 5 u).div_const 120)).add ((hasDerivAt_pow 7 u).div_const 5040))
+    convert this using 1; ring) (by simp) l6
+  -- Upper bound chain: cosh x ≤ 5/2 on [0, 1.3] since exp(1.3) = exp(1)*exp(0.3) < 2.72*1.4 < 4
+  have hexp13 : Real.exp (1.3 : ℝ) < 4 := by
+    have h1 : Real.exp (1 : ℝ) < 2.72 := by
+      have hb := Real.exp_bound (x := (1 : ℝ)) (n := 8) (by norm_num) (by norm_num)
+      simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at hb
+      have h := (abs_le.mp hb).2; norm_num at h; linarith
+    have h2 : Real.exp (0.3 : ℝ) < 1.4 := by
+      have hb := Real.exp_bound (x := (0.3 : ℝ)) (n := 6) (by norm_num) (by norm_num)
+      simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.factorial] at hb
+      have h := (abs_le.mp hb).2; norm_num at h; linarith
+    have hmul : Real.exp (1.3 : ℝ) = Real.exp 1 * Real.exp 0.3 := by rw [← Real.exp_add]; norm_num
+    rw [hmul]; nlinarith [Real.exp_pos (1 : ℝ), Real.exp_pos (0.3 : ℝ)]
+  have u0 : ∀ x, 0 ≤ x → x ≤ 1.3 → 0 ≤ (5 / 2 : ℝ) - Real.cosh x := fun x hx0 hx1 => by
+    rw [Real.cosh_eq]
+    have he1 : Real.exp x ≤ Real.exp 1.3 := Real.exp_le_exp.mpr hx1
+    have he2 : Real.exp (-x) ≤ 1 := by rw [Real.exp_le_one_iff]; linarith
+    linarith
+  have u1 := step _ (fun u => (5 / 2 : ℝ) - Real.cosh u) 1.3 (fun u => by
+    have := ((hasDerivAt_id' u).const_mul (5 / 2 : ℝ)).sub (Real.hasDerivAt_sinh u)
+    convert this using 1; ring) (by simp) u0
+  have u2 := step _ (fun u => (5 / 2 : ℝ) * u - Real.sinh u) 1.3 (fun u => by
+    have := ((hasDerivAt_const u (1 : ℝ)).add (((hasDerivAt_pow 2 u).const_mul (5 / 2 : ℝ)).div_const 2)).sub
+      (Real.hasDerivAt_cosh u)
+    convert this using 1; ring) (by simp) u1
+  have u3 := step _ (fun u => 1 + (5 / 2 : ℝ) * u ^ 2 / 2 - Real.cosh u) 1.3 (fun u => by
+    have := ((hasDerivAt_id' u).add (((hasDerivAt_pow 3 u).const_mul (5 / 2 : ℝ)).div_const 6)).sub
+      (Real.hasDerivAt_sinh u)
+    convert this using 1; ring) (by simp) u2
+  have u4 := step _ (fun u => u + (5 / 2 : ℝ) * u ^ 3 / 6 - Real.sinh u) 1.3 (fun u => by
+    have := (((hasDerivAt_const u (1 : ℝ)).add ((hasDerivAt_pow 2 u).div_const 2)).add
+      (((hasDerivAt_pow 4 u).const_mul (5 / 2 : ℝ)).div_const 24)).sub (Real.hasDerivAt_cosh u)
+    convert this using 1; ring) (by simp) u3
+  have u5 := step _ (fun u => 1 + u ^ 2 / 2 + (5 / 2 : ℝ) * u ^ 4 / 24 - Real.cosh u) 1.3 (fun u => by
+    have := (((hasDerivAt_id' u).add ((hasDerivAt_pow 3 u).div_const 6)).add
+      (((hasDerivAt_pow 5 u).const_mul (5 / 2 : ℝ)).div_const 120)).sub (Real.hasDerivAt_sinh u)
+    convert this using 1; ring) (by simp) u4
+  have u6 := step _ (fun u => u + u ^ 3 / 6 + (5 / 2 : ℝ) * u ^ 5 / 120 - Real.sinh u) 1.3 (fun u => by
+    have := ((((hasDerivAt_const u (1 : ℝ)).add ((hasDerivAt_pow 2 u).div_const 2)).add
+      ((hasDerivAt_pow 4 u).div_const 24)).add
+      (((hasDerivAt_pow 6 u).const_mul (5 / 2 : ℝ)).div_const 720)).sub (Real.hasDerivAt_cosh u)
+    convert this using 1; ring) (by simp) u5
+  have u7 := step _ (fun u => 1 + u ^ 2 / 2 + u ^ 4 / 24 + (5 / 2 : ℝ) * u ^ 6 / 720 - Real.cosh u) 1.3
+    (fun u => by
+      have := ((((hasDerivAt_id' u).add ((hasDerivAt_pow 3 u).div_const 6)).add
+        ((hasDerivAt_pow 5 u).div_const 120)).add
+        (((hasDerivAt_pow 7 u).const_mul (5 / 2 : ℝ)).div_const 5040)).sub (Real.hasDerivAt_sinh u)
+      convert this using 1; ring) (by simp) u6
+  have u8 := step _ (fun u => u + u ^ 3 / 6 + u ^ 5 / 120 + (5 / 2 : ℝ) * u ^ 7 / 5040 - Real.sinh u) 1.3
+    (fun u => by
+      have := (((((hasDerivAt_const u (1 : ℝ)).add ((hasDerivAt_pow 2 u).div_const 2)).add
+        ((hasDerivAt_pow 4 u).div_const 24)).add ((hasDerivAt_pow 6 u).div_const 720)).add
+        (((hasDerivAt_pow 8 u).const_mul (5 / 2 : ℝ)).div_const 40320)).sub (Real.hasDerivAt_cosh u)
+      convert this using 1; ring) (by simp) u7
+  have u9 := step _ (fun u => 1 + u ^ 2 / 2 + u ^ 4 / 24 + u ^ 6 / 720 +
+      (5 / 2 : ℝ) * u ^ 8 / 40320 - Real.cosh u) 1.3
+    (fun u => by
+      have := (((((hasDerivAt_id' u).add ((hasDerivAt_pow 3 u).div_const 6)).add
+        ((hasDerivAt_pow 5 u).div_const 120)).add ((hasDerivAt_pow 7 u).div_const 5040)).add
+        (((hasDerivAt_pow 9 u).const_mul (5 / 2 : ℝ)).div_const 362880)).sub (Real.hasDerivAt_sinh u)
+      convert this using 1; ring) (by simp) u8
+  have hl := l7 t ht0 ht1
+  have hu := u9 t ht0 ht1
+  simp only [Pi.sub_apply, Pi.add_apply] at hl hu
+  exact ⟨by linarith, by linarith⟩
+
+/-- Outermost time zero `r_{E,0}^{null} / ℓ_E = 1 / sinh²(π / (2√2)) ∈ (0.54575, 0.54579)`,
+DST charge length `ℓ_Q = √(α ℏ G / c³) ∈ (1.3806e-36, 1.3808e-36) m`, ratio
+`ℓ_Q / a₀ ∈ (2.608e-26, 2.610e-26)`, and `r_{E,0}^{null}(ℓ_Q) ∈ (7.53e-37, 7.54e-37) m`. -/
+theorem fluorine_null_surface_and_lQ_brackets :
+    let rNullRatio : ℝ := 1 / Real.sinh (π / (2 * Real.sqrt 2)) ^ 2
+    let lQ : ℝ := Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3)
+    0.54574 < rNullRatio ∧ rNullRatio < 0.54579 ∧
+      1.3806e-36 < lQ ∧ lQ < 1.3808e-36 ∧
+      2.608e-26 < lQ / fA0 ∧ lQ / fA0 < 2.610e-26 ∧
+      7.53e-37 < rNullRatio * lQ ∧ rNullRatio * lQ < 7.54e-37 := by
+  dsimp only
+  have hpi_lo : (3.141592 : ℝ) < π := pi_gt_d6
+  have hpi_hi : π < (3.141593 : ℝ) := pi_lt_d6
+  have h2_lo : (1.4142135 : ℝ) < Real.sqrt 2 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have h2_hi : Real.sqrt 2 < (1.4142136 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  set t0 : ℝ := π / (2 * Real.sqrt 2)
+  have ht_lo : (1.110720 : ℝ) < t0 := by
+    dsimp only [t0]; rw [lt_div_iff₀ (by positivity)]; nlinarith only [hpi_lo, h2_hi]
+  have ht_hi : t0 < (1.110722 : ℝ) := by
+    dsimp only [t0]; rw [div_lt_iff₀ (by positivity)]; nlinarith only [hpi_hi, h2_lo]
+  have hs_lo : (1.35360 : ℝ) < Real.sinh t0 := by
+    have h1 := (sinh_taylor_deg7_bounds (t := (1.110720 : ℝ)) (by norm_num) (by norm_num)).1
+    have hnum : (1.35360 : ℝ) < (1.110720 : ℝ) + (1.110720 : ℝ) ^ 3 / 6 +
+        (1.110720 : ℝ) ^ 5 / 120 + (1.110720 : ℝ) ^ 7 / 5040 := by norm_num
+    exact lt_trans (lt_of_lt_of_le hnum h1) (Real.sinh_strictMono ht_lo)
+  have hs_hi : Real.sinh t0 < (1.35364 : ℝ) := by
+    have h1 := (sinh_taylor_deg7_bounds (t := (1.110722 : ℝ)) (by norm_num) (by norm_num)).2
+    have hnum : (1.110722 : ℝ) + (1.110722 : ℝ) ^ 3 / 6 +
+        (1.110722 : ℝ) ^ 5 / 120 + (1.110722 : ℝ) ^ 7 / 5040 +
+        (5 / 2 : ℝ) * (1.110722 : ℝ) ^ 9 / 362880 < (1.35364 : ℝ) := by norm_num
+    exact lt_of_lt_of_le (Real.sinh_strictMono ht_hi) (le_trans h1 hnum.le)
+  have hs2_pos : (0 : ℝ) < Real.sinh t0 ^ 2 := sq_pos_of_pos (lt_trans (by norm_num) hs_lo)
+  have hr_lo : (0.54574 : ℝ) < 1 / Real.sinh t0 ^ 2 := by
+    rw [lt_div_iff₀ hs2_pos]; nlinarith only [hs_lo, hs_hi]
+  have hr_hi : 1 / Real.sinh t0 ^ 2 < (0.54579 : ℝ) := by
+    rw [div_lt_iff₀ hs2_pos]; nlinarith only [hs_lo]
+  have hlQ_lo : (1.3806e-36 : ℝ) < Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3) := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num [fAlpha, fHbar, fC, cAlpha, cHbar, cC]
+  have hlQ_hi : Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3) < (1.3808e-36 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num [fAlpha, fHbar, fC, cAlpha, cHbar, cC]
+  have ha0_lo : (5.29177e-11 : ℝ) < fA0 := by norm_num [fA0, cA0]
+  have ha0_hi : fA0 < (5.29178e-11 : ℝ) := by norm_num [fA0, cA0]
+  have ha0_pos : (0 : ℝ) < fA0 := lt_trans (by norm_num) ha0_lo
+  refine ⟨hr_lo, hr_hi, hlQ_lo, hlQ_hi, ?_, ?_, by nlinarith only [hr_lo, hlQ_lo],
+    by nlinarith only [hr_lo, hr_hi, hlQ_lo, hlQ_hi]⟩
+  · rw [lt_div_iff₀ ha0_pos]; nlinarith only [hlQ_lo, ha0_hi]
+  · rw [div_lt_iff₀ ha0_pos]; nlinarith only [hlQ_hi, ha0_lo]
+
+/-- One-sided lower bound `v_lo < fSignedV u` for `0.9 < u < u_hi` via pre-scaled `blo ≤ √2 · tlo`. -/
+private lemma fSignedV_gt {u u_hi blo tlo v_lo : ℝ}
+    (hu9 : 0.9 < u) (huhi : u < u_hi)
+    (hblo0 : 0 ≤ blo) (_hblo_ub : blo ≤ 1.35)
+    (htlo_ge : blo ≤ 1.4142135 * tlo) (htlo_ub : tlo ≤ 0.95)
+    (hs_lo : (tlo + tlo ^ 3 / 6 + tlo ^ 5 / 120 + tlo ^ 7 / 4500) ^ 2 * u_hi < 1)
+    (hv_lo : v_lo < (1 - (1 - blo ^ 2 / 2 + blo ^ 4 / 24 - blo ^ 6 / 720 + blo ^ 8 / 40320) ^ 4) / 4) :
+    v_lo < fSignedV u := by
+  have hu : 0 < u := by linarith
+  have h2_lo : (1.4142135 : ℝ) < Real.sqrt 2 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have h2_hi : Real.sqrt 2 < (1.4142136 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hsq2_pos : 0 < Real.sqrt 2 := lt_trans (by norm_num) h2_lo
+  set β : ℝ := Real.sqrt 2 * Real.arsinh (1 / Real.sqrt u)
+  have hβ_sinh : Real.sinh (β / Real.sqrt 2) = 1 / Real.sqrt u := by
+    dsimp only [β]
+    rw [mul_div_cancel_left₀ _ hsq2_pos.ne', Real.sinh_arsinh]
+  have htlo0 : 0 ≤ tlo := by linarith
+  have ht_le : blo / Real.sqrt 2 ≤ tlo := by
+    rw [div_le_iff₀ hsq2_pos]; nlinarith only [htlo_ge, h2_lo, htlo0]
+  have h1 : Real.sinh (blo / Real.sqrt 2) ≤ Real.sinh tlo := Real.sinh_strictMono.monotone ht_le
+  have h2 := (sinh_taylor_deg7_bounds (t := tlo) htlo0 (by linarith)).2
+  have hrem : (5 / 2 : ℝ) * tlo ^ 9 / 362880 ≤ tlo ^ 7 * (1 / 4500 - 1 / 5040) := by
+    have ht2 : tlo ^ 2 ≤ 0.95 ^ 2 := by nlinarith only [htlo0, htlo_ub]
+    have ht7 : 0 ≤ tlo ^ 7 := pow_nonneg htlo0 7
+    have hpow : tlo ^ 9 = tlo ^ 7 * tlo ^ 2 := by ring
+    rw [hpow]; nlinarith only [ht2, ht7]
+  set p_lo : ℝ := tlo + tlo ^ 3 / 6 + tlo ^ 5 / 120 + tlo ^ 7 / 4500
+  have hsh_le : Real.sinh (blo / Real.sqrt 2) ≤ p_lo := by dsimp only [p_lo]; linarith
+  have hsh_nn : 0 ≤ Real.sinh (blo / Real.sqrt 2) := Real.sinh_nonneg_iff.mpr (by positivity)
+  have hsq_le : Real.sinh (blo / Real.sqrt 2) ^ 2 ≤ p_lo ^ 2 :=
+    pow_le_pow_left₀ hsh_nn hsh_le 2
+  have hsq_lt : Real.sinh (blo / Real.sqrt 2) ^ 2 < 1 / u := by
+    rw [lt_div_iff₀ hu]
+    have hstep1 := mul_le_mul_of_nonneg_right hsq_le hu.le
+    have hstep2 := mul_le_mul_of_nonneg_left huhi.le (sq_nonneg p_lo)
+    exact lt_of_le_of_lt (le_trans hstep1 hstep2) hs_lo
+  have hsh_lt : Real.sinh (blo / Real.sqrt 2) < 1 / Real.sqrt u := by
+    have h1u : (1 / Real.sqrt u) ^ 2 = 1 / u := by rw [div_pow, one_pow, Real.sq_sqrt hu.le]
+    have hrhs : 0 < 1 / Real.sqrt u := by positivity
+    nlinarith only [hsq_lt, h1u, hsh_nn, hrhs]
+  rw [← hβ_sinh] at hsh_lt
+  have hblo_lt : blo < β :=
+    (div_lt_div_iff_of_pos_right hsq2_pos).mp (Real.sinh_strictMono.lt_iff_lt.mp hsh_lt)
+  -- Since u > 0.9, sinh(β/√2) = 1/√u < 1.1 < sinh(1), so β < √2 < π/2
+  have hβ_lt_halfpi : β < π / 2 := by
+    have hs1 : (1.16 : ℝ) < Real.sinh 1 := by
+      have h := (sinh_taylor_deg7_bounds (t := (1 : ℝ)) (by norm_num) (by norm_num)).1
+      norm_num at h; linarith
+    have hsq_gt : 1 / u < Real.sinh 1 ^ 2 := by
+      rw [div_lt_iff₀ hu]; nlinarith only [hs1, hu9]
+    have hsh_gt : Real.sinh (β / Real.sqrt 2) < Real.sinh 1 := by
+      rw [hβ_sinh]
+      have h1u : (1 / Real.sqrt u) ^ 2 = 1 / u := by rw [div_pow, one_pow, Real.sq_sqrt hu.le]
+      have hl : 0 < 1 / Real.sqrt u := by positivity
+      nlinarith only [hsq_gt, h1u, hs1, hl]
+    have hdiv : β / Real.sqrt 2 < 1 := Real.sinh_strictMono.lt_iff_lt.mp hsh_gt
+    have hβ_lt2 : β < Real.sqrt 2 := by rwa [div_lt_one hsq2_pos] at hdiv
+    have hpi_gt : (3.141592 : ℝ) < π := pi_gt_d6
+    linarith
+  have hpi_gt : (3.141592 : ℝ) < π := pi_gt_d6
+  have hcos_lt_lo : Real.cos β < Real.cos blo :=
+    Real.strictAntiOn_cos ⟨hblo0, by linarith⟩ ⟨by linarith, by linarith⟩ hblo_lt
+  have hcos_β_nn : 0 ≤ Real.cos β := Real.cos_nonneg_of_mem_Icc ⟨by linarith, hβ_lt_halfpi.le⟩
+  have hc_lo_ub := (cos_taylor_deg8_bounds (t := blo) hblo0).2
+  have h4_lo : Real.cos β ^ 4 < (1 - blo ^ 2 / 2 + blo ^ 4 / 24 - blo ^ 6 / 720 + blo ^ 8 / 40320) ^ 4 :=
+    pow_lt_pow_left₀ (lt_of_lt_of_le hcos_lt_lo hc_lo_ub) hcos_β_nn (by norm_num)
+  unfold fSignedV
+  change v_lo < (1 - Real.cos β ^ 4) / 4
+  linarith
+
+/-- One-sided upper bound `fSignedV u < v_hi` via pre-scaled `√2 · thi ≤ bhi`. -/
+private lemma fSignedV_lt {u u_lo bhi thi v_hi : ℝ}
+    (hu_pos : 0 < u_lo) (hulo : u_lo < u)
+    (hbhi_nn : 0 ≤ bhi) (hbhi_pi : bhi ≤ 1.35)
+    (hthi_nn : 0 ≤ thi) (hthi_le : 1.4142136 * thi ≤ bhi)
+    (hs_hi : 1 < (thi + thi ^ 3 / 6 + thi ^ 5 / 120 + thi ^ 7 / 5040) ^ 2 * u_lo)
+    (hv_hi : (1 - (1 - bhi ^ 2 / 2 + bhi ^ 4 / 24 - bhi ^ 6 / 720) ^ 4) / 4 < v_hi) :
+    fSignedV u < v_hi := by
+  have hu : 0 < u := lt_trans hu_pos hulo
+  have h2_hi : Real.sqrt 2 < (1.4142136 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+  have hsq2_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  set β : ℝ := Real.sqrt 2 * Real.arsinh (1 / Real.sqrt u)
+  have hβ_sinh : Real.sinh (β / Real.sqrt 2) = 1 / Real.sqrt u := by
+    dsimp only [β]
+    rw [mul_div_cancel_left₀ _ hsq2_pos.ne', Real.sinh_arsinh]
+  have hβ_pos : 0 < β := mul_pos hsq2_pos (Real.arsinh_pos_iff.mpr (by positivity))
+  have ht_le : thi ≤ bhi / Real.sqrt 2 := by
+    rw [le_div_iff₀ hsq2_pos]; nlinarith only [hthi_le, h2_hi, hthi_nn]
+  have h1 := (sinh_taylor_deg7_bounds (t := thi) hthi_nn (by linarith)).1
+  have h2 : Real.sinh thi ≤ Real.sinh (bhi / Real.sqrt 2) := Real.sinh_strictMono.monotone ht_le
+  set p_hi : ℝ := thi + thi ^ 3 / 6 + thi ^ 5 / 120 + thi ^ 7 / 5040
+  have hsh_ge : p_hi ≤ Real.sinh (bhi / Real.sqrt 2) := le_trans h1 h2
+  have hpoly_nn : 0 ≤ p_hi := by dsimp only [p_hi]; positivity
+  have hsq_ge : p_hi ^ 2 ≤ Real.sinh (bhi / Real.sqrt 2) ^ 2 :=
+    pow_le_pow_left₀ hpoly_nn hsh_ge 2
+  have hsq_gt : 1 / u < Real.sinh (bhi / Real.sqrt 2) ^ 2 := by
+    rw [div_lt_iff₀ hu]
+    have hstep1 := mul_le_mul_of_nonneg_left hulo.le (sq_nonneg p_hi)
+    have hstep2 := mul_le_mul_of_nonneg_right hsq_ge hu.le
+    exact lt_of_lt_of_le hs_hi (le_trans hstep1 hstep2)
+  have hsh_gt : 1 / Real.sqrt u < Real.sinh (bhi / Real.sqrt 2) := by
+    have h1u : (1 / Real.sqrt u) ^ 2 = 1 / u := by rw [div_pow, one_pow, Real.sq_sqrt hu.le]
+    have hpos_r : 0 ≤ Real.sinh (bhi / Real.sqrt 2) := Real.sinh_nonneg_iff.mpr (by positivity)
+    have hpos_l : 0 < 1 / Real.sqrt u := by positivity
+    nlinarith only [hsq_gt, h1u, hpos_r, hpos_l]
+  rw [← hβ_sinh] at hsh_gt
+  have hβ_lt : β < bhi :=
+    (div_lt_div_iff_of_pos_right hsq2_pos).mp (Real.sinh_strictMono.lt_iff_lt.mp hsh_gt)
+  have hpi_gt : (3.141592 : ℝ) < π := pi_gt_d6
+  have hcos_hi_lt : Real.cos bhi < Real.cos β :=
+    Real.strictAntiOn_cos ⟨hβ_pos.le, by linarith⟩ ⟨hbhi_nn, by linarith⟩ hβ_lt
+  have hc_hi_lb := (cos_taylor_deg8_bounds (t := bhi) hbhi_nn).1
+  have hc_hi_pos : 0 ≤ 1 - bhi ^ 2 / 2 + bhi ^ 4 / 24 - bhi ^ 6 / 720 := by
+    have hb2 : bhi ^ 2 ≤ 1.35 ^ 2 := by nlinarith only [hbhi_nn, hbhi_pi]
+    have h1 : 0 ≤ 1 - bhi ^ 2 / 2 := by nlinarith only [hb2]
+    have h2 : 0 ≤ bhi ^ 4 / 24 * (1 - bhi ^ 2 / 30) := by
+      have : 0 ≤ 1 - bhi ^ 2 / 30 := by nlinarith only [hb2]
+      positivity
+    linarith
+  have h4_hi : (1 - bhi ^ 2 / 2 + bhi ^ 4 / 24 - bhi ^ 6 / 720) ^ 4 < Real.cos β ^ 4 :=
+    pow_lt_pow_left₀ (lt_of_le_of_lt hc_hi_lb hcos_hi_lt) hc_hi_pos (by norm_num)
+  unfold fSignedV
+  change (1 - Real.cos β ^ 4) / 4 < v_hi
+  linarith
+
+/-- Dimensionless nine-charge signed potential for the tricapped trigonal prism (`D_{3h}`). -/
+noncomputable def fPolyV3h (x : ℝ) : ℝ :=
+  -81 * fSignedV x +
+    6 * fSignedV (Real.sqrt 3 * fPrismB * x) +
+    3 * fSignedV (Real.sqrt 3 * x) +
+    3 * fSignedV (2 * fPrismH * x) +
+    6 * fSignedV (Real.sqrt (3 + fPrismH ^ 2) * x) +
+    12 * fSignedV (Real.sqrt (2 - fPrismB) * x) +
+    6 * fSignedV (Real.sqrt (2 + 2 * fPrismB) * x)
+
+/-- Dimensionless nine-charge signed potential for the heptagonal bipyramid (`D_{7h}`). -/
+noncomputable def fPolyV7h (x : ℝ) : ℝ :=
+  -81 * fSignedV x +
+    1 * fSignedV (2 * x) +
+    14 * fSignedV (Real.sqrt 2 * x) +
+    7 * fSignedV (2 * Real.sin (π / 7) * x) +
+    7 * fSignedV (2 * Real.sin (2 * π / 7) * x) +
+    7 * fSignedV (2 * Real.sin (3 * π / 7) * x)
+
+private lemma fPrism_and_heptagon_chord_bounds :
+    (1.230704 : ℝ) < Real.sqrt 3 * fPrismB ∧ Real.sqrt 3 * fPrismB < 1.230708 ∧
+    (1.732050 : ℝ) < Real.sqrt 3 ∧ Real.sqrt 3 < 1.732051 ∧
+    (1.869524 : ℝ) < Real.sqrt (3 + fPrismH ^ 2) ∧ Real.sqrt (3 + fPrismH ^ 2) < 1.869525 ∧
+    (1.135539 : ℝ) < Real.sqrt (2 - fPrismB) ∧ Real.sqrt (2 - fPrismB) < 1.135541 ∧
+    (1.849620 : ℝ) < Real.sqrt (2 + 2 * fPrismB) ∧ Real.sqrt (2 + 2 * fPrismB) < 1.849622 ∧
+    (1.414213 : ℝ) < Real.sqrt 2 ∧ Real.sqrt 2 < 1.414214 ∧
+    (0.43388 : ℝ) < Real.sin (π / 7) ∧ Real.sin (π / 7) < 0.43389 ∧
+    (0.78182 : ℝ) < Real.sin (2 * π / 7) ∧ Real.sin (2 * π / 7) < 0.78184 ∧
+    (0.97488 : ℝ) < Real.sin (3 * π / 7) ∧ Real.sin (3 * π / 7) < 0.97494 := by
+  have hb_lo : (0.710548 : ℝ) < fPrismB := by
+    unfold fPrismB fPrismH; rw [lt_sqrt (by norm_num)]; norm_num
+  have hb_hi : fPrismB < (0.710549 : ℝ) := by
+    unfold fPrismB fPrismH; rw [sqrt_lt' (by norm_num)]; norm_num
+  have h3_lo : (1.732050 : ℝ) < Real.sqrt 3 := by rw [lt_sqrt (by norm_num)]; norm_num
+  have h3_hi : Real.sqrt 3 < (1.732051 : ℝ) := by rw [sqrt_lt' (by norm_num)]; norm_num
+  have h2_lo : (1.414213 : ℝ) < Real.sqrt 2 := by rw [lt_sqrt (by norm_num)]; norm_num
+  have h2_hi : Real.sqrt 2 < (1.414214 : ℝ) := by rw [sqrt_lt' (by norm_num)]; norm_num
+  have hpi_lo : (3.141592 : ℝ) < π := pi_gt_d6
+  have hpi_hi : π < (3.141593 : ℝ) := pi_lt_d6
+  have hmono : StrictMonoOn Real.sin (Set.Icc (0 : ℝ) (π / 2)) :=
+    Real.strictMonoOn_sin.mono (Set.Icc_subset_Icc (by linarith [Real.pi_pos]) le_rfl)
+  refine ⟨by nlinarith only [h3_lo, hb_lo], by nlinarith only [h3_hi, hb_hi, hb_lo],
+    h3_lo, h3_hi,
+    by unfold fPrismH; rw [lt_sqrt (by norm_num)]; norm_num,
+    by unfold fPrismH; rw [sqrt_lt' (by norm_num)]; norm_num,
+    by rw [lt_sqrt (by norm_num)]; nlinarith only [hb_hi],
+    by rw [sqrt_lt' (by norm_num)]; nlinarith only [hb_lo],
+    by rw [lt_sqrt (by norm_num)]; nlinarith only [hb_lo],
+    by rw [sqrt_lt' (by norm_num)]; nlinarith only [hb_hi],
+    h2_lo, h2_hi, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · have h1 := (sin_taylor_deg9_bounds (t := (0.448798 : ℝ)) (by norm_num)).1
+    have hnum : (0.43388 : ℝ) < (0.448798 : ℝ) - (0.448798 : ℝ) ^ 3 / 6 +
+        (0.448798 : ℝ) ^ 5 / 120 - (0.448798 : ℝ) ^ 7 / 5040 := by norm_num
+    exact lt_trans (lt_of_lt_of_le hnum h1)
+      (hmono ⟨by norm_num, by linarith⟩ ⟨by linarith, by linarith⟩ (by linarith))
+  · have h1 := (sin_taylor_deg9_bounds (t := (0.448800 : ℝ)) (by norm_num)).2
+    have hnum : (0.448800 : ℝ) - (0.448800 : ℝ) ^ 3 / 6 + (0.448800 : ℝ) ^ 5 / 120 -
+        (0.448800 : ℝ) ^ 7 / 5040 + (0.448800 : ℝ) ^ 9 / 362880 < (0.43389 : ℝ) := by norm_num
+    exact lt_of_lt_of_le (hmono ⟨by linarith, by linarith⟩ ⟨by norm_num, by linarith⟩ (by linarith))
+      (le_trans h1 hnum.le)
+  · have h1 := (sin_taylor_deg9_bounds (t := (0.897597 : ℝ)) (by norm_num)).1
+    have hnum : (0.78182 : ℝ) < (0.897597 : ℝ) - (0.897597 : ℝ) ^ 3 / 6 +
+        (0.897597 : ℝ) ^ 5 / 120 - (0.897597 : ℝ) ^ 7 / 5040 := by norm_num
+    exact lt_trans (lt_of_lt_of_le hnum h1)
+      (hmono ⟨by norm_num, by linarith⟩ ⟨by linarith, by linarith⟩ (by linarith))
+  · have h1 := (sin_taylor_deg9_bounds (t := (0.897599 : ℝ)) (by norm_num)).2
+    have hnum : (0.897599 : ℝ) - (0.897599 : ℝ) ^ 3 / 6 + (0.897599 : ℝ) ^ 5 / 120 -
+        (0.897599 : ℝ) ^ 7 / 5040 + (0.897599 : ℝ) ^ 9 / 362880 < (0.78184 : ℝ) := by norm_num
+    exact lt_of_lt_of_le (hmono ⟨by linarith, by linarith⟩ ⟨by norm_num, by linarith⟩ (by linarith))
+      (le_trans h1 hnum.le)
+  · have h1 := (sin_taylor_deg9_bounds (t := (1.346396 : ℝ)) (by norm_num)).1
+    have hnum : (0.97488 : ℝ) < (1.346396 : ℝ) - (1.346396 : ℝ) ^ 3 / 6 +
+        (1.346396 : ℝ) ^ 5 / 120 - (1.346396 : ℝ) ^ 7 / 5040 := by norm_num
+    exact lt_trans (lt_of_lt_of_le hnum h1)
+      (hmono ⟨by norm_num, by linarith⟩ ⟨by linarith, by linarith⟩ (by linarith))
+  · have h1 := (sin_taylor_deg9_bounds (t := (1.346398 : ℝ)) (by norm_num)).2
+    have hnum : (1.346398 : ℝ) - (1.346398 : ℝ) ^ 3 / 6 + (1.346398 : ℝ) ^ 5 / 120 -
+        (1.346398 : ℝ) ^ 7 / 5040 + (1.346398 : ℝ) ^ 9 / 362880 < (0.97494 : ℝ) := by norm_num
+    exact lt_of_lt_of_le (hmono ⟨by linarith, by linarith⟩ ⟨by norm_num, by linarith⟩ (by linarith))
+      (le_trans h1 hnum.le)
+
+private lemma fluorine_nine_charge_far_x3 : fPolyV3h 3 - fPolyV7h 3 < -0.03 := by
+  obtain ⟨hd1_lo, hd1_hi, h3_lo, h3_hi, hd4_lo, hd4_hi, hd5_lo, hd5_hi, hd6_lo, hd6_hi,
+    h2_lo, h2_hi, hs1_lo, hs1_hi, hs2_lo, hs2_hi, hs3_lo, hs3_hi⟩ := fPrism_and_heptagon_chord_bounds
+  have a3_1 := fSignedV_lt (u := Real.sqrt 3 * fPrismB * 3) (u_lo := 3.6921)
+    (bhi := 0.7066) (thi := 0.4996) (v_hi := 0.16638)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a3_2 := fSignedV_lt (u := Real.sqrt 3 * 3) (u_lo := 5.1961)
+    (bhi := 0.6024) (thi := 0.4259) (v_hi := 0.13478)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a3_3 := fSignedV_lt (u := 2 * fPrismH * 3) (u_lo := 4.2218)
+    (bhi := 0.6640) (thi := 0.4695) (v_hi := 0.15386)
+    (by norm_num) (by unfold fPrismH; norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a3_4 := fSignedV_lt (u := Real.sqrt (3 + fPrismH ^ 2) * 3) (u_lo := 5.6085)
+    (bhi := 0.5811) (thi := 0.4108) (v_hi := 0.12798)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a3_5 := fSignedV_lt (u := Real.sqrt (2 - fPrismB) * 3) (u_lo := 3.4066)
+    (bhi := 0.7333) (thi := 0.5185) (v_hi := 0.17385)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a3_6 := fSignedV_lt (u := Real.sqrt (2 + 2 * fPrismB) * 3) (u_lo := 5.5488)
+    (bhi := 0.5840) (thi := 0.4129) (v_hi := 0.12892)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b3_1 := fSignedV_gt (u := (2 : ℝ) * 3) (u_hi := 6.001)
+    (blo := 0.5620) (tlo := 0.3974) (v_lo := 0.12181)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b3_2 := fSignedV_gt (u := Real.sqrt 2 * 3) (u_hi := 4.2427)
+    (blo := 0.6617) (tlo := 0.4679) (v_lo := 0.15312)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b3_3 := fSignedV_gt (u := 2 * Real.sin (π / 7) * 3) (u_hi := 2.6034)
+    (blo := 0.8279) (tlo := 0.5855) (v_lo := 0.19762)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b3_4 := fSignedV_gt (u := 2 * Real.sin (2 * π / 7) * 3) (u_hi := 4.6911)
+    (blo := 0.6313) (tlo := 0.4464) (v_lo := 0.14382)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b3_5 := fSignedV_gt (u := 2 * Real.sin (3 * π / 7) * 3) (u_hi := 5.8497)
+    (blo := 0.5688) (tlo := 0.4023) (v_lo := 0.12400)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  unfold fPolyV3h fPolyV7h
+  linarith
+
+private lemma fluorine_nine_charge_well_x112 : 0 < fPolyV3h 1.12 - fPolyV7h 1.12 := by
+  obtain ⟨hd1_lo, hd1_hi, h3_lo, h3_hi, hd4_lo, hd4_hi, hd5_lo, hd5_hi, hd6_lo, hd6_hi,
+    h2_lo, h2_hi, hs1_lo, hs1_hi, hs2_lo, hs2_hi, hs3_lo, hs3_hi⟩ := fPrism_and_heptagon_chord_bounds
+  have a1_1 := fSignedV_gt (u := Real.sqrt 3 * fPrismB * 1.12) (u_hi := 1.3785)
+    (blo := 1.0921) (tlo := 0.7723) (v_lo := 0.23870)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a1_2 := fSignedV_gt (u := Real.sqrt 3 * 1.12) (u_hi := 1.9400)
+    (blo := 0.9433) (tlo := 0.6671) (v_lo := 0.22027)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a1_3 := fSignedV_gt (u := 2 * fPrismH * 1.12) (u_hi := 1.5762)
+    (blo := 1.0319) (tlo := 0.7297) (v_lo := 0.23262)
+    (by unfold fPrismH; norm_num) (by unfold fPrismH; norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have a1_4 := fSignedV_gt (u := Real.sqrt (3 + fPrismH ^ 2) * 1.12) (u_hi := 2.0939)
+    (blo := 0.9122) (tlo := 0.6451) (v_lo := 0.21491)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a1_5 := fSignedV_gt (u := Real.sqrt (2 - fPrismB) * 1.12) (u_hi := 1.2719)
+    (blo := 1.1294) (tlo := 0.7987) (v_lo := 0.24163)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have a1_6 := fSignedV_gt (u := Real.sqrt (2 + 2 * fPrismB) * 1.12) (u_hi := 2.0717)
+    (blo := 0.9165) (tlo := 0.6481) (v_lo := 0.21569)
+    (by nlinarith) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b1_1 := fSignedV_lt (u := (2 : ℝ) * 1.12) (u_lo := 2.239)
+    (bhi := 0.8863) (thi := 0.6267) (v_hi := 0.21008)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b1_2 := fSignedV_lt (u := Real.sqrt 2 * 1.12) (u_lo := 1.5838)
+    (bhi := 1.0306) (thi := 0.7287) (v_hi := 0.23254)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b1_3 := fSignedV_lt (u := 2 * Real.sin (π / 7) * 1.12) (u_lo := 0.9718)
+    (bhi := 1.2614) (thi := 0.8919) (v_hi := 0.24790)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b1_4 := fSignedV_lt (u := 2 * Real.sin (2 * π / 7) * 1.12) (u_lo := 1.7512)
+    (bhi := 0.9871) (thi := 0.6979) (v_hi := 0.22697)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have b1_5 := fSignedV_lt (u := 2 * Real.sin (3 * π / 7) * 1.12) (u_lo := 2.1837)
+    (bhi := 0.8963) (thi := 0.6337) (v_hi := 0.21200)
+    (by norm_num) (by nlinarith) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  unfold fPolyV3h fPolyV7h
+  linarith
+
+/-- **Signed-kernel ordering reversal of the nine-charge geometries (`D_{3h}` vs `D_{7h}`):**
+1. In the far field (`x = 3`), the tricapped trigonal prism (`D_{3h}`) lies strictly below the
+   heptagonal bipyramid (`D_{7h}`): `{\cal V}_{3h}(3) < {\cal V}_{7h}(3)`.
+2. In the outer signed well (`x = 1.12`), the ordering reverses strictly:
+   `{\cal V}_{7h}(1.12) < {\cal V}_{3h}(1.12)`, favoring `D_{7h}`.
+3. Every inter-electron chord at the two stationary radii (`x_* = 1.11692` and `1.11025`) lies
+   strictly outside the outermost time zero (`r_{E,0}^{null}/ℓ_E ≈ 0.545772`). -/
+theorem fluorine_nine_charge_signed_kernel_reversal :
+    fPolyV3h 3 < fPolyV7h 3 ∧
+      fPolyV7h 1.12 < fPolyV3h 1.12 ∧
+      (0.545773 : ℝ) < Real.sqrt (2 - fPrismB) * 1.11692 ∧
+      (0.545773 : ℝ) < 2 * Real.sin (π / 7) * 1.11025 := by
+  obtain ⟨_, _, _, _, _, _, hd5_lo, _, _, _, _, _, hs1_lo, _⟩ := fPrism_and_heptagon_chord_bounds
+  exact ⟨by linarith [fluorine_nine_charge_far_x3], by linarith [fluorine_nine_charge_well_x112],
+    by nlinarith only [hd5_lo], by nlinarith only [hs1_lo]⟩
+
+/-- **Exact step-potential domination underlying Eq. (7)–(8) of `dst-009fluorine.tex`:**
+For any `ℓ_E > 0`, `r > 0`, and unwrapped angle `β ≥ 0` obeying `sinh²(β / √2) = ℓ_E / r`:
+1. If `r ≥ 2 ℓ_E`, then `V₁(r) ≤ 1/r - ℓ_E/r²`, i.e., `1/r - V₁(r) ≥ ℓ_E/r²`.
+2. If `0 < r < 2 ℓ_E`, then `1/r - V₁(r) > 1/(4 ℓ_E)`.
+3. Consequently, whenever `2 ℓ_E ≤ a` and `0 < r ≤ a`, `1/r - V₁(r) ≥ ℓ_E/a²`, so
+   `Z k e² (1/r - V₁(r)) ≥ (2 ℓ_E / a) B` where `B = Z k e² / (2 a)`. -/
+theorem fluorine_signed_potential_step_lower_bound {lE r a β : ℝ}
+    (hlE : 0 < lE) (hr : 0 < r) (hβ0 : 0 ≤ β)
+    (hconst : Real.sinh (β / Real.sqrt 2) ^ 2 = lE / r) :
+    let V1 : ℝ := (1 - Real.cos β ^ 4) / (4 * lE)
+    (2 * lE ≤ r → lE / r ^ 2 ≤ 1 / r - V1) ∧
+    (r < 2 * lE → 1 / (4 * lE) < 1 / r - V1) ∧
+    (2 * lE ≤ a → r ≤ a → lE / a ^ 2 ≤ 1 / r - V1) := by
+  dsimp only
+  have h1 : 2 * lE ≤ r → lE / r ^ 2 ≤ 1 / r - (1 - Real.cos β ^ 4) / (4 * lE) := by
+    intro h2l
+    set U : ℝ := lE / r
+    have hU0 : 0 < U := div_pos hlE hr
+    have hU1 : 2 * U ≤ 1 := by
+      dsimp only [U]
+      rw [mul_div_assoc', div_le_one hr]
+      linarith
+    -- Since sinh(t) ≥ t for t ≥ 0, (β / √2)² ≤ sinh²(β / √2) = U, so β² ≤ 2 U.
+    have hsq2_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+    have hsinh_ge : β / Real.sqrt 2 ≤ Real.sinh (β / Real.sqrt 2) := by
+      have ht : 0 ≤ β / Real.sqrt 2 := div_nonneg hβ0 hsq2_pos.le
+      have hstep : ∀ x ≥ (0 : ℝ), x ≤ Real.sinh x := by
+        intro x hx
+        have hcont : ContinuousOn (fun u => Real.sinh u - u) (Set.Icc 0 x) :=
+          (Real.continuous_sinh.sub continuous_id).continuousOn
+        have hdiff : DifferentiableOn ℝ (fun u => Real.sinh u - u) (interior (Set.Icc 0 x)) :=
+          fun u _ => ((Real.hasDerivAt_sinh u).sub (hasDerivAt_id' u)).differentiableAt.differentiableWithinAt
+        have hmono := monotoneOn_of_deriv_nonneg (convex_Icc 0 x) hcont hdiff (fun u _ => by
+          have hd : HasDerivAt (fun s => Real.sinh s - s) (Real.cosh u - 1) u :=
+            (Real.hasDerivAt_sinh u).sub (hasDerivAt_id' u)
+          rw [hd.deriv]
+          linarith [Real.one_le_cosh u])
+        have h0 := hmono (Set.left_mem_Icc.mpr hx) (Set.right_mem_Icc.mpr hx) hx
+        dsimp only at h0; rw [Real.sinh_zero] at h0; linarith
+      exact hstep _ ht
+    have hβ2_le : β ^ 2 ≤ 2 * U := by
+      have hsq : (β / Real.sqrt 2) ^ 2 ≤ Real.sinh (β / Real.sqrt 2) ^ 2 :=
+        pow_le_pow_left₀ (div_nonneg hβ0 hsq2_pos.le) hsinh_ge 2
+      rw [hconst, div_pow, Real.sq_sqrt (by norm_num)] at hsq
+      linarith
+    -- sin² β ≤ β² ≤ 2 U ≤ 1, and y ↦ 2y - y² is increasing on [0, 1]
+    set y : ℝ := Real.sin β ^ 2
+    have hy0 : 0 ≤ y := sq_nonneg _
+    have hy_le : y ≤ 2 * U := by
+      have habs : |Real.sin β| ≤ |β| := Real.abs_sin_le_abs
+      have hsin2 : Real.sin β ^ 2 ≤ β ^ 2 := by
+        nlinarith [sq_abs (Real.sin β), sq_abs β, habs, abs_nonneg (Real.sin β), abs_nonneg β]
+      exact le_trans hsin2 hβ2_le
+    have hquad : 2 * y - y ^ 2 ≤ 2 * (2 * U) - (2 * U) ^ 2 := by
+      nlinarith
+    have hV1_eq : 1 - Real.cos β ^ 4 = 2 * y - y ^ 2 := by
+      have hc2 : Real.cos β ^ 2 = 1 - y := by
+        dsimp only [y]; linarith [Real.sin_sq_add_cos_sq β]
+      calc 1 - Real.cos β ^ 4 = 1 - (Real.cos β ^ 2) ^ 2 := by ring
+        _ = 1 - (1 - y) ^ 2 := by rw [hc2]
+        _ = 2 * y - y ^ 2 := by ring
+    have hV1_le : (1 - Real.cos β ^ 4) / (4 * lE) ≤ 1 / r - lE / r ^ 2 := by
+      rw [hV1_eq]
+      have hU_id : (2 * (2 * U) - (2 * U) ^ 2) / (4 * lE) = 1 / r - lE / r ^ 2 := by
+        dsimp only [U]
+        field_simp [hlE.ne', hr.ne']
+        ring
+      rw [← hU_id]
+      exact div_le_div_of_nonneg_right hquad (by positivity)
+    linarith
+  have h2 : r < 2 * lE → 1 / (4 * lE) < 1 / r - (1 - Real.cos β ^ 4) / (4 * lE) := by
+    intro hlt
+    have hinv : 1 / (2 * lE) < 1 / r := one_div_lt_one_div_of_lt hr hlt
+    have hcos4 : 0 ≤ Real.cos β ^ 4 := by positivity
+    have hV1_le : (1 - Real.cos β ^ 4) / (4 * lE) ≤ 1 / (4 * lE) := by
+      exact div_le_div_of_nonneg_right (by linarith) (by positivity)
+    have hdiff : 1 / (4 * lE) = 1 / (2 * lE) - 1 / (4 * lE) := by
+      field_simp [hlE.ne']; ring
+    linarith
+  refine ⟨h1, h2, ?_⟩
+  intro h2a hra
+  have ha : 0 < a := lt_of_lt_of_le (by linarith) h2a
+  by_cases hcase : 2 * lE ≤ r
+  · have hstep := h1 hcase
+    have hmono : lE / a ^ 2 ≤ lE / r ^ 2 := by
+      exact div_le_div_of_nonneg_left hlE.le (sq_pos_of_pos hr) (pow_le_pow_left₀ hr.le hra 2)
+    exact le_trans hmono hstep
+  · have hlt : r < 2 * lE := not_le.mp hcase
+    have hstep := h2 hlt
+    have hcomp : lE / a ^ 2 ≤ 1 / (4 * lE) := by
+      rw [div_le_div_iff₀ (sq_pos_of_pos ha) (by positivity)]
+      nlinarith
+    exact le_trans hcomp hstep.le
+
+/-- **Relativistic Herbst–Salpeter lower bound (`-2726.5 eV` per electron) and `ℓ_Q` groove depth
+(`-2.347 × 10²⁷ eV`) at `Z = 9`:** certifies the numerical values in Section 3 of
+`dst-009fluorine.tex`. -/
+theorem fluorine_herbst_salpeter_and_groove_depth :
+    let mc2_eV : ℝ := fMe * fC ^ 2 / fE
+    let eta_hs : ℝ := π * 9 * fAlpha / 2
+    let hs_eV : ℝ := -mc2_eV * (1 - Real.sqrt (1 - eta_hs ^ 2))
+    let lQ : ℝ := Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3)
+    let ke2 : ℝ := fAlpha * fHbar * fC
+    let groove_eV : ℝ := -(9 * ke2 / (4 * lQ)) / fE
+    (-2726.6 : ℝ) < hs_eV ∧ hs_eV < (-2726.4 : ℝ) ∧
+      (-2.348e27 : ℝ) < groove_eV ∧ groove_eV < (-2.345e27 : ℝ) := by
+  dsimp only
+  have hmc2_lo : (510998.94 : ℝ) < fMe * fC ^ 2 / fE := by norm_num [fMe, fC, fE, cMe, cC, cE]
+  have hmc2_hi : fMe * fC ^ 2 / fE < (510998.96 : ℝ) := by norm_num [fMe, fC, fE, cMe, cC, cE]
+  have hpi_lo : (3.141592 : ℝ) < π := pi_gt_d6
+  have hpi_hi : π < (3.141593 : ℝ) := pi_lt_d6
+  have heta_lo : (0.1031637 : ℝ) < π * 9 * fAlpha / 2 := by
+    have : fAlpha = 7.2973525693e-3 := rfl
+    rw [this]; nlinarith only [hpi_lo]
+  have heta_hi : π * 9 * fAlpha / 2 < (0.1031640 : ℝ) := by
+    have : fAlpha = 7.2973525693e-3 := rfl
+    rw [this]; nlinarith only [hpi_hi]
+  have hsq_lo : (0.9946643 : ℝ) < Real.sqrt (1 - (π * 9 * fAlpha / 2) ^ 2) := by
+    rw [Real.lt_sqrt (by norm_num)]; nlinarith only [heta_lo, heta_hi]
+  have hsq_hi : Real.sqrt (1 - (π * 9 * fAlpha / 2) ^ 2) < (0.9946645 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]; nlinarith only [heta_lo, heta_hi]
+  have hlQ_lo : (1.3806e-36 : ℝ) < Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3) := by
+    rw [Real.lt_sqrt (by norm_num)]
+    norm_num [fAlpha, fHbar, fC, cAlpha, cHbar, cC]
+  have hlQ_hi : Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3) < (1.3808e-36 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num [fAlpha, fHbar, fC, cAlpha, cHbar, cC]
+  have hke2_lo : (2.30707e-28 : ℝ) < fAlpha * fHbar * fC := by
+    norm_num [fAlpha, fHbar, fC, cAlpha, cHbar, cC]
+  have hke2_hi : fAlpha * fHbar * fC < (2.30709e-28 : ℝ) := by
+    norm_num [fAlpha, fHbar, fC, cAlpha, cHbar, cC]
+  have hlQ_pos : 0 < Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3) :=
+    lt_trans (by norm_num) hlQ_lo
+  have hfE_pos : (0 : ℝ) < fE := by norm_num [fE, cE]
+  refine ⟨by nlinarith only [hmc2_hi, hsq_lo], by nlinarith only [hmc2_lo, hsq_hi], ?_, ?_⟩
+  · rw [lt_div_iff₀ hfE_pos]
+    have hpos : (9 * (fAlpha * fHbar * fC) /
+        (4 * Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3))) < 2.348e27 * fE := by
+      rw [div_lt_iff₀ (by positivity)]
+      have hfE_val : fE = 1.602176634e-19 := rfl
+      rw [hfE_val]; nlinarith only [hke2_hi, hlQ_lo]
+    linarith
+  · rw [div_lt_iff₀ hfE_pos]
+    have hpos : 2.345e27 * fE < (9 * (fAlpha * fHbar * fC) /
+        (4 * Real.sqrt (fAlpha * fHbar * (6.67430e-11 : ℝ) / fC ^ 3))) := by
+      rw [lt_div_iff₀ (by positivity)]
+      have hfE_val : fE = 1.602176634e-19 := rfl
+      rw [hfE_val]; nlinarith only [hke2_lo, hlQ_hi]
+    linarith
+
 end DoubleSpacetimeTheory

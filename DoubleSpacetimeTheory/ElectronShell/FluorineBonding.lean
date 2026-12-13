@@ -634,4 +634,72 @@ theorem fluorine_length_and_energy_hierarchy :
       (17.42282 : ℝ) < 953.88 := by
   norm_num
 
+/-! ### 7. `F₂` `σ_g 2p` bonding budget, nominal ionic crossings, diatomic ratios,
+metallic minimum, and solid transition thermal scale -/
+
+/-- Certifies the `F₂` `(σ_g 2p)²` stabilization (`-4.76 eV`) against the `+2.45 eV` net
+closed-shell Pauli overlap repulsion (`rep2s + repPi`), proving that closed-shell repulsion
+cancels strictly more than half of the single `σ_g 2p` bonding stabilization. -/
+theorem fluorine_F2_sigma_bonding_and_net_budget :
+    let Re_a0 : ℝ := 1.41193e-10 / fA0
+    let xa : ℝ := (253 / 100 : ℝ) * Re_a0
+    let s_ss := overlap2s xa
+    let s_ps := overlap2pSig xa
+    let s_pi := overlap2pPi xa
+    let stab_sig : ℝ := 2 * ((-0.73 : ℝ) * (1 + (7 / 4 : ℝ) * s_ps) / (1 + s_ps) - (-0.73)) * fHaInf
+    let rep2s : ℝ := 4 * (1.57 : ℝ) * (3 / 4 : ℝ) * s_ss ^ 2 / (1 - s_ss ^ 2) * fHaInf
+    let repPi : ℝ := 2 * (4 * (0.73 : ℝ) * (3 / 4 : ℝ) * s_pi ^ 2 / (1 - s_pi ^ 2)) * fHaInf
+    (-4.77 : ℝ) < stab_sig ∧ stab_sig < (-4.75 : ℝ) ∧
+      (2.43 : ℝ) < rep2s + repPi ∧ rep2s + repPi < (2.47 : ℝ) ∧
+      (-(1 / 2 : ℝ)) * stab_sig < rep2s + repPi := by
+  dsimp only
+  obtain ⟨_, _, _, _, _, _, hps_lo, hps_hi, _, _⟩ := fluorine_F2_two_center_overlaps
+  obtain ⟨_, _, _, _, hr2_lo, hr2_hi, hrp_lo, hrp_hi⟩ := fluorine_F2_normal_ordering_and_pauli_budget
+  set s_ps := overlap2pSig ((253 / 100 : ℝ) * (1.41193e-10 / fA0))
+  have hHa_lo : (27.2113 : ℝ) < fHaInf := by norm_num [fHaInf, cHaInf, cHaJ, cMe, cC, cAlpha, cE]
+  have hHa_hi : fHaInf < (27.2115 : ℝ) := by norm_num [fHaInf, cHaInf, cHaJ, cMe, cC, cAlpha, cE]
+  have hden : (0 : ℝ) < 1 + s_ps := by linarith only [hps_lo]
+  have hfac : 2 * ((-0.73 : ℝ) * (1 + (7 / 4 : ℝ) * s_ps) / (1 + s_ps) - (-0.73)) =
+      -(2 * 0.73 * (3 / 4 : ℝ) * s_ps) / (1 + s_ps) := by
+    field_simp [hden.ne']; ring
+  have hq_lo : (-0.1752 : ℝ) < -(2 * 0.73 * (3 / 4 : ℝ) * s_ps) / (1 + s_ps) := by
+    rw [lt_div_iff₀ hden]; nlinarith only [hps_lo, hps_hi]
+  have hq_hi : -(2 * 0.73 * (3 / 4 : ℝ) * s_ps) / (1 + s_ps) < (-0.1749 : ℝ) := by
+    rw [div_lt_iff₀ hden]; nlinarith only [hps_lo, hps_hi]
+  rw [hfac]
+  refine ⟨by nlinarith only [hq_lo, hHa_lo, hHa_hi],
+    by nlinarith only [hq_hi, hHa_lo, hHa_hi],
+    by linarith only [hr2_lo, hrp_lo],
+    by linarith only [hr2_hi, hrp_hi],
+    by nlinarith only [hq_lo, hHa_hi, hr2_lo, hrp_lo]⟩
+
+/-- Certifies the nominal point-ion crossing radii (`1.027 Å < R_e(F₂)` vs `1.412 Å > R_e(HF)`),
+the `HF / F₂` vibrational-wavenumber (`4.51`) vs force-constant (`2.05`) ratios, the metallic
+trial minimum (`x = 1.20938`, `r_s = 0.82687 a₀`, `ε_* = -2.52320 Ha`, `E_coh = -178.257 eV`),
+and the `α ↔ β` solid transition thermal scale (`k_B · 45.6 K = 3.93 meV`). -/
+theorem fluorine_ionic_zeros_diatomic_ratios_and_metal_minimum :
+    let R0_F2 : ℝ := (fHaInf / (17.42282 - 3.4011895)) * (fA0 * 1e10)
+    let R0_HF : ℝ := (fHaInf / (13.5984346 - 3.4011895)) * (fA0 * 1e10)
+    let we_ratio : ℝ := 4138.32 / 916.64
+    let mF : ℝ := 18.99840316207
+    let mH : ℝ := 1.007825031898
+    let Ke_ratio : ℝ := ((mF * mH / (mF + mH)) / (mF / 2)) * we_ratio ^ 2
+    let x_min : ℝ := 1.20938
+    let eps_min : ℝ := 1.104951 * x_min ^ 2 - 3.736446 * x_min + 0.243370 * x_min ^ 3 -
+      0.44 * x_min / (1 + 7.8 * x_min)
+    let Ecoh_min : ℝ := -7 * eps_min * fHaInf - 658.876
+    let kBT_meV : ℝ := fKB * 45.6 / fE * 1000
+    1.026 < R0_F2 ∧ R0_F2 < 1.028 ∧
+      R0_F2 < 1.41193 ∧
+      1.411 < R0_HF ∧ R0_HF < 1.413 ∧
+      0.91680 < R0_HF ∧
+      4.51 < we_ratio ∧ we_ratio < 4.52 ∧
+      2.05 < Ke_ratio ∧ Ke_ratio < 2.06 ∧
+      0.8268 < 1 / x_min ∧ 1 / x_min < 0.8269 ∧
+      -2.52325 < eps_min ∧ eps_min < -2.52315 ∧
+      -178.27 < Ecoh_min ∧ Ecoh_min < -178.24 ∧
+      3.92 < kBT_meV ∧ kBT_meV < 3.94 := by
+  dsimp only
+  norm_num [fHaInf, cHaInf, cHaJ, fA0, cA0, fKB, cKB, fE, cE, cMe, cC, cAlpha, cHbar]
+
 end DoubleSpacetimeTheory

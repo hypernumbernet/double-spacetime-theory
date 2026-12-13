@@ -392,4 +392,177 @@ theorem fluorine_relaxed_rhf_brackets :
     by linarith only [wd4_hi, wd5_lo],
     by linarith only [wd5_hi, wd6_lo]⟩
 
+/-! ### 5. Exact Table 2 DZ neutral/anion orbitals, `2p` rms radial expansion, and 6-parameter
+projected-`2s` / variable-`1s` trial functions (`F⁺`, `F`, `F⁻`) -/
+
+/-- Exact rational radial expectation `⟨r²⟩ = ∫ R(r)² r⁴ dr / ∫ R(r)² r² dr`. -/
+def fRadExpR2 (R : RadPoly) : ℚ :=
+  radInt ((radMul R R).map fun (c, n, a) => (c, n + 4, a)) / radNormSq R
+
+/-- Exact rational radial expectation `⟨r⁻¹⟩ = ∫ R(r)² r dr / ∫ R(r)² r² dr`. -/
+def fRadExpInvR (R : RadPoly) : ℚ :=
+  radInt ((radMul R R).map fun (c, n, a) => (c, n + 1, a)) / radNormSq R
+
+/-- Exact Table 2 DZ neutral `F` and fluoride `F⁻` orbitals (5-decimal parameters). -/
+def fTab2_2sI : RadPoly := fOrb2sOrth (320131 / 100000)
+def fTab2_2pI : RadPoly := [(1, 1, 182273 / 100000), (386364 / 100000, 1, 415033 / 100000)]
+def fTab2_2sFm : RadPoly := fOrb2sOrth (314597 / 100000)
+def fTab2_2pFm : RadPoly := [(1, 1, 147493 / 100000), (660914 / 100000, 1, 379127 / 100000)]
+
+def fTab2_neutral_g : ℚ :=
+  fValEffH fTab2_2pI 1 + 2 * radJ fTab2_2sI fTab2_2pI - (1 / 3 : ℚ) * radGk fTab2_2sI fTab2_2pI 1
+
+/-- Exact rational verification of Table 2 DZ energies for `F` (`-99.170105 Ha`) and `F⁻`
+(`-99.173080 Ha`), neutral DZ integrals (`g = -3.976123`, `F⁰_{pp} = 0.853664`,
+`F²_{pp} = 0.377462 Ha`), and `2p` mean-square radii for `F⁺`, `F`, and `F⁻`. -/
+theorem fluorine_table2_neutral_anion_exact :
+    (-99.170106 : ℚ) < fShell2pnTerm 5 (-4 / 5) fTab2_2sI fTab2_2pI ∧
+      fShell2pnTerm 5 (-4 / 5) fTab2_2sI fTab2_2pI < -99.170104 ∧
+    (-99.173081 : ℚ) < fShell2pnTerm 6 (-6 / 5) fTab2_2sFm fTab2_2pFm ∧
+      fShell2pnTerm 6 (-6 / 5) fTab2_2sFm fTab2_2pFm < -99.173079 ∧
+    (-3.976124 : ℚ) < fTab2_neutral_g ∧ fTab2_neutral_g < -3.976122 ∧
+    (0.853663 : ℚ) < radJ fTab2_2pI fTab2_2pI ∧ radJ fTab2_2pI fTab2_2pI < 0.853665 ∧
+    (0.377461 : ℚ) < radFk fTab2_2pI 2 ∧ radFk fTab2_2pI 2 < 0.377463 ∧
+    (1.198264 : ℚ) < fRadExpR2 fTab2_2pII ∧ fRadExpR2 fTab2_2pII < 1.198266 ∧
+    (1.535033 : ℚ) < fRadExpR2 fTab2_2pI ∧ fRadExpR2 fTab2_2pI < 1.535035 ∧
+    (2.095774 : ℚ) < fRadExpR2 fTab2_2pFm ∧ fRadExpR2 fTab2_2pFm < 2.095776 := by
+  decide +kernel
+
+/-- Exact Table 2 DZ thresholds, frozen-orbital affinity (`-3.843 eV`), relaxation gain
+(`+3.924 eV`), angular gain (`4.109 eV`), and `2p` rms radial expansion
+(`57.93 pm < 65.56 pm < 76.61 pm`). -/
+theorem fluorine_table2_neutral_anion_and_rms_radii :
+    let E_Fp : ℝ := (fShell2pnTerm 4 (-3 / 5) fTab2_2sII fTab2_2pII : ℝ)
+    let E_F : ℝ := (fShell2pnTerm 5 (-4 / 5) fTab2_2sI fTab2_2pI : ℝ)
+    let E_Fm : ℝ := (fShell2pnTerm 6 (-6 / 5) fTab2_2sFm fTab2_2pFm : ℝ)
+    let g_val : ℝ := (fTab2_neutral_g : ℝ)
+    let F0 : ℝ := (radJ fTab2_2pI fTab2_2pI : ℝ)
+    let F2 : ℝ := (radFk fTab2_2pI 2 : ℝ)
+    let EA_frz : ℝ := -(g_val + 5 * F0 - (2 / 5 : ℝ) * F2) * fHa19
+    let I1_dz : ℝ := (E_Fp - E_F) * fHa19
+    let EA_dz : ℝ := (E_F - E_Fm) * fHa19
+    let ang_gain : ℝ := (2 / 5 : ℝ) * F2 * fHa19
+    let r_Fp : ℝ := Real.sqrt (fRadExpR2 fTab2_2pII : ℝ) * (fA0 * 1e12)
+    let r_F : ℝ := Real.sqrt (fRadExpR2 fTab2_2pI : ℝ) * (fA0 * 1e12)
+    let r_Fm : ℝ := Real.sqrt (fRadExpR2 fTab2_2pFm : ℝ) * (fA0 * 1e12)
+    14.545 < I1_dz ∧ I1_dz < 14.547 ∧
+      0.080 < EA_dz ∧ EA_dz < 0.082 ∧
+      -3.844 < EA_frz ∧ EA_frz < -3.842 ∧
+      3.923 < EA_dz - EA_frz ∧ EA_dz - EA_frz < 3.925 ∧
+      4.108 < ang_gain ∧ ang_gain < 4.110 ∧
+      57.92 < r_Fp ∧ r_Fp < 57.94 ∧
+      65.55 < r_F ∧ r_F < 65.58 ∧
+      76.59 < r_Fm ∧ r_Fm < 76.62 := by
+  dsimp only
+  obtain ⟨_, _, _, _, _, _, hFp_lo_q, hFp_hi_q, _⟩ := fluorine_table2_cation_exact
+  obtain ⟨hF_lo_q, hF_hi_q, hFm_lo_q, hFm_hi_q, hg_lo_q, hg_hi_q, hf0_lo_q, hf0_hi_q,
+    hf2_lo_q, hf2_hi_q, hr4_lo_q, hr4_hi_q, hr5_lo_q, hr5_hi_q, hr6_lo_q, hr6_hi_q⟩ :=
+    fluorine_table2_neutral_anion_exact
+  have hFp_lo := rat_lt_realCast (x := (-98.635538 : ℝ)) (by norm_num) hFp_lo_q
+  have hFp_hi := realCast_lt_rat hFp_hi_q (x := (-98.635536 : ℝ)) (by norm_num)
+  have hF_lo := rat_lt_realCast (x := (-99.170106 : ℝ)) (by norm_num) hF_lo_q
+  have hF_hi := realCast_lt_rat hF_hi_q (x := (-99.170104 : ℝ)) (by norm_num)
+  have hFm_lo := rat_lt_realCast (x := (-99.173081 : ℝ)) (by norm_num) hFm_lo_q
+  have hFm_hi := realCast_lt_rat hFm_hi_q (x := (-99.173079 : ℝ)) (by norm_num)
+  have hg_lo := rat_lt_realCast (x := (-3.976124 : ℝ)) (by norm_num) hg_lo_q
+  have hg_hi := realCast_lt_rat hg_hi_q (x := (-3.976122 : ℝ)) (by norm_num)
+  have hf0_lo := rat_lt_realCast (x := (0.853663 : ℝ)) (by norm_num) hf0_lo_q
+  have hf0_hi := realCast_lt_rat hf0_hi_q (x := (0.853665 : ℝ)) (by norm_num)
+  have hf2_lo := rat_lt_realCast (x := (0.377461 : ℝ)) (by norm_num) hf2_lo_q
+  have hf2_hi := realCast_lt_rat hf2_hi_q (x := (0.377463 : ℝ)) (by norm_num)
+  have hr4_lo := rat_lt_realCast (x := (1.198264 : ℝ)) (by norm_num) hr4_lo_q
+  have hr4_hi := realCast_lt_rat hr4_hi_q (x := (1.198266 : ℝ)) (by norm_num)
+  have hr5_lo := rat_lt_realCast (x := (1.535033 : ℝ)) (by norm_num) hr5_lo_q
+  have hr5_hi := realCast_lt_rat hr5_hi_q (x := (1.535035 : ℝ)) (by norm_num)
+  have hr6_lo := rat_lt_realCast (x := (2.095774 : ℝ)) (by norm_num) hr6_lo_q
+  have hr6_hi := realCast_lt_rat hr6_hi_q (x := (2.095776 : ℝ)) (by norm_num)
+  obtain ⟨hHa_lo, hHa_hi⟩ := fHa19_bounds
+  have ha0_lo : (52.9177 : ℝ) < fA0 * 1e12 := by norm_num [fA0, cA0]
+  have ha0_hi : fA0 * 1e12 < (52.9178 : ℝ) := by norm_num [fA0, cA0]
+  have hsq4_lo : (1.09465 : ℝ) < Real.sqrt (fRadExpR2 fTab2_2pII : ℝ) := by
+    rw [Real.lt_sqrt (by norm_num)]; linarith only [hr4_lo]
+  have hsq4_hi : Real.sqrt (fRadExpR2 fTab2_2pII : ℝ) < (1.09466 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]; linarith only [hr4_hi]
+  have hsq5_lo : (1.23896 : ℝ) < Real.sqrt (fRadExpR2 fTab2_2pI : ℝ) := by
+    rw [Real.lt_sqrt (by norm_num)]; linarith only [hr5_lo]
+  have hsq5_hi : Real.sqrt (fRadExpR2 fTab2_2pI : ℝ) < (1.23897 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]; linarith only [hr5_hi]
+  have hsq6_lo : (1.44767 : ℝ) < Real.sqrt (fRadExpR2 fTab2_2pFm : ℝ) := by
+    rw [Real.lt_sqrt (by norm_num)]; linarith only [hr6_lo]
+  have hsq6_hi : Real.sqrt (fRadExpR2 fTab2_2pFm : ℝ) < (1.44769 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]; linarith only [hr6_hi]
+  refine ⟨by nlinarith only [hFp_lo, hF_hi, hHa_lo], by nlinarith only [hFp_hi, hF_lo, hHa_hi],
+    by nlinarith only [hF_lo, hFm_hi, hHa_lo], by nlinarith only [hF_hi, hFm_lo, hHa_hi],
+    by nlinarith only [hg_hi, hf0_hi, hf2_lo, hHa_hi],
+    by nlinarith only [hg_lo, hf0_lo, hf2_hi, hHa_lo],
+    by nlinarith only [hF_lo, hFm_hi, hg_lo, hf0_lo, hf2_hi, hHa_lo],
+    by nlinarith only [hF_hi, hFm_lo, hg_hi, hf0_hi, hf2_lo, hHa_hi],
+    by nlinarith only [hf2_lo, hHa_lo], by nlinarith only [hf2_hi, hHa_hi],
+    by nlinarith only [hsq4_lo, ha0_lo], by nlinarith only [hsq4_hi, ha0_hi],
+    by nlinarith only [hsq5_lo, ha0_lo], by nlinarith only [hsq5_hi, ha0_hi],
+    by nlinarith only [hsq6_lo, ha0_lo], by nlinarith only [hsq6_hi, ha0_hi]⟩
+
+/-- Projected `2s` orbital orthogonal to a variable `1s(a)` core:
+`R_{2s} = (r - t) e^{-b r} - (⟨1s|s₀⟩ / ⟨1s|1s⟩) e^{-a r}`. -/
+def fProj2s (a b t : ℚ) : RadPoly :=
+  let r1 : RadPoly := [(1, 0, a)]
+  let s0 : RadPoly := [(1, 1, b), (-t, 0, b)]
+  let c0 : ℚ := -radOverlap r1 s0 / radOverlap r1 r1
+  (c0, 0, a) :: s0
+
+def fProj1s_Fp : RadPoly := [(1, 0, 8658777 / 1000000)]
+def fProj2s_Fp : RadPoly := fProj2s (8658777 / 1000000) (2828324 / 1000000) (93437 / 1000000)
+def fProj2p_Fp : RadPoly := [(1, 1, 2181861 / 1000000), (2317823 / 1000000, 1, 4528533 / 1000000)]
+
+def fProj1s_F : RadPoly := [(1, 0, 8653780 / 1000000)]
+def fProj2s_F : RadPoly := fProj2s (8653780 / 1000000) (2689546 / 1000000) (65036 / 1000000)
+def fProj2p_F : RadPoly := [(1, 1, 1847032 / 1000000), (3751351 / 1000000, 1, 4176595 / 1000000)]
+
+def fProj1s_Fm : RadPoly := [(1, 0, 8650822 / 1000000)]
+def fProj2s_Fm : RadPoly := fProj2s (8650822 / 1000000) (2584465 / 1000000) (37571 / 1000000)
+def fProj2p_Fm : RadPoly := [(1, 1, 1511054 / 1000000), (6262477 / 1000000, 1, 3831984 / 1000000)]
+
+/-- Exact rational verification of the 6-parameter projected-`2s`, variable-`1s`, DZ-`2p`
+trial functions for `F⁺` (`-98.796741 Ha`), `F` (`-99.360867 Ha`), and `F⁻` (`-99.387029 Ha`)
+with exact core–valence orthogonality `⟨1s|2s⟩ = 0`. -/
+theorem fluorine_projected_six_param_exact :
+    radOverlap fProj1s_Fp fProj2s_Fp = 0 ∧
+    radOverlap fProj1s_F fProj2s_F = 0 ∧
+    radOverlap fProj1s_Fm fProj2s_Fm = 0 ∧
+    (-98.796742 : ℚ) < fFullRHFEnergy 4 (-3 / 5) fProj1s_Fp fProj2s_Fp fProj2p_Fp ∧
+      fFullRHFEnergy 4 (-3 / 5) fProj1s_Fp fProj2s_Fp fProj2p_Fp < -98.796740 ∧
+    (-99.360868 : ℚ) < fFullRHFEnergy 5 (-4 / 5) fProj1s_F fProj2s_F fProj2p_F ∧
+      fFullRHFEnergy 5 (-4 / 5) fProj1s_F fProj2s_F fProj2p_F < -99.360866 ∧
+    (-99.387030 : ℚ) < fFullRHFEnergy 6 (-6 / 5) fProj1s_Fm fProj2s_Fm fProj2p_Fm ∧
+      fFullRHFEnergy 6 (-6 / 5) fProj1s_Fm fProj2s_Fm fProj2p_Fm < -99.387028 := by
+  decide +kernel
+
+/-- Resulting `I₁ = 15.350 eV`, `EA = 0.712 eV`, and charge-transfer gap `14.638 eV` for the
+6-parameter projected-`2s`, variable-`1s`, DZ-`2p` trial space. -/
+theorem fluorine_projected_six_param_brackets :
+    let E_Fp : ℝ := (fFullRHFEnergy 4 (-3 / 5) fProj1s_Fp fProj2s_Fp fProj2p_Fp : ℝ)
+    let E_F : ℝ := (fFullRHFEnergy 5 (-4 / 5) fProj1s_F fProj2s_F fProj2p_F : ℝ)
+    let E_Fm : ℝ := (fFullRHFEnergy 6 (-6 / 5) fProj1s_Fm fProj2s_Fm fProj2p_Fm : ℝ)
+    let I1_p : ℝ := (E_Fp - E_F) * fHa19
+    let EA_p : ℝ := (E_F - E_Fm) * fHa19
+    15.349 < I1_p ∧ I1_p < 15.351 ∧
+      0.711 < EA_p ∧ EA_p < 0.713 ∧
+      14.637 < I1_p - EA_p ∧ I1_p - EA_p < 14.640 := by
+  dsimp only
+  obtain ⟨_, _, _, hFp_lo_q, hFp_hi_q, hF_lo_q, hF_hi_q, hFm_lo_q, hFm_hi_q⟩ :=
+    fluorine_projected_six_param_exact
+  have hFp_lo := rat_lt_realCast (x := (-98.796742 : ℝ)) (by norm_num) hFp_lo_q
+  have hFp_hi := realCast_lt_rat hFp_hi_q (x := (-98.796740 : ℝ)) (by norm_num)
+  have hF_lo := rat_lt_realCast (x := (-99.360868 : ℝ)) (by norm_num) hF_lo_q
+  have hF_hi := realCast_lt_rat hF_hi_q (x := (-99.360866 : ℝ)) (by norm_num)
+  have hFm_lo := rat_lt_realCast (x := (-99.387030 : ℝ)) (by norm_num) hFm_lo_q
+  have hFm_hi := realCast_lt_rat hFm_hi_q (x := (-99.387028 : ℝ)) (by norm_num)
+  obtain ⟨hHa_lo, hHa_hi⟩ := fHa19_bounds
+  refine ⟨by nlinarith only [hFp_lo, hF_hi, hHa_lo],
+    by nlinarith only [hFp_hi, hF_lo, hHa_hi],
+    by nlinarith only [hF_lo, hFm_hi, hHa_lo],
+    by nlinarith only [hF_hi, hFm_lo, hHa_hi],
+    by nlinarith only [hFp_lo, hF_hi, hFm_lo, hHa_lo, hHa_hi],
+    by nlinarith only [hFp_hi, hF_lo, hFm_hi, hHa_lo, hHa_hi]⟩
+
 end DoubleSpacetimeTheory

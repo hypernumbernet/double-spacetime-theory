@@ -644,4 +644,165 @@ theorem fluorine_cation_ladder_and_fii_ci :
     by nlinarith only [h1s_lo, h2_hi, hHa_lo], by nlinarith only [h1s_hi, h2_lo, hHa_hi],
     by nlinarith only [hci_lo, h2_hi, hHa_lo], by nlinarith only [hci_hi, h2_lo, hHa_hi]⟩
 
+/-! ### 6. NIST experimental comparisons (`F VIII` X-ray triplet, `F VII` doublet) and exact
+Table 2 `F V`–`F II` orbitals & `F II` `{2s² 2p⁴, 2p⁶} ¹S₀` CI -/
+
+/-- Experimental NIST comparison for the `F VIII` soft X-ray `w, i, f` triplet
+(`1.6807, 1.6951, 1.7153 nm`) and the `F VII` `2²P°_{3/2, 1/2} → 2²S_{1/2}` resonance doublet
+(`88.31, 89.08 nm`, statistically weighted mean `88.57 nm`):
+- All three `F VIII` variational lines agree with experiment within `0.06%`.
+- The frozen-core `F VII` resonance wavelength (`89.51 nm`) agrees with the weighted doublet
+  mean within `1.1%`. -/
+theorem fluorine_viii_and_vii_nist_comparisons :
+    let E_11S : ℝ := fHyll6E
+    let E_23S : ℝ := (fExc2SEnergy (17 / 4) false : ℝ)
+    let E_23P : ℝ := (fExc2PEnergy (33 / 4) false : ℝ)
+    let E_21P : ℝ := (fExc2PEnergy (79 / 10) true : ℝ)
+    let lam_w : ℝ := fHcNm / ((E_21P - E_11S) * fHa19)
+    let lam_i : ℝ := fHcNm / ((E_23P - E_11S) * fHa19)
+    let lam_f : ℝ := fHcNm / ((E_23S - E_11S) * fHa19)
+    let lam_vii : ℝ := fHcNm / (((fDetEnergy fOrb2pVII 1 : ℝ) - (fDetEnergy fOrb2sVII 0 : ℝ)) * fHa19)
+    let lam_vii_mean : ℝ := (4 * 88.31 + 2 * 89.08) / 6
+    |lam_w - 1.6807| / 1.6807 < 0.0006 ∧
+      |lam_i - 1.6951| / 1.6951 < 0.0006 ∧
+      |lam_f - 1.7153| / 1.7153 < 0.0006 ∧
+      88.56 < lam_vii_mean ∧ lam_vii_mean < 88.57 ∧
+      |lam_vii - lam_vii_mean| / lam_vii_mean < 0.011 := by
+  dsimp only
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, hw_lo, hw_hi, hi_lo, hi_hi, hf_lo, hf_hi, _⟩ :=
+    fluorine_viii_excited_crossing_and_lines
+  obtain ⟨_, _, _, _, _, _, _, _, hv_lo, hv_hi, _⟩ := fluorine_vii_cliff_and_resonance
+  refine ⟨?_, ?_, ?_, by norm_num, by norm_num, ?_⟩
+  · rw [div_lt_iff₀ (by norm_num), abs_lt]; constructor <;> linarith
+  · rw [div_lt_iff₀ (by norm_num), abs_lt]; constructor <;> linarith
+  · rw [div_lt_iff₀ (by norm_num), abs_lt]; constructor <;> linarith
+  · rw [div_lt_iff₀ (by norm_num), abs_lt]; constructor <;> linarith
+
+/-- Exact Table 2 DZ orbitals for `F V`, `F IV`, `F III`, and `F II` (5-decimal parameters). -/
+def fTab2_2sV : RadPoly := fOrb2sOrth (364865 / 100000)
+def fTab2_2pV : RadPoly := [(1, 1, 309842 / 100000), (55011 / 100000, 1, 593598 / 100000)]
+def fTab2_2sIV : RadPoly := fOrb2sOrth (352043 / 100000)
+def fTab2_2pIV : RadPoly := [(1, 1, 281741 / 100000), (88498 / 100000, 1, 537934 / 100000)]
+def fTab2_2sIII : RadPoly := fOrb2sOrth (339628 / 100000)
+def fTab2_2pIII : RadPoly := [(1, 1, 253303 / 100000), (135426 / 100000, 1, 495870 / 100000)]
+def fTab2_2sII : RadPoly := fOrb2sOrth (328941 / 100000)
+def fTab2_2pII : RadPoly := [(1, 1, 216633 / 100000), (235009 / 100000, 1, 451680 / 100000)]
+
+def fTab2_II_2p6 : ℚ :=
+  fFrozenCoreQ + 6 * fValEffH fTab2_2pII 1 + 15 * radJ fTab2_2pII fTab2_2pII -
+    (6 / 5 : ℚ) * radFk fTab2_2pII 2
+
+def fTab2_II_H12Sq : ℚ := (1 / 3 : ℚ) * (radGk fTab2_2sII fTab2_2pII 1) ^ 2
+
+/-- Exact rational verification of Table 2 DZ cation ground energies (`-92.042000`, `-95.201455`,
+`-97.452902`, `-98.635537 Ha`) and `F II` `F²_{pp} = 0.428674 Ha` and `{2s² 2p⁴, 2p⁶} ¹S₀` CI
+matrix elements. -/
+theorem fluorine_table2_cation_exact :
+    (-92.042001 : ℚ) < fShell2pnTerm 1 0 fTab2_2sV fTab2_2pV ∧
+      fShell2pnTerm 1 0 fTab2_2sV fTab2_2pV < -92.041999 ∧
+    (-95.201456 : ℚ) < fShell2pnTerm 2 (-1 / 5) fTab2_2sIV fTab2_2pIV ∧
+      fShell2pnTerm 2 (-1 / 5) fTab2_2sIV fTab2_2pIV < -95.201454 ∧
+    (-97.452903 : ℚ) < fShell2pnTerm 3 (-3 / 5) fTab2_2sIII fTab2_2pIII ∧
+      fShell2pnTerm 3 (-3 / 5) fTab2_2sIII fTab2_2pIII < -97.452901 ∧
+    (-98.635538 : ℚ) < fShell2pnTerm 4 (-3 / 5) fTab2_2sII fTab2_2pII ∧
+      fShell2pnTerm 4 (-3 / 5) fTab2_2sII fTab2_2pII < -98.635536 ∧
+    (0.428673 : ℚ) < radFk fTab2_2pII 2 ∧ radFk fTab2_2pII 2 < 0.428675 ∧
+    (-96.890471 : ℚ) < fTab2_II_2p6 ∧ fTab2_II_2p6 < -96.890469 ∧
+    (0.118284 : ℚ) < fTab2_II_H12Sq ∧ fTab2_II_H12Sq < 0.118286 := by
+  decide +kernel
+
+/-- Exact verification of the `F II` `{2s² 2p⁴, 2p⁶} ¹S₀` selective CI numbers in Section 5.1:
+- `Δ_D = 2.800 eV`, `Δ_S = 6.999 eV`, off-diagonal `9.359 eV`, `Δ_prom = 47.486 eV`;
+- Lower eigenvalue `4.940 eV`, promoted `2p⁶` weight `4.62%`, compressed ratio `0.765`;
+- Observed `³P` centroid `168.123 cm⁻¹`, observed `(¹D, ¹S)` at `(2.567, 5.548) eV`, ratio `1.161`. -/
+theorem fluorine_fii_selective_ci_and_observed_centroid :
+    let F2 : ℝ := (radFk fTab2_2pII 2 : ℝ)
+    let E3P : ℝ := (fShell2pnTerm 4 (-3 / 5) fTab2_2sII fTab2_2pII : ℝ)
+    let E2p6 : ℝ := (fTab2_II_2p6 : ℝ)
+    let H12Sq : ℝ := (fTab2_II_H12Sq : ℝ)
+    let dD : ℝ := (6 / 25 : ℝ) * F2 * fHaInf
+    let dS : ℝ := (3 / 5 : ℝ) * F2 * fHaInf
+    let dProm : ℝ := (E2p6 - E3P) * fHaInf
+    let offSq : ℝ := H12Sq * fHaInf ^ 2
+    let E_lo : ℝ := (dS + dProm - Real.sqrt ((dS - dProm) ^ 2 + 4 * offSq)) / 2
+    let wt : ℝ := offSq / ((dProm - E_lo) ^ 2 + offSq)
+    let cg_cm : ℝ := (5 * 0 + 3 * 341.1400 + 1 * 489.6845) / 9
+    let obs_D : ℝ := (20873.4 - cg_cm) * fCmToEv
+    let obs_S : ℝ := (44918.1 - cg_cm) * fCmToEv
+    2.799 < dD ∧ dD < 2.801 ∧
+      6.998 < dS ∧ dS < 7.000 ∧
+      9.358 < Real.sqrt offSq ∧ Real.sqrt offSq < 9.360 ∧
+      47.484 < dProm ∧ dProm < 47.488 ∧
+      4.938 < E_lo ∧ E_lo < 4.942 ∧
+      0.0461 < wt ∧ wt < 0.0463 ∧
+      0.763 < (E_lo - dD) / dD ∧ (E_lo - dD) / dD < 0.766 ∧
+      168.122 < cg_cm ∧ cg_cm < 168.124 ∧
+      2.566 < obs_D ∧ obs_D < 2.568 ∧
+      5.547 < obs_S ∧ obs_S < 5.549 ∧
+      1.160 < (obs_S - obs_D) / obs_D ∧ (obs_S - obs_D) / obs_D < 1.162 := by
+  dsimp only
+  obtain ⟨_, _, _, _, _, _, h3p_lo_q, h3p_hi_q, hf2_lo_q, hf2_hi_q, hp6_lo_q, hp6_hi_q,
+    hc_lo_q, hc_hi_q⟩ := fluorine_table2_cation_exact
+  have h3p_lo := rat_lt_realCast (x := (-98.635538 : ℝ)) (by norm_num) h3p_lo_q
+  have h3p_hi := realCast_lt_rat h3p_hi_q (x := (-98.635536 : ℝ)) (by norm_num)
+  have hf2_lo := rat_lt_realCast (x := (0.428673 : ℝ)) (by norm_num) hf2_lo_q
+  have hf2_hi := realCast_lt_rat hf2_hi_q (x := (0.428675 : ℝ)) (by norm_num)
+  have hp6_lo := rat_lt_realCast (x := (-96.890471 : ℝ)) (by norm_num) hp6_lo_q
+  have hp6_hi := realCast_lt_rat hp6_hi_q (x := (-96.890469 : ℝ)) (by norm_num)
+  have hc_lo := rat_lt_realCast (x := (0.118284 : ℝ)) (by norm_num) hc_lo_q
+  have hc_hi := realCast_lt_rat hc_hi_q (x := (0.118286 : ℝ)) (by norm_num)
+  have hHa_lo : (27.211386 : ℝ) < fHaInf := by norm_num [fHaInf, cHaInf, cHaJ, cMe, cC, cAlpha, cE]
+  have hHa_hi : fHaInf < (27.211387 : ℝ) := by norm_num [fHaInf, cHaInf, cHaJ, cMe, cC, cAlpha, cE]
+  set dD : ℝ := (6 / 25 : ℝ) * (radFk fTab2_2pII 2 : ℝ) * fHaInf
+  set dS : ℝ := (3 / 5 : ℝ) * (radFk fTab2_2pII 2 : ℝ) * fHaInf
+  set dProm : ℝ := ((fTab2_II_2p6 : ℝ) - (fShell2pnTerm 4 (-3 / 5) fTab2_2sII fTab2_2pII : ℝ)) * fHaInf
+  set offSq : ℝ := (fTab2_II_H12Sq : ℝ) * fHaInf ^ 2
+  have hdD_lo : (2.7995 : ℝ) < dD := by dsimp only [dD]; nlinarith only [hf2_lo, hHa_lo]
+  have hdD_hi : dD < (2.7997 : ℝ) := by dsimp only [dD]; nlinarith only [hf2_hi, hHa_hi]
+  have hdS_lo : (6.9987 : ℝ) < dS := by dsimp only [dS]; nlinarith only [hf2_lo, hHa_lo]
+  have hdS_hi : dS < (6.9992 : ℝ) := by dsimp only [dS]; nlinarith only [hf2_hi, hHa_hi]
+  have hdP_lo : (47.4850 : ℝ) < dProm := by dsimp only [dProm]; nlinarith only [hp6_lo, h3p_hi, hHa_lo]
+  have hdP_hi : dProm < (47.4865 : ℝ) := by dsimp only [dProm]; nlinarith only [hp6_hi, h3p_lo, hHa_hi]
+  have hoff_lo : (87.583 : ℝ) < offSq := by
+    dsimp only [offSq]
+    have hHa2 : (740.459 : ℝ) < fHaInf ^ 2 := by nlinarith only [hHa_lo]
+    nlinarith only [hc_lo, hHa2]
+  have hoff_hi : offSq < (87.588 : ℝ) := by
+    dsimp only [offSq]
+    have hHa2 : fHaInf ^ 2 < (740.460 : ℝ) := by nlinarith only [hHa_lo, hHa_hi]
+    nlinarith only [hc_hi, hHa2]
+  have hsqrt_off_lo : (9.358 : ℝ) < Real.sqrt offSq := by
+    rw [Real.lt_sqrt (by norm_num)]; linarith only [hoff_lo]
+  have hsqrt_off_hi : Real.sqrt offSq < (9.360 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]; linarith only [hoff_hi]
+  set disc : ℝ := (dS - dProm) ^ 2 + 4 * offSq
+  have hdiff_lo : (-40.488 : ℝ) < dS - dProm := by linarith only [hdS_lo, hdP_hi]
+  have hdiff_hi : dS - dProm < (-40.485 : ℝ) := by linarith only [hdS_hi, hdP_lo]
+  have hdisc_lo : (44.602 : ℝ) < Real.sqrt disc := by
+    rw [Real.lt_sqrt (by norm_num)]; dsimp only [disc]; nlinarith only [hdiff_lo, hdiff_hi, hoff_lo]
+  have hdisc_hi : Real.sqrt disc < (44.606 : ℝ) := by
+    rw [Real.sqrt_lt' (by norm_num)]; dsimp only [disc]; nlinarith only [hdiff_lo, hdiff_hi, hoff_hi]
+  set E_lo : ℝ := (dS + dProm - Real.sqrt disc) / 2
+  have hE_lo : (4.9385 : ℝ) < E_lo := by dsimp only [E_lo]; linarith only [hdS_lo, hdP_lo, hdisc_hi]
+  have hE_hi : E_lo < (4.942 : ℝ) := by dsimp only [E_lo]; linarith only [hdS_hi, hdP_hi, hdisc_lo]
+  have hgap_lo : (42.543 : ℝ) < dProm - E_lo := by linarith only [hdP_lo, hE_hi]
+  have hgap_hi : dProm - E_lo < (42.548 : ℝ) := by linarith only [hdP_hi, hE_lo]
+  have hden_pos : (0 : ℝ) < (dProm - E_lo) ^ 2 + offSq := by positivity
+  have hcm_lo : (1.2398419e-4 : ℝ) < fCmToEv := by norm_num [fCmToEv, cCmToEv, cH, cC, cE]
+  have hcm_hi : fCmToEv < (1.2398420e-4 : ℝ) := by norm_num [fCmToEv, cCmToEv, cH, cC, cE]
+  refine ⟨by linarith, by linarith, by linarith, by linarith,
+    hsqrt_off_lo, hsqrt_off_hi, by linarith, by linarith,
+    by linarith, by linarith, ?_, ?_, ?_, ?_,
+    by norm_num, by norm_num, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [lt_div_iff₀ hden_pos]; nlinarith only [hoff_lo, hoff_hi, hgap_lo, hgap_hi]
+  · rw [div_lt_iff₀ hden_pos]; nlinarith only [hoff_lo, hoff_hi, hgap_lo, hgap_hi]
+  · rw [lt_div_iff₀ (by linarith only [hdD_lo])]; nlinarith only [hE_lo, hdD_hi]
+  · rw [div_lt_iff₀ (by linarith only [hdD_lo])]; nlinarith only [hE_hi, hdD_lo]
+  · nlinarith only [hcm_lo]
+  · nlinarith only [hcm_hi]
+  · nlinarith only [hcm_lo]
+  · nlinarith only [hcm_hi]
+  · rw [lt_div_iff₀ (by nlinarith only [hcm_lo])]; nlinarith only [hcm_lo, hcm_hi]
+  · rw [div_lt_iff₀ (by nlinarith only [hcm_lo])]; nlinarith only [hcm_lo, hcm_hi]
+
 end DoubleSpacetimeTheory

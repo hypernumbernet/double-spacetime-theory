@@ -523,6 +523,44 @@ theorem oxygen_ion_dirac_and_isotope_brackets :
       804.4 < iso18_eV * oE / oH / 1e9 ∧ iso18_eV * oE / oH / 1e9 < 804.5 := by
   norm_num
 
+/-- Exact Sommerfeld–Dirac `1s_{1/2}` binding energy of `¹⁶O⁷⁺` (`871.4776 eV`, relativistic
+shift `-743.152 meV`, excess `+67.73 meV` over NIST `871.40991 eV` matching the `+67.78 meV`
+QED `1s` Lamb shift) and relativistic Dirac Lyman-α doublet (`2p_{3/2} → 1s_{1/2}` at
+`653.746 eV`, `1.8965 nm`; `2p_{1/2} → 1s_{1/2}` at `653.561 eV`, `1.8971 nm`). -/
+theorem oxygen_ion_exact_sommerfeld_dirac_and_lyman_doublet :
+    let mu16_c2_eV : ℝ := (oMe / (1 + oMe / oM16)) * oC ^ 2 / oE
+    let E1s_SD : ℝ := -mu16_c2_eV * (1 - Real.sqrt (1 - (8 * oAlpha) ^ 2))
+    let shift_SD_meV : ℝ := (E1s_SD - (-64 * oRy16)) * 1e3
+    let qed_res_meV : ℝ := (-E1s_SD - 871.40991) * 1e3
+    let lyA1_eV : ℝ := 48 * oRy16 + (1024 - 64) * oAlpha ^ 2 * oRy16
+    let lyA2_eV : ℝ := 48 * oRy16 + (1024 - 320) * oAlpha ^ 2 * oRy16
+    (-871.4777 : ℝ) < E1s_SD ∧ E1s_SD < -871.4776 ∧
+      (-743.16 : ℝ) < shift_SD_meV ∧ shift_SD_meV < -743.14 ∧
+      67.72 < qed_res_meV ∧ qed_res_meV < 67.74 ∧
+      653.746 < lyA1_eV ∧ lyA1_eV < 653.747 ∧
+      653.560 < lyA2_eV ∧ lyA2_eV < 653.562 ∧
+      1.8965 < oHcNm / lyA1_eV ∧ oHcNm / lyA1_eV < 1.8966 ∧
+      1.8970 < oHcNm / lyA2_eV ∧ oHcNm / lyA2_eV < 1.8971 := by
+  dsimp only
+  have hsq_lo : (0.99829450229 : ℝ) < Real.sqrt (1 - (8 * oAlpha) ^ 2) :=
+    Real.lt_sqrt_of_sq_lt (by norm_num)
+  have hsq_hi : Real.sqrt (1 - (8 * oAlpha) ^ 2) < (0.99829450230 : ℝ) :=
+    sqrt_lt_of_lt_sq (by norm_num) (by norm_num) (by norm_num)
+  set mc2 : ℝ := (oMe / (1 + oMe / oM16)) * oC ^ 2 / oE
+  have hmc2_lo : (510981.4195 : ℝ) < mc2 := by norm_num [mc2]
+  have hmc2_hi : mc2 < (510981.4205 : ℝ) := by norm_num [mc2]
+  have hE_lo : (-871.477644 : ℝ) < -mc2 * (1 - Real.sqrt (1 - (8 * oAlpha) ^ 2)) := by
+    nlinarith only [hmc2_lo, hmc2_hi, hsq_lo]
+  have hE_hi : -mc2 * (1 - Real.sqrt (1 - (8 * oAlpha) ^ 2)) < (-871.477636 : ℝ) := by
+    nlinarith only [hmc2_lo, hmc2_hi, hsq_hi]
+  have hnr_lo : (-870.734489 : ℝ) < -64 * oRy16 := by norm_num
+  have hnr_hi : -64 * oRy16 < (-870.734487 : ℝ) := by norm_num
+  refine ⟨by linarith only [hE_lo], by linarith only [hE_hi],
+    by linarith only [hE_lo, hnr_hi], by linarith only [hE_hi, hnr_lo],
+    by linarith only [hE_hi], by linarith only [hE_lo],
+    by norm_num, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, by norm_num, by norm_num⟩
+
 /-! ### 4. Exact nine-body center-of-mass separation and twenty-eight-pair mass polarization -/
 
 private lemma oxygen_nine_body_cm_1d {M m : ℝ} (hM : 0 < M) (hm : 0 < m)
