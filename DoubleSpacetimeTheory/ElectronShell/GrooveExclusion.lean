@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -31,11 +32,17 @@ that ceiling is smaller than `(4 / (Z α)) (ℓ_E / ℓ_C)`. The quadratic estim
 `ℏ² / (2 m_e ℓ_E²)`, whose ratio is `2 a₀ / (Z ℓ_E)`, is the opposite asymptotic
 `ℓ_E ≫ ℓ_C`. It is strictly larger than `T_rel` at every finite scale.
 
-The comparison `⟨H - m_e c²⟩ ≥ (ℏ c / ℓ_E) (1 - Z α / 4)` is conditional. It
-assumes a kinetic expectation at least `ℏ c / ℓ_E`. The dispersion itself lies
-strictly below that scale, by the same Compton bracket. Replacing `ℏ` by `ℏ / 2`
-replaces the ceiling `4 / (Z α)` by `2 / (Z α)` and the threshold `Z α < 4` by
-`Z α < 2`.
+The comparison `⟨H - m_e c²⟩ ≥ (ℏ c / ℓ_E) (1 - Z α / 4)` is one normalization.
+It assumes a kinetic expectation at least `ℏ c / ℓ_E`. The dispersion itself lies
+strictly below that scale, by the same Compton bracket. The sign zero is not an
+exclusion boundary. Kinetic coefficient `1` changes sign at `Z α = 4`,
+coefficient `1/2` at `Z α = 2`, and Kato's coefficient `2/π` in
+`⟨|p|⟩ ≥ (2/π) ℏ ⟨1/r⟩`, with `⟨1/r⟩` estimated by `1/ℓ_E`, at `Z α = 8/π`.
+The bare value `2/π` is the critical coupling of `√(-Δ) - Zα/|x|`, whose
+potential coefficient is `Zα` rather than the groove's `Zα/4`. Because
+`2/π > 1/2`, the half-ℏ ceiling is the smaller of the three groove ceilings.
+For `Z ≤ 8` every one of them is still large, and so is the singular-Coulomb
+reading `(2/π) / (Z α)`.
 -/
 
 open Real
@@ -485,6 +492,35 @@ theorem dirac_threshold_order_unity {α : ℝ} (hα : α ≠ 0) :
   field_simp [hα]
   ring
 
+/-- A kinetic coefficient `c` against the groove depth `Zα/4` changes sign at
+`Zα = 4c`. -/
+theorem kinetic_coefficient_groove_zero {Z α c : ℝ} :
+    (0 < c - Z * α / 4 ↔ Z * α < 4 * c) := by
+  constructor <;> intro h <;> linarith
+
+/-- Kato's coefficient `2/π`, compared with the groove depth `Zα/4`, changes
+sign at `Zα = 8/π`. The bare constant `2/π` is the zero of `2/π - Zα`, the
+critical coupling of the singular Coulomb operator. -/
+theorem kato_groove_and_coulomb_zeros {Z α : ℝ} :
+    (0 < 2 / π - Z * α / 4 ↔ Z * α < 8 / π) ∧
+      (0 < 2 / π - Z * α ↔ Z * α < 2 / π) := by
+  have hπ : (0 : ℝ) < π := pi_pos
+  refine ⟨?_, ?_⟩
+  · have h := kinetic_coefficient_groove_zero (Z := Z) (α := α) (c := 2 / π)
+    have h4 : 4 * (2 / π) = 8 / π := by
+      field_simp [hπ.ne']
+      norm_num
+    simpa [h4] using h
+  · constructor <;> intro h <;> linarith
+
+/-- Kato's coefficient lies strictly above the half-ℏ coefficient, so the
+half-ℏ groove ceiling is the smaller of the two. -/
+theorem half_hbar_below_kato : (1 : ℝ) / 2 < 2 / π := by
+  have hπ : π < 4 := pi_lt_four
+  have hπ0 : (0 : ℝ) < π := pi_pos
+  rw [div_lt_div_iff₀ (by norm_num : (0 : ℝ) < 2) hπ0]
+  linarith [hπ]
+
 /-! ### Element reductions and CODATA brackets -/
 
 /-- Algebraic reductions used by the element papers: `Z = 2, 4, 6, 8`. -/
@@ -496,10 +532,10 @@ theorem element_ultrarelativistic_reductions {α : ℝ} (hα : α ≠ 0) :
       4 / ((1 / α) * α) = 4 := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> field_simp [hα] <;> ring
 
-/-- CODATA 2018 fine-structure brackets for the displayed ratios
-`548, 274, 183, 137, 110, 91.4, 78.3, 68.5, 60.9`, the charge `Z ∼ 1/α ≈ 137`
-at which the hydrogen ratio has fallen to about `4`, and the integer threshold
-`Z ≤ 548`. -/
+/-- CODATA 2018 fine-structure brackets for the ceilings of the normalization
+`p = ℏ / ℓ_E`: `548, 274, 183, 137, 110, 91.4, 78.3, 68.5, 60.9`. The zero
+`Z α = 4` of that normalization sits near `Z = 548`. It is not an exclusion
+boundary. -/
 theorem codata_exclusion_ratio_brackets :
     let α : ℝ := 7.2973525693e-3
     (548.14 : ℝ) < 4 / α ∧ 4 / α < 548.15 ∧
@@ -515,14 +551,18 @@ theorem codata_exclusion_ratio_brackets :
       4.001 < 4 / (137 * α) ∧ 4 / (137 * α) < 4.002 ∧
       548 * α < 4 ∧ 4 < 549 * α ∧
       8 * α < 2 ∧ 9 * α < 4 ∧
-      (34 : ℝ) < 2 / (8 * α) := by
+      8 * α < 1 / 2 ∧
+      (34 : ℝ) < 2 / (8 * α) ∧
+      8 < (1 / 2) / (8 * α) := by
   dsimp only
   norm_num
 
 /-- Every localization shorter than the Lamb-shift window `ℓ_E < 0.0256 fm`
-has `ℓ_E / ℓ_C < 10⁻⁴` at the CODATA 2018 constants. Combined with
-`dispersion_exceeds_groove`, the groove is then strictly excluded for `Z ≤ 9`,
-and the ratio sits within `10⁻⁴` of its ceiling on a relative scale. -/
+has `ℓ_E / ℓ_C < 10⁻⁴` at the CODATA 2018 constants. Under the normalization
+`p = ℏ / ℓ_E`, `dispersion_exceeds_groove` then puts the dispersion strictly
+above the groove for `Z ≤ 9`. That normalization is not the exclusion
+boundary. The coefficient-stable statement is
+`z8_ratio_stable_under_coefficient`. -/
 theorem lamb_window_inside_ultrarelativistic :
     let hbar : ℝ := 1.054571817e-34
     let me : ℝ := 9.1093837015e-31
@@ -536,5 +576,24 @@ theorem lamb_window_inside_ultrarelativistic :
       1e-4 < 1 - (9 : ℝ) * α / 4 := by
   dsimp only
   norm_num
+
+/-- At `Z = 8` the ratio stays large for every coefficient considered here.
+The half-ℏ groove ceiling `2/(Zα)` exceeds `34` and is smaller than Kato's
+groove ceiling because `2/π > 1/2`. Even the singular-Coulomb reading
+`Zα < 2/π` still holds, and its ratio exceeds `8`. -/
+theorem z8_ratio_stable_under_coefficient :
+    let α : ℝ := 7.2973525693e-3
+    (8 : ℝ) * α < 1 / 2 ∧ 1 / 2 < 2 / π ∧
+      8 * α < 2 / π ∧
+      34 < 2 / (8 * α) ∧
+      8 < (1 / 2) / (8 * α) := by
+  have hhalf : (1 : ℝ) / 2 < 2 / π := half_hbar_below_kato
+  dsimp only
+  refine ⟨?_, hhalf, ?_, ?_, ?_⟩
+  · norm_num
+  · have h8 : (8 : ℝ) * 7.2973525693e-3 < 1 / 2 := by norm_num
+    exact lt_trans h8 hhalf
+  · norm_num
+  · norm_num
 
 end DoubleSpacetimeTheory
