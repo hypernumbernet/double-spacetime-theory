@@ -1,4 +1,7 @@
 import DoubleSpacetimeTheory.Kinematics.Effective
+import Mathlib.Algebra.Group.Equiv.Defs
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.Algebra.Group.Submonoid.Operations
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -963,6 +966,159 @@ lemma translate_branch {g t s : F} (hg : g ≠ 0) (ht : t ≠ 0) :
     g ^ 2 / (g * t) = g * t⁻¹ ∧
       -(g ^ 2) * (g * s) / (g * t) ^ 2 = g * (-s / t ^ 2) := by
   constructor <;> field_simp [hg, ht]
+
+/-- The subgroup of points of order dividing `2` on the level curve `E_g`. -/
+def levelTwoTorsion (g : F) [_hE : (levelCurve g).IsElliptic] :
+    AddSubgroup (Affine.Point (levelCurve g)) where
+  carrier := {P | (2 : ℕ) • P = 0}
+  add_mem' := by
+    intro P Q hP hQ
+    simp only [Set.mem_ofPred_eq] at hP hQ ⊢
+    rw [nsmul_add, hP, hQ, add_zero]
+  zero_mem' := by
+    simp only [Set.mem_ofPred_eq, nsmul_zero]
+  neg_mem' := by
+    intro P hP
+    simp only [Set.mem_ofPred_eq] at hP ⊢
+    have hsum : (2 : ℕ) • P + (2 : ℕ) • (-P) = 0 := by
+      rw [← nsmul_add, add_neg_cancel, nsmul_zero]
+    rw [hP, zero_add] at hsum
+    exact hsum
+
+/-- The four points `O`, `(0,0)`, `(1,0)`, and `(g², 0)` are exactly the `2`-torsion of `E_g`,
+and `(i, j) ↦ i·(0,0) + j·(1,0)` is a group isomorphism
+`ℤ/2ℤ × ℤ/2ℤ ≃ E_g[2]`. -/
+noncomputable def levelTwoTorsionEquiv (g : F) [hE : (levelCurve g).IsElliptic]
+    (hg : g ≠ 0) (hg1 : g ^ 2 ≠ 1) (h2 : (2 : F) ≠ 0) :
+    ZMod 2 × ZMod 2 ≃+ levelTwoTorsion g := by
+  let A : Affine.Point (levelCurve g) := Point.mk (origin_equation g)
+  let B : Affine.Point (levelCurve g) := Point.mk (unit_equation g)
+  let C : Affine.Point (levelCurve g) := Point.mk (square_equation g)
+  have hA2 : (2 : ℕ) • A = 0 := by
+    simpa [A, two_nsmul] using origin_order_two g
+  have hB2 : (2 : ℕ) • B = 0 := by
+    simpa [B, two_nsmul] using unit_order_two g
+  have hAB : A + B = C := by
+    simpa [A, B, C] using origin_add_unit g
+  rcases two_torsion_distinct g hg hg1 with ⟨hA0, hB0, hC0, hAnB, hAnC, hBnC⟩
+  let bit : ZMod 2 → Affine.Point (levelCurve g) → Affine.Point (levelCurve g) :=
+    fun i P => i.val • P
+  let toFun : ZMod 2 × ZMod 2 → Affine.Point (levelCurve g) :=
+    fun p => bit p.1 A + bit p.2 B
+  have hbit_add (P : Affine.Point (levelCurve g)) (hP : (2 : ℕ) • P = 0) (i j : ZMod 2) :
+      bit (i + j) P = bit i P + bit j P := by
+    simp only [bit]
+    have hval : (i + j).val = (i.val + j.val) % 2 := ZMod.val_add i j
+    have hdiv := Nat.mod_add_div (i.val + j.val) 2
+    have hq : ((i.val + j.val) / 2) • ((2 : ℕ) • P) = 0 := by
+      rw [hP, nsmul_zero]
+    calc
+      (i + j).val • P = ((i.val + j.val) % 2) • P := by rw [hval]
+      _ = (i.val + j.val) • P := by
+        conv_rhs => rw [← hdiv]
+        rw [add_nsmul, mul_nsmul, hq, add_zero]
+      _ = i.val • P + j.val • P := by rw [add_nsmul]
+  have hto_torsion (p : ZMod 2 × ZMod 2) : (2 : ℕ) • toFun p = 0 := by
+    simp only [toFun, bit, nsmul_add]
+    have hAt : (2 : ℕ) • (p.1.val • A) = 0 := by
+      rw [← mul_nsmul, mul_comm, mul_nsmul, hA2, nsmul_zero]
+    have hBt : (2 : ℕ) • (p.2.val • B) = 0 := by
+      rw [← mul_nsmul, mul_comm, mul_nsmul, hB2, nsmul_zero]
+    simp [hAt, hBt]
+  have hto_add (p q : ZMod 2 × ZMod 2) : toFun (p + q) = toFun p + toFun q := by
+    simp only [toFun, Prod.fst_add, Prod.snd_add]
+    rw [hbit_add A hA2 p.1 q.1, hbit_add B hB2 p.2 q.2]
+    abel
+  have hpoly (x : F) :
+      x * (x - 1) * (x - g ^ 2) = x ^ 3 - (1 + g ^ 2) * x ^ 2 + g ^ 2 * x := by
+    ring
+  let f : ZMod 2 × ZMod 2 →+ Affine.Point (levelCurve g) :=
+    { toFun := toFun
+      map_zero' := by simp [toFun, bit, zero_nsmul]
+      map_add' := hto_add }
+  have hmem (p : ZMod 2 × ZMod 2) : f p ∈ levelTwoTorsion g := by
+    simp only [levelTwoTorsion, AddSubgroup.mem_mk, Set.mem_ofPred_eq, f]
+    exact hto_torsion p
+  let fS : ZMod 2 × ZMod 2 →+ levelTwoTorsion g := f.codRestrict (levelTwoTorsion g) hmem
+  have hinj : Function.Injective fS := by
+    rw [injective_iff_map_eq_zero]
+    intro p hp
+    have hp' : f p = 0 := by
+      simpa [fS, AddMonoidHom.codRestrict_apply] using congrArg Subtype.val hp
+    have hv (i : ZMod 2) : i.val = 0 ∨ i.val = 1 := by
+      have hi := ZMod.val_lt i
+      interval_cases i.val <;> simp
+    rcases hv p.1 with h1 | h1 <;> rcases hv p.2 with h2 | h2
+    · apply Prod.ext
+      · apply ZMod.val_injective
+        rw [h1, Prod.fst_zero, ZMod.val_zero]
+      · apply ZMod.val_injective
+        rw [h2, Prod.snd_zero, ZMod.val_zero]
+    · have hB : B = 0 := by
+        simpa [f, toFun, bit, AddMonoidHom.coe_mk, h1, h2, zero_nsmul, ZMod.val_one,
+          one_nsmul] using hp'
+      exact absurd hB hB0
+    · have hA : A = 0 := by
+        simpa [f, toFun, bit, AddMonoidHom.coe_mk, h1, h2, zero_nsmul, ZMod.val_one,
+          one_nsmul] using hp'
+      exact absurd hA hA0
+    · have hC : C = 0 := by
+        simpa [f, toFun, bit, AddMonoidHom.coe_mk, h1, h2, ZMod.val_one, one_nsmul, hAB] using hp'
+      exact absurd hC hC0
+  have hsurj : Function.Surjective fS := by
+    intro ⟨P, hP⟩
+    have hP' : (2 : ℕ) • P = 0 := by
+      simpa [levelTwoTorsion, Set.mem_ofPred_eq] using hP
+    cases P with
+    | zero =>
+        exact ⟨(0, 0), by
+          ext
+          simp [fS, f, toFun, bit, zero_nsmul]
+          rfl⟩
+    | some x y hns =>
+        have hsum : Point.some x y hns + Point.some x y hns = 0 := by
+          simpa [two_nsmul] using hP'
+        have hy_neg : y = -y := by
+          by_contra hne
+          have hyne : y ≠ -y - (levelCurve g).a₁ * x - (levelCurve g).a₃ := by
+            intro heq
+            apply hne
+            simp only [levelCurve] at heq
+            linear_combination heq
+          rw [Point.add_self_of_Y_ne hyne] at hsum
+          exact Point.some_ne_zero _ hsum
+        have hy0 : y = 0 := by
+          have h2y : (2 : F) * y = 0 := by linear_combination hy_neg
+          exact (mul_eq_zero.mp h2y).resolve_left h2
+        have heq : Equation (levelCurve g) x y :=
+          (equation_iff_nonsingular (W := levelCurve g)).mpr hns
+        have hroot : x * (x - 1) * (x - g ^ 2) = 0 := by
+          rw [equation_iff (W := levelCurve g)] at heq
+          simp only [levelCurve, hy0, zero_mul, mul_zero, add_zero, zero_add] at heq
+          linear_combination hpoly x - heq
+        rcases mul_eq_zero.mp hroot with hleft | hxg
+        · rcases mul_eq_zero.mp hleft with hx0 | hx1
+          · refine ⟨(1, 0), ?_⟩
+            ext
+            simp only [fS, f, toFun, bit, one_nsmul, zero_nsmul, A]
+            subst hx0 hy0
+            rfl
+          · refine ⟨(0, 1), ?_⟩
+            ext
+            simp only [fS, f, toFun, bit, one_nsmul, zero_nsmul, B]
+            have hx1' : x = 1 := sub_eq_zero.mp hx1
+            subst hx1' hy0
+            rfl
+        · have hxsq : x = g ^ 2 := sub_eq_zero.mp hxg
+          refine ⟨(1, 1), ?_⟩
+          ext
+          subst hxsq hy0
+          change f (1, 1) = Point.some (g ^ 2) 0 hns
+          have hpt : f (1, 1) = C := by
+            simp [f, toFun, bit, AddMonoidHom.coe_mk, ZMod.val_one, one_nsmul, hAB]
+          rw [hpt]
+          simp [C, Point.mk]
+  exact AddEquiv.ofBijective fS ⟨hinj, hsurj⟩
 
 end GroupLaw
 

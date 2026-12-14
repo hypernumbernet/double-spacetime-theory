@@ -106,3 +106,5 @@ import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
 import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
 import DoubleSpacetimeTheory.ElectronShell.VibrationsAndThermal
 import DoubleSpacetimeTheory.Kinematics.EllipticLevel
+import DoubleSpacetimeTheory.Discrete.Factorization
+import DoubleSpacetimeTheory.Comparison.ArithmeticTensorGeometry

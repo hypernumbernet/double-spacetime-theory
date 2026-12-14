@@ -292,6 +292,64 @@ theorem spinFlip_and_singlet_invariance (M : TwoSpinor) (u : DualSpinor) :
   · simp [singlet, frobNormSq, Matrix.det_fin_two]
     norm_num
 
+/-- Concurrence `C(Ψ) = 2 |det Ψ| / ‖Ψ‖_F²` of a two-spinor state, with the zero state sent to `0`.
+Here `|det Ψ| = √(‖det Ψ‖²)` and `‖Ψ‖_F²` is `frobNormSq`. -/
+noncomputable def concurrence (Ψ : TwoSpinor) : ℝ :=
+  if frobNormSq Ψ = 0 then 0
+  else 2 * Real.sqrt (Complex.normSq (Matrix.det Ψ)) / frobNormSq Ψ
+
+/-- The concurrence of every two-spinor state lies in the unit interval `[0, 1]`.
+It vanishes on every product state `u ⊗ v`, and the singlet `ε` saturates `C(ε) = 1`. -/
+theorem concurrence_unitInterval_product_singlet (Ψ : TwoSpinor) (u v : DualSpinor) :
+    0 ≤ concurrence Ψ ∧ concurrence Ψ ≤ 1 ∧
+      concurrence (prodState u v) = 0 ∧
+      concurrence singlet = 1 := by
+  have hbound : ∀ Φ : TwoSpinor, 4 * Complex.normSq (Matrix.det Φ) ≤ frobNormSq Φ ^ 2 :=
+    fun Φ => (twoSpinor_concurrence_and_local_invariance 1 1 Φ u v).2.2
+  have hprod : Matrix.det (prodState u v) = 0 :=
+    (twoSpinor_concurrence_and_local_invariance 1 1 Ψ u v).2.1
+  have hrange : ∀ Φ : TwoSpinor, 0 ≤ concurrence Φ ∧ concurrence Φ ≤ 1 := by
+    intro Φ
+    by_cases hf : frobNormSq Φ = 0
+    · unfold concurrence
+      simp [hf, zero_le_one]
+    · have hfpos : 0 < frobNormSq Φ :=
+        lt_of_le_of_ne
+          (add_nonneg (add_nonneg (add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _))
+            (Complex.normSq_nonneg _)) (Complex.normSq_nonneg _))
+          (Ne.symm hf)
+      unfold concurrence
+      simp only [hf, ↓reduceIte]
+      refine ⟨?_, ?_⟩
+      · positivity
+      · rw [div_le_one₀ hfpos]
+        have hsq :
+            (2 * Real.sqrt (Complex.normSq (Matrix.det Φ))) ^ 2 ≤ frobNormSq Φ ^ 2 := by
+          calc
+            (2 * Real.sqrt (Complex.normSq (Matrix.det Φ))) ^ 2
+                = 4 * (Real.sqrt (Complex.normSq (Matrix.det Φ))) ^ 2 := by ring
+            _ = 4 * Complex.normSq (Matrix.det Φ) := by
+                rw [Real.sq_sqrt (Complex.normSq_nonneg _)]
+            _ ≤ frobNormSq Φ ^ 2 := hbound Φ
+        have ha : 0 ≤ 2 * Real.sqrt (Complex.normSq (Matrix.det Φ)) := by positivity
+        have hb : 0 ≤ frobNormSq Φ := hfpos.le
+        have habs := (sq_le_sq).mp hsq
+        simpa [abs_of_nonneg ha, abs_of_nonneg hb] using habs
+  refine ⟨(hrange Ψ).1, (hrange Ψ).2, ?_, ?_⟩
+  · by_cases hf : frobNormSq (prodState u v) = 0
+    · simp [concurrence, hf]
+    · simp [concurrence, hf, hprod, Complex.normSq_zero, Real.sqrt_zero, zero_div]
+  · have hf : frobNormSq singlet ≠ 0 := by
+      simp [frobNormSq, singlet]
+    simp only [concurrence, hf, ↓reduceIte]
+    have hdet : Complex.normSq (Matrix.det singlet) = 1 := by
+      simp [singlet, Matrix.det_fin_two, Complex.normSq_one]
+    have hfrob : frobNormSq singlet = 2 := by
+      simp [frobNormSq, singlet]
+      norm_num
+    rw [hdet, hfrob, Real.sqrt_one]
+    norm_num
+
 /-- Hermitian Pauli directional matrix `σ · a = a₁ σ₁ + a₂ σ₂ + a₃ σ₃`. -/
 def pauliDot (a₁ a₂ a₃ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![(↑a₃ : ℂ), (↑a₁ : ℂ) - Complex.I * ↑a₂;

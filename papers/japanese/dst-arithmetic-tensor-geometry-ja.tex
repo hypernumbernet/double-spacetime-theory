@@ -105,7 +105,7 @@ DSTにおいても、2粒子系は「空間的分離」と「スピン非分離�
 \begin{equation}
 C(\Psi) = \frac{2|\det \Psi|}{\|\Psi\|_F^2} \in [0, 1], \qquad 4|\det \Psi|^2 \le \|\Psi\|_F^4
 \end{equation}
-と定量化される。最大もつれ状態（普遍的シングレット $\varepsilon = J(u)\otimes u - u \otimes J(u)$）では $C(\Psi) = 1$ となり、ベル・CHSH不等式の最大破れ $2\sqrt{2} > 2$ を厳密に導く。両理論はともに、線形代数的なテンソル積空間における不変量を基礎に置き、外部空間の距離と内部の量子相関を関係的に結び付ける視座を共有している。
+と定量化される。零状態のコンカレンスは $0$ と定める。このとき任意の2スピノル状態 $\Psi$ について $0 \le C(\Psi) \le 1$ が成り立ち、積状態 $\Psi = u \otimes v$ のコンカレンスは $0$、普遍的シングレット $\varepsilon = J(u)\otimes u - u \otimes J(u)$ のコンカレンスは $1$ である。シングレットはベル・CHSH不等式の最大破れ $2\sqrt{2} > 2$ を与える。両理論はともに、線形代数的なテンソル積空間における不変量を基礎に置き、外部空間の距離と内部の量子相関を関係的に結び付ける視座を共有している。
 
 \subsection{線形構造の非加法的射影と3点ネットワーク}
 
@@ -115,7 +115,7 @@ DSTの量子セクターでも、内部のコンパクト双対セクター $\ma
 \begin{equation}
 m(u) = \big(\|u\|^2, \, \mathbf{r}(u)\big) = \big(|u_0|^2 + |u_1|^2, \, 2\operatorname{Re}(u_0^* u_1), \, 2\operatorname{Im}(u_0^* u_1), \, |u_0|^2 - |u_1|^2\big).
 \end{equation}
-ミンコフスキー二次形式 $Q(v) = -(v^0)^2 + (v^1)^2 + (v^2)^2 + (v^3)^2$ の下で、任意の単一双対スピノル $u$ は恒等的にヌル条件 $Q(m(u)) = 0$ を満たす。2つのスピノル $u, v \in \mathbb{C}^2$ の重ね合わせ $u + v$ をフィルターに通すと、
+ミンコフスキー二次形式 $Q(v) = -(v^0)^2 + (v^1)^2 + (v^2)^2 + (v^3)^2$ の下で、任意の単一双対スピノル $u$ は恒等的にヌル条件 $Q(m(u)) = 0$ を満たす。任意の双対スピノル $u, v \in \mathbb{C}^2$ と任意のミンコフスキー添字 $\mu$ に対し、重ね合わせ $u + v$ をフィルターに通すと、
 \begin{equation}
 m^\mu(u + v) = m^\mu(u) + m^\mu(v) + 2\operatorname{Re}(u^\dagger \sigma^\mu v)
 \end{equation}
@@ -143,11 +143,15 @@ M_r S_s = e^{-2\pi i r s / N} S_s M_r, \qquad |\operatorname{supp}(\psi)| \cdot 
 \begin{equation}
 E_g(\mathbb{F}_p) : s^2 = t(t - g)(gt - 1)
 \end{equation}
-は完全2-捩れ部分群 $E_g[2](\mathbb{F}_p) \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ を持ち、点数 $\#E_g(\mathbb{F}_p)$ の4の倍数則とハッセ限界 $|\#E_g(\mathbb{F}_p) - (p+1)| \le 2\sqrt{p}$ に従う。そして $m$-捩れ群上のヴェイユ対
+は、基礎体の標数が $2$ でなく $g \neq 0$ かつ $g^2 \neq 1$ のとき楕円曲線である。そのワイエルシュトラス模型 $y^2 = x(x-1)(x-g^2)$ の2-捩れは、無限遠点と3つの2等分点 $(0,0)$、$(1,0)$、$(g^2,0)$ からなり、
+\begin{equation}
+E_g[2] \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}
+\end{equation}
+である。素体上の点数に対する一般のハッセ限界 $|\#E_g(\mathbb{F}_p) - (p+1)| \le 2\sqrt{p}$、および $m$-捩れ群上のヴェイユ対
 \begin{equation}
 e_m : E_g[m] \times E_g[m] \longrightarrow \mu_m
 \end{equation}
-が、DSTの有限ワイル交換関係のシンプレクティックな算術的一般化を与える。離散調和解析の構造を素数ごとの算術幾何学へ架橋する点において、両者の道具立ては密接に隣接している。
+が有限ワイル交換関係のシンプレクティックな算術的一般化を与えるという対応は、本稿では導入仮説として第6節の台帳に残す。離散調和解析の構造を素数ごとの算術幾何学へ架橋する点において、両者の道具立ては密接に隣接している。
 
 \section{本質的な相違点と構造的境界}
 
@@ -174,7 +178,9 @@ e_m : E_g[m] \times E_g[m] \longrightarrow \mu_m
 先のDSTに基づくフェルマーの最終定理（FLT）短縮証明の検証では、完全2-捩れ族 $E_\lambda : y^2 = x(x-1)(x-\lambda)$、双対セクターを有理化した定値ハミルトン四元数多元環 $B_{2,\infty} = \left(\frac{-1,-1}{\mathbb{Q}}\right)$ の類数1の剛性（$h(\mathcal{O}_H) = 1 \implies \dim S_2(\Gamma_0(2)) = 0$）、および $G(3,1,1)$ のヌル並進 $T(a)$ を用いて証明の骨格を分析した。その結果、以下の2つの本質的な壁が残ることが確認されている：
 \begin{enumerate}
 \item \textbf{モジュラー性の逆向きの壁（$R=T$ 定理の必要性）}：$B_{2,\infty}$ のブラント行列によるレベル2の矛盾導出は数行に短縮できるが、任意のフライ曲線 $E_{a,b,c}$ が必ず保型形式に対応すること（アイヒラー基底問題の逆向き）を示すには、ガロア変形環 $R$ とヘッケ環 $T$ の同型定理を回避できない。
-\item \textbf{強ヌル消滅による高次持ち上げの遮断}：$G(3,1,1)$ の並進子 $T(X) = 1 + \frac{1}{2} X^\mu N_\mu$ は法4の可換1次変形 $(I_2 + 2X)(I_2 + 2Y) \equiv I_2 + 2(X+Y) \pmod 4$ を忠実に記述するが、$N_\mu N_\nu = 0$ により2次以上の項が消滅するため、非可換交換子 $[g_1, g_2] \equiv I_2 + 4(XY - YX) \pmod 8$ が初めて発火する法8以上の持ち上げを代数内部に保持できない。
+\item \textbf{強ヌル消滅による高次持ち上げの遮断}：$G(3,1,1)$ の並進子は互いに可換であり、$T(a)T(b) = T(a+b)$ を満たす。同じ1次変形を $2\times 2$ 行列で見ると、法 $4$ では任意の行列 $X, Y$ に対して $(I_2 + 2X)(I_2 + 2Y) = I_2 + 2(X+Y)$ が成り立つ。法 $8$ では交換子が
+$(I_2 + 2X)(I_2 + 2Y) - (I_2 + 2Y)(I_2 + 2X) = 4(XY - YX)$
+となり、せん断行列の対に対してこの右辺は零にならない。$N_\mu N_\nu = 0$ により並進代数は法4の可換な切断を記録し、法8で非零になる行列交換子を内部に保持しない。
 \end{enumerate}
 
 OpenAIの算術テンソル幾何学は、まさにこの「モジュラー形式・ガロア変形環（$R=T$）」という古典的ルートを完全に迂回し、テンソル・スペクトル上の局所汎関数と幾何不等式から直接abc予想やシャヌエル予想へ迫る別経路を提示した点に際立った数理的意義がある~\cite{openai-tensor}。
@@ -231,11 +237,11 @@ DSTの多体問題における最も鋭い緊張は、量子層の線形性と�
 多粒子テンソル拡張が最も具体的な物理的標的を持つのが、事象の地平面を持たない多層トーション星の情報回復とスクランブリング問題である。離散双対格子 $\beta \in (2\pi/N)\mathbb{Z}$ ($N > 4$) 上では、各時間反転障壁球面 $S^2(r_n^{\mathrm{null}})$ がトポロジカルな質量反転ドメイン壁となり、面積則 $N_{\mathrm{surf}}(r_n^{\mathrm{null}}) \propto A_n = 4\pi (r_n^{\mathrm{null}})^2$ に従う $(2+1)$ 次元 Jackiw--Rebbi 表面フェルミオンを束縛する。この多体系へ算術テンソル幾何学を適用する際、次の2つの課題が浮かび上がる。
 \begin{enumerate}
 \item \textbf{フェルミオン反対称性と超テンソル・スペクトル}：表面モードはフェルミオンであるため、状態空間は通常のテンソル積 $(\mathbb{C}^2)^{\otimes N_{\mathrm{surf}}}$ ではなく、パウリ排他を課した外積代数（フォック空間）$\bigwedge^\bullet \mathbb{C}^{N_{\mathrm{surf}}}$ である。符号付き置換（$\mathbb{Z}/2\mathbb{Z}$-次数付き超代数）を含むフェルミオン・テンソルへ拡張しても、凸包平均幅やCAT(0)空間的評価の正定値性が保たれるかを検証する必要がある。
-\item \textbf{離散格子サイズ $N$ の素因数分解と素数別局所汎関数}：一般の合成数 $N = \prod_i p_i^{e_i}$ に対し、中国剰余定理によって1粒子の離散ヒルベルト空間自体が素数ごとのテンソル積に分解される：
+\item \textbf{離散格子サイズ $N$ の素因数分解と素数別局所汎関数}：互いに素な正整数 $m, n$ に対し、中国剰余定理は1粒子の離散関数空間の同型
 \begin{equation}
-\mathbb{C}[\mathbb{Z}/N\mathbb{Z}] \cong \bigotimes_i \mathbb{C}[\mathbb{Z}/p_i^{e_i}\mathbb{Z}], \qquad \mathbb{C}[\mathbb{Z}/N\mathbb{Z}]^{\otimes k} \cong \bigotimes_i \mathbb{C}[\mathbb{Z}/p_i^{e_i}\mathbb{Z}]^{\otimes k}.
+\mathbb{C}[\mathbb{Z}/mn\mathbb{Z}] \cong \mathbb{C}[\mathbb{Z}/m\mathbb{Z}] \otimes \mathbb{C}[\mathbb{Z}/n\mathbb{Z}]
 \end{equation}
-有限ワイル交換関係 $M_r S_s = e^{-2\pi i r s / N} S_s M_r$ も各素数成分へ因数分解されるため、ここに算術テンソル幾何学の「各素数 $p$ における局所テンソル汎関数と積公式」を対応させれば、トーション星内部での多体スクランブリング複雑性を各素因数 $p_i$ ごとの局所幾何コストの積（または対数和）として分解評価できる可能性がある。
+を与える。$N = \prod_i p_i^{e_i}$ のように素冪因子が互いに素であるとき、この2因子分解を反復すれば $\mathbb{C}[\mathbb{Z}/N\mathbb{Z}] \cong \bigotimes_i \mathbb{C}[\mathbb{Z}/p_i^{e_i}\mathbb{Z}]$ となる。有限ワイル位相が各成分の位相の積に分かれること、およびトーション星内部の多体スクランブリング複雑性が素因数ごとの局所幾何コストの積になることは、本稿では導入仮説である。
 \end{enumerate}
 
 \section{今後の相互発展の方向性と認識論的総括台帳}
@@ -253,16 +259,16 @@ DSTの多体問題における最も鋭い緊張は、量子層の線形性と�
 分類 & 内容および境界条件 \\
 \midrule
 厳密な数理的対応 &
-背景多様体の排除と関係的距離の構築；2点エンタングルメント距離 $\log_2\phi(\mathrm{EPR}_{ab}) = \|x(a)-x(b)\|$ とDSTの相対モーター $\widetilde{M}_a M_b$・$\mathrm{SL}(2,\mathbb{C})$ 不変量 $\det\Psi$；線形重ね合わせの非加法的射影（凸包平均幅 vs 未来光円錐フィルター $m(u)$）；有限フーリエ変換・有限ワイル双対性 $M_r S_s = e^{-2\pi i rs/N} S_s M_r$ と素体上のヴェイユ対 $e_m$；Jackiw--Rebbi表面モードの面積則 $N_{\mathrm{surf}} \propto A_n$ と有限時間ユニタリ還流 $t_{\mathrm{return}} < \infty$。 \\
+背景多様体の排除と関係的距離の構築；2点エンタングルメント距離 $\log_2\phi(\mathrm{EPR}_{ab}) = \|x(a)-x(b)\|$ とDSTの相対モーター $\widetilde{M}_a M_b$；コンカレンス $C(\Psi) = 2|\det\Psi|/\|\Psi\|_F^2$ は区間 $[0,1]$ に値をとり、積状態で $0$、シングレットで $1$；未来光円錐フィルターの交差項 $m^\mu(u+v) = m^\mu(u) + m^\mu(v) + 2\operatorname{Re}(u^\dagger \sigma^\mu v)$；楕円的レベル曲線の2-捩れ $E_g[2] \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$；並進子の可換性、法4の切断 $(I_2+2X)(I_2+2Y) = I_2+2(X+Y)$、および法8で非零になり得る交換子 $4(XY-YX)$；互いに素な $m,n$ に対する $\mathbb{C}[\mathbb{Z}/mn\mathbb{Z}] \cong \mathbb{C}[\mathbb{Z}/m\mathbb{Z}] \otimes \mathbb{C}[\mathbb{Z}/n\mathbb{Z}]$；有限ワイル交換関係 $M_r S_s = e^{-2\pi i rs/N} S_s M_r$；Jackiw--Rebbi表面モードの面積則 $N_{\mathrm{surf}} \propto A_n$ と有限時間ユニタリ還流 $t_{\mathrm{return}} < \infty$。 \\
 \midrule
 導入仮説・架橋候補 &
-$k \ge 3$ の多体もつれ（GHZ/W型）のスペクトル点による幾何学的分離；対数スペクトル過剰項 $\Delta_\phi(\Psi)$ による量子バックリアクションの定式化；中国剰余定理を介した離散格子 $\mathbb{Z}/N\mathbb{Z}$ の素数別局所汎関数分解。 \\
+$k \ge 3$ の多体もつれ（GHZ/W型）のスペクトル点による幾何学的分離；対数スペクトル過剰項 $\Delta_\phi(\Psi)$ による量子バックリアクションの定式化；ヴェイユ対 $e_m$ と一般のハッセ限界；有限ワイル位相の素因子への積分解、およびスクランブリング複雑性の素因数ごとの積公式。 \\
 \midrule
 本質的な構造境界 &
 漸近テンソル極限（$T^{\otimes n}, n \to \infty$）と物理的単一コピー（$n=1$）のギャップ；固定次元結合代数（16次元 $\mathrm{Cl}(3,1)$、32次元 $G(3,1,1)$）の具体性；PGA距離 $d_{\mathrm{PGA}}$ とスペクトル距離 $d_\phi$ の整合条件；正定値ユークリッド計量（CAT(0)空間） vs 符号付き時間因子 $\Omega = \cos\beta \in [-1, 1]$ と双曲・楕円ハイブリッド架橋；$G(3,1,1)$ における強ヌル消滅 $N_\mu N_\nu = 0$ による高次持ち上げの遮断。 \\
 \midrule
 外部前提・未解決課題 &
-OpenAIによる2026年12月公開手稿群（シャヌエル予想、abc予想、拡張リーマン予想）の査読および形式検証ステートメントの完全整合性は現在進行中。フェルミオン反対称性（超テンソル）への漸近スペクトル幾何の拡張、および不定値計量版テンソル幾何学の構成は今後の課題。 \\
+フライ曲線の保型性を保証する $R=T$ 定理。OpenAIによる2026年12月公開手稿群（シャヌエル予想、abc予想、拡張リーマン予想）の査読および形式検証ステートメントの完全整合性は現在進行中。フェルミオン反対称性（超テンソル）への漸近スペクトル幾何の拡張、および不定値計量版テンソル幾何学の構成は今後の課題。 \\
 \bottomrule
 \end{tabularx}
 \end{table}

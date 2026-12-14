@@ -204,6 +204,27 @@ lemma lightConeFilter_superposition_nonadditive :
     simp [lightConeFilter, spinUp, spinDown]
     norm_num
 
+/-- Hermitian pairing `u† σ^μ v` for the Minkowski Pauli matrices
+`σ⁰ = I`, `σ¹`, `σ²`, `σ³`. -/
+def spinorPauliForm : Fin 4 → DualSpinor → DualSpinor → ℂ
+  | 0, u, v => spinorInner u v
+  | 1, u, v => star (u 0) * v 1 + star (u 1) * v 0
+  | 2, u, v => -Complex.I * star (u 0) * v 1 + Complex.I * star (u 1) * v 0
+  | 3, u, v => star (u 0) * v 0 - star (u 1) * v 1
+
+/-- Interference law for the future light-cone filter: for every pair of dual spinors
+`u, v ∈ ℂ²` and every Minkowski index `μ`,
+`m^μ(u + v) = m^μ(u) + m^μ(v) + 2 Re(u† σ^μ v)`. -/
+theorem lightConeFilter_interference (u v : DualSpinor) (μ : Fin 4) :
+    lightConeFilter (u + v) μ =
+      lightConeFilter u μ + lightConeFilter v μ + 2 * (spinorPauliForm μ u v).re := by
+  fin_cases μ <;>
+    simp only [lightConeFilter, spinorPauliForm, spinorInner, Pi.add_apply,
+      Complex.normSq_apply, Complex.star_def, Complex.add_re, Complex.add_im, Complex.sub_re,
+      Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.I_re, Complex.I_im,
+      Complex.conj_re, Complex.conj_im] <;>
+    ring_nf
+
 /-- Exact parallelogram law for the light-cone filter:
 `m(u + v) + m(u - v) = 2 (m(u) + m(v))` for all `u, v ∈ ℂ²`. -/
 lemma lightConeFilter_parallelogram (u v : DualSpinor) :
