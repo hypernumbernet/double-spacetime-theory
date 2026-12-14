@@ -9,6 +9,6 @@
     "**/*.synctex.gz": true,
     "papers/work": true
   },
-  "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)",
-  "latex-workshop.latex.outDir": "%DIR%/pdf"
+  "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)"
 }
+

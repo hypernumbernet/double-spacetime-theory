@@ -1,7 +1,7 @@
 # luatexja requires LuaLaTeX. LaTeX Workshop runs latexmk in this directory.
-# work/ and pdf/ are symlinks into papers/work/atoms/japanese and papers/pdf/atoms/japanese.
+# Aux -> papers/work/atoms/japanese/, PDF -> papers/pdf/atoms/japanese/
 $pdf_mode = 4;
 $lualatex = 'lualatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
-$aux_dir = 'work';
-$out_dir = 'pdf';
+$aux_dir = '../../work/atoms/japanese';
+$out_dir = '../../pdf/atoms/japanese';
 $emulate_aux = 1;

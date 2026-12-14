@@ -78,7 +78,7 @@ lake build
 
 ### 論文 PDF のビルド
 
-`.tex` はその場のまま編集します。中間ファイルは `papers/work/`（gitignore）、完成 PDF は `papers/pdf/` に、ソースと同じ相対パスで出力されます。各ソースディレクトリの `work` / `pdf` はそこへのシンボリックリンクです。
+`.tex` はその場のまま編集します。中間ファイルは `papers/work/`（gitignore）、完成 PDF は `papers/pdf/` に、ソースと同じ相対パスで出力されます。各ディレクトリの `latexmkrc` が `aux_dir` / `out_dir` を直接指定します。
 
 各ディレクトリの `latexmkrc` がその場のエンジンを決めます。英語版（`papers/` と `papers/atoms/`）は `pdflatex`、日本語版（`papers/japanese/` と `papers/atoms/japanese/`）は `lualatex` です。
 
