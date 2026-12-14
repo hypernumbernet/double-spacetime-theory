@@ -50,7 +50,7 @@ trial yields \(-136.65568\,\mathrm{Ha}\) for helium-like
 ionization isotope shift of \(3.166\,\mathrm{meV}\)), while variational
 \(1s\,2l\) states reproduce the widened \(2^3P^\circ<2^1S_0\) crossing
 (\(+1.041\,\mathrm{eV}\)) and the astrophysical soft X-ray \(w,i,f\)
-triplet (\(0.9181,0.9242,0.9324\,\mathrm{nm}\), within \(0.13\%\) of
+triplet (\(0.9181,0.9243,0.9324\,\mathrm{nm}\), within \(0.13\%\) of
 NIST). For \(\mathrm{Mg}\,\mathrm{X}\) and \(\mathrm{Mg}\,\mathrm{IX}\),
 a three-parameter Wilson \(2s\) orbital gives \(I_{10}=366.632\,\mathrm{eV}\)
 (reference \(367.489\,\mathrm{eV}\)) and a coronal \(2^2P^\circ\to 2^2S\)
@@ -447,10 +447,12 @@ to \(66\) electron pairs:
  D_{6d}:&\quad (12,b),\ (12,\sqrt{3}\,b),\ (6,2b),\
                \bigl(12,\sqrt{4h^2+2b^2[1-\cos((2k-1)\pi/6)]}\bigr)\quad(k=1,2,3),\\
  D_{10h}:&\quad (6,2),\ (20,\sqrt{2}),\
-               \bigl(10,2\sin(j\pi/10)\bigr)\quad(j=1,2,3,4).
+               \bigl(10,2\sin(j\pi/10)\bigr)\quad(j=1,2,3,4),
 \end{aligned}
 \end{equation}
-Holding the far-field vertex angles fixed and solving
+where the six diameter chords \((6,2)\) of the decagonal bipyramid
+\(D_{10h}\) combine the single pole--pole pair with the five equatorial
+antipodal pairs. Holding the far-field vertex angles fixed and solving
 \(-144v'(x)+\sum_d m_d d\,v'(dx)=0\) in the outermost signed potential
 well yields Table~\ref{tab:poly}.
 
@@ -485,14 +487,18 @@ smaller repulsive penalty relative to \(1/r\), inverting even the two
 vertex-transitive Platonic--Archimedean solids (\(O_h\) drops below
 \(I_h\)) and reversing the entire hierarchy cleanly to
 \(D_{10h} < D_{6d} < O_h < I_h\) at the radial minima. At equal sphere
-radius, every pairwise difference changes sign between \(x=3\) and
-\(x=1.10\): \({\cal V}_{I_h}-{\cal V}_{O_h}\) shifts from \(-0.00711\)
-to \(+0.00266\) across \(x=1.70923\), \({\cal V}_{I_h}-{\cal V}_{D_{6d}}\)
+radius, all six pairwise energy differences among the four geometries
+change sign between \(x=3\) and \(x=1.10\):
+\({\cal V}_{I_h}-{\cal V}_{O_h}\) shifts from \(-0.00711\) to
+\(+0.00266\) across \(x=1.70923\), \({\cal V}_{I_h}-{\cal V}_{D_{6d}}\)
 shifts from \(-0.03342\) to \(+0.00936\) across \(x=1.61064\),
-\({\cal V}_{I_h}-{\cal V}_{D_{10h}}\) shifts from \(-0.16362\) to
-\(+0.02874\) across \(x=1.49527\), and
+\({\cal V}_{O_h}-{\cal V}_{D_{6d}}\) shifts from \(-0.02631\) to
+\(+0.00670\) across \(x=1.58044\), \({\cal V}_{I_h}-{\cal V}_{D_{10h}}\)
+shifts from \(-0.16362\) to \(+0.02874\) across \(x=1.49527\),
 \({\cal V}_{O_h}-{\cal V}_{D_{10h}}\) shifts from \(-0.15651\) to
-\(+0.02608\) across \(x=1.48239\). Every interelectron chord in
+\(+0.02608\) across \(x=1.48239\), and
+\({\cal V}_{D_{6d}}-{\cal V}_{D_{10h}}\) shifts from \(-0.13020\) to
+\(+0.01938\) across \(x=1.45841\). Every interelectron chord in
 Table~\ref{tab:poly} stays strictly outside the outermost time zero
 \(r_{E,0}^{\rm null}/\ell_E=0.545772\). Positive breathing curvature
 \({\cal V}''(x_*)>0\) tests only radial scaling and does not imply
@@ -705,7 +711,7 @@ and forbidden (\(f\)) wavelengths are
 \begin{aligned}
  \lambda_w(2^1P_1^\circ\to 1^1S_0)&=0.9181\,\mathrm{nm}
    &&(\text{NIST }0.9169\,\mathrm{nm}),\\
- \lambda_i(2^3P_1^\circ\to 1^1S_0)&=0.9242\,\mathrm{nm}
+ \lambda_i(2^3P_1^\circ\to 1^1S_0)&=0.9243\,\mathrm{nm}
    &&(\text{NIST }0.9231\,\mathrm{nm}),\\
  \lambda_f(2^3S_1\to 1^1S_0)&=0.9324\,\mathrm{nm}
    &&(\text{NIST }0.9314\,\mathrm{nm}),
@@ -982,10 +988,32 @@ Unlike open-shell sodium---whose vacant \(3s\) spin ray allowed
 \(\{3s^2,3p^2\}\) correlation to bind \(\mathrm{Na}^{-}\)~\cite{dst-sodium}---neutral
 magnesium saturates \(1s^2\), \(2s^2\), \(2p^6\), and \(3s^2\)
 completely. Any thirteenth electron is excluded from all \(n\le 3\)
-\(s\)-wave states by dual-spinor antisymmetry and forced into the
-centrifugally barred \(3p\) channel (\(l(l+1)/(2r^2)=1/r^2\)) in the
-asymptotically neutral field (\(Z-12=0\)) of the closed
-\(1s^2 2s^2 2p^6 3s^2\) atom.
+\(s\)-wave states by dual-spinor antisymmetry and is forced into the
+centrifugally barred \(3p\) channel (\(l=1\), centrifugal barrier
+\(l(l+1)/(2r^2)=1/r^2\)) in the asymptotically neutral monopole field
+(\(Z-12=0\)) of the closed \(1s^2 2s^2 2p^6 3s^2\) atom.
+
+In this asymptotically neutral field, a diffuse Slater \(3p\) radial
+envelope \(R_{3p}(r)\propto r^2 e^{-\zeta_{3p}r}\) (\(\zeta_{3p}>0\))
+obeys an exact radial-plus-centrifugal kinetic law: its radial kinetic
+expectation value is \(\zeta_{3p}^2/10\) and its \(l=1\) centrifugal
+barrier adds \((2/15)\zeta_{3p}^2\), raising the total diffuse kinetic
+energy of the thirteenth electron to
+\begin{equation}
+\label{eq:Mg-3p-kinetic}
+ \langle T\rangle_{3p}(\zeta_{3p})
+ =\frac{\zeta_{3p}^2}{10}+\frac{2\zeta_{3p}^2}{15}
+ =\frac{7}{30}\,\zeta_{3p}^2>0,
+\end{equation}
+which is \(7/3\) times the diffuse \(3s\) kinetic energy
+\(\zeta_{3s}^2/10\) of an excess electron outside closed-shell neutral
+neon~\cite{dst-neon}. Because the short-range neutral potential decays
+exponentially faster than this quadratic kinetic tail,
+Eq.~\eqref{eq:Mg-3p-kinetic} governs the diffuse continuum limit
+directly: at \(\zeta_{3p}=0.05\), the free \(3p\) kinetic energy alone
+contributes \((7/30)(0.05)^2\mathrm{Ha}_{24}=+0.01587\,\mathrm{eV}\),
+matching the full frozen-neutral Fock attachment energy below to four
+decimal places.
 
 Evaluating the frozen-neutral Fock attachment energy
 \(\Delta E(\zeta_{3p})=\langle 3p_\perp(\zeta_{3p})|F_{\rm Mg}|3p_\perp(\zeta_{3p})\rangle\)
@@ -1054,7 +1082,7 @@ Stage & Term & \(\zeta_c/(hc)\) & \(M^0/(hc)\) & Interval & DZ & Reference\\
 \midrule
 \(\mathrm{Mg}\,\mathrm{VIII}\) & \(p^1\,{}^2P^\circ\) & 2231.81 & 12.112
  & \(3/2-1/2\) & 3347.71 & 3304\\
-\(\mathrm{Mg}\,\mathrm{VII}\) & \(p^2\,{}^3P\) & 2036.01 & 10.825
+\(\mathrm{Mg}\,\mathrm{VII}\) & \(p^2\,{}^3P\) & 2036.02 & 10.825
  & \(1-0,\ 2-1\) & \(1018.01,\ 1880.14\) & \(1107,\ 1817\)\\
 \(\mathrm{Mg}\,\mathrm{VI}\) & \(p^3\,{}^4S^\circ\) & --- & ---
  & Single \(J=3/2\) & --- & ---\\
@@ -1165,7 +1193,7 @@ dipole integral \(|\langle R_{3s}|r|R_{3p}\rangle|=3.0147\,a_0\)
 (\(|\langle R_{3s}|r|R_{3p}\rangle|^2=9.0885\,a_0^2\)) predicts an
 absorption oscillator strength \(f_{3s\to 3p}^{\rm DST}=0.9529\),
 spontaneous decay rate \(A_{3p\to 3s}^{\rm DST}=2.524\times 10^8\,\mathrm{s}^{-1}\),
-natural linewidth \(\Gamma/(2\pi)=40.18\,\mathrm{MHz}\), and radiative
+natural linewidth \(\Gamma/(2\pi)=40.17\,\mathrm{MHz}\), and radiative
 lifetime \(\tau(3^2P^\circ)=3.96\,\mathrm{ns}\)---within \(2.8\%\) of
 fast-ion-beam laser measurements
 (\(\tau_{\rm obs}=3.85\,\mathrm{ns}\), \(f_{\rm exp}\simeq 0.916\))~\cite{ansbacher1989}.
@@ -1233,7 +1261,7 @@ low-lying alkaline-earth spectrum (Table~\ref{tab:mg1-excited}):
   \(5.108\,\mathrm{eV}\)) and \(E(4^1S)=-0.62254\,\mathrm{Ha}\)
   (\(5.242\,\mathrm{eV}\) versus NIST \(5.394\,\mathrm{eV}\)). The green
   Fraunhofer \(b\)-triplet \(4^3S_1\to 3^3P^\circ\) evaluates to
-  \(541.2\,\mathrm{nm}\) (NIST centroid \(517.8\,\mathrm{nm}\)).
+  \(541.1\,\mathrm{nm}\) (NIST centroid \(517.8\,\mathrm{nm}\)).
   \item \textbf{\(3s3p\;{}^1P^\circ_1\) and \(3s3p\leftrightarrow 3p3d\)
   correlation:} Single-configuration optimization
   (\(\zeta_{3s}=1.28,\ \zeta_{3p}=0.54\)) places \(3s3p\;{}^1P^\circ\) at
@@ -1270,7 +1298,7 @@ compared with NIST spectroscopic data~\cite{nist-asd,kaufman1991}.}
 \midrule
 \(3s^2\;{}^1S_0\) (\(2\times 2\) CI) & \(0.000\) & \(0.000\) & \(3^1P^\circ\to 3^1S\) (UV resonance, \(2\times 2\) CI) & \(268.1\) & \(285.21\) \\
 \(3s3p\;{}^3P^\circ\) & \(2.769\) & \(2.712\) & \(3^3P^\circ_1\to 3^1S_0\) (intercombination) & \(447.8\) & \(457.11\) \\
-\(3s3p\;{}^1P^\circ\) (\(2\times 2\) CI) & \(4.625\) & \(4.346\) & \(4^3S\to 3^3P^\circ\) (green \(b\)-triplet) & \(541.2\) & \(517.8\) \\
+\(3s3p\;{}^1P^\circ\) (\(2\times 2\) CI) & \(4.625\) & \(4.346\) & \(4^3S\to 3^3P^\circ\) (green \(b\)-triplet) & \(541.1\) & \(517.8\) \\
 \(3s4s\;{}^3S_1\) & \(5.060\) & \(5.108\) & \(4^1S\to 3^1P^\circ\) (IR singlet) & \(2009\) & \(1182.8\) \\
 \(3s4s\;{}^1S_0\) & \(5.242\) & \(5.394\) & \(\mathrm{Mg}^{+}\;3^2S\) ionization limit & \(7.506\,\mathrm{eV}\) & \(7.6462\,\mathrm{eV}\) \\
 \bottomrule
@@ -1539,7 +1567,10 @@ divalent compounds:
   exact two-center Slater overlaps using the \(\mathrm{Mg}^{2+}\) core
   exponents (\(a=187/16,\ b=4.56218,\ c=3.90373\)) and the neutral
   \(3s\) rms-matched exponent
-  \(\zeta_{3s}=\sqrt{42}/(2r_{\rm rms}(3s))=0.9515\) yields
+  \(\zeta_{3s}=\sqrt{42}/(2r_{\rm rms}(3s))=0.9515\)---with the closed-form
+  two-center \(3s\) overlap
+  \(S_{3s}(x)=\bigl(1+x+\frac{7}{15}x^2+\frac{2}{15}x^3+\frac{2}{75}x^4+\frac{1}{225}x^5+\frac{1}{1575}x^6\bigr)e^{-x}\)
+  for \(x=\zeta_{3s}R\)~\cite{dst-sodium}---yields
   \begin{equation}
   \label{eq:Mg2-overlaps}
   \begin{aligned}
@@ -1671,14 +1702,22 @@ Observed HCP Mg & 2.655 & 3.209 & 1.51 & 35.4 & 7.11\\
 Setting \(r_c=r_c^{(10)}=1.3787\,a_0\)---which lies within \(0.8\%\) of
 Ashcroft's empirical pseudopotential radius
 \(r_c(\mathrm{Mg})=1.39\,a_0\)~\cite{ashcroft1966}---produces a unique
-strictly convex equilibrium (\(E''_{\rm metal}(r_s^*)=0.1441\,\mathrm{Ha}\,a_0^{-2}>0\))
-that predicts simultaneously the Wigner--Seitz radius (\(2.772\) versus
-\(2.655\,a_0\), \(+4.4\%\)), the ideal-HCP basal spacing (\(3.344\)
+strictly convex equilibrium
+(\(E'_{\rm metal}(r_s^*)=0,\ E''_{\rm metal}(r_s^*)=0.1441\,\mathrm{Ha}\,a_0^{-2}>0\))
+that determines simultaneously the Wigner--Seitz radius (\(2.772\) versus
+\(2.655\,a_0\), \(+4.4\%\)), the ideal-HCP basal spacing
+\(a_{\rm HCP}^*=\bigl(16\pi/(3\sqrt{2})\bigr)^{1/3}r_s^*\) (\(3.344\)
 versus \(3.209\,\text{\AA}\), \(+4.2\%\)), the cohesive energy
 \(E_{\rm coh}^*=-(I_1+I_2)-2E_{\rm metal}(r_s^*)=1.387\,\mathrm{eV/atom}\)
-(within \(8.1\%\) of observed \(1.51\,\mathrm{eV/atom}\)), the bulk
-modulus (\(40.6\) versus \(35.4\,\mathrm{GPa}\)), and the Fermi energy
-(\(6.52\) versus \(7.11\,\mathrm{eV}\)). This contrasts sharply with
+(within \(8.1\%\) of observed \(1.51\,\mathrm{eV/atom}\)), the isothermal
+bulk modulus \(B_0^*=E''_{\rm metal}(r_s^*)/(12\pi r_s^*)\) (\(40.6\)
+versus \(35.4\,\mathrm{GPa}\)), and the Fermi energy
+(\(6.52\) versus \(7.11\,\mathrm{eV}\)). The alternative \(2p^6\)-shell
+prescription \(r_c=r_c^{(2p)}=1.5405\,a_0\) also attains a unique
+strictly convex equilibrium at \(r_s^*=3.009\,a_0\)
+(\(E''_{\rm metal}(r_s^*)=0.1154\,\mathrm{Ha}\,a_0^{-2}>0\)), but the
+expanded core diameter lowers its cohesive energy to
+\(-0.212\,\mathrm{eV/atom}\). This contrasts sharply with
 both neighbors: relative to BCC sodium (\(B_0\simeq 7.5\,\mathrm{GPa}\)),
 doubling the valence charge density and contracting the core diameter
 from \(1.605\) to \(1.379\,a_0\) raises the bulk modulus nearly
@@ -1867,8 +1906,10 @@ near-degeneracy \(\{3s^2,3p^2\}\) static correlation in neutral
 \(\mathrm{Mg}\) (lifting \(I_1\) from \(6.638\) to \(7.450\,\mathrm{eV}\)
 and \(7.506\,\mathrm{eV}\) in four-configuration CI, \(98.2\%\) of
 NIST), and strict variational unbinding of ground-state
-\(\mathrm{Mg}^{-}\) (\(\Delta E(\zeta_{3p})>0\) for all
-\(\zeta_{3p}>0\)). Parameter-free Breit--Pauli screening reproduces the
+\(\mathrm{Mg}^{-}\) (where neutral monopole screening forces any
+thirteenth electron into the \(3p\) channel with diffuse
+radial-plus-centrifugal kinetic energy \(\langle T\rangle_{3p}=(7/30)\zeta_{3p}^2\)
+and \(\Delta E(\zeta_{3p})>0\) for all \(\zeta_{3p}>0\)). Parameter-free Breit--Pauli screening reproduces the
 open \(2p^n\) cationic fine-structure sequence (matching the
 astrophysical \([\mathrm{Mg}\,\mathrm{IV}]\) \(4.487\,\mu\mathrm{m}\)
 interval to \(-0.42\%\)), explains the \(53\)-fold core-penetration
