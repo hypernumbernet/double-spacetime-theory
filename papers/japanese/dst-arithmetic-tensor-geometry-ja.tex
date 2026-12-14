@@ -1,0 +1,294 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{算術テンソル幾何学と二重時空理論の数理構造：\\
+関係的距離、非加法的射影、および算術的局所大域構造の比較考察}
+\author{https://github.com/hypernumbernet}
+\date{2026年12月14日}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+OpenAIが2026年12月に公開した数学手稿群（シャヌエル予想、abc予想、拡張リーマン予想の証明を主張するもの）の中核にある\textbf{算術テンソル幾何学（Arithmetic Tensor Geometry）}と、\textbf{二重時空理論（Double Spacetime Theory; DST）}~\cite{dst-main,dst-qg,dst-elliptic}の数理構造を比較考察する。両者は「背景となる滑らかな多様体を先験的に仮定せず、純粋な代数・テンソル構造からユークリッド幾何学と関係的距離を立ち上げる」という根底のパラダイムを共有している。本稿では、(1) テンソル漸近スペクトルにおけるエンタングルメント距離とDSTの相対モーター・2スピノル不変量、(2) 多点テンソル縮約と未来光円錐フィルターによる線形構造の非加法的射影、(3) 有限フーリエ変換・離散ワイル双対性と素体上の楕円曲線・ヴェイユ対、の3点について数式レベルで構造対応を精査する。同時に、漸近極限の非構成性と固定次元結合代数の具体性、正定値ユークリッド計量と符号付き時間因子 $\Omega = \cos\beta$ の差異、ならびにフェルマーの最終定理（FLT）短縮証明の文脈における本質的な構造境界を明示する。
+\end{abstract}
+
+\section{序論}
+
+物理学と純粋数学の双方において、空間や幾何学的距離を「事象や対象を収容する先験的な容器（背景多様体）」として前提するのではなく、より根源的な代数構造や情報論的関係から創発させる試みが進んでいる。
+
+2026年11月に公開された計算複雑性理論の研究『Euclidean Geometry in the Asymptotic Spectrum of Tensors』および同年12月の12本の数論手稿群において提示された\textbf{算術テンソル幾何学}は、フォルカー・ストラッセン（Volker Strassen）によるテンソルの漸近スペクトル理論にユークリッド幾何学（実ヒルベルト空間上の距離と凸包の平均幅）を導入し、さらに各素数および無限素点における局所汎関数と積公式へと持ち上げることで、計算複雑性とディオファントス幾何学の難問を統一的に扱う枠組みを提示した~\cite{strassen,openai-tensor}。
+
+一方、\textbf{二重時空理論（DST）}は、一般相対性理論と量子力学の緊張の根源を「物質から独立した自律的時空連続体の仮説」に求め、すべての質量粒子が16次元実双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部に一対のミンコフスキー座標系（非コンパクトな双曲的通常セクターと、コンパクトな楕円的双対セクター $S^3 \cong \mathrm{SU}(2)$）を内在的に担うという代数的存在論を採用する~\cite{dst-main}。空間的分離は32次元射影幾何代数 $G(3,1,1)$ の相対モーターによって関係的に記述され、量子状態は双対セクターから未来光円錐フィルターを通じて通常チャートへ射影される~\cite{dst-qg}。
+
+本稿の目的は、これら二つの独立した数理体系の間に存在する深い構造的共鳴を数式によって明確化すると同時に、DSTが重視する認識論的規律（epistemic discipline）に従い、安易な同一視を排して両者の本質的な相違点と境界線を厳密に画定することにある。
+
+\section{基礎的数理構造の定式化と対比}
+
+\subsection{算術テンソル幾何学の骨格}
+
+体 $\mathbb{K}$ 上の有限次元ベクトル空間 $V_1, \dots, V_k$ のテンソル積空間に属する $k$ 階テンソル $T \in V_1 \otimes \dots \otimes V_k$ の族に対し、直和 $\oplus$ とテンソル積 $\otimes$ によって可換半環 $\mathcal{T}$ を構成する。テンソル $S$ が $T$ に制限される（$S \le T$）とは、線形写像 $A_i : V_i \to W_i$ が存在して $(A_1 \otimes \dots \otimes A_k)(T) = S$ となることをいう。ストラッセンの漸近スペクトル $\Delta(\mathcal{T})$ は、前順序 $\le$ を保存する非自明な半環準同型 $\phi : \mathcal{T} \to \mathbb{R}_{\ge 0}$ 全体の空間として定義される：
+\begin{equation}
+\phi(S \oplus T) = \phi(S) + \phi(T), \qquad \phi(S \otimes T) = \phi(S)\phi(T), \qquad S \le T \implies \phi(S) \le \phi(T).
+\end{equation}
+算術テンソル幾何学の出発点であるテンソル・ユークリッド幾何学では、スペクトル点 $\phi \in \Delta(\mathcal{T})$ に対し、テンソルの各添字頂点 $v \in \{1, \dots, k\}$ を実ヒルベルト空間 $\mathcal{H}$ 内の点 $x(v) \in \mathcal{H}$ へ配置する写像が存在し、2頂点 $a, b$ 間で共有される単位エンタングルメント（ランク2の最大もつれテンソル $\mathrm{EPR}_{ab} = \sum_{i=1}^2 e_i^{(a)} \otimes e_i^{(b)}$）の対数スペクトル・コストがユークリッド距離として与えられる：
+\begin{equation}
+\log_2 \phi(\mathrm{EPR}_{ab}) = \|x(a) - x(b)\|_{\mathcal{H}}.
+\end{equation}
+さらに、3頂点以上の多体テンソルにおいては、各頂点配置 $\{x(v)\}_{v=1}^k$ の凸包 $K = \mathrm{conv}\{x(1), \dots, x(k)\}$ の平均幅（mean width）や、3点の場合の三角形半周長
+\begin{equation}
+s(x_1, x_2, x_3) = \frac{1}{2}\Big(\|x_1 - x_2\| + \|x_2 - x_3\| + \|x_3 - x_1\|\Big)
+\end{equation}
+が、テンソル縮約の漸近ランクや情報伝播コストに対する大域的な幾何不等式（CAT(0)空間的性質）を与える。これを数論的対象へ拡張する際、有理数体 $\mathbb{Q}$ のすべての素点 $v \in M_{\mathbb{Q}} = \{\infty, 2, 3, 5, \dots\}$ に対して局所テンソル汎関数 $\phi_v$ を構成し、大域的な高さや積公式と結合させることで算術的評価を引き出す。
+
+\subsection{二重時空理論の代数構造}
+
+DSTの基盤は、互いに可換な2組のハミルトン四元数 $\{i, j, k\}$ および $\{I, J, K\}$ のテンソル積 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ である。符号数 $(-, +, +, +)$ の1次生成元は
+\begin{equation}
+e_0 = j, \qquad e_1 = kI, \qquad e_2 = kJ, \qquad e_3 = kK
+\end{equation}
+で与えられ、2次バイベクトルはクリフォード平方の符号によって2つのセクターに厳密に分岐する：
+\begin{align}
+\text{通常セクター（双曲ブースト）}: \quad & B_a^+ = e_0 e_a = i\Gamma_a, \qquad (B_a^+)^2 = +1, \\
+\text{双対セクター（楕円回転）}: \quad & B_a^- = \Gamma_a \in \{I, J, K\}, \qquad (B_a^-)^2 = -1,
+\end{align}
+ここで $i = e_0 e_1 e_2 e_3$ ($i^2 = -1$) は4次擬スカラーであり、右乗算 $X \mapsto Xi$ はミンコフスキー・ノルムを保存しつつ時間向きを反転させる内部自己同型（双対写像）を与える。
+
+さらに、単一のヌルベクトル $e_4$ ($e_4^2 = 0, \, \{e_4, e_\mu\} = 0$) を付加した32次元射影幾何代数 $G(3,1,1) = \mathrm{Cl}(3,1) \oplus \mathrm{Cl}(3,1)e_4$ において、並進バイベクトル $N_\mu = e_4 e_\mu$ は強ヌル消滅 $N_\mu N_\nu = 0$ を満たす。粒子モーター $M_a = R T(x_a)$（ただし $T(a) = 1 + \frac{1}{2}\sum_{\mu=0}^3 a^\mu N_\mu$）に対し、2粒子間の空間的分離は背景多様体を経由せず、相対モーター
+\begin{equation}
+\widetilde{M}_a M_b = T(x_b - x_a) = 1 + \frac{1}{2}\sum_{\mu=0}^3 (x_b^\mu - x_a^\mu) N_\mu
+\end{equation}
+として代数的に定義される。
+
+両体系の構造的対比を表\ref{tab:comparison}にまとめる。
+
+\begin{table}[htbp]
+\centering
+\caption{算術テンソル幾何学と二重時空理論の基礎構造対比}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}L{0.18\textwidth}L{0.38\textwidth}L{0.38\textwidth}@{}}
+\toprule
+\textbf{構造的側面} & \textbf{算術テンソル幾何学（OpenAI）} & \textbf{二重時空理論（DST）} \\
+\midrule
+基本対象 & 任意階数のテンソル族とストラッセンの漸近スペクトル空間 $\Delta(\mathcal{T})$ & 16次元双四元数 $\mathrm{Cl}(3,1)$ および32次元射影幾何代数 $G(3,1,1)$ \\
+空間・距離の起源 & 添字配置と共有エンタングルメントのスペクトル・コスト $\|x(a)-x(b)\|$ & 粒子モーター $M_a = R T(x_a)$ の相対モーター $\widetilde{M}_a M_b = T(x_b - x_a)$ \\
+内部と外部の架橋 & テンソル縮約の線形代数と凸包平均幅・CAT(0)幾何不等式 & 双対 $S^3 \cong \mathrm{SU}(2)$ 上の量子状態と未来光円錐フィルター $m(u)$・楕円曲線 $E_g$ \\
+算術化・局所大域 & 各素点 $v \in M_{\mathbb{Q}}$ の局所汎関数 $\phi_v$ と積公式による大域評価 & 離散格子 $\mathbb{Z}/N\mathbb{Z}$ の素体 $\mathbb{F}_p$ 化（$p \equiv 3 \pmod 4$）と四元数 $B_{2,\infty}$ のアデール化 \\
+計量と符号の性質 & 厳密に正定値なユークリッド距離・凸幾何学 & 双曲 $(+1)$ と楕円 $(-1)$ の対比、および符号付き時間因子 $\Omega = \cos\beta \in [-1, 1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{3つの深い数理的接点の数式解析}
+
+\subsection{関係的距離とエンタングルメント不変量}
+
+テンソル・ユークリッド幾何学において、2頂点 $a, b$ 間の距離 $d(a, b) = \|x(a) - x(b)\|$ は、2点間で共有される量子もつれのスペクトル評価 $\log_2 \phi(\mathrm{EPR}_{ab})$ として定義され、3頂点 $a, b, c$ に対して三角不等式
+\begin{equation}
+\log_2 \phi(\mathrm{EPR}_{ac}) \le \log_2 \phi(\mathrm{EPR}_{ab}) + \log_2 \phi(\mathrm{EPR}_{bc})
+\end{equation}
+を満たす。これは、空間距離が独立した幾何学的実体ではなく、テンソル結合（エンタングルメント）の関係的コストとして立ち上がることを意味する。
+
+DSTにおいても、2粒子系は「空間的分離」と「スピン非分離性」を明確に役割分担させつつ、背景多様体を排した関係的構造をとる。通常チャート上の分離は相対モーター $\widetilde{M}_a M_b = T(x_b - x_a)$ のユークリッド記帳距離 $\|x_b - x_a\|$ で与えられる一方、2粒子のスピン状態はコンパクト双対セクターのテンソル積空間 $\mathbb{C}^2 \otimes \mathbb{C}^2$ 上の $2 \times 2$ 行列 $\Psi$ で記述される。局所ローター $(L_1, L_2) \in \mathrm{SL}(2, \mathbb{C}) \times \mathrm{SL}(2, \mathbb{C})$ の作用 $\Psi \mapsto L_1 \Psi L_2^T$ の下で、行列式 $\det \Psi$ は厳密な不変量となり、エンタングルメントの度合い（コンカレンス）はフロベニウス・ノルム $\|\Psi\|_F = \sqrt{\operatorname{tr}(\Psi^\dagger \Psi)}$ を用いて
+\begin{equation}
+C(\Psi) = \frac{2|\det \Psi|}{\|\Psi\|_F^2} \in [0, 1], \qquad 4|\det \Psi|^2 \le \|\Psi\|_F^4
+\end{equation}
+と定量化される。最大もつれ状態（普遍的シングレット $\varepsilon = J(u)\otimes u - u \otimes J(u)$）では $C(\Psi) = 1$ となり、ベル・CHSH不等式の最大破れ $2\sqrt{2} > 2$ を厳密に導く。両理論はともに、線形代数的なテンソル積空間における不変量を基礎に置き、外部空間の距離と内部の量子相関を関係的に結び付ける視座を共有している。
+
+\subsection{線形構造の非加法的射影と3点ネットワーク}
+
+テンソル幾何学が従来の計算複雑性の限界を超えた鍵は、3点以上のネットワークにおける「線形代数的キャンセル」を、凸包の平均幅や三角形の半周長という非加法的な幾何量へ射影した点にある。
+
+DSTの量子セクターでも、内部のコンパクト双対セクター $\mathbb{C}^2$ における線形な重ね合わせが、通常ミンコフスキー・チャートへ出現する際の\textbf{未来光円錐フィルター} $m : \mathbb{C}^2 \to \mathbb{R}^{1,3}$ において本質的な非加法性が生じる：
+\begin{equation}
+m(u) = \big(\|u\|^2, \, \mathbf{r}(u)\big) = \big(|u_0|^2 + |u_1|^2, \, 2\operatorname{Re}(u_0^* u_1), \, 2\operatorname{Im}(u_0^* u_1), \, |u_0|^2 - |u_1|^2\big).
+\end{equation}
+ミンコフスキー二次形式 $Q(v) = -(v^0)^2 + (v^1)^2 + (v^2)^2 + (v^3)^2$ の下で、任意の単一双対スピノル $u$ は恒等的にヌル条件 $Q(m(u)) = 0$ を満たす。2つのスピノル $u, v \in \mathbb{C}^2$ の重ね合わせ $u + v$ をフィルターに通すと、
+\begin{equation}
+m^\mu(u + v) = m^\mu(u) + m^\mu(v) + 2\operatorname{Re}(u^\dagger \sigma^\mu v)
+\end{equation}
+となり、交差項 $2\operatorname{Re}(u^\dagger \sigma^\mu v)$ が時空チャート上での非加法的な量子干渉を生む。さらに、静止質量 $m \neq 0$ はディラック方程式 $\gamma(p)\Psi = im\Psi$ におけるカイラル結合として機能し、互いに空間鏡像の関係にある2つのヌル像を結合して時間的な確率流
+\begin{equation}
+J(u, iu) = (2\|u\|^2, 0, 0, 0), \qquad Q(J(u, iu)) = -4\|u\|^4 < 0
+\end{equation}
+へと持ち上げる。
+
+また、3粒子間の空間配置においては、$G(3,1,1)$ の相対モーターが厳密な3体コサイクル推移律
+\begin{equation}
+(\widetilde{M}_1 M_2)(\widetilde{M}_2 M_3) = \widetilde{M}_1 M_3 \iff T(x_2 - x_1) T(x_3 - x_2) = T(x_3 - x_1)
+\end{equation}
+を満たし、双対3次元球面 $S^3$ の対数チャート上では大円弧の接ベクトルと平坦チャートの弦のずれが「弦モーメント（chord moment）」を生む。内部の線形構造が外部の平坦チャートへ非加法的に射影されるという幾何学的機構は、両理論の極めて重要な接点である。
+
+\subsection{有限フーリエ変換・離散ワイル双対性と算術的リフト}
+
+OpenAIのテンソル幾何学シリーズは、行列積だけでなく有限フーリエ変換（Finite Fourier Transform）の計算複雑性下界にも同一のスペクトル幾何学を適用し、さらに各素数 $p$ における局所汎関数へと算術化している。
+
+DSTにおいても、コンパクトな双対角 $\theta \in \frac{2\pi}{N}\mathbb{Z}$ を離散化した有限環 $\mathbb{Z}/N\mathbb{Z}$ 上の有限ヒルベルト空間において、ユニタリ有限フーリエ変換 $\mathcal{F}_N$ と並進・位相シフト作用素 $S_s, M_r$ が中心的な役割を果たす。これらは有限ワイル交換関係と不確定性下界を満たす：
+\begin{equation}
+M_r S_s = e^{-2\pi i r s / N} S_s M_r, \qquad |\operatorname{supp}(\psi)| \cdot |\operatorname{supp}(\mathcal{F}_N \psi)| \ge N.
+\end{equation}
+さらに格子サイズを素数 $N = p$ として有限体 $\mathbb{F}_p$ へ持ち上げると、$-1 \notin (\mathbb{F}_p^\times)^2$ となる素数 $p \equiv 3 \pmod 4$ においてのみ、双曲線（$p-1$ 点）と円（$p+1$ 点）の幾何学的区別が厳密に保存される~\cite{dst-elliptic}。このとき、DSTの単軸実効ローレンツ因子 $\gamma_{\mathrm{eff}}(\alpha, \theta) = \cosh\alpha - \sinh\alpha \sin\theta = g$ の等高線が定める楕円曲線
+\begin{equation}
+E_g(\mathbb{F}_p) : s^2 = t(t - g)(gt - 1)
+\end{equation}
+は完全2-捩れ部分群 $E_g[2](\mathbb{F}_p) \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ を持ち、点数 $\#E_g(\mathbb{F}_p)$ の4の倍数則とハッセ限界 $|\#E_g(\mathbb{F}_p) - (p+1)| \le 2\sqrt{p}$ に従う。そして $m$-捩れ群上のヴェイユ対
+\begin{equation}
+e_m : E_g[m] \times E_g[m] \longrightarrow \mu_m
+\end{equation}
+が、DSTの有限ワイル交換関係のシンプレクティックな算術的一般化を与える。離散調和解析の構造を素数ごとの算術幾何学へ架橋する点において、両者の道具立ては密接に隣接している。
+
+\section{本質的な相違点と構造的境界}
+
+両者の共通性を正確に評価するためには、決して混同してはならない3つの本質的な相違点を明記する必要がある。
+
+\subsection{漸近極限の非構成性 vs 固定次元代数の具体性}
+
+算術テンソル幾何学の威力は、テンソル積のべき乗 $T^{\otimes n}$ ($n \to \infty$) をとる漸近極限において、ストラッセン双対性（ツォルンの補題的な存在論）により保証されるスペクトル空間 $\Delta(\mathcal{T})$ 全体の大域的幾何不等式にある。
+
+対照的に、DSTは16次元の $\mathrm{Cl}(3,1)$ および32次元の $G(3,1,1)$ という厳密に固定された低次元結合代数の内部演算に完全に閉じており、$n \to \infty$ の漸近テンソル極限を理論の前提に含まない。DSTにおける離散化や多粒子系も、あくまで各粒子が担う固定次元代数のテンソル積として構成される。
+
+\subsection{計量の符号構造：正定値ユークリッド幾何 vs 符号付き時間と双曲・楕円架橋}
+
+テンソル・ユークリッド幾何学は、実ヒルベルト空間の厳密に正定値なノルム $\|x(a) - x(b)\| \ge 0$ と凸幾何学（CAT(0)空間）を基盤とする。
+
+一方、DSTの物理的・幾何学的本質は、非コンパクトな双曲セクター（$(B_a^+)^2 = +1$）とコンパクトな楕円セクター（$(B_a^-)^2 = -1$）のハイブリッド架橋にあり、その相互作用層は絶対値をとらない\textbf{符号付き時間因子}
+\begin{equation}
+\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1], \qquad \sinh^2\left(\frac{\beta(\mathbf{x})}{\sqrt{2}}\right) = U(\mathbf{x}) = \frac{\ell}{r}
+\end{equation}
+によって支配される。$\Omega$ がゼロを横切って負値（$\Omega < 0$）へ反転する時間反転障壁こそが、地平線や特異点を持たない多層トーション星や原子核の斥力コアを生み出す機構である。正定値な距離空間の幾何学をそのまま符号付き時間や不定値ローレンツ計量へ適用することはできず、ここに明確な幾何学的境界が存在する。
+
+\subsection{数論的難問（FLT・abc予想）へのアプローチの差異}
+
+先のDSTに基づくフェルマーの最終定理（FLT）短縮証明の検証では、完全2-捩れ族 $E_\lambda : y^2 = x(x-1)(x-\lambda)$、双対セクターを有理化した定値ハミルトン四元数多元環 $B_{2,\infty} = \left(\frac{-1,-1}{\mathbb{Q}}\right)$ の類数1の剛性（$h(\mathcal{O}_H) = 1 \implies \dim S_2(\Gamma_0(2)) = 0$）、および $G(3,1,1)$ のヌル並進 $T(a)$ を用いて証明の骨格を分析した。その結果、以下の2つの本質的な壁が残ることが確認されている：
+\begin{enumerate}
+\item \textbf{モジュラー性の逆向きの壁（$R=T$ 定理の必要性）}：$B_{2,\infty}$ のブラント行列によるレベル2の矛盾導出は数行に短縮できるが、任意のフライ曲線 $E_{a,b,c}$ が必ず保型形式に対応すること（アイヒラー基底問題の逆向き）を示すには、ガロア変形環 $R$ とヘッケ環 $T$ の同型定理を回避できない。
+\item \textbf{強ヌル消滅による高次持ち上げの遮断}：$G(3,1,1)$ の並進子 $T(X) = 1 + \frac{1}{2} X^\mu N_\mu$ は法4の可換1次変形 $(I_2 + 2X)(I_2 + 2Y) \equiv I_2 + 2(X+Y) \pmod 4$ を忠実に記述するが、$N_\mu N_\nu = 0$ により2次以上の項が消滅するため、非可換交換子 $[g_1, g_2] \equiv I_2 + 4(XY - YX) \pmod 8$ が初めて発火する法8以上の持ち上げを代数内部に保持できない。
+\end{enumerate}
+
+OpenAIの算術テンソル幾何学は、まさにこの「モジュラー形式・ガロア変形環（$R=T$）」という古典的ルートを完全に迂回し、テンソル・スペクトル上の局所汎関数と幾何不等式から直接abc予想やシャヌエル予想へ迫る別経路を提示した点に際立った数理的意義がある~\cite{openai-tensor}。
+
+\section{多粒子テンソル状態への拡張と量子重力バックリアクションの課題}
+
+DSTにおける2粒子エンタングルメント（$\Psi \in \mathbb{C}^2 \otimes \mathbb{C}^2$）を多粒子テンソル状態 $|\Psi\rangle \in (\mathbb{C}^2)^{\otimes k}$ へ拡張し、算術テンソル幾何学を接続する試みには、単なる次元の増大を超えた4つの本質的な数理的・物理的課題が存在する。
+
+\subsection{2粒子不変量の崩壊と多体テンソル・スペクトルによる再定式化}
+
+2粒子系では、局所ローター群 $\mathrm{SL}(2,\mathbb{C}) \times \mathrm{SL}(2,\mathbb{C})$ の作用のもとで単一の多項式不変量 $\det\Psi$ がコンカレンス $C(\Psi) = 2|\det\Psi|/\|\Psi\|_F^2$ を完全に決定する。しかし、粒子数を $k \ge 3$ へ拡張すると、局所群 $G_k = \mathrm{SL}(2,\mathbb{C})^{\times k}$ の軌道構造は劇的に複雑化する。
+\begin{itemize}
+\item \textbf{$k=3$ でのクラス分岐}：真の3体もつれは、GHZ状態 $|\mathrm{GHZ}\rangle = \frac{1}{\sqrt{2}}(|000\rangle + |111\rangle)$ とW状態 $|\mathrm{W}\rangle = \frac{1}{\sqrt{3}}(|100\rangle + |010\rangle + |001\rangle)$ の2つの非同値な $G_3$-軌道に分裂する。$\det\Psi$ の自然な3階一般化であるケイリーの超行列式 $\mathrm{Det}(\Psi)$ は $|\mathrm{GHZ}\rangle$ に対して非ゼロだが、$|\mathrm{W}\rangle$ に対しては恒等的に $0$ となり、W型もつれを検出できない。
+\item \textbf{$k \ge 4$ での連続モジュライの爆発}：局所群の次元 $\dim_{\mathbb{C}} G_k = 3k$ に対し、状態空間の次元は $2^k$ で指数関数的に増大するため、有限個の多項式不変量による軌道分類自体が破綻する。
+\end{itemize}
+
+これに対し、$|\Psi\rangle \in (\mathbb{C}^2)^{\otimes k}$ を $k$ 階テンソル半環 $\mathcal{T}_k$ の元とみなし、ストラッセンの漸近スペクトル $\Delta(\mathcal{T}_k)$ 上のスペクトル点 $\phi$ で評価すれば、$k$ 個の粒子添字の配置 $X_\phi : \{1, \dots, k\} \to \mathcal{H}$ の凸包平均幅を通じて、超行列式では区別できない $|\mathrm{W}\rangle$ と $|\mathrm{GHZ}\rangle$ の差異を幾何学的に分離できる：
+\begin{equation}
+\log \phi(|\Psi\rangle) \longleftrightarrow \mathcal{W}\!\left(\operatorname{conv}\big\{X_\phi(1), \dots, X_\phi(k)\big\}\right).
+\end{equation}
+ただし、ストラッセン双対性は $n \to \infty$ の無限コピー極限 $|\Psi\rangle^{\otimes n}$ で初めて乗法性と幾何不等式を保証するため、現実の単一コピー（$n=1$）有限粒子系に対する実効的な下界へ引き戻す定式化が不可欠な課題となる。
+
+\subsection{PGA関係的距離 $d_{\mathrm{PGA}}$ とスペクトル距離 $d_\phi$ の衝突}
+
+多粒子系へ拡張したとき、粒子対 $(a, b)$ の間には起源の異なる2種類のユークリッド距離が並立する：
+\begin{align}
+d_{\mathrm{PGA}}(a, b) &= \|x_b - x_a\|_{\mathbb{R}^3} \qquad \text{（$G(3,1,1)$ の相対モーター $\widetilde{M}_a M_b = T(x_b - x_a)$ による空間分離）}, \\
+d_\phi(a, b) &= \|X_\phi(a) - X_\phi(b)\|_{\mathcal{H}} \qquad \text{（双対多体状態 $|\Psi\rangle$ のスペクトル点 $\phi$ による情報的距離）}.
+\end{align}
+巨視的に離れた2粒子が普遍一重項 $\varepsilon$ を組む場合のように、一般の状態では両者は一致しない。背景多様体なしにエンタングルメントから空間距離が創発する描像をDST内部で整合させるには、面積則を満たす基底状態やトーション星表面の平衡状態など、特定の物理的平衡状態においてのみ $d_{\mathrm{PGA}}$ と $d_\phi$ の間に単調な対応関係が成立することを示す必要がある。
+
+さらに、$G(3,1,1)$ の相対モーターは等時並進子であり、遅延時間や相対論的因果構造を含まない。多体テンソル状態へ因果律を組み込むには、$(\mathbb{C}^2)^{\otimes k}$ だけでなくカイラル対合を経た多体ディラック・スピノル空間 $(\mathbb{C}^4)^{\otimes k}$ 上で、未来光円錐フィルターの多体版と時間対称直接作用（ブライト演算子）を統合する必要がある。
+
+\subsection{双曲構成則の非線形重ね合わせと対数スペクトル過剰項}
+
+DSTの多体問題における最も鋭い緊張は、量子層の線形性と相互作用層の非線形構成則の間にある。相互作用層では、フレーム角の素朴な加算 $\beta_{\mathrm{sum}} = \sum_a \beta_a$ が交差項障害を生むため、双曲構成則ポテンシャルの加法性
+\begin{equation}
+\sinh^2\!\left(\frac{\beta(\mathbf{x})}{\sqrt{2}}\right) = U_{\mathrm{tot}}(\mathbf{x}) = \sum_{a=1}^k U_a(\mathbf{x}), \qquad \Omega(\mathbf{x}) = \cos\beta(\mathbf{x})
+\end{equation}
+が要請される。一方、量子状態は $(\mathbb{C}^2)^{\otimes k}$ 上の線形重ね合わせに従う。DSTで未解決の境界とされている自己無撞着な量子バックリアクションを解く手がかりとして、算術テンソル幾何学の対数スペクトル加法性に注目できる。
+
+テンソル積に対する乗法性に対数をとると、分離可能な多体状態に対しては厳密な加法則
+\begin{equation}
+\log \phi\!\left(\bigotimes_{a=1}^k |\psi_a\rangle\right) = \sum_{a=1}^k \log \phi(|\psi_a\rangle)
+\end{equation}
+が成り立つ。一方、もつれた状態 $|\Psi\rangle$ に対しては、部分系の対数スペクトルの和との差分（過剰項）
+\begin{equation}
+\Delta_\phi(\Psi) \equiv \sum_{a=1}^k \log\phi(\rho_a) - \log\phi(|\Psi\rangle)
+\end{equation}
+が生じる。古典的・分離可能極限における対数スペクトルの和を双曲ポテンシャル $U_{\mathrm{tot}} = \sum_a U_a$ に対応させ、もつれによる過剰項 $\Delta_\phi(\Psi)$ を強重力場・多体量子系における構成則への量子バックリアクション補正項として定式化する仮説は、両理論の非線形性と線形性を橋渡しする具体的な検証対象となる。
+
+\subsection{多層トーション星の表面フェルミオンと離散双対格子の素因数分解}
+
+多粒子テンソル拡張が最も具体的な物理的標的を持つのが、事象の地平面を持たない多層トーション星の情報回復とスクランブリング問題である。離散双対格子 $\beta \in (2\pi/N)\mathbb{Z}$ ($N > 4$) 上では、各時間反転障壁球面 $S^2(r_n^{\mathrm{null}})$ がトポロジカルな質量反転ドメイン壁となり、面積則 $N_{\mathrm{surf}}(r_n^{\mathrm{null}}) \propto A_n = 4\pi (r_n^{\mathrm{null}})^2$ に従う $(2+1)$ 次元 Jackiw--Rebbi 表面フェルミオンを束縛する。この多体系へ算術テンソル幾何学を適用する際、次の2つの課題が浮かび上がる。
+\begin{enumerate}
+\item \textbf{フェルミオン反対称性と超テンソル・スペクトル}：表面モードはフェルミオンであるため、状態空間は通常のテンソル積 $(\mathbb{C}^2)^{\otimes N_{\mathrm{surf}}}$ ではなく、パウリ排他を課した外積代数（フォック空間）$\bigwedge^\bullet \mathbb{C}^{N_{\mathrm{surf}}}$ である。符号付き置換（$\mathbb{Z}/2\mathbb{Z}$-次数付き超代数）を含むフェルミオン・テンソルへ拡張しても、凸包平均幅やCAT(0)空間的評価の正定値性が保たれるかを検証する必要がある。
+\item \textbf{離散格子サイズ $N$ の素因数分解と素数別局所汎関数}：一般の合成数 $N = \prod_i p_i^{e_i}$ に対し、中国剰余定理によって1粒子の離散ヒルベルト空間自体が素数ごとのテンソル積に分解される：
+\begin{equation}
+\mathbb{C}[\mathbb{Z}/N\mathbb{Z}] \cong \bigotimes_i \mathbb{C}[\mathbb{Z}/p_i^{e_i}\mathbb{Z}], \qquad \mathbb{C}[\mathbb{Z}/N\mathbb{Z}]^{\otimes k} \cong \bigotimes_i \mathbb{C}[\mathbb{Z}/p_i^{e_i}\mathbb{Z}]^{\otimes k}.
+\end{equation}
+有限ワイル交換関係 $M_r S_s = e^{-2\pi i r s / N} S_s M_r$ も各素数成分へ因数分解されるため、ここに算術テンソル幾何学の「各素数 $p$ における局所テンソル汎関数と積公式」を対応させれば、トーション星内部での多体スクランブリング複雑性を各素因数 $p_i$ ごとの局所幾何コストの積（または対数和）として分解評価できる可能性がある。
+\end{enumerate}
+
+\section{今後の相互発展の方向性と認識論的総括台帳}
+
+以上の比較解析から、DSTと算術テンソル幾何学の間には2つの有望な相互発展の方向性が浮かび上がる。第一に、第5章で論じた多粒子テンソル状態 $(\mathbb{C}^2)^{\otimes k}$ への拡張を通じて、多層トーション星内部でのユニタリ情報スクランブリング（量子回路複雑性）や多体量子系からの空間距離・バックリアクションの創発を定量化する方向である。第二に、正定値ユークリッド距離に基づく現在のテンソル幾何学に対し、DSTの「双曲・楕円ハイブリッド架橋」や「符号付きノルム $\Omega = \cos\beta$」の概念を導入し、不定値計量やローレンツ対称性を内包した新たなテンソル・スペクトル幾何学へ拡張できるかどうかという数理的課題である。
+
+最後に、本稿の考察における厳密な数理的対応、導入仮説、および明確な構造境界を表\ref{tab:ledger}の認識論的総括台帳に記録する。
+
+\begin{table}[htbp]
+\centering
+\caption{算術テンソル幾何学とDSTの比較および多粒子拡張における認識論的総括台帳}
+\label{tab:ledger}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+分類 & 内容および境界条件 \\
+\midrule
+厳密な数理的対応 &
+背景多様体の排除と関係的距離の構築；2点エンタングルメント距離 $\log_2\phi(\mathrm{EPR}_{ab}) = \|x(a)-x(b)\|$ とDSTの相対モーター $\widetilde{M}_a M_b$・$\mathrm{SL}(2,\mathbb{C})$ 不変量 $\det\Psi$；線形重ね合わせの非加法的射影（凸包平均幅 vs 未来光円錐フィルター $m(u)$）；有限フーリエ変換・有限ワイル双対性 $M_r S_s = e^{-2\pi i rs/N} S_s M_r$ と素体上のヴェイユ対 $e_m$；Jackiw--Rebbi表面モードの面積則 $N_{\mathrm{surf}} \propto A_n$ と有限時間ユニタリ還流 $t_{\mathrm{return}} < \infty$。 \\
+\midrule
+導入仮説・架橋候補 &
+$k \ge 3$ の多体もつれ（GHZ/W型）のスペクトル点による幾何学的分離；対数スペクトル過剰項 $\Delta_\phi(\Psi)$ による量子バックリアクションの定式化；中国剰余定理を介した離散格子 $\mathbb{Z}/N\mathbb{Z}$ の素数別局所汎関数分解。 \\
+\midrule
+本質的な構造境界 &
+漸近テンソル極限（$T^{\otimes n}, n \to \infty$）と物理的単一コピー（$n=1$）のギャップ；固定次元結合代数（16次元 $\mathrm{Cl}(3,1)$、32次元 $G(3,1,1)$）の具体性；PGA距離 $d_{\mathrm{PGA}}$ とスペクトル距離 $d_\phi$ の整合条件；正定値ユークリッド計量（CAT(0)空間） vs 符号付き時間因子 $\Omega = \cos\beta \in [-1, 1]$ と双曲・楕円ハイブリッド架橋；$G(3,1,1)$ における強ヌル消滅 $N_\mu N_\nu = 0$ による高次持ち上げの遮断。 \\
+\midrule
+外部前提・未解決課題 &
+OpenAIによる2026年12月公開手稿群（シャヌエル予想、abc予想、拡張リーマン予想）の査読および形式検証ステートメントの完全整合性は現在進行中。フェルミオン反対称性（超テンソル）への漸近スペクトル幾何の拡張、および不定値計量版テンソル幾何学の構成は今後の課題。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}
+
+\bibitem{dst-elliptic}
+Elliptic Curve Structures in Double Spacetime Theory: Hyperbolic--Elliptic Sector Bridging, Jacobi Doubly Periodic Orbits, and Finite-Field Dual Lattices (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-elliptic-curve.pdf}
+
+\bibitem{strassen}
+V. Strassen, ``The asymptotic spectrum of tensors,'' \textit{J. Reine Angew. Math.} \textbf{384}, 102--152 (1988).
+
+\bibitem{openai-tensor}
+OpenAI Mathematics Research, ``Euclidean Geometry in the Asymptotic Spectrum of Tensors'' (November 2026) and Arithmetic Tensor Geometry Manuscript Series (December 2026).
+
+\end{thebibliography}
+
+\end{document}
