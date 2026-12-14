@@ -1,5 +1,9 @@
 # English papers in this directory.
 # texlab walks upward and uses the nearest latexmkrc as the build root.
 # Without this file it stops at papers/latexmkrc and writes the PDF there.
+# work/ and pdf/ are symlinks into papers/work/atoms and papers/pdf/atoms.
 $pdf_mode = 1;
 $pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
+$aux_dir = 'work';
+$out_dir = 'pdf';
+$emulate_aux = 1;

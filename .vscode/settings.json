@@ -6,7 +6,9 @@
     "**/*.toc": true,
     "**/*.fls": true,
     "**/*.fdb_latexmk": true,
-    "**/*.synctex.gz": true
+    "**/*.synctex.gz": true,
+    "papers/work": true
   },
-  "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)"
+  "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)",
+  "latex-workshop.latex.outDir": "%DIR%/pdf"
 }

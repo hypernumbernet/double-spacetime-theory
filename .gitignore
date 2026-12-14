@@ -4,7 +4,10 @@
 __pycache__/
 *.py[cod]
 
-# LaTeX intermediate files
+# LaTeX build tree (mirrors papers/ under papers/work/)
+papers/work/
+
+# LaTeX intermediate files (legacy next to .tex, or under work/)
 *.aux
 *.log
 *.out

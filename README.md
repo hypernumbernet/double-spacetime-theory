@@ -78,6 +78,8 @@ lake build
 
 ### 論文 PDF のビルド
 
+`.tex` はその場のまま編集します。中間ファイルは `papers/work/`（gitignore）、完成 PDF は `papers/pdf/` に、ソースと同じ相対パスで出力されます。各ソースディレクトリの `work` / `pdf` はそこへのシンボリックリンクです。
+
 各ディレクトリの `latexmkrc` がその場のエンジンを決めます。英語版（`papers/` と `papers/atoms/`）は `pdflatex`、日本語版（`papers/japanese/` と `papers/atoms/japanese/`）は `lualatex` です。
 
 英語の基礎論文:
@@ -85,6 +87,7 @@ lake build
 ```bash
 cd papers
 latexmk -r latexmkrc double-spacetime-theory.tex
+# -> papers/pdf/double-spacetime-theory.pdf
 ```
 
 日本語の基礎論文:
@@ -92,6 +95,7 @@ latexmk -r latexmkrc double-spacetime-theory.tex
 ```bash
 cd papers/japanese
 latexmk -r latexmkrc double-spacetime-theory-ja.tex
+# -> papers/pdf/japanese/double-spacetime-theory-ja.pdf
 ```
 
 英語の元素別論文（例: 酸素）:
@@ -99,6 +103,7 @@ latexmk -r latexmkrc double-spacetime-theory-ja.tex
 ```bash
 cd papers/atoms
 latexmk -r latexmkrc dst-008oxygen.tex
+# -> papers/pdf/atoms/dst-008oxygen.pdf
 ```
 
 日本語の元素別論文（例: 酸素）:
@@ -106,6 +111,7 @@ latexmk -r latexmkrc dst-008oxygen.tex
 ```bash
 cd papers/atoms/japanese
 latexmk -r latexmkrc dst-008oxygen-ja.tex
+# -> papers/pdf/atoms/japanese/dst-008oxygen-ja.pdf
 ```
 
 分野別論文も同じ要領で、対応するディレクトリから `latexmk -r latexmkrc <ファイル名>` を実行します。
