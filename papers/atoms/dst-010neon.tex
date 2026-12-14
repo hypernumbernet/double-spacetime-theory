@@ -424,14 +424,19 @@ At large radius, Coulomb repulsion orders the three polyhedra strictly
 as \(D_{4d}<D_{5d}<D_{8h}\) (\(C_{\rm far}=3.27169<3.29480<3.42526\)).
 Inside the softened signed kernel \(v(x)\), shorter interelectron edges
 incur a reduced repulsive penalty relative to \(1/r\), reversing the
-ordering cleanly to \(D_{8h}<D_{5d}<D_{4d}\) at the radial minima. At
-equal sphere radius, \({\cal V}_{4d}(x)-{\cal V}_{5d}(x)\) changes sign
-from \(-0.01193\) at \(x=3\) to \(+0.00285\) at \(x=1.12\) across
-\(x=1.48182\), while \({\cal V}_{4d}(x)-{\cal V}_{8h}(x)\) changes sign
-from \(-0.07473\) at \(x=3\) to \(+0.01271\) at \(x=1.12\) across
-\(x=1.42414\). Every interelectron chord in Table~\ref{tab:poly} remains
-outside the outermost time zero
-\(r_{E,0}^{\rm null}/\ell_E=0.545772\). Although \(D_{5d}\) is
+ordering cleanly to \(D_{8h}<D_{5d}<D_{4d}\) at the radial minima. At equal sphere radius, all three pairwise energy differences reverse sign
+between the outer Coulomb tail and the outer signed potential well:
+\({\cal V}_{4d}(x)-{\cal V}_{5d}(x)\) changes sign from \(-0.01193\) at
+\(x=3\) to \(+0.00285\) at \(x=1.12\) across \(x=1.48182\),
+\({\cal V}_{4d}(x)-{\cal V}_{8h}(x)\) changes sign from \(-0.07473\) at
+\(x=3\) to \(+0.01271\) at \(x=1.12\) across \(x=1.42414\), and
+\({\cal V}_{5d}(x)-{\cal V}_{8h}(x)\) changes sign from \(-0.06280\) at
+\(x=3\) to \(+0.00986\) at \(x=1.12\) across \(x=1.41142\). The complete
+equal-radius ordering of the three polyhedra therefore reverses strictly
+from \({\cal V}_{4d}(3)<{\cal V}_{5d}(3)<{\cal V}_{8h}(3)\) to
+\({\cal V}_{8h}(1.12)<{\cal V}_{5d}(1.12)<{\cal V}_{4d}(1.12)\). Every
+interelectron chord in Table~\ref{tab:poly} remains outside the outermost
+time zero \(r_{E,0}^{\rm null}/\ell_E=0.545772\). Although \(D_{5d}\) is
 vertex-transitive, positive common-radius curvature
 \({\cal V}''(x_*)>0\) tests only uniform breathing and does not imply
 full multidimensional stability.
@@ -948,11 +953,20 @@ strictly positive values at every finite exponent:
 \(+0.0272\,\mathrm{eV}\) at \(\zeta_{3s}=0.1\), and
 \(+0.0068\,\mathrm{eV}\) at \(\zeta_{3s}=0.05\), approaching the
 continuum threshold \(0^{+}\) monotonically as \(\zeta_{3s}\to0^{+}\).
-Because a neutral spherical \(2p^6\) cloud screens the nuclear charge
-completely at large distance (eliminating the long-range \(-1/r\)
-Coulomb tail) while Pauli orthogonalization expels the \(3s\) amplitude
-from the attractive core, ground-state \(\mathrm{Ne}^{-}\) is unbound
-(\(\mathrm{EA}(\mathrm{Ne})<0\)); electron scattering on neon
+Because the spherical closed-shell \(1s^2 2s^2 2p^6\) electron cloud of
+neutral neon cancels the nuclear monopole charge identically at large
+distance (\(Z-N=10-10=0\), eliminating the long-range \(-1/r\) Coulomb
+tail) while Pauli orthogonalization expels the \(3s\) amplitude from the
+attractive core, the diffuse-exponent tail of the attachment curve is
+governed directly by the exact radial kinetic energy of the unperturbed
+Slater \(3s\) envelope \(R_{3s}(r)=r^2 e^{-\zeta_{3s}r}\), namely
+\(\langle T\rangle_{3s}=\zeta_{3s}^2/10\,\mathrm{Ha}>0\) for every
+\(\zeta_{3s}>0\) (which evaluates to \(+0.02721\,\mathrm{eV}\) at
+\(\zeta_{3s}=0.1\) and \(+0.00680\,\mathrm{eV}\) at \(\zeta_{3s}=0.05\)).
+Consequently, the orthogonalized attachment energy \(\Delta E(\zeta_{3s})\)
+converges quadratically to \(0^{+}\) along \(\zeta_{3s}^2/10\,\mathrm{Ha}\)
+without ever crossing zero, so ground-state \(\mathrm{Ne}^{-}\) is
+unbound (\(\mathrm{EA}(\mathrm{Ne})<0\)); electron scattering on neon
 supports only short-lived core-excited Feshbach resonances such as
 \(2p^5 3s^2\;{}^2P^\circ\) near \(16.11\,\mathrm{eV}\).
 
@@ -1400,9 +1414,14 @@ this Pauli wall:
   seventy-five times the dispersion well depth.
   \item Only at the van der Waals equilibrium separation
   \(R_e=3.091\,\text{\AA}\) (\(5.8411\,a_0\))~\cite{wuest2003} do all
-  valence overlaps decay below \(3\times10^{-4}\)
-  (\(S_{2p\sigma}=3.0\times10^{-4}\)), allowing the weak \(-C_6/R^6\)
-  London dispersion attraction to carve out a shallow potential well.
+  valence overlaps of neutral \(\mathrm{Ne}_2\) decay below
+  \(4\times10^{-4}\) (\(S_{2s}=1.33\times10^{-4}\),
+  \(S_{2p\sigma}=3.20\times10^{-4}\), and
+  \(S_{2p\pi}=2.46\times10^{-5}\)), reducing the four-channel
+  closed-shell Pauli overlap repulsion to \(0.010\,\mathrm{meV}\)
+  (less than \(0.3\%\) of the well depth \(D_e=3.640\,\mathrm{meV}\))
+  and allowing the weak \(-C_6/R^6\) London dispersion attraction to
+  carve out a shallow potential well.
 \end{itemize}
 
 Removing a single electron from the highest antibonding orbital
