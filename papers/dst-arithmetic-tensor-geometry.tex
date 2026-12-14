@@ -1,0 +1,359 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+% Justified headings keep an overfull line when an earlier break would be too loose.
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{Arithmetic Tensor Geometry and the Mathematical Structure\\
+of Double Spacetime Theory:\\
+Relational Distance, Non-Additive Projection,\\
+and Arithmetic Local--Global Structure}
+
+\author{https://github.com/hypernumbernet}
+\date{December 14, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper compares the mathematical structure of \textbf{arithmetic tensor geometry}, the core of the mathematical manuscripts released by OpenAI in December 2026 (claiming proofs of Schanuel's conjecture, the \(abc\) conjecture, and the extended Riemann hypothesis), with \textbf{Double Spacetime Theory (DST)}~\cite{dst-main,dst-qg,dst-elliptic}. The two frameworks share a foundational paradigm: Euclidean geometry and relational distance are erected from pure algebraic and tensor structure, without presupposing a smooth background manifold. The comparison is carried out at the level of formulae on three points: (1)~entanglement distance in the asymptotic spectrum of tensors, set against DST's relative motors and two-spinor invariants; (2)~non-additive projection of linear structure by multipoint tensor contraction and by the future light-cone filter; and (3)~the finite Fourier transform and discrete Weyl duality, set against elliptic curves and the Weil pairing over prime fields. At the same time, the paper marks the essential structural boundaries: the non-constructivity of the asymptotic limit against the concreteness of a fixed-dimension associative algebra, the contrast between a positive-definite Euclidean metric and the signed time factor \(\Omega=\cos\beta\), and the boundaries that remain in the setting of a shortened proof of Fermat's Last Theorem (FLT).
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+In both physics and pure mathematics, there is a growing attempt to let space and geometric distance emerge from more primitive algebraic structure and informational relations, rather than to presuppose them as an a priori container---a background manifold---that merely houses events and objects.
+
+\textbf{Arithmetic tensor geometry}, presented in the computational-complexity paper \emph{Euclidean Geometry in the Asymptotic Spectrum of Tensors} (November 2026) and in the twelve number-theoretic manuscripts of December 2026, introduces Euclidean geometry---distance on a real Hilbert space, and the mean width of a convex hull---into Volker Strassen's asymptotic spectrum of tensors, and then lifts that geometry to local functionals and product formulae at every prime and at the infinite place. The resulting framework treats hard problems of computational complexity and of Diophantine geometry in one setting~\cite{strassen,openai-tensor}.
+
+\textbf{Double Spacetime Theory (DST)}, by contrast, locates the root of the tension between general relativity and quantum mechanics in the hypothesis of an autonomous spacetime continuum independent of matter. It adopts an algebraic ontology in which every massive particle carries, inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\), an intrinsic pair of Minkowski frames: a non-compact hyperbolic usual sector and a compact elliptic dual sector \(S^{3}\cong\mathrm{SU}(2)\)~\cite{dst-main}. Spatial separation is described relationally by relative motors in the thirty-two-dimensional projective geometric algebra \(G(3,1,1)\), and quantum states are projected from the dual sector onto the usual chart only through the future light-cone filter~\cite{dst-qg}.
+
+The aim of this paper is to make the deep structural resonance between these two independent mathematical systems explicit in formulae, and, following the epistemic discipline that DST insists upon, to draw their essential differences and boundary lines strictly, without facile identification.
+
+% ============================================================================
+\section{Formulation and Comparison of the Basic Structures}
+\label{sec:structures}
+% ============================================================================
+
+\subsection{The Skeleton of Arithmetic Tensor Geometry}
+\label{sec:atg}
+
+For a family of order-\(k\) tensors \(T\in V_{1}\otimes\dots\otimes V_{k}\) in the tensor product of finite-dimensional vector spaces \(V_{1},\dots,V_{k}\) over a field \(\mathbb{K}\), the direct sum \(\oplus\) and the tensor product \(\otimes\) make a commutative semiring \(\mathcal{T}\). A tensor \(S\) is a restriction of \(T\) (\(S\le T\)) when there exist linear maps \(A_{i}:V_{i}\to W_{i}\) such that \((A_{1}\otimes\dots\otimes A_{k})(T)=S\). Strassen's asymptotic spectrum \(\Delta(\mathcal{T})\) is the space of all nontrivial semiring homomorphisms \(\phi:\mathcal{T}\to\mathbb{R}_{\ge 0}\) that preserve the preorder \(\le\):
+\begin{equation}
+\phi(S\oplus T)=\phi(S)+\phi(T), \qquad \phi(S\otimes T)=\phi(S)\phi(T), \qquad S\le T\implies\phi(S)\le\phi(T).
+\end{equation}
+In tensor Euclidean geometry, the starting point of arithmetic tensor geometry, each spectral point \(\phi\in\Delta(\mathcal{T})\) admits a placement of the index vertices \(v\in\{1,\dots,k\}\) of a tensor as points \(x(v)\in\mathcal{H}\) in a real Hilbert space \(\mathcal{H}\), and the logarithmic spectral cost of a unit of entanglement shared by two vertices \(a\) and \(b\)---the maximally entangled rank-\(2\) tensor \(\mathrm{EPR}_{ab}=\sum_{i=1}^{2}e_{i}^{(a)}\otimes e_{i}^{(b)}\)---is the Euclidean distance:
+\begin{equation}
+\log_{2}\phi(\mathrm{EPR}_{ab})=\|x(a)-x(b)\|_{\mathcal{H}}.
+\end{equation}
+For multipartite tensors on three or more vertices, the mean width of the convex hull \(K=\mathrm{conv}\{x(1),\dots,x(k)\}\) of the placed vertices \(\{x(v)\}_{v=1}^{k}\), and, for three points, the semiperimeter of the triangle
+\begin{equation}
+s(x_{1},x_{2},x_{3})=\frac{1}{2}\Big(\|x_{1}-x_{2}\|+\|x_{2}-x_{3}\|+\|x_{3}-x_{1}\|\Big),
+\end{equation}
+supply global geometric inequalities (of CAT(0) type) for the asymptotic rank of tensor contraction and for the cost of information propagation. Extending the construction to arithmetic objects, one builds a local tensor functional \(\phi_{v}\) at every place \(v\in M_{\mathbb{Q}}=\{\infty,2,3,5,\dots\}\) of the rational field \(\mathbb{Q}\), and extracts arithmetic estimates by coupling these functionals to global heights and to the product formula.
+
+\subsection{The Algebraic Structure of Double Spacetime Theory}
+\label{sec:dst-algebra}
+
+The foundation of DST is the tensor product \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) of two mutually commuting copies of the Hamilton quaternions, \(\{i,j,k\}\) and \(\{I,J,K\}\). The grade-\(1\) generators of signature \((-,+,+,+)\) are
+\begin{equation}
+e_{0}=j, \qquad e_{1}=kI, \qquad e_{2}=kJ, \qquad e_{3}=kK,
+\end{equation}
+and the grade-\(2\) bivectors bifurcate strictly by the sign of their Clifford square:
+\begin{align}
+\text{usual sector (hyperbolic boosts):} \quad & B_{a}^{+}=e_{0}e_{a}=i\Gamma_{a}, \qquad (B_{a}^{+})^{2}=+1, \\
+\text{dual sector (elliptic rotations):} \quad & B_{a}^{-}=\Gamma_{a}\in\{I,J,K\}, \qquad (B_{a}^{-})^{2}=-1,
+\end{align}
+where the grade-\(4\) pseudoscalar \(i=e_{0}e_{1}e_{2}e_{3}\) (\(i^{2}=-1\)) gives, by right multiplication \(X\mapsto Xi\), an inner automorphism (the dual map) that preserves the Minkowski norm while reversing time orientation.
+
+Adjoining a single null vector \(e_{4}\) (\(e_{4}^{2}=0\), \(\{e_{4},e_{\mu}\}=0\)) produces the thirty-two-dimensional projective geometric algebra \(G(3,1,1)=\mathrm{Cl}(3,1)\oplus\mathrm{Cl}(3,1)e_{4}\), in which the translation bivectors \(N_{\mu}=e_{4}e_{\mu}\) satisfy the strong null annihilation \(N_{\mu}N_{\nu}=0\). For particle motors \(M_{a}=RT(x_{a})\), with \(T(a)=1+\frac{1}{2}\sum_{\mu=0}^{3}a^{\mu}N_{\mu}\), the spatial separation of two particles is defined algebraically, without a background manifold, as the relative motor
+\begin{equation}
+\widetilde{M}_{a}M_{b}=T(x_{b}-x_{a})=1+\frac{1}{2}\sum_{\mu=0}^{3}(x_{b}^{\mu}-x_{a}^{\mu})N_{\mu}.
+\end{equation}
+
+Table~\ref{tab:comparison} summarizes the structural comparison of the two systems.
+
+\begin{table}[htbp]
+\centering
+\caption{Basic structural comparison of arithmetic tensor geometry and Double Spacetime Theory.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}L{0.18\textwidth}L{0.38\textwidth}L{0.38\textwidth}@{}}
+\toprule
+\textbf{Structural aspect} & \textbf{Arithmetic tensor geometry (OpenAI)} & \textbf{Double Spacetime Theory (DST)} \\
+\midrule
+Basic objects &
+Families of tensors of arbitrary order, and Strassen's asymptotic spectrum \(\Delta(\mathcal{T})\) &
+The \(16\)-dimensional biquaternions \(\mathrm{Cl}(3,1)\) and the \(32\)-dimensional projective geometric algebra \(G(3,1,1)\) \\
+Origin of space and distance &
+Index placement and the spectral cost \(\|x(a)-x(b)\|\) of shared entanglement &
+The relative motor \(\widetilde{M}_{a}M_{b}=T(x_{b}-x_{a})\) of the particle motors \(M_{a}=RT(x_{a})\) \\
+Bridge of interior and exterior &
+Linear algebra of tensor contraction, mean width of the convex hull, and CAT(0) inequalities &
+Quantum states on the dual \(S^{3}\cong\mathrm{SU}(2)\), the future light-cone filter \(m(u)\), and the elliptic curve \(E_{g}\) \\
+Arithmetization and local--global structure &
+Local functionals \(\phi_{v}\) at each place \(v\in M_{\mathbb{Q}}\), and global estimates by the product formula &
+Promotion of the discrete lattice \(\mathbb{Z}/N\mathbb{Z}\) to the prime field \(\mathbb{F}_{p}\) (\(p\equiv 3\pmod{4}\)), and adelization of the quaternion algebra \(B_{2,\infty}\) \\
+Metric and signature &
+A strictly positive-definite Euclidean distance and convex geometry &
+The contrast of hyperbolic \((+1)\) and elliptic \((-1)\), and the signed time factor \(\Omega=\cos\beta\in[-1,1]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Formula-Level Analysis of Three Deep Contacts}
+\label{sec:contacts}
+% ============================================================================
+
+\subsection{Relational Distance and Entanglement Invariants}
+\label{sec:distance}
+
+In tensor Euclidean geometry, the distance \(d(a,b)=\|x(a)-x(b)\|\) between two vertices \(a\) and \(b\) is defined as the spectral evaluation \(\log_{2}\phi(\mathrm{EPR}_{ab})\) of the quantum entanglement shared by those two points, and it satisfies the triangle inequality
+\begin{equation}
+\log_{2}\phi(\mathrm{EPR}_{ac})\le\log_{2}\phi(\mathrm{EPR}_{ab})+\log_{2}\phi(\mathrm{EPR}_{bc})
+\end{equation}
+for three vertices \(a\), \(b\), and \(c\). Spatial distance is therefore not an independent geometric entity: it arises as the relational cost of a tensor coupling (an entanglement).
+
+A two-particle system in DST likewise takes a relational form that excludes a background manifold, while assigning distinct roles to spatial separation and to spin inseparability. Separation on the usual chart is the Euclidean bookkeeping distance \(\|x_{b}-x_{a}\|\) of the relative motor \(\widetilde{M}_{a}M_{b}=T(x_{b}-x_{a})\), whereas the joint spin state is a \(2\times 2\) matrix \(\Psi\) on the tensor-product space \(\mathbb{C}^{2}\otimes\mathbb{C}^{2}\) of the compact dual sector. Under the action \(\Psi\mapsto L_{1}\Psi L_{2}^{T}\) of a local rotor \((L_{1},L_{2})\in\mathrm{SL}(2,\mathbb{C})\times\mathrm{SL}(2,\mathbb{C})\), the determinant \(\det\Psi\) is a strict invariant, and the degree of entanglement (the concurrence) is quantified by the Frobenius norm \(\|\Psi\|_{F}=\sqrt{\operatorname{tr}(\Psi^{\dagger}\Psi)}\):
+\begin{equation}
+C(\Psi)=\frac{2|\det\Psi|}{\|\Psi\|_{F}^{2}}\in[0,1], \qquad 4|\det\Psi|^{2}\le\|\Psi\|_{F}^{4}.
+\end{equation}
+The concurrence of the zero state is defined to be \(0\). Then \(0\le C(\Psi)\le 1\) for every two-spinor state \(\Psi\): a product state \(\Psi=u\otimes v\) has concurrence \(0\), and the universal singlet \(\varepsilon=J(u)\otimes u-u\otimes J(u)\) has concurrence \(1\). The singlet realizes the maximal Bell--CHSH violation \(2\sqrt{2}>2\). Both theories rest on invariants in a linear-algebraic tensor-product space, and both tie the distance of an exterior space to an interior quantum correlation in a relational way.
+
+\subsection{Non-Additive Projection of Linear Structure, and Three-Point Networks}
+\label{sec:projection}
+
+The step by which tensor geometry passed the limits of earlier computational complexity was the projection of ``linear-algebraic cancellation,'' in networks of three or more points, onto non-additive geometric quantities: the mean width of a convex hull, and the semiperimeter of a triangle.
+
+The quantum sector of DST exhibits an equally essential non-additivity. A linear superposition in the compact dual sector \(\mathbb{C}^{2}\) appears on the usual Minkowski chart through the \textbf{future light-cone filter} \(m:\mathbb{C}^{2}\to\mathbb{R}^{1,3}\),
+\begin{equation}
+m(u)=\big(\|u\|^{2},\,\mathbf{r}(u)\big)=\big(|u_{0}|^{2}+|u_{1}|^{2},\,2\operatorname{Re}(u_{0}^{*}u_{1}),\,2\operatorname{Im}(u_{0}^{*}u_{1}),\,|u_{0}|^{2}-|u_{1}|^{2}\big).
+\end{equation}
+Under the Minkowski quadratic form \(Q(v)=-(v^{0})^{2}+(v^{1})^{2}+(v^{2})^{2}+(v^{3})^{2}\), every single dual spinor \(u\) satisfies the null condition \(Q(m(u))=0\) identically. Passing a superposition \(u+v\) through the filter, for arbitrary dual spinors \(u,v\in\mathbb{C}^{2}\) and an arbitrary Minkowski index \(\mu\), yields
+\begin{equation}
+m^{\mu}(u+v)=m^{\mu}(u)+m^{\mu}(v)+2\operatorname{Re}(u^{\dagger}\sigma^{\mu}v),
+\end{equation}
+so that the cross term \(2\operatorname{Re}(u^{\dagger}\sigma^{\mu}v)\) produces non-additive quantum interference on the spacetime chart. Furthermore, a nonzero rest mass \(m\neq 0\) acts as the chiral coupling in the Dirac equation \(\gamma(p)\Psi=im\Psi\), binding two null images that are spatial mirrors of each other into the timelike probability current
+\begin{equation}
+J(u,iu)=(2\|u\|^{2},0,0,0), \qquad Q(J(u,iu))=-4\|u\|^{4}<0.
+\end{equation}
+
+For the spatial arrangement of three particles, the relative motors of \(G(3,1,1)\) satisfy the strict three-body cocycle
+\begin{equation}
+(\widetilde{M}_{1}M_{2})(\widetilde{M}_{2}M_{3})=\widetilde{M}_{1}M_{3}\iff T(x_{2}-x_{1})\,T(x_{3}-x_{2})=T(x_{3}-x_{1}),
+\end{equation}
+while on the log-chart of the dual three-sphere \(S^{3}\) the mismatch between the tangent of a great-circle arc and the chord of the flat chart produces a chord moment. The geometric mechanism by which an interior linear structure is projected non-additively onto an exterior flat chart is a point of contact of the first importance for both theories.
+
+\subsection{Finite Fourier Transform, Discrete Weyl Duality, and the Arithmetic Lift}
+\label{sec:fourier}
+
+The OpenAI tensor-geometry series applies the same spectral geometry not only to matrix multiplication but also to complexity lower bounds for the finite Fourier transform, and arithmetizes the construction into a local functional at each prime \(p\).
+
+In DST as well, the unitary finite Fourier transform \(\mathcal{F}_{N}\) and the translation and phase-shift operators \(S_{s}\), \(M_{r}\) play a central role on the finite Hilbert space over the finite ring \(\mathbb{Z}/N\mathbb{Z}\) obtained by discretizing the compact dual angle \(\theta\in\frac{2\pi}{N}\mathbb{Z}\). They satisfy the finite Weyl commutation relation and the uncertainty bound
+\begin{equation}
+M_{r}S_{s}=e^{-2\pi i rs/N}S_{s}M_{r}, \qquad |\operatorname{supp}(\psi)|\cdot|\operatorname{supp}(\mathcal{F}_{N}\psi)|\ge N.
+\end{equation}
+Lifting the lattice size to a prime \(N=p\), and hence to the finite field \(\mathbb{F}_{p}\), one finds that the geometric distinction between hyperbolas (\(p-1\) points) and circles (\(p+1\) points) is preserved strictly only for primes \(p\equiv 3\pmod{4}\), the primes for which \(-1\notin(\mathbb{F}_{p}^{\times})^{2}\)~\cite{dst-elliptic}. The level curves of DST's single-axis effective Lorentz factor \(\gamma_{\mathrm{eff}}(\alpha,\theta)=\cosh\alpha-\sinh\alpha\sin\theta=g\) then determine the elliptic curve
+\begin{equation}
+E_{g}(\mathbb{F}_{p}):s^{2}=t(t-g)(gt-1),
+\end{equation}
+which is an elliptic curve whenever the characteristic of the ground field is not \(2\), \(g\neq 0\), and \(g^{2}\neq 1\). The \(2\)-torsion of its Weierstrass model \(y^{2}=x(x-1)(x-g^{2})\) consists of the point at infinity and the three \(2\)-torsion points \((0,0)\), \((1,0)\), and \((g^{2},0)\), so that
+\begin{equation}
+E_{g}[2]\cong\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}.
+\end{equation}
+The correspondence by which the general Hasse bound \(|\#E_{g}(\mathbb{F}_{p})-(p+1)|\le 2\sqrt{p}\) on the number of points over a prime field, together with the Weil pairing
+\begin{equation}
+e_{m}:E_{g}[m]\times E_{g}[m]\longrightarrow\mu_{m}
+\end{equation}
+on the \(m\)-torsion, supplies a symplectic arithmetic generalization of the finite Weyl commutation relation, is left in this paper as a working hypothesis, recorded in the ledger of Section~\ref{sec:outlook}. In bridging the structure of discrete harmonic analysis to the arithmetic geometry of each prime, the toolkits of the two theories stand in close proximity.
+
+% ============================================================================
+\section{Essential Differences and Structural Boundaries}
+\label{sec:boundaries}
+% ============================================================================
+
+A fair assessment of what the two frameworks share requires three essential differences that must not be conflated.
+
+\subsection{Non-Constructivity of the Asymptotic Limit versus Concreteness of a Fixed-Dimension Algebra}
+\label{sec:asymptotic}
+
+The force of arithmetic tensor geometry lies in global geometric inequalities on the whole spectral space \(\Delta(\mathcal{T})\), guaranteed in the asymptotic limit of tensor powers \(T^{\otimes n}\) (\(n\to\infty\)) by Strassen duality, an existence principle of Zorn type.
+
+DST, by contrast, is closed entirely within the internal operations of two strictly fixed low-dimensional associative algebras, the sixteen-dimensional \(\mathrm{Cl}(3,1)\) and the thirty-two-dimensional \(G(3,1,1)\), and does not take the asymptotic tensor limit \(n\to\infty\) as a premise. Discretization and multiparticle systems in DST are likewise built as tensor products of the fixed-dimension algebra carried by each particle.
+
+\subsection{Signature Structure: Positive-Definite Euclidean Geometry versus Signed Time and the Hyperbolic--Elliptic Bridge}
+\label{sec:signature}
+
+Tensor Euclidean geometry is founded on the strictly positive-definite norm \(\|x(a)-x(b)\|\ge 0\) of a real Hilbert space, and on convex geometry (CAT(0) spaces).
+
+The physical and geometric core of DST is instead the hybrid bridge between a non-compact hyperbolic sector, \((B_{a}^{+})^{2}=+1\), and a compact elliptic sector, \((B_{a}^{-})^{2}=-1\). Their interaction layer is governed by the \textbf{signed time factor}, which is not replaced by its absolute value,
+\begin{equation}
+\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\in[-1,1], \qquad \sinh^{2}\!\left(\frac{\beta(\mathbf{x})}{\sqrt{2}}\right)=U(\mathbf{x})=\frac{\ell}{r}.
+\end{equation}
+The time-reversal barrier at which \(\Omega\) crosses zero into negative values (\(\Omega<0\)) is the mechanism that produces horizonless, singularity-free multilayer torsion stars and the repulsive core of the nucleus. The geometry of a positive-definite metric space cannot be applied unchanged to signed time or to an indefinite Lorentzian metric, and that is a sharp geometric boundary.
+
+\subsection{Differing Approaches to Arithmetic Problems (FLT and the \texorpdfstring{\(abc\)}{abc} Conjecture)}
+\label{sec:flt}
+
+An earlier examination of a shortened proof of Fermat's Last Theorem (FLT) on DST grounds analyzed the skeleton of the argument using the full \(2\)-torsion family \(E_{\lambda}:y^{2}=x(x-1)(x-\lambda)\), the class-number-one rigidity \(h(\mathcal{O}_{H})=1\implies\dim S_{2}(\Gamma_{0}(2))=0\) of the definite Hamilton quaternion algebra \(B_{2,\infty}=\bigl(\frac{-1,-1}{\mathbb{Q}}\bigr)\) obtained by rationalizing the dual sector, and the null translations \(T(a)\) of \(G(3,1,1)\). Two essential obstructions remain.
+\begin{enumerate}
+\item \textbf{The converse modularity wall (necessity of an \(R=T\) theorem).} A contradiction at level \(2\) via the Brandt matrices of \(B_{2,\infty}\) can be compressed to a few lines, but showing that an arbitrary Frey curve \(E_{a,b,c}\) corresponds to a modular form---the converse of the Eichler basis problem---cannot avoid the isomorphism of the Galois deformation ring \(R\) with the Hecke ring \(T\).
+\item \textbf{Blocking of higher lifts by strong null annihilation.} The translators of \(G(3,1,1)\) commute with one another and satisfy \(T(a)T(b)=T(a+b)\). Viewed as the same first-order deformation in \(2\times 2\) matrices, the identity \((I_{2}+2X)(I_{2}+2Y)=I_{2}+2(X+Y)\) holds modulo \(4\) for every pair of matrices \(X,Y\). Modulo \(8\), the commutator is
+\[
+(I_{2}+2X)(I_{2}+2Y)-(I_{2}+2Y)(I_{2}+2X)=4(XY-YX),
+\]
+and the right-hand side does not vanish for a pair of shear matrices. Because \(N_{\mu}N_{\nu}=0\), the translation algebra records the commutative section modulo \(4\) and does not retain, internally, the matrix commutator that can be nonzero modulo \(8\).
+\end{enumerate}
+
+The distinctive mathematical significance of OpenAI's arithmetic tensor geometry is that it bypasses entirely this classical route through modular forms and Galois deformation rings (\(R=T\)), and offers another path toward the \(abc\) conjecture and Schanuel's conjecture directly from local functionals and geometric inequalities on the tensor spectrum~\cite{openai-tensor}.
+
+% ============================================================================
+\section{Extension to Multiparticle Tensor States, and Quantum-Gravitational Backreaction}
+\label{sec:multipart}
+% ============================================================================
+
+Extending the two-particle entanglement of DST, \(\Psi\in\mathbb{C}^{2}\otimes\mathbb{C}^{2}\), to a multiparticle tensor state \(|\Psi\rangle\in(\mathbb{C}^{2})^{\otimes k}\) and connecting that extension to arithmetic tensor geometry raises four essential mathematical and physical problems that go beyond a mere increase of dimension.
+
+\subsection{Collapse of Two-Particle Invariants, and Reformulation by the Multipartite Tensor Spectrum}
+\label{sec:invariants}
+
+For two particles, a single polynomial invariant \(\det\Psi\) under the local rotor group \(\mathrm{SL}(2,\mathbb{C})\times\mathrm{SL}(2,\mathbb{C})\) determines the concurrence \(C(\Psi)=2|\det\Psi|/\|\Psi\|_{F}^{2}\) completely. Extending the particle number to \(k\ge 3\), the orbit structure of the local group \(G_{k}=\mathrm{SL}(2,\mathbb{C})^{\times k}\) becomes dramatically more intricate.
+\begin{itemize}
+\item \textbf{Class splitting at \(k=3\).} Genuine tripartite entanglement splits into two inequivalent \(G_{3}\)-orbits, the GHZ state \(|\mathrm{GHZ}\rangle=\frac{1}{\sqrt{2}}(|000\rangle+|111\rangle)\) and the W state \(|\mathrm{W}\rangle=\frac{1}{\sqrt{3}}(|100\rangle+|010\rangle+|001\rangle)\). Cayley's hyperdeterminant \(\mathrm{Det}(\Psi)\), the natural order-\(3\) generalization of \(\det\Psi\), is nonzero on \(|\mathrm{GHZ}\rangle\) but vanishes identically on \(|\mathrm{W}\rangle\), and therefore does not detect W-type entanglement.
+\item \textbf{Explosion of continuous moduli for \(k\ge 4\).} The dimension of the state space grows exponentially as \(2^{k}\), against \(\dim_{\mathbb{C}}G_{k}=3k\) for the local group, so classification of orbits by finitely many polynomial invariants itself breaks down.
+\end{itemize}
+
+If instead one regards \(|\Psi\rangle\in(\mathbb{C}^{2})^{\otimes k}\) as an element of the order-\(k\) tensor semiring \(\mathcal{T}_{k}\) and evaluates it at a spectral point \(\phi\) of Strassen's asymptotic spectrum \(\Delta(\mathcal{T}_{k})\), the mean width of the convex hull of the placement \(X_{\phi}:\{1,\dots,k\}\to\mathcal{H}\) of the \(k\) particle indices separates geometrically the states \(|\mathrm{W}\rangle\) and \(|\mathrm{GHZ}\rangle\), which the hyperdeterminant cannot distinguish:
+\begin{equation}
+\log\phi(|\Psi\rangle)\longleftrightarrow\mathcal{W}\!\left(\operatorname{conv}\big\{X_{\phi}(1),\dots,X_{\phi}(k)\big\}\right).
+\end{equation}
+Strassen duality, however, guarantees multiplicativity and the geometric inequalities only in the infinite-copy limit \(|\Psi\rangle^{\otimes n}\) as \(n\to\infty\). Pulling an effective lower bound back to a realistic single-copy (\(n=1\)) system of finitely many particles is therefore an indispensable problem.
+
+\subsection{Clash of the PGA Relational Distance \texorpdfstring{\(d_{\mathrm{PGA}}\)}{dPGA} and the Spectral Distance \texorpdfstring{\(d_{\phi}\)}{dphi}}
+\label{sec:distances}
+
+Once the system is multiparticle, each pair \((a,b)\) carries two Euclidean distances of different origin:
+\begin{align}
+d_{\mathrm{PGA}}(a,b)&=\|x_{b}-x_{a}\|_{\mathbb{R}^{3}}, \\
+d_{\phi}(a,b)&=\|X_{\phi}(a)-X_{\phi}(b)\|_{\mathcal{H}}.
+\end{align}
+The first is the spatial separation given by the relative motor \(\widetilde{M}_{a}M_{b}=T(x_{b}-x_{a})\) of \(G(3,1,1)\); the second is the informational distance read from a spectral point \(\phi\) of the dual multipartite state \(|\Psi\rangle\).
+In a generic state the two do not agree, as when two macroscopically separated particles form the universal singlet \(\varepsilon\). To make coherent, inside DST, a picture in which spatial distance emerges from entanglement without a background manifold, one must show that a monotone correspondence between \(d_{\mathrm{PGA}}\) and \(d_{\phi}\) holds only in specified physical equilibrium states, such as area-law ground states or equilibrium states on the surface of a torsion star.
+
+The relative motors of \(G(3,1,1)\) are moreover equal-time translators: they contain neither retardation nor relativistic causal structure. Building causality into a multipartite tensor state requires, on the multipartite Dirac-spinor space \((\mathbb{C}^{4})^{\otimes k}\) obtained by chiral doubling and not only on \((\mathbb{C}^{2})^{\otimes k}\), a joint treatment of a multipartite future light-cone filter and of the time-symmetric direct action (the Breit operator).
+
+\subsection{Nonlinear Superposition in the Hyperbolic Constitutive Law, and the Logarithmic Spectral Excess}
+\label{sec:excess}
+
+The sharpest tension in the many-body problem of DST lies between linearity of the quantum layer and nonlinearity of the constitutive law in the interaction layer. A naive sum of frame angles, \(\beta_{\mathrm{sum}}=\sum_{a}\beta_{a}\), produces a cross-term obstruction, so the interaction layer requires additivity of the hyperbolic constitutive potential,
+\begin{equation}
+\sinh^{2}\!\left(\frac{\beta(\mathbf{x})}{\sqrt{2}}\right)=U_{\mathrm{tot}}(\mathbf{x})=\sum_{a=1}^{k}U_{a}(\mathbf{x}), \qquad \Omega(\mathbf{x})=\cos\beta(\mathbf{x}).
+\end{equation}
+Quantum states, meanwhile, follow linear superposition on \((\mathbb{C}^{2})^{\otimes k}\). As a clue to the self-consistent quantum backreaction, which remains an unresolved boundary of DST, one may look at logarithmic spectral additivity in arithmetic tensor geometry.
+
+Taking the logarithm of multiplicativity under tensor product yields an exact addition law for separable multipartite states,
+\begin{equation}
+\log\phi\!\left(\bigotimes_{a=1}^{k}|\psi_{a}\rangle\right)=\sum_{a=1}^{k}\log\phi(|\psi_{a}\rangle).
+\end{equation}
+For an entangled state \(|\Psi\rangle\), the difference from the sum of the logarithmic spectra of the subsystems---an excess term---appears:
+\begin{equation}
+\Delta_{\phi}(\Psi)\equiv\sum_{a=1}^{k}\log\phi(\rho_{a})-\log\phi(|\Psi\rangle).
+\end{equation}
+The hypothesis that identifies the sum of logarithmic spectra in the classical, separable limit with the hyperbolic potential \(U_{\mathrm{tot}}=\sum_{a}U_{a}\), and treats the entanglement excess \(\Delta_{\phi}(\Psi)\) as a quantum-backreaction correction to the constitutive law in strong gravity and in many-body quantum systems, is a concrete object of examination bridging the nonlinearity of one theory with the linearity of the other.
+
+\subsection{Surface Fermions of Multilayer Torsion Stars, and Prime Factorization of the Discrete Dual Lattice}
+\label{sec:torsion}
+
+The most concrete physical target of the multiparticle tensor extension is information recovery and scrambling in multilayer torsion stars, which have no event horizon. On the discrete dual lattice \(\beta\in(2\pi/N)\mathbb{Z}\) (\(N>4\)), each time-reversal-barrier sphere \(S^{2}(r_{n}^{\mathrm{null}})\) is a topological domain wall of mass inversion, and it binds \((2+1)\)-dimensional Jackiw--Rebbi surface fermions whose number obeys the area law \(N_{\mathrm{surf}}(r_{n}^{\mathrm{null}})\propto A_{n}=4\pi(r_{n}^{\mathrm{null}})^{2}\). Applying arithmetic tensor geometry to this many-body system raises two problems.
+\begin{enumerate}
+\item \textbf{Fermionic antisymmetry and the supertensor spectrum.} Because the surface modes are fermionic, the state space is not the ordinary tensor product \((\mathbb{C}^{2})^{\otimes N_{\mathrm{surf}}}\) but the exterior algebra (Fock space) \(\bigwedge^{\bullet}\mathbb{C}^{N_{\mathrm{surf}}}\) with the Pauli exclusion principle imposed. One must check whether positive-definiteness of the mean width of the convex hull, and of CAT(0)-type estimates, survives an extension to fermionic tensors that include signed permutations (a \(\mathbb{Z}/2\mathbb{Z}\)-graded superalgebra).
+\item \textbf{Prime factorization of the discrete lattice size \(N\), and local functionals by prime.} For coprime positive integers \(m\) and \(n\), the Chinese Remainder Theorem gives an isomorphism of one-particle discrete function spaces,
+\begin{equation}
+\mathbb{C}[\mathbb{Z}/mn\mathbb{Z}]\cong\mathbb{C}[\mathbb{Z}/m\mathbb{Z}]\otimes\mathbb{C}[\mathbb{Z}/n\mathbb{Z}].
+\end{equation}
+When \(N=\prod_{i}p_{i}^{e_{i}}\) has pairwise coprime prime-power factors, iterating this two-factor decomposition yields \(\mathbb{C}[\mathbb{Z}/N\mathbb{Z}]\cong\bigotimes_{i}\mathbb{C}[\mathbb{Z}/p_{i}^{e_{i}}\mathbb{Z}]\). That the finite Weyl phases factor into a product of phases on the components, and that the many-body scrambling complexity inside a torsion star becomes a product of local geometric costs by prime factor, is a working hypothesis of this paper.
+\end{enumerate}
+
+% ============================================================================
+\section{Directions for Mutual Development, and the Epistemic Summary Ledger}
+\label{sec:outlook}
+% ============================================================================
+
+The comparison suggests two promising directions in which DST and arithmetic tensor geometry may develop together. The first is to quantify, through the extension to multiparticle tensor states \((\mathbb{C}^{2})^{\otimes k}\) discussed in Section~\ref{sec:multipart}, unitary information scrambling (quantum-circuit complexity) inside multilayer torsion stars, and the emergence of spatial distance and of backreaction from many-body quantum systems. The second is a mathematical question: whether the present tensor geometry, based on positive-definite Euclidean distance, can be extended to a tensor spectral geometry that incorporates indefinite metrics and Lorentz symmetry, by importing DST's hyperbolic--elliptic hybrid bridge and its signed norm \(\Omega=\cos\beta\).
+
+The strict mathematical correspondences, the working hypotheses, and the explicit structural boundaries of this discussion are recorded in the epistemic summary ledger of Table~\ref{tab:ledger}.
+
+\begin{table}[htbp]
+\centering
+\caption{Epistemic summary ledger for the comparison of arithmetic tensor geometry with DST, and for the multiparticle extension.}
+\label{tab:ledger}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}X@{}}
+\toprule
+Class & Content and boundary conditions \\
+\midrule
+Strict mathematical correspondences &
+Exclusion of a background manifold and construction of relational distance; the two-point entanglement distance \(\log_{2}\phi(\mathrm{EPR}_{ab})=\|x(a)-x(b)\|\) and DST's relative motor \(\widetilde{M}_{a}M_{b}\); the concurrence \(C(\Psi)=2|\det\Psi|/\|\Psi\|_{F}^{2}\) takes values in \([0,1]\), equals \(0\) on product states and \(1\) on the singlet; the cross term of the future light-cone filter, \(m^{\mu}(u+v)=m^{\mu}(u)+m^{\mu}(v)+2\operatorname{Re}(u^{\dagger}\sigma^{\mu}v)\); \(2\)-torsion of the elliptic level curve, \(E_{g}[2]\cong\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}\); commutativity of translators, the section \((I_{2}+2X)(I_{2}+2Y)=I_{2}+2(X+Y)\) modulo \(4\), and the commutator \(4(XY-YX)\), which may be nonzero modulo \(8\); \(\mathbb{C}[\mathbb{Z}/mn\mathbb{Z}]\cong\mathbb{C}[\mathbb{Z}/m\mathbb{Z}]\otimes\mathbb{C}[\mathbb{Z}/n\mathbb{Z}]\) for coprime \(m,n\); the finite Weyl relation \(M_{r}S_{s}=e^{-2\pi irs/N}S_{s}M_{r}\); the area law \(N_{\mathrm{surf}}\propto A_{n}\) for Jackiw--Rebbi surface modes, and finite-time unitary return \(t_{\mathrm{return}}<\infty\). \\
+\midrule
+Working hypotheses and bridging candidates &
+Geometric separation, by spectral points, of multipartite entanglement (GHZ and W type) for \(k\ge 3\); formulation of quantum backreaction by the logarithmic spectral excess \(\Delta_{\phi}(\Psi)\); the Weil pairing \(e_{m}\) and the general Hasse bound; factorization of finite Weyl phases into prime factors, and a product formula, by prime factor, for scrambling complexity. \\
+\midrule
+Essential structural boundaries &
+The gap between the asymptotic tensor limit (\(T^{\otimes n}\), \(n\to\infty\)) and a physical single copy (\(n=1\)); concreteness of the fixed-dimension associative algebras (sixteen-dimensional \(\mathrm{Cl}(3,1)\), thirty-two-dimensional \(G(3,1,1)\)); the matching condition between the PGA distance \(d_{\mathrm{PGA}}\) and the spectral distance \(d_{\phi}\); positive-definite Euclidean metric (CAT(0) spaces) versus the signed time factor \(\Omega=\cos\beta\in[-1,1]\) and the hyperbolic--elliptic hybrid bridge; blocking of higher lifts by the strong null annihilation \(N_{\mu}N_{\nu}=0\) in \(G(3,1,1)\). \\
+\midrule
+External premises and open problems &
+The \(R=T\) theorem that guarantees modularity of Frey curves. Peer review of the manuscripts released by OpenAI in December 2026 (Schanuel's conjecture, the \(abc\) conjecture, and the extended Riemann hypothesis), and full consistency of their formal-verification statements, are in progress. Extension of asymptotic spectral geometry to fermionic antisymmetry (supertensors), and construction of an indefinite-metric tensor geometry, remain open. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-elliptic}
+Elliptic Curve Structures in Double Spacetime Theory: Hyperbolic--Elliptic Sector Bridging, Jacobi Doubly Periodic Orbits, and Finite-Field Dual Lattices (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-elliptic-curve.pdf}.
+
+\bibitem{strassen}
+V. Strassen, ``The asymptotic spectrum of tensors,'' \textit{J. Reine Angew. Math.} \textbf{384}, 102--152 (1988).
+
+\bibitem{openai-tensor}
+OpenAI Mathematics Research, ``Euclidean Geometry in the Asymptotic Spectrum of Tensors'' (November 2026) and Arithmetic Tensor Geometry Manuscript Series (December 2026).
+
+\end{thebibliography}
+
+\end{document}
