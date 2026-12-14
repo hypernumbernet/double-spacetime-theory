@@ -385,9 +385,18 @@ spherical arrangement, its classical equilibrium landscape is unusually
 delicate. We compare three canonical eleven-vertex spherical geometries:
 \begin{enumerate}
   \item the \emph{\(C_{2v}\) Thomson minimizer} (the global Coulomb
-  minimum on the sphere for \(N=11\), obtained by relaxing an
+  minimum on the unit sphere for \(N=11\), obtained by relaxing an
   icosahedron missing one vertex into an eighteen-face \(C_{2v}\)
-  polyhedron with \(\sum_{i<j}d_{ij}^{-1}=40.5964505\));
+  polyhedron parameterized by five coordinates across four symmetry
+  orbits: one axial vertex at \((0,0,+1)\), two mirror pairs in the
+  \(xz\)-plane at \((\pm\sqrt{1-z_1^2},0,z_1)\) and
+  \((\pm\sqrt{1-z_2^2},0,z_2)\), one mirror pair in the \(yz\)-plane at
+  \((0,\pm\sqrt{1-z_3^2},z_3)\), and one four-vertex general orbit at
+  \((\pm x_4,\pm\sqrt{1-x_4^2-z_4^2},z_4)\), whose minimizing values
+  \(z_1=0.5153071\), \(z_2=-0.5526815\), \(z_3=-0.8059549\),
+  \(x_4=0.4889224\), and \(z_4=0.1683597\) generate \(20\) chord classes
+  summing to \(55\) electron pairs with
+  \(\sum_{i<j}d_{ij}^{-1}=40.5964505\));
   \item the \emph{capped pentagonal antiprism} (\(C_{5v}\), a single
   polar vertex at \(z=+R\) above two staggered regular pentagons at
   \(z=+h_1 R\) and \(z=-h_2 R\) twisted by \(\pi/5\), with ring radii
@@ -396,17 +405,17 @@ delicate. We compare three canonical eleven-vertex spherical geometries:
   at \(z=\pm R\) and a regular equatorial nonagon).
 \end{enumerate}
 The two axisymmetric geometries possess closed chord lists \((m_d,d)\)
-summing to all \(55\) electron pairs:
+whose multiplicities sum to all \(55\) electron pairs:
 \begin{equation}
 \label{eq:chords}
 \begin{aligned}
  C_{5v}:&\quad \bigl(5,\sqrt{2(1-h_1)}\bigr),\
           \bigl(5,\sqrt{2(1+h_2)}\bigr),\
           \bigl(5,2b_1\sin(j\pi/5)\bigr),\
-          \bigl(5,2b_2\sin(j\pi/5)\bigr),\\
-        &\quad \bigl(5,\sqrt{2-2h_1 h_2-2b_1 b_2\cos((2j-1)\pi/5)}\bigr)
+          \bigl(5,2b_2\sin(j\pi/5)\bigr)\quad(j=1,2),\\
+        &\quad \bigl(10,\sqrt{2+2h_1 h_2-2b_1 b_2\cos((2j-1)\pi/5)}\bigr)
           \quad(j=1,2),\
-          \bigl(5,\sqrt{2-2h_1 h_2+2b_1 b_2}\bigr),\\
+          \bigl(5,\sqrt{2+2h_1 h_2+2b_1 b_2}\bigr),\\
  D_{9h}:&\quad (1,2),\ (18,\sqrt{2}),\
           \bigl(9,2\sin(j\pi/9)\bigr)\quad(j=1,2,3,4).
 \end{aligned}
@@ -1017,10 +1026,13 @@ across all five open \(2p^n\) stages:
   versus \(1576.1\,\mathrm{cm}^{-1}\), within \(0.12\%\)) in
   \(\mathrm{Na}\,\mathrm{IV}\). Moreover, in \(\mathrm{Na}\,\mathrm{IV}\)
   (\(F^2_{pp}=0.61327\,\mathrm{Ha}\)), selective \(2\times 2\)
-  \(\{2s^2 2p^4,2p^6\}\,{}^1S_0\) mixing (\(H_{12}=12.555\,\mathrm{eV}\),
-  \(\Delta_{\rm prom}=69.061\,\mathrm{eV}\), \(3.99\%\) \(2p^6\) weight)
-  compresses the \({}^1S_0\) excitation from \(10.013\) to
-  \(7.454\,\mathrm{eV}\) (with \(\Delta_D=4.005\,\mathrm{eV}\)),
+  \(\{2s^2 2p^4,2p^6\}\,{}^1S_0\) mixing (with off-diagonal coupling
+  \(H_{12}=12.555\,\mathrm{eV}\), \(2p^6\,{}^1S_0\) promotion energy
+  \(\Delta_{\rm prom}=69.061\,\mathrm{eV}\) relative to the
+  \(2s^2 2p^4\,{}^3P\) ground term, diagonal separation
+  \(\Delta_{\rm prom}-\Delta_S=59.048\,\mathrm{eV}\), and \(3.99\%\)
+  \(2p^6\) weight) compresses the \({}^1S_0\) excitation from \(10.013\)
+  to \(7.454\,\mathrm{eV}\) (with \(\Delta_D=4.005\,\mathrm{eV}\)),
   reducing \((\Delta_S-\Delta_D)/\Delta_D\) from \(1.500\) to
   \(0.861\).
   \item In fluorine-like \(\mathrm{Na}\,\mathrm{III}\)
@@ -1049,7 +1061,7 @@ across all five open \(2p^n\) stages:
   \end{equation}
   \(5.37\) times faster than the \(117.0\,\mathrm{s}\) M1 decay in
   \(\mathrm{Ne}\,\mathrm{II}\) because \(A_{\rm M1}\propto\Delta^3\) and
-  \((1366.5/780.424)^3=5.36\).
+  \((1366.5/780.424)^3=5.37\).
 \end{itemize}
 
 \subsection{Core penetration, quantum defects, and the neutral \texorpdfstring{\(\mathrm{Na}\,\mathrm{I}\)}{Na I} optical spectrum}
@@ -1311,7 +1323,7 @@ lithium~\cite{dst-lithium} across its first ionization threshold:
   \label{eq:langevin}
    \chi_m(\mathrm{Na}^{+})
    =-\frac{N_A\mu_0 e^2}{6m_e}\sum_{i=1}^{10}\langle r_i^2\rangle
-   =-6.409\times10^{-11}\,\mathrm{m}^3\,\mathrm{mol}^{-1}
+   =-6.408\times10^{-11}\,\mathrm{m}^3\,\mathrm{mol}^{-1}
    \;\bigl(-5.100\times10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\bigr),
   \end{equation}
   consistent with standard ionic diamagnetic tabulations for
@@ -1386,15 +1398,17 @@ Bringing two neutral sodium atoms to the observed equilibrium separation
 of the sodium dimer \(^{23}\mathrm{Na}_2\) (\(X\,{}^1\Sigma_g^{+}\)),
 \(R_e=3.0789\,\text{\AA}=5.8183\,a_0\)~\cite{kusch1978,huber1979},
 reveals an even cleaner core--valence separation than in
-\(\mathrm{Li}_2\)~\cite{dst-lithium}. Evaluating the exact two-center
-Slater overlaps using the \(\mathrm{Na}^{+}\) core exponents
+\(\mathrm{Li}_2\)~\cite{dst-lithium}. Evaluating the exact two-center Slater overlap integrals---including the
+closed-form \(3s\) valence overlap
+\(S_{3s}(x)=\bigl(1+x+\frac{7}{15}x^2+\frac{2}{15}x^3+\frac{2}{75}x^4+\frac{1}{225}x^5+\frac{1}{1575}x^6\bigr)e^{-x}\)
+at \(x=\zeta_{3s}R_e\)---using the \(\mathrm{Na}^{+}\) core exponents
 (\(a=171/16\), \(b=4.06506\), \(c=3.38484\)) and the frozen-core \(3s\)
 exponent (\(\zeta_{3s}=0.87\)) gives
 \begin{equation}
 \label{eq:Na2-overlaps}
- S_{1s}=1.34\times 10^{-24},\quad
+ S_{1s}=1.33\times 10^{-24},\quad
  S_{2s}=4.65\times 10^{-7},\quad
- S_{2p\sigma}=3.07\times 10^{-5},\quad
+ S_{2p\sigma}=3.06\times 10^{-5},\quad
  S_{2p\pi}=1.92\times 10^{-6},\qquad
  S_{3s}=0.4957 .
 \end{equation}
@@ -1503,8 +1517,15 @@ diameter \(r_c^{(10)}=2\sqrt{\frac{1}{10}\sum_{i=1}^{10}\langle r_i^2\rangle}=1.
 and the outer \(2p^6\) shell diameter
 \(r_c^{(2p)}=2r_{\rm rms}(2p)=1.8130\,a_0\) (directly spanning
 Ashcroft's empirical pseudopotential radius
-\(r_c\simeq 1.66\text{--}1.80\,a_0\)~\cite{ashcroft1966}). Minimizing Eq.~\eqref{eq:metal-energy} at both zero-parameter radii
-yields a tight, strictly convex bracket enclosing every measured
+\(r_c\simeq 1.66\text{--}1.80\,a_0\)~\cite{ashcroft1966}). Minimizing Eq.~\eqref{eq:metal-energy} at both zero-parameter core
+diameters produces a unique, strictly convex equilibrium minimum
+(\(E''_{\rm metal}(r_s^*)>0\)) for each prescription; evaluating the
+resulting cohesive energy \(E_{\rm coh}^*=-I_1(\mathrm{Na})-E_{\rm metal}(r_s^*)\)
+relative to the isolated neutral sodium atom threshold
+(\(I_1(\mathrm{Na})=5.139077\,\mathrm{eV}\)), the lattice constant
+\(a_{\rm BCC}^*\), the bulk modulus
+\(B_0^*=E''_{\rm metal}(r_s^*)/(12\pi r_s^*)\), and the free-electron
+Fermi energy \(E_F^*\) yields a tight bracket enclosing every measured
 macroscopic property of BCC sodium (Table~\ref{tab:metal}).
 
 \begin{table}[ht]
