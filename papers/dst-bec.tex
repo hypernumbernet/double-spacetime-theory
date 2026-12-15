@@ -1,0 +1,837 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{Bose--Einstein Condensation in Double Spacetime Theory:\\
+Signed-Time Hydrodynamics, Horizonless Condensate Shells,\\
+Boson--Fermion Barrier Dichotomy, and Dual-Sector Coherence}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We formulate and analyze Bose--Einstein condensation (BEC) within Double Spacetime Theory (DST), where every massive particle carries a paired hyperbolic usual frame and compact elliptic dual frame inside \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\), interaction layers are governed by the signed time factor \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\in[-1,1]\) (\(\sinh^{2}(\beta/\sqrt{2})=U\)), and discrete dual-angle quantization \(\beta,\theta_{a}\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) enforces the uniform floor \(|\Omega|\ge\sin\delta_{N}>0\) across every time-reversal barrier. While weak-field laboratory atomic BECs (\(^{4}\mathrm{He}\), \(^{23}\mathrm{Na}\), \(^{87}\mathrm{Rb}\)) recover standard Bose--Einstein statistics with electrostatic DST corrections suppressed to \(O(\ell_{Q}/a_{0})\sim 10^{-26}\), six structurally unique DST predictions emerge across hydrodynamics, thermodynamics, strong-field barriers, self-gravitating condensates, and dual-sector coherence: (1)~the flat-chart Hermitian Klein--Gordon--Gross--Pitaevskii (DST-KG-GP) operator \(\hat{\mathcal{K}}_{\mathrm{KG}}=-\hbar^{2}c^{2}\Omega^{2}\nabla^{2}(\Omega^{2}\,\cdot\,)+m^{2}c^{4}\Omega^{2}\) is strictly polynomial in \(\Omega\), obeys the exact positive energy floor \(E\ge mc^{2}\sin\delta_{N}>0\) for repulsive condensates, and yields \emph{weighted} circulation quantization \(\oint(\mathbf{v}_{s}/\Omega^{4})\cdot d\mathbf{l}=(hc^{2}/E)w\) together with intrinsic frame-gradient vorticity \(\nabla\times\mathbf{v}_{s}=4(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\) even in vortex-free flow; (2)~the exact relativistic Bogoliubov sound speed \(c_{s}(\mathbf{x})<c\Omega^{2}/\sqrt{3}<c\Omega^{2}\) preserves strict causality in every positive- and negative-time layer, while the local Mach number \(\mathcal{M}\propto|\Omega|\) drops across a time-reversal barrier, suppressing supersonic acoustic (Unruh) horizons in tandem with the gravitational double-zero condition \(\kappa_{\mathrm{surf}}=0\); (3)~global thermal equilibrium obeys the bounded DST Tolman ceiling \(T_{\infty}\le T_{\mathrm{loc}}(\mathbf{x})=T_{\infty}/|\Omega(\mathbf{x})|\le T_{\infty}/\sin\delta_{N}\), shifts the flat-chart critical temperature as \(T_{c,\infty}=|\Omega|^{3}T_{c,0}(n_{\mathrm{flat}})\), and forces strong-field condensation inside multilayer torsion stars to nucleate as \emph{concentric spherical shells} localized at the time-reversal barriers \(r=r_{n}^{\mathrm{null}}\) rather than at the origin; (4)~under the unitary spherical tortoise isometry \(\tilde{u}(r_{*})=\Omega r\psi\), the geometric potential \(V_{\mathrm{geom}}(r_{*})=\Omega(\Omega^{-1})''\) vanishes identically near a continuum barrier, revealing a sharp \emph{boson--fermion topological dichotomy}: unlike Dirac fermions (\(m\Omega\beta_{D}\)), elementary bosons (\(m^{2}\Omega^{2}\)) bind no Jackiw--Rebbi surface zero modes and propagate with unit transmission (\(\mathcal{T}_{B}^{\mathrm{even}}=1\)) across symmetric even-\(N\) sign-flip steps, whereas odd-\(N\) asymmetric steps (\(|\Omega_{-}/\Omega_{+}|\approx 3\)) open a total-reflection bandgap \(mc^{2}|\Omega_{+}|<E<mc^{2}|\Omega_{-}|\) and produce an asymptotic Fresnel reflection \(\mathcal{R}_{B}^{\mathrm{odd}}\to 16/25\); (5)~self-gravitating condensates exhibit weak-field post-Newtonian softening (\(\Phi_{\mathrm{eff}}=-c^{2}U+2c^{2}U^{2}+O(U^{3})\)) and strong-field negative-time repulsion that abolish singular Kaup black-hole collapse for arbitrary total mass \(M\), forming horizonless multilayer bosonic torsion stars, while compact-\(S^{3}\) galactic gravity (\(v^{2}=v_{\mathrm{bar}}^{2}\,x\coth x\)) removes the motivation for ultralight BEC dark matter; and (6)~spin-\(F\) spinor BECs experience \(2FN_{\mathrm{bos}}\)-amplified dual-step fidelity sensitivity, signed-time Larmor and \(3/2\) geodetic spin--orbit precession reversal, and thermal freeze-out of the gapped dual 3-torus \((\mathbb{Z}/N\mathbb{Z})^{3}\).
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: Bose--Einstein Condensation Inside the Double-Spacetime Architecture}
+\label{sec:intro}
+% ============================================================================
+
+Bose--Einstein condensation (BEC)~\cite{bose1924,einstein1924,london1938} is the archetypal macroscopic quantum phenomenon in which an arbitrarily large number of indistinguishable bosons occupy a single coherent quantum mode. In standard quantum mechanics and general relativity (GR), BEC is formulated on a primitive container spacetime: flat Minkowski space for laboratory ultracold gases~\cite{anderson1995,davis1995}, or a curved Lorentzian manifold with event horizons and curvature singularities for relativistic boson stars~\cite{kaup1968,ruffini1969}, analog acoustic horizons~\cite{unruh1981}, and galactic ultralight (``fuzzy'') dark-matter halos~\cite{hu2000}.
+
+Double Spacetime Theory (DST) inverts this container premise~\cite{dst-main,dst-qg}. Each massive particle carries an intrinsic pair of Minkowski frames inside the sixteen-real-dimensional biquaternion algebra \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\): a non-compact hyperbolic \emph{usual sector} (boost generators \((B_{a}^{+})^{2}=+1\)) charting macroscopic positions and momenta on flat \(\mathbb{R}^{3}\), and a compact elliptic \emph{dual sector} (rotation generators \((B_{a}^{-})^{2}=-1\), \(S^{3}\cong\mathrm{SU}(2)\)) hosting internal quantum spinors and discrete harmonic duality in the strictly positive-definite dual Hilbert space \(\mathcal{H}_{\mathrm{dual}}(N)=\mathbb{C}^{2}\otimes\ell^{2}(\mathbb{Z}/N\mathbb{Z})^{\otimes 3}\)~\cite{dst-qg,dst-atg}. Surrounding matter fixes an unwrapped scalar frame-angle difference \(\beta(\mathbf{x})\in[0,\infty)\) through the hyperbolic constitutive law
+\begin{equation}
+\label{eq:dst-constit}
+\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\in[-1,1],
+\qquad
+\sinh^{2}\!\left(\frac{\beta(\mathbf{x})}{\sqrt{2}}\right)=U(\mathbf{x}),
+\end{equation}
+where the \emph{signed} Clifford reversion norm \(\Omega(\mathbf{x})\) governs static proper clocks \(d\tau=\Omega\,dt\), the coordinate speed of light \(c_{\mathrm{light}}(\mathbf{x})=c\Omega^{2}\), the two-branch mass-shell Hamiltonian \(H_{\sigma_{E}}=\sigma_{E}\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) (\(\sigma_{E}=\pm 1\)), and the bounded universal release acceleration
+\begin{equation}
+\label{eq:dst-release}
+a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega=-\partial_{i}\Phi_{\mathrm{eff}},
+\qquad
+\Phi_{\mathrm{eff}}(\mathbf{x})=-\frac{c^{2}}{4}\bigl(1-\cos^{4}\beta(\mathbf{x})\bigr)\in\left[-\frac{c^{2}}{4},\,0\right].
+\end{equation}
+Whenever \(\beta\) crosses a time-reversal barrier \(\beta=(n+\tfrac12)\pi\), proper time reverses sign (\(\Omega<0\), \(d\tau/dt<0\)) and \(\Omega^{3}<0\) turns attraction smoothly into repulsion without divergence. Because only the compact dual angle is quantized on \(\beta,\theta_{a}\in(2\pi/N)\mathbb{Z}\) (\(N>4\)) with null sites \(\cos\beta=0\) excluded, every occupied site satisfies the uniform strict floor~\cite{dst-main,dst-qg}
+\begin{equation}
+\label{eq:dst-floor}
+|\Omega(\mathbf{x})|=|\cos\beta(\mathbf{x})|\ge\Omega_{0}\equiv\sin\delta_{N}>0,
+\qquad
+\delta_{N}=
+\begin{cases}
+2\pi/N & (4\mid N),\\
+\pi/N & (N\equiv 2\pmod 4),\\
+\pi/(2N) & (N\ \text{odd}),
+\end{cases}
+\end{equation}
+eliminating event horizons and central singularities across every interaction scale.
+
+Within DST, bosons enter in two complementary ways:
+\begin{enumerate}
+  \item \textbf{Composite bosons built from an even number of \(\mathrm{SU}(2)\) dual spinors.} Fundamental matter resides in dual spinors \(u\in\mathbb{C}^{2}\) that acquire \(-I_{2}\) under a \(2\pi\) dual rotation and obey Pauli exclusion on each spatial seat via the unique orthogonal ray \(Ju\)~\cite{dst-qg,dst-shell}. Binding an \emph{even} number \(2k\) of fundamental spin-\(\tfrac12\) constituents (for instance, \(^{4}\mathrm{He}\) with \(2p+2n+2e=6\) fermions~\cite{dst-helium}, \(^{23}\mathrm{Na}\) with \(23+11=34\) fermions~\cite{dst-sodium}, or a Cooper pair with \(2\) fermions) restores trivial \(2\pi\) dual-rotor periodicity \((-I_{2})^{\otimes 2k}=+I\) and overall symmetric exchange parity \((-1)^{2k}=+1\), permitting macroscopic occupation of a single spatial mode.
+  \item \textbf{Effective scalar and spin-\(F\) condensate order parameters.} At the macroscopic field level, a condensate is described by a complex scalar field \(\chi(t,\mathbf{x})\) (for spin-\(0\) condensates such as \(^{4}\mathrm{He}\) or singlet pairs) or a symmetric \((2F+1)\)-component dual-spinor order parameter in \(\mathrm{Sym}^{2F}(\mathbb{C}^{2})\) (for spinor BECs such as \(F=1\) \(^{23}\mathrm{Na}\) or \(^{87}\mathrm{Rb}\)), evolving on DST's flat usual chart coupled to the signed-time field \(\Omega(\mathbf{x})\).
+\end{enumerate}
+
+The purpose of this paper is not to repeat textbook flat-space BEC results, which DST reproduces identically in the weak-field continuum limit \(\Omega\to 1\), \(N\to\infty\). Rather, we isolate the \emph{genuinely DST-specific theorems and physical predictions} that arise when Bose--Einstein condensation is coupled to signed time \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\), discrete dual-angle quantization~\eqref{eq:dst-floor}, compact \(S^{3}\) dual geometry, and DST's global cosmological frame-angle gradient.
+
+The paper is organized as follows. Section~\ref{sec:hydro} constructs the flat-chart Hermitian DST Klein--Gordon--Gross--Pitaevskii (DST-KG-GP) operator, proves the strict positive energy floor, and derives signed-time Madelung hydrodynamics with weighted circulation quantization and intrinsic frame-gradient vorticity. Section~\ref{sec:bogoliubov} derives the exact relativistic and non-relativistic Bogoliubov excitation spectrum, proves universal subluminal sound causality, and establishes the suppression of acoustic (Unruh) horizons across time-reversal barriers. Section~\ref{sec:thermo} develops signed-time Bose--Einstein thermodynamics, proving the bounded Tolman temperature ceiling, the \(|\Omega|^{3}\) flat-chart \(T_{c}\) scaling, and concentric barrier-shell condensation inside multilayer torsion stars. Section~\ref{sec:dichotomy} performs the unitary spherical tortoise reduction and proves the \emph{boson--fermion topological dichotomy} at time-reversal barriers, including the exact even-\(N\) versus odd-\(N\) scattering parity split. Section~\ref{sec:scales} investigates self-gravitating condensates across astrophysical, nuclear, galactic, and cosmological scales---demonstrating the absence of Kaup black-hole collapse and the obsolescence of ultralight BEC dark matter. Section~\ref{sec:dual-coherence} analyzes spinor BECs on the compact dual sector, thermal freeze-out of \((\mathbb{Z}/N\mathbb{Z})^{3}\), and precision laboratory bounds from \(\ell_{Q}\) and collapse-gravity decoherence. Section~\ref{sec:ledger} presents a side-by-side comparison table and the epistemic summary ledger, and Section~\ref{sec:conclusions} concludes.
+
+% ============================================================================
+\section{Signed-Time Bosonic Field Equation, Energy Floor, and Superfluid Hydrodynamics}
+\label{sec:hydro}
+% ============================================================================
+
+\subsection{Flat-Chart Hermitian DST-KG-GP Operator and Exact Energy Floor}
+\label{subsec:kg-gp}
+
+In DST, macroscopic bookkeeping is performed on the flat usual chart \((t,\mathbf{x})\in\mathbb{R}\times\mathbb{R}^{3}\) using the optical bookkeeping metric \(ds_{\mathrm{eff}}^{2}=-\Omega(\mathbf{x})^{2}c^{2}dt^{2}+\Omega(\mathbf{x})^{-2}d\mathbf{x}^{2}\)~\cite{dst-main,dst-qg}, which satisfies \(\sqrt{-g}=\Omega^{-2}\), \(g^{00}=-\Omega^{-2}\), and \(g^{ij}=\Omega^{2}\delta^{ij}\). For a self-interacting complex scalar boson field \(\chi(t,\mathbf{x})\) of rest mass \(m>0\) and quartic contact coupling \(\lambda_{\mathrm{int}}=16\pi m a_{s}/\hbar^{2}=4m^{2}g/\hbar^{4}\) (where \(g=4\pi\hbar^{2}a_{s}/m\) is the standard \(s\)-wave coupling for scattering length \(a_{s}\)), the covariant relativistic Gross--Pitaevskii action is
+\begin{equation}
+\label{eq:kg-action}
+S_{\mathrm{GP}}
+=\int dt\,d^{3}x\,\left[
+  \frac{1}{\Omega(\mathbf{x})^{4}c^{2}}|\partial_{t}\chi|^{2}
+  -|\nabla\chi|^{2}
+  -\frac{m^{2}c^{2}}{\hbar^{2}\Omega(\mathbf{x})^{2}}|\chi|^{2}
+  -\frac{\lambda_{\mathrm{int}}}{2\Omega(\mathbf{x})^{2}}|\chi|^{4}
+\right].
+\end{equation}
+Varying~\eqref{eq:kg-action} yields the signed-time nonlinear Klein--Gordon--Gross--Pitaevskii (DST-KG-GP) equation
+\begin{equation}
+\label{eq:kg-eom}
+\frac{1}{\Omega(\mathbf{x})^{4}c^{2}}\,\partial_{t}^{2}\chi
+-\nabla^{2}\chi
++\frac{m^{2}c^{2}}{\hbar^{2}\Omega(\mathbf{x})^{2}}\,\chi
++\frac{\lambda_{\mathrm{int}}}{\Omega(\mathbf{x})^{2}}\,|\chi|^{2}\chi=0.
+\end{equation}
+In a homogeneous field (\(\Omega=\text{const}\)) at \(\lambda_{\mathrm{int}}=0\), a plane wave \(\chi\propto\mathrm{e}^{i(\mathbf{p}\cdot\mathbf{x}-Et)/\hbar}\) satisfies \(E^{2}=\Omega^{4}c^{2}\mathbf{p}^{2}+\Omega^{2}m^{2}c^{4}\), recovering the exact DST mass shell~\cite{dst-main}.
+
+Global \(\mathrm{U}(1)\) phase invariance \(\chi\mapsto\mathrm{e}^{i\epsilon}\chi\) yields the exact flat-chart particle-number continuity equation
+\begin{equation}
+\label{eq:u1-continuity}
+\partial_{t}n_{\mathrm{flat}}+\nabla\cdot\mathbf{J}_{\mathrm{flat}}=0,
+\qquad
+n_{\mathrm{flat}}=\frac{i}{\hbar\Omega^{4}c^{2}}\bigl(\chi^{*}\partial_{t}\chi-\chi\partial_{t}\chi^{*}\bigr),
+\qquad
+\mathbf{J}_{\mathrm{flat}}=\frac{2}{\hbar}\operatorname{Im}\bigl(\chi^{*}\nabla\chi\bigr).
+\end{equation}
+For a stationary condensate \(\chi(t,\mathbf{x})=\chi_{0}(\mathbf{x})\mathrm{e}^{-iEt/\hbar}\) of positive coordinate energy (global chemical potential) \(E>0\), the flat-chart number density is strictly nonnegative, \(n_{\mathrm{flat}}(\mathbf{x})=\frac{2E}{\hbar^{2}c^{2}\Omega(\mathbf{x})^{4}}|\chi_{0}(\mathbf{x})|^{2}\). Passing to the flat-chart Born-normalized condensate wave function \(\psi(\mathbf{x})\) satisfying \(|\psi(\mathbf{x})|^{2}=n_{\mathrm{flat}}(\mathbf{x})\),
+\begin{equation}
+\label{eq:born-psi}
+\psi(\mathbf{x})\equiv\frac{\sqrt{2E}}{\hbar c\,\Omega(\mathbf{x})^{2}}\,\chi_{0}(\mathbf{x}),
+\qquad
+\int_{\mathbb{R}^{3}}|\psi(\mathbf{x})|^{2}\,d^{3}x=N_{\mathrm{bos}},
+\end{equation}
+transforms~\eqref{eq:kg-eom} identically into a manifestly symmetric, \emph{polynomial-in-\(\Omega\)} nonlinear eigenproblem on \(L^{2}(\mathbb{R}^{3})\):
+\begin{equation}
+\label{eq:dst-kg-gp-hermitian}
+\hat{\mathcal{K}}_{\mathrm{KG}}\psi
++\frac{2m^{2}c^{4}g}{E}\,\Omega(\mathbf{x})^{6}|\psi|^{2}\psi
+=E^{2}\psi,
+\qquad
+\hat{\mathcal{K}}_{\mathrm{KG}}
+\equiv -\hbar^{2}c^{2}\Omega(\mathbf{x})^{2}\nabla^{2}\bigl(\Omega(\mathbf{x})^{2}\,\cdot\,\bigr)
++m^{2}c^{4}\Omega(\mathbf{x})^{2}.
+\end{equation}
+Just as in DST's signed-time Dirac Hamiltonian \(H_{\Omega}=\Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega+m\Omega\beta_{D}\)~\cite{dst-qg}, \(\Omega^{-1}\) \emph{never appears anywhere} in~\eqref{eq:dst-kg-gp-hermitian}: the operator \(\hat{\mathcal{K}}_{\mathrm{KG}}\) stays completely nonsingular even at a continuum zero \(\Omega=0\).
+
+Taking the flat-chart \(L^{2}(\mathbb{R}^{3})\) inner product of~\eqref{eq:dst-kg-gp-hermitian} with \(\psi\) and integrating by parts immediately proves a fundamental stability theorem:
+
+\paragraph{Theorem 1 (Strict Positivity and Discrete-Lattice Energy Floor).}
+\emph{For every differentiable field \(\Omega(\mathbf{x})\), \(\hat{\mathcal{K}}_{\mathrm{KG}}\) is symmetric and positive semi-definite on \(L^{2}(\mathbb{R}^{3})\):}
+\begin{equation}
+\label{eq:energy-floor}
+E^{2}\,N_{\mathrm{bos}}
+=\hbar^{2}c^{2}\int_{\mathbb{R}^{3}}\bigl|\nabla\bigl(\Omega^{2}\psi\bigr)\bigr|^{2}\,d^{3}x
++m^{2}c^{4}\int_{\mathbb{R}^{3}}\Omega(\mathbf{x})^{2}|\psi|^{2}\,d^{3}x
++\frac{2m^{2}c^{4}g}{E}\int_{\mathbb{R}^{3}}\Omega(\mathbf{x})^{6}|\psi|^{4}\,d^{3}x.
+\end{equation}
+\emph{On the occupied discrete dual lattice (\(N>4\)), where \(|\Omega(\mathbf{x})|\ge\sin\delta_{N}>0\) everywhere, every stationary state of a non-interacting or repulsively interacting condensate (\(g\ge 0\)) obeys the exact lower bound}
+\begin{equation}
+\label{eq:energy-floor-bound}
+E\ge m c^{2}\sin\delta_{N}>0.
+\end{equation}
+
+Equation~\eqref{eq:energy-floor-bound} rules out tachyonic instabilities (\(E^{2}<0\)), zero-energy bosonic condensations into vacuum, and Klein-superradiant energy unboundedness across arbitrary gravitational fields, no matter how large the central mass \(M\) becomes.
+
+\subsection{Non-Relativistic Signed-Time Gross--Pitaevskii Equation and Dual-Branch Correspondence}
+\label{subsec:nr-gpe}
+
+In the non-relativistic regime (\(|\Omega|p\ll mc\) and \(g|\Omega|^{3}n_{\mathrm{flat}}\ll mc^{2}\)), expanding the two-branch mass-shell Hamiltonian \(H_{\sigma_{E}}=\sigma_{E}\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) separates two physically instructive descriptions of the same condensate:
+\begin{itemize}
+  \item \textbf{Positive-coordinate-energy branch (\(E>0\), \(\sigma_{E}=\operatorname{sgn}\Omega\)):} Writing \(E\approx mc^{2}|\Omega|+\mathcal{E}_{\mathrm{loc}}|\Omega|\) in~\eqref{eq:dst-kg-gp-hermitian} and dividing \(E^{2}-m^{2}c^{4}\Omega^{2}\) by \(2mc^{2}|\Omega|\) yields the flat-chart Hermitian non-relativistic DST Gross--Pitaevskii equation (DST-GPE):
+  \begin{equation}
+  \label{eq:dst-gpe-pos}
+  i\hbar\,\partial_{t}\psi
+  =\left[
+    m c^{2}|\Omega(\mathbf{x})|
+    -\frac{\hbar^{2}}{2m}\nabla\cdot\bigl(|\Omega(\mathbf{x})|^{3}\nabla\bigr)
+    +g\,|\Omega(\mathbf{x})|^{4}|\psi|^{2}
+  \right]\psi.
+  \end{equation}
+  Three signed-time renormalizations appear explicitly on the flat usual chart: the local rest-energy potential is \(E_{\mathrm{rest}}(\mathbf{x})=mc^{2}|\Omega(\mathbf{x})|\), the coordinate effective inertial mass is \(m_{*}(\mathbf{x})=m/|\Omega(\mathbf{x})|^{3}\), and the effective flat-chart contact interaction scales as \(g_{\mathrm{eff}}(\mathbf{x})=g\,|\Omega(\mathbf{x})|^{4}\) (since the local proper number density is \(n_{\mathrm{loc}}=|\Omega|^{3}n_{\mathrm{flat}}\), giving local interaction shift \(|\Omega|g n_{\mathrm{loc}}=g|\Omega|^{4}n_{\mathrm{flat}}\)).
+  \item \textbf{Fixed proper-energy branch (\(\sigma_{E}=+1\), analytic across \(\Omega=0\)):} Retaining the signed factor \(\Omega\) directly (matching the non-relativistic Foldy--Wouthuysen limit \(H_{\mathrm{NR}}\simeq mc^{2}\Omega+\frac{\Omega^{3}}{2m}\mathbf{p}^{2}\) of DST's Dirac Hamiltonian~\cite{dst-qg}) gives the polynomial-in-\(\Omega\) equation
+  \begin{equation}
+  \label{eq:dst-gpe-signed}
+  i\hbar\,\partial_{t}\psi
+  =\left[
+    m c^{2}\Omega(\mathbf{x})
+    -\frac{\hbar^{2}}{2m}\nabla\cdot\bigl(\Omega(\mathbf{x})^{3}\nabla\bigr)
+    +g\,\Omega(\mathbf{x})|\Omega(\mathbf{x})|^{3}|\psi|^{2}
+  \right]\psi.
+  \end{equation}
+  Here the kinetic operator \(T_{\Omega}=-\frac{\hbar^{2}}{2m}\nabla\cdot(\Omega^{3}\nabla)\) is strictly Hermitian without any square root or absolute value. Inside a negative-time layer (\(\Omega<0\)), all three terms of~\eqref{eq:dst-gpe-signed} invert sign simultaneously: proper energy \(+mc^{2}\) corresponds to negative coordinate energy \(mc^{2}\Omega<0\), negative effective mass \(m_{\mathrm{signed}}=m/\Omega^{3}<0\), and inverted phase evolution, reflecting DST's dual-map intertwining \(\omega H_{\Omega}\omega^{-1}=H_{-\Omega}\)~\cite{dst-qg}.
+\end{itemize}
+Crucially, \emph{both} branches generate the identical universal release acceleration~\eqref{eq:dst-release} across every positive- and negative-time layer: dividing the rest-energy force \(-\nabla E_{\mathrm{rest}}\) by the coordinate inertial mass gives
+\begin{equation}
+\label{eq:branch-equiv-accel}
+\mathbf{a}
+=-\frac{|\Omega|^{3}}{m}\nabla\bigl(mc^{2}|\Omega|\bigr)
+=-\frac{\Omega^{3}}{m}\nabla\bigl(mc^{2}\Omega\bigr)
+=-\Omega^{3}c^{2}\nabla\Omega
+=-\nabla\Phi_{\mathrm{eff}},
+\end{equation}
+because \(|\Omega|^{3}\operatorname{sgn}(\Omega)\equiv\Omega^{3}\) identically for both \(\Omega>0\) and \(\Omega<0\).
+
+\subsection{Signed-Time Madelung Hydrodynamics, Weighted Circulation, and Frame-Gradient Vorticity}
+\label{subsec:madelung}
+
+Writing the condensate wave function in Madelung--Bohm polar form \(\psi(\mathbf{x},t)=\sqrt{n_{\mathrm{flat}}(\mathbf{x},t)}\,\mathrm{e}^{i\phi(\mathbf{x},t)}\) reveals an exact hydrodynamic signature unique to DST. From the exact relativistic continuity equation~\eqref{eq:u1-continuity} and~\eqref{eq:born-psi}, the flat-chart superfluid probability current and drift velocity of a stationary condensate of global energy \(E>0\) are
+\begin{equation}
+\label{eq:vs-rel}
+\mathbf{J}_{\mathrm{flat}}(\mathbf{x})
+=\frac{\hbar c^{2}\Omega(\mathbf{x})^{4}}{E}\,n_{\mathrm{flat}}(\mathbf{x})\,\nabla\phi(\mathbf{x}),
+\qquad
+\mathbf{v}_{s}(\mathbf{x})
+=\frac{\mathbf{J}_{\mathrm{flat}}}{n_{\mathrm{flat}}}
+=\frac{\hbar c^{2}\Omega(\mathbf{x})^{4}}{E}\,\nabla\phi(\mathbf{x}),
+\end{equation}
+matching Hamilton's mass-shell velocity \(\mathbf{v}=\partial H/\partial\mathbf{p}=\Omega^{4}c^{2}\mathbf{p}/E\) with canonical momentum \(\mathbf{p}=\hbar\nabla\phi\). In the non-relativistic DST-GPE~\eqref{eq:dst-gpe-pos}--\eqref{eq:dst-gpe-signed}, the corresponding velocity is \(\mathbf{v}_{s}^{\mathrm{pos}}=\frac{\hbar}{m}|\Omega|^{3}\nabla\phi\) (positive-energy branch) or \(\mathbf{v}_{s}^{\mathrm{signed}}=\frac{\hbar}{m}\Omega^{3}\nabla\phi\) (fixed-\(\sigma_{E}\) branch).
+
+In standard flat-space BEC (\(\Omega=1\)), \(\mathbf{v}_{s}=(\hbar/m)\nabla\phi\) is strictly irrotational outside vortex cores (\(\nabla\times\mathbf{v}_{s}=\mathbf{0}\)), and the velocity circulation \(\oint\mathbf{v}_{s}\cdot d\mathbf{l}=(h/m)w\) is quantized. In DST, spatial variation of \(\Omega(\mathbf{x})\) breaks naive irrotationality while preserving an exact \(\Omega\)-weighted topological invariant:
+
+\paragraph{Theorem 2 (Weighted Circulation Quantization and Frame-Gradient Vorticity).}
+\emph{For any closed contour \(\mathcal{C}\) in the occupied discrete-lattice condensate domain (\(|\Omega|\ge\sin\delta_{N}>0\)) where \(n_{\mathrm{flat}}>0\), single-valuedness of \(\psi\) quantizes not the coordinate velocity circulation \(\oint_{\mathcal{C}}\mathbf{v}_{s}\cdot d\mathbf{l}\), but the \(\Omega^{-4}\)-weighted circulation}
+\begin{equation}
+\label{eq:weighted-circ}
+\Gamma_{\Omega}[\mathcal{C}]
+\equiv\oint_{\mathcal{C}}\frac{\mathbf{v}_{s}(\mathbf{x})}{\Omega(\mathbf{x})^{4}}\cdot d\mathbf{l}
+=\frac{h c^{2}}{E}\,w
+\qquad(w\in\mathbb{Z}).
+\end{equation}
+\emph{Consequently, even in a simply connected, vortex-free condensate (\(\nabla\times\nabla\phi=\mathbf{0}\)), any superfluid flow with a component transverse to \(\nabla\Omega\) carries a strictly non-vanishing coordinate vorticity:}
+\begin{equation}
+\label{eq:frame-vorticity}
+\boldsymbol{\omega}_{s}(\mathbf{x})
+\equiv\nabla\times\mathbf{v}_{s}(\mathbf{x})
+=\frac{\hbar c^{2}}{E}\,\nabla(\Omega^{4})\times\nabla\phi
+=4\,\frac{\nabla\Omega(\mathbf{x})}{\Omega(\mathbf{x})}\times\mathbf{v}_{s}(\mathbf{x})
+\qquad\bigl(\text{while }\nabla\times(\Omega^{-4}\mathbf{v}_{s})=\mathbf{0}\bigr).
+\end{equation}
+
+In the non-relativistic fixed-energy-branch equation~\eqref{eq:dst-gpe-pos}, replacing \(E\to mc^{2}|\Omega|\) replaces the exponent \(4\) in~\eqref{eq:weighted-circ}--\eqref{eq:frame-vorticity} by \(3\) (\(\oint(\mathbf{v}_{s}/|\Omega|^{3})\cdot d\mathbf{l}=(h/m)w\), \(\boldsymbol{\omega}_{s}=3(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\)). Notice the physical origin of the difference: in the exact relativistic stationary state \(E\) is globally constant, whereas \(mc^{2}|\Omega(\mathbf{x})|\) varies spatially. Furthermore, on the fixed-proper-energy branch~\eqref{eq:dst-gpe-signed} where \(\mathbf{v}_{s}^{\mathrm{signed}}=\frac{\hbar}{m}\Omega^{3}\nabla\phi\), crossing a time-reversal barrier (\(\Omega\to-\Omega\)) reverses the coordinate superfluid flow and inverts the handedness of a quantized vortex line for fixed phase winding \(w\); on the positive-coordinate-energy branch~\eqref{eq:vs-rel}, \(\Omega^{4}\) stays positive while the local proper charge flips into its dual partner.
+
+Finally, substituting \(\psi=\sqrt{n_{\mathrm{flat}}}\,\mathrm{e}^{i\phi}\) into the real part of~\eqref{eq:dst-gpe-pos} extends DST's stationary Bohm--Schr\"odinger balance \(Q+V_{E}=E\)~\cite{dst-shell,dst-qg} to a macroscopic condensate:
+\begin{equation}
+\label{eq:dst-bohm-bec}
+Q_{\Omega}(\mathbf{x})
++\frac{m}{2|\Omega(\mathbf{x})|^{3}}\,|\mathbf{v}_{s}^{\mathrm{pos}}|^{2}
++m c^{2}|\Omega(\mathbf{x})|
++g\,|\Omega(\mathbf{x})|^{4}n_{\mathrm{flat}}(\mathbf{x})
+=\mu_{\mathrm{tot}},
+\qquad
+Q_{\Omega}\equiv -\frac{\hbar^{2}}{2m\sqrt{n_{\mathrm{flat}}}}\nabla\cdot\bigl(|\Omega|^{3}\nabla\sqrt{n_{\mathrm{flat}}}\bigr),
+\end{equation}
+showing that outward signed-time Bohm quantum pressure \(-\nabla Q_{\Omega}\) and contact repulsion balance signed-time gravitational attraction in positive-time layers and reinforce outward gravitational repulsion in negative-time layers.
+
+% ============================================================================
+\section{Bogoliubov Excitations, Causal Sound Speed, and Acoustic Horizon Suppression}
+\label{sec:bogoliubov}
+% ============================================================================
+
+\subsection{Exact Relativistic and Non-Relativistic Bogoliubov Spectrum}
+\label{subsec:bog-spec}
+
+To derive the collective excitation spectrum in a locally homogeneous signed-time region (\(\Omega=\cos\beta\neq 0\)), consider the uniform stationary solution \(\chi_{0}(t)=\sqrt{\rho_{0}}\,\mathrm{e}^{-i\mu_{\mathrm{tot}}t/\hbar}\) of~\eqref{eq:kg-eom}. Its exact chemical potential and conserved densities are
+\begin{equation}
+\label{eq:uniform-chem}
+\mu_{\mathrm{tot}}^{2}=\Omega^{2}\bigl(m^{2}c^{4}+\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}\bigr),
+\qquad
+n_{\mathrm{flat}}=\frac{2\mu_{\mathrm{tot}}}{\Omega^{4}\hbar^{2}c^{2}}\,\rho_{0},
+\qquad
+n_{\mathrm{loc}}=|\Omega|^{3}n_{\mathrm{flat}}=\frac{2\mu_{\mathrm{tot}}}{|\Omega|\hbar^{2}c^{2}}\,\rho_{0}.
+\end{equation}
+Linearizing~\eqref{eq:kg-eom} around the condensate via \(\chi(t,\mathbf{x})=\mathrm{e}^{-i\mu_{\mathrm{tot}}t/\hbar}\bigl[\sqrt{\rho_{0}}+u\,\mathrm{e}^{i(\mathbf{k}\cdot\mathbf{x}-\omega t)}+v^{*}\,\mathrm{e}^{-i(\mathbf{k}\cdot\mathbf{x}-\omega t)}\bigr]\) yields the \(2\times 2\) Bogoliubov secular determinant
+\begin{equation}
+\label{eq:bog-det}
+\left(\frac{\omega^{2}}{c^{2}\Omega^{4}}-k^{2}\right)^{2}
+-2\Lambda\left(\frac{\omega^{2}}{c^{2}\Omega^{4}}-k^{2}\right)
+-4M_{\mu}^{2}\omega^{2}=0,
+\qquad
+\Lambda\equiv\frac{\lambda_{\mathrm{int}}\rho_{0}}{\Omega^{2}},
+\qquad
+M_{\mu}\equiv\frac{\mu_{\mathrm{tot}}}{\hbar c^{2}\Omega^{4}}.
+\end{equation}
+Taking the long-wavelength phonon limit \(k\to 0\) (\(\omega=c_{s}k\)) cancels the quartic terms and yields the exact relativistic coordinate speed of sound in DST:
+\begin{equation}
+\label{eq:dst-sound-exact}
+c_{s}(\mathbf{x})^{2}
+=\frac{\Lambda}{\Lambda/(c^{2}\Omega^{4})+2M_{\mu}^{2}}
+=\Omega(\mathbf{x})^{4}c^{2}\,\frac{\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}}{2m^{2}c^{4}+3\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}}.
+\end{equation}
+Equation~\eqref{eq:dst-sound-exact} satisfies two sharp consistency limits across \emph{both} positive-time (\(\Omega>0\)) and negative-time (\(\Omega<0\)) layers:
+\begin{enumerate}
+  \item \textbf{Universal causal ceiling:} For every repulsive condensate (\(\lambda_{\mathrm{int}}\rho_{0}>0\)), the ratio in~\eqref{eq:dst-sound-exact} is strictly bounded above by \(1/3\), enforcing
+  \begin{equation}
+  \label{eq:sound-causality}
+  0<c_{s}(\mathbf{x})<\frac{c\,\Omega(\mathbf{x})^{2}}{\sqrt{3}}<\,c\,\Omega(\mathbf{x})^{2}=c_{\mathrm{light}}(\mathbf{x}).
+  \end{equation}
+  In the ultra-relativistic stiff limit (\(\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}\gg m^{2}c^{4}\)), \(c_{s}\to c\Omega^{2}/\sqrt{3}\), exactly matching the relativistic radiation sound speed scaled by DST's coordinate light speed \(c\Omega^{2}\).
+  \item \textbf{Non-relativistic Bogoliubov spectrum, Landau velocity, and healing length:} When \(\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}=2mc^{2}gn_{\mathrm{loc}}\ll m^{2}c^{4}\), equation~\eqref{eq:bog-det} reduces to the signed-time Bogoliubov dispersion
+  \begin{equation}
+  \label{eq:dst-bog-nr}
+  \hbar\omega(\mathbf{k})
+  =\sqrt{\left(\frac{|\Omega|^{3}\hbar^{2}k^{2}}{2m}\right)\left(\frac{|\Omega|^{3}\hbar^{2}k^{2}}{2m}+2g\,|\Omega|^{4}n_{\mathrm{flat}}\right)},
+  \end{equation}
+  yielding the coordinate sound speed, Landau critical velocity \(v_{L}=\min_{k}(\omega/k)\), and coordinate healing length \(\xi_{\mathrm{flat}}\):
+  \begin{equation}
+  \label{eq:cs-xi-nr}
+  v_{L}(\mathbf{x})=c_{s}(\mathbf{x})
+  =\Omega(\mathbf{x})^{2}\sqrt{\frac{g n_{\mathrm{loc}}}{m}}
+  =|\Omega(\mathbf{x})|^{7/2}\sqrt{\frac{g n_{\mathrm{flat}}}{m}},
+  \qquad
+  \xi_{\mathrm{flat}}(\mathbf{x})
+  =|\Omega(\mathbf{x})|\,\xi_{\mathrm{loc}}
+  =\frac{|\Omega(\mathbf{x})|\,\hbar}{\sqrt{2mg n_{\mathrm{loc}}}}.
+  \end{equation}
+  Notice that \(\xi_{\mathrm{flat}}=|\Omega|\,\xi_{\mathrm{loc}}\) contracts identically with DST's coordinate spatial ruler \(dx=|\Omega|\,dx_{\mathrm{loc}}\) and stays strictly bounded below by \(\xi_{\mathrm{flat}}\ge\sin\delta_{N}\,\xi_{\mathrm{loc}}>0\) on the occupied dual lattice.
+\end{enumerate}
+
+\subsection{Suppression of Acoustic (Unruh) Horizons Across Time-Reversal Barriers}
+\label{subsec:no-sonic-horizon}
+
+In analog gravity~\cite{unruh1981}, a flowing BEC creates a sonic black-hole horizon wherever the local Mach number \(\mathcal{M}=|\mathbf{v}_{s}|/c_{s}\) crosses unity, emitting an analog Hawking phonon spectrum governed by the acoustic surface gravity. Inside DST, the \(\Omega\)-scaling of \(\mathbf{v}_{s}\) and \(c_{s}\) produces an unexpected protective theorem at gravitational time-reversal barriers.
+
+Comparing the superfluid velocity \(v_{s}=\frac{\hbar|\Omega|^{3}}{m}|\nabla\phi|\) (or \(\frac{\hbar c^{2}\Omega^{4}}{E}|\nabla\phi|\)) with the coordinate sound speed \(c_{s}=\Omega^{2}c_{s,\mathrm{loc}}\) gives the local Mach number
+\begin{equation}
+\label{eq:dst-mach}
+\mathcal{M}(\mathbf{x})
+\equiv\frac{|\mathbf{v}_{s}(\mathbf{x})|}{c_{s}(\mathbf{x})}
+=|\Omega(\mathbf{x})|\,\frac{\hbar|\nabla\phi(\mathbf{x})|}{m\,c_{s,\mathrm{loc}}(\mathbf{x})}
+\qquad\left(\text{exact relativistic: }\mathcal{M}=\Omega(\mathbf{x})^{2}\,\frac{\hbar c^{2}|\nabla\phi|}{E\,c_{s,\mathrm{loc}}}\right).
+\end{equation}
+Because both \(c_{s}\) and \(c_{\mathrm{light}}\) carry the factor \(\Omega^{2}\), whereas \(\mathbf{v}_{s}\) carries an \emph{extra} power of \(|\Omega|\) (from the coordinate inertial mass \(m_{*}=m/|\Omega|^{3}\)), we obtain:
+
+\paragraph{Theorem 3 (Acoustic Horizon Suppression at Time-Reversal Barriers).}
+\emph{As a condensate approaches a time-reversal barrier where \(|\Omega(\mathbf{x})|\) descends toward the discrete lattice floor \(\sin\delta_{N}\ll 1\), the local Mach number \(\mathcal{M}(\mathbf{x})\) drops proportionally to \(|\Omega(\mathbf{x})|\) both for any bounded coordinate phase gradient \(\nabla\phi\) and for any steady conserved mass flux \(J=n_{\mathrm{flat}}v_{s}=\mathrm{const}\) at fixed proper density \(n_{\mathrm{loc}}\) (since \(n_{\mathrm{flat}}=|\Omega|^{-3}n_{\mathrm{loc}}\) implies \(v_{s}=J|\Omega|^{3}/n_{\mathrm{loc}}\) and \(\mathcal{M}=J|\Omega|/(n_{\mathrm{loc}}c_{s,\mathrm{loc}})\)). Thus a DST gravitational time-reversal barrier actively suppresses supersonic flow rather than inducing an acoustic Killing horizon.}
+
+This hydrodynamic behavior mirrors DST's gravitational double-zero extremality~\cite{dst-qg}: because \(f(r)=\Omega(r)^{2}\) has a double zero at \(r_{n}^{\mathrm{null}}\) with vanishing surface gravity \(\kappa_{\mathrm{surf}}=|\Omega\Omega'|=0\), neither the gravitational background nor a steady condensate crossing it forms a perpetual Hawking horizon.
+
+% ============================================================================
+\section{Signed-Time Bose--Einstein Thermodynamics and Concentric Shell Condensation}
+\label{sec:thermo}
+% ============================================================================
+
+\subsection{Phase-Space Invariance and the Bounded DST Tolman Ceiling}
+\label{subsec:tolman}
+
+Consider an ideal (or Hartree--Fock) Bose gas in global thermal and diffusive equilibrium inside a static, slowly varying signed-time field \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\). On the flat usual chart, canonical coordinates \((\mathbf{x},\mathbf{p})\) are related to local proper coordinates \((\mathbf{x}_{\mathrm{loc}},\mathbf{p}_{\mathrm{loc}})\) by \(d^{3}x_{\mathrm{loc}}=|\Omega(\mathbf{x})|^{-3}d^{3}x\) and \(\mathbf{p}_{\mathrm{loc}}=|\Omega(\mathbf{x})|\mathbf{p}\). Their phase-space volume element is \emph{identically invariant}:
+\begin{equation}
+\label{eq:liouville-inv}
+\frac{d^{3}x_{\mathrm{loc}}\,d^{3}p_{\mathrm{loc}}}{(2\pi\hbar)^{3}}
+=\frac{\bigl(|\Omega|^{-3}d^{3}x\bigr)\bigl(|\Omega|^{3}d^{3}p\bigr)}{(2\pi\hbar)^{3}}
+=\frac{d^{3}x\,d^{3}p}{(2\pi\hbar)^{3}}.
+\end{equation}
+Each single-particle mode has positive coordinate energy \(E(\mathbf{x},\mathbf{p})=|\Omega(\mathbf{x})|\,\epsilon_{\mathrm{loc}}(\mathbf{p}_{\mathrm{loc}})\) with \(\epsilon_{\mathrm{loc}}(\mathbf{p}_{\mathrm{loc}})=\sqrt{c^{2}\mathbf{p}_{\mathrm{loc}}^{2}+m^{2}c^{4}}\). Global equilibrium on the flat chart is parametrized by a spatially uniform coordinate temperature \(T_{\infty}\) and uniform coordinate chemical potential \(\mu_{\infty}\), so the Bose--Einstein occupation number reads
+\begin{equation}
+\label{eq:dst-be-dist}
+n_{B}(\mathbf{x},\mathbf{p})
+=\frac{1}{\exp\!\left(\dfrac{E(\mathbf{x},\mathbf{p})-\mu_{\infty}}{k_{B}T_{\infty}}\right)-1}
+=\frac{1}{\exp\!\left(\dfrac{\epsilon_{\mathrm{loc}}(\mathbf{p}_{\mathrm{loc}})-\mu_{\mathrm{loc}}(\mathbf{x})}{k_{B}T_{\mathrm{loc}}(\mathbf{x})}\right)-1},
+\end{equation}
+which establishes the signed-time Tolman--Ehrenfest--Klein relations~\cite{tolman1930}:
+\begin{equation}
+\label{eq:dst-tolman}
+T_{\mathrm{loc}}(\mathbf{x})=\frac{T_{\infty}}{|\Omega(\mathbf{x})|},
+\qquad
+\mu_{\mathrm{loc}}(\mathbf{x})=\frac{\mu_{\infty}}{|\Omega(\mathbf{x})|}.
+\end{equation}
+Whereas in GR the Schwarzschild factor \(\sqrt{1-r_{s}/r}\to 0\) forces \(T_{\mathrm{loc}}\to\infty\) at an event horizon, DST's discrete dual-lattice floor~\eqref{eq:dst-floor} imposes a strict finite temperature ceiling across the entire interior of even the most compact torsion star:
+\begin{equation}
+\label{eq:tolman-ceiling}
+T_{\infty}\le T_{\mathrm{loc}}(\mathbf{x})\le\frac{T_{\infty}}{\sin\delta_{N}}<\infty.
+\end{equation}
+
+\subsection{Critical Density, \texorpdfstring{\(|\Omega|^{3}\)}{|Omega| cubed} Scaling of \texorpdfstring{\(T_{c}\)}{Tc}, and Concentric Barrier-Shell Condensation}
+\label{subsec:shell-condensation}
+
+In the non-relativistic regime (\(k_{B}T_{\mathrm{loc}}\ll mc^{2}\)), integrating~\eqref{eq:dst-be-dist} over canonical momenta \(\mathbf{p}\) at local criticality \(\mu_{\infty}=mc^{2}|\Omega(\mathbf{x})|\) using the substitution \(\mathbf{q}=|\Omega(\mathbf{x})|^{3/2}\mathbf{p}\) (\(d^{3}p=|\Omega|^{-9/2}d^{3}q\)) yields the exact flat-chart critical density
+\begin{equation}
+\label{eq:nc-flat}
+n_{c,\mathrm{flat}}(\mathbf{x})
+=\int\frac{d^{3}p}{(2\pi\hbar)^{3}}\,\frac{1}{\exp\!\left(\dfrac{|\Omega(\mathbf{x})|^{3}\mathbf{p}^{2}}{2mk_{B}T_{\infty}}\right)-1}
+=\frac{1}{|\Omega(\mathbf{x})|^{9/2}}\,\zeta\!\left(\frac32\right)\left(\frac{mk_{B}T_{\infty}}{2\pi\hbar^{2}}\right)^{3/2}
+=\frac{n_{c,\mathrm{loc}}(\mathbf{x})}{|\Omega(\mathbf{x})|^{3}},
+\end{equation}
+where \(\zeta(3/2)\approx 2.6124\). Inverting~\eqref{eq:nc-flat} separates two distinct coordinate critical temperatures depending on which density is held fixed:
+\begin{equation}
+\label{eq:tc-scaling}
+T_{c,\infty}(n_{\mathrm{loc}})
+=|\Omega(\mathbf{x})|\,\frac{2\pi\hbar^{2}}{mk_{B}}\left(\frac{n_{\mathrm{loc}}}{\zeta(3/2)}\right)^{2/3},
+\qquad
+T_{c,\infty}(n_{\mathrm{flat}})
+=|\Omega(\mathbf{x})|^{3}\,\frac{2\pi\hbar^{2}}{mk_{B}}\left(\frac{n_{\mathrm{flat}}}{\zeta(3/2)}\right)^{2/3}.
+\end{equation}
+At fixed local proper density \(n_{\mathrm{loc}}\), \(T_{c,\infty}\) is simply redshifted by \(|\Omega|\); at fixed flat-chart density \(n_{\mathrm{flat}}\), the combination of proper-volume contraction \(|\Omega|^{-3}\) and thermal redshift multiplies \(T_{c,\infty}\) by \(|\Omega|^{3}\).
+
+A far more dramatic DST-specific phenomenon appears when we enforce global bosonic positivity \(n_{B}(\mathbf{x},\mathbf{p})\ge 0\) throughout an inhomogeneous gravitational field. Positivity of the denominator in~\eqref{eq:dst-be-dist} requires
+\begin{equation}
+\label{eq:global-mu-bound}
+\mu_{\infty}\le\inf_{\mathbf{x}}E(\mathbf{x},\mathbf{0})
+=mc^{2}\,\min_{\mathbf{x}}|\Omega(\mathbf{x})|.
+\end{equation}
+In a weak gravitational field (\(0<\beta<\pi/2\) everywhere), \(\Omega(r)=\cos\beta(r)\) decreases monotonically inward, so the global minimum lies at the center \(r=0\) and condensation nucleates at the core, just as in Newtonian gravity or GR. In a strong-field multilayer torsion star, however, the central constitutive potential exceeds the first time-reversal threshold
+\begin{equation}
+\label{eq:u0-null}
+U_{0}^{\mathrm{null}}=\sinh^{2}\!\left(\frac{\pi}{2\sqrt{2}}\right)\approx 1.832266,
+\end{equation}
+driving \(\beta(r)\) past \(\pi/2, 3\pi/2, \dots\) across alternating positive-time and negative-time layers~\cite{dst-main,dst-qg}. Inside the star, \(|\Omega(r)|=|\cos\beta(r)|\) is \emph{no longer minimized at the center}: it rises back toward \(1\) at every negative-time crest \(\beta=\pi, 2\pi,\dots\) and attains its global floor \(\Omega_{0}=\sin\delta_{N}\) precisely on the spherical time-reversal barrier shells \(r=r_{n}^{\mathrm{null}}\).
+
+\paragraph{Theorem 4 (Concentric Barrier-Shell Bose--Einstein Condensation).}
+\emph{In global thermal equilibrium inside a multilayer torsion star with \(\max U>U_{0}^{\mathrm{null}}\), the chemical potential ceiling is locked to the barrier floor \(\mu_{\infty}^{\max}=mc^{2}\sin\delta_{N}\). At every radius away from the time-reversal barriers (\(|\Omega(r)|>\sin\delta_{N}\)), the local chemical potential deficit is strictly positive:}
+\begin{equation}
+\label{eq:mu-deficit}
+\Delta\mu_{\mathrm{loc}}(r)
+\equiv mc^{2}-\mu_{\mathrm{loc}}(r)
+=mc^{2}\left(1-\frac{\sin\delta_{N}}{|\Omega(r)|}\right)>0.
+\end{equation}
+\emph{Consequently, Bose--Einstein condensation does not nucleate at the center of a strong-field torsion star; it nucleates as concentric spherical condensate shells localized in the quartic potential grooves around the time-reversal barriers \(r=r_{n}^{\mathrm{null}}\), separated by non-condensed thermal bosonic layers across the inter-barrier crests \(|\Omega|\approx 1\).}
+
+This concentric shell topology is the quantum-statistical counterpart of the classical quartic potential minima of \(\Phi_{\mathrm{eff}}(r)=-\frac{c^{2}}{4}(1-\cos^{4}\beta(r))\), which likewise attain their global depth \(-\frac{c^{2}}{4}(1-\sin^{4}\delta_{N})\) at every barrier \(r_{n}^{\mathrm{null}}\).
+
+% ============================================================================
+\section{The Boson--Fermion Topological Dichotomy at Time-Reversal Barriers}
+\label{sec:dichotomy}
+% ============================================================================
+
+\subsection{Spherical Tortoise Isometry and Exact Vanishing of \texorpdfstring{\(V_{\mathrm{geom}}\)}{V\_geom}}
+\label{subsec:tortoise}
+
+In a spherically symmetric torsion star \(\Omega=\Omega(r)\), separating angular harmonics \(\psi(\mathbf{x})=(u_{r}(r)/r)Y_{\ell m}(\theta,\varphi)\) in~\eqref{eq:dst-kg-gp-hermitian} and introducing the tortoise coordinate \(dr_{*}=dr/\Omega(r)^{2}\) together with the unitary radial isometry~\cite{dst-qg}
+\begin{equation}
+\label{eq:boson-tortoise-iso}
+\tilde{u}(r_{*})\equiv\Omega(r)\,u_{r}(r),
+\qquad
+\int_{0}^{\infty}|u_{r}(r)|^{2}\,dr=\int|\tilde{u}(r_{*})|^{2}\,dr_{*},
+\end{equation}
+yields the exact derivative identity (writing primes for \(d/dr_{*}\)):
+\begin{equation}
+\label{eq:tortoise-deriv}
+\frac{d^{2}}{dr^{2}}\bigl(\Omega\tilde{u}\bigr)
+=\frac{1}{\Omega^{3}}\left[\tilde{u}''+\left(\frac{\Omega''}{\Omega}-\frac{2(\Omega')^{2}}{\Omega^{2}}\right)\tilde{u}\right]
+=\frac{1}{\Omega^{3}}\bigl(\tilde{u}''-V_{\mathrm{geom}}(r_{*})\,\tilde{u}\bigr),
+\qquad
+V_{\mathrm{geom}}(r_{*})\equiv\Omega\left(\frac{1}{\Omega}\right)''.
+\end{equation}
+Substituting~\eqref{eq:boson-tortoise-iso}--\eqref{eq:tortoise-deriv} into~\eqref{eq:dst-kg-gp-hermitian} reduces the radial \(s\)-wave (\(\ell=0\)) DST-KG-GP equation (and arbitrary \(\ell\) in the linear sector) identically to a one-dimensional Schr\"odinger-type equation on the tortoise line:
+\begin{equation}
+\label{eq:radial-tortoise-kg}
+-\hbar^{2}c^{2}\tilde{u}''(r_{*})
++\left[
+  \hbar^{2}c^{2}V_{\mathrm{geom}}(r_{*})
+  +\frac{\hbar^{2}c^{2}\ell(\ell+1)\Omega(r)^{4}}{r^{2}}
+  +m^{2}c^{4}\Omega(r)^{2}
+\right]\tilde{u}(r_{*})
++\frac{m^{2}c^{4}g}{2\pi E}\,\frac{\Omega(r)^{4}}{r^{2}}|\tilde{u}|^{2}\tilde{u}
+=E^{2}\tilde{u}(r_{*}).
+\end{equation}
+
+Near any continuum time-reversal barrier where \(\Omega(r)\approx\kappa_{\Omega}(r-r_{0}^{\mathrm{null}})\) (with \(\kappa_{\Omega}\approx 2.0842/r_{s}\) at the outermost point-mass barrier~\cite{dst-qg}), integrating \(dr_{*}=dr/\Omega^{2}\) gives \(r_{*}\approx -[\kappa_{\Omega}^{2}(r-r_{0}^{\mathrm{null}})]^{-1}\to -\infty\) and \(\Omega(r_{*})=-1/(\kappa_{\Omega}r_{*})\). Therefore \(\Omega(r_{*})^{-1}=-\kappa_{\Omega}r_{*}\) is strictly linear in \(r_{*}\), which proves an exact cancellation:
+\begin{equation}
+\label{eq:vgeom-zero}
+V_{\mathrm{geom}}(r_{*})=\Omega(r_{*})\frac{d^{2}}{dr_{*}^{2}}\bigl(-\kappa_{\Omega}r_{*}\bigr)\equiv 0.
+\end{equation}
+With \(\mu\equiv mc/(\hbar\kappa_{\Omega})\), the linear radial boson equation near a continuum barrier reduces identically to the strictly repulsive conformal inverse-square problem
+\begin{equation}
+\label{eq:boson-conformal}
+-\frac{d^{2}\tilde{u}}{dr_{*}^{2}}+\frac{\mu^{2}}{r_{*}^{2}}\,\tilde{u}=\frac{E^{2}}{\hbar^{2}c^{2}}\,\tilde{u}.
+\end{equation}
+Compare~\eqref{eq:boson-conformal} with DST's Dirac equation in the identical background~\cite{dst-qg}:
+\begin{equation}
+\label{eq:dirac-conformal}
+-\frac{d^{2}\psi_{\pm}}{dr_{*}^{2}}+\frac{\mu(\mu\mp 1)}{r_{*}^{2}}\,\psi_{\pm}=\frac{E^{2}}{\hbar^{2}c^{2}}\,\psi_{\pm}.
+\end{equation}
+Whereas the Dirac fermion splits into a supersymmetric partner pair containing the spin-coupled attractive shift \(-\mu/r_{*}^{2}\) (generated by the derivative of the \emph{linear} signed mass \(m\Omega\beta_{D}\)), the scalar boson sees only the strictly positive \emph{quadratic} mass potential \(+\mu^{2}/r_{*}^{2}\) with zero topological shift.
+
+\subsection{Absence of Bosonic Jackiw--Rebbi Modes and Exact Even/Odd Lattice Scattering Parity}
+\label{subsec:even-odd}
+
+On the occupied discrete dual lattice (\(N>4\)), \(\Omega\) jumps discontinuously across each excluded null site \(r_{n}^{\mathrm{null}}\) from \(\Omega_{+}>0\) to \(\Omega_{-}<0\). This produces a sharp, falsifiable \textbf{boson--fermion topological dichotomy}:
+
+\begin{enumerate}
+  \item \textbf{No elementary bosonic Jackiw--Rebbi surface zero modes.}
+  For a massive Dirac fermion, \(M(r_{*})=m\Omega(r_{*})\) changes sign across the discrete barrier, binding an exact \((2+1)\)-dimensional chiral Jackiw--Rebbi surface band at sub-gap energies \(|E|<mc^{2}\Omega_{0}\) whose degeneracy obeys the area law \(\mathcal{N}_{\mathrm{surf}}\propto A_{n}/(\lambda_{C}\Omega_{0})^{2}\)~\cite{jackiw-rebbi1976,dst-qg}. For an elementary scalar boson, the mass term \(m^{2}c^{4}\Omega^{2}\) in~\eqref{eq:radial-tortoise-kg} is \emph{even} in \(\Omega\): it does not invert sign across the step and binds no topological zero mode below \(mc^{2}\min(|\Omega_{+}|,|\Omega_{-}|)\). Instead, bosons accumulate in non-topological radial groove states in the energy band \(mc^{2}\Omega_{0}<E<mc^{2}\) (Theorem~4). (For \emph{composite} bosons such as Cooper pairs or \(^{4}\mathrm{He}\) nuclei whose binding radius exceeds the barrier thickness, the constituent Dirac fermions remain sensitive to the sign flip of \(m\Omega\beta_{D}\), permitting paired Jackiw--Rebbi surface superfluids on \(S^{2}(r_{n}^{\mathrm{null}})\).)
+
+  \item \textbf{Exact even-\(N\) transparency versus odd-\(N\) bandgap and Fresnel reflection.}
+  Consider a one-dimensional free bosonic wave (or Bogoliubov phonon) encountering a discrete barrier step \(\Omega(r)=\Omega_{+}\) (\(r>0\)) to \(\Omega(r)=\Omega_{-}\) (\(r<0\)) in the flat-chart radial equation \(-w''+\bigl[m^{2}c^{2}/(\hbar^{2}\Omega^{2})-E^{2}/(\hbar^{2}c^{2}\Omega^{4})\bigr]w=0\) (where \(w=r\chi_{0}\)). Continuity of \(w\) and \(w'\) at \(r=0\) preserves the radial probability current \(J_{r}\propto\operatorname{Im}(w^{*}w')\) and gives wavenumbers
+  \begin{equation}
+  \label{eq:q-pm}
+  q_{\pm}(E)=\frac{\sqrt{E^{2}-m^{2}c^{4}\Omega_{\pm}^{2}}}{\hbar c\,\Omega_{\pm}^{2}},
+  \end{equation}
+  with exact unitary reflection and transmission probabilities
+  \begin{equation}
+  \label{eq:boson-rt}
+  \mathcal{R}_{B}(E)=\left(\frac{q_{+}-q_{-}}{q_{+}+q_{-}}\right)^{2},
+  \qquad
+  \mathcal{T}_{B}(E)=\frac{4q_{+}q_{-}}{(q_{+}+q_{-})^{2}},
+  \qquad
+  \mathcal{R}_{B}(E)+\mathcal{T}_{B}(E)=1.
+  \end{equation}
+  Evaluating~\eqref{eq:boson-rt} for DST's two discrete-lattice parity classes~\eqref{eq:dst-floor} reveals a striking arithmetic dependence on the parity of \(N\):
+  \begin{itemize}
+    \item \textbf{Even \(N\) (symmetric sign flip \(\Omega_{-}=-\Omega_{+}\)):} Because \(\Omega_{-}^{2}=\Omega_{+}^{2}=\Omega_{0}^{2}\), one has \(q_{-}(E)=q_{+}(E)\) identically, yielding
+    \begin{equation}
+    \label{eq:even-N-trans}
+    \mathcal{R}_{B}^{\mathrm{even}}(E)=0,
+    \qquad
+    \mathcal{T}_{B}^{\mathrm{even}}(E)=1
+    \qquad\bigl(\forall\,E>mc^{2}\Omega_{0}\bigr).
+    \end{equation}
+    A massive elementary boson crosses an even-\(N\) time-reversal barrier with \emph{complete transparency}, whereas a Dirac fermion of the same mass suffers partial reflection \(\mathcal{R}_{F}(E)=(mc^{2}\Omega_{0}/E)^{2}>0\)~\cite{dst-qg}.
+    \item \textbf{Odd \(N\) (asymmetric sign flip \(\Omega_{-}/\Omega_{+}=-3+O(\delta_{N}^{2})\) or \(-1/3+O(\delta_{N}^{2})\)~\cite{dst-main,dst-qg}):} Because \(\Omega_{-}^{2}\approx 9\Omega_{+}^{2}\) (taking \(|\Omega_{-}|>|\Omega_{+}|\)), two non-trivial phenomena appear:
+    (a)~an \emph{odd-\(N\) total-reflection bandgap} for \(mc^{2}|\Omega_{+}|<E<mc^{2}|\Omega_{-}|\approx 3mc^{2}|\Omega_{+}|\), where \(q_{-}\) becomes purely imaginary and \(\mathcal{R}_{B}^{\mathrm{odd}}(E)=1\); and
+    (b)~for all high energies \(E\gg 3mc^{2}|\Omega_{+}|\) (and at all energies for massless bosons or Bogoliubov phonons), \(q_{+}/q_{-}\to\Omega_{-}^{2}/\Omega_{+}^{2}=n_{+}/n_{-}=9\), giving the universal Fresnel reflection ceiling
+    \begin{equation}
+    \label{eq:odd-N-fresnel}
+    \mathcal{R}_{B}^{\mathrm{odd}}(E\to\infty)=\left(\frac{9-1}{9+1}\right)^{2}=\frac{16}{25}=0.64,
+    \qquad
+    \mathcal{T}_{B}^{\mathrm{odd}}(E\to\infty)=\frac{9}{25}=0.36.
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+Thus, bosonic scattering across a time-reversal barrier acts as an exact parity discriminator between even and odd dual lattices \(N\), while distinguishing bosonic from fermionic matter at every energy.
+
+% ============================================================================
+\section{Self-Gravitating Condensates Across Scales: Collapse Arrest, Nuclear Saturation, and Galactic Gravity}
+\label{sec:scales}
+% ============================================================================
+
+\subsection{Absence of Singular Kaup Collapse: Horizonless Multilayer Bosonic Torsion Stars}
+\label{subsec:no-kaup}
+
+In general relativity, a self-gravitating Bose--Einstein condensate of free scalar bosons of mass \(m\) (a boson star) undergoes gravitational collapse into a black hole once its total mass exceeds the Kaup limit \(M_{\mathrm{Kaup}}\approx 0.633\,M_{P}^{2}/m\)~\cite{kaup1968} (for example, \(M_{\mathrm{Kaup}}\approx 0.846\,M_{\odot}\) for \(m=10^{-10}\,\mathrm{eV}/c^{2}\)). Physically, collapse occurs when the localization radius \(R\) approaches the Compton wavelength \(\lambda_{C}=\hbar/(mc)\), where the relativistic kinetic energy \(T_{\mathrm{rel}}\sim\hbar c/R\) can no longer outrun the unbounded Newtonian/GR attraction \(-GMm/R\) once \(GMm>\mathcal{O}(\hbar c)\).
+
+DST alters this physics at \emph{both} weak and strong gravitational compactness:
+\begin{enumerate}
+  \item \textbf{Weak-field post-Newtonian softening.} Expanding \(\Omega=\cos\beta=1-U+\tfrac12 U^{2}-\tfrac{3}{10}U^{3}+O(U^{4})\) from \(\sinh^{2}(\beta/\sqrt{2})=U\) yields the exact weak-field series for DST's bounded effective potential and force-modulation factor:
+  \begin{equation}
+  \label{eq:weak-softening}
+  \Phi_{\mathrm{eff}}(U)
+  =-\frac{c^{2}}{4}\bigl(1-\cos^{4}\beta\bigr)
+  =-c^{2}U+2c^{2}U^{2}-\frac{14}{5}c^{2}U^{3}+O(U^{4}),
+  \qquad
+  \kappa(\beta)=1-4U+\frac{42}{5}U^{2}+O(U^{3}).
+  \end{equation}
+  In stark contrast to GR---where post-Newtonian self-gravity strengthens attraction and destabilizes compact stars---DST's leading nonlinear correction \(+2c^{2}U^{2}>0\) is \emph{repulsive}, softening gravitational self-attraction already inside the positive-time regime (\(0<\beta<\pi/2\)).
+
+  \item \textbf{Strong-field boundedness and horizonless multilayer bosonic torsion stars.} Because \(\Phi_{\mathrm{eff}}(\mathbf{x})\ge -c^{2}/4\) everywhere on \((0,\infty)\), the semi-relativistic energy per boson of a condensate localized on scale \(R\ll\lambda_{C}\) obeys
+  \begin{equation}
+  \label{eq:kaup-arrest}
+  \frac{E_{\mathrm{eff}}(R)}{N_{\mathrm{bos}}}
+  \ge\frac{\hbar c}{R}-\frac{1}{4}mc^{2}\xrightarrow{R\to 0}+\infty
+  \qquad(\forall\,M>0),
+  \end{equation}
+  reinforced rigorously by the exact discrete-lattice energy floor \(E\ge mc^{2}\sin\delta_{N}>0\) of Theorem~1. No matter how far the total mass \(M\) exceeds \(M_{\mathrm{Kaup}}\), singular collapse to \(R\to 0\) is strictly forbidden. Once the central compactness crosses \(U_{0}^{\mathrm{null}}\approx 1.8323\) (at \(r_{0}^{\mathrm{null}}\approx 0.5458\,\ell_{G}\approx 0.2729\,r_{s}\) for a point-mass exterior), the interior enters negative time (\(\Omega<0\)), reversing gravity into outward repulsion and organizing the condensate into a \emph{horizonless multilayer bosonic torsion star} surrounded by DST's exterior photon sphere \(r_{\mathrm{ph}}\approx 1.083\,r_{s}\) and shadow impact parameter \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\) (\(7.6\%\) larger than Schwarzschild)~\cite{dst-main,dst-qg}.
+\end{enumerate}
+
+An analogous singularity arrest applies to laboratory ``Bosenova'' collapses in attractively interacting gases (\(a_{s}<0\), such as \(^{7}\mathrm{Li}\) or \(^{85}\mathrm{Rb}\)): while a singular zero-range contact potential \(-|g|\delta^{(3)}(\mathbf{r})\) makes the flat-space 3D Gross--Pitaevskii functional unbounded below as \(R\to 0\), every fundamental DST pair interaction carries the smooth bounded ceiling \(|V(r)|\le |k_{\mathrm{pair}}|/(4\ell)\), preventing any pointlike density divergence.
+
+\subsection{Nuclear-Channel Bosonic Condensation and Hard-Core Saturation}
+\label{subsec:nuclear-bec}
+
+At femtometer scales, DST applies the identical constitutive law \(\sinh^{2}(\beta_{\mathrm{nuc}}/\sqrt{2})=\ell_{\mathrm{nuc}}/r\) to the nuclear mass channel, placing the first time-reversal barrier inside \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\)~\cite{dst-main}. Inside \(r_{\mathrm{nuc},0}^{\mathrm{null}}\), negative-time repulsion creates a smooth, bounded hard core that drives nuclear density saturation and models atomic nuclei as primordial torsion stars. For bosonic nuclear condensates---such as \(\alpha\)-particle (\(^{4}\mathrm{He}\) nucleus) cluster condensation in excited light nuclei (e.g., the \(0_{2}^{+}\) Hoyle state of \(^{12}\mathrm{C}\)) or spin-singlet \(^{1}S_{0}\) neutron-pair superfluidity in neutron-star crusts---this negative-time barrier provides an intrinsic short-range repulsive core without postulating infinite hard-sphere potentials, stabilizing dense bosonic nuclear matter while keeping Rutherford turning distances (\(29\text{--}30\,\mathrm{fm}\)) cleanly in the outer positive-time region.
+
+\subsection{Galactic and Cosmological Scales: Obsolescence of Fuzzy-Dark-Matter BECs and Turnaround Confinement}
+\label{subsec:galactic-cosmo}
+
+In standard cosmology, ultralight scalar BECs (\(m\sim 10^{-22}\,\mathrm{eV}/c^{2}\), ``fuzzy dark matter'') have been proposed to generate kiloparsec solitonic cores and flat galactic rotation curves~\cite{hu2000}. Within DST, however, flat galactic rotation curves and the exact baryonic Tully--Fisher asymptote \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\) arise directly from compactification of the dual three-sphere \(S^{3}\cong\mathrm{SU}(2)\) along the dual direction~\cite{dst-main,dst-galactic}:
+\begin{equation}
+\label{eq:dst-galactic}
+v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x,
+\qquad
+x=\frac{r}{R}=\sqrt{\frac{a_{0}}{g_{N}(r)}},
+\qquad
+R=\sqrt{\frac{GM_{\mathrm{b}}}{a_{0}}},
+\end{equation}
+with zero dark-matter halo and a falsifiable transition enhancement \(1.31<\coth 1<1.32\) at \(g_{N}=a_{0}\). DST therefore removes the astrophysical need for an ultralight dark-matter BEC species.
+
+Conversely, if a macroscopic baryonic or scalar condensate is placed in DST's combined galactic and cosmological potential~\cite{dst-cosmo}, its large-radius behavior is fixed uniquely by hyperbolic constitutive superposition \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\) with \(U_{\mathrm{global}}(r)=r^{2}/(2L_{U}^{2})\) and \(L_{U}=c/(\sqrt{\Omega_{\Lambda}}H_{0})\approx 5.12\,\mathrm{Gpc}\). While an isolated galactic \(x\coth x\) patch has a logarithmically confining potential \(\Phi_{\mathrm{DST}}(r)\simeq v_{\infty}^{2}\ln(r/R)\), adding the positive-time global gradient (\(\partial_{r}\beta>0\), \(0<\beta<\pi/2\)) regularizes \(U_{\mathrm{tot}}\) with a unique global minimum at the static zero-gravity turnaround radius
+\begin{equation}
+\label{eq:rzg}
+r_{\mathrm{ZG}}^{\mathrm{DST}}\approx\frac{(GM_{\mathrm{b}}a_{0})^{1/4}}{\sqrt{\Omega_{\Lambda}}H_{0}}\propto M_{\mathrm{b}}^{1/4},
+\end{equation}
+and culminates at gigaparsec distances in an observer-relative cosmological time-reversal groove at \(r_{0}^{\mathrm{null}}\approx 8\text{--}10\,\mathrm{Gpc}\), dual to a torsion-star barrier~\cite{dst-cosmo}.
+
+% ============================================================================
+\section{Compact Dual-Sector Coherence, Spinor Condensates, and Laboratory Bounds}
+\label{sec:dual-coherence}
+% ============================================================================
+
+\subsection{Spin-\texorpdfstring{\(0\)}{0} Singlet Bosons versus Spin-\texorpdfstring{\(F\)}{F} Dual-Spinor Condensates}
+\label{subsec:spinor-bec}
+
+DST's dual-spinor ontology draws a sharp algebraic line between scalar condensates and spinor BECs:
+\begin{itemize}
+  \item \textbf{Spin-\(0\) composite bosons (\(^{4}\mathrm{He}\), singlet Cooper pairs):} Paired dual spinors occupy the unique \(\mathrm{SU}(2)\)-invariant antisymmetric singlet line \(\mathbb{C}\varepsilon\subset\mathbb{C}^{2}\otimes\mathbb{C}^{2}\)~\cite{dst-qg,dst-helium}. Because \((M\otimes M)\varepsilon=(\det M)\varepsilon=\varepsilon\) for every \(M\in\mathrm{SU}(2)\), a spin-\(0\) condensate is strictly invariant under internal dual-rotor steps \(R_{\mathrm{dual}}(2\pi/N,\hat{\mathbf{n}})\).
+  \item \textbf{Spin-\(F\) spinor BECs (\(^{23}\mathrm{Na}\), \(^{87}\mathrm{Rb}\)):} A coherent spin-\(F\) condensate of \(N_{\mathrm{bos}}\) atoms polarized along a common dual-spinor ray occupies the product state \(|\zeta\rangle^{\otimes N_{\mathrm{bos}}}\) with \(|\zeta\rangle\in\mathrm{Sym}^{2F}(\mathbb{C}^{2})\). Under one elementary transverse dual-lattice step \(\Delta\theta=2\pi/N\) (which induces single-spinor orthogonal flip probability \(p_{\perp}(1)=\sin^{2}(\pi/N)\)~\cite{dst-qg}), the collective many-body survival fidelity is macroscopically amplified by \(2FN_{\mathrm{bos}}\):
+  \begin{equation}
+  \label{eq:spinor-fidelity}
+  \mathcal{F}_{N}(F,N_{\mathrm{bos}})
+  =\left[\cos^{2}\!\left(\frac{\pi}{N}\right)\right]^{2FN_{\mathrm{bos}}}
+  \simeq\exp\!\left(-\frac{2FN_{\mathrm{bos}}\pi^{2}}{N^{2}}\right),
+  \qquad
+  1-\mathcal{F}_{N}\simeq\frac{2FN_{\mathrm{bos}}\pi^{2}}{N^{2}}.
+  \end{equation}
+  Even for a large spin-\(1\) condensate of \(N_{\mathrm{bos}}=10^{7}\) atoms, a Planck-scale dual lattice \(N\gtrsim 10^{19}\) gives \(1-\mathcal{F}_{N}\lesssim 2.0\times 10^{-30}\), far below quantum-projection noise, while establishing a direct many-body scaling law for empirical lower bounds on \(N\).
+\end{itemize}
+
+In addition, coupling DST's signed-time Dirac operator~\cite{dst-qg} to a spin-\(F\) condensate yields two signed-time spin-dynamics signatures:
+\begin{equation}
+\label{eq:spinor-signed-precession}
+\boldsymbol{\omega}_{L}(\mathbf{x})=-\frac{g_{F}\mu_{B}}{\hbar}\,\Omega(\mathbf{x})^{3}\mathbf{B},
+\qquad
+H_{\mathrm{SO}}^{\pm}(\Omega,E)=g_{\mathrm{SO}}^{\pm}(\Omega,E)\,\mathbf{F}\cdot(\nabla\Omega\times\mathbf{P}),
+\end{equation}
+where \(g_{\mathrm{SO}}^{\pm}(\Omega,E)=\frac{\Omega^{3}(2E\pm mc^{2}\Omega)}{(E\pm mc^{2}\Omega)^{2}}\) reproduces the exact \(3/2\) de~Sitter geodetic spin--orbit precession in weak positive time (\(\Omega\to 1\), \(E\to mc^{2}\)) and reverses both magnetic Larmor precession and gravitational spin--orbit coupling across any negative-time barrier \(\Omega<0\).
+
+\subsection{Thermal Freeze-Out of the Compact Dual 3-Torus \texorpdfstring{\((\mathbb{Z}/N\mathbb{Z})^{3}\)}{(Z/NZ)3}}
+\label{subsec:dual-freezeout}
+
+By Wintner's trace obstruction, canonical commutation \([X^{\nu},P_{\mu}]=i\hbar\delta^{\nu}_{\mu}\) resides exclusively on the continuous flat usual chart, while the compact dual Hilbert space \(\mathcal{H}_{N}^{\otimes 3}=\ell^{2}((\mathbb{Z}/N\mathbb{Z})^{3})\) carries finite Weyl duality and cyclic convolution~\cite{dst-qg,dst-atg}. If bosons carry an internal dual winding dispersion \(\varepsilon_{\mathrm{dual}}(\mathbf{k})\ge 0\) on \(\mathbf{k}\in(\mathbb{Z}/N\mathbb{Z})^{3}\) with unique ground state \(\varepsilon_{\mathrm{dual}}(\mathbf{0})=0\) and first-excitation spectral gap \(\Delta_{\mathrm{dual}}>0\) (e.g., discrete Laplacian \(\varepsilon_{\mathrm{dual}}(\mathbf{k})=E_{\mathrm{dual}}\sum_{a=1}^{3}[1-\cos(2\pi k_{a}/N)]\) with \(\Delta_{\mathrm{dual}}=E_{\mathrm{dual}}[1-\cos(2\pi/N)]\)), then at fixed \(\mu_{\infty}=mc^{2}|\Omega|\) the non-condensed flat-chart density factorizes into a discrete sum over dual winding sectors:
+\begin{equation}
+\label{eq:dual-torus-nc}
+n_{c,\mathrm{flat}}(T_{\infty})
+=\frac{1}{|\Omega|^{9/2}}\left(\frac{mk_{B}T_{\infty}}{2\pi\hbar^{2}}\right)^{3/2}
+\sum_{\mathbf{k}\in(\mathbb{Z}/N\mathbb{Z})^{3}}
+\operatorname{Li}_{3/2}\!\left(\mathrm{e}^{-\varepsilon_{\mathrm{dual}}(\mathbf{k})/(k_{B}T_{\infty})}\right),
+\end{equation}
+where \(\operatorname{Li}_{3/2}(z)=\sum_{j=1}^{\infty}z^{j}j^{-3/2}\). Because \(\mathcal{H}_{N}^{\otimes 3}\) is compact and gapped, every \(\mathbf{k}\neq\mathbf{0}\) term is exponentially suppressed by \(\mathrm{e}^{-\Delta_{\mathrm{dual}}/(k_{B}T_{\infty})}\) whenever \(k_{B}T_{\infty}\ll\Delta_{\mathrm{dual}}\): the dual 3-torus freezes cleanly into its uniform \(\mathbf{k}=\mathbf{0}\) mode, protecting macroscopic 3D usual-chart BEC against extra-dimensional infrared divergences. Conversely, in the extreme high-temperature regime \(k_{B}T_{\infty}\gg\max\varepsilon_{\mathrm{dual}}\), all \(N^{3}\) dual winding states populate equally, multiplying the critical density by \(N^{3}\) and depressing \(T_{c,\infty}\) by the factor \(N^{-2}\).
+
+\subsection{Precision Laboratory Constraints: \texorpdfstring{\(\ell_{Q}\)}{l\_Q}, Atomic Scattering, and Collapse-Gravity Decoherence}
+\label{subsec:lab-bounds}
+
+DST's precision atomic framework fixes the parameter-free electrostatic length to the Reissner--Nordstr\"om charge spacetime length \(\ell_{E}=\ell_{Q}=\sqrt{Gk}\,e/c^{2}=\sqrt{\alpha}\,\ell_{P}\approx 1.381\times 10^{-36}\,\mathrm{m}\) (\(\lambda_{Q}=\ell_{Q}/a_{0}\approx 2.609\times 10^{-26}\))~\cite{dst-shell,dst-helium,dst-sodium}. Because all atomic, van der Waals, and interatomic scattering separations satisfy \(r\gtrsim a_{0}\gg\ell_{Q}\), signed-time electrostatic corrections to the \(s\)-wave scattering length \(a_{s}\) of ultracold gases (\(^{4}\mathrm{He}\), \(^{23}\mathrm{Na}\), \(^{87}\mathrm{Rb}\)) are bounded by \(\delta a_{s}/a_{s}\sim O(\ell_{Q}/a_{0})\sim 10^{-26}\). Meanwhile, the short-range Pauli repulsion stabilizing atomic BECs arises cleanly from DST's dual-spinor antibonding asymmetry \((E_{-}-H_{AA})/(H_{AA}-E_{+})=(1+S)/(1-S)>1\)~\cite{dst-helium}.
+
+Finally, ultracold BEC interferometers provide the sharpest laboratory probe of DST's CPTP collapse-gravity boundary~\cite{dst-qg}. If gravitational acceleration \(a_{\mathrm{diss}}^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega\) is realized via a Compton-rate phase-biased CPTP channel \(\Gamma(m)=\lambda\,mc^{2}/\hbar\), then every atom in Earth's gravity (\(g_{\oplus}\approx 9.807\,\mathrm{m\,s^{-2}}\)) obeys the exact heating and decoherence bounds~\cite{dst-qg}:
+\begin{equation}
+\label{eq:bec-collapse-bounds}
+\dot{E}_{\mathrm{heat}}=\frac{\hbar\,g_{\oplus}^{2}}{2\lambda c^{2}},
+\qquad
+\gamma_{\mathrm{decoh}}^{(1)}\le\frac{m\,(g_{\oplus}\Delta z)^{2}}{2\lambda\hbar c^{2}}.
+\end{equation}
+Even at \(\lambda=1\), the mass-independent heating power is \(\dot{E}_{\mathrm{heat}}\approx 5.64\times 10^{-50}\,\mathrm{W}\) (a temperature drift \(\dot{T}=\dot{E}_{\mathrm{heat}}/(\tfrac32 k_{B})\approx 2.72\times 10^{-27}\,\mathrm{K\,s^{-1}}\)), completely negligible even for \(10\,\mathrm{nK}\) BECs over seconds. For a \(^{87}\mathrm{Rb}\) atom interferometer with vertical arm separation \(\Delta z=0.5\,\mathrm{m}\), the single-atom decoherence ceiling is \(\gamma_{\mathrm{decoh}}^{(1)}\lesssim 1.83\times 10^{-7}\,\mathrm{s}^{-1}\) at \(\lambda=1\) (dropping to \(1.83\times 10^{-26}\,\mathrm{s}^{-1}\) on DST's discrete lattice \(\lambda=N\gtrsim 10^{19}\)). Notably, for a maximally entangled \(N_{\mathrm{bos}}=10^{6}\) macroscopic NOON superposition separated vertically by \(\Delta z=0.5\,\mathrm{m}\), the collective rate scales to \(\sim 0.18\,\mathrm{s}^{-1}\) at \(\lambda=1\) (testable in future macroscopic matter-wave experiments), whereas \(\lambda=N\gtrsim 10^{19}\) keeps the collective rate below \(2\times 10^{-20}\,\mathrm{s}^{-1}\).
+
+% ============================================================================
+\section{Comparison with Standard BEC, Ontological Boundaries, and Summary Ledger}
+\label{sec:ledger}
+% ============================================================================
+
+Table~\ref{tab:comparison} summarizes the sharp structural contrasts between standard (Newtonian/GR) Bose--Einstein condensation and DST across all scales, and Table~\ref{tab:ledger} records the epistemic ledger separating exact derivations, observational inputs, and theoretical boundaries.
+
+\begin{table}[ht]
+\centering
+\caption{Key structural contrasts between standard (Newtonian/GR) BEC and Double Spacetime Theory BEC.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}L{0.23\textwidth}L{0.34\textwidth}L{0.37\textwidth}@{}}
+\toprule
+Physical feature & Standard Newtonian / GR BEC & Double Spacetime Theory (DST) BEC \\
+\midrule
+Superfluid circulation \& vorticity &
+\(\oint\mathbf{v}_{s}\cdot d\mathbf{l}=(h/m)w\); strictly irrotational (\(\nabla\times\mathbf{v}_{s}=\mathbf{0}\)) outside vortex cores &
+Weighted quantization \(\oint(\mathbf{v}_{s}/\Omega^{4})\cdot d\mathbf{l}=(hc^{2}/E)w\); intrinsic vorticity \(\boldsymbol{\omega}_{s}=4(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\neq\mathbf{0}\) in vortex-free flow \\
+\addlinespace
+Acoustic (Unruh) horizon &
+Forms where \(|\mathbf{v}_{s}|=c_{s}\), emitting analog Hawking phonons &
+Local Mach number \(\mathcal{M}\propto|\Omega|\) drops at barriers \(r_{n}^{\mathrm{null}}\), suppressing sonic horizons (\(\kappa_{\mathrm{surf}}=0\)) \\
+\addlinespace
+Local Tolman temperature &
+Diverges (\(T_{\mathrm{loc}}\to\infty\)) at a Schwarzschild event horizon &
+Strictly bounded ceiling \(T_{\infty}\le T_{\mathrm{loc}}\le T_{\infty}/\sin\delta_{N}<\infty\) on the discrete dual lattice \\
+\addlinespace
+Strong-field nucleation geometry &
+Core condensation at \(r=0\) until black-hole horizon formation &
+Concentric spherical condensate shells localized at time-reversal barriers \(r=r_{n}^{\mathrm{null}}\) (Theorem~4) \\
+\addlinespace
+Barrier topology \& scattering &
+One-way absorption at event horizon for both bosons and fermions &
+Boson--fermion dichotomy: no bosonic Jackiw--Rebbi zero modes; \(\mathcal{T}_{B}^{\mathrm{even}}=1\) vs.\ odd-\(N\) bandgap \& \(\mathcal{R}_{B}^{\mathrm{odd}}\to 16/25\) \\
+\addlinespace
+Self-gravitating collapse &
+Kaup instability above \(M_{\mathrm{Kaup}}\approx 0.633\,M_{P}^{2}/m\) forms a black hole &
+Weak-field softening (\(+2c^{2}U^{2}\)), energy floor \(E\ge mc^{2}\sin\delta_{N}\), and negative-time repulsion form horizonless bosonic torsion stars \\
+\addlinespace
+Galactic rotation curves &
+Invokes ultralight BEC (``fuzzy'') dark matter (\(m\sim 10^{-22}\,\mathrm{eV}\)) &
+Explained by baryonic \(S^{3}\) dual compactness \(v^{2}=v_{\mathrm{bar}}^{2}\,x\coth x\); no dark-matter BEC needed \\
+\addlinespace
+Internal spinor coherence &
+Continuous \(\mathrm{SU}(2)\) with no dual-angle discretization &
+\(2FN_{\mathrm{bos}}\)-amplified discrete step infidelity \(2FN_{\mathrm{bos}}\pi^{2}/N^{2}\); signed-time reversal of \(\boldsymbol{\omega}_{L}\) and \(3/2\) geodetic \(H_{\mathrm{SO}}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Epistemic summary ledger of derivations, external inputs, and theoretical boundaries.}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}L{0.22\textwidth}L{0.72\textwidth}@{}}
+\toprule
+Class & Content \\
+\midrule
+Algebraic \& analytic derivations &
+Flat-chart Hermitian DST-KG-GP operator \(\hat{\mathcal{K}}_{\mathrm{KG}}\) and exact discrete-lattice energy floor \(E\ge mc^{2}\sin\delta_{N}>0\);
+non-relativistic DST-GPE (\(m_{*}=m/|\Omega|^{3}\), \(g_{\mathrm{eff}}=g|\Omega|^{4}\)) and dual-branch acceleration equivalence \(\mathbf{a}=-\Omega^{3}c^{2}\nabla\Omega\);
+weighted circulation quantization \(\oint(\mathbf{v}_{s}/\Omega^{4})\cdot d\mathbf{l}=(hc^{2}/E)w\) and frame-gradient vorticity \(\boldsymbol{\omega}_{s}=4(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\);
+exact relativistic Bogoliubov sound speed \(c_{s}<c\Omega^{2}/\sqrt{3}<c\Omega^{2}\) and barrier Mach-number suppression \(\mathcal{M}\propto|\Omega|\);
+Liouville phase-space invariance, bounded Tolman ceiling \(T_{\mathrm{loc}}\le T_{\infty}/\sin\delta_{N}\), \(T_{c,\infty}=|\Omega|^{3}T_{c,0}(n_{\mathrm{flat}})\), and concentric barrier-shell condensation;
+unitary tortoise reduction with \(V_{\mathrm{geom}}=\Omega(\Omega^{-1})''\equiv 0\) near continuum barriers, boson--fermion Jackiw--Rebbi dichotomy, \(\mathcal{T}_{B}^{\mathrm{even}}=1\), and odd-\(N\) bandgap plus \(\mathcal{R}_{B}^{\mathrm{odd}}\to 16/25\);
+weak-field softening \(\Phi_{\mathrm{eff}}=-c^{2}U+2c^{2}U^{2}+O(U^{3})\), absence of singular Kaup collapse, spinor fidelity \(1-\mathcal{F}_{N}\simeq 2FN_{\mathrm{bos}}\pi^{2}/N^{2}\), and gapped freeze-out of \((\mathbb{Z}/N\mathbb{Z})^{3}\). \\
+\midrule
+Observational inputs &
+Gravitational constant \(G\), fine-structure constant \(\alpha\) (fixing \(\ell_{Q}=\sqrt{\alpha}\,\ell_{P}\)), nuclear scale \(\ell_{\mathrm{nuc}}\), galactic acceleration scale \(a_{0}\), cosmological scale \(L_{U}=c/(\sqrt{\Omega_{\Lambda}}H_{0})\), dual-lattice integer \(N>4\) (and its parity), boson mass \(m\), \(s\)-wave scattering length \(a_{s}\), and dual winding gap \(\Delta_{\mathrm{dual}}\). \\
+\midrule
+Explicit boundaries &
+The spin--statistics theorem for relativistic quantum fields is not derived from finite-dimensional \(\mathbb{C}^{2}\) alone (composite bosonic parity \((-1)^{2k}=+1\) rests on fermionic dual-spinor exchange);
+the strongly correlated downward shift from \(T_{\mathrm{BEC}}=3.134\,\mathrm{K}\) to \(T_{\lambda}=2.1768\,\mathrm{K}\) in liquid \(^{4}\mathrm{He}\) remains outside ideal/weakly interacting Bogoliubov theory;
+fully self-consistent dynamical backreaction solving the nonlinear Poisson--DST equation \(\nabla^{2}\sinh^{2}(\beta/\sqrt{2})=-(4\pi G/c^{2})\rho_{\mathrm{BEC}}\) coupled to~\eqref{eq:dst-kg-gp-hermitian} for multilayer bosonic torsion-star profiles is left for future numerical work;
+and distinguishing finite-\(\lambda\) CPTP collapse gravity from strictly unitary signed-time gravity remains an empirical question governed by~\eqref{eq:bec-collapse-bounds}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+% ============================================================================
+
+Embedding Bose--Einstein condensation inside Double Spacetime Theory preserves every verified prediction of laboratory ultracold-atom physics at weak fields---where \(\Omega\to 1\) and electrostatic signed-time shifts stay at the \(10^{-26}\) level---while transforming the macroscopic hydrodynamics, thermodynamics, barrier topology, and gravitational fate of condensates in strong fields.
+
+Six DST-specific conclusions stand out. First, the flat-chart Hermitian DST-KG-GP operator is polynomial in \(\Omega\), enforces the strict energy floor \(E\ge mc^{2}\sin\delta_{N}>0\), and replaces naive irrotational flow with \(\Omega^{-4}\)-weighted circulation quantization and intrinsic frame-gradient vorticity \(\boldsymbol{\omega}_{s}=4(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\). Second, Bogoliubov phonons obey strict subluminal causality \(c_{s}<c\Omega^{2}/\sqrt{3}\) in both positive- and negative-time layers, while the drop in local Mach number \(\mathcal{M}\propto|\Omega|\) suppresses acoustic Unruh horizons across time-reversal barriers. Third, discrete dual-angle quantization caps the Tolman temperature at \(T_{\infty}/\sin\delta_{N}\) and shifts strong-field condensation from the stellar origin into concentric spherical shells around the barriers \(r_{n}^{\mathrm{null}}\). Fourth, elementary bosons exhibit a sharp topological dichotomy against Dirac fermions at time-reversal barriers---carrying no Jackiw--Rebbi surface zero modes, transmitting with unit probability across even-\(N\) steps, and exposing an odd-\(N\) bandgap and \(16/25\) Fresnel reflection ceiling. Fifth, post-Newtonian softening (\(+2c^{2}U^{2}\)) and negative-time repulsion abolish singular Kaup black-hole collapse into horizonless multilayer bosonic torsion stars, while dual-\(S^{3}\) galactic gravity eliminates the need for ultralight BEC dark matter. Sixth, spinor condensates couple coherently to discrete dual steps with \(2FN_{\mathrm{bos}}\) amplification and undergo signed-time reversal of both Larmor and \(3/2\) geodetic spin--orbit precession, while the gapped compact dual 3-torus freezes cleanly out of low-temperature thermodynamics.
+
+\clearpage
+\begin{thebibliography}{22}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-galactic}
+Galactic Rotation Curves Without Dark Matter, \(S^{3}\) Log-Chart Torques, Irregular Galaxies, and Counter-Rotating Galaxies in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-galactic-rotation.pdf}.
+
+\bibitem{dst-cosmo}
+Ultra-Long-Range Weak Repulsion in Double Spacetime Theory: Positive-Time Frame-Angle Gradients, Cosmological Time-Reversal Grooves, and Compact-\(S^{3}\) Neutralization (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-cosmological-repulsion.pdf}.
+
+\bibitem{dst-atg}
+Arithmetic Tensor Geometry and Dual-Hilbert Integration in Double Spacetime Theory: Cyclic Convolution Tensors, Finite Weyl Pairs, and Prime-Resolved Spectral Geometry (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-arithmetic-tensor-geometry.pdf}.
+
+\bibitem{dst-helium}
+Helium in Double Spacetime Theory: Correlated Ground State, Parahelium--Orthohelium Spectrum, Electromagnetic Responses, and Cryogenic Quantum Statistics (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-002helium.pdf}.
+
+\bibitem{dst-sodium}
+Sodium in Double Spacetime Theory: Core--Valence Structure, Alkali Spectroscopy, BCC Metallic Cohesion, and Composite Bosonic \(^{23}\mathrm{Na}\) (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-011sodium.pdf}.
+
+\bibitem{bose1924}
+S.~N.~Bose,
+``Plancks Gesetz und Lichtquantenhypothese,''
+\emph{Zeitschrift f\"ur Physik} \textbf{26}, 178--181 (1924).
+
+\bibitem{einstein1924}
+A.~Einstein,
+``Quantentheorie des einatomigen idealen Gases,''
+\emph{Sitzungsberichte der Preussischen Akademie der Wissenschaften}, 261--267 (1924); 3--14 (1925).
+
+\bibitem{london1938}
+F.~London,
+``The \(\lambda\)-phenomenon of liquid helium and the Bose--Einstein degeneracy,''
+\emph{Nature} \textbf{141}, 643--644 (1938).
+
+\bibitem{tolman1930}
+R.~C.~Tolman and P.~Ehrenfest,
+``Temperature equilibrium in a static gravitational field,''
+\emph{Physical Review} \textbf{36}, 1791--1798 (1930).
+
+\bibitem{bogoliubov1947}
+N.~N.~Bogoliubov,
+``On the theory of superfluidity,''
+\emph{Journal of Physics (USSR)} \textbf{11}, 23--32 (1947).
+
+\bibitem{gross1961}
+E.~P.~Gross,
+``Structure of a quantized vortex in boson systems,''
+\emph{Il Nuovo Cimento} \textbf{20}, 454--477 (1961);
+L.~P.~Pitaevskii,
+``Vortex lines in an imperfect Bose gas,''
+\emph{Soviet Physics JETP} \textbf{13}, 451--454 (1961).
+
+\bibitem{kaup1968}
+D.~J.~Kaup,
+``Klein--Gordon geon,''
+\emph{Physical Review} \textbf{172}, 1331--1342 (1968).
+
+\bibitem{ruffini1969}
+R.~Ruffini and S.~Bonazzola,
+``Systems of self-gravitating particles in general relativity and the concept of an equation of state,''
+\emph{Physical Review} \textbf{187}, 1767--1783 (1969).
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number \(1/2\),''
+\emph{Physical Review D} \textbf{13}, 3398--3409 (1976).
+
+\bibitem{unruh1981}
+W.~G.~Unruh,
+``Experimental black-hole evaporation?,''
+\emph{Physical Review Letters} \textbf{46}, 1351--1353 (1981).
+
+\bibitem{anderson1995}
+M.~H.~Anderson, J.~R.~Ensher, M.~R.~Matthews, C.~E.~Wieman, and E.~A.~Cornell,
+``Observation of Bose--Einstein condensation in a dilute atomic vapor,''
+\emph{Science} \textbf{269}, 198--201 (1995).
+
+\bibitem{davis1995}
+K.~B.~Davis, M.-O.~Mewes, M.~R.~Andrews, N.~J.~van Druten, D.~S.~Durfee, D.~M.~Kurn, and W.~Ketterle,
+``Bose--Einstein condensation in a gas of sodium atoms,''
+\emph{Physical Review Letters} \textbf{75}, 3969--3973 (1995).
+
+\bibitem{hu2000}
+W.~Hu, R.~Barkana, and A.~Gruzinov,
+``Fuzzy cold dark matter: The wave properties of ultralight particles,''
+\emph{Physical Review Letters} \textbf{85}, 1158--1161 (2000).
+
+\end{thebibliography}
+
+\end{document}
