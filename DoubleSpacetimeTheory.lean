@@ -18,6 +18,7 @@ import DoubleSpacetimeTheory.Gravity.Continuation
 import DoubleSpacetimeTheory.Gravity.Ledger
 import DoubleSpacetimeTheory.Discrete.Dirichlet
 import DoubleSpacetimeTheory.Discrete.Fourier
+import DoubleSpacetimeTheory.Discrete.Weyl
 import DoubleSpacetimeTheory.Discrete.Lattice
 import DoubleSpacetimeTheory.Gravity.TorsionStar
 import DoubleSpacetimeTheory.Gravity.Channels
