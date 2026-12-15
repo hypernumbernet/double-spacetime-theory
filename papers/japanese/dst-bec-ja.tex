@@ -1,0 +1,839 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+
+\title{二重時空理論におけるボース--アインシュタイン凝縮：\\
+符号付き時間流体力学、地平なき凝縮殻、\\
+ボソン--フェルミオン障壁二分法、および双対セクターコヒーレンス}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）の枠組みにおいてボース--アインシュタイン凝縮（BEC）を定式化し解析する。DSTでは、すべての質量粒子が \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部に双曲的通常枠とコンパクト楕円的双対枠の対を運び、相互作用層は符号付き時間因子 \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\in[-1,1]\)（\(\sinh^{2}(\beta/\sqrt{2})=U\)）に支配され、離散双対角量子化 \(\beta,\theta_{a}\in(2\pi/N)\mathbb{Z}\)（\(N>4\)）がすべての時間反転障壁にわたって一様な下限 \(|\Omega|\ge\sin\delta_{N}>0\) を強制する。弱場の実験室原子BEC（\(^{4}\mathrm{He}\)、\(^{23}\mathrm{Na}\)、\(^{87}\mathrm{Rb}\)）では標準のボース--アインシュタイン統計が回復し、静電的DST補正は \(O(\ell_{Q}/a_{0})\sim 10^{-26}\) に抑制される一方、流体力学・熱力学・強場障壁・自己重力凝縮体・双対セクターコヒーレンスにわたって六つの構造的に固有なDST予言が現れる。(1)~平坦チャート上のエルミートなクライン--ゴルドン--グロス--ピタエフスキー（DST-KG-GP）演算子 \(\hat{\mathcal{K}}_{\mathrm{KG}}=-\hbar^{2}c^{2}\Omega^{2}\nabla^{2}(\Omega^{2}\,\cdot\,)+m^{2}c^{4}\Omega^{2}\) は \(\Omega\) の厳密な多項式であり、斥力凝縮体に対して厳密な正エネルギー下限 \(E\ge mc^{2}\sin\delta_{N}>0\) に従い、渦なし流においても\emph{重み付き}循環量子化 \(\oint(\mathbf{v}_{s}/\Omega^{4})\cdot d\mathbf{l}=(hc^{2}/E)w\) と固有の枠勾配渦度 \(\nabla\times\mathbf{v}_{s}=4(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\) を与える。(2)~厳密相対論的ボゴリューボフ音速 \(c_{s}(\mathbf{x})<c\Omega^{2}/\sqrt{3}<c\Omega^{2}\) は正時間・負時間の全層で厳密な因果律を保ち、局所マッハ数 \(\mathcal{M}\propto|\Omega|\) は時間反転障壁を横切って低下し、重力的二重零条件 \(\kappa_{\mathrm{surf}}=0\) と連動して超音速音響（ウンルー）地平を抑制する。(3)~大域熱平衡は有界なDSTトルマン上限 \(T_{\infty}\le T_{\mathrm{loc}}(\mathbf{x})=T_{\infty}/|\Omega(\mathbf{x})|\le T_{\infty}/\sin\delta_{N}\) に従い、平坦チャート臨界温度を \(T_{c,\infty}=|\Omega|^{3}T_{c,0}(n_{\mathrm{flat}})\) とシフトし、多層ねじれ星内部の強場凝縮を原点ではなく時間反転障壁 \(r=r_{n}^{\mathrm{null}}\) に局在する\emph{同心球殻}として核形成させる。(4)~ユニタリ球面トーラス等長 \(\tilde{u}(r_{*})=\Omega r\psi\) のもとで幾何ポテンシャル \(V_{\mathrm{geom}}(r_{*})=\Omega(\Omega^{-1})''\) は連続障壁近傍で恒等的に消え、鋭い\emph{ボソン--フェルミオン位相二分法}を明らかにする。ディラック・フェルミオン（\(m\Omega\beta_{D}\)）と異なり、基本ボソン（\(m^{2}\Omega^{2}\)）はジャキウ--レッビ表面零モードを束縛せず、対称な偶数 \(N\) 符号反転段を単位透過（\(\mathcal{T}_{B}^{\mathrm{even}}=1\)）で通過する一方、奇数 \(N\) の非対称段（\(|\Omega_{-}/\Omega_{+}|\approx 3\)）は全反射バンドギャップ \(mc^{2}|\Omega_{+}|<E<mc^{2}|\Omega_{-}|\) を開き、漸近フレネル反射 \(\mathcal{R}_{B}^{\mathrm{odd}}\to 16/25\) を生む。(5)~自己重力凝縮体は弱場ポストニュートン軟化（\(\Phi_{\mathrm{eff}}=-c^{2}U+2c^{2}U^{2}+O(U^{3})\)）と強場負時間斥力により、任意の総質量 \(M\) に対する特異カウプ・ブラックホール崩壊を廃し、地平なき多層ボソンねじれ星を形成する。さらにコンパクト \(S^{3}\) 銀河重力（\(v^{2}=v_{\mathrm{bar}}^{2}\,x\coth x\)）は超軽量BEC暗黒物質の動機を取り除く。(6)~スピン \(F\) スピノルBECは \(2FN_{\mathrm{bos}}\) 増幅された双対ステップ忠実度感度、符号付き時間ラーモアおよび \(3/2\) 測地スピン--軌道歳差の反転、ならびにギャップ付き双対3-トーラス \((\mathbb{Z}/N\mathbb{Z})^{3}\) の熱的凍結アウトを示す。
+\end{abstract}
+
+% ============================================================================
+\section{はじめに：二重時空アーキテクチャ内部のボース--アインシュタイン凝縮}
+\label{sec:intro}
+% ============================================================================
+
+ボース--アインシュタイン凝縮（BEC）~\cite{bose1924,einstein1924,london1938}は、任意に多数の識別不能ボソンが単一のコヒーレント量子モードを占有する、原型的な巨視的量子現象である。標準量子力学および一般相対論（GR）では、BECは原始的な容器時空の上に定式化される。すなわち実験室超低温気体に対する平坦ミンコフスキー空間~\cite{anderson1995,davis1995}、あるいは相対論的ボソン星~\cite{kaup1968,ruffini1969}、アナログ音響地平~\cite{unruh1981}、銀河超軽量（「ファジー」）暗黒物質ハロー~\cite{hu2000}に対する、事象地平と曲率特異点を持つ曲がったローレンツ多様体である。
+
+二重時空理論（DST）はこの容器前提を反転する~\cite{dst-main,dst-qg}。すべての質量粒子は、十六実次元の双四元数代数 \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部にミンコフスキー枠の内在的対を運ぶ。すなわち、平坦 \(\mathbb{R}^{3}\) 上の巨視的位置と運動量を記帳する非コンパクト双曲的\emph{通常セクター}（ブースト生成子 \((B_{a}^{+})^{2}=+1\)）と、内部量子スピノルおよび離散調和双対性を担うコンパクト楕円的\emph{双対セクター}（回転生成子 \((B_{a}^{-})^{2}=-1\)、\(S^{3}\cong\mathrm{SU}(2)\)；厳密正定値双対ヒルベルト空間 \(\mathcal{H}_{\mathrm{dual}}(N)=\mathbb{C}^{2}\otimes\ell^{2}(\mathbb{Z}/N\mathbb{Z})^{\otimes 3}\)）である~\cite{dst-qg,dst-atg}。周囲の物質は双曲構成則
+\begin{equation}
+\label{eq:dst-constit}
+\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\in[-1,1],
+\qquad
+\sinh^{2}\!\left(\frac{\beta(\mathbf{x})}{\sqrt{2}}\right)=U(\mathbf{x}),
+\end{equation}
+を通じて巻き戻されたスカラー枠角差 \(\beta(\mathbf{x})\in[0,\infty)\) を固定する。ここで\emph{符号付き}クリフォード逆転ノルム \(\Omega(\mathbf{x})\) は、静的固有時計 \(d\tau=\Omega\,dt\)、座標光速 \(c_{\mathrm{light}}(\mathbf{x})=c\Omega^{2}\)、二枝質量殻ハミルトニアン \(H_{\sigma_{E}}=\sigma_{E}\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\)（\(\sigma_{E}=\pm 1\)）、および有界な普遍放出加速度
+\begin{equation}
+\label{eq:dst-release}
+a^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega=-\partial_{i}\Phi_{\mathrm{eff}},
+\qquad
+\Phi_{\mathrm{eff}}(\mathbf{x})=-\frac{c^{2}}{4}\bigl(1-\cos^{4}\beta(\mathbf{x})\bigr)\in\left[-\frac{c^{2}}{4},\,0\right].
+\end{equation}
+を支配する。\(\beta\) が時間反転障壁 \(\beta=(n+\tfrac12)\pi\) を横切るたび、固有時は符号を反転し（\(\Omega<0\)、\(d\tau/dt<0\)）、\(\Omega^{3}<0\) は発散なく引力を滑らかに斥力へ転換する。コンパクト双対角のみが \(\beta,\theta_{a}\in(2\pi/N)\mathbb{Z}\)（\(N>4\)）上で量子化され、零サイト \(\cos\beta=0\) が除外されるため、すべての占有サイトは一様な厳密下限~\cite{dst-main,dst-qg}
+\begin{equation}
+\label{eq:dst-floor}
+|\Omega(\mathbf{x})|=|\cos\beta(\mathbf{x})|\ge\Omega_{0}\equiv\sin\delta_{N}>0,
+\qquad
+\delta_{N}=
+\begin{cases}
+2\pi/N & (4\mid N),\\
+\pi/N & (N\equiv 2\pmod 4),\\
+\pi/(2N) & (N\ \text{は奇数}),
+\end{cases}
+\end{equation}
+を満たし、あらゆる相互作用尺度にわたって事象地平と中心特異点を排除する。
+
+DSTにおいてボソンは相補的な二つの仕方で入る：
+\begin{enumerate}
+  \item \textbf{偶数個の \(\mathrm{SU}(2)\) 双対スピノルから構成される複合ボソン。} 基本物質は双対スピノル \(u\in\mathbb{C}^{2}\) に宿り、\(2\pi\) 双対回転のもとで \(-I_{2}\) を獲得し、一意な直交射線 \(Ju\) を通じて各空間席上でパウリ排他に従う~\cite{dst-qg,dst-shell}。基本スピン \(\tfrac12\) 構成要素の\emph{偶数}個 \(2k\) を束縛すれば（例えば \(^{4}\mathrm{He}\) では \(2p+2n+2e=6\) フェルミオン~\cite{dst-helium}、\(^{23}\mathrm{Na}\) では \(23+11=34\) フェルミオン~\cite{dst-sodium}、クーパー対では \(2\) フェルミオン）、自明な \(2\pi\) 双対回転子周期性 \((-I_{2})^{\otimes 2k}=+I\) と全体対称な交換パリティ \((-1)^{2k}=+1\) が回復し、単一空間モードの巨視的占有が可能となる。
+  \item \textbf{有効スカラーおよびスピン \(F\) 凝縮秩序パラメータ。} 巨視的場の水準では、凝縮体は複素スカラー場 \(\chi(t,\mathbf{x})\)（\(^{4}\mathrm{He}\) や一重項対などのスピン \(0\) 凝縮体）または \(\mathrm{Sym}^{2F}(\mathbb{C}^{2})\) 内の対称 \((2F+1)\) 成分双対スピノル秩序パラメータ（\(F=1\) の \(^{23}\mathrm{Na}\) や \(^{87}\mathrm{Rb}\) などのスピノルBEC）として記述され、符号付き時間場 \(\Omega(\mathbf{x})\) に結合したDSTの平坦通常チャート上で発展する。
+\end{enumerate}
+
+本稿の目的は、DSTが弱場連続極限 \(\Omega\to 1\)、\(N\to\infty\) で同一に再現する教科書的な平坦空間BEC結果を繰り返すことではない。むしろ、ボース--アインシュタイン凝縮が符号付き時間 \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\)、離散双対角量子化~\eqref{eq:dst-floor}、コンパクト \(S^{3}\) 双対幾何、およびDSTの大域宇宙論的枠角勾配に結合したときに生じる\emph{真にDST固有の定理と物理予言}を分離することにある。
+
+本稿の構成は以下の通りである。第~\ref{sec:hydro}~節では平坦チャート上のエルミートDSTクライン--ゴルドン--グロス--ピタエフスキー（DST-KG-GP）演算子を構成し、厳密な正エネルギー下限を証明し、重み付き循環量子化と固有枠勾配渦度を持つ符号付き時間マデリング流体力学を導く。第~\ref{sec:bogoliubov}~節では厳密相対論的および非相対論的ボゴリューボフ励起スペクトルを導き、普遍的亜光速音響因果律を証明し、時間反転障壁にわたる音響（ウンルー）地平の抑制を確立する。第~\ref{sec:thermo}~節では符号付き時間ボース--アインシュタイン熱力学を展開し、有界トルマン温度上限、\(|\Omega|^{3}\) 平坦チャート \(T_{c}\) スケーリング、および多層ねじれ星内部の同心障壁殻凝縮を証明する。第~\ref{sec:dichotomy}~節ではユニタリ球面トーラス還元を行い、時間反転障壁における\emph{ボソン--フェルミオン位相二分法}を証明する（厳密な偶数 \(N\) 対奇数 \(N\) 散乱パリティ分裂を含む）。第~\ref{sec:scales}~節では天体物理・核・銀河・宇宙論スケールにわたる自己重力凝縮体を調べ、カウプ・ブラックホール崩壊の不在と超軽量BEC暗黒物質の陳腐化を示す。第~\ref{sec:dual-coherence}~節ではコンパクト双対セクター上のスピノルBEC、\((\mathbb{Z}/N\mathbb{Z})^{3}\) の熱的凍結アウト、および \(\ell_{Q}\) と崩壊重力デコヒーレンスからの精密実験室上限を解析する。第~\ref{sec:ledger}~節では対照表と認識論的総括台帳を提示し、第~\ref{sec:conclusions}~節で結論を述べる。
+
+% ============================================================================
+\section{符号付き時間ボソン場方程式、エネルギー下限、および超流動流体力学}
+\label{sec:hydro}
+% ============================================================================
+
+\subsection{平坦チャート・エルミートDST-KG-GP演算子と厳密エネルギー下限}
+\label{subsec:kg-gp}
+
+DSTでは、巨視的記帳は平坦通常チャート \((t,\mathbf{x})\in\mathbb{R}\times\mathbb{R}^{3}\) 上で、光学記帳計量 \(ds_{\mathrm{eff}}^{2}=-\Omega(\mathbf{x})^{2}c^{2}dt^{2}+\Omega(\mathbf{x})^{-2}d\mathbf{x}^{2}\)~\cite{dst-main,dst-qg}（\(\sqrt{-g}=\Omega^{-2}\)、\(g^{00}=-\Omega^{-2}\)、\(g^{ij}=\Omega^{2}\delta^{ij}\)）を用いて行われる。静止質量 \(m>0\) と四次接触結合 \(\lambda_{\mathrm{int}}=16\pi m a_{s}/\hbar^{2}=4m^{2}g/\hbar^{4}\)（\(g=4\pi\hbar^{2}a_{s}/m\) は散乱長 \(a_{s}\) に対する標準 \(s\) 波結合）を持つ自己相互作用複素スカラー・ボソン場 \(\chi(t,\mathbf{x})\) に対し、共変相対論的グロス--ピタエフスキー作用は
+\begin{equation}
+\label{eq:kg-action}
+S_{\mathrm{GP}}
+=\int dt\,d^{3}x\,\left[
+  \frac{1}{\Omega(\mathbf{x})^{4}c^{2}}|\partial_{t}\chi|^{2}
+  -|\nabla\chi|^{2}
+  -\frac{m^{2}c^{2}}{\hbar^{2}\Omega(\mathbf{x})^{2}}|\chi|^{2}
+  -\frac{\lambda_{\mathrm{int}}}{2\Omega(\mathbf{x})^{2}}|\chi|^{4}
+\right].
+\end{equation}
+である。~\eqref{eq:kg-action} を変分すると符号付き時間非線形クライン--ゴルドン--グロス--ピタエフスキー（DST-KG-GP）方程式
+\begin{equation}
+\label{eq:kg-eom}
+\frac{1}{\Omega(\mathbf{x})^{4}c^{2}}\,\partial_{t}^{2}\chi
+-\nabla^{2}\chi
++\frac{m^{2}c^{2}}{\hbar^{2}\Omega(\mathbf{x})^{2}}\,\chi
++\frac{\lambda_{\mathrm{int}}}{\Omega(\mathbf{x})^{2}}\,|\chi|^{2}\chi=0.
+\end{equation}
+が得られる。一様場（\(\Omega=\text{const}\)）で \(\lambda_{\mathrm{int}}=0\) のとき、平面波 \(\chi\propto\mathrm{e}^{i(\mathbf{p}\cdot\mathbf{x}-Et)/\hbar}\) は \(E^{2}=\Omega^{4}c^{2}\mathbf{p}^{2}+\Omega^{2}m^{2}c^{4}\) を満たし、厳密DST質量殻を回復する~\cite{dst-main}。
+
+大域 \(\mathrm{U}(1)\) 位相不変性 \(\chi\mapsto\mathrm{e}^{i\epsilon}\chi\) は厳密な平坦チャート粒子数連続方程式
+\begin{equation}
+\label{eq:u1-continuity}
+\partial_{t}n_{\mathrm{flat}}+\nabla\cdot\mathbf{J}_{\mathrm{flat}}=0,
+\qquad
+n_{\mathrm{flat}}=\frac{i}{\hbar\Omega^{4}c^{2}}\bigl(\chi^{*}\partial_{t}\chi-\chi\partial_{t}\chi^{*}\bigr),
+\qquad
+\mathbf{J}_{\mathrm{flat}}=\frac{2}{\hbar}\operatorname{Im}\bigl(\chi^{*}\nabla\chi\bigr).
+\end{equation}
+を与える。正の座標エネルギー（大域化学ポテンシャル）\(E>0\) の定常凝縮体 \(\chi(t,\mathbf{x})=\chi_{0}(\mathbf{x})\mathrm{e}^{-iEt/\hbar}\) に対し、平坦チャート数密度は厳密に非負 \(n_{\mathrm{flat}}(\mathbf{x})=\frac{2E}{\hbar^{2}c^{2}\Omega(\mathbf{x})^{4}}|\chi_{0}(\mathbf{x})|^{2}\) である。平坦チャート・ボルン規格化凝縮波動関数 \(\psi(\mathbf{x})\)（\(|\psi(\mathbf{x})|^{2}=n_{\mathrm{flat}}(\mathbf{x})\)）へ移ると、
+\begin{equation}
+\label{eq:born-psi}
+\psi(\mathbf{x})\equiv\frac{\sqrt{2E}}{\hbar c\,\Omega(\mathbf{x})^{2}}\,\chi_{0}(\mathbf{x}),
+\qquad
+\int_{\mathbb{R}^{3}}|\psi(\mathbf{x})|^{2}\,d^{3}x=N_{\mathrm{bos}},
+\end{equation}
+~\eqref{eq:kg-eom} は \(L^{2}(\mathbb{R}^{3})\) 上の明示的に対称な\emph{\(\Omega\) の多項式}非線形固有値問題へ恒等的に変換される：
+\begin{equation}
+\label{eq:dst-kg-gp-hermitian}
+\hat{\mathcal{K}}_{\mathrm{KG}}\psi
++\frac{2m^{2}c^{4}g}{E}\,\Omega(\mathbf{x})^{6}|\psi|^{2}\psi
+=E^{2}\psi,
+\qquad
+\hat{\mathcal{K}}_{\mathrm{KG}}
+\equiv -\hbar^{2}c^{2}\Omega(\mathbf{x})^{2}\nabla^{2}\bigl(\Omega(\mathbf{x})^{2}\,\cdot\,\bigr)
++m^{2}c^{4}\Omega(\mathbf{x})^{2}.
+\end{equation}
+DSTの符号付き時間ディラック・ハミルトニアン \(H_{\Omega}=\Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega+m\Omega\beta_{D}\)~\cite{dst-qg} と同様、~\eqref{eq:dst-kg-gp-hermitian} のどこにも \(\Omega^{-1}\) は\emph{現れない}。演算子 \(\hat{\mathcal{K}}_{\mathrm{KG}}\) は連続零点 \(\Omega=0\) においても完全に非特異のままである。
+
+~\eqref{eq:dst-kg-gp-hermitian} と \(\psi\) の平坦チャート \(L^{2}(\mathbb{R}^{3})\) 内積を取り、部分積分すると直ちに基本安定性定理が得られる：
+
+\paragraph{定理1（厳密正値性と離散格子エネルギー下限）。}
+\emph{任意の微分可能な場 \(\Omega(\mathbf{x})\) に対し、\(\hat{\mathcal{K}}_{\mathrm{KG}}\) は \(L^{2}(\mathbb{R}^{3})\) 上で対称かつ正半定値である：}
+\begin{equation}
+\label{eq:energy-floor}
+E^{2}\,N_{\mathrm{bos}}
+=\hbar^{2}c^{2}\int_{\mathbb{R}^{3}}\bigl|\nabla\bigl(\Omega^{2}\psi\bigr)\bigr|^{2}\,d^{3}x
++m^{2}c^{4}\int_{\mathbb{R}^{3}}\Omega(\mathbf{x})^{2}|\psi|^{2}\,d^{3}x
++\frac{2m^{2}c^{4}g}{E}\int_{\mathbb{R}^{3}}\Omega(\mathbf{x})^{6}|\psi|^{4}\,d^{3}x.
+\end{equation}
+\emph{占有離散双対格子（\(N>4\)）上では至るところで \(|\Omega(\mathbf{x})|\ge\sin\delta_{N}>0\) であり、非相互作用または斥力相互作用凝縮体（\(g\ge 0\)）のあらゆる定常状態は厳密下界}
+\begin{equation}
+\label{eq:energy-floor-bound}
+E\ge m c^{2}\sin\delta_{N}>0.
+\end{equation}
+\emph{に従う。}
+
+式~\eqref{eq:energy-floor-bound} は、中心質量 \(M\) がいくら大きくなっても、任意の重力場にわたるタキオン不安定性（\(E^{2}<0\)）、真空への零エネルギー・ボソン凝縮、およびクライン超放射的エネルギー非有界性を排除する。
+
+\subsection{非相対論的符号付き時間グロス--ピタエフスキー方程式と双対枝対応}
+\label{subsec:nr-gpe}
+
+非相対論的領域（\(|\Omega|p\ll mc\) かつ \(g|\Omega|^{3}n_{\mathrm{flat}}\ll mc^{2}\)）では、二枝質量殻ハミルトニアン \(H_{\sigma_{E}}=\sigma_{E}\Omega\sqrt{\Omega^{2}c^{2}\mathbf{p}^{2}+m^{2}c^{4}}\) の展開が、同一凝縮体の物理的に示唆に富む二つの記述を分離する：
+\begin{itemize}
+  \item \textbf{正座標エネルギー枝（\(E>0\)、\(\sigma_{E}=\operatorname{sgn}\Omega\)）：} ~\eqref{eq:dst-kg-gp-hermitian} で \(E\approx mc^{2}|\Omega|+\mathcal{E}_{\mathrm{loc}}|\Omega|\) と書き、\(E^{2}-m^{2}c^{4}\Omega^{2}\) を \(2mc^{2}|\Omega|\) で割ると、平坦チャート・エルミート非相対論的DSTグロス--ピタエフスキー方程式（DST-GPE）が得られる：
+  \begin{equation}
+  \label{eq:dst-gpe-pos}
+  i\hbar\,\partial_{t}\psi
+  =\left[
+    m c^{2}|\Omega(\mathbf{x})|
+    -\frac{\hbar^{2}}{2m}\nabla\cdot\bigl(|\Omega(\mathbf{x})|^{3}\nabla\bigr)
+    +g\,|\Omega(\mathbf{x})|^{4}|\psi|^{2}
+  \right]\psi.
+  \end{equation}
+  平坦通常チャート上に三つの符号付き時間繰り込みが明示的に現れる。局所静止エネルギー・ポテンシャルは \(E_{\mathrm{rest}}(\mathbf{x})=mc^{2}|\Omega(\mathbf{x})|\)、座標有効慣性質量は \(m_{*}(\mathbf{x})=m/|\Omega(\mathbf{x})|^{3}\)、有効平坦チャート接触相互作用は \(g_{\mathrm{eff}}(\mathbf{x})=g\,|\Omega(\mathbf{x})|^{4}\) とスケールする（局所固有数密度 \(n_{\mathrm{loc}}=|\Omega|^{3}n_{\mathrm{flat}}\) より、局所相互作用シフト \(|\Omega|g n_{\mathrm{loc}}=g|\Omega|^{4}n_{\mathrm{flat}}\)）。
+  \item \textbf{固定固有エネルギー枝（\(\sigma_{E}=+1\)、\(\Omega=0\) を解析的に横断）：} 符号付き因子 \(\Omega\) を直接保持すると（DSTディラック・ハミルトニアンの非相対論的フォルディ--ワウスハウゼン極限 \(H_{\mathrm{NR}}\simeq mc^{2}\Omega+\frac{\Omega^{3}}{2m}\mathbf{p}^{2}\)~\cite{dst-qg} に一致）、\(\Omega\) の多項式方程式
+  \begin{equation}
+  \label{eq:dst-gpe-signed}
+  i\hbar\,\partial_{t}\psi
+  =\left[
+    m c^{2}\Omega(\mathbf{x})
+    -\frac{\hbar^{2}}{2m}\nabla\cdot\bigl(\Omega(\mathbf{x})^{3}\nabla\bigr)
+    +g\,\Omega(\mathbf{x})|\Omega(\mathbf{x})|^{3}|\psi|^{2}
+  \right]\psi.
+  \end{equation}
+  が得られる。ここで運動演算子 \(T_{\Omega}=-\frac{\hbar^{2}}{2m}\nabla\cdot(\Omega^{3}\nabla)\) は平方根や絶対値なしに厳密エルミートである。負時間層（\(\Omega<0\)）内部では~\eqref{eq:dst-gpe-signed} の三項すべてが同時に符号反転する。固有エネルギー \(+mc^{2}\) は負の座標エネルギー \(mc^{2}\Omega<0\)、負の有効質量 \(m_{\mathrm{signed}}=m/\Omega^{3}<0\)、および反転した位相発展に対応し、DSTの双対写像絡み合い \(\omega H_{\Omega}\omega^{-1}=H_{-\Omega}\)~\cite{dst-qg} を反映する。
+\end{itemize}
+決定的に重要なのは、\emph{両}枝が正時間・負時間の全層にわたって同一の普遍放出加速度~\eqref{eq:dst-release} を生成することである。静止エネルギー力 \(-\nabla E_{\mathrm{rest}}\) を座標慣性質量で割ると
+\begin{equation}
+\label{eq:branch-equiv-accel}
+\mathbf{a}
+=-\frac{|\Omega|^{3}}{m}\nabla\bigl(mc^{2}|\Omega|\bigr)
+=-\frac{\Omega^{3}}{m}\nabla\bigl(mc^{2}\Omega\bigr)
+=-\Omega^{3}c^{2}\nabla\Omega
+=-\nabla\Phi_{\mathrm{eff}},
+\end{equation}
+となり、\(\Omega>0\) と \(\Omega<0\) の双方で \(|\Omega|^{3}\operatorname{sgn}(\Omega)\equiv\Omega^{3}\) が恒等的に成り立つからである。
+
+\subsection{符号付き時間マデリング流体力学、重み付き循環、および枠勾配渦度}
+\label{subsec:madelung}
+
+凝縮波動関数をマデリング--ボーム極形式 \(\psi(\mathbf{x},t)=\sqrt{n_{\mathrm{flat}}(\mathbf{x},t)}\,\mathrm{e}^{i\phi(\mathbf{x},t)}\) で書くと、DSTに固有の厳密な流体力学的署名が現れる。厳密相対論的連続方程式~\eqref{eq:u1-continuity} と~\eqref{eq:born-psi} から、大域エネルギー \(E>0\) の定常凝縮体の平坦チャート超流動確率流とドリフト速度は
+\begin{equation}
+\label{eq:vs-rel}
+\mathbf{J}_{\mathrm{flat}}(\mathbf{x})
+=\frac{\hbar c^{2}\Omega(\mathbf{x})^{4}}{E}\,n_{\mathrm{flat}}(\mathbf{x})\,\nabla\phi(\mathbf{x}),
+\qquad
+\mathbf{v}_{s}(\mathbf{x})
+=\frac{\mathbf{J}_{\mathrm{flat}}}{n_{\mathrm{flat}}}
+=\frac{\hbar c^{2}\Omega(\mathbf{x})^{4}}{E}\,\nabla\phi(\mathbf{x}),
+\end{equation}
+であり、正準運動量 \(\mathbf{p}=\hbar\nabla\phi\) を持つハミルトン質量殻速度 \(\mathbf{v}=\partial H/\partial\mathbf{p}=\Omega^{4}c^{2}\mathbf{p}/E\) と一致する。非相対論的DST-GPE~\eqref{eq:dst-gpe-pos}--\eqref{eq:dst-gpe-signed} では、対応する速度は \(\mathbf{v}_{s}^{\mathrm{pos}}=\frac{\hbar}{m}|\Omega|^{3}\nabla\phi\)（正エネルギー枝）または \(\mathbf{v}_{s}^{\mathrm{signed}}=\frac{\hbar}{m}\Omega^{3}\nabla\phi\)（固定 \(\sigma_{E}\) 枝）である。
+
+標準平坦空間BEC（\(\Omega=1\)）では、\(\mathbf{v}_{s}=(\hbar/m)\nabla\phi\) は渦芯の外で厳密に非回転（\(\nabla\times\mathbf{v}_{s}=\mathbf{0}\)）であり、速度循環 \(\oint\mathbf{v}_{s}\cdot d\mathbf{l}=(h/m)w\) は量子化される。DSTでは \(\Omega(\mathbf{x})\) の空間変動が素朴な非回転性を破る一方、厳密な \(\Omega\) 重み付き位相不変量が保たれる：
+
+\paragraph{定理2（重み付き循環量子化と枠勾配渦度）。}
+\emph{占有離散格子凝縮領域（\(|\Omega|\ge\sin\delta_{N}>0\)）内で \(n_{\mathrm{flat}}>0\) の任意の閉曲線 \(\mathcal{C}\) に対し、\(\psi\) の一価性は座標速度循環 \(\oint_{\mathcal{C}}\mathbf{v}_{s}\cdot d\mathbf{l}\) ではなく、\(\Omega^{-4}\) 重み付き循環}
+\begin{equation}
+\label{eq:weighted-circ}
+\Gamma_{\Omega}[\mathcal{C}]
+\equiv\oint_{\mathcal{C}}\frac{\mathbf{v}_{s}(\mathbf{x})}{\Omega(\mathbf{x})^{4}}\cdot d\mathbf{l}
+=\frac{h c^{2}}{E}\,w
+\qquad(w\in\mathbb{Z}).
+\end{equation}
+\emph{を量子化する。したがって、単連結で渦なしの凝縮体（\(\nabla\times\nabla\phi=\mathbf{0}\)）においても、\(\nabla\Omega\) に横断成分を持つ任意の超流動流は厳密に非零の座標渦度を運ぶ：}
+\begin{equation}
+\label{eq:frame-vorticity}
+\boldsymbol{\omega}_{s}(\mathbf{x})
+\equiv\nabla\times\mathbf{v}_{s}(\mathbf{x})
+=\frac{\hbar c^{2}}{E}\,\nabla(\Omega^{4})\times\nabla\phi
+=4\,\frac{\nabla\Omega(\mathbf{x})}{\Omega(\mathbf{x})}\times\mathbf{v}_{s}(\mathbf{x})
+\qquad\bigl(\text{一方 }\nabla\times(\Omega^{-4}\mathbf{v}_{s})=\mathbf{0}\bigr).
+\end{equation}
+
+非相対論的固定エネルギー枝方程式~\eqref{eq:dst-gpe-pos} では、\(E\to mc^{2}|\Omega|\) と置き換えると~\eqref{eq:weighted-circ}--\eqref{eq:frame-vorticity} の指数 \(4\) が \(3\) に代わる（\(\oint(\mathbf{v}_{s}/|\Omega|^{3})\cdot d\mathbf{l}=(h/m)w\)、\(\boldsymbol{\omega}_{s}=3(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\)）。この差の物理的起源に注意せよ。厳密相対論的定常状態では \(E\) は大域定数であるのに対し、\(mc^{2}|\Omega(\mathbf{x})|\) は空間的に変動する。さらに、\(\mathbf{v}_{s}^{\mathrm{signed}}=\frac{\hbar}{m}\Omega^{3}\nabla\phi\) である固定固有エネルギー枝~\eqref{eq:dst-gpe-signed} では、時間反転障壁（\(\Omega\to-\Omega\)）を横切ると座標超流動流が反転し、固定位相巻き数 \(w\) に対する量子化渦線の掌性が逆転する。正座標エネルギー枝~\eqref{eq:vs-rel} では \(\Omega^{4}\) は正のまま残り、局所固有電荷はその双対パートナーへ反転する。
+
+最後に、~\eqref{eq:dst-gpe-pos} の実部へ \(\psi=\sqrt{n_{\mathrm{flat}}}\,\mathrm{e}^{i\phi}\) を代入すると、DSTの定常ボーム--シュレーディンガー釣り合い \(Q+V_{E}=E\)~\cite{dst-shell,dst-qg} が巨視的凝縮体へ拡張される：
+\begin{equation}
+\label{eq:dst-bohm-bec}
+Q_{\Omega}(\mathbf{x})
++\frac{m}{2|\Omega(\mathbf{x})|^{3}}\,|\mathbf{v}_{s}^{\mathrm{pos}}|^{2}
++m c^{2}|\Omega(\mathbf{x})|
++g\,|\Omega(\mathbf{x})|^{4}n_{\mathrm{flat}}(\mathbf{x})
+=\mu_{\mathrm{tot}},
+\qquad
+Q_{\Omega}\equiv -\frac{\hbar^{2}}{2m\sqrt{n_{\mathrm{flat}}}}\nabla\cdot\bigl(|\Omega|^{3}\nabla\sqrt{n_{\mathrm{flat}}}\bigr),
+\end{equation}
+これは、外向きの符号付き時間ボーム量子圧力 \(-\nabla Q_{\Omega}\) と接触斥力が、正時間層では符号付き時間重力引力と釣り合い、負時間層では外向き重力斥力を強化することを示す。
+
+% ============================================================================
+\section{ボゴリューボフ励起、因果的音速、および音響地平の抑制}
+\label{sec:bogoliubov}
+% ============================================================================
+
+\subsection{厳密相対論的および非相対論的ボゴリューボフ・スペクトル}
+\label{subsec:bog-spec}
+
+局所的に一様な符号付き時間領域（\(\Omega=\cos\beta\neq 0\)）における集団励起スペクトルを導くため、~\eqref{eq:kg-eom} の一様定常解 \(\chi_{0}(t)=\sqrt{\rho_{0}}\,\mathrm{e}^{-i\mu_{\mathrm{tot}}t/\hbar}\) を考える。その厳密化学ポテンシャルと保存密度は
+\begin{equation}
+\label{eq:uniform-chem}
+\mu_{\mathrm{tot}}^{2}=\Omega^{2}\bigl(m^{2}c^{4}+\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}\bigr),
+\qquad
+n_{\mathrm{flat}}=\frac{2\mu_{\mathrm{tot}}}{\Omega^{4}\hbar^{2}c^{2}}\,\rho_{0},
+\qquad
+n_{\mathrm{loc}}=|\Omega|^{3}n_{\mathrm{flat}}=\frac{2\mu_{\mathrm{tot}}}{|\Omega|\hbar^{2}c^{2}}\,\rho_{0}.
+\end{equation}
+である。\(\chi(t,\mathbf{x})=\mathrm{e}^{-i\mu_{\mathrm{tot}}t/\hbar}\bigl[\sqrt{\rho_{0}}+u\,\mathrm{e}^{i(\mathbf{k}\cdot\mathbf{x}-\omega t)}+v^{*}\,\mathrm{e}^{-i(\mathbf{k}\cdot\mathbf{x}-\omega t)}\bigr]\) により~\eqref{eq:kg-eom} を凝縮体まわりで線形化すると、\(2\times 2\) ボゴリューボフ永年行列式
+\begin{equation}
+\label{eq:bog-det}
+\left(\frac{\omega^{2}}{c^{2}\Omega^{4}}-k^{2}\right)^{2}
+-2\Lambda\left(\frac{\omega^{2}}{c^{2}\Omega^{4}}-k^{2}\right)
+-4M_{\mu}^{2}\omega^{2}=0,
+\qquad
+\Lambda\equiv\frac{\lambda_{\mathrm{int}}\rho_{0}}{\Omega^{2}},
+\qquad
+M_{\mu}\equiv\frac{\mu_{\mathrm{tot}}}{\hbar c^{2}\Omega^{4}}.
+\end{equation}
+が得られる。長波長フォノン極限 \(k\to 0\)（\(\omega=c_{s}k\)）をとると四次項が相殺し、DSTにおける厳密相対論的座標音速
+\begin{equation}
+\label{eq:dst-sound-exact}
+c_{s}(\mathbf{x})^{2}
+=\frac{\Lambda}{\Lambda/(c^{2}\Omega^{4})+2M_{\mu}^{2}}
+=\Omega(\mathbf{x})^{4}c^{2}\,\frac{\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}}{2m^{2}c^{4}+3\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}}.
+\end{equation}
+が得られる。式~\eqref{eq:dst-sound-exact} は、正時間（\(\Omega>0\)）および負時間（\(\Omega<0\)）の\emph{両}層にわたって二つの鋭い整合極限を満たす：
+\begin{enumerate}
+  \item \textbf{普遍的因果上限：} 任意の斥力凝縮体（\(\lambda_{\mathrm{int}}\rho_{0}>0\)）に対し、~\eqref{eq:dst-sound-exact} の比は厳密に \(1/3\) で上から抑えられ、
+  \begin{equation}
+  \label{eq:sound-causality}
+  0<c_{s}(\mathbf{x})<\frac{c\,\Omega(\mathbf{x})^{2}}{\sqrt{3}}<\,c\,\Omega(\mathbf{x})^{2}=c_{\mathrm{light}}(\mathbf{x}).
+  \end{equation}
+  を強制する。超相対論的剛体極限（\(\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}\gg m^{2}c^{4}\)）では \(c_{s}\to c\Omega^{2}/\sqrt{3}\) となり、DSTの座標光速 \(c\Omega^{2}\) でスケールされた相対論的放射音速と厳密に一致する。
+  \item \textbf{非相対論的ボゴリューボフ・スペクトル、ランダウ速度、およびヒーリング長：} \(\lambda_{\mathrm{int}}\hbar^{2}c^{2}\rho_{0}=2mc^{2}gn_{\mathrm{loc}}\ll m^{2}c^{4}\) のとき、式~\eqref{eq:bog-det} は符号付き時間ボゴリューボフ分散
+  \begin{equation}
+  \label{eq:dst-bog-nr}
+  \hbar\omega(\mathbf{k})
+  =\sqrt{\left(\frac{|\Omega|^{3}\hbar^{2}k^{2}}{2m}\right)\left(\frac{|\Omega|^{3}\hbar^{2}k^{2}}{2m}+2g\,|\Omega|^{4}n_{\mathrm{flat}}\right)},
+  \end{equation}
+  に還元され、座標音速、ランダウ臨界速度 \(v_{L}=\min_{k}(\omega/k)\)、および座標ヒーリング長 \(\xi_{\mathrm{flat}}\) を与える：
+  \begin{equation}
+  \label{eq:cs-xi-nr}
+  v_{L}(\mathbf{x})=c_{s}(\mathbf{x})
+  =\Omega(\mathbf{x})^{2}\sqrt{\frac{g n_{\mathrm{loc}}}{m}}
+  =|\Omega(\mathbf{x})|^{7/2}\sqrt{\frac{g n_{\mathrm{flat}}}{m}},
+  \qquad
+  \xi_{\mathrm{flat}}(\mathbf{x})
+  =|\Omega(\mathbf{x})|\,\xi_{\mathrm{loc}}
+  =\frac{|\Omega(\mathbf{x})|\,\hbar}{\sqrt{2mg n_{\mathrm{loc}}}}.
+  \end{equation}
+  \(\xi_{\mathrm{flat}}=|\Omega|\,\xi_{\mathrm{loc}}\) はDSTの座標空間定規 \(dx=|\Omega|\,dx_{\mathrm{loc}}\) と同一に収縮し、占有双対格子上では \(\xi_{\mathrm{flat}}\ge\sin\delta_{N}\,\xi_{\mathrm{loc}}>0\) で厳密に下から抑えられることに注意せよ。
+\end{enumerate}
+
+\subsection{時間反転障壁にわたる音響（ウンルー）地平の抑制}
+\label{subsec:no-sonic-horizon}
+
+アナログ重力~\cite{unruh1981}では、流動するBECは局所マッハ数 \(\mathcal{M}=|\mathbf{v}_{s}|/c_{s}\) が1を横切るところで音響ブラックホール地平を作り、音響表面重力に支配されるアナログ・ホーキング・フォノン・スペクトルを放射する。DST内部では、\(\mathbf{v}_{s}\) と \(c_{s}\) の \(\Omega\) スケーリングが、重力的時間反転障壁において予期せぬ保護定理を生む。
+
+超流動速度 \(v_{s}=\frac{\hbar|\Omega|^{3}}{m}|\nabla\phi|\)（または \(\frac{\hbar c^{2}\Omega^{4}}{E}|\nabla\phi|\)）と座標音速 \(c_{s}=\Omega^{2}c_{s,\mathrm{loc}}\) を比較すると、局所マッハ数
+\begin{equation}
+\label{eq:dst-mach}
+\mathcal{M}(\mathbf{x})
+\equiv\frac{|\mathbf{v}_{s}(\mathbf{x})|}{c_{s}(\mathbf{x})}
+=|\Omega(\mathbf{x})|\,\frac{\hbar|\nabla\phi(\mathbf{x})|}{m\,c_{s,\mathrm{loc}}(\mathbf{x})}
+\qquad\left(\text{厳密相対論： }\mathcal{M}=\Omega(\mathbf{x})^{2}\,\frac{\hbar c^{2}|\nabla\phi|}{E\,c_{s,\mathrm{loc}}}\right).
+\end{equation}
+が得られる。\(c_{s}\) と \(c_{\mathrm{light}}\) の双方が因子 \(\Omega^{2}\) を運ぶのに対し、\(\mathbf{v}_{s}\) は（座標慣性質量 \(m_{*}=m/|\Omega|^{3}\) から）\(|\Omega|\) の\emph{余分な}冪を運ぶため、次が成り立つ：
+
+\paragraph{定理3（時間反転障壁における音響地平の抑制）。}
+\emph{凝縮体が \(|\Omega(\mathbf{x})|\) が離散格子下限 \(\sin\delta_{N}\ll 1\) へ向かって下降する時間反転障壁に近づくとき、局所マッハ数 \(\mathcal{M}(\mathbf{x})\) は、任意の有界座標位相勾配 \(\nabla\phi\) に対しても、固定固有密度 \(n_{\mathrm{loc}}\) における任意の定常保存質量流束 \(J=n_{\mathrm{flat}}v_{s}=\mathrm{const}\) に対しても（\(n_{\mathrm{flat}}=|\Omega|^{-3}n_{\mathrm{loc}}\) より \(v_{s}=J|\Omega|^{3}/n_{\mathrm{loc}}\) および \(\mathcal{M}=J|\Omega|/(n_{\mathrm{loc}}c_{s,\mathrm{loc}})\)）、\(|\Omega(\mathbf{x})|\) に比例して低下する。したがってDSTの重力的時間反転障壁は、音響キリング地平を誘起するのではなく、超音速流を能動的に抑制する。}
+
+この流体力学的振る舞いを鏡映するのはDSTの重力的二重零極値性~\cite{dst-qg}である。\(f(r)=\Omega(r)^{2}\) が \(r_{n}^{\mathrm{null}}\) で表面重力 \(\kappa_{\mathrm{surf}}=|\Omega\Omega'|=0\) の二重零を持つため、重力背景もそれを横切る定常凝縮体も、永続的ホーキング地平を形成しない。
+
+% ============================================================================
+\section{符号付き時間ボース--アインシュタイン熱力学と同心殻凝縮}
+\label{sec:thermo}
+% ============================================================================
+
+\subsection{位相空間不変性と有界DSTトルマン上限}
+\label{subsec:tolman}
+
+静的でゆっくり変化する符号付き時間場 \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\) 内部の大域熱・拡散平衡にある理想（またはハートリー--フォック）ボース気体を考える。平坦通常チャート上では、正準座標 \((\mathbf{x},\mathbf{p})\) は局所固有座標 \((\mathbf{x}_{\mathrm{loc}},\mathbf{p}_{\mathrm{loc}})\) と \(d^{3}x_{\mathrm{loc}}=|\Omega(\mathbf{x})|^{-3}d^{3}x\) および \(\mathbf{p}_{\mathrm{loc}}=|\Omega(\mathbf{x})|\mathbf{p}\) で関係し、その位相空間体積要素は\emph{恒等的に不変}である：
+\begin{equation}
+\label{eq:liouville-inv}
+\frac{d^{3}x_{\mathrm{loc}}\,d^{3}p_{\mathrm{loc}}}{(2\pi\hbar)^{3}}
+=\frac{\bigl(|\Omega|^{-3}d^{3}x\bigr)\bigl(|\Omega|^{3}d^{3}p\bigr)}{(2\pi\hbar)^{3}}
+=\frac{d^{3}x\,d^{3}p}{(2\pi\hbar)^{3}}.
+\end{equation}
+各一粒子モードは正の座標エネルギー \(E(\mathbf{x},\mathbf{p})=|\Omega(\mathbf{x})|\,\epsilon_{\mathrm{loc}}(\mathbf{p}_{\mathrm{loc}})\)（\(\epsilon_{\mathrm{loc}}(\mathbf{p}_{\mathrm{loc}})=\sqrt{c^{2}\mathbf{p}_{\mathrm{loc}}^{2}+m^{2}c^{4}}\)）を持つ。平坦チャート上の大域平衡は空間的に一様な座標温度 \(T_{\infty}\) と一様な座標化学ポテンシャル \(\mu_{\infty}\) でパラメトライズされ、ボース--アインシュタイン占有数は
+\begin{equation}
+\label{eq:dst-be-dist}
+n_{B}(\mathbf{x},\mathbf{p})
+=\frac{1}{\exp\!\left(\dfrac{E(\mathbf{x},\mathbf{p})-\mu_{\infty}}{k_{B}T_{\infty}}\right)-1}
+=\frac{1}{\exp\!\left(\dfrac{\epsilon_{\mathrm{loc}}(\mathbf{p}_{\mathrm{loc}})-\mu_{\mathrm{loc}}(\mathbf{x})}{k_{B}T_{\mathrm{loc}}(\mathbf{x})}\right)-1},
+\end{equation}
+となり、符号付き時間トルマン--エーレンフェスト--クライン関係~\cite{tolman1930}を確立する：
+\begin{equation}
+\label{eq:dst-tolman}
+T_{\mathrm{loc}}(\mathbf{x})=\frac{T_{\infty}}{|\Omega(\mathbf{x})|},
+\qquad
+\mu_{\mathrm{loc}}(\mathbf{x})=\frac{\mu_{\infty}}{|\Omega(\mathbf{x})|}.
+\end{equation}
+GRではシュヴァルツシルト因子 \(\sqrt{1-r_{s}/r}\to 0\) が事象地平で \(T_{\mathrm{loc}}\to\infty\) を強制するのに対し、DSTの離散双対格子下限~\eqref{eq:dst-floor} は、最もコンパクトなねじれ星の内部全体にわたっても厳密に有限な温度上限を課す：
+\begin{equation}
+\label{eq:tolman-ceiling}
+T_{\infty}\le T_{\mathrm{loc}}(\mathbf{x})\le\frac{T_{\infty}}{\sin\delta_{N}}<\infty.
+\end{equation}
+
+\subsection{臨界密度、\texorpdfstring{\(|\Omega|^{3}\)}{|Omega| cubed} スケーリングの \texorpdfstring{\(T_{c}\)}{Tc}、および同心障壁殻凝縮}
+\label{subsec:shell-condensation}
+
+非相対論的領域（\(k_{B}T_{\mathrm{loc}}\ll mc^{2}\)）では、局所臨界 \(\mu_{\infty}=mc^{2}|\Omega(\mathbf{x})|\) で~\eqref{eq:dst-be-dist} を正準運動量 \(\mathbf{p}\) について積分し、置換 \(\mathbf{q}=|\Omega(\mathbf{x})|^{3/2}\mathbf{p}\)（\(d^{3}p=|\Omega|^{-9/2}d^{3}q\)）を用いると、厳密な平坦チャート臨界密度
+\begin{equation}
+\label{eq:nc-flat}
+n_{c,\mathrm{flat}}(\mathbf{x})
+=\int\frac{d^{3}p}{(2\pi\hbar)^{3}}\,\frac{1}{\exp\!\left(\dfrac{|\Omega(\mathbf{x})|^{3}\mathbf{p}^{2}}{2mk_{B}T_{\infty}}\right)-1}
+=\frac{1}{|\Omega(\mathbf{x})|^{9/2}}\,\zeta\!\left(\frac32\right)\left(\frac{mk_{B}T_{\infty}}{2\pi\hbar^{2}}\right)^{3/2}
+=\frac{n_{c,\mathrm{loc}}(\mathbf{x})}{|\Omega(\mathbf{x})|^{3}},
+\end{equation}
+が得られる（\(\zeta(3/2)\approx 2.6124\)）。~\eqref{eq:nc-flat} を反転すると、どの密度を固定するかに応じて二つの異なる座標臨界温度が分離される：
+\begin{equation}
+\label{eq:tc-scaling}
+T_{c,\infty}(n_{\mathrm{loc}})
+=|\Omega(\mathbf{x})|\,\frac{2\pi\hbar^{2}}{mk_{B}}\left(\frac{n_{\mathrm{loc}}}{\zeta(3/2)}\right)^{2/3},
+\qquad
+T_{c,\infty}(n_{\mathrm{flat}})
+=|\Omega(\mathbf{x})|^{3}\,\frac{2\pi\hbar^{2}}{mk_{B}}\left(\frac{n_{\mathrm{flat}}}{\zeta(3/2)}\right)^{2/3}.
+\end{equation}
+固定局所固有密度 \(n_{\mathrm{loc}}\) では \(T_{c,\infty}\) は単に \(|\Omega|\) で赤方偏移し、固定平坦チャート密度 \(n_{\mathrm{flat}}\) では、固有体積収縮 \(|\Omega|^{-3}\) と熱的赤方偏移の組み合わせが \(T_{c,\infty}\) に \(|\Omega|^{3}\) を乗じる。
+
+不均一重力場全体にわたって大域ボソン正値性 \(n_{B}(\mathbf{x},\mathbf{p})\ge 0\) を強制すると、はるかに劇的なDST固有現象が現れる。~\eqref{eq:dst-be-dist} の分母の正値性は
+\begin{equation}
+\label{eq:global-mu-bound}
+\mu_{\infty}\le\inf_{\mathbf{x}}E(\mathbf{x},\mathbf{0})
+=mc^{2}\,\min_{\mathbf{x}}|\Omega(\mathbf{x})|.
+\end{equation}
+を要求する。弱い重力場（至るところで \(0<\beta<\pi/2\)）では \(\Omega(r)=\cos\beta(r)\) は内側へ単調減少するため、大域最小は中心 \(r=0\) にあり、凝縮はニュートン重力やGRと同様にコアで核形成する。しかし強場多層ねじれ星では、中心構成ポテンシャルが第一時間反転閾値
+\begin{equation}
+\label{eq:u0-null}
+U_{0}^{\mathrm{null}}=\sinh^{2}\!\left(\frac{\pi}{2\sqrt{2}}\right)\approx 1.832266,
+\end{equation}
+を超え、\(\beta(r)\) を \(\pi/2,\,3\pi/2,\,\dots\) を越えて交互の正時間・負時間層へ駆動する~\cite{dst-main,dst-qg}。星の内部では \(|\Omega(r)|=|\cos\beta(r)|\) は\emph{もはや中心で最小化されない}。それは負時間峰 \(\beta=\pi,\,2\pi,\,\dots\) で \(1\) へ向かって再び上昇し、その大域下限 \(\Omega_{0}=\sin\delta_{N}\) を球状時間反転障壁殻 \(r=r_{n}^{\mathrm{null}}\) 上で正確に達成する。
+
+\paragraph{定理4（同心障壁殻ボース--アインシュタイン凝縮）。}
+\emph{\(\max U>U_{0}^{\mathrm{null}}\) の多層ねじれ星内部の大域熱平衡では、化学ポテンシャル上限は障壁下限 \(\mu_{\infty}^{\max}=mc^{2}\sin\delta_{N}\) にロックされる。時間反転障壁から離れたすべての半径（\(|\Omega(r)|>\sin\delta_{N}\)）で、局所化学ポテンシャル欠損は厳密に正である：}
+\begin{equation}
+\label{eq:mu-deficit}
+\Delta\mu_{\mathrm{loc}}(r)
+\equiv mc^{2}-\mu_{\mathrm{loc}}(r)
+=mc^{2}\left(1-\frac{\sin\delta_{N}}{|\Omega(r)|}\right)>0.
+\end{equation}
+\emph{したがってボース--アインシュタイン凝縮は強場ねじれ星の中心では核形成せず、時間反転障壁 \(r=r_{n}^{\mathrm{null}}\) まわりの四次ポテンシャル溝に局在する同心球状凝縮殻として核形成し、障壁間峰 \(|\Omega|\approx 1\) にわたる非凝縮熱的ボソン層によって分離される。}
+
+この同心殻トポロジーは、古典四次ポテンシャル最小 \(\Phi_{\mathrm{eff}}(r)=-\frac{c^{2}}{4}(1-\cos^{4}\beta(r))\) の量子統計的対応物であり、それもまたあらゆる障壁 \(r_{n}^{\mathrm{null}}\) で大域深さ \(-\frac{c^{2}}{4}(1-\sin^{4}\delta_{N})\) を達成する。
+
+% ============================================================================
+\section{時間反転障壁におけるボソン--フェルミオン位相二分法}
+\label{sec:dichotomy}
+% ============================================================================
+
+\subsection{球面トーラス等長と \texorpdfstring{\(V_{\mathrm{geom}}\)}{V\_geom} の厳密消滅}
+\label{subsec:tortoise}
+
+球対称ねじれ星 \(\Omega=\Omega(r)\) では、~\eqref{eq:dst-kg-gp-hermitian} で角調和 \(\psi(\mathbf{x})=(u_{r}(r)/r)Y_{\ell m}(\theta,\varphi)\) を分離し、トーラス座標 \(dr_{*}=dr/\Omega(r)^{2}\) とユニタリ動径等長~\cite{dst-qg}
+\begin{equation}
+\label{eq:boson-tortoise-iso}
+\tilde{u}(r_{*})\equiv\Omega(r)\,u_{r}(r),
+\qquad
+\int_{0}^{\infty}|u_{r}(r)|^{2}\,dr=\int|\tilde{u}(r_{*})|^{2}\,dr_{*},
+\end{equation}
+を導入すると、厳密な微分恒等式（プライムは \(d/dr_{*}\)）
+\begin{equation}
+\label{eq:tortoise-deriv}
+\frac{d^{2}}{dr^{2}}\bigl(\Omega\tilde{u}\bigr)
+=\frac{1}{\Omega^{3}}\left[\tilde{u}''+\left(\frac{\Omega''}{\Omega}-\frac{2(\Omega')^{2}}{\Omega^{2}}\right)\tilde{u}\right]
+=\frac{1}{\Omega^{3}}\bigl(\tilde{u}''-V_{\mathrm{geom}}(r_{*})\,\tilde{u}\bigr),
+\qquad
+V_{\mathrm{geom}}(r_{*})\equiv\Omega\left(\frac{1}{\Omega}\right)''.
+\end{equation}
+が得られる。~\eqref{eq:boson-tortoise-iso}--\eqref{eq:tortoise-deriv} を~\eqref{eq:dst-kg-gp-hermitian} へ代入すると、動径 \(s\) 波（\(\ell=0\)）DST-KG-GP方程式（線形セクターでは任意の \(\ell\)）は、トーラス線上の一次元シュレーディンガー型方程式へ恒等的に還元される：
+\begin{equation}
+\label{eq:radial-tortoise-kg}
+-\hbar^{2}c^{2}\tilde{u}''(r_{*})
++\left[
+  \hbar^{2}c^{2}V_{\mathrm{geom}}(r_{*})
+  +\frac{\hbar^{2}c^{2}\ell(\ell+1)\Omega(r)^{4}}{r^{2}}
+  +m^{2}c^{4}\Omega(r)^{2}
+\right]\tilde{u}(r_{*})
++\frac{m^{2}c^{4}g}{2\pi E}\,\frac{\Omega(r)^{4}}{r^{2}}|\tilde{u}|^{2}\tilde{u}
+=E^{2}\tilde{u}(r_{*}).
+\end{equation}
+
+\(\Omega(r)\approx\kappa_{\Omega}(r-r_{0}^{\mathrm{null}})\)（最外点質量障壁で \(\kappa_{\Omega}\approx 2.0842/r_{s}\)~\cite{dst-qg}）である任意の連続時間反転障壁近傍では、\(dr_{*}=dr/\Omega^{2}\) の積分が \(r_{*}\approx -[\kappa_{\Omega}^{2}(r-r_{0}^{\mathrm{null}})]^{-1}\to -\infty\) および \(\Omega(r_{*})=-1/(\kappa_{\Omega}r_{*})\) を与える。したがって \(\Omega(r_{*})^{-1}=-\kappa_{\Omega}r_{*}\) は \(r_{*}\) の厳密一次関数となり、厳密な相殺
+\begin{equation}
+\label{eq:vgeom-zero}
+V_{\mathrm{geom}}(r_{*})=\Omega(r_{*})\frac{d^{2}}{dr_{*}^{2}}\bigl(-\kappa_{\Omega}r_{*}\bigr)\equiv 0.
+\end{equation}
+が証明される。\(\mu\equiv mc/(\hbar\kappa_{\Omega})\) とおくと、連続障壁近傍の線形動径ボソン方程式は厳密に斥力的な共形逆二乗問題
+\begin{equation}
+\label{eq:boson-conformal}
+-\frac{d^{2}\tilde{u}}{dr_{*}^{2}}+\frac{\mu^{2}}{r_{*}^{2}}\,\tilde{u}=\frac{E^{2}}{\hbar^{2}c^{2}}\,\tilde{u}.
+\end{equation}
+へ恒等的に還元される。~\eqref{eq:boson-conformal} を同一背景におけるDSTディラック方程式~\cite{dst-qg}
+\begin{equation}
+\label{eq:dirac-conformal}
+-\frac{d^{2}\psi_{\pm}}{dr_{*}^{2}}+\frac{\mu(\mu\mp 1)}{r_{*}^{2}}\,\psi_{\pm}=\frac{E^{2}}{\hbar^{2}c^{2}}\,\psi_{\pm}.
+\end{equation}
+と比較せよ。ディラック・フェルミオンが（\emph{線形}符号付き質量 \(m\Omega\beta_{D}\) の微分が生む）スピン結合引力シフト \(-\mu/r_{*}^{2}\) を含む超対称パートナー対へ分裂するのに対し、スカラー・ボソンは位相シフト零の厳密正\emph{二次}質量ポテンシャル \(+\mu^{2}/r_{*}^{2}\) のみを見る。
+
+\subsection{ボソン的ジャキウ--レッビ・モードの不在と厳密偶奇格子散乱パリティ}
+\label{subsec:even-odd}
+
+占有離散双対格子（\(N>4\)）上では、\(\Omega\) は除外された零サイト \(r_{n}^{\mathrm{null}}\) を横切って \(\Omega_{+}>0\) から \(\Omega_{-}<0\) へ不連続に跳躍する。これは鋭く反証可能な\textbf{ボソン--フェルミオン位相二分法}を生む：
+
+\begin{enumerate}
+  \item \textbf{基本ボソン的ジャキウ--レッビ表面零モードは存在しない。}
+  質量ディラック・フェルミオンでは、\(M(r_{*})=m\Omega(r_{*})\) が離散障壁を横切って符号変化し、サブギャップエネルギー \(|E|<mc^{2}\Omega_{0}\) に厳密な \((2+1)\) 次元カイラル・ジャキウ--レッビ表面バンドを束縛し、その縮退は面積則 \(\mathcal{N}_{\mathrm{surf}}\propto A_{n}/(\lambda_{C}\Omega_{0})^{2}\) に従う~\cite{jackiw-rebbi1976,dst-qg}。基本スカラー・ボソンでは、~\eqref{eq:radial-tortoise-kg} の質量項 \(m^{2}c^{4}\Omega^{2}\) は \(\Omega\) について\emph{偶}である。それは段を横切って符号反転せず、\(mc^{2}\min(|\Omega_{+}|,|\Omega_{-}|)\) より下に位相零モードを束縛しない。代わりにボソンはエネルギー帯 \(mc^{2}\Omega_{0}<E<mc^{2}\) の非位相的動径溝状態に蓄積する（定理~4）。（障壁厚を超える結合半径を持つクーパー対や \(^{4}\mathrm{He}\) 核などの\emph{複合}ボソンでは、構成ディラック・フェルミオンは \(m\Omega\beta_{D}\) の符号反転に感応したままであり、\(S^{2}(r_{n}^{\mathrm{null}})\) 上の対形成ジャキウ--レッビ表面超流動を許す。）
+
+  \item \textbf{厳密偶数 \(N\) 透過対奇数 \(N\) バンドギャップおよびフレネル反射。}
+  一次元自由ボソン波（またはボゴリューボフ・フォノン）が、平坦チャート動径方程式 \(-w''+\bigl[m^{2}c^{2}/(\hbar^{2}\Omega^{2})-E^{2}/(\hbar^{2}c^{2}\Omega^{4})\bigr]w=0\)（\(w=r\chi_{0}\)）内で離散障壁段 \(\Omega(r)=\Omega_{+}\)（\(r>0\)）から \(\Omega(r)=\Omega_{-}\)（\(r<0\)）へ遭遇する場合を考える。\(r=0\) での \(w\) と \(w'\) の連続性は動径確率流 \(J_{r}\propto\operatorname{Im}(w^{*}w')\) を保存し、波数
+  \begin{equation}
+  \label{eq:q-pm}
+  q_{\pm}(E)=\frac{\sqrt{E^{2}-m^{2}c^{4}\Omega_{\pm}^{2}}}{\hbar c\,\Omega_{\pm}^{2}},
+  \end{equation}
+  と厳密ユニタリ反射・透過確率
+  \begin{equation}
+  \label{eq:boson-rt}
+  \mathcal{R}_{B}(E)=\left(\frac{q_{+}-q_{-}}{q_{+}+q_{-}}\right)^{2},
+  \qquad
+  \mathcal{T}_{B}(E)=\frac{4q_{+}q_{-}}{(q_{+}+q_{-})^{2}},
+  \qquad
+  \mathcal{R}_{B}(E)+\mathcal{T}_{B}(E)=1.
+  \end{equation}
+  を与える。DSTの二つの離散格子パリティ類~\eqref{eq:dst-floor} に対して~\eqref{eq:boson-rt} を評価すると、\(N\) の偶奇に対する顕著な算術依存が明らかになる：
+  \begin{itemize}
+    \item \textbf{偶数 \(N\)（対称符号反転 \(\Omega_{-}=-\Omega_{+}\)）：} \(\Omega_{-}^{2}=\Omega_{+}^{2}=\Omega_{0}^{2}\) であるため \(q_{-}(E)=q_{+}(E)\) が恒等的に成り立ち、
+    \begin{equation}
+    \label{eq:even-N-trans}
+    \mathcal{R}_{B}^{\mathrm{even}}(E)=0,
+    \qquad
+    \mathcal{T}_{B}^{\mathrm{even}}(E)=1
+    \qquad\bigl(\forall\,E>mc^{2}\Omega_{0}\bigr).
+    \end{equation}
+    が得られる。質量基本ボソンは偶数 \(N\) 時間反転障壁を\emph{完全透過}で横切るのに対し、同質量のディラック・フェルミオンは部分反射 \(\mathcal{R}_{F}(E)=(mc^{2}\Omega_{0}/E)^{2}>0\) を被る~\cite{dst-qg}。
+    \item \textbf{奇数 \(N\)（非対称符号反転 \(\Omega_{-}/\Omega_{+}=-3+O(\delta_{N}^{2})\) または \(-1/3+O(\delta_{N}^{2})\)~\cite{dst-main,dst-qg}）：} \(\Omega_{-}^{2}\approx 9\Omega_{+}^{2}\)（\(|\Omega_{-}|>|\Omega_{+}|\) をとる）であるため、二つの非自明現象が現れる。
+    (a)~帯 \(mc^{2}|\Omega_{+}|<E<mc^{2}|\Omega_{-}|\approx 3mc^{2}|\Omega_{+}|\) における\emph{奇数 \(N\) 全反射バンドギャップ}（\(q_{-}\) が純虚となり \(\mathcal{R}_{B}^{\mathrm{odd}}(E)=1\)）；および
+    (b)~すべての高エネルギー \(E\gg 3mc^{2}|\Omega_{+}|\)（および質量零ボソンやボゴリューボフ・フォノンの全エネルギー）で \(q_{+}/q_{-}\to\Omega_{-}^{2}/\Omega_{+}^{2}=n_{+}/n_{-}=9\) となり、普遍フレネル反射上限
+    \begin{equation}
+    \label{eq:odd-N-fresnel}
+    \mathcal{R}_{B}^{\mathrm{odd}}(E\to\infty)=\left(\frac{9-1}{9+1}\right)^{2}=\frac{16}{25}=0.64,
+    \qquad
+    \mathcal{T}_{B}^{\mathrm{odd}}(E\to\infty)=\frac{9}{25}=0.36.
+    \end{equation}
+    を与える。
+  \end{itemize}
+\end{enumerate}
+したがって、時間反転障壁を横切るボソン散乱は偶奇双対格子 \(N\) の厳密なパリティ判別子として働き、同時にあらゆるエネルギーでボソン物質とフェルミオン物質を区別する。
+
+% ============================================================================
+\section{諸スケールにわたる自己重力凝縮体：崩壊制止、核飽和、および銀河重力}
+\label{sec:scales}
+% ============================================================================
+
+\subsection{特異カウプ崩壊の不在：地平なき多層ボソンねじれ星}
+\label{subsec:no-kaup}
+
+一般相対論では、質量 \(m\) の自由スカラー・ボソンの自己重力ボース--アインシュタイン凝縮体（ボソン星）は、総質量がカウプ限界 \(M_{\mathrm{Kaup}}\approx 0.633\,M_{P}^{2}/m\)~\cite{kaup1968}（例えば \(m=10^{-10}\,\mathrm{eV}/c^{2}\) で \(M_{\mathrm{Kaup}}\approx 0.846\,M_{\odot}\)）を超えるとブラックホールへ重力崩壊する。物理的には、局在半径 \(R\) がコンプトン波長 \(\lambda_{C}=\hbar/(mc)\) に近づくとき崩壊が起きる。そこでは相対論的運動エネルギー \(T_{\mathrm{rel}}\sim\hbar c/R\) が、\(GMm>\mathcal{O}(\hbar c)\) になると非有界なニュートン／GR引力 \(-GMm/R\) に勝てなくなる。
+
+DSTはこの物理を弱重力・強重力の\emph{双方}のコンパクトネスで変える：
+\begin{enumerate}
+  \item \textbf{弱場ポストニュートン軟化。} \(\sinh^{2}(\beta/\sqrt{2})=U\) から \(\Omega=\cos\beta=1-U+\tfrac12 U^{2}-\tfrac{3}{10}U^{3}+O(U^{4})\) を展開すると、DSTの有界有効ポテンシャルと力変調因子の厳密弱場級数が得られる：
+  \begin{equation}
+  \label{eq:weak-softening}
+  \Phi_{\mathrm{eff}}(U)
+  =-\frac{c^{2}}{4}\bigl(1-\cos^{4}\beta\bigr)
+  =-c^{2}U+2c^{2}U^{2}-\frac{14}{5}c^{2}U^{3}+O(U^{4}),
+  \qquad
+  \kappa(\beta)=1-4U+\frac{42}{5}U^{2}+O(U^{3}).
+  \end{equation}
+  GRではポストニュートン自己重力が引力を強化しコンパクト星を不安定化するのと鮮烈に対照的に、DSTの先頭非線形補正 \(+2c^{2}U^{2}>0\) は\emph{斥力的}であり、すでに正時間領域（\(0<\beta<\pi/2\)）内部で重力自己引力を軟化する。
+
+  \item \textbf{強場有界性と地平なき多層ボソンねじれ星。} \(\Phi_{\mathrm{eff}}(\mathbf{x})\ge -c^{2}/4\) が \((0,\infty)\) 上の至るところで成り立つため、尺度 \(R\ll\lambda_{C}\) に局在する凝縮体の半相対論的ボソンあたりエネルギーは
+  \begin{equation}
+  \label{eq:kaup-arrest}
+  \frac{E_{\mathrm{eff}}(R)}{N_{\mathrm{bos}}}
+  \ge\frac{\hbar c}{R}-\frac{1}{4}mc^{2}\xrightarrow{R\to 0}+\infty
+  \qquad(\forall\,M>0),
+  \end{equation}
+  に従い、定理~1の厳密離散格子エネルギー下限 \(E\ge mc^{2}\sin\delta_{N}>0\) によって厳密に補強される。総質量 \(M\) が \(M_{\mathrm{Kaup}}\) をどれだけ超えても、\(R\to 0\) への特異崩壊は厳密に禁じられる。中心コンパクトネスが \(U_{0}^{\mathrm{null}}\approx 1.8323\)（点質量外部に対し \(r_{0}^{\mathrm{null}}\approx 0.5458\,\ell_{G}\approx 0.2729\,r_{s}\)）を超えると、内部は負時間（\(\Omega<0\)）に入り、重力を外向き斥力へ反転させ、凝縮体をDSTの外部光子球 \(r_{\mathrm{ph}}\approx 1.083\,r_{s}\) および影衝撃パラメータ \(b_{\mathrm{crit}}\approx 5.593\,GM/c^{2}\)（シュヴァルツシルトより \(7.6\%\) 大きい）に囲まれた\emph{地平なき多層ボソンねじれ星}へと組織化する~\cite{dst-main,dst-qg}。
+\end{enumerate}
+
+類似の特異点制止は、引力相互作用気体（\(a_{s}<0\)、例えば \(^{7}\mathrm{Li}\) や \(^{85}\mathrm{Rb}\)）における実験室「ボーズノバ」崩壊にも適用される。特異零距離接触ポテンシャル \(-|g|\delta^{(3)}(\mathbf{r})\) は平坦空間3Dグロス--ピタエフスキー汎関数を \(R\to 0\) で下から非有界にするのに対し、あらゆる基本DST対相互作用は滑らかな有界上限 \(|V(r)|\le |k_{\mathrm{pair}}|/(4\ell)\) を運び、点状密度発散を防ぐ。
+
+\subsection{核チャンネル・ボソン凝縮とハードコア飽和}
+\label{subsec:nuclear-bec}
+
+フェムトメートル尺度では、DSTは同一の構成則 \(\sinh^{2}(\beta_{\mathrm{nuc}}/\sqrt{2})=\ell_{\mathrm{nuc}}/r\) を核質量チャンネルへ適用し、第一時間反転障壁を \(\tfrac12\,\mathrm{fm}<r_{\mathrm{nuc},0}^{\mathrm{null}}<1\,\mathrm{fm}\) の内部に置く~\cite{dst-main}。\(r_{\mathrm{nuc},0}^{\mathrm{null}}\) の内側では、負時間斥力が滑らかで有界なハードコアを作り、核密度飽和を駆動し、原子核を原始ねじれ星として模型化する。ボソン核凝縮体――例えば励起軽核における \(\alpha\) 粒子（\(^{4}\mathrm{He}\) 核）クラスター凝縮（例：\(^{12}\mathrm{C}\) の \(0_{2}^{+}\) ホイル状態）や中性子星クラストにおけるスピン一重項 \(^{1}S_{0}\) 中性子対超流動――に対し、この負時間障壁は無限ハード球ポテンシャルを仮定することなく内在的短距離斥力コアを与え、稠密ボソン核物質を安定化しつつラザフォード転回距離（\(29\text{--}30\,\mathrm{fm}\)）を外側正時間領域にきれいに保つ。
+
+\subsection{銀河および宇宙論スケール：ファジー暗黒物質BECの陳腐化と転回閉じ込め}
+\label{subsec:galactic-cosmo}
+
+標準宇宙論では、超軽量スカラーBEC（\(m\sim 10^{-22}\,\mathrm{eV}/c^{2}\)、「ファジー暗黒物質」）がキロパーセク・ソリトン・コアと平坦銀河回転曲線を生成すると提案されてきた~\cite{hu2000}。しかしDST内部では、平坦銀河回転曲線と厳密バリオン的タリー--フィッシャー漸近 \(v_{\infty}^{4}=GM_{\mathrm{b}}a_{0}\) は、双対三次元球面 \(S^{3}\cong\mathrm{SU}(2)\) の双対方向コンパクト化から直接生じる~\cite{dst-main,dst-galactic}：
+\begin{equation}
+\label{eq:dst-galactic}
+v^{2}(r)=v_{\mathrm{bar}}^{2}(r)\,x\coth x,
+\qquad
+x=\frac{r}{R}=\sqrt{\frac{a_{0}}{g_{N}(r)}},
+\qquad
+R=\sqrt{\frac{GM_{\mathrm{b}}}{a_{0}}},
+\end{equation}
+暗黒物質ハローは零であり、\(g_{N}=a_{0}\) における反証可能な遷移増強 \(1.31<\coth 1<1.32\) を持つ。したがってDSTは超軽量暗黒物質BEC種の天体物理学的必要を取り除く。
+
+逆に、巨視的バリオンまたはスカラー凝縮体をDSTの結合した銀河・宇宙論ポテンシャル~\cite{dst-cosmo} に置くと、その大半径振る舞いは双曲構成重ね合わせ \(\sinh^{2}(\beta/\sqrt{2})=U_{\mathrm{loc}}+U_{\mathrm{global}}\)（\(U_{\mathrm{global}}(r)=r^{2}/(2L_{U}^{2})\)、\(L_{U}=c/(\sqrt{\Omega_{\Lambda}}H_{0})\approx 5.12\,\mathrm{Gpc}\)）によって一意に固定される。孤立した銀河 \(x\coth x\) パッチは対数閉じ込めポテンシャル \(\Phi_{\mathrm{DST}}(r)\simeq v_{\infty}^{2}\ln(r/R)\) を持つ一方、正時間大域勾配（\(\partial_{r}\beta>0\)、\(0<\beta<\pi/2\)）を加えると \(U_{\mathrm{tot}}\) は静的零重力転回半径
+\begin{equation}
+\label{eq:rzg}
+r_{\mathrm{ZG}}^{\mathrm{DST}}\approx\frac{(GM_{\mathrm{b}}a_{0})^{1/4}}{\sqrt{\Omega_{\Lambda}}H_{0}}\propto M_{\mathrm{b}}^{1/4},
+\end{equation}
+における一意な大域最小で正則化され、ギガパーセク距離でねじれ星障壁に双対な観測者相対の宇宙論的時間反転溝 \(r_{0}^{\mathrm{null}}\approx 8\text{--}10\,\mathrm{Gpc}\) に至る~\cite{dst-cosmo}。
+
+% ============================================================================
+\section{コンパクト双対セクター・コヒーレンス、スピノル凝縮体、および実験室上限}
+\label{sec:dual-coherence}
+% ============================================================================
+
+\subsection{スピン \texorpdfstring{\(0\)}{0} 一重項ボソン対スピン \texorpdfstring{\(F\)}{F} 双対スピノル凝縮体}
+\label{subsec:spinor-bec}
+
+DSTの双対スピノル存在論は、スカラー凝縮体とスピノルBECの間に鋭い代数的線引きを行う：
+\begin{itemize}
+  \item \textbf{スピン \(0\) 複合ボソン（\(^{4}\mathrm{He}\)、一重項クーパー対）：} 対形成双対スピノルは一意な \(\mathrm{SU}(2)\) 不変反対称一重項線 \(\mathbb{C}\varepsilon\subset\mathbb{C}^{2}\otimes\mathbb{C}^{2}\) を占有する~\cite{dst-qg,dst-helium}。あらゆる \(M\in\mathrm{SU}(2)\) に対し \((M\otimes M)\varepsilon=(\det M)\varepsilon=\varepsilon\) であるため、スピン \(0\) 凝縮体は内部双対回転子ステップ \(R_{\mathrm{dual}}(2\pi/N,\hat{\mathbf{n}})\) のもとで厳密に不変である。
+  \item \textbf{スピン \(F\) スピノルBEC（\(^{23}\mathrm{Na}\)、\(^{87}\mathrm{Rb}\)）：} 共通双対スピノル射線に沿って偏極した \(N_{\mathrm{bos}}\) 原子のコヒーレント・スピン \(F\) 凝縮体は、\(|\zeta\rangle\in\mathrm{Sym}^{2F}(\mathbb{C}^{2})\) を持つ積状態 \(|\zeta\rangle^{\otimes N_{\mathrm{bos}}}\) を占有する。一つの基本横双対格子ステップ \(\Delta\theta=2\pi/N\)（単一スピノル直交反転確率 \(p_{\perp}(1)=\sin^{2}(\pi/N)\) を誘起~\cite{dst-qg}）のもとで、集団多体生存忠実度は \(2FN_{\mathrm{bos}}\) により巨視的に増幅される：
+  \begin{equation}
+  \label{eq:spinor-fidelity}
+  \mathcal{F}_{N}(F,N_{\mathrm{bos}})
+  =\left[\cos^{2}\!\left(\frac{\pi}{N}\right)\right]^{2FN_{\mathrm{bos}}}
+  \simeq\exp\!\left(-\frac{2FN_{\mathrm{bos}}\pi^{2}}{N^{2}}\right),
+  \qquad
+  1-\mathcal{F}_{N}\simeq\frac{2FN_{\mathrm{bos}}\pi^{2}}{N^{2}}.
+  \end{equation}
+  \(N_{\mathrm{bos}}=10^{7}\) 原子の大きなスピン \(1\) 凝縮体でも、プランク尺度双対格子 \(N\gtrsim 10^{19}\) は \(1-\mathcal{F}_{N}\lesssim 2.0\times 10^{-30}\) を与え、量子射影雑音を遥かに下回る一方、\(N\) に対する経験的下界の直接多体スケーリング則を確立する。
+\end{itemize}
+
+さらに、DSTの符号付き時間ディラック演算子~\cite{dst-qg} をスピン \(F\) 凝縮体へ結合すると、二つの符号付き時間スピン力学署名が得られる：
+\begin{equation}
+\label{eq:spinor-signed-precession}
+\boldsymbol{\omega}_{L}(\mathbf{x})=-\frac{g_{F}\mu_{B}}{\hbar}\,\Omega(\mathbf{x})^{3}\mathbf{B},
+\qquad
+H_{\mathrm{SO}}^{\pm}(\Omega,E)=g_{\mathrm{SO}}^{\pm}(\Omega,E)\,\mathbf{F}\cdot(\nabla\Omega\times\mathbf{P}),
+\end{equation}
+ここで \(g_{\mathrm{SO}}^{\pm}(\Omega,E)=\frac{\Omega^{3}(2E\pm mc^{2}\Omega)}{(E\pm mc^{2}\Omega)^{2}}\) は弱正時間（\(\Omega\to 1\)、\(E\to mc^{2}\)）における厳密 \(3/2\) ド・ジッター測地スピン--軌道歳差を再現し、任意の負時間障壁 \(\Omega<0\) を横切って磁気ラーモア歳差と重力スピン--軌道結合の双方を反転する。
+
+\subsection{コンパクト双対3-トーラス \texorpdfstring{\((\mathbb{Z}/N\mathbb{Z})^{3}\)}{(Z/NZ)3} の熱的凍結アウト}
+\label{subsec:dual-freezeout}
+
+ウィントナーのトレース障害により、正準交換 \([X^{\nu},P_{\mu}]=i\hbar\delta^{\nu}_{\mu}\) は連続平坦通常チャート上に排他的に宿り、コンパクト双対ヒルベルト空間 \(\mathcal{H}_{N}^{\otimes 3}=\ell^{2}((\mathbb{Z}/N\mathbb{Z})^{3})\) は有限ワイル双対性と巡回畳み込みを担う~\cite{dst-qg,dst-atg}。ボソンが \(\mathbf{k}\in(\mathbb{Z}/N\mathbb{Z})^{3}\) 上に内部双対巻き数分散 \(\varepsilon_{\mathrm{dual}}(\mathbf{k})\ge 0\)（一意基底状態 \(\varepsilon_{\mathrm{dual}}(\mathbf{0})=0\)、第一励起スペクトルギャップ \(\Delta_{\mathrm{dual}}>0\)；例えば離散ラプラシアン \(\varepsilon_{\mathrm{dual}}(\mathbf{k})=E_{\mathrm{dual}}\sum_{a=1}^{3}[1-\cos(2\pi k_{a}/N)]\) で \(\Delta_{\mathrm{dual}}=E_{\mathrm{dual}}[1-\cos(2\pi/N)]\)）を運ぶなら、固定 \(\mu_{\infty}=mc^{2}|\Omega|\) における非凝縮平坦チャート密度は双対巻き数セクターにわたる離散和へ因子化する：
+\begin{equation}
+\label{eq:dual-torus-nc}
+n_{c,\mathrm{flat}}(T_{\infty})
+=\frac{1}{|\Omega|^{9/2}}\left(\frac{mk_{B}T_{\infty}}{2\pi\hbar^{2}}\right)^{3/2}
+\sum_{\mathbf{k}\in(\mathbb{Z}/N\mathbb{Z})^{3}}
+\operatorname{Li}_{3/2}\!\left(\mathrm{e}^{-\varepsilon_{\mathrm{dual}}(\mathbf{k})/(k_{B}T_{\infty})}\right),
+\end{equation}
+ここで \(\operatorname{Li}_{3/2}(z)=\sum_{j=1}^{\infty}z^{j}j^{-3/2}\) である。\(\mathcal{H}_{N}^{\otimes 3}\) はコンパクトかつギャップ付きであるため、\(k_{B}T_{\infty}\ll\Delta_{\mathrm{dual}}\) のときあらゆる \(\mathbf{k}\neq\mathbf{0}\) 項は \(\mathrm{e}^{-\Delta_{\mathrm{dual}}/(k_{B}T_{\infty})}\) で指数的に抑制される。双対3-トーラスはその一様 \(\mathbf{k}=\mathbf{0}\) モードへきれいに凍結し、余次元赤外発散に対して巨視的3D通常チャートBECを保護する。逆に極端高温領域 \(k_{B}T_{\infty}\gg\max\varepsilon_{\mathrm{dual}}\) では、すべての \(N^{3}\) 双対巻き数状態が等しく占有され、臨界密度を \(N^{3}\) 倍し、\(T_{c,\infty}\) を因子 \(N^{-2}\) で押し下げる。
+
+\subsection{精密実験室制約：\texorpdfstring{\(\ell_{Q}\)}{l\_Q}、原子散乱、および崩壊重力デコヒーレンス}
+\label{subsec:lab-bounds}
+
+DSTの精密原子枠組みは、パラメータ自由の静電長をライスナー--ノルドシュトロム電荷時空長 \(\ell_{E}=\ell_{Q}=\sqrt{Gk}\,e/c^{2}=\sqrt{\alpha}\,\ell_{P}\approx 1.381\times 10^{-36}\,\mathrm{m}\)（\(\lambda_{Q}=\ell_{Q}/a_{0}\approx 2.609\times 10^{-26}\)）へ固定する~\cite{dst-shell,dst-helium,dst-sodium}。すべての原子・ファンデルワールス・原子間散乱分離が \(r\gtrsim a_{0}\gg\ell_{Q}\) を満たすため、超低温気体（\(^{4}\mathrm{He}\)、\(^{23}\mathrm{Na}\)、\(^{87}\mathrm{Rb}\)）の \(s\) 波散乱長 \(a_{s}\) に対する符号付き時間静電補正は \(\delta a_{s}/a_{s}\sim O(\ell_{Q}/a_{0})\sim 10^{-26}\) で抑えられる。一方、原子BECを安定化する短距離パウリ斥力は、DSTの双対スピノル反結合非対称性 \((E_{-}-H_{AA})/(H_{AA}-E_{+})=(1+S)/(1-S)>1\)~\cite{dst-helium} からきれいに生じる。
+
+最後に、超低温BEC干渉計はDSTのCPTP崩壊重力境界~\cite{dst-qg} の最も鋭い実験室プローブを与える。重力加速度 \(a_{\mathrm{diss}}^{i}=-\Omega^{3}c^{2}\partial_{i}\Omega\) がコンプトン率位相バイアスCPTPチャンネル \(\Gamma(m)=\lambda\,mc^{2}/\hbar\) を介して実現されるなら、地球重力（\(g_{\oplus}\approx 9.807\,\mathrm{m\,s^{-2}}\)）内のすべての原子は厳密な加熱およびデコヒーレンス上限~\cite{dst-qg} に従う：
+\begin{equation}
+\label{eq:bec-collapse-bounds}
+\dot{E}_{\mathrm{heat}}=\frac{\hbar\,g_{\oplus}^{2}}{2\lambda c^{2}},
+\qquad
+\gamma_{\mathrm{decoh}}^{(1)}\le\frac{m\,(g_{\oplus}\Delta z)^{2}}{2\lambda\hbar c^{2}}.
+\end{equation}
+\(\lambda=1\) でも質量非依存加熱パワーは \(\dot{E}_{\mathrm{heat}}\approx 5.64\times 10^{-50}\,\mathrm{W}\)（温度ドリフト \(\dot{T}=\dot{E}_{\mathrm{heat}}/(\tfrac32 k_{B})\approx 2.72\times 10^{-27}\,\mathrm{K\,s^{-1}}\)）であり、秒規模の \(10\,\mathrm{nK}\) BECに対しても完全に無視できる。鉛直腕分離 \(\Delta z=0.5\,\mathrm{m}\) の \(^{87}\mathrm{Rb}\) 原子干渉計では、単原子デコヒーレンス上限は \(\lambda=1\) で \(\gamma_{\mathrm{decoh}}^{(1)}\lesssim 1.83\times 10^{-7}\,\mathrm{s}^{-1}\)（DST離散格子 \(\lambda=N\gtrsim 10^{19}\) では \(1.83\times 10^{-26}\,\mathrm{s}^{-1}\) へ下降）である。特に、鉛直に \(\Delta z=0.5\,\mathrm{m}\) 分離した最大エンタングル \(N_{\mathrm{bos}}=10^{6}\) 巨視的NOON重ね合わせでは、集団率は \(\lambda=1\) で \(\sim 0.18\,\mathrm{s}^{-1}\) へスケールし（将来の巨視的物質波実験で検証可能）、一方 \(\lambda=N\gtrsim 10^{19}\) は集団率を \(2\times 10^{-20}\,\mathrm{s}^{-1}\) 未満に保つ。
+
+% ============================================================================
+\section{標準BECとの比較、存在論的境界、および総括台帳}
+\label{sec:ledger}
+% ============================================================================
+
+表~\ref{tab:comparison} は標準（ニュートン／GR）ボース--アインシュタイン凝縮とDSTとの全スケールにわたる鋭い構造的対照を要約し、表~\ref{tab:ledger} は厳密導出・観測入力・理論的境界を分ける認識論的台帳を記録する。
+
+\begin{table}[ht]
+\centering
+\caption{標準（ニュートン／GR）BECと二重時空理論BECの主要な構造的対照。}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}L{0.23\textwidth}L{0.34\textwidth}L{0.37\textwidth}@{}}
+\toprule
+物理的特徴 & 標準ニュートン／GR BEC & 二重時空理論（DST）BEC \\
+\midrule
+超流動循環と渦度 &
+\(\oint\mathbf{v}_{s}\cdot d\mathbf{l}=(h/m)w\)；渦芯外で厳密に非回転（\(\nabla\times\mathbf{v}_{s}=\mathbf{0}\)） &
+重み付き量子化 \(\oint(\mathbf{v}_{s}/\Omega^{4})\cdot d\mathbf{l}=(hc^{2}/E)w\)；渦なし流でも固有渦度 \(\boldsymbol{\omega}_{s}=4(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\neq\mathbf{0}\) \\
+\addlinespace
+音響（ウンルー）地平 &
+\(|\mathbf{v}_{s}|=c_{s}\) で形成され、アナログ・ホーキング・フォノンを放射 &
+局所マッハ数 \(\mathcal{M}\propto|\Omega|\) が障壁 \(r_{n}^{\mathrm{null}}\) で低下し、音速地平を抑制（\(\kappa_{\mathrm{surf}}=0\)） \\
+\addlinespace
+局所トルマン温度 &
+シュヴァルツシルト事象地平で発散（\(T_{\mathrm{loc}}\to\infty\)） &
+離散双対格子上で厳密有界上限 \(T_{\infty}\le T_{\mathrm{loc}}\le T_{\infty}/\sin\delta_{N}<\infty\) \\
+\addlinespace
+強場核形成幾何 &
+ブラックホール地平形成まで \(r=0\) でコア凝縮 &
+時間反転障壁 \(r=r_{n}^{\mathrm{null}}\) に局在する同心球状凝縮殻（定理~4） \\
+\addlinespace
+障壁トポロジーと散乱 &
+ボソン・フェルミオン双方に対する事象地平での一方向吸収 &
+ボソン--フェルミオン二分法：ボソン的ジャキウ--レッビ零モードなし；\(\mathcal{T}_{B}^{\mathrm{even}}=1\) 対奇数 \(N\) バンドギャップおよび \(\mathcal{R}_{B}^{\mathrm{odd}}\to 16/25\) \\
+\addlinespace
+自己重力崩壊 &
+\(M_{\mathrm{Kaup}}\approx 0.633\,M_{P}^{2}/m\) 超でカウプ不安定性がブラックホールを形成 &
+弱場軟化（\(+2c^{2}U^{2}\)）、エネルギー下限 \(E\ge mc^{2}\sin\delta_{N}\)、および負時間斥力が地平なきボソンねじれ星を形成 \\
+\addlinespace
+銀河回転曲線 &
+超軽量BEC（「ファジー」）暗黒物質（\(m\sim 10^{-22}\,\mathrm{eV}\)）を援用 &
+バリオン的 \(S^{3}\) 双対コンパクト性 \(v^{2}=v_{\mathrm{bar}}^{2}\,x\coth x\) で説明；暗黒物質BECは不要 \\
+\addlinespace
+内部スピノル・コヒーレンス &
+双対角離散化のない連続 \(\mathrm{SU}(2)\) &
+\(2FN_{\mathrm{bos}}\) 増幅された離散ステップ非忠実度 \(2FN_{\mathrm{bos}}\pi^{2}/N^{2}\)；\(\boldsymbol{\omega}_{L}\) および \(3/2\) 測地 \(H_{\mathrm{SO}}\) の符号付き時間反転 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{導出・外部入力・理論的境界の認識論的総括台帳。}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}L{0.22\textwidth}L{0.72\textwidth}@{}}
+\toprule
+区分 & 内容 \\
+\midrule
+代数的・解析的導出 &
+平坦チャート・エルミートDST-KG-GP演算子 \(\hat{\mathcal{K}}_{\mathrm{KG}}\) と厳密離散格子エネルギー下限 \(E\ge mc^{2}\sin\delta_{N}>0\)；
+非相対論的DST-GPE（\(m_{*}=m/|\Omega|^{3}\)、\(g_{\mathrm{eff}}=g|\Omega|^{4}\)）と双対枝加速度同値 \(\mathbf{a}=-\Omega^{3}c^{2}\nabla\Omega\)；
+重み付き循環量子化 \(\oint(\mathbf{v}_{s}/\Omega^{4})\cdot d\mathbf{l}=(hc^{2}/E)w\) と枠勾配渦度 \(\boldsymbol{\omega}_{s}=4(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\)；
+厳密相対論的ボゴリューボフ音速 \(c_{s}<c\Omega^{2}/\sqrt{3}<c\Omega^{2}\) と障壁マッハ数抑制 \(\mathcal{M}\propto|\Omega|\)；
+リウヴィル位相空間不変性、有界トルマン上限 \(T_{\mathrm{loc}}\le T_{\infty}/\sin\delta_{N}\)、\(T_{c,\infty}=|\Omega|^{3}T_{c,0}(n_{\mathrm{flat}})\)、および同心障壁殻凝縮；
+連続障壁近傍で \(V_{\mathrm{geom}}=\Omega(\Omega^{-1})''\equiv 0\) となるユニタリ・トーラス還元、ボソン--フェルミオン・ジャキウ--レッビ二分法、\(\mathcal{T}_{B}^{\mathrm{even}}=1\)、および奇数 \(N\) バンドギャップと \(\mathcal{R}_{B}^{\mathrm{odd}}\to 16/25\)；
+弱場軟化 \(\Phi_{\mathrm{eff}}=-c^{2}U+2c^{2}U^{2}+O(U^{3})\)、特異カウプ崩壊の不在、スピノル忠実度 \(1-\mathcal{F}_{N}\simeq 2FN_{\mathrm{bos}}\pi^{2}/N^{2}\)、および \((\mathbb{Z}/N\mathbb{Z})^{3}\) のギャップ付き凍結アウト。 \\
+\midrule
+観測入力 &
+万有引力定数 \(G\)、微細構造定数 \(\alpha\)（\(\ell_{Q}=\sqrt{\alpha}\,\ell_{P}\) を固定）、核尺度 \(\ell_{\mathrm{nuc}}\)、銀河加速度尺度 \(a_{0}\)、宇宙論尺度 \(L_{U}=c/(\sqrt{\Omega_{\Lambda}}H_{0})\)、双対格子整数 \(N>4\)（およびその偶奇）、ボソン質量 \(m\)、\(s\) 波散乱長 \(a_{s}\)、双対巻き数ギャップ \(\Delta_{\mathrm{dual}}\)。 \\
+\midrule
+明示的境界 &
+相対論的量子場のスピン--統計定理は有限次元 \(\mathbb{C}^{2}\) のみからは導出されない（複合ボソン・パリティ \((-1)^{2k}=+1\) はフェルミオン双対スピノル交換に依拠）；
+液体 \(^{4}\mathrm{He}\) における \(T_{\mathrm{BEC}}=3.134\,\mathrm{K}\) から \(T_{\lambda}=2.1768\,\mathrm{K}\) への強相関下方シフトは理想／弱相互作用ボゴリューボフ理論の外に残る；
+~\eqref{eq:dst-kg-gp-hermitian} に結合した非線形ポアソン--DST方程式 \(\nabla^{2}\sinh^{2}(\beta/\sqrt{2})=-(4\pi G/c^{2})\rho_{\mathrm{BEC}}\) を解く完全自己無撞着動的バックリアクションによる多層ボソンねじれ星プロファイルは将来の数値計算に委ねる；
+有限 \(\lambda\) CPTP崩壊重力と厳密ユニタリ符号付き時間重力の区別は~\eqref{eq:bec-collapse-bounds} に支配される経験的問題として残る。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{結論}
+\label{sec:conclusions}
+% ============================================================================
+
+ボース--アインシュタイン凝縮を二重時空理論の内部に埋め込むと、弱場――\(\Omega\to 1\) で静電的符号付き時間シフトが \(10^{-26}\) 水準に留まる領域――における実験室超低温原子物理の検証済み予言はすべて保たれつつ、強場における凝縮体の巨視的流体力学・熱力学・障壁トポロジー・重力的運命が変換される。
+
+六つのDST固有結論が際立つ。第一に、平坦チャート・エルミートDST-KG-GP演算子は \(\Omega\) の多項式であり、厳密エネルギー下限 \(E\ge mc^{2}\sin\delta_{N}>0\) を強制し、素朴な非回転流を \(\Omega^{-4}\) 重み付き循環量子化と固有枠勾配渦度 \(\boldsymbol{\omega}_{s}=4(\nabla\ln|\Omega|)\times\mathbf{v}_{s}\) で置き換える。第二に、ボゴリューボフ・フォノンは正時間・負時間の両層で厳密亜光速因果律 \(c_{s}<c\Omega^{2}/\sqrt{3}\) に従い、局所マッハ数 \(\mathcal{M}\propto|\Omega|\) の低下が時間反転障壁にわたる音響ウンルー地平を抑制する。第三に、離散双対角量子化はトルマン温度を \(T_{\infty}/\sin\delta_{N}\) で上から抑え、強場凝縮を恒星原点から障壁 \(r_{n}^{\mathrm{null}}\) まわりの同心球殻へ移す。第四に、基本ボソンは時間反転障壁においてディラック・フェルミオンに対する鋭い位相二分法を示し――ジャキウ--レッビ表面零モードを持たず、偶数 \(N\) 段を単位確率で透過し、奇数 \(N\) バンドギャップと \(16/25\) フレネル反射上限を露出する。第五に、ポストニュートン軟化（\(+2c^{2}U^{2}\)）と負時間斥力は特異カウプ・ブラックホール崩壊を廃して地平なき多層ボソンねじれ星へ導き、双対 \(S^{3}\) 銀河重力は超軽量BEC暗黒物質の必要を消す。第六に、スピノル凝縮体は \(2FN_{\mathrm{bos}}\) 増幅で離散双対ステップにコヒーレントに結合し、ラーモアおよび \(3/2\) 測地スピン--軌道歳差の双方の符号付き時間反転を受け、ギャップ付きコンパクト双対3-トーラスは低温熱力学からきれいに凍結アウトする。
+
+\clearpage
+\begin{thebibliography}{22}
+\raggedright
+
+\bibitem{dst-main}
+二重時空理論：符号付き時間と地平なき重力の代数的存在論（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/double-spacetime-theory-ja.pdf}.
+
+\bibitem{dst-qg}
+双四元数二重時空における量子重力：双対スピノル存在論、符号付き時間、および地平なき多層重力（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-quantum-gravity-ja.pdf}.
+
+\bibitem{dst-shell}
+符号付き静電力による電子殻の球面溝：共有結合、金属結合、および結晶（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-electron-shell-ja.pdf}.
+
+\bibitem{dst-galactic}
+暗黒物質なしの銀河回転曲線、\(S^{3}\) 対数図トルク、不規則銀河、および逆転銀河：二重時空理論における一般力学枠組み（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-galactic-rotation-ja.pdf}.
+
+\bibitem{dst-cosmo}
+二重時空理論における超長距離弱斥力：正時間枠角勾配、宇宙論的時間反転溝、およびコンパクト \(S^{3}\) 中和（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-cosmological-repulsion-ja.pdf}.
+
+\bibitem{dst-atg}
+算術テンソル幾何学と二重時空理論の双対ヒルベルト空間統合：巡回畳み込みテンソル、有限ワイル対、および素数別スペクトル幾何（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-arithmetic-tensor-geometry-ja.pdf}.
+
+\bibitem{dst-helium}
+二重時空理論におけるヘリウム：相関基底状態、パラヘリウム--オルソヘリウム・スペクトル、電磁応答、および低温量子統計（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-002helium-ja.pdf}.
+
+\bibitem{dst-sodium}
+二重時空理論におけるナトリウム：コア--価電子構造、アルカリ分光、BCC金属凝集、および複合ボソン \(^{23}\mathrm{Na}\)（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-011sodium-ja.pdf}.
+
+\bibitem{bose1924}
+S.~N.~Bose,
+``Plancks Gesetz und Lichtquantenhypothese,''
+\emph{Zeitschrift f\"ur Physik} \textbf{26}, 178--181 (1924).
+
+\bibitem{einstein1924}
+A.~Einstein,
+``Quantentheorie des einatomigen idealen Gases,''
+\emph{Sitzungsberichte der Preussischen Akademie der Wissenschaften}, 261--267 (1924); 3--14 (1925).
+
+\bibitem{london1938}
+F.~London,
+``The \(\lambda\)-phenomenon of liquid helium and the Bose--Einstein degeneracy,''
+\emph{Nature} \textbf{141}, 643--644 (1938).
+
+\bibitem{tolman1930}
+R.~C.~Tolman and P.~Ehrenfest,
+``Temperature equilibrium in a static gravitational field,''
+\emph{Physical Review} \textbf{36}, 1791--1798 (1930).
+
+\bibitem{bogoliubov1947}
+N.~N.~Bogoliubov,
+``On the theory of superfluidity,''
+\emph{Journal of Physics (USSR)} \textbf{11}, 23--32 (1947).
+
+\bibitem{gross1961}
+E.~P.~Gross,
+``Structure of a quantized vortex in boson systems,''
+\emph{Il Nuovo Cimento} \textbf{20}, 454--477 (1961);
+L.~P.~Pitaevskii,
+``Vortex lines in an imperfect Bose gas,''
+\emph{Soviet Physics JETP} \textbf{13}, 451--454 (1961).
+
+\bibitem{kaup1968}
+D.~J.~Kaup,
+``Klein--Gordon geon,''
+\emph{Physical Review} \textbf{172}, 1331--1342 (1968).
+
+\bibitem{ruffini1969}
+R.~Ruffini and S.~Bonazzola,
+``Systems of self-gravitating particles in general relativity and the concept of an equation of state,''
+\emph{Physical Review} \textbf{187}, 1767--1783 (1969).
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number \(1/2\),''
+\emph{Physical Review D} \textbf{13}, 3398--3409 (1976).
+
+\bibitem{unruh1981}
+W.~G.~Unruh,
+``Experimental black-hole evaporation?,''
+\emph{Physical Review Letters} \textbf{46}, 1351--1353 (1981).
+
+\bibitem{anderson1995}
+M.~H.~Anderson, J.~R.~Ensher, M.~R.~Matthews, C.~E.~Wieman, and E.~A.~Cornell,
+``Observation of Bose--Einstein condensation in a dilute atomic vapor,''
+\emph{Science} \textbf{269}, 198--201 (1995).
+
+\bibitem{davis1995}
+K.~B.~Davis, M.-O.~Mewes, M.~R.~Andrews, N.~J.~van Druten, D.~S.~Durfee, D.~M.~Kurn, and W.~Ketterle,
+``Bose--Einstein condensation in a gas of sodium atoms,''
+\emph{Physical Review Letters} \textbf{75}, 3969--3973 (1995).
+
+\bibitem{hu2000}
+W.~Hu, R.~Barkana, and A.~Gruzinov,
+``Fuzzy cold dark matter: The wave properties of ultralight particles,''
+\emph{Physical Review Letters} \textbf{85}, 1158--1161 (2000).
+
+\end{thebibliography}
+
+\end{document}
