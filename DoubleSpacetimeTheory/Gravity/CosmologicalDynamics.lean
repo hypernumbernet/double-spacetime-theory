@@ -553,17 +553,12 @@ theorem decelerating_era_negative_U_obstruction {G ρ_act c L_U r : ℝ}
 ### Part 3: Algebraic Scale-Freedom No-Go Theorem for `L_U` and `a₀`
 ============================================================================ -/
 
-/-- One-parameter null-ideal scale endomorphism `Σ_λ(a + b e₄) = a + (λ b) e₄` on the
-projective geometric algebra `G(3,1,1)`. -/
-def PGA.scaleAut (lam : ℝ) (x : PGA) : PGA :=
-  ⟨x.re, lam • x.eps⟩
-
-/-- Algebraic Scale-Freedom No-Go Theorem for `G(3,1,1)`:
-for every `λ ≠ 0`, `Σ_λ` is an exact reversion-preserving `ℝ`-algebra automorphism of
-`G(3,1,1)` fixing the entire biquaternion algebra `Cl(3,1)` pointwise, preserving all
-null-vector relations, and rescaling every displacement translator linearly as
-`Σ_λ(T(a)) = T(λ a)`. Consequently, no purely algebraic invariant of `Cl(3,1)` or
-`G(3,1,1)` can fix any dimensionful length `L_U` or acceleration `a₀`. -/
+/-- Algebraic Scale-Freedom No-Go Theorem for `G(3,1,1)`, re-exported from
+`PGA.pga_scale_automorphism`. For every `λ ≠ 0`, `Σ_λ` is an exact
+reversion-preserving `ℝ`-algebra automorphism fixing `Cl(3,1)` pointwise and sending
+`T(a)` to `T(λ a)`. Consequently no purely algebraic invariant of `G(3,1,1)` fixes a
+dimensionful length `L_U` or acceleration `a₀`. A nonzero rest mass selects the Compton
+wavenumber and breaks this freedom (`PGA.comptonWavenumber`, `PGA.translatorGeom`). -/
 theorem pga_scale_automorphism {lam : ℝ} (hlam : lam ≠ 0) :
     (∀ x y : PGA, PGA.scaleAut lam (x + y) = PGA.scaleAut lam x + PGA.scaleAut lam y) ∧
     (∀ x y : PGA, PGA.scaleAut lam (x * y) = PGA.scaleAut lam x * PGA.scaleAut lam y) ∧
@@ -573,33 +568,8 @@ theorem pga_scale_automorphism {lam : ℝ} (hlam : lam ≠ 0) :
     (∀ x : PGA, PGA.rev (PGA.scaleAut lam x) = PGA.scaleAut lam (PGA.rev x)) ∧
     (∀ a₀ a₁ a₂ a₃ : ℝ,
       PGA.scaleAut lam (PGA.translator a₀ a₁ a₂ a₃) =
-        PGA.translator (lam * a₀) (lam * a₁) (lam * a₂) (lam * a₃)) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro x y; ext <;> simp [PGA.scaleAut, smul_add]
-  · intro x y; ext
-    · simp [PGA.scaleAut]
-    · simp [PGA.scaleAut, smul_add, mul_smul_comm, smul_mul_assoc]
-  · intro r x; ext
-    · simp [PGA.scaleAut]
-    · simp [PGA.scaleAut, smul_smul, mul_comm]
-  · intro x; ext
-    · simp [PGA.scaleAut]
-    · simp [PGA.scaleAut, smul_smul, inv_mul_cancel₀ hlam]
-  · intro a; ext <;> simp [PGA.scaleAut, PGA.emb]
-  · intro x; ext
-    · simp [PGA.scaleAut, PGA.rev]
-    · simp [PGA.scaleAut, PGA.rev, map_smul, gradeInv_smul]
-  · intro a₀ a₁ a₂ a₃
-    obtain ⟨hN0, hN1, hN2, hN3⟩ := PGA.N_eq
-    ext
-    · simp [PGA.scaleAut, PGA.translator, PGA.transBiv, hN0, hN1, hN2, hN3]
-    · simp only [PGA.scaleAut, PGA.translator, PGA.transBiv, PGA.add_eps, PGA.one_eps, zero_add,
-        PGA.smul_eps, hN0, hN1, hN2, hN3, smul_add, smul_smul]
-      have h0 : lam * (a₀ / 2) = lam * a₀ / 2 := by ring
-      have h1 : lam * (a₁ / 2) = lam * a₁ / 2 := by ring
-      have h2 : lam * (a₂ / 2) = lam * a₂ / 2 := by ring
-      have h3 : lam * (a₃ / 2) = lam * a₃ / 2 := by ring
-      rw [h0, h1, h2, h3]
+        PGA.translator (lam * a₀) (lam * a₁) (lam * a₂) (lam * a₃)) :=
+  PGA.pga_scale_automorphism hlam
 
 /-- Scale invariance of the dimensionless IR coupling `η = c² / (L_U a₀)` under simultaneous
 length-acceleration rescaling `(L_U, a₀) ↦ (λ L_U, λ⁻¹ a₀)`, and exact peak-repulsion

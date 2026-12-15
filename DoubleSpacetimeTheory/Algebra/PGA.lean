@@ -1,7 +1,10 @@
 import DoubleSpacetimeTheory.Algebra.DualMap
+import Mathlib.LinearAlgebra.TensorProduct.Associator
 
 /-!
-# Projective Geometric Algebra `G(3,1,1)`: null extension, Poincaré algebra, translators, and motors
+# Projective Geometric Algebra `G(3,1,1)`
+
+Null extension, Poincaré algebra, translators, motors, and scale automorphisms.
 
 Adjoining a single null vector `e₄` (`e₄² = 0`, `{e₄, e_μ} = 0`) to the 16-dimensional
 biquaternion algebra `ℍ ⊗ ℍ ≅ Cl(3,1)` produces the 32-dimensional projective geometric
@@ -568,6 +571,79 @@ theorem motor_unitary_and_relational_space (R : PGA)
     rw [mul_assoc', ← mul_assoc' Mb, hMb1, one_mul']
   exact ⟨hMa1, hMa2, hrel, hcomp⟩
 
+/-! ### Scale automorphisms of the null ideal -/
+
+/-- One-parameter null-ideal endomorphism `Σ_λ(a + b e₄) = a + (λ b) e₄`.
+It is an algebra automorphism for every `λ ≠ 0` (`pga_scale_automorphism`); at `λ = 0`
+it collapses the translation ideal and is not invertible. -/
+def scaleAut (lam : ℝ) (x : PGA) : PGA :=
+  ⟨x.re, lam • x.eps⟩
+
+/-- `Σ_λ` rescales displacement translators linearly, including at `λ = 0`:
+`Σ_λ(T(a)) = T(λ a)`. -/
+lemma scaleAut_translator (lam a₀ a₁ a₂ a₃ : ℝ) :
+    scaleAut lam (translator a₀ a₁ a₂ a₃) =
+      translator (lam * a₀) (lam * a₁) (lam * a₂) (lam * a₃) := by
+  obtain ⟨hN0, hN1, hN2, hN3⟩ := N_eq
+  ext
+  · simp [scaleAut, translator, transBiv, hN0, hN1, hN2, hN3]
+  · simp only [scaleAut, translator, transBiv, add_eps, one_eps, zero_add,
+      smul_eps, hN0, hN1, hN2, hN3, smul_add, smul_smul]
+    have h0 : lam * (a₀ / 2) = lam * a₀ / 2 := by ring
+    have h1 : lam * (a₁ / 2) = lam * a₁ / 2 := by ring
+    have h2 : lam * (a₂ / 2) = lam * a₂ / 2 := by ring
+    have h3 : lam * (a₃ / 2) = lam * a₃ / 2 := by ring
+    rw [h0, h1, h2, h3]
+
+/-- Algebraic scale-freedom of `G(3,1,1)`: for every `λ ≠ 0`, `Σ_λ` is an exact
+reversion-preserving `ℝ`-algebra automorphism, fixing `Cl(3,1)` pointwise and sending
+`T(a)` to `T(λ a)`. No purely algebraic invariant of `G(3,1,1)` therefore fixes a
+dimensionful length. A nonzero rest mass selects one scale; see `MassCondition`. -/
+theorem pga_scale_automorphism {lam : ℝ} (hlam : lam ≠ 0) :
+    (∀ x y : PGA, scaleAut lam (x + y) = scaleAut lam x + scaleAut lam y) ∧
+    (∀ x y : PGA, scaleAut lam (x * y) = scaleAut lam x * scaleAut lam y) ∧
+    (∀ r : ℝ, ∀ x : PGA, scaleAut lam (r • x) = r • scaleAut lam x) ∧
+    (∀ x : PGA, scaleAut lam⁻¹ (scaleAut lam x) = x) ∧
+    (∀ a : Bi, scaleAut lam (emb a) = emb a) ∧
+    (∀ x : PGA, rev (scaleAut lam x) = scaleAut lam (rev x)) ∧
+    (∀ a₀ a₁ a₂ a₃ : ℝ,
+      scaleAut lam (translator a₀ a₁ a₂ a₃) =
+        translator (lam * a₀) (lam * a₁) (lam * a₂) (lam * a₃)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro x y; ext <;> simp [scaleAut, smul_add]
+  · intro x y; ext
+    · simp [scaleAut]
+    · simp [scaleAut, smul_add, mul_smul_comm, smul_mul_assoc]
+  · intro r x; ext
+    · simp [scaleAut]
+    · simp [scaleAut, smul_smul, mul_comm]
+  · intro x; ext
+    · simp [scaleAut]
+    · simp [scaleAut, smul_smul, inv_mul_cancel₀ hlam]
+  · intro a; ext <;> simp [scaleAut, emb]
+  · intro x; ext
+    · simp [scaleAut, rev]
+    · simp [scaleAut, rev, map_smul, gradeInv_smul]
+  · intro a₀ a₁ a₂ a₃
+    exact scaleAut_translator lam a₀ a₁ a₂ a₃
+
+/-- At `λ = 0`, `Σ_0` kills `e₄` and is not injective, so it is not an inverse scaling. -/
+theorem scaleAut_zero_not_injective :
+    scaleAut 0 e4 = 0 ∧ e4 ≠ 0 := by
+  refine ⟨?_, ?_⟩
+  · ext <;> simp [scaleAut, e4]
+  · intro h
+    have h1 : (1 : Bi) = 0 := by simpa [e4] using congrArg eps h
+    let reLm : Quat →ₗ[ℝ] ℝ :=
+      { toFun := fun q => q.re, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
+    let f : Bi →ₗ[ℝ] ℝ :=
+      (TensorProduct.lid ℝ ℝ).toLinearMap.comp (TensorProduct.map reLm reLm)
+    have hone : f 1 = 1 := by
+      rw [Algebra.TensorProduct.one_def]
+      simp [f, reLm, TensorProduct.map_tmul, TensorProduct.lid_tmul]
+    have hzero : f 1 = 0 := by simp [h1]
+    exact one_ne_zero (hone.symm.trans hzero)
+
 end PGA
 
 /-! ### Parabolic Lorentz null rotor `R_null(t) = 1 + t (iI + J)` in `Cl(3,1)` -/
@@ -575,7 +651,11 @@ end PGA
 /-- The nilpotent parabolic Lorentz generator `K_null = iI + J = B₁⁺ + B₂⁻`. -/
 def nullGen : Bi := biI + bJ
 
-/-- The truncated parabolic Lorentz null rotor `R_null(t) = 1 + t (iI + J)`. -/
+/-- The truncated parabolic Lorentz null rotor `R_null(t) = 1 + t (iI + J)`.
+This is the null shear in the massless little group: a null momentum is fixed by a
+parabolic copy of `ISO(2)`, not by the compact `SU(2)` that fixes a timelike rest
+momentum. The shear does not split off a worldline address; that reconstruction needs
+`Q(p) = -m² ≠ 0` (`PoincareMoment.massive_worldline_reconstruction`). -/
 def nullRotor (t : ℝ) : Bi := 1 + t • nullGen
 
 /-- Nilpotence `(iI + J)² = 0` and exact additive group law

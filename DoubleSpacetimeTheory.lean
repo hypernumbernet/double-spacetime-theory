@@ -4,6 +4,8 @@ import DoubleSpacetimeTheory.Algebra.Cl31
 import DoubleSpacetimeTheory.Algebra.DualMap
 import DoubleSpacetimeTheory.Algebra.MulTable
 import DoubleSpacetimeTheory.Algebra.PGA
+import DoubleSpacetimeTheory.Algebra.PGA.MassCondition
+import DoubleSpacetimeTheory.Algebra.PGA.PoincareMoment
 import DoubleSpacetimeTheory.Kinematics.Rotors
 import DoubleSpacetimeTheory.Kinematics.Sandwich
 import DoubleSpacetimeTheory.Kinematics.Effective

@@ -1,0 +1,252 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[japanese, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{japanese}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont[japanese]{rm}{Noto Sans CJK JP}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+\definecolor{accent}{RGB}{25, 65, 115}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  pdftitle={二重時空理論における射影幾何代数（PGA）の質量条件としての再解釈と二層構造}
+}
+
+% 長い識別子・パスを折り返し可能にする（xurl の \path）
+\newcommand{\code}[1]{\path{#1}}
+\newcommand{\lean}[1]{\path{#1}}
+
+\title{\textbf{\color{accent}二重時空理論（DST）における射影幾何代数（PGA）の\\質量条件としての再解釈と力学・幾何学の二層構造}}
+\author{研究ノート}
+\date{2026年12月15日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+二重時空理論（Double Spacetime Theory; DST）は、背景となる連続時空多様体を拒絶し、32次元射影幾何代数 $G(3,1,1) = \mathrm{Cl}(3,1) \oplus \mathrm{Cl}(3,1)e_4$ の相対モーター $\widetilde{M}_a M_b = T(x_b - x_a)$ によって粒子間の関係的空間を記述する。しかし、並進モーター $T(x)$ をすべての粒子に無条件に付与すると、ハーフミラーを通過した単一光子の位置重ね合わせにおいて「中点崩壊（$T(x_A) + T(x_B) = 2T((x_A+x_B)/2)$）」が生じるほか、有限次元行列代数におけるWintnerのトレース障壁やスケール自己同型 $\Sigma_\lambda$ による長さ尺度の不定性という深刻な数理的壁に直面する。本稿では、PGA並進子を「すべての粒子に配られる座標系」ではなく\textbf{「静止質量 $m \neq 0$ を獲得し未来光円錐から降りた物質が担う有効代数（質量条件）」}として再解釈する定式化を詳細に展開する。具体的には、（1）コンプトン波数 $\lambda_m = mc/\hbar$ による次元整合的固定、（2）ポアンカレ・モーメント分解 $x^\mu = -M^{\mu\nu}p_\nu / m^2$ の非退化条件 $Q(p) = -m^2 \neq 0$、（3）リトルグループの分岐（$\mathrm{SU}(2)$ vs $\mathrm{ISO}(2)$）およびGordon恒等式という3つの数学的必然性を示す。さらに、2粒子・3粒子系における単純な質量重み付き相対モーターの並進不変性の破れを解析することで、\textbf{重心定理と換算質量 $\mu_{ab}$ を担う「力学層 $T_m(x)$」}と、\textbf{逆スケーリング $\Sigma_{1/\lambda_m}$ の可逆性条件（$m \neq 0$）によって入場が許される普遍的かつ弱場等価原理（WEP）に整合的な「幾何学層 $T_{\mathrm{geom}}(x)$」}からなる二層アーキテクチャを確立する。
+\end{abstract}
+
+\section{序論：関係的空間の記帳としての \texorpdfstring{$G(3,1,1)$}{G(3,1,1)} とその適用限界}
+
+二重時空理論（DST）では、世界を収容する実体的な曲がった多様体を排し、各粒子が16次元双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部に双対する一対のミンコフスキー枠（非コンパクト双曲型の通常セクターと、コンパクト楕円型の双対セクター $S^3 \cong \mathrm{SU}(2)$）を保持する。巨視的な空間分離は、ヌル生成子 $e_4$（$e_4^2 = 0, \, \{e_4, e_\mu\} = 0$）を付加した32次元射影幾何代数（PGA）
+\begin{equation}
+  G(3,1,1) = \mathrm{Cl}(3,1) \oplus \mathrm{Cl}(3,1)e_4
+\end{equation}
+におけるユニモジュラー・モーター $M_a = R_a T(x_a)$ によって代数的に記帳される。4つの並進バイベクトル $N_\mu = e_4 e_\mu$ は強ヌル消滅 $N_\mu N_\nu = 0$ を満たす可換イデアル $\mathfrak{n}$ を張るため、並進子は1次で厳密に打ち切られる：
+\begin{equation}
+  T(a) = \exp\!\left(\frac{1}{2}\sum_{\mu=0}^{3} a^\mu N_\mu\right) = 1 + \frac{1}{2}\sum_{\mu=0}^{3} a^\mu N_\mu.
+\end{equation}
+共通の内部ローター $R$（$\widetilde{R}R = 1$）を持つ2粒子 $a, b$ の相対モーターは $\widetilde{M}_a M_b = \widetilde{T}(x_a)T(x_b) = T(x_b - x_a)$ となり、背景座標系の原点を参照することなく相対変位 $x_b - x_a$ を与える。
+
+しかし、このPGA形式を微視的量子現象—とりわけ質量ゼロの光子の干渉や、質量を持つ粒子の位置重ね合わせ—へ無制限に適用すると、代数構造そのものに起因する本質的な破綻が生じる。本稿の目的は、PGAの適用条件をDSTの「質量生成の仕組み（カイラル対合）」と結びつけることで、これらの破綻を解消し、関係的空間の代数に一貫した階層構造を与えることにある。
+
+\section{無制限なPGA適用が引き起こす3つの数理的破綻}
+
+すべての粒子に確定した単一の並進モーター $T(x)$ を割り当てようとすると、以下の3つの数理的障害が発生する。
+
+\subsection{ハーフミラーにおける単一光子の「中点崩壊」}
+
+ハーフミラー（ビームスプリッター）を通過し、経路 $A$（位置 $x_A$）と経路 $B$（位置 $x_B$）の量子的な重ね合わせ状態にある単一光子を考える。もしこの状態に対して、経路 $A$ の並進子 $T(x_A)$ と経路 $B$ の並進子 $T(x_B)$ の線形結合によって重ね合わせを表現しようとすると、強ヌル消滅による1次打ち切りのため、次のように2経路の幾何学的中点にある単一の古典粒子へと縮退してしまう：
+\begin{multline}
+  T(x_A) + T(x_B)
+  = \left(1 + \frac{1}{2}x_A^\mu N_\mu\right) + \left(1 + \frac{1}{2}x_B^\mu N_\mu\right) \\
+  = 2\left(1 + \frac{1}{2}\left(\frac{x_A + x_B}{2}\right)^\mu N_\mu\right)
+  = 2\,T\!\left(\frac{x_A + x_B}{2}\right).
+\end{multline}
+これは、$G(3,1,1)$ の並進子空間そのものが量子的な位置重ね合わせを収容するヒルベルト空間ではないことを示している。
+
+\subsection{スケール自己同型 \texorpdfstring{$\Sigma_\lambda$}{Sigma-lambda} による絶対距離の不定性}
+
+$G(3,1,1)$ の任意の元 $a + b e_4$（$a, b \in \mathrm{Cl}(3,1)$）に対し、ゼロでない実数 $\lambda \neq 0$ をパラメータとする次の写像を考える：
+\begin{equation}
+  \Sigma_\lambda(a + b e_4) \equiv a + (\lambda b) e_4.
+\end{equation}
+$\Sigma_\lambda$ はクリフォード反転と可換な厳密な $\mathbb{R}$-代数自己同型であり、双四元数部分代数 $\mathrm{Cl}(3,1)$ を各点固定したまま、すべての並進子を線形に伸縮させる：
+\begin{equation}
+  \Sigma_\lambda\bigl(T(x)\bigr) = T(\lambda x).
+\end{equation}
+純粋に $G(3,1,1)$ の代数関係だけを見ている限り、長さの絶対スケール $\lambda$ は完全に不定であり、物質の内部状態から距離の物差しを固定することができない。
+
+\subsection{Wintnerのトレース障壁と等時並進子の限界}
+
+有限次元の複素行列 $A, B \in M_n(\mathbb{C})$ に対しては必ず $\mathrm{tr}(AB - BA) = 0 \neq n i = \mathrm{tr}(i I_n)$ が成り立つため、正準交換関係 $[X^\nu, P_\mu] = i\delta^\nu_\mu$ は有限次元の双対スピノル空間 $\mathbb{C}^2$ には実現できない（Wintnerのトレース障壁）。また、相対モーター $\widetilde{M}_a M_b = T(b - a)$ は遅延時間を含まない等時並進子であり、光円錐上の因果伝播を内蔵していない。したがって、質量ゼロ粒子の位置の不定性や干渉は、並進モーター $T(x)$ ではなく、$\mathrm{Cl}(3,1)$ 内の双対セクター $\mathbb{C}^2$ における線形重ね合わせと、未来光円錐フィルター $m(u) = (\|u\|^2, \mathbf{r}(u))$（$Q(m(u)) = 0$）を通じた非加法的投影（平行四辺形恒等式 $m(u+v) + m(u-v) = 2(m(u)+m(v))$）によって担われなければならない。
+
+\section{PGA並進子が静止質量 \texorpdfstring{$m \neq 0$}{m != 0} から出現する3つの数学的必然性}
+
+DSTの量子セクターでは、質量ゼロ粒子（単一の双対スピノル $u \in \mathbb{C}^2$）は未来光円錐 $Q(m(u)) = 0$ 上に永久に拘束されているのに対し、質量を持つ粒子は4成分ディラック・スピノル $\Psi = (u_L, u_R) \in \mathbb{C}^2 \times \mathbb{C}^2$ のカイラル対合によって空間スピンを打ち消し合い、時間的な確率4元流
+\begin{equation}
+  J(u_L, u_R) = m(u_R) + \overline{m(u_L)}, \qquad Q\bigl(J(u_L, u_R)\bigr) = -4\,|\langle u_L, u_R \rangle|^2 \le 0
+\end{equation}
+を形成することで初めて光円錐から降り、静止系と時間的な世界線を獲得する。この存在論的断絶と連動して、PGA並進子 $T(x)$ が静止質量 $m \neq 0$ のときに限り必然的に出現し、$m = 0$ で消滅する3つの数学的必然性が導かれる。
+
+\subsection{次元整合性とスケール自己同型 \texorpdfstring{$\Sigma_\lambda$}{Sigma-lambda} の破れ（コンプトン波数）}
+
+並進子 $T(x) = 1 + \frac{1}{2} x^\mu N_\mu$ において、左項の $1$ は無次元スカラーであるのに対し、座標 $x^\mu$ は長さの次元 $[L]$ を持つ。無次元の代数生成子 $\hat{N}_\mu = \hat{e}_4 e_\mu$ を用いて次元整合的な指数写像を構成するには、逆長さ $[L^{-1}]$ の次元を持つローレンツ不変な結合定数 $\lambda$ が必須となる。単一の自由粒子が固有に持つローレンツ不変な逆長さスケールはコンプトン波数 $\lambda_m = mc/\hbar$ のみであるため、物理的な並進子は必然的に次の形をとる：
+\begin{equation}
+  T_m(x) = \exp\!\left(\frac{mc}{2\hbar} x^\mu \hat{N}_\mu\right) = 1 + \frac{mc}{2\hbar} x^\mu \hat{N}_\mu.
+\end{equation}
+この式において、質量 $m$ は $e_4$ 方向（並進イデアル $\mathfrak{n}$）への結合定数そのものである。
+\begin{itemize}
+  \item \textbf{$m \neq 0$ のとき：} $\lambda_m = mc/\hbar \neq 0$ によってスケール自己同型 $\Sigma_\lambda$ の不定性が破れ、並進イデアル $\mathfrak{n}$ が物理的に開く。
+  \item \textbf{$m = 0$ のとき：} スケール不変（共形不変）な粒子は固有の長さ尺度を持たず、極限 $m \to 0$ において $T_m(x) \to 1 \in \mathrm{Cl}(3,1)$ へと自動的に縮退する。
+\end{itemize}
+さらに、無次元結合 $mc x^\mu/\hbar$ はディラック平面波の位相 $e^{ip_\mu x^\mu/\hbar}$ およびDST量子重力理論におけるコンプトン・ステップ周波数 $\omega_C = mc^2/\hbar$ と完全に同一の尺度を共有する。
+
+\subsection{ポアンカレ・モーメント分解の可逆性条件（\texorpdfstring{$Q(p) = -m^2 \neq 0$}{Q(p) = -m2 != 0}）}
+
+$G(3,1,1)$ の10個のバイベクトルが張るポアンカレ代数 $\mathfrak{so}(3,1) \ltimes \mathbb{R}^{3,1}$ の表現論において、粒子の4元運動量を $p^\mu$、全ローレンツ角運動量テンソルを $M^{\mu\nu}$ とする。粒子が世界線座標 $x^\mu$（並進子 $T(x)$）を持つことは、全角運動量が軌道角運動量と静止系での純粋スピン $S^{\mu\nu}$（直交条件 $S^{\mu\nu}p_\nu = 0$）に分解できることと同値である：
+\begin{equation}
+  M^{\mu\nu} = x^\mu p^\nu - x^\nu p^\mu + S^{\mu\nu}.
+\end{equation}
+与えられた $(p^\mu, M^{\mu\nu})$ から空間位置 $x^\mu$ を逆算するために両辺へ $p_\nu$ を縮約し、DSTのオンシェル条件 $Q(p) = p^\nu p_\nu = -m^2$ を適用すると、次式が得られる：
+\begin{equation}
+  M^{\mu\nu} p_\nu = x^\mu Q(p) - (x \cdot p) p^\mu = -m^2 x^\mu - (x \cdot p) p^\mu.
+\end{equation}
+この線形写像から $x^\mu$ を再構成できるための\textbf{必要十分条件は $m \neq 0$} である。
+\begin{itemize}
+  \item \textbf{$m \neq 0$（非退化）：} $-m^2$ で除すことにより、世界線パラメータ $\tau$ の並進自由度を除いて位置座標が一意に決定される：
+  \begin{equation}
+    x^\mu = -\frac{M^{\mu\nu} p_\nu}{m^2} + \tau \frac{p^\mu}{m}.
+  \end{equation}
+  これにより全モーター $M = R T(x)$ から純粋な双対スピン・ローター $R$ と並進子 $T(x)$ を一意に分離できる。
+  \item \textbf{$m = 0$（階数退化）：} $Q(p) = 0$ となるため、写像 $x^\mu \mapsto -(x \cdot p)p^\mu$ は $p^\mu$ の1次元方向へ潰れ、逆写像が存在しない。したがって質量ゼロ粒子では全角運動量から位置アドレス $T(x)$ を抽出すること自体が数理的に不可能である。
+\end{itemize}
+
+\subsection{リトルグループの分岐とGordon恒等式による裏付け}
+
+この代数・幾何学的分岐は、DSTのディラック・スピノル構造とも厳密に対応する。総ローター $M \in \mathrm{SL}(2,\mathbb{C})$ の極分解 $M = V(\boldsymbol{\alpha})U(\boldsymbol{\theta})$ において、$m \neq 0$ の静止運動量 $\hat{p}_{\mathrm{rest}} = mI_2$ を固定するリトルグループはコンパクトな双対セクター $\mathrm{SU}(2)$ に一致し、静止原点を基準とする相対並進を許容する。対して $m = 0$ のヌル運動量を固定するリトルグループは放物ヌル・ローターを含む非コンパクト群 $\mathrm{ISO}(2)$ へ崩壊し、静止系も原点も固定できない。また、オンシェルGordon恒等式 $m J^\mu = p^\mu (\bar{\Psi}\Psi)$ においても、4元速度 $u^\mu = p^\mu/m$ と固有時間 $\tau$ に沿う並進 $T(\Delta x) = 1 + \frac{\tau}{2m} p^\mu N_\mu$ は分母に $m$ を持つため $m \neq 0$ を前提とする。
+
+\section{2粒子・3粒子系モーターの検証と二層アーキテクチャの確立}
+
+質量依存の並進子 $T_m(x) = 1 + \frac{mc}{2\hbar}x^\mu \hat{N}_\mu$ をそのまま多粒子系（質量 $m_a, m_b, m_c$、座標 $x_a, x_b, x_c$）へ適用すると、異種粒子間で重要な整合性チェックが浮かび上がる。本節ではその破れと解決を通じて、PGAの二層構造を確立する。
+
+\subsection{異種粒子間の単純相対積における並進不変性の破れ}
+
+共通ローター $R$ を持つ2粒子 $M_a = R\,T_{m_a}(x_a), \, M_b = R\,T_{m_b}(x_b)$ の単純な相対積を計算すると、クリフォード反転 $\widetilde{\hat{N}}_\mu = -\hat{N}_\mu$ と $\hat{N}_\mu \hat{N}_\nu = 0$ より次式を得る：
+\begin{equation}
+  \widetilde{M}_a M_b = \left(1 - \frac{m_a c}{2\hbar} x_a^\mu \hat{N}_\mu\right)\left(1 + \frac{m_b c}{2\hbar} x_b^\mu \hat{N}_\mu\right) = 1 + \frac{c}{2\hbar}\left(m_b x_b^\mu - m_a x_a^\mu\right)\hat{N}_\mu.
+\end{equation}
+ここで空間全体を一様に並進 $x_k \mapsto x_k + d$ すると、並進成分は
+\begin{equation}
+  m_b(x_b + d) - m_a(x_a + d) = (m_b x_b - m_a x_a) + (m_b - m_a)d
+\end{equation}
+と変換される。同種粒子（$m_a = m_b$）では不変性が保たれるが、異種粒子（$m_a \neq m_b$、例：電子と陽子）では原点依存項 $(m_b - m_a)d \neq 0$ が残り、背景座標に依存しない関係的空間の公理が破綻する。これは $T_m(x)$ の並進成分 $m x^\mu$ が純粋幾何学座標ではなく質量双極子モーメントであるためである。
+
+\subsection{重心定理と2体換算質量 \texorpdfstring{$\mu_{ab}$}{mu-ab} の自動出現}
+
+$T_m(x)$ が質量モーメントを担う性質は、2体力学においては次の2つの厳密な恒等式を生み出す。
+\begin{enumerate}
+  \item \textbf{合成積による重心定理：} 2粒子の並進子を直接積で合成すると、全質量 $M = m_a + m_b$ と重心座標 $X_{\mathrm{CM}} = (m_a x_a + m_b x_b)/(m_a + m_b)$ を持つ単一の複合粒子モーターへ閉じる：
+  \begin{equation}
+    T_{m_a}(x_a)\,T_{m_b}(x_b) = 1 + \frac{c}{2\hbar}(m_a x_a + m_b x_b)^\mu \hat{N}_\mu = T_{M}(X_{\mathrm{CM}}).
+  \end{equation}
+  これは任意の $n$ 粒子系 $\prod_{k=1}^n T_{m_k}(x_k) = T_{M_{\mathrm{tot}}}(X_{\mathrm{CM}})$ へそのまま一般化される。
+  \item \textbf{対称化相対積による換算質量モーター：} 異種粒子間で並進不変性を回復するには、スケール自己同型 $\Sigma_\lambda$ を用いて相手の質量比 $w_a = m_b/(m_a+m_b), \, w_b = m_a/(m_a+m_b)$ で重み付けする。すると2体換算質量 $\mu_{ab} = m_a m_b/(m_a+m_b)$ が自動的に出現する：
+  \begin{equation}
+    \Sigma_{w_a}\!\bigl(\widetilde{T}_{m_a}(x_a)\bigr)\,\Sigma_{w_b}\!\bigl(T_{m_b}(x_b)\bigr) = 1 + \frac{\mu_{ab} c}{2\hbar}(x_b - x_a)^\mu \hat{N}_\mu = T_{\mu_{ab}}(x_b - x_a).
+  \end{equation}
+  この相対モーターは一様並進 $x_k \mapsto x_k + d$ に対して厳密に不変であり、かつどちらか一方でも質量ゼロ（$m_a \to 0$ または $m_b \to 0$）になると $\mu_{ab} \to 0$ となって $1$ へ消滅する。したがって、質量ある検出器と質量ゼロの光子の間にはPGA相対並進子が張られないことが数式から保証される。
+\end{enumerate}
+
+\subsection{3体コサイクル条件・弱場等価原理と二層アーキテクチャの分離}
+
+さらに3粒子 $a, b, c$（$m_a \neq m_b \neq m_c$）の積を調べると、一般に $\mu_{ab} \neq \mu_{bc} \neq \mu_{ac}$ であるため、
+\begin{equation}
+  T_{\mu_{ab}}(x_b - x_a)\,T_{\mu_{bc}}(x_c - x_b) = 1 + \frac{c}{2\hbar}\Bigl[\mu_{ab}(x_b - x_a) + \mu_{bc}(x_c - x_b)\Bigr]^\mu \hat{N}_\mu \neq T_{\mu_{ac}}(x_c - x_a)
+\end{equation}
+となり、換算質量付きモーター単体では3体コサイクル条件 $(\widetilde{M}_1 M_2)(\widetilde{M}_2 M_3) = \widetilde{M}_1 M_3$ が成立せず、空間距離への質量混入は弱場等価原理（WEP）とも衝突する。
+
+以上の解析から、DSTにおけるPGAは単一の層ではなく、スケール自己同型 $\Sigma_\lambda$ の可逆性によって明確に分離された\textbf{力学層と幾何学層の二層構造}として定式化される。
+
+\begin{table}[h]
+\centering
+\caption{PGA質量条件に基づく力学層と幾何学層の二層構造}
+\label{tab:pga_two_layers}
+\renewcommand{\arraystretch}{1.28}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{階層} & \textbf{基本モーターと結合} & \textbf{$m = 0$ 粒子の扱い} & \textbf{物理的役割と保存則} \\
+\midrule
+\textbf{力学層}\newline（質量モーメント） &
+$T_m(x) = 1 + \frac{\lambda_m}{2} x^\mu \hat{N}_\mu$\newline（$\lambda_m = mc/\hbar$） &
+$\lambda_m = 0 \implies T_0(x) \equiv 1$\newline（$\mathrm{Cl}(3,1)$ へ縮退） &
+重心合成 $T_M(X_{\mathrm{CM}})$ と2体換算質量相対モーター $T_{\mu_{ab}}(x_b - x_a)$ の生成 \\
+\addlinespace
+\textbf{幾何学層}\newline（普遍的関係空間） &
+$T_{\mathrm{geom}}(x) = \Sigma_{1/\lambda_m}\!\bigl(T_m(x)\bigr)$\newline $= 1 + \frac{1}{2}x^\mu \hat{N}_\mu$ &
+$\Sigma_{1/\lambda_m}$ が退化（定義不能）\newline（普遍空間への入場不可） &
+質量非依存の並進不変性、3体コサイクル整合性、弱場等価原理（WEP）の保証 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+すなわち、静止質量 $m \neq 0$ は\textbf{「力学層のモーター $T_m(x)$ に逆スケーリング $\Sigma_{1/\lambda_m}$ を施し、普遍的な幾何学層 $T_{\mathrm{geom}}(x)$ へ持ち上げるための可逆性条件（入場資格）」}として機能する。$m = 0$ の光子は逆スケーリングがゼロ除算となって幾何学層へ入場できないため、ハーフミラーの干渉においても中点崩壊を起こさず純粋な $\mathrm{Cl}(3,1)$ のヌル遷移として振る舞う。一方、$m \neq 0$ を満たして幾何学層へ入場したすべての質量粒子間では、質量パラメータが相殺された普遍的並進子 $T_{\mathrm{geom}}(x_b - x_a)$ が張られ、3体コサイクル条件と等価原理が厳密に保たれる。
+
+\section{必要条件（質量条件）と十分条件（局在条件）の分離}
+
+最後に、質量を持つ単一電子（$m_e \neq 0$）の二重スリット干渉との整合性を確保するため、微視的量子状態と巨視的古典アドレスの境界を二段構えとして明記する。
+
+\begin{enumerate}
+  \item \textbf{必要条件（質量条件：$m \neq 0$）：} カイラル対合 $\langle u_L, u_R \rangle \neq 0$ によって未来光円錐から降り、逆スケーリング $\Sigma_{1/\lambda_m}$ が定義可能となること。これにより幾何学層 $T_{\mathrm{geom}}(x)$ へ参加するための代数的資格が得られる。
+  \item \textbf{十分条件（局在条件・コヒーレンス収縮）：} 原子・検出器などの束縛系や環境との相互作用、あるいはCPTP収縮過程を経て空間的に局在（単一重心座標へ縮約）して初めて、単一の古典モーター $M_a = R_a T_{\mathrm{geom}}(x_a)$ という確定アドレスに落ち着く。未観測の孤立した単一電子は、幾何学層への参加資格を持ちつつも、通常チャート上のディラック場およびボーム・シュレーディンガー振幅として広がったまま干渉を起こす。
+\end{enumerate}
+
+この整理により、PGA $G(3,1,1)$ は「すべての微視的粒子に無条件で貼り付ける座標プリミティブ」でも「理論から排除すべき異物」でもなく、\textbf{「静止質量を獲得して光円錐から降り、かつ局在条件を満たした物質が巨視的な関係的空間を張り出すときの有効代数」}として、DSTの代数・量子・重力セクターと完全に整合する位置に収まる。
+
+\section{Lean検証とDST修正台帳}
+
+上記の代数主張のうち、並進子の恒等式は Lean~4 で機械検証した。スケール自己同型 $\Sigma_\lambda$ は宇宙論モジュールから代数層 \code{DoubleSpacetimeTheory/Algebra/PGA.lean} の \lean{PGA.scaleAut} および \lean{PGA.pga_scale_automorphism} へ移した。質量条件は \code{Algebra/PGA/MassCondition.lean}、ポアンカレ・モーメントのオンシェル再構成は \code{Algebra/PGA/PoincareMoment.lean} に置いた。
+
+\begin{table}[h]
+\centering
+\caption{研究ノートの代数主張と対応するLean定理}
+\label{tab:pga_lean}
+\renewcommand{\arraystretch}{1.2}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{主張} & \textbf{定理} \\
+\midrule
+中点崩壊 $T(x_A)+T(x_B)=2T((x_A+x_B)/2)$ & \lean{translator_midpoint_collapse} \\
+$m=0$ で $T_m\to 1$、$\Sigma_0$ は非単射 & \lean{translatorMass_zero}、\lean{scaleAut_zero_not_injective} \\
+$\lambda_m\neq 0$ で $T_{\mathrm{geom}}(x)=T(x)$ & \lean{translatorGeom_eq_translator} \\
+異質量の裸相対積は並進で破れる & \lean{translation_breaking_heterogeneous} \\
+同質量の裸相対積は並進不変 & \lean{translation_invariant_homogeneous} \\
+重心合成 $T_{m_a}T_{m_b}=T_M(X_{\mathrm{CM}})$ & \lean{center_of_mass_product} \\
+重み付き相対積は $T_{\mu_{ab}}(x_b-x_a)$ & \lean{reduced_relative_motor} \\
+片方の質量が零なら換算モーターは $1$ & \lean{reduced_motor_vanishes_if_either_massless} \\
+換算質量モーターの3体コサイクル破れ & \lean{three_body_reduced_cocycle_failure}（質量 $1,1,3$） \\
+幾何層は変位コサイクルと並進不変を回復 & \lean{geom_relative_cocycle}、\lean{geom_relative_translation_invariant} \\
+$Q(p)=-m^2\neq 0$ で世界線を $\tau p/m$ を除き復元 & \lean{massive_worldline_reconstruction} \\
+$Q(p)=0$ では位置アドレスを読めない & \lean{null_contraction_rank_one}、\lean{massless_position_degenerate} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+局在条件（CPTP収縮）は代数恒等式ではなく、本検証の対象外である。$m=0$ のリトルグループが放物型 $\mathrm{ISO}(2)$ へ拡がることは、既存のヌルローター \lean{nullRotor} をそのせん断として注記するに留め、群同型そのものはまだ形式化していない。
+
+現行ドラフトが直すべきクレームは次のとおりである。いずれも「無条件の $T(b-a)$」を、質量条件を満たし幾何層へ入場した局在物質の有効関係へ限定する修正である。
+
+\begin{enumerate}
+  \item \textbf{基礎論文} \code{papers/double-spacetime-theory.tex} のPGA節、および \code{README.md} 第8項。$\widetilde{M}_a M_b=T(b-a)$ を粒子種を問わない関係的距離として述べている。質量条件、力学層 $T_m$ と幾何層 $T_{\mathrm{geom}}$、および $m=0$ では幾何層へ入場しないことを一文で加える。
+  \item \textbf{量子重力} \code{papers/dst-quantum-gravity.tex}。等時並進子 $T(b-a)$ に遅延がないという境界は維持し、その適用域を「幾何層へ入場した後の局在物質」に限る。光子の干渉は光円錐フィルター $m(u)$ 側に残す。
+  \item \textbf{宇宙論的斥力} \code{papers/dst-cosmological-repulsion.tex} の $\Sigma_\lambda$。長さ $L_U$ と加速度 $a_0$ が代数だけでは決まらないという no-go はそのまま正しい。付け加えるのは、$m\neq 0$ のコンプトン波数 $\lambda_m=mc/\hbar$ が物質側の尺度を一つ選ぶ、という接続だけである。
+  \item \textbf{算術テンソル幾何} \code{papers/dst-arithmetic-tensor-geometry.tex}。未同定のまま残している $d_{\mathrm{PGA}}$ は、幾何層に入場し局在した質量粒子の相対並進子から読む観測量であり、質量ゼロの重ね合わせや未局在の単一電子の座標プリミティブではない。
+\end{enumerate}
+
+\end{document}
