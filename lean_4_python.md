@@ -60,7 +60,9 @@
 
 ```
 double-spacetime-theory/
-├── DoubleSpacetimeTheory/   # [Lean 4] 不動の代数コアのみに最適化
+├── DoubleSpacetimeTheory.lean      # [Lean 4] カテゴリ A ルート（デフォルト lake build）
+├── DoubleSpacetimeTheoryFull.lean  # [Lean 4] A+B 保持ルート（Phase 3 退避）
+├── DoubleSpacetimeTheory/          # [Lean 4] モジュール本体（B ファイルは当面残置）
 ├── calc/                    # [Python] DST共有計算コア（道具箱）
 │   ├── __init__.py
 │   ├── algebra.py           # Cl(3,1) 演算・双対写像
@@ -97,14 +99,14 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 | 領域 | 論文（代表） | Lean（代表） | `verify/` 目標 | 優先度 |
 | --- | --- | --- | --- | --- |
-| 基礎重力・1PN・ねじれ星 | `double-spacetime-theory.tex` | `Gravity/Constitutive`, `Light`, `TorsionStar`, … | `test_gravity.py`（Phase 2 実装済） | **MVP** |
-| 電子殻・電荷チャンネル | `dst-electron-shell.tex` | `ElectronShell/ForceAndGroove`, `GrooveExclusion`, … | `test_electron.py`（Phase 2 実装済） | **MVP** |
-| 元素別（H–Ne） | `papers/atoms/dst-00{1–10}*.tex` | `ElectronShell/{Hydrogen…Neon}*` | `test_atoms.py`（H–Ne、Phase 2 実装済） | **MVP** |
-| 元素別（Na–P および Lean 先行分） | `dst-011`…`dst-015` 等 | `Sodium`…`Aluminium` 等 | `test_atoms.py` 拡張 | 拡張 |
-| 銀河回転 | `dst-galactic-rotation.tex` | `Gravity/Galactic*` | `test_galactic.py` | 拡張 |
-| 宇宙論的斥力 | `dst-cosmological-repulsion.tex` | `Gravity/Cosmological*` | `test_cosmology.py` | 拡張 |
-| 量子重力・ディラック | `dst-quantum-gravity.tex` | `Quantum/*` | `test_quantum.py` | 拡張 |
-| 算術テンソル幾何 | `dst-arithmetic-tensor-geometry.tex` | `Comparison/ArithmeticTensorGeometry` | `lab/` → 必要なら verify | 探索 |
+| 基礎重力・1PN・ねじれ星 | `double-spacetime-theory.tex` | `Gravity/Constitutive`, `Light`, `TorsionStar`, …（**A**） | `test_gravity.py`（実装済） | **MVP** |
+| 電子殻・電荷チャンネル | `dst-electron-shell.tex` | `ForceAndGroove`, `GrooveExclusion`, …（**A**） | `test_electron.py`（実装済） | **MVP** |
+| 元素別（H–Ne） | `papers/atoms/dst-00{1–10}*.tex` | `ElectronShell/{Hydrogen…Neon}*`（**B・Full のみ**） | `test_atoms.py`（H–Ne 実装済） | **MVP** |
+| 元素別（Na–P および Lean 先行分） | `dst-011`…`dst-015` 等 | `Sodium`…`Aluminium` 等（**B・Full のみ・ゲート前**） | `test_atoms.py` 拡張 | 拡張 |
+| 銀河回転 | `dst-galactic-rotation.tex` | `Gravity/Galactic*`（**A**・verify 待ち） | `test_galactic.py` | 拡張 |
+| 宇宙論的斥力 | `dst-cosmological-repulsion.tex` | `Gravity/Cosmological*`（**A**・verify 待ち） | `test_cosmology.py` | 拡張 |
+| 量子重力・ディラック | `dst-quantum-gravity.tex` | `Quantum/*`（**A**・verify 待ち） | `test_quantum.py` | 拡張 |
+| 算術テンソル幾何 | `dst-arithmetic-tensor-geometry.tex` | `Comparison/ArithmeticTensorGeometry`（**A**） | `lab/` → 必要なら verify | 探索 |
 | その他草稿論文 | `dst-bec.tex`, `dst-elliptic-curve.tex` 等 | （状況による） | 原則 `lab/` | 探索 |
 
 **ルール:** 表で「MVP／拡張」のセルが空のままカテゴリ B/C として Lean を削除してはならない。
@@ -184,13 +186,13 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 | `ElectronShell/Nist.lean` ＋ `data/nist/*.toml` | `test_atoms.py` | H–Ne の I1（および Ne I10）リテラルが SSOT と一致 | **通過** |
 | `ElectronShell/{Hydrogen…Neon}*`（イオン化台帳） | `test_atoms.py` | `data/ionization.toml` の DST−NIST 残差帳簿（H I1 $<10^{-3}\,\mathrm{eV}$ 等）。**元素 Lean 本体の削除許可ではない** | **通過（MVP 配線）** |
 
-**未通過（拡張・Phase 3 以降）:** `test_galactic.py` / `test_cosmology.py` / `test_quantum.py` 未実装；Na–P の NIST TOML 未追加；対応 Lean（`Gravity/Galactic*`、`Gravity/Cosmological*`、`Quantum/*`、`Sodium`…）はゲート対象外のまま残置。
+**未通過（拡張・Phase 3 以降）:** `test_galactic.py` / `test_cosmology.py` / `test_quantum.py` 未実装；Na–P の NIST TOML 未追加；対応 Lean（`Gravity/Galactic*`、`Gravity/Cosmological*`、`Quantum/*`）は **A としてデフォルトルート維持**。元素 Na–Al は Full ルートのみ。
 
-**削除禁止:** 上表でゲート通過したモジュールも、Phase 3 の A/B/C 分類と保持期間が終わるまでルートから外さない。
+**Phase 3 後:** デフォルトルートは A のみ。B 元素モジュールはファイル残置＋`DoubleSpacetimeTheoryFull`。ファイル削除は保持期間（A＋pytest 連続 3 サイクル緑）と元素本体ゲート完了まで禁止。
 
 ### Phase 3: Lean 4 の適用範囲の最適化（棚卸しとスリム化）
 
-- [ ] 各 Lean モジュールを次の基準で A/B/C に分類する（「数値に見える＝B」としない）:
+- [x] 各 Lean モジュールを次の基準で A/B/C に分類する（「数値に見える＝B」としない）:
 
   | カテゴリ | 判定 | 例 |
   | --- | --- | --- |
@@ -200,11 +202,54 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
   `*PaperVerification*` のように「数値っぽいが級数境界や恒等式の形式証明」であるものは **原則 A**（または A の子集へ分割）とし、安易に B にしない。
 
-- [ ] カバレッジ表（§4）で MVP／当該拡張の `verify/` が埋まっていることを確認する。
+  分類結果は下表「Phase 3 分類インベントリ」。記録日: 2026-12-17。
 
-- [ ] カテゴリ B/C はいきなり `main` から消さず、退避ブランチまたはタグに残し、**保持期間（目安: ゲート通過後も少なくとも数サイクルの CI 緑）** を決めてから削除する。
+- [x] カバレッジ表（§4）で MVP／当該拡張の `verify/` が埋まっていることを確認する。
 
-- [ ] `DoubleSpacetimeTheory.lean` の import を A のみに絞り、`lake build` 時間と LOC を計測して成功指標に記録する。
+  * MVP: `test_gravity.py` / `test_electron.py` / `test_atoms.py`（H–Ne）実装済、`pytest` **43 passed**。
+  * 拡張未埋まり: `test_galactic.py` / `test_cosmology.py` / `test_quantum.py`、Na–P NIST TOML。対応 Lean は **A または B候補（ゲート前）** としてルート維持／Full に残置。
+
+- [x] カテゴリ B/C はいきなり `main` から消さず、退避ブランチまたはタグに残し、**保持期間（目安: ゲート通過後も少なくとも数サイクルの CI 緑）** を決めてから削除する。
+
+  * 退避タグ: `lean-phase3-pre-slim-20261217`（スリム前のフルツリー基準点）。
+  * 保持ターゲット: `DoubleSpacetimeTheoryFull.lean`（`lake build DoubleSpacetimeTheoryFull`）。B の `.lean` ファイルはディスク上に残す。
+  * **保持期間:** デフォルト `lake build`（A）＋ `pytest verify/` が **連続 3 サイクル緑**になるまで B ファイルを削除しない。元素本体（H–Ne）はイオン化台帳ゲートのみ通過のため、**ファイル削除は verify 拡充または明示的な分割まで禁止**（ルートから外すのみ）。
+  * C: PGA 残滓モジュールは無し。`Basic.lean`（`hello` のみ・未参照）は C 候補（削除は保持期間後で可）。
+
+- [x] `DoubleSpacetimeTheory.lean` の import を A のみに絞り、`lake build` 時間と LOC を計測して成功指標に記録する。
+
+  * デフォルトルート = カテゴリ A（＋ A が依存する B-retained: `Codata` / `Nist`）。
+  * 計測は下表「成功指標（Phase 3）」。
+
+#### Phase 3 分類インベントリ（2026-12-17）
+
+| 区分 | モジュール | 備考 |
+| --- | --- | --- |
+| **A** | `Algebra/*`（7） | 不動の代数コア |
+| **A** | `Kinematics/*`（5） | ローター・有効記述・$S^3$ 対数図・楕円準位 |
+| **A** | `Gravity/{RestFrame,Conformal,FourMomentum,Constitutive,Light,Clock,Continuation,Ledger,TorsionStar,Channels}` | 構成則・1PN・ねじれ星・チャンネル |
+| **A** | `Gravity/{Galactic,GalacticInstability,GalacticPaperVerification,CosmologicalRepulsion,CosmologicalDynamics}` | 形式証明。verify 未実装のため **削除不可**（拡張ゲート待ち） |
+| **A** | `Discrete/*`（5） | 格子・Dirichlet・Weyl 等 |
+| **A** | `Electromagnetism/*`（4） | Faraday・二体・Breit 等 |
+| **A** | `Quantum/*`（7）含む `PaperVerification` | 級数境界・恒等式の形式証明 → **A**（数値っぽくても B にしない） |
+| **A** | `Comparison/ArithmeticTensorGeometry` | 接続命題 |
+| **A** | `ElectronShell/{ForceAndGroove,GrooveExclusion,ShellCalculus,MultiBodyAndCovalent,AnglesAndCrystals,VibrationsAndThermal,HydrogenDipole}` | 殻の構造定理・排除・結晶・振動 |
+| **B-retained** | `ElectronShell/{Codata,Nist}` | 生成埋め込み。ゲート通過済だが A（`ForceAndGroove` 等）が依存 → **ルート維持**。依存解消後に削除可 |
+| **B（ルート外・ファイル残置）** | `ElectronShell/HylleraasCoeffs`、H–Ne 元素群（`Hydrogen*`…`Neon*`、`HydrogenMolecule`）、Na–Al 元素群（`Sodium*`…`Aluminium*`） | H–Ne は MVP イオン化配線のみゲート通過。構造定理混在のため **ファイル削除禁止**。Na–Al は verify 未 → ゲート前 |
+| **C 候補** | `Basic.lean` | 未参照の `hello`。PGA 残滓は無し |
+
+#### 成功指標（Phase 3）
+
+| 指標 | Before（フルルート） | After（A ルート） |
+| --- | --- | --- |
+| 到達可能 Lean LOC（ルートから） | 72 954 | **26 526**（約 64% 減） |
+| ルート直接 import 数 | 112 | **53** |
+| `lake build` jobs | **6896**（`DoubleSpacetimeTheoryFull`） | **6764**（デフォルト A；差は主に元素 B） |
+| `lake build` 壁時計（2026-12-17） | **878.8 s**（Full 再ビルド） | **180.5 s**（A 再ビルド）／暖機後 **2.7 s**（A） |
+| `ElectronShell/` ディスク上 LOC | 50 204（68 files） | 同左（B ファイルは削除せず残置） |
+| `pytest verify/` | 43 passed | 43 passed（変化なし） |
+
+**運用:** 通常は `lake build`（A）。元素 Lean の型検査が必要なときだけ `lake build DoubleSpacetimeTheoryFull`。
 
 ### Phase 4: 運用ルール・CI・AI向けガイドラインの更新
 
