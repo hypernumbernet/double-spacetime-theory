@@ -255,11 +255,47 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
 
 すべての成果物がエラーなく生成でき、データ同期が保たれていることを検証する。
 
-- [ ] データ同期チェックを実行する。
+- [x] データ同期チェックを実行する。
   - `python3 scripts/emit_data.py --check`
-- [ ] 改訂したすべての英語論文を `pdflatex`（`latexmk -r latexmkrc <file>.tex`）でコンパイルし、エラーおよび未解決参照（`??`）がないことを確認する。
-- [ ] 改訂したすべての日本語論文を `lualatex`（`latexmk -r latexmkrc <file>-ja.tex`）でコンパイルし、エラーおよび未解決参照（`??`）がないことを確認する。
-- [ ] リポジトリ全体で再度 `grep` / `rg` を実行し、意図しないPGA関連用語の取り残しがないことを確認する。
+- [x] 改訂したすべての英語論文を `pdflatex`（`latexmk -r latexmkrc <file>.tex`）でコンパイルし、エラーおよび未解決参照（`??`）がないことを確認する。
+- [x] 改訂したすべての日本語論文を `lualatex`（`latexmk -r latexmkrc <file>-ja.tex`）でコンパイルし、エラーおよび未解決参照（`??`）がないことを確認する。
+- [x] リポジトリ全体で再度 `grep` / `rg` を実行し、意図しないPGA関連用語の取り残しがないことを確認する。
+
+### Phase 5 実施結果（ビルド・整合性検証）
+
+作業ブランチ `pga_removal` 上で実施（2026-12-16）。データ同期・改訂論文の再ビルド・PGA 語彙再検索はすべて通過。
+
+#### データ同期
+
+`python3 scripts/emit_data.py --check` — 成功（exit 0）。
+
+#### 英語論文ビルド（`pdflatex` / `latexmk -r latexmkrc -g`、未解決参照ゼロ）
+
+| 対象 | 頁数 |
+| :--- | ---: |
+| `papers/double-spacetime-theory.tex` | 39 |
+| `papers/dst-cosmological-repulsion.tex` | 19 |
+| `papers/dst-arithmetic-tensor-geometry.tex` | 8 |
+| `papers/dst-quantum-gravity.tex` | 38 |
+| `papers/atoms/dst-001hydrogen.tex` … `dst-015phosphorus.tex`（15 編） | 14–26 |
+
+#### 日本語論文ビルド（`lualatex` / `latexmk -r latexmkrc -g`、未解決参照ゼロ）
+
+| 対象 | 頁数 |
+| :--- | ---: |
+| `papers/japanese/double-spacetime-theory-ja.tex` | 36 |
+| `papers/japanese/dst-cosmological-repulsion-ja.tex` | 17 |
+| `papers/japanese/dst-arithmetic-tensor-geometry-ja.tex` | 7 |
+| `papers/japanese/dst-quantum-gravity-ja.tex` | 34 |
+| `papers/atoms/japanese/dst-001hydrogen-ja.tex` … `dst-011sodium-ja.tex`（11 編） | 12–24 |
+
+#### PGA 語彙再検索
+
+- **論文ソース・`scripts/`・Lean 本体**（`papers/**/*.tex`、`scripts/`、`DoubleSpacetimeTheory/`、`DoubleSpacetimeTheory.lean`）: $G(3,1,1)$・`PGA`・相対モーター・等時刻モーター・`d_{\mathrm{PGA}}`・`sec:pga` 等の残存ゼロ。`PoincareMoment` は PGA 代数ではなく $\mathrm{Cl}(3,1)$ 側の温存定義としてヒットのみ。
+- **意図的な残存（Phase 6 以降の管理対象）**:
+  - `README.md` — 理論概要の $G(3,1,1)$・相対モーター記述（Phase 6 で更新）
+  - `pga.md` — 本計画書
+  - `note/dst-note-pga.tex` — PGA 質量条件の研究ノート（論文本文ではない）
 
 ---
 
