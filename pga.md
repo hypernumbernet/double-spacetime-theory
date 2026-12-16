@@ -93,7 +93,7 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
   - `dst-arithmetic-tensor-geometry` 側にPGAへの依存記述がある場合は削除し、$\mathrm{Cl}(3,1)$ コアおよび平坦な通常図の記帳ルールと直接接続する形へ整理する。
 - [x] **二粒子の関係的間隔の移行案作成**:
   - 基礎論文において、$\tilde{M}_a M_b = T(b-a)$ を削除した箇所に、「背景多様体を置かない関係的距離の定義および局所・大域構造の詳細は算術テンソル幾何学論文で扱う」旨の簡潔な接続記述を用意する。
-- [ ] **宇宙論的時間反転溝の移行案作成**:
+- [x] **宇宙論的時間反転溝の移行案作成**:
   - 宇宙論的斥力論文において、「ギガパーセクの溝が大域的ユークリッド加法場にならない」ことの裏付けを、PGAの相対モーターから**算術テンソル幾何学の非加法的射影・関係的距離**へ書き換える文案を作成する。
 
 ### Phase 2.1 確認結果（算術テンソル幾何学論文の独立性・接続性）
@@ -154,6 +154,28 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
 8. **Bibliography 追加（EN L1811 / JA L1805 末尾）**：
    - `\bibitem{dst-atg}` を追加（`dst-bec.tex` / `dst-bec-ja.tex` と同一書式：英語版は `papers/dst-arithmetic-tensor-geometry.pdf`、日本語版は `papers/japanese/dst-arithmetic-tensor-geometry-ja.pdf`）。
 
+### Phase 2.3 移行案・適用結果（宇宙論的斥力論文：ギガパーセクの溝・尺度自由度の置換）
+
+対象: `papers/dst-cosmological-repulsion.tex` / `papers/japanese/dst-cosmological-repulsion-ja.tex`（**英日同時適用・PDF 再ビルド済**；英語 19 頁・日本語 17 頁、警告・未解決参照ゼロ、PGA 関連語彙残存ゼロ）。本文には PGA 廃止・移行の経緯を一切書いていない。
+
+#### 構造方針
+
+- 旧 `\label{sec:relational-pga}`（EN L385–415 / JA L391–421）から $G(3,1,1)$・ユニモジュラモーター $M_a = RT(x_a)$・相対モーター $\widetilde{M}_a M_b = T(x_b - x_a)$・式 `eq:pga-global-inv` を完全削除し、新節 **`\label{sec:relational-groove}`**（EN: `Relational Distance, Non-Additive Projection, and Observer-Relativity of the Groove` / JA: `関係的距離、非加法的射影、および溝の観測者相対性`）へ置き換える。
+  - 二粒子の隔たりは平坦通常図上の関係的距離 $d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_b-\mathbf{x}_a\|$ で直接記帳し、大域剛体運動 $\mathbf{x}_k\mapsto R\mathbf{x}_k+\mathbf{d}$ に対する不変式 `\label{eq:rel-dist-inv}`、関係的ポテンシャル・枠角 `eq:rel-U-beta`、および弱場 3 粒子コサイクル `eq:weak-cocycle`（$\mathbf{a}_{ab}+\mathbf{a}_{bc}=\mathbf{a}_{ac}$）を確立する。
+  - 定理 1 による非線形並進障害（変種 I の符号反転・変種 II の原点移動時計変化）をそのまま維持しつつ、**算術テンソル幾何学~\cite{dst-atg}の非加法的射影構造**（双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ および $\widehat{\mathbb{Z}}\cong\prod_p\mathbb{Z}_p$ の局所・大域構造から、二次写像である未来光円錐フィルター $m(u)$、多点縮約の凸包平均幅 $\mathcal{W}_\phi$、および有界非線形因子 $\Omega(\mathbf{x})=\cos\beta(\mathbf{x})$ を経由する非加法的射影）と明示的に接続し、ギガパーセクの溝の観測者相対性を裏付ける。
+- 第 5.3 節の $G(3,1,1)$ 尺度自己同型 $\Sigma_\lambda(a+be_4)=a+(\lambda b)e_4$（旧 `eq:pga-scale-aut`）を削除し、無次元代数 $\mathrm{Cl}(3,1)$・双対内部スペクトル不変量および無次元場（$U_N, U_{\mathrm{global}}, \beta, \Omega, x$）を点ごとに固定しつつ放出則と銀河 $x\coth x$ 則を同次に $\lambda^{-1}$ 倍する厳密な一パラメータ時空相似対称性 **`D_{\lambda}`**（式 `\label{eq:scale-dilation}`：`D_{\lambda}: (t,\mathbf{x},d_{\mathrm{rel}},L_{U},a_{0},GM)\mapsto(\lambda t,\lambda\mathbf{x},\lambda d_{\mathrm{rel}},\lambda L_{U},\lambda^{-1}a_{0},\lambda GM)`）へ置き換える。これにより、次元を持つ $L_U, a_0$ の代数的未固定性と、無次元赤外結合 $\eta=c^2/(L_U a_0)\approx 4.742$ の厳密な尺度不変性および時代非依存 $a_0$ の予言を PGA なしで完全に保持する。
+
+#### 箇所別 書き換え一覧（全 8 箇所＋Bibliography・英日対）
+
+1. **Abstract（EN L26 / JA L26）**: 第 3 点の相対モーター記述を平坦通常図上の関係的距離 $d_{\mathrm{rel}}(a,b)$ と算術テンソル幾何学~\cite{dst-atg}の非加法的射影へ、第 4 点の $G(3,1,1)$ 尺度自己同型を一パラメータ尺度自由度対称性 $D_\lambda$ へ書き換え。
+2. **Introduction 構成案内（EN L71 / JA L71）**: 第 4 節の案内を関係的距離・非加法的射影へ、第 5 節の案内を尺度自由度対称性定理へ書き換え。
+3. **第 4.4 節 `\label{sec:relational-groove}`（旧 `sec:relational-pga`）**: 見出し・本文・式 `\label{eq:rel-dist-inv}`・`\label{eq:rel-U-beta}` を関係的距離 $d_{\mathrm{rel}}(a,b)$ と算術テンソル幾何学の非加法的射影構造へ刷新（弱場コサイクル・変種 I 符号反転・変種 II 時計依存は厳密保持）。
+4. **第 5.3 節（EN L520, L549–557 / JA L528, L557–565）**: 小節名を `Scale Unification and the Scale-Freedom Symmetry Theorem` / `尺度統一と尺度自由度対称性定理` とし、旧 `eq:pga-scale-aut` を一パラメータ相似対称性 $D_\lambda$（式 `\label{eq:scale-dilation}`）へ置換。
+5. **第 6 節 候補機構比較表 Table `tab:mechanisms` 第 1 行（EN L686 / JA L694）**: `relational PGA motor \widetilde{M}_a M_b` を `relational distance d_{\mathrm{rel}}(a,b) and non-additive projection~\cite{dst-atg}` / `関係的距離 d_{\mathrm{rel}}(a,b) と非加法的射影~\cite{dst-atg}` へ置換。
+6. **第 7.3 節 認識論的台帳 Table `tab:ledger`（EN L771, L773 / JA L779, L781）**: 厳密定理行の PGA 大域不変性・$\Sigma_\lambda$ を関係的距離の剛体運動不変性・尺度自由度対称性 $D_\lambda$ へ更新し、観測入力行の `unfixed by \Sigma_\lambda` を `unfixed by D_\lambda` / `D_\lambda により未固定` へ同期。
+7. **第 8 節 Conclusions 項目 2・4（EN L788, L790 / JA L796, L798）**: 項目 2 を関係的距離 $d_{\mathrm{rel}}(a,b)$ と算術テンソル幾何学の非加法的射影へ、項目 4 を尺度自由度対称性 $D_\lambda$ へ同期。
+8. **Bibliography（EN L818 / JA L823）**: `\bibitem{dst-atg}` を追加（英語版は `papers/dst-arithmetic-tensor-geometry.pdf`、日本語版は `papers/japanese/dst-arithmetic-tensor-geometry-ja.pdf`）。
+
 ---
 
 ## 5. 論文（英語・日本語対）の改訂（Phase 3）
@@ -166,9 +188,9 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
 - [x] **基礎論文の改訂**:
   - [x] `papers/double-spacetime-theory.tex` からPGA（ヌル生成子 $e_4$、$G(3,1,1)$、モーター $M=RT$）の節・記述・数式を削除し、算術テンソル幾何学への参照で滑らかに接続する。
   - [x] `papers/japanese/double-spacetime-theory-ja.tex` を英語版と完全に同期させる。
-- [ ] **宇宙論的斥力論文の改訂**:
-  - [ ] `papers/dst-cosmological-repulsion.tex` のギガパーセクの溝に関するPGA記述を、算術テンソル幾何学の非加法的射影・関係的距離の枠組みへ書き換える。
-  - [ ] `papers/japanese/dst-cosmological-repulsion-ja.tex` を英語版と完全に同期させる。
+- [x] **宇宙論的斥力論文の改訂**:
+  - [x] `papers/dst-cosmological-repulsion.tex` のギガパーセクの溝に関するPGA記述を、算術テンソル幾何学の非加法的射影・関係的距離の枠組みへ書き換える。
+  - [x] `papers/japanese/dst-cosmological-repulsion-ja.tex` を英語版と完全に同期させる。
 - [ ] **算術テンソル幾何学論文およびその他論文の点検・改訂**:
   - [ ] `dst-arithmetic-tensor-geometry`（英・日）のPGA参照を削除し、基礎論文・宇宙論論文からの参照先として記号・用語を統一する。
   - [ ] `dst-quantum-gravity`、`dst-galactic-rotation`、`dst-electron-shell`、および元素別論文（`papers/atoms/`）にPGAへの孤立した参照（`\ref` や用語）が残っていないか確認し、あれば修正する。
