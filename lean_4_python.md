@@ -20,15 +20,41 @@
 
    * 別リポジトリ（`double-spacetime-simulator`）との将来的な統合を見据え、`data/` を単一情報源（SSOT）としたデータ・基準値のインターフェースを整える。
 
+4. **成功指標（Before / After で測る）**
+
+   * `lake build` の壁時計時間と Lean ソース LOC（特に `ElectronShell/`）。
+
+   * AIセッションあたりの手戻り回数（式の推測ミス・再形式化の回数）。
+
+   * `pytest verify/` のカバレッジ（下表の論文領域のうち、MVP＋拡張の消化率）。
+
 ## 2. ハイブリッド構成の役割分担
 
-| レイヤー | 担当ツール | 対象領域・役割 | 同期の厳密さ | 
-| ----- | ----- | ----- | ----- | 
-| **不動の代数コア** | **Lean 4** (`DoubleSpacetimeTheory/`) | $\mathrm{Cl}(3,1)$ 双四元数代数、双対写像、符号付き時間因子 $\Omega = \cos\beta$ の基本恒等式、離散格子・席数・不変量など | 必須（`lake build` で常に保証） | 
-| **共有計算道具箱** | **Python** (`calc/`) | $\Omega = \cos\beta$、双曲構成則 $\sinh^2(\beta/2)=U$、$\kappa(\beta)$、$\mathrm{Cl}(3,1)$ 演算などの再利用可能な関数群 | 必須（`verify/` からインポートしてテスト） | 
-| **論文の裏付け検証** | **Python** (`verify/`) | ポストニュートン近似、極限挙動、負時間領域（$\Omega < 0$）での符号反転、元素別数値比較、SymPy記号検算 | 必須（`pytest` でCI自動検証） | 
-| **自由な実験場** | **Python** (`lab/`) | ワープ航法の試算、算術テンソル幾何学の探索、新仮説のプロトタイピング | 任意（CI対象外・思考の足跡として保存） | 
-| **単一情報源** | **Data / Scripts** (`data/`, `scripts/`) | CODATA定数、NIST参照値、理論基準値（JSON等）。TeX / Lean / Python（将来はRust）への自動生成 | 必須（`emit_data.py --check`） | 
+| レイヤー | 担当ツール | 対象領域・役割 | 同期の厳密さ |
+| ----- | ----- | ----- | ----- |
+| **不動の代数コア** | **Lean 4** (`DoubleSpacetimeTheory/`) | $\mathrm{Cl}(3,1)$ 双四元数代数、双対写像、符号付き時間因子 $\Omega = \cos\beta$ の基本恒等式、双曲構成則からの 1PN 導出、離散格子・席数・不変量など **形式証明として残す価値がある命題** | 必須（`lake build`） |
+| **共有計算道具箱** | **Python** (`calc/`) | $\Omega = \cos\beta$、双曲構成則 $\sinh^2(\beta/\sqrt{2})=U$、電荷変調因子 $\kappa(\beta)$、放出法則 $a^i=-\Omega^3 c^2\partial_i\Omega$、$\mathrm{Cl}(3,1)$ 演算など再利用可能な関数群 | 必須（`verify/` からインポートしてテスト。Lean コア式とのクロスチェックあり） |
+| **論文の裏付け検証** | **Python** (`verify/`) | ポストニュートン近似の数値確認、極限挙動、負時間領域（$\Omega < 0$）での符号反転、元素別数値比較、銀河・宇宙論・量子セクターの記号・数値検算 | 必須（`pytest` でCI） |
+| **自由な実験場** | **Python** (`lab/`) | ワープ航法の試算、算術テンソル幾何学の探索、新仮説のプロトタイピング | 任意（CI対象外）。論文に載せたら `verify/` へ昇格必須 |
+| **単一情報源** | **Data / Scripts** (`data/`, `scripts/`) | CODATA・NIST・イオン化・Hylleraas 等。TeX / Lean（残存分）/ Python への供給。将来は Rust も同じ `data/` を読む | 必須（`emit_data.py --check`） |
+
+### 2.1 構成則・コア式（表記の正本）
+
+計画・実装・テストで用いる正本は論文・Lean・README と同一とする。
+
+* 双曲構成則: $\displaystyle\sinh^2\!\bigl(\beta/\sqrt{2}\bigr)=U$（**$\beta/2$ ではない**。$1/\sqrt{2}$ は弱場 1PN で $\gamma=1,\ \beta_{\mathrm{PPN}}=1$ を出すための固定スケール）。
+* 符号付き時間因子: $\Omega=\cos\beta$（絶対値を取らない）。
+* 普遍的放出法則: $a^i=-\Omega^3 c^2\partial_i\Omega$。
+* 電荷変調因子: $\displaystyle\kappa(\beta)=\frac{\cos^2\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\,\beta)}$。
+
+### 2.2 新命題の置き場所（意思決定木）
+
+理論を更新・追加するとき、次の順で置き場所を決める。
+
+1. **純粋な代数恒等式・不変量・構成則からの構造的帰結** → Lean コア（必須）＋必要なら `verify/` に数値の健全性テスト。
+2. **解析近似・数値表・元素別照合・変更頻度の高い応用検算** → `calc/` ＋ `verify/`（Lean には置かない／既存は移管後に凍結削除）。
+3. **まだ論文に載せない探索** → `lab/` のみ。論文・README に採用したら必ず `verify/` へ昇格。
+4. **観測入力（$G,\ \alpha,\ a_0,\ L_U$、NIST 行など）** → `data/` のみ編集。生成物は手で直さない。
 
 ## 3. 目標ディレクトリ構成
 
@@ -38,96 +64,175 @@ double-spacetime-theory/
 ├── calc/                    # [Python] DST共有計算コア（道具箱）
 │   ├── __init__.py
 │   ├── algebra.py           # Cl(3,1) 演算・双対写像
-│   ├── core.py              # \Omega = \cos\beta, \sinh^2(\beta/2)=U, \kappa(\beta)
-│   └── ...
+│   ├── core.py              # Ω=cosβ, sinh²(β/√2)=U, κ(β), 放出法則
+│   └── constants.py         # data/ 読み込み、または emit_data 生成
 ├── verify/                  # [Python] 論文の記号・数値検証スイート (pytest)
-│   ├── test_gravity.py      # 1PN試験、多層ねじれ星、負時間反転
-│   ├── test_electron.py     # 電荷チャンネル、球面溝、元素別チェック
-│   └── ...
-├── lab/                     # [Python] AI・人間が気軽に試せるサンドボックス
-│   └── README.md            # 実験スクリプトの命名・運用メモ
-├── data/                    # [SSOT] 定数・参照値・基準データ
-├── scripts/                 # [Scripts] emit_data.py 等の自動生成スクリプト
+│   ├── test_core_crosscheck.py  # Lean 正本式とのドリフト防止
+│   ├── test_gravity.py          # 1PN、ねじれ星、負時間反転
+│   ├── test_electron.py         # 電荷チャンネル、球面溝
+│   ├── test_atoms.py            # 元素別数値（段階的に拡張）
+│   ├── test_galactic.py         # （拡張）回転曲線・RAR 等
+│   ├── test_cosmology.py        # （拡張）宇宙論的斥力
+│   └── test_quantum.py          # （拡張）量子セクターの健全性
+├── lab/                     # [Python] サンドボックス（CI対象外）
+│   └── README.md            # 命名・昇格ルール・成果物の扱い
+├── data/                    # [SSOT] 定数・参照値・基準データ（TOML/JSON）
+├── scripts/                 # emit_data.py, hylleraas_coeffs.py 等
 ├── papers/                  # [LaTeX] 英語論文
-├── pyproject.toml           # Python依存関係・pytest設定
-└── README.md                # 執筆・運用ルール（ハイブリッド同期へ更新）
-
+├── pyproject.toml           # 依存・pytest・パッケージ設定
+├── .github/workflows/       # Lean / pytest / emit_data を分離または並列
+└── README.md                # 執筆・運用ルール（ハイブリッド同期）
 ```
 
-## 4. 段階的移行計画・チェックリスト
+### 3.1 Python パッケージ方針（Phase 1 で固定）
+
+* Python **3.11+**（標準庫 `tomllib` を前提）。
+* `pyproject.toml` でプロジェクトをパッケージ化し、`pip install -e .`（または同等）で `import calc` 可能にする。`PYTHONPATH` ハックに依存しない。
+* 依存は当面 **`sympy`, `numpy`, `pytest`** を必須とする。`scipy` は具体的用途（特殊関数・積分など）が決まるまで入れない。
+* 数値比較の既定許容は `verify/` で統一する（相対誤差・絶対誤差のヘルパを1箇所に定義。NIST/CODATA 照合は相対、記号極限の係数一致は厳密または極小絶対誤差）。
+
+## 4. 論文・Lean ↔ `verify/` カバレッジ表
+
+Lean を削る前に、対応する `verify/` が存在するかをこの表で管理する。**MVP** を先に完了させ、拡張は Phase 2 以降で順次埋める。
+
+| 領域 | 論文（代表） | Lean（代表） | `verify/` 目標 | 優先度 |
+| --- | --- | --- | --- | --- |
+| 基礎重力・1PN・ねじれ星 | `double-spacetime-theory.tex` | `Gravity/Constitutive`, `Light`, `TorsionStar`, … | `test_gravity.py` | **MVP** |
+| 電子殻・電荷チャンネル | `dst-electron-shell.tex` | `ElectronShell/ForceAndGroove`, `GrooveExclusion`, … | `test_electron.py` | **MVP** |
+| 元素別（H–Ne） | `papers/atoms/dst-00{1–10}*.tex` | `ElectronShell/{Hydrogen…Neon}*` | `test_atoms.py`（H–Ne） | **MVP** |
+| 元素別（Na–P および Lean 先行分） | `dst-011`…`dst-015` 等 | `Sodium`…`Aluminium` 等 | `test_atoms.py` 拡張 | 拡張 |
+| 銀河回転 | `dst-galactic-rotation.tex` | `Gravity/Galactic*` | `test_galactic.py` | 拡張 |
+| 宇宙論的斥力 | `dst-cosmological-repulsion.tex` | `Gravity/Cosmological*` | `test_cosmology.py` | 拡張 |
+| 量子重力・ディラック | `dst-quantum-gravity.tex` | `Quantum/*` | `test_quantum.py` | 拡張 |
+| 算術テンソル幾何 | `dst-arithmetic-tensor-geometry.tex` | `Comparison/ArithmeticTensorGeometry` | `lab/` → 必要なら verify | 探索 |
+| その他草稿論文 | `dst-bec.tex`, `dst-elliptic-curve.tex` 等 | （状況による） | 原則 `lab/` | 探索 |
+
+**ルール:** 表で「MVP／拡張」のセルが空のままカテゴリ B/C として Lean を削除してはならない。
+
+## 5. 段階的移行計画・チェックリスト
 
 ### Phase 1: Python計算環境の基盤整備
 
-* \[ \] `pyproject.toml` を作成し、最小限の依存関係（`sympy`, `numpy`, `scipy`, `pytest` 等）を定義する。
+* \[ \] `pyproject.toml` を作成する（Python 3.11+、`sympy` / `numpy` / `pytest`、editable インストール、`pytest` の `pythonpath` またはパッケージ設定）。
 
-* \[ \] `calc/` ディレクトリを作成し、DSTの最小コア関数（$\Omega = \cos\beta$、双曲構成則 $\sinh^2(\beta/2) = U$、電荷変調因子 $\kappa(\beta)$ など）を実装する。
+* \[ \] `calc/` を作成し、正本コア（$\Omega=\cos\beta$、$\sinh^2(\beta/\sqrt{2})=U$、$\kappa(\beta)$、放出法則）を実装する。
 
-* \[ \] `verify/` ディレクトリを作成し、`pytest` がローカルで正常に実行できることを確認する。
+* \[ \] `verify/test_core_crosscheck.py` を置き、コア式の既知展開・符号領域（$\Omega>0$ / $\Omega<0$）の健全性を最初から通す。
 
-* \[ \] `lab/` ディレクトリと簡単な `lab/README.md`（厳密なテスト不要・試行錯誤歓迎の旨）を作成する。
+* \[ \] `verify/` のスキャフォールドと `pytest` のローカル実行を確認する。
 
-* \[ \] `.gitignore` に Python のキャッシュ（`__pycache__/`, `.pytest_cache/`, `.venv/` 等）を追加する。
+* \[ \] `lab/` と `lab/README.md` を作成する（CI外・試行錯誤歓迎・**論文採用時は verify 昇格必須**・大きい成果物や秘密情報をコミットしない）。
+
+* \[ \] `.gitignore` に `__pycache__/`、`.pytest_cache/`、`.venv/`、`*.egg-info/` 等を追加する（既存の `__pycache__/` 方針と統合）。
 
 ### Phase 2: `data/` パイプラインと検証スイートの接続
 
-* \[ \] `scripts/emit_data.py` の出力先を確認し、Pythonの `verify/` から `data/` の定数・参照値を直接読み込める仕組みを整える。
+* \[ \] **`emit_data` の出力方針を決めて文書化する**（いずれか、または併用）:
 
-* \[ \] 基礎論文の主要命題（弱場1PN近似 $\gamma=1, \beta_{\mathrm{PPN}}=1$、$\Omega < 0$ での加速度反転 $a_i = -\Omega^3 c^2 \partial_i \Omega$ など）を `verify/` に記号・数値テストとして実装する。
+  * A: Python は `data/*.toml` を直接読む（`calc/constants.py`）。
+  * B: `emit_data.py` が `calc/constants.py`（または生成 JSON）も出力し、`--check` 対象に含める。
 
-* \[ \] 元素別論文（水素〜ネオン等）の数値チェックを `verify/` へ移植・拡充し、手作業の検算を自動化する。
+  Lean の `Codata.lean` / `Nist.lean` を後でカテゴリ B にしても、**TeX 生成と Python 供給は維持**する。
+
+* \[ \] 既存スクリプトの位置づけを明記する: `hylleraas_coeffs.py`（係数生成）、`apply_foundation.py`（移行用ワンショット。完了後は再実行不要なら archive 方針）。
+
+* \[ \] NIST / イオン化などの SSOT を、論文・Lean の元素範囲（少なくとも H–Ne、可能なら Na–Al / Si–P）に揃える拡張計画を立て、不足分を `data/` に追加する。
+
+* \[ \] MVP 検証を実装する:
+
+  * `test_gravity.py`: 弱場 1PN（$\gamma=1,\ \beta_{\mathrm{PPN}}=1$）、$\Omega<0$ での加速度反転など。
+  * `test_electron.py`: 電荷チャンネル・球面溝・$\ell_E$ と $\ell_Q$ の区別。
+  * `test_atoms.py`: 水素〜ネオンの数値チェックを自動化。
+
+* \[ \] README 規則 4（観測入力 vs 理論導出）を `verify/` のコメント／fixture 命名にも反映する。
+
+### Phase 2.5: Lean ＋ pytest 二重走行ゲート（削除禁止期間）
+
+カテゴリ B の Lean を消す・ルート import から外す **前に**、次をすべて満たす。
+
+* \[ \] 対象命題について、既存の `lake build` が通った状態を保ったまま、対応する `pytest` も緑である。
+
+* \[ \] 同じ入力に対する数値・極限係数が、Lean 側の期待（または論文の明示値）と `verify/` で一致する（許容誤差ポリシーに従う）。
+
+* \[ \] 不一致がある間は「移管完了」とみなさず、Lean を残す。
+
+* \[ \] 二重走行の記録（どのモジュールがゲート通過済みか）を本計画のチェックリストまたは短い STATUS メモで残す。
 
 ### Phase 3: Lean 4 の適用範囲の最適化（棚卸しとスリム化）
 
-* \[ \] `DoubleSpacetimeTheory/` 内の既存モジュールを以下の3カテゴリに分類する：
+* \[ \] 各 Lean モジュールを次の基準で A/B/C に分類する（「数値に見える＝B」としない）:
 
-  * **A（維持）**: 純粋な代数構造・不変量・基本恒等式（コア資産）。
+  | カテゴリ | 判定 | 例 |
+  | --- | --- | --- |
+  | **A（維持）** | 代数構造・不変量・構成則からの構造的帰結・形式証明として残す価値がある | `Algebra/*`、構成則→1PN、離散格子の地平線不在、双対写像のノルム保存など |
+  | **B（移管後に凍結/削除）** | 元素テーブル照合、埋め込み数値、変更頻度の高い応用検算。**かつ Phase 2.5 ゲート通過済み** | 元素別の長大な数値 witness、NIST 行の埋め込み中心モジュールなど |
+  | **C（削除）** | 現行理論で不要（PGA 残滓など）。削除前に参照ゼロと論文非依存を確認 | 実在すれば退避ブランチへ |
 
-  * **B（Pythonへ移管・Leanは凍結/削除）**: 解析的近似、数値評価、元素別テーブル、変更頻度が高い応用領域。
+  `*PaperVerification*` のように「数値っぽいが級数境界や恒等式の形式証明」であるものは **原則 A**（または A の子集へ分割）とし、安易に B にしない。
 
-  * **C（削除）**: PGA廃止等に伴い不要となるモジュール。
+* \[ \] カバレッジ表（§4）で MVP／当該拡張の `verify/` が埋まっていることを確認する。
 
-* \[ \] カテゴリBの検証内容が `verify/` で十分にカバーされていることを確認する。
+* \[ \] カテゴリ B/C はいきなり `main` から消さず、退避ブランチまたはタグに残し、**保持期間（目安: ゲート通過後も少なくとも数サイクルの CI 緑）** を決めてから削除する。
 
-* \[ \] 不要・過剰なLeanファイルを整理（または別ブランチへ退避）し、`lake build` のビルド時間とコード量を軽量化する。
+* \[ \] `DoubleSpacetimeTheory.lean` の import を A のみに絞り、`lake build` 時間と LOC を計測して成功指標に記録する。
 
 ### Phase 4: 運用ルール・CI・AI向けガイドラインの更新
 
-* \[ \] `.github/workflows/` のCIを更新し、以下の3点が自動チェックされるようにする：
+* \[ \] `.github/workflows/` を更新する。現行の Lean-only ワークフローに対し、少なくとも次を **ジョブ分離**（失敗原因が分かるように）する:
 
-  * `lake build`（Lean 4 コアの検証）
+  * `lake build`（Lean コア）
+  * `pytest`（`verify/`）
+  * `python3 scripts/emit_data.py --check`
 
-  * `pytest verify/`（Python 記号・数値検証）
+  Mathlib キャッシュと pip キャッシュを活かし、実行時間悪化を抑える。
 
-  * `python3 scripts/emit_data.py --check`（データ整合性チェック）
+* \[ \] `README.md` の同期ルールを **「英語論文 ⇔ 検証スイート（Lean コア ＋ Python `verify/`）」** へ改定し、§2.2 の意思決定木を短く引用する。
 
-* \[ \] `README.md` の「リポジトリの執筆・編集規則」を更新し、同期ルールを **「英語論文と検証スイート（Leanコア＋Python `verify/`）の同期」** へ改定する。
+* \[ \] AI向けルールを具体パスで更新する（例: `README.md` および `.cursor/rules/` または `AGENTS.md` のいずれか既存方針に合わせる）:
 
-* \[ \] AI向けの運用ルール（`README.md` やエージェント設定ファイル等）に以下を明記する：
-
-  * *「複雑な式変形や数値の推測を頭の中だけで行わず、まず `calc/` を使って `lab/` でPythonスクリプトを実行して手応えを確認すること」*
-
-  * *「確立した導出・数値検証は `verify/` に `pytest` として残し、純粋な代数コアのみをLean 4に記述すること」*
+  * 複雑な式変形や数値推測を頭の中だけで行わず、まず `calc/` を `lab/` で実行して手応えを確認する。
+  * 確立した導出・数値検証は `verify/` に残し、純粋な代数コアのみ Lean 4 に書く。
+  * 構成則は必ず $\sinh^2(\beta/\sqrt{2})=U$ を使う（$\beta/2$ と書かない）。
 
 ### Phase 5: 将来のRustシミュレータ統合に向けた準備（オプション）
 
-* \[ \] `verify/` から理論の基準データ（特定の $\beta$ に対するポテンシャルや軌道の厳密値など）を `data/` へJSON等でエクスポートできる設計を検討する。
+* \[ \] `verify/` から理論基準値を `data/` へ JSON 等で書き出せる設計を検討する。ファイルには **`schema_version`** を含める。
 
-* \[ \] `double-spacetime-simulator`（Rust）側で同じ `data/` の基準値を使ったクロスチェックが可能になるデータ形式を合意しておく。
+* \[ \] `double-spacetime-simulator`（Rust）側と、同じ `data/` を読むクロスチェック用スキーマを合意する。
 
-* \[ \] 将来的に `lab/` からRustコアを直接呼び出す構成（PyO3 / `maturin` 等）を採用する場合のインターフェース方針をメモとして残す。
+* \[ \] 将来 `lab/` から Rust コアを呼ぶ場合（PyO3 / `maturin` 等）のインターフェース方針を短いメモとして残す。
 
-## 5. Python検証における品質ガードレール
+## 6. Python検証における品質ガードレール
 
-Lean 4の適用範囲を絞る代わりに、Python検証（`verify/`）で以下の「すり抜け」を防ぐルールを徹底する。
+Lean 4 の適用範囲を絞る代わりに、`verify/` で以下のすり抜けを防ぐ。
 
 1. **SymPyの暗黙の仮定を明示する**
 
-   * 変数の定義時に `real=True`, `positive=True` 等を明記し、特に $\Omega = \cos\beta$ が負になり得る領域（$\Omega < 0$）で勝手に絶対値として簡約されないよう、正時間領域と負時間領域の両方で境界テストを書く。
+   * 変数定義時に `real=True`, `positive=True` 等を明記する。
+   * $\Omega=\cos\beta$ が負になり得る領域で絶対値簡約されないよう、正時間・負時間の両方で境界テストを書く。
 
 2. **テストの自己正当化を防ぐ**
 
-   * 導出式をそのまま期待値にせず、「極限（弱場・$\hbar \to 0$ 等）での既知の物理法則への帰着」や「独立した数値計算との突き合わせ」を `assert` の基準にする。
+   * 導出式をそのまま期待値にしない。
+   * 「弱場・$\hbar\to 0$ 等の既知極限への帰着」「NIST/CODATA・独立数値との突き合わせ」「Lean 正本式とのクロスチェック」を基準にする。
+   * Phase 2.5 以前に Lean を消して Python だけを正にしない。
 
 3. **論文（TeX）との乖離を防ぐ**
 
-   * 定数・数値テーブルは必ず `data/` と `scripts/emit_data.py` を経由させ、TeXへの手書き転記を禁止する。
+   * 定数・数値テーブルは必ず `data/`（と `scripts/emit_data.py`）を経由し、TeX / 残存 Lean / Python への手書き転記を禁止する。
+
+4. **数値許容と単位を統一する**
+
+   * 相対誤差・絶対誤差のヘルパを `verify/` 内で共有する。
+   * 単位系（SI / 原子単位 / 論文の慣用）をテスト名または docstring で明示する。
+
+5. **観測入力と理論導出の境界**
+
+   * README 規則 4 と同様、代数から出ない入力を「導出成功」として assert しない。入力は `data/` から読み、理論側は関係式・極限・符号構造を検証する。
+
+## 7. `lab/` 運用（要約）
+
+* CI 対象外。失敗してもビルドを止めない。
+* 命名は日付または短い意図が分かる名前（例: `lab/2026-12-16_warp_estimate.py`）。
+* **論文・README・正式な予言に採用したら `verify/` へ移し、pytest 化する**（昇格ゲート）。
+* 大きい数値出力・機密・再現不要な一時ファイルはコミットしない。
