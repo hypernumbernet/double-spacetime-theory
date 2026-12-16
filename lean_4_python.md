@@ -156,13 +156,37 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 カテゴリ B の Lean を消す・ルート import から外す **前に**、次をすべて満たす。
 
-- [ ] 対象命題について、既存の `lake build` が通った状態を保ったまま、対応する `pytest` も緑である。
+- [x] 対象命題について、既存の `lake build` が通った状態を保ったまま、対応する `pytest` も緑である。
 
-- [ ] 同じ入力に対する数値・極限係数が、Lean 側の期待（または論文の明示値）と `verify/` で一致する（許容誤差ポリシーに従う）。
+  * 記録日: 2026-12-17。
+  * `lake build`: **成功**（6896 jobs）。警告のみ（`Quantum/QuantumGravity.lean` の longLine linter）。
+  * `pytest verify/`: **43 passed**（`.venv/bin/python -m pytest verify/ -q`）。
 
-- [ ] 不一致がある間は「移管完了」とみなさず、Lean を残す。
+- [x] 同じ入力に対する数値・極限係数が、Lean 側の期待（または論文の明示値）と `verify/` で一致する（許容誤差ポリシーに従う）。
 
-- [ ] 二重走行の記録（どのモジュールがゲート通過済みか）を本計画のチェックリストまたは短い STATUS メモで残す。
+  * 詳細は下表「二重走行ゲート記録」。不一致なし（MVP 範囲）。
+
+- [x] 不一致がある間は「移管完了」とみなさず、Lean を残す。
+
+  * 本 Phase では Lean を一切削除・ルート import から外していない。ゲート通過は Phase 3 の分類前提であり、削除許可ではない。
+
+- [x] 二重走行の記録（どのモジュールがゲート通過済みか）を本計画のチェックリストまたは短い STATUS メモで残す。
+
+#### 二重走行ゲート記録（MVP・2026-12-17）
+
+| Lean（正本） | `verify/` | 照合内容 | ゲート |
+| --- | --- | --- | --- |
+| `Gravity/Constitutive.lean` | `test_core_crosscheck.py`, `test_gravity.py` | $U=\sinh^2(\beta/\sqrt{2})$、$\Omega=\cos\beta$（符号付き）、$\kappa=$ `releaseFactor`、`release_acceleration_signed`、弱場 $\Omega=1-U+U^2/2+O(U^3)$ | **通過** |
+| `Gravity/Light.lean`（`omega_channels_1pn`） | `test_gravity.py` | $\Omega^2=1-2U+2U^2+O(U^3)$ ⇒ $\gamma=1$, $\beta_{\mathrm{PPN}}=1$；拒否する共形読み $\beta_{\mathrm{PPN}}=2/3$ との差 | **通過** |
+| `Gravity/Channels.lean` | `test_electron.py` | `channelNullRadius` 最外因子 $\approx 0.5458\,\ell$、障壁で $\Omega=0$、溝深さ $k_{\mathrm{pair}}/(4\ell)$、力の符号反転 | **通過** |
+| `ElectronShell/ForceAndGroove.lean` | `test_electron.py` | 層収縮比 $\to e^{-\sqrt{2}\pi}$、`channelEqRadius` $<$ `channelNullRadius` | **通過** |
+| `ElectronShell/Codata.lean` ＋ `data/codata.toml` | `test_electron.py` | $\ell_Q\approx 1.381\times10^{-36}\,\mathrm{m}$、$\lambda_Q\approx 2.609\times10^{-26}$（相対 0.5%）；$\ell_E$ 上限は観測入力として区別 | **通過** |
+| `ElectronShell/Nist.lean` ＋ `data/nist/*.toml` | `test_atoms.py` | H–Ne の I1（および Ne I10）リテラルが SSOT と一致 | **通過** |
+| `ElectronShell/{Hydrogen…Neon}*`（イオン化台帳） | `test_atoms.py` | `data/ionization.toml` の DST−NIST 残差帳簿（H I1 $<10^{-3}\,\mathrm{eV}$ 等）。**元素 Lean 本体の削除許可ではない** | **通過（MVP 配線）** |
+
+**未通過（拡張・Phase 3 以降）:** `test_galactic.py` / `test_cosmology.py` / `test_quantum.py` 未実装；Na–P の NIST TOML 未追加；対応 Lean（`Gravity/Galactic*`、`Gravity/Cosmological*`、`Quantum/*`、`Sodium`…）はゲート対象外のまま残置。
+
+**削除禁止:** 上表でゲート通過したモジュールも、Phase 3 の A/B/C 分類と保持期間が終わるまでルートから外さない。
 
 ### Phase 3: Lean 4 の適用範囲の最適化（棚卸しとスリム化）
 
