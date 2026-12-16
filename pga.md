@@ -24,16 +24,64 @@ PGAを削除しても理論の整合性を損なわず、かつワープ航法�
 
 まずはリポジトリ全体でPGAに依存している箇所を洗い出し、削除による波及範囲を確定させる。
 
-- [x] 作業用ブランチを作成する（例: `git checkout -b remove-pga-migrate-atg`）。
-- [ ] リポジトリ全体でPGA関連キーワードの全文検索（`grep` / `rg`）を実行し、該当ファイルと行番号をリストアップする。
+- [x] 作業用ブランチを作成する（現行: `pga_removal`。例名 `remove-pga-migrate-atg` に相当）。
+- [x] リポジトリ全体でPGA関連キーワードの全文検索（`grep` / `rg`）を実行し、該当ファイルと行番号をリストアップする。
   - 検索キーワード例: `PGA`, `G(3,1,1)`, `e_4`, `motor`, `モーター`, `Poincare`, `ポアンカレ`, `射影幾何`
-- [ ] 以下の主要対象における依存箇所を分類する。
-  - [ ] 基礎論文（`papers/double-spacetime-theory.tex` / `papers/japanese/double-spacetime-theory-ja.tex`）
-  - [ ] 宇宙論的斥力論文（`papers/dst-cosmological-repulsion.tex` / `papers/japanese/dst-cosmological-repulsion-ja.tex`）
-  - [ ] 算術テンソル幾何学論文（`papers/dst-arithmetic-tensor-geometry.tex` / `papers/japanese/dst-arithmetic-tensor-geometry-ja.tex`）
-  - [ ] その他の分野別論文・元素別論文（PGAへの参照や相互引用がないか確認）
-  - [ ] Lean 4 モジュール（`DoubleSpacetimeTheory/` 配下および `DoubleSpacetimeTheory.lean`）
-  - [ ] `README.md` および `scripts/`・`data/` 配下
+  - 検索注意: 光円錐・時間反転の「ヌル」、および `ElectronShell` のローカル名 `e4` は偽陽性。削除時の軸は \(G(3,1,1)\)、\(e_4\)、モーター／`motor`、\(d_{\mathrm{PGA}}\)、`Algebra.PGA` に限る。
+- [x] 以下の主要対象における依存箇所を分類する。
+  - [x] 基礎論文（`papers/double-spacetime-theory.tex` / `papers/japanese/double-spacetime-theory-ja.tex`）
+  - [x] 宇宙論的斥力論文（`papers/dst-cosmological-repulsion.tex` / `papers/japanese/dst-cosmological-repulsion-ja.tex`）
+  - [x] 算術テンソル幾何学論文（`papers/dst-arithmetic-tensor-geometry.tex` / `papers/japanese/dst-arithmetic-tensor-geometry-ja.tex`）
+  - [x] その他の分野別論文・元素別論文（PGAへの参照や相互引用がないか確認）
+  - [x] Lean 4 モジュール（`DoubleSpacetimeTheory/` 配下および `DoubleSpacetimeTheory.lean`）
+  - [x] `README.md` および `scripts/`・`data/` 配下
+
+### Phase 1 依存インベントリ
+
+作業ブランチ `pga_removal` 上の全文検索（2026-12-16）による分類。論文本文と Lean 実装は未改訂。Phase 2 以降の削除・書き換え対象は **heavy** と **light**。
+
+#### Heavy（削除・書き換え必須）
+
+| 対象 | 主な箇所 | Phase 2 以降の扱い |
+| :--- | :--- | :--- |
+| `papers/double-spacetime-theory.tex` | 導入の柱（約 L51, L59）、等時刻 translator（約 L1104）、専用節 `\label{sec:pga}`（L1282、`sec:pga-poincare` L1295、`sec:pga-null-rotor` L1332）、結論台帳（約 L1516, L1529） | PGA 節を削除し、関係的距離は算術テンソル幾何学へ接続 |
+| `papers/japanese/double-spacetime-theory-ja.tex` | 英版と同構造。`\label{sec:pga}` L1275、`sec:pga-poincare` L1287、`sec:pga-null-rotor` L1324 | 英語版と対で同期 |
+| `papers/dst-cosmological-repulsion.tex` | `\label{sec:relational-pga}` L386、尺度自己同型 \(\Sigma_\lambda\)（約 L550–556）、比較表 L685、結論（約 L770, L787–789） | 相対モーターを非加法的射影・関係的距離へ置換 |
+| `papers/japanese/dst-cosmological-repulsion-ja.tex` | `\label{sec:relational-pga}` L392。英版の \(\Sigma_\lambda\)・結論に対応 | 英語版と対で同期 |
+| `papers/dst-quantum-gravity.tex` | 導入 L58、役割表 L85、境界小节 L144（ヌル倍加 L161–167）、等時刻モーター否定 L538–540、比較・存在論 L1416, L1427, L1442, L1451 | 専用節ではないが \(G(3,1,1)\) 境界とモーター語彙が本体に食い込んでいる |
+| `papers/japanese/dst-quantum-gravity-ja.tex` | 英版に対応（L56, L83, L142, L536–538, L1417, L1428, L1443, L1452） | 英語版と対で同期 |
+| `DoubleSpacetimeTheory/Algebra/PGA.lean` | `structure PGA`、ポアンカレ、translator、motor、`scaleAut`、`pga_scale_automorphism`。同居する `nullRotor*`（L659 以降）は \(\mathrm{Cl}(3,1)\) 側へ移す | PGA コア。削除 |
+| `DoubleSpacetimeTheory/Algebra/PGA/MassCondition.lean` | `import Algebra.PGA`。質量付き translator と換算質量モーター | PGA コア。削除 |
+| `DoubleSpacetimeTheory/Gravity/CosmologicalDynamics.lean` | `import Algebra.PGA`。`pga_relative_motor_global_invariance`（L77）、`pga_scale_automorphism` 再輸出（L562） | 当該二定理を外す。宇宙論本体は非依存 |
+| `DoubleSpacetimeTheory/Comparison/ArithmeticTensorGeometry.lean` | `import Algebra.PGA`。付録 `translator_commutes`（L358）と mod-8 対比 | 付録のみ書き換え。双対ヒルベルト本体は非依存 |
+| `DoubleSpacetimeTheory/Quantum/PaperVerification.lean` | `import Algebra.PGA`。`pga_left_ideal_decomposition_corrected`（L125） | 当該定理を \(\mathrm{Cl}(3,1)\) へ書き換えるか削除 |
+| `DoubleSpacetimeTheory/Electromagnetism/TwoBody.lean` | `import Algebra.PGA`。コード使用は `nullRotor` のみ（L136） | `nullRotor` を \(\mathrm{Cl}(3,1)\) へ移し import を外す |
+| `DoubleSpacetimeTheory.lean` | L6–8 で `Algebra.PGA`、`PGA.MassCondition`、`PGA.PoincareMoment` を import | 前二者を外す。`PoincareMoment` は移設後に import を張り替える |
+
+#### Light（用語差し替え）
+
+| 対象 | 主な箇所 |
+| :--- | :--- |
+| `papers/dst-arithmetic-tensor-geometry.tex` | DST 要約の相対モーターと \(d_{\mathrm{PGA}}\)（L48–51）、未解決の射影（L217, L238） |
+| `papers/japanese/dst-arithmetic-tensor-geometry-ja.tex` | 同上（L34, L37, L203, L219） |
+| `papers/atoms/common/assumptions.tex` / `papers/atoms/japanese/common/assumptions.tex` | L20。「equal-time motors／等時刻モーター」の否定文のみ |
+| `papers/atoms/dst-002helium.tex` L275 / `papers/atoms/japanese/dst-002helium-ja.tex` L276 | 同上 |
+| `papers/atoms/dst-008oxygen.tex` L382 / `papers/atoms/japanese/dst-008oxygen-ja.tex` L381 | 同上 |
+| `README.md` | 理論概要の \(G(3,1,1)\)（L9）、ギガパーセク溝の相対モーター（L34）、第8項（L35, L37） |
+| `scripts/apply_foundation.py` | L425。He/O と同じ “equal-time motors” 文 |
+| `DoubleSpacetimeTheory/Electromagnetism/DirectAction.lean` | L9。コメントのみ（import なし） |
+| `note/dst-note-pga.tex` | PGA 質量条件の研究ノート全文。論文本文ではなく管理対象 |
+
+#### 保持・移設（PGA 代数ではない）
+
+`DoubleSpacetimeTheory/Algebra/PGA/PoincareMoment.lean` は `Algebra.Cl31` のみを import し、`PGA` 型を使わない。`PGA/` ツリー削除時は別パスへ移す。
+
+#### 依存なし
+
+- 分野別: `dst-galactic-rotation`、`dst-elliptic-curve`、`dst-electron-shell`、`dst-bec`（英日ともヒットなし）
+- 元素別: H, Li, Be, B, C, N, F, Ne, Na, Mg, Al, Si, P および ionization 共通片（He・O・`assumptions` を除く）
+- `data/` 全体
+- `ElectronShell/*.lean` の `e4` 等はローカル名であり `PGA.e4` ではない
 
 ---
 
