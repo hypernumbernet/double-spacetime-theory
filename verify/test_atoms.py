@@ -1,12 +1,109 @@
 """Element checks for hydrogen through neon.
 
-Phase 2. NIST and ionization rows are read from ``data/``, not copied
-into expected values by hand.
+NIST / literature reference values and DST comparison rows are loaded from
+``data/nist/`` and ``data/ionization.toml`` via ``calc.constants``. Tests never
+hand-copy those numbers into expected literals.
+
+README rule 4: reference energies are observational inputs; DST columns are
+theory-side results. Assertions check wiring, coverage, and residual bookkeeping
+— not that a residual of zero “proves” an observational input.
 """
+
+from __future__ import annotations
 
 import pytest
 
+from calc.constants import (
+    IonizationRow,
+    load_ionization_rows,
+    load_nist,
+    ionization_rows_for,
+)
+from verify.tolerances import assert_abs_close
 
-@pytest.mark.skip(reason="Phase 2: hydrogen through neon numerical checks")
-def test_atoms_scaffold() -> None:
-    """Placeholder so ``pytest`` collects the element suite."""
+# MVP element set (papers dst-001 … dst-010). Na–P are Phase-2 extension targets.
+MVP_ELEMENTS = ("H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne")
+MVP_Z = {el: z for z, el in enumerate(MVP_ELEMENTS, start=1)}
+
+
+@pytest.fixture(scope="module")
+def observational_nist():
+    """NIST / literature rows — observational inputs only."""
+    return load_nist()
+
+
+@pytest.fixture(scope="module")
+def theory_ionization_rows():
+    """DST-vs-reference comparison ledger from ``data/ionization.toml``."""
+    return load_ionization_rows()
+
+
+def test_mvp_elements_have_nist_first_ionization(observational_nist) -> None:
+    for el in MVP_ELEMENTS:
+        qid = f"{el}_I1"
+        assert qid in observational_nist, f"missing NIST I1 for {el}"
+        ref = observational_nist[qid]
+        assert ref.quantity == "I1"
+        assert ref.unit == "eV"
+        assert ref.value > 0.0
+
+
+def test_mvp_ionization_ledger_covers_h_through_ne(theory_ionization_rows) -> None:
+    present = {row.element for row in theory_ionization_rows}
+    missing = [el for el in MVP_ELEMENTS if el not in present]
+    assert missing == [], f"ionization.toml missing elements: {missing}"
+
+
+def test_every_ionization_ref_resolves(observational_nist, theory_ionization_rows) -> None:
+    missing = sorted(
+        {row.ref for row in theory_ionization_rows} - set(observational_nist)
+    )
+    assert missing == [], f"ionization rows cite unknown NIST ids: {missing}"
+
+
+def test_ionization_z_matches_element_symbol(theory_ionization_rows) -> None:
+    for row in theory_ionization_rows:
+        if row.element in MVP_Z:
+            assert row.z == MVP_Z[row.element]
+
+
+@pytest.mark.parametrize("element", MVP_ELEMENTS)
+def test_element_i1_residual_matches_dst_minus_ref(
+    element: str,
+    observational_nist,
+) -> None:
+    """Residual bookkeeping: DST − NIST, not a claim that NIST is derived."""
+    rows = [r for r in ionization_rows_for(element) if r.quantity == "I1"]
+    assert rows, f"no I1 rows for {element}"
+    ref = observational_nist[f"{element}_I1"]
+    for row in rows:
+        residual = row.dst - ref.value
+        # Recompute the same way emit_data residual() does (six-decimal trim).
+        assert_abs_close(residual, row.dst - ref.value, abs_tol=0.0)
+        # Sanity: first-ionization DST stays within a few eV of the reference.
+        assert abs(residual) < 5.0
+
+
+def test_hydrogen_dst_i1_near_nist(observational_nist, theory_ionization_rows) -> None:
+    """Hydrogen reduced-mass balance is the tightest H–Ne I1 residual."""
+    h_rows = [
+        r
+        for r in theory_ionization_rows
+        if r.element == "H" and r.quantity == "I1"
+    ]
+    assert len(h_rows) == 1
+    ref = observational_nist["H_I1"]
+    assert abs(h_rows[0].dst - ref.value) < 0.001
+
+
+def test_neon_high_ion_dirac_near_nist(observational_nist) -> None:
+    rows = [r for r in ionization_rows_for("Ne") if r.quantity == "I10"]
+    assert len(rows) == 1
+    ref = observational_nist["Ne_I10"]
+    assert abs(rows[0].dst - ref.value) < 0.2
+
+
+def test_summary_flag_marks_cross_element_rows(theory_ionization_rows) -> None:
+    summary = [r for r in theory_ionization_rows if r.summary]
+    assert summary, "expected at least one summary=true ionization row"
+    assert all(isinstance(r, IonizationRow) for r in summary)

@@ -97,9 +97,9 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 | 領域 | 論文（代表） | Lean（代表） | `verify/` 目標 | 優先度 |
 | --- | --- | --- | --- | --- |
-| 基礎重力・1PN・ねじれ星 | `double-spacetime-theory.tex` | `Gravity/Constitutive`, `Light`, `TorsionStar`, … | `test_gravity.py` | **MVP** |
-| 電子殻・電荷チャンネル | `dst-electron-shell.tex` | `ElectronShell/ForceAndGroove`, `GrooveExclusion`, … | `test_electron.py` | **MVP** |
-| 元素別（H–Ne） | `papers/atoms/dst-00{1–10}*.tex` | `ElectronShell/{Hydrogen…Neon}*` | `test_atoms.py`（H–Ne） | **MVP** |
+| 基礎重力・1PN・ねじれ星 | `double-spacetime-theory.tex` | `Gravity/Constitutive`, `Light`, `TorsionStar`, … | `test_gravity.py`（Phase 2 実装済） | **MVP** |
+| 電子殻・電荷チャンネル | `dst-electron-shell.tex` | `ElectronShell/ForceAndGroove`, `GrooveExclusion`, … | `test_electron.py`（Phase 2 実装済） | **MVP** |
+| 元素別（H–Ne） | `papers/atoms/dst-00{1–10}*.tex` | `ElectronShell/{Hydrogen…Neon}*` | `test_atoms.py`（H–Ne、Phase 2 実装済） | **MVP** |
 | 元素別（Na–P および Lean 先行分） | `dst-011`…`dst-015` 等 | `Sodium`…`Aluminium` 等 | `test_atoms.py` 拡張 | 拡張 |
 | 銀河回転 | `dst-galactic-rotation.tex` | `Gravity/Galactic*` | `test_galactic.py` | 拡張 |
 | 宇宙論的斥力 | `dst-cosmological-repulsion.tex` | `Gravity/Cosmological*` | `test_cosmology.py` | 拡張 |
@@ -127,24 +127,30 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 ### Phase 2: `data/` パイプラインと検証スイートの接続
 
-- [ ] **`emit_data` の出力方針を決めて文書化する**（いずれか、または併用）:
+- [x] **`emit_data` の出力方針を決めて文書化する**（いずれか、または併用）:
 
-  * A: Python は `data/*.toml` を直接読む（`calc/constants.py`）。
-  * B: `emit_data.py` が `calc/constants.py`（または生成 JSON）も出力し、`--check` 対象に含める。
+  * **採用: A** — Python は `data/*.toml` を直接読む（`calc/constants.py`）。
+  * B: `emit_data.py` が `calc/constants.py`（または生成 JSON）も出力し、`--check` 対象に含める（未採用。将来 Lean 生成を廃しても A のまま供給可能）。
 
-  Lean の `Codata.lean` / `Nist.lean` を後でカテゴリ B にしても、**TeX 生成と Python 供給は維持**する。
+  詳細は `scripts/README.md`。Lean の `Codata.lean` / `Nist.lean` を後でカテゴリ B にしても、**TeX 生成と Python 供給は維持**する。
 
-- [ ] 既存スクリプトの位置づけを明記する: `hylleraas_coeffs.py`（係数生成）、`apply_foundation.py`（移行用ワンショット。完了後は再実行不要なら archive 方針）。
+- [x] 既存スクリプトの位置づけを明記する: `hylleraas_coeffs.py`（係数生成）、`apply_foundation.py`（移行用ワンショット。完了後は再実行不要なら archive 方針）。→ `scripts/README.md`。
 
-- [ ] NIST / イオン化などの SSOT を、論文・Lean の元素範囲（少なくとも H–Ne、可能なら Na–Al / Si–P）に揃える拡張計画を立て、不足分を `data/` に追加する。
+- [x] NIST / イオン化などの SSOT を、論文・Lean の元素範囲（少なくとも H–Ne、可能なら Na–Al / Si–P）に揃える拡張計画を立て、不足分を `data/` に追加する。
 
-- [ ] MVP 検証を実装する:
+  * H–Ne: `data/nist/ne.toml` と ionization 行を追加済み。計画表は `data/README.md`。
+  * Na–Al / Si–P: 拡張予定（Lean・論文先行。NIST TOML は未追加）。
+
+- [x] MVP 検証を実装する:
 
   * `test_gravity.py`: 弱場 1PN（$\gamma=1,\ \beta_{\mathrm{PPN}}=1$）、$\Omega<0$ での加速度反転など。
   * `test_electron.py`: 電荷チャンネル・球面溝・$\ell_E$ と $\ell_Q$ の区別。
   * `test_atoms.py`: 水素〜ネオンの数値チェックを自動化。
 
-- [ ] README 規則 4（観測入力 vs 理論導出）を `verify/` のコメント／fixture 命名にも反映する。
+- [x] README 規則 4（観測入力 vs 理論導出）を `verify/` のコメント／fixture 命名にも反映する。
+
+  * fixture 名: `observational_codata` / `observational_nist` / `theory_ionization_rows`。
+  * 観測入力を「導出成功」として assert しない（残差は DST−NIST の帳簿照合）。
 
 ### Phase 2.5: Lean ＋ pytest 二重走行ゲート（削除禁止期間）
 

@@ -1,12 +1,13 @@
 """Canonical DST core formulas.
 
-Positive source: ``DoubleSpacetimeTheory/Gravity/Constitutive.lean``.
+Positive sources: ``Gravity/Constitutive.lean``, ``Gravity/Channels.lean``.
 
 * ``U(β) = sinh(β / √2)²`` (not ``β/2``)
 * ``β(U) = √2 arsinh(√U)`` for ``U ≥ 0``
 * ``Ω = cos β`` (signed; no absolute value)
 * ``κ(β) = cos²β · sin(2β) / (√2 · sinh(√2 · β))``
 * ``a = -Ω³ c² ∂Ω``
+* central channel: ``β(r)``, ``r_n^null``, ``r_n^eq``, ``V(r)``, ``F(r)``
 """
 
 from __future__ import annotations
@@ -101,3 +102,60 @@ def release_acceleration(
     d = _as_float_array(d_omega)
     c_arr = _as_float_array(c)
     return _scalar_or_array(-(o**3) * (c_arr**2) * d)
+
+
+def channel_beta(ell: float, r: float) -> float:
+    """Central-channel angle ``β(r) = √2 arsinh(√(ℓ / r))``.
+
+    Lean: ``channelBeta``.
+    """
+    if ell <= 0.0 or r <= 0.0:
+        raise ValueError("channel_beta requires ℓ > 0 and r > 0")
+    return float(field_angle(ell / r))
+
+
+def channel_omega(ell: float, r: float) -> float:
+    """``Ω(r) = cos(β(r))`` on a central channel. Lean: ``channelOmega``."""
+    return float(omega(channel_beta(ell, r)))
+
+
+def channel_null_radius(ell: float, n: int) -> float:
+    """Time-reversal barrier ``r_n^null = ℓ / sinh²((n + 1/2) π / √2)``.
+
+    Lean: ``channelNullRadius``.
+    """
+    if ell <= 0.0:
+        raise ValueError("channel_null_radius requires ℓ > 0")
+    if n < 0:
+        raise ValueError("channel_null_radius requires n ≥ 0")
+    return ell / float(field_potential((n + 0.5) * math.pi))
+
+
+def channel_eq_radius(ell: float, n: int) -> float:
+    """Equilibrium shell ``r_n^eq = ℓ / sinh²((n + 1) π / √2)``.
+
+    Lean: ``channelEqRadius``.
+    """
+    if ell <= 0.0:
+        raise ValueError("channel_eq_radius requires ℓ > 0")
+    if n < 0:
+        raise ValueError("channel_eq_radius requires n ≥ 0")
+    return ell / float(field_potential((n + 1.0) * math.pi))
+
+
+def channel_potential(k_pair: float, ell: float, r: float) -> float:
+    """Signed-cosine pair potential ``V = (k_pair/(4ℓ)) (1 - cos⁴β)``.
+
+    Lean: ``channelPotential``.
+    """
+    if ell <= 0.0 or r <= 0.0:
+        raise ValueError("channel_potential requires ℓ > 0 and r > 0")
+    om = channel_omega(ell, r)
+    return (k_pair / (4.0 * ell)) * (1.0 - om**4)
+
+
+def channel_force(k_pair: float, ell: float, r: float) -> float:
+    """Radial force ``F = κ(β) · k_pair / r²``. Lean: ``channelForce``."""
+    if r == 0.0:
+        raise ValueError("channel_force requires r ≠ 0")
+    return float(kappa(channel_beta(ell, r))) * (k_pair / r**2)

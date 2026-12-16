@@ -301,3 +301,43 @@ dst = "0.081"
 method = "double-zeta"
 ref = "F_EA"
 summary = true
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne I"
+quantity = "I1"
+dst = "18.475"
+method = "double-zeta"
+ref = "Ne_I1"
+summary = true
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne I"
+quantity = "I1"
+dst = "19.843"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ne_I1"
+summary = true
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne I"
+quantity = "I1"
+dst = "21.993"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Ne_I1"
+summary = true
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne X"
+quantity = "I10"
+dst = "1362.348"
+method = "Dirac $1s_{1/2}$"
+ref = "Ne_I10"
+summary = false
