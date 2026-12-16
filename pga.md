@@ -91,7 +91,7 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
 
 - [x] **算術テンソル幾何学論文の独立性・接続性の確認**:
   - `dst-arithmetic-tensor-geometry` 側にPGAへの依存記述がある場合は削除し、$\mathrm{Cl}(3,1)$ コアおよび平坦な通常図の記帳ルールと直接接続する形へ整理する。
-- [ ] **二粒子の関係的間隔の移行案作成**:
+- [x] **二粒子の関係的間隔の移行案作成**:
   - 基礎論文において、$\tilde{M}_a M_b = T(b-a)$ を削除した箇所に、「背景多様体を置かない関係的距離の定義および局所・大域構造の詳細は算術テンソル幾何学論文で扱う」旨の簡潔な接続記述を用意する。
 - [ ] **宇宙論的時間反転溝の移行案作成**:
   - 宇宙論的斥力論文において、「ギガパーセクの溝が大域的ユークリッド加法場にならない」ことの裏付けを、PGAの相対モーターから**算術テンソル幾何学の非加法的射影・関係的距離**へ書き換える文案を作成する。
@@ -106,6 +106,54 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
   - **認識論的境界の保持**: 双対内部のスペクトル幾何 $(\phi, d_\phi, \mathcal{W}_\phi)$ から通常図観測量（質量・散乱位相・$d_{\mathrm{rel}}$）への厳密な射影写像自体は未同定である旨を総括台帳で引き続き明示。
 - **Lean 側の独立性確認（Phase 4 向けメモ）**: `DoubleSpacetimeTheory/Comparison/ArithmeticTensorGeometry.lean` の双対ヒルベルト空間・巡回畳み込み・ワイル対・光円錐フィルター本体（L1–355）は `Algebra.PGA` 非依存。依存は末尾の付録（`translator_commutes`, `null_translation_blocks_mod8`, L358–416）のみであり、Phase 4 で整理する。
 
+### Phase 2.2 移行案・適用結果（基礎論文：二粒子の関係的間隔・`sec:pga` の置換）
+
+対象: `papers/double-spacetime-theory.tex` / `papers/japanese/double-spacetime-theory-ja.tex`（**英日同時適用・PDF 再ビルド済**；英語 39 頁・日本語 36 頁、PGA 関連語彙残存ゼロ）。本文には PGA 廃止・移行の経緯を一切書いていない。
+
+#### 構造方針（第12節の扱い）
+
+- 旧 `\label{sec:pga}`（EN L1282–1354 / JA L1274–1346）のうち、`sec:pga-poincare`（$e_4$・$G(3,1,1)$・ポアンカレ代数・ヌル並進子 $T(a)$・モーター $M=RT$・$\tilde{M}_a M_b = T(b-a)$）を完全削除する。
+- 同節後半の `sec:pga-null-rotor`（放物型ローレンツ・ヌルローター $R_{\mathrm{null}}(t)=1+t(iI+J)$、式 `eq:parabolic-null-rotor`–`eq:null-rotor-shear`）は純粋に 16 次元 $\mathrm{Cl}(3,1)$ 内部の定理であり、L1104（EN）/ L1095（JA）および Lean 側でも保持するため、新ラベル `\label{sec:cl31-null-rotor}` として温存する。
+- 第12節全体を新設節 **`\label{sec:relational-distance}`**（EN: `Relational Distance on the Flat Usual Chart and Parabolic Null Rotors` / JA: `平坦通常図上の関係的距離と放物型ヌルローター`）へ置き換え、以下の 2 小節構成とする：
+  1. `\label{sec:relational-chart}`（EN: `Relational distance without a background manifold and local--global structure` / JA: `背景多様体を置かない関係的距離と局所・大域構造`）— 算術テンソル幾何学論文 `\cite{dst-atg}` への簡潔な接続記述。
+  2. `\label{sec:cl31-null-rotor}` — 既存の放物型ローレンツ・ヌルローター小節をそのまま保持。
+
+#### 箇所別 書き換え文案（全 8 箇所・英日対）
+
+1. **Abstract（EN L38 / JA L27）** — 項目 `(iii)` を刷新：
+   - EN: `(iii) The six bivectors of \(\mathrm{Cl}(3,1)\) host the Faraday bivector, Hodge duality, commutator Lorentz four-force, circular-wave non-drive boundary, \(\mathfrak{so}(2,1)\) chirality split, and parabolic Lorentz null rotors, while pairwise relational distances \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_{b}-\mathbf{x}_{a}\|\) are recorded on the flat usual chart without a background manifold and connect to the dual-interior local--global structure of arithmetic tensor geometry.`
+   - JA: `(iii) \(\mathrm{Cl}(3,1)\) の六つのバイベクトルはファラデー・バイベクトル、ホッジ双対、交換子ローレンツ四元力、円偏光波の非駆動境界、\(\mathfrak{so}(2,1)\) カイラリティ分解、および放物型ローレンツ・ヌルローターを宿し、背景多様体を置かない二粒子間の関係的距離 \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_{b}-\mathbf{x}_{a}\|\) は平坦通常図上で記帳されて算術テンソル幾何学の双対内部における局所・大域構造へ接続する。`
+2. **Introduction 存在論段落（EN L51 / JA L40）**：
+   - EN: `The macroscopic continuum survives only as a flat bookkeeping chart; pairwise relational distances \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_{b}-\mathbf{x}_{a}\|\) are recorded directly on this usual chart without a pre-existing curved stage, while their manifold-free relational formulation and local--global structure are developed in the companion arithmetic tensor geometry study~\cite{dst-atg} (Section~\ref{sec:relational-distance}).`
+   - JA: `巨視的連続体は平坦な記帳の図としてのみ残り、粒子間の関係的距離 \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_{b}-\mathbf{x}_{a}\|\) はあらかじめ曲がった舞台を置かずに通常図上で直接記帳され、その背景多様体を置かない関係的距離の定義および局所・大域構造の詳細は算術テンソル幾何学論文~\cite{dst-atg}で扱う（第\ref{sec:relational-distance}節）。`
+3. **Introduction 第 5 柱（EN L59 / JA L48）**：
+   - EN: `\item \textbf{Unified algebraic home for electromagnetism, relational distance, and quantum states.} Without adding extra primitives, the same six bivectors host the Faraday bivector, Lorentz four-force (Section~\ref{sec:faraday-weak}), and parabolic Lorentz null rotors; pairwise relational distances are recorded on the flat usual chart and connect to the local--global structure of arithmetic tensor geometry~\cite{dst-atg} (Section~\ref{sec:relational-distance}); and the compact \(\mathrm{SU}(2)\) dual sector hosts quantum spinors...`
+   - JA: `\item \textbf{電磁気、関係的距離、および量子状態の統一的代数基盤。} 新たな原始対象を加えることなく、同じ六つのバイベクトルがファラデー・バイベクトルとローレンツ四元力（第\ref{sec:faraday-weak}節）および放物型ローレンツ・ヌルローターを宿し、二粒子間の関係的距離は平坦通常図上で記帳されて算術テンソル幾何学の局所・大域構造~\cite{dst-atg}へ接続し（第\ref{sec:relational-distance}節）、コンパクトな \(\mathrm{SU}(2)\) 双対セクターが量子スピノルを収容する...`
+4. **Introduction 構成案内（EN L62 / JA L51）**：
+   - EN: `...the Faraday bivector and chirality boundaries, relational distance on the flat usual chart and parabolic null rotors inside \(\mathrm{Cl}(3,1)\), and the \(\mathrm{SU}(2)\) dual-spinor quantum sector...`
+   - JA: `...ファラデー・バイベクトルとカイラリティ境界、平坦通常図上の関係的距離と \(\mathrm{Cl}(3,1)\) 内部の放物型ヌルローター、およびもつれとディラック因数分解を含む \(\mathrm{SU}(2)\) 双対スピノル量子セクター...`
+5. **電磁気直接作用境界文（EN L1104 / JA L1095）**：
+   - EN: `That boost and the parabolic null rotor do not insert the orbit--orbit factor \(\tfrac12\).`
+   - JA: `そのブーストも放物型ヌルローターも、軌道--軌道の因子 \(\tfrac12\) は挿入しない。`
+6. **第12節 `\label{sec:relational-distance}`（旧 `sec:pga` EN L1282–1329 / JA L1274–1321 の置換文案）**：
+   - EN（導入＋小節 `sec:relational-chart`）:
+     > The sixteen-real-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\) closes local Lorentz boosts and compact dual rotations within its six bivectors \(\{B_{a}^{+},B_{a}^{-}\}\) without adjoining a curved background manifold or a rigid background translation group. On the macroscopic bookkeeping stage, the separation between two particles \(a\) and \(b\) is recorded directly as the pairwise relational distance \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_{b}-\mathbf{x}_{a}\|\) on the flat Euclidean usual chart, while interactions enter through the nonlinear signed time factor \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\).
+     >
+     > A manifold-free formulation of relational distance and the accompanying local--global structure are treated in detail in the companion arithmetic tensor geometry study~\cite{dst-atg}. There, Wintner's trace obstruction separates the continuous usual-chart Lorentz symmetry \(\mathrm{SO}^{+}(3,1)\) and differentiable chart fields from the strictly positive-definite dual Hilbert space \(\mathcal{H}_{\mathrm{dual}}(N)=\mathbb{C}^{2}\otimes\ell^{2}(\mathbb{Z}/N\mathbb{Z})^{\otimes 3}\), inside which cyclic convolution and finite Weyl tensors admit prime-resolved local--global factorization across \(\widehat{\mathbb{Z}}\cong\prod_{p}\mathbb{Z}_{p}\); because projection onto the usual chart passes through the quadratic future light-cone filter \(m(u)\) and the bounded nonlinear factor \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\), macroscopic observables do not reduce to a global Euclidean additive sum, while the exact projection map from dual-interior spectral geometry to usual-chart relational distances \(d_{\mathrm{rel}}\) remains an explicit structural boundary~\cite{dst-atg}.
+   - JA（導入＋小節 `sec:relational-chart`）:
+     > 16実次元の双四元数代数 \(\mathrm{Cl}(3,1)\) は、曲がった背景多様体や剛体的な背景並進群を付け加えることなく、六つのバイベクトル \(\{B_{a}^{+},B_{a}^{-}\}\) の内部で局所ローレンツブーストとコンパクトな双対回転を閉じる。巨視的な記帳舞台の上では、二粒子 \(a,b\) 間の隔たりは平坦なユークリッド通常図上の関係的距離 \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_{b}-\mathbf{x}_{a}\|\) として直接記録され、相互作用は非線形な符号付き時間因子 \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\) を通じて入る。
+     >
+     > 背景多様体を置かない関係的距離の定義および局所・大域構造の詳細は、別稿の算術テンソル幾何学論文~\cite{dst-atg}で扱う。そこではウィントナーのトレース障害によって通常図の連続ローレンツ対称性 \(\mathrm{SO}^{+}(3,1)\) および微分可能場と厳密正定値な双対ヒルベルト空間 \(\mathcal{H}_{\mathrm{dual}}(N)=\mathbb{C}^{2}\otimes\ell^{2}(\mathbb{Z}/N\mathbb{Z})^{\otimes 3}\) とが分離され、双対内部の巡回畳み込みテンソルおよび有限ワイル・テンソルは \(\widehat{\mathbb{Z}}\cong\prod_{p}\mathbb{Z}_{p}\) にわたる素数別の局所・大域分解を備える。通常図への射影は二次写像である未来光円錐フィルター \(m(u)\) と有界非線形因子 \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\) を通過するため、巨視的観測量は大域的なユークリッド加法和へ還元されず、双対内部のスペクトル幾何から通常図上の関係的距離 \(d_{\mathrm{rel}}\) への厳密な射影写像の同定は明示的な構造境界として記録される~\cite{dst-atg}。
+   - 続く小節 `\label{sec:cl31-null-rotor}` は既存 `sec:pga-null-rotor`（`R_{\mathrm{null}}(t)=1+t(iI+J)` と式 `eq:parabolic-null-rotor`–`eq:null-rotor-shear`）をそのまま維持する。
+7. **Conclusions 項目 3 & 統合台帳（EN L1516, L1528–1530 / JA L1510, L1522–1524）**：
+   - 箇条書き第 3 項: `G(3,1,1)`・`e_4`・ポアンカレ代数・モーター・`\tilde{M}_a M_b = T(b-a)` を削り、「六つのバイベクトルがファラデー場・カイラリティ分解・放物型ヌルローターを宿し、平坦通常図上の関係的距離 $d_{\mathrm{rel}}(a,b)$ と局所・大域構造が算術テンソル幾何学~\cite{dst-atg}へ接続し、量子セクターが $\mathrm{SU}(2)$ 双対スピノルに宿る」構成へ書き換える。
+   - 統合台帳（Table `tab:summary-ledger` 第 1 行）:
+     - 領域: `Algebra \& kinematics (\S\ref{sec:math}--\ref{sec:timedilation}, \S\ref{sec:relational-distance})` / `代数と運動学（第\ref{sec:math}--\ref{sec:timedilation}節、第\ref{sec:relational-distance}節）`
+     - 導出: `\(\mathbb{H}\otimes\mathbb{H}\cong\mathrm{Cl}(3,1)\); dual map \(X\mapsto Xi\); \(\gamma_{\mathrm{eff}}(\alpha,\theta)\); parabolic null rotor \(R_{\mathrm{null}}(t)\); flat-chart relational distance \(d_{\mathrm{rel}}(a,b)\)` / `\(\mathbb{H}\otimes\mathbb{H}\cong\mathrm{Cl}(3,1)\)、双対写像 \(X\mapsto Xi\)、\(\gamma_{\mathrm{eff}}(\alpha,\theta)\)、放物型ヌルローター \(R_{\mathrm{null}}(t)\)、平坦図上の関係的距離 \(d_{\mathrm{rel}}(a,b)\)`
+     - 入力・境界: `No continuous manifold primitive; \(c\) sets unit conversion; relational spectral geometry and local--global structure in~\cite{dst-atg}` / `連続多様体を原始対象としない。\(c\) は単位換算を定める。関係的スペクトル幾何と局所・大域構造は~\cite{dst-atg}で扱う`
+8. **Bibliography 追加（EN L1811 / JA L1805 末尾）**：
+   - `\bibitem{dst-atg}` を追加（`dst-bec.tex` / `dst-bec-ja.tex` と同一書式：英語版は `papers/dst-arithmetic-tensor-geometry.pdf`、日本語版は `papers/japanese/dst-arithmetic-tensor-geometry-ja.pdf`）。
+
 ---
 
 ## 5. 論文（英語・日本語対）の改訂（Phase 3）
@@ -115,9 +163,9 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
 > **重要（執筆規則の遵守）**
 > キリング形式の廃止時と同様、**論文本文には「PGAを廃止した」「以前は $G(3,1,1)$ を用いていた」「PGAから算術テンソル幾何学へ移行した」といった経緯や撤回宣言を一切書かないこと。** 最初から $\mathrm{Cl}(3,1)$ と算術テンソル幾何学で独立して完結した理論論文として記述する。
 
-- [ ] **基礎論文の改訂**:
-  - [ ] `papers/double-spacetime-theory.tex` からPGA（ヌル生成子 $e_4$、$G(3,1,1)$、モーター $M=RT$）の節・記述・数式を削除し、算術テンソル幾何学への参照で滑らかに接続する。
-  - [ ] `papers/japanese/double-spacetime-theory-ja.tex` を英語版と完全に同期させる。
+- [x] **基礎論文の改訂**:
+  - [x] `papers/double-spacetime-theory.tex` からPGA（ヌル生成子 $e_4$、$G(3,1,1)$、モーター $M=RT$）の節・記述・数式を削除し、算術テンソル幾何学への参照で滑らかに接続する。
+  - [x] `papers/japanese/double-spacetime-theory-ja.tex` を英語版と完全に同期させる。
 - [ ] **宇宙論的斥力論文の改訂**:
   - [ ] `papers/dst-cosmological-repulsion.tex` のギガパーセクの溝に関するPGA記述を、算術テンソル幾何学の非加法的射影・関係的距離の枠組みへ書き換える。
   - [ ] `papers/japanese/dst-cosmological-repulsion-ja.tex` を英語版と完全に同期させる。
