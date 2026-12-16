@@ -113,54 +113,54 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 ### Phase 1: Python計算環境の基盤整備
 
-* \[ \] `pyproject.toml` を作成する（Python 3.11+、`sympy` / `numpy` / `pytest`、editable インストール、`pytest` の `pythonpath` またはパッケージ設定）。
+- [x] `pyproject.toml` を作成する（Python 3.11+、`sympy` / `numpy` / `pytest`、editable インストール、`pytest` の `pythonpath` またはパッケージ設定）。
 
-* \[ \] `calc/` を作成し、正本コア（$\Omega=\cos\beta$、$\sinh^2(\beta/\sqrt{2})=U$、$\kappa(\beta)$、放出法則）を実装する。
+- [x] `calc/` を作成し、正本コア（$\Omega=\cos\beta$、$\sinh^2(\beta/\sqrt{2})=U$、$\kappa(\beta)$、放出法則）を実装する。
 
-* \[ \] `verify/test_core_crosscheck.py` を置き、コア式の既知展開・符号領域（$\Omega>0$ / $\Omega<0$）の健全性を最初から通す。
+- [x] `verify/test_core_crosscheck.py` を置き、コア式の既知展開・符号領域（$\Omega>0$ / $\Omega<0$）の健全性を最初から通す。
 
-* \[ \] `verify/` のスキャフォールドと `pytest` のローカル実行を確認する。
+- [x] `verify/` のスキャフォールドと `pytest` のローカル実行を確認する。
 
-* \[ \] `lab/` と `lab/README.md` を作成する（CI外・試行錯誤歓迎・**論文採用時は verify 昇格必須**・大きい成果物や秘密情報をコミットしない）。
+- [x] `lab/` と `lab/README.md` を作成する（CI外・試行錯誤歓迎・**論文採用時は verify 昇格必須**・大きい成果物や秘密情報をコミットしない）。
 
-* \[ \] `.gitignore` に `__pycache__/`、`.pytest_cache/`、`.venv/`、`*.egg-info/` 等を追加する（既存の `__pycache__/` 方針と統合）。
+- [x] `.gitignore` に `__pycache__/`、`.pytest_cache/`、`.venv/`、`*.egg-info/` 等を追加する（既存の `__pycache__/` 方針と統合）。
 
 ### Phase 2: `data/` パイプラインと検証スイートの接続
 
-* \[ \] **`emit_data` の出力方針を決めて文書化する**（いずれか、または併用）:
+- [ ] **`emit_data` の出力方針を決めて文書化する**（いずれか、または併用）:
 
   * A: Python は `data/*.toml` を直接読む（`calc/constants.py`）。
   * B: `emit_data.py` が `calc/constants.py`（または生成 JSON）も出力し、`--check` 対象に含める。
 
   Lean の `Codata.lean` / `Nist.lean` を後でカテゴリ B にしても、**TeX 生成と Python 供給は維持**する。
 
-* \[ \] 既存スクリプトの位置づけを明記する: `hylleraas_coeffs.py`（係数生成）、`apply_foundation.py`（移行用ワンショット。完了後は再実行不要なら archive 方針）。
+- [ ] 既存スクリプトの位置づけを明記する: `hylleraas_coeffs.py`（係数生成）、`apply_foundation.py`（移行用ワンショット。完了後は再実行不要なら archive 方針）。
 
-* \[ \] NIST / イオン化などの SSOT を、論文・Lean の元素範囲（少なくとも H–Ne、可能なら Na–Al / Si–P）に揃える拡張計画を立て、不足分を `data/` に追加する。
+- [ ] NIST / イオン化などの SSOT を、論文・Lean の元素範囲（少なくとも H–Ne、可能なら Na–Al / Si–P）に揃える拡張計画を立て、不足分を `data/` に追加する。
 
-* \[ \] MVP 検証を実装する:
+- [ ] MVP 検証を実装する:
 
   * `test_gravity.py`: 弱場 1PN（$\gamma=1,\ \beta_{\mathrm{PPN}}=1$）、$\Omega<0$ での加速度反転など。
   * `test_electron.py`: 電荷チャンネル・球面溝・$\ell_E$ と $\ell_Q$ の区別。
   * `test_atoms.py`: 水素〜ネオンの数値チェックを自動化。
 
-* \[ \] README 規則 4（観測入力 vs 理論導出）を `verify/` のコメント／fixture 命名にも反映する。
+- [ ] README 規則 4（観測入力 vs 理論導出）を `verify/` のコメント／fixture 命名にも反映する。
 
 ### Phase 2.5: Lean ＋ pytest 二重走行ゲート（削除禁止期間）
 
 カテゴリ B の Lean を消す・ルート import から外す **前に**、次をすべて満たす。
 
-* \[ \] 対象命題について、既存の `lake build` が通った状態を保ったまま、対応する `pytest` も緑である。
+- [ ] 対象命題について、既存の `lake build` が通った状態を保ったまま、対応する `pytest` も緑である。
 
-* \[ \] 同じ入力に対する数値・極限係数が、Lean 側の期待（または論文の明示値）と `verify/` で一致する（許容誤差ポリシーに従う）。
+- [ ] 同じ入力に対する数値・極限係数が、Lean 側の期待（または論文の明示値）と `verify/` で一致する（許容誤差ポリシーに従う）。
 
-* \[ \] 不一致がある間は「移管完了」とみなさず、Lean を残す。
+- [ ] 不一致がある間は「移管完了」とみなさず、Lean を残す。
 
-* \[ \] 二重走行の記録（どのモジュールがゲート通過済みか）を本計画のチェックリストまたは短い STATUS メモで残す。
+- [ ] 二重走行の記録（どのモジュールがゲート通過済みか）を本計画のチェックリストまたは短い STATUS メモで残す。
 
 ### Phase 3: Lean 4 の適用範囲の最適化（棚卸しとスリム化）
 
-* \[ \] 各 Lean モジュールを次の基準で A/B/C に分類する（「数値に見える＝B」としない）:
+- [ ] 各 Lean モジュールを次の基準で A/B/C に分類する（「数値に見える＝B」としない）:
 
   | カテゴリ | 判定 | 例 |
   | --- | --- | --- |
@@ -170,15 +170,15 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
   `*PaperVerification*` のように「数値っぽいが級数境界や恒等式の形式証明」であるものは **原則 A**（または A の子集へ分割）とし、安易に B にしない。
 
-* \[ \] カバレッジ表（§4）で MVP／当該拡張の `verify/` が埋まっていることを確認する。
+- [ ] カバレッジ表（§4）で MVP／当該拡張の `verify/` が埋まっていることを確認する。
 
-* \[ \] カテゴリ B/C はいきなり `main` から消さず、退避ブランチまたはタグに残し、**保持期間（目安: ゲート通過後も少なくとも数サイクルの CI 緑）** を決めてから削除する。
+- [ ] カテゴリ B/C はいきなり `main` から消さず、退避ブランチまたはタグに残し、**保持期間（目安: ゲート通過後も少なくとも数サイクルの CI 緑）** を決めてから削除する。
 
-* \[ \] `DoubleSpacetimeTheory.lean` の import を A のみに絞り、`lake build` 時間と LOC を計測して成功指標に記録する。
+- [ ] `DoubleSpacetimeTheory.lean` の import を A のみに絞り、`lake build` 時間と LOC を計測して成功指標に記録する。
 
 ### Phase 4: 運用ルール・CI・AI向けガイドラインの更新
 
-* \[ \] `.github/workflows/` を更新する。現行の Lean-only ワークフローに対し、少なくとも次を **ジョブ分離**（失敗原因が分かるように）する:
+- [ ] `.github/workflows/` を更新する。現行の Lean-only ワークフローに対し、少なくとも次を **ジョブ分離**（失敗原因が分かるように）する:
 
   * `lake build`（Lean コア）
   * `pytest`（`verify/`）
@@ -186,9 +186,9 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
   Mathlib キャッシュと pip キャッシュを活かし、実行時間悪化を抑える。
 
-* \[ \] `README.md` の同期ルールを **「英語論文 ⇔ 検証スイート（Lean コア ＋ Python `verify/`）」** へ改定し、§2.2 の意思決定木を短く引用する。
+- [ ] `README.md` の同期ルールを **「英語論文 ⇔ 検証スイート（Lean コア ＋ Python `verify/`）」** へ改定し、§2.2 の意思決定木を短く引用する。
 
-* \[ \] AI向けルールを具体パスで更新する（例: `README.md` および `.cursor/rules/` または `AGENTS.md` のいずれか既存方針に合わせる）:
+- [ ] AI向けルールを具体パスで更新する（例: `README.md` および `.cursor/rules/` または `AGENTS.md` のいずれか既存方針に合わせる）:
 
   * 複雑な式変形や数値推測を頭の中だけで行わず、まず `calc/` を `lab/` で実行して手応えを確認する。
   * 確立した導出・数値検証は `verify/` に残し、純粋な代数コアのみ Lean 4 に書く。
@@ -196,11 +196,11 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 ### Phase 5: 将来のRustシミュレータ統合に向けた準備（オプション）
 
-* \[ \] `verify/` から理論基準値を `data/` へ JSON 等で書き出せる設計を検討する。ファイルには **`schema_version`** を含める。
+- [ ] `verify/` から理論基準値を `data/` へ JSON 等で書き出せる設計を検討する。ファイルには **`schema_version`** を含める。
 
-* \[ \] `double-spacetime-simulator`（Rust）側と、同じ `data/` を読むクロスチェック用スキーマを合意する。
+- [ ] `double-spacetime-simulator`（Rust）側と、同じ `data/` を読むクロスチェック用スキーマを合意する。
 
-* \[ \] 将来 `lab/` から Rust コアを呼ぶ場合（PyO3 / `maturin` 等）のインターフェース方針を短いメモとして残す。
+- [ ] 将来 `lab/` から Rust コアを呼ぶ場合（PyO3 / `maturin` 等）のインターフェース方針を短いメモとして残す。
 
 ## 6. Python検証における品質ガードレール
 
