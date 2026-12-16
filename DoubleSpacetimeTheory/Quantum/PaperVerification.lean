@@ -1,5 +1,4 @@
 import DoubleSpacetimeTheory.Quantum.Dirac
-import DoubleSpacetimeTheory.Algebra.PGA
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
@@ -19,7 +18,7 @@ open Complex Matrix Real TensorProduct Algebra.TensorProduct
 
 namespace DoubleSpacetimeTheory
 
-/-! ### Section 2: Bivectors, `so(2,1)` stabilizer, projectors, and `G(3,1,1)` left ideal -/
+/-! ### Section 2: Bivectors, `so(2,1)` stabilizer, and commuting projectors -/
 
 /-- All six grade-2 bivectors and the grade-4 pseudoscalar `e₀ e₁ e₂ e₃ = i` in `Bi ≅ Cl(3,1)`. -/
 theorem cl31_six_bivectors_and_pseudoscalar :
@@ -115,76 +114,6 @@ theorem non_idempotent_projectors_ne :
     rw [map_smul, map_smul, map_sub, biScalarPart_one, hsc_ps] at hs
     norm_num at hs
   exact ⟨hne, hneq1, hneq2⟩
-
-/-- Explicit PGA left-ideal structure of `G(3,1,1) P` for `P = ((1+e₁)/2)((1+e₀ e₂)/2)`:
-1. `e₄ P = P̂ e₄` where `P̂ = gradeInv P = ((1-e₁)/2)((1+e₀ e₂)/2) ≠ P` (`P̂ * P = 0`).
-2. `P e₄ ∉ G(3,1,1) P` — correcting the erroneous `Cl(3,1) P e₄` in the original draft!
-3. Every element of `G(3,1,1) P` decomposes uniquely as `a P + b (e₄ P)` with `a, b ∈ Cl(3,1)`,
-   and the null piece `Cl(3,1) e₄ P` is a proper left `G(3,1,1)`-submodule (closed under left
-   multiplication by all of `G(3,1,1)`), making `G(3,1,1) P` reducible. -/
-theorem pga_left_ideal_decomposition_corrected :
-    let P := PGA.emb projComm
-    let Phat := ((1 / 2 : ℝ) • ((1 : Bi) - e1)) * ((1 / 2 : ℝ) • (1 + biJ))
-    gradeInv projComm = Phat ∧
-    Phat * projComm = 0 ∧
-    PGA.e4 * P = PGA.emb Phat * PGA.e4 ∧
-    (¬ ∃ X : PGA, X * P = P * PGA.e4) ∧
-    (∀ X : PGA, X * P = PGA.emb (X.re * projComm) + PGA.emb X.eps * (PGA.e4 * P)) ∧
-    (∀ X : PGA, ∀ b : Bi, X * (PGA.emb b * (PGA.e4 * P)) = PGA.emb (X.re * b) * (PGA.e4 * P)) := by
-  intro P Phat
-  have hgi : gradeInv projComm = Phat := by
-    unfold projComm Phat
-    rw [gradeInv_mul, gradeInv_smul, gradeInv_smul, gradeInv_add, gradeInv_add,
-      gradeInv_one, gradeInv_e1, gradeInv_biJ, sub_eq_add_neg]
-  have horth : Phat * projComm = 0 := by
-    unfold Phat projComm
-    simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
-    have hcomm : (1 + biJ) * (1 + e1) = (1 + e1) * (1 + biJ) := by
-      calc (1 + biJ) * (1 + e1)
-          = 1 + e1 + biJ + biJ * e1 := by noncomm_ring
-        _ = 1 + e1 + biJ + e1 * biJ := by rw [commuting_projector_idempotent.2.1]
-        _ = (1 + e1) * (1 + biJ) := by noncomm_ring
-    have h0 : (1 - e1) * (1 + e1) = (0 : Bi) := by
-      calc (1 - e1) * (1 + e1) = 1 - e1 * e1 := by noncomm_ring
-        _ = 0 := by rw [e1_sq, sub_self]
-    have hprod : (1 - e1) * (1 + biJ) * ((1 + e1) * (1 + biJ)) = 0 := by
-      calc (1 - e1) * (1 + biJ) * ((1 + e1) * (1 + biJ))
-          = (1 - e1) * ((1 + biJ) * (1 + e1)) * (1 + biJ) := by simp [mul_assoc]
-        _ = (1 - e1) * ((1 + e1) * (1 + biJ)) * (1 + biJ) := by rw [hcomm]
-        _ = ((1 - e1) * (1 + e1)) * (1 + biJ) * (1 + biJ) := by simp [mul_assoc]
-        _ = 0 := by rw [h0, zero_mul, zero_mul]
-    rw [hprod, smul_zero]
-  have he4P : PGA.e4 * P = PGA.emb Phat * PGA.e4 := by
-    ext <;> simp [P, PGA.e4, PGA.emb, hgi]
-  have hP_ne : projComm ≠ 0 := by
-    intro h0
-    have hsc : biScalarPart projComm = 1 / 4 := by
-      unfold projComm
-      rw [smul_mul_assoc, mul_smul_comm, smul_smul]
-      have hexp : (1 + e1) * (1 + biJ) = 1 + biJ + e1 + e1 * biJ := by noncomm_ring
-      have h1 : biScalarPart e1 = 0 := by simp [e1, qK, qI]
-      have h2 : biScalarPart biJ = 0 := by simp [biJ, qI, qJ]
-      have h3 : biScalarPart (e1 * biJ) = 0 := by
-        have : e1 * biJ = pure qJ qK := by
-          simp [e1, biJ, pure, tmul_mul_tmul, qK_mul_qI, qI_mul_qJ]
-        rw [this]; simp [qJ, qK]
-      rw [hexp, map_smul, map_add, map_add, map_add, biScalarPart_one, h1, h2, h3]
-      norm_num
-    rw [h0, map_zero] at hsc; norm_num at hsc
-  have hnotmem : ¬ ∃ X : PGA, X * P = P * PGA.e4 := by
-    rintro ⟨X, hX⟩
-    have heps := congrArg PGA.eps hX
-    simp only [P, PGA.mul_eps, PGA.emb, PGA.e4, mul_zero, zero_mul, zero_add, add_zero,
-      mul_one, hgi] at heps
-    -- X.eps * Phat = projComm; multiply on right by projComm: 0 = projComm * projComm = projComm!
-    have hmul := congrArg (· * projComm) heps
-    rw [mul_assoc, horth, mul_zero, commuting_projector_idempotent.2.2] at hmul
-    exact hP_ne hmul.symm
-  refine ⟨hgi, horth, he4P, hnotmem, ?_, ?_⟩
-  · intro X
-    ext <;> simp [P, PGA.emb, PGA.e4, hgi]
-  · intro X b
-    ext <;> simp [P, PGA.emb, PGA.e4, hgi, mul_assoc]
 
 /-! ### Section 3: Quaternion rep, `SU(2)` surjectivity & `SO(3)` kernel -/
 

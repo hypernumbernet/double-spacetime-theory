@@ -1,5 +1,4 @@
 import DoubleSpacetimeTheory.Gravity.CosmologicalRepulsion
-import DoubleSpacetimeTheory.Algebra.PGA
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
@@ -9,11 +8,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 This module formalizes exact resolutions and structural no-go theorems for the five open
 theoretical boundaries of `papers/dst-cosmological-repulsion.tex`:
 
-1. **Relational PGA Motor Formulation and Nonlinear Translation Obstruction:**
-   - Global left-invariance of the relative motor `M̃_a M_b` under any unimodular PGA motor
-     `G ∈ G(3,1,1)`, yielding origin-independent, symmetric relational separations, global
-     potentials `U_global(a, b)`, and weak-field accelerations satisfying the exact 3-particle
-     cocycle `a_ab + a_bc = a_ac`.
+1. **Relational Distance and Nonlinear Translation Obstruction:**
+   - Pairwise relational distances on the flat usual chart yield origin-independent,
+     symmetric separations, global potentials `U_global(a, b)`, and weak-field accelerations
+     satisfying the exact 3-particle cocycle `a_ab + a_bc = a_ac`.
    - Nonlinear Translation Obstruction: no nonzero bounded radial field can satisfy 3-particle
      Euclidean additivity `a(x + y) = a(x) + a(y)`. Explicitly, Variant I exhibits an
      observer-dependent sign reversal at `r = (π/4) L_U` (`a(2r) - a(r) = -c²/(4 L_U) < 0`
@@ -36,10 +34,9 @@ theoretical boundaries of `papers/dst-cosmological-repulsion.tex`:
      exit the real domain `sinh²(β/√2) ≥ 0` and hit a finite-radius singularity at `-U = 1`
      under imaginary continuation `β = i β̃`).
 
-3. **Algebraic Scale-Freedom No-Go Theorem for `L_U` and `a₀`:**
-   - Exact one-parameter reversion-preserving algebra automorphism `Σ_λ(a + b e₄) = a + (λ b) e₄`
-     of `G(3,1,1)` fixing `Cl(3,1)` pointwise and rescaling every translator `T(x) ↦ T(λ x)`.
-   - Scale invariance of the dimensionless coupling `η = c² / (L_U a₀)` and strict inequality
+3. **Scale-Freedom Symmetry for `L_U` and `a₀`:**
+   - Scale invariance of the dimensionless coupling `η = c² / (L_U a₀)` under the
+     one-parameter rescaling `(L_U, a₀) ↦ (λ L_U, λ⁻¹ a₀)`, and strict inequality
      `H(t) > c / L_U` in flat `Λ`-dust expansion (separating constant `L_U`-linked `a₀` from
      evolving `c H(t)`).
 
@@ -68,15 +65,8 @@ open Real Set Filter Topology
 namespace DoubleSpacetimeTheory
 
 /-! ============================================================================
-### Part 1: Relational PGA Motor Formulation & Nonlinear Translation Obstruction
+### Part 1: Relational Distance & Nonlinear Translation Obstruction
 ============================================================================ -/
-
-/-- Exact left-invariance of the relational two-particle PGA motor `M̃_a M_b` under any
-global unimodular Poincaré motor `G ∈ G(3,1,1)` (`G̃ G = 1`): shifting and boosting/rotating
-all particles simultaneously leaves every pairwise relative motor identically unchanged. -/
-theorem pga_relative_motor_global_invariance (G Ma Mb : PGA) (hG : PGA.rev G * G = 1) :
-    PGA.rev (G * Ma) * (G * Mb) = PGA.rev Ma * Mb := by
-  rw [PGA.rev_mul, PGA.mul_assoc', ← PGA.mul_assoc' (PGA.rev G) G Mb, hG, PGA.one_mul']
 
 /-- Relational pairwise spatial distance squared between two positions in `ℝ³`. -/
 def relDistSq (x y : Fin 3 → ℝ) : ℝ :=
@@ -550,26 +540,8 @@ theorem decelerating_era_negative_U_obstruction {G ρ_act c L_U r : ℝ}
   exact ⟨hU_neg, hno_beta, hlim0, hlim_blow⟩
 
 /-! ============================================================================
-### Part 3: Algebraic Scale-Freedom No-Go Theorem for `L_U` and `a₀`
+### Part 3: Scale-Freedom Symmetry for `L_U` and `a₀`
 ============================================================================ -/
-
-/-- Algebraic Scale-Freedom No-Go Theorem for `G(3,1,1)`, re-exported from
-`PGA.pga_scale_automorphism`. For every `λ ≠ 0`, `Σ_λ` is an exact
-reversion-preserving `ℝ`-algebra automorphism fixing `Cl(3,1)` pointwise and sending
-`T(a)` to `T(λ a)`. Consequently no purely algebraic invariant of `G(3,1,1)` fixes a
-dimensionful length `L_U` or acceleration `a₀`. A nonzero rest mass selects the Compton
-wavenumber and breaks this freedom (`PGA.comptonWavenumber`, `PGA.translatorGeom`). -/
-theorem pga_scale_automorphism {lam : ℝ} (hlam : lam ≠ 0) :
-    (∀ x y : PGA, PGA.scaleAut lam (x + y) = PGA.scaleAut lam x + PGA.scaleAut lam y) ∧
-    (∀ x y : PGA, PGA.scaleAut lam (x * y) = PGA.scaleAut lam x * PGA.scaleAut lam y) ∧
-    (∀ r : ℝ, ∀ x : PGA, PGA.scaleAut lam (r • x) = r • PGA.scaleAut lam x) ∧
-    (∀ x : PGA, PGA.scaleAut lam⁻¹ (PGA.scaleAut lam x) = x) ∧
-    (∀ a : Bi, PGA.scaleAut lam (PGA.emb a) = PGA.emb a) ∧
-    (∀ x : PGA, PGA.rev (PGA.scaleAut lam x) = PGA.scaleAut lam (PGA.rev x)) ∧
-    (∀ a₀ a₁ a₂ a₃ : ℝ,
-      PGA.scaleAut lam (PGA.translator a₀ a₁ a₂ a₃) =
-        PGA.translator (lam * a₀) (lam * a₁) (lam * a₂) (lam * a₃)) :=
-  PGA.pga_scale_automorphism hlam
 
 /-- Scale invariance of the dimensionless IR coupling `η = c² / (L_U a₀)` under simultaneous
 length-acceleration rescaling `(L_U, a₀) ↦ (λ L_U, λ⁻¹ a₀)`, and exact peak-repulsion

@@ -1,4 +1,4 @@
-import DoubleSpacetimeTheory.Algebra.PGA
+import DoubleSpacetimeTheory.Algebra.NullRotor
 import DoubleSpacetimeTheory.Electromagnetism.Faraday
 import DoubleSpacetimeTheory.Kinematics.Sandwich
 
@@ -15,9 +15,10 @@ with cross-product coefficient exactly `1` in this module's `(E, B)` convention
 
 The parabolic null rotor is unimodular and fixes both Faraday invariants `F²`.
 It therefore Lorentz-transforms the field at a point and does not insert the
-orbit--orbit factor `1/2` or a transverse projector. The relative motor `T(b - a)` is an
-equal-time translator. Neither structure determines the retardation coefficient.
-That factor is the channel average in `DirectAction`, not a consequence of these motors.
+orbit--orbit factor `1/2` or a transverse projector. Pairwise relational distances
+on the flat usual chart likewise do not determine the retardation coefficient.
+That factor is the channel average in `DirectAction`, not a consequence of the
+boost or null rotor.
 -/
 
 set_option linter.unusedSimpArgs false

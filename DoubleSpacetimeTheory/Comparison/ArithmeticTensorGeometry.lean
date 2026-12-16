@@ -1,4 +1,3 @@
-import DoubleSpacetimeTheory.Algebra.PGA
 import DoubleSpacetimeTheory.Discrete.Factorization
 import DoubleSpacetimeTheory.Discrete.Weyl
 import DoubleSpacetimeTheory.Gravity.Constitutive
@@ -16,8 +15,7 @@ under the finite Fourier transform; the finite Weyl pair is a Hilbert–Schmidt 
 `M_N(ℂ)`; support uncertainty is `AB ≥ N` (and `N³` on the 3-torus); and the future
 light-cone filter carries transverse spinor steps onto the usual chart.
 
-The mod-`4` / mod-`8` null truncation and concurrence are retained only as a short
-appendix.
+The mod-`4` / mod-`8` truncation comparison is retained only as a short appendix.
 -/
 
 namespace DoubleSpacetimeTheory
@@ -355,16 +353,6 @@ theorem dst_rest_current (u : DualSpinor) :
 
 /-! ### Retained mod-4 / mod-8 truncation -/
 
-theorem translator_commutes (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : ℝ) :
-    PGA.translator a₀ a₁ a₂ a₃ * PGA.translator b₀ b₁ b₂ b₃ =
-      PGA.translator b₀ b₁ b₂ b₃ * PGA.translator a₀ a₁ a₂ a₃ ∧
-      PGA.transBiv a₀ a₁ a₂ a₃ * PGA.transBiv b₀ b₁ b₂ b₃ = 0 := by
-  constructor
-  · rw [(PGA.translator_group_law a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃).2.1,
-      (PGA.translator_group_law b₀ b₁ b₂ b₃ a₀ a₁ a₂ a₃).2.1]
-    congr 1 <;> ring
-  · exact (PGA.translator_group_law a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃).1
-
 /-- Mod-`4` matrix truncation: `(I + 2X)(I + 2Y) = I + 2(X + Y)` in `M₂(ℤ/4ℤ)`. -/
 theorem mod4_commutative_truncation (X Y : Matrix (Fin 2) (Fin 2) (ZMod 4)) :
     (1 + (2 : ZMod 4) • X) * (1 + (2 : ZMod 4) • Y) = 1 + (2 : ZMod 4) • (X + Y) := by
@@ -400,6 +388,7 @@ def shearX : Matrix (Fin 2) (Fin 2) (ZMod 8) := !![0, 1; 0, 0]
 
 def shearY : Matrix (Fin 2) (Fin 2) (ZMod 8) := !![0, 0; 1, 0]
 
+/-- Explicit shear pair whose mod-`8` truncation fails to commute. -/
 theorem shear_commutator_nonzero_mod8 :
     (1 + (2 : ZMod 8) • shearX) * (1 + (2 : ZMod 8) • shearY) -
         ((1 + (2 : ZMod 8) • shearY) * (1 + (2 : ZMod 8) • shearX)) ≠ 0 := by
@@ -407,12 +396,5 @@ theorem shear_commutator_nonzero_mod8 :
   intro h
   have h00 := congrFun (congrFun h 0) 0
   exact absurd h00 (by decide : (4 : ZMod 8) ≠ 0)
-
-theorem null_translation_blocks_mod8 (a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : ℝ) :
-    PGA.translator a₀ a₁ a₂ a₃ * PGA.translator b₀ b₁ b₂ b₃ =
-      PGA.translator b₀ b₁ b₂ b₃ * PGA.translator a₀ a₁ a₂ a₃ ∧
-      (1 + (2 : ZMod 8) • shearX) * (1 + (2 : ZMod 8) • shearY) -
-          ((1 + (2 : ZMod 8) • shearY) * (1 + (2 : ZMod 8) • shearX)) ≠ 0 :=
-  ⟨(translator_commutes a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃).1, shear_commutator_nonzero_mod8⟩
 
 end DoubleSpacetimeTheory

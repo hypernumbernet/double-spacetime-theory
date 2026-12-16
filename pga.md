@@ -214,10 +214,40 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
 
 ※Lean 4の運用を継続する場合の手順（将来的にPython検証スイートへ移行する場合も、まずはビルドが通るクリーンな状態にする）。
 
-- [ ] `DoubleSpacetimeTheory/` 配下のPGA関連ファイル（$G(3,1,1)$、モーター、ポアンカレ・リー代数など）を削除する。
-- [ ] `DoubleSpacetimeTheory.lean`（および `Main.lean`）から、削除したモジュールの `import` 文を取り除く。
-- [ ] 他のLeanモジュールがPGAモジュールに依存していないか確認し、依存がある場合は $\mathrm{Cl}(3,1)$ のみの定義へ書き換える。
-- [ ] `lake build` を実行し、エラー・警告なくビルドが通ることを確認する。
+- [x] `DoubleSpacetimeTheory/` 配下のPGA関連ファイル（$G(3,1,1)$、モーター、ポアンカレ・リー代数など）を削除する。
+- [x] `DoubleSpacetimeTheory.lean`（および `Main.lean`）から、削除したモジュールの `import` 文を取り除く。
+- [x] 他のLeanモジュールがPGAモジュールに依存していないか確認し、依存がある場合は $\mathrm{Cl}(3,1)$ のみの定義へ書き換える。
+- [x] `lake build` を実行し、エラー・警告なくビルドが通ることを確認する。
+
+### Phase 4 実施結果（Lean 形式化の PGA 削除）
+
+作業ブランチ `pga_removal` 上で実施（2026-12-16）。`lake build` 成功（6896 jobs、エラー・警告なし）。`DoubleSpacetimeTheory/` 配下の PGA 関連語彙残存はゼロ。
+
+#### 削除
+
+| 対象 | 扱い |
+| :--- | :--- |
+| `DoubleSpacetimeTheory/Algebra/PGA.lean` | $G(3,1,1)$ コア（`structure PGA`、translator、motor、`scaleAut`）を削除 |
+| `DoubleSpacetimeTheory/Algebra/PGA/MassCondition.lean` | 質量付き translator / 換算質量モーターを削除 |
+| `DoubleSpacetimeTheory/Algebra/PGA/` ディレクトリ | 空になったツリーを削除 |
+
+#### 移設（PGA 代数ではない定義の温存）
+
+| 対象 | 移設先 | 内容 |
+| :--- | :--- | :--- |
+| 放物型ヌルローター `nullGen` / `nullRotor*` | `DoubleSpacetimeTheory/Algebra/NullRotor.lean`（新設） | 純粋に $\mathrm{Cl}(3,1)$ 内部の定理。`TwoBody` が参照 |
+| `PoincareMoment.lean` | `DoubleSpacetimeTheory/Algebra/PoincareMoment.lean` | 元々 `Algebra.Cl31` のみ依存。世界線再構成 |
+
+#### 依存モジュールの書き換え
+
+| 対象 | 変更 |
+| :--- | :--- |
+| `DoubleSpacetimeTheory.lean` | `Algebra.PGA` / `PGA.MassCondition` を外し、`Algebra.NullRotor` / `Algebra.PoincareMoment` へ張り替え。`Main.lean` はルート import のみのため変更不要 |
+| `Electromagnetism/TwoBody.lean` | `import Algebra.NullRotor`。コメントから相対モーター語彙を除去 |
+| `Electromagnetism/DirectAction.lean` | コメントのみ（equal-time motors → boost and null rotor） |
+| `Gravity/CosmologicalDynamics.lean` | `pga_relative_motor_global_invariance` と `pga_scale_automorphism` 再輸出を削除。関係的距離・尺度自由度対称性の本文・見出しへ同期 |
+| `Comparison/ArithmeticTensorGeometry.lean` | 付録の `translator_commutes` / `null_translation_blocks_mod8` を削除。mod-4 / mod-8 切り捨て比較は残置 |
+| `Quantum/PaperVerification.lean` | `pga_left_ideal_decomposition_corrected` を削除。第2節見出しを $\mathrm{Cl}(3,1)$ 射影子へ同期 |
 
 ---
 

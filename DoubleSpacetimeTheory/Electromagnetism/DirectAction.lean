@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Time-symmetric direct-action weight
 
-The equal-time motors of `TwoBody` do not insert the orbit--orbit factor `1/2`.
+The equal-time boost and null rotor of `TwoBody` do not insert the orbit--orbit factor `1/2`.
 That factor is the arithmetic mean of the retarded and advanced channels.
 The Darwin contraction
 
