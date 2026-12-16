@@ -26,15 +26,16 @@ OpenAIが2026年11〜12月に公開した\textbf{算術テンソル幾何学（A
 \end{abstract}
 
 \section{背景と構造的対比の要約}
+\label{sec:atg-background}
 
 算術テンソル幾何学と二重時空理論（DST）は、「背景となる滑らかな多様体を先験的に仮定せず、純粋な代数・テンソル構造からユークリッド幾何学と関係的距離を立ち上げる」という根底のパラダイムを共有する。
 
 \begin{itemize}
 \item \textbf{算術テンソル幾何学（OpenAI）}：テンソル半環 $\mathcal{T}$ 上のストラッセン漸近スペクトル $\Delta(\mathcal{T})$ に対し、各スペクトル点 $\phi \in \Delta(\mathcal{T})$ がテンソルの添字頂点を実ヒルベルト空間 $\mathcal{H}$ の点配置 $x_\phi(v)$ へ写し、共有エンタングルメントの対数コストをユークリッド距離 $\log_2 \phi(\mathrm{EPR}_{ab}) = \|x_\phi(a) - x_\phi(b)\|_{\mathcal{H}}$、多点結合を凸包の平均幅（3点では三角形半周長）として評価する。さらに有理数体 $\mathbb{Q}$ の各素点 $v \in M_{\mathbb{Q}}$ における局所テンソル汎関数 $\phi_v$ と積公式へ持ち上げることで、計算複雑性（行列積指数 $\omega$ や有限フーリエ変換の下界）と数論的難問（abc予想・シャヌエル予想・拡張リーマン予想）を統一的に扱う。
-\item \textbf{二重時空理論（DST）}：16次元実双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部で、非コンパクトな双曲的通常セクター（ブースト生成子 $(B_a^+)^2 = +1$）とコンパクトな楕円的双対セクター（回転生成子 $(B_a^-)^2 = -1$、$S^3 \cong \mathrm{SU}(2)$）を併置し、擬スカラー $i = e_0 e_1 e_2 e_3$ による時間反転双対写像 $X \mapsto Xi$ で結ぶ。空間的分離は32次元射影幾何代数 $G(3,1,1)$ の相対モーター $\widetilde{M}_a M_b = T(x_b - x_a)$ が関係的に担い、相互作用層は符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$（$\sinh^2(\beta/\sqrt{2}) = U$）によって支配される。
+\item \textbf{二重時空理論（DST）}：16次元実双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部で、非コンパクトな双曲的通常セクター（ブースト生成子 $(B_a^+)^2 = +1$）とコンパクトな楕円的双対セクター（回転生成子 $(B_a^-)^2 = -1$、$S^3 \cong \mathrm{SU}(2)$）を併置し、擬スカラー $i = e_0 e_1 e_2 e_3$ による時間反転双対写像 $X \mapsto Xi$ で結ぶ。曲がった背景多様体を先験的に置かず、巨視的事象と二粒子間の関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ は平坦なユークリッド通常図の記帳ルール上で直接記録され、相互作用層は符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$（$\sinh^2(\beta/\sqrt{2}) = U$）によって支配される。
 \end{itemize}
 
-両者を通常時空上の多粒子系 $|\Psi\rangle \in (\mathbb{C}^2)^{\otimes k}$ で直接突き合わせると、(i) 漸近極限（$T^{\otimes n}, n \to \infty$）と物理的単一コピー（$n=1$）のギャップ、(ii) 正定値ユークリッド計量と符号付き時間 $\Omega = \cos\beta$ の衝突、(iii) $k \ge 3$ での多体もつれ軌道（GHZ/W型）の分岐とPGA関係的距離 $d_{\mathrm{PGA}}(a,b) = \|x_b - x_a\|$ との不一致、という3つの摩擦が生じる。しかし視点を反転させ、\textbf{算術テンソル幾何学を「通常時空」ではなく「双対時空のヒルベルト空間そのものの内部幾何」として直接統合する}と、これらの摩擦は劇的に解消される。以下、その数式モデルを徹底検証する。
+両者を通常時空上の多粒子系 $|\Psi\rangle \in (\mathbb{C}^2)^{\otimes k}$ で直接突き合わせると、(i) 漸近極限（$T^{\otimes n}, n \to \infty$）と物理的単一コピー（$n=1$）のギャップ、(ii) 正定値ユークリッド計量と符号付き時間 $\Omega = \cos\beta$ の衝突、(iii) $k \ge 3$ での多体もつれ軌道（GHZ/W型）の分岐と平坦通常図上の二粒子関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ との不一致、という3つの摩擦が生じる。しかし視点を反転させ、\textbf{算術テンソル幾何学を「通常時空」ではなく「双対時空のヒルベルト空間そのものの内部幾何」として直接統合する}と、これらの摩擦は劇的に解消される。以下、その数式モデルを徹底検証する。
 
 \section{双対ヒルベルト空間 \texorpdfstring{$\mathcal{H}_{\mathrm{dual}}(N)$}{H\_dual(N)} の正定値性と構造分離}
 
@@ -193,16 +194,18 @@ p_\perp(1) = \sin^2\!\left(\frac{\pi}{N}\right), \qquad p_\perp(x, y) = p_\perp(
 を満たす。横軸1ステップの反転確率は $\sin^2(\pi/N)$ に厳密に一致し、2軸結合の上界 $\frac12\sin^2(2\pi/N) = 2\sin^2(\pi/N)\cos^2(\pi/N)$ は $N > 2$ で $2\sin^2(\pi/N)$ を厳密に下回る。ここで $N \gtrsim 10^{19}$（陽子スケールでのプランク質量比程度）ならば $p_\perp(1) \lesssim 10^{-37}$ となり、現在の量子デバイス雑音フロアを遥かに下回りつつ、時間反転障壁上で一様な下限 $|\Omega| \ge \sin\delta_N > 0$ を保証する。
 
 \subsection{未来光円錐フィルター \texorpdfstring{$m(u)$}{m(u)} と未解決の射影同定問題}
+\label{sec:projection}
 
 双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ の内部で算術テンソル幾何学が定める正定値な情報幾何（スペクトル点 $\phi$、ユークリッド距離 $d_\phi$、凸包平均幅 $\mathcal{W}_\phi$）は、通常ミンコフスキー・チャートへ直接現れるのではなく、\textbf{未来光円錐フィルター}
 \begin{equation}
 m(u) = \big(\|u\|^2, \, \mathbf{r}(u)\big) \in \mathbb{R}^{1,3}, \qquad Q(m(u)) = 0, \qquad m(u+v) + m(u-v) = 2\big(m(u) + m(v)\big)
 \end{equation}
-（干渉則 $m^\mu(u+v) = m^\mu(u) + m^\mu(v) + 2\operatorname{Re}(u^\dagger\sigma^\mu v)$ を含む）およびカイラル質量結合による時間的確率流 $J(u, iu) = (2\|u\|^2, 0, 0, 0)$（$Q(J) = -4\|u\|^4 < 0$）と、相互作用層の符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1,1]$ を通過して初めてマクロな物理量となる。
+（干渉則 $m^\mu(u+v) = m^\mu(u) + m^\mu(v) + 2\operatorname{Re}(u^\dagger\sigma^\mu v)$ を含む）およびカイラル質量結合による時間的確率流 $J(u, iu) = (2\|u\|^2, 0, 0, 0)$（$Q(J) = -4\|u\|^4 < 0$）と、相互作用層の符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1,1]$ を通過して初めてマクロな物理量となる。$m(u)$ が干渉交差項 $2\operatorname{Re}(u^\dagger\sigma^\mu v)$ を伴う二次写像であり、$\mathcal{H}_{\mathrm{dual}}(N)$ 内の多点結合が二粒子座標和ではなく凸包平均幅 $\mathcal{W}_\phi$ で評価され、さらに相互作用層が有界かつ非線形な $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x})$ として作用するため、平坦通常図上の観測量への射影は大域的なユークリッド加法和ではなく本質的に非加法的である。
 
-このネイティブ統合によって、今後の研究課題は極めて鋭い1点へ集約される。すなわち、\textbf{双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ の内部で巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ やワイル行列積テンソル $T_{\mathrm{Weyl}, N}$ の素数別スペクトル評価 $\phi_p$ が定めるユークリッド情報幾何が、未来光円錐フィルター $m(u)$ と符号付き時間 $\Omega = \cos\beta$ を通過したとき、通常チャート上のいかなる観測量（粒子の質量スペクトル、散乱位相シフト、多層トーション星のユニタリ還流スペクトル、あるいは $G(3,1,1)$ の関係的距離 $d_{\mathrm{PGA}}$）として現れるのか}という射影対応の厳密な同定である。
+このネイティブ統合によって、今後の研究課題は極めて鋭い1点へ集約される。すなわち、\textbf{双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ の内部で巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ やワイル行列積テンソル $T_{\mathrm{Weyl}, N}$ の素数別スペクトル評価 $\phi_p$ が定めるユークリッド情報幾何が、未来光円錐フィルター $m(u)$ と符号付き時間 $\Omega = \cos\beta$ を通過したとき、通常チャート上のいかなる観測量（粒子の質量スペクトル、散乱位相シフト、多層トーション星のユニタリ還流スペクトル、あるいは平坦通常図上の関係的距離 $d_{\mathrm{rel}}$）として現れるのか}という射影対応の厳密な同定である。
 
 \section{結論と認識論的総括台帳}
+\label{sec:atg-conclusion}
 
 算術テンソル幾何学を「通常時空上の多粒子系」ではなく「DSTの双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ の内部幾何」として統合することで、計量の正定値性、中国剰余定理による素数別積公式、および有限ワイル対と行列積テンソル $\langle N, N, N \rangle$ の厳密同型という3つの強力な数理的共鳴が明らかになった。本稿の検証結果と境界条件を表\ref{tab:ledger}の認識論的総括台帳に記録する。
 
@@ -216,7 +219,7 @@ m(u) = \big(\|u\|^2, \, \mathbf{r}(u)\big) \in \mathbb{R}^{1,3}, \qquad Q(m(u)) 
 \midrule
 厳密な代数的定理・同型 & 双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ の厳密正定値性（1軸・3軸プランシュレル、$ \|\mathbf{r}(u)\|^2 = \|u\|^4$）；ウィントナーのトレース障害（$\mathrm{End}(\mathcal{H}_N)$ を含む）による通常チャート $[X^\nu, P_\mu] = i\delta^\nu_\mu$ と双対内部の役割分離；巡回畳み込みの周波数対角化（構造定数は $k_1=k_2=k_3$ でのみ $N^2$）と $(\mathcal{F}_N \otimes \mathcal{F}_N \otimes \mathcal{F}_N^\dagger) T_{\mathbb{Z}/N\mathbb{Z}} = \sqrt{N}\langle N \rangle$、中国剰余定理分解 $\mathbb{C}[\mathbb{Z}/mn\mathbb{Z}] \cong \mathbb{C}[\mathbb{Z}/m\mathbb{Z}] \otimes \mathbb{C}[\mathbb{Z}/n\mathbb{Z}]$；有限ワイル対 $W(r,s)$ のヒルベルト・シュミット正規直交基底（$N^2 = \dim M_N(\mathbb{C})$）とねじれ積、したがって $T_{\mathrm{Weyl}, N} \cong \langle N, N, N \rangle$；ディリクレ核 $|D_N| \le 1$（格子点で $|D_N|=1$）；$AB \ge N$（3軸では $N^3$）と単一サイト・単一巻き数での等号、素数 $p$ でのタオ加法的下界 $A+B \ge p+1$；$p \equiv 3 \pmod 4$ での双曲線 $p-1$・円 $p+1$、および $E_g$ の完全2-捩れ $\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}$（$p\in\{7,11,19,23\}$ で $4\mid M_p$）；横軸1ステップ $p_\perp(1)=\sin^2(\pi/N)$ と $p_\perp(x,y)=\frac12 p_\perp(2)<2p_\perp(1)$；未来光円錐のヌル性・平行四辺形則・静止電流 $J(u,iu)$。 \\
 導入仮説・算術的拡張 & $\mathbb{Q}$ や $\mathbb{F}_q$ 上での円分分解による $T_{\mathbb{Z}/N\mathbb{Z}}$ の非自明な局所スペクトル評価 $\phi_p$；楕円曲線群加算テンソル $T_{E_g(\mathbb{F}_p)}$ およびヴェイユねじれテンソル $T_{\mathrm{Weil}, m}(E_g)$ のスペクトル幾何；射影極限 $\widehat{\mathbb{Z}} = \varprojlim \mathbb{Z}/N\mathbb{Z}$ を介したアデール的局所大域積公式への昇格。 \\
-本質的な構造境界 & 双対内部のスペクトル幾何 $(\phi, d_\phi, \mathcal{W}_\phi)$ が未来光円錐フィルター $m(u)$ と符号付き時間 $\Omega = \cos\beta$ を通過した際の通常チャート観測量（質量・散乱位相・$d_{\mathrm{PGA}}$）への射影写像は未同定；格子サイズ $N$ は観測入力であり代数からは決まらない；通常チャートの連続ローレンツ対称性 $\mathrm{SO}^+(3,1)$ は保持され、時空自体は離散化されない；OpenAIの2026年12月数論手稿群の査読・形式検証整合性は現在進行中。 \\
+本質的な構造境界 & 双対内部のスペクトル幾何 $(\phi, d_\phi, \mathcal{W}_\phi)$ が未来光円錐フィルター $m(u)$ と符号付き時間 $\Omega = \cos\beta$ を通過した際の通常チャート観測量（質量・散乱位相・関係的距離 $d_{\mathrm{rel}}$）への非加法的射影写像は未同定；格子サイズ $N$ は観測入力であり代数からは決まらない；通常チャートの連続ローレンツ対称性 $\mathrm{SO}^+(3,1)$ は保持され、時空自体は離散化されない；OpenAIの2026年12月数論手稿群の査読・形式検証整合性は現在進行中。 \\
 \bottomrule
 \end{tabularx}
 \end{table}
