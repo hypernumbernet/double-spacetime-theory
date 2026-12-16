@@ -191,9 +191,22 @@ PGAを削除する前に、基礎論文・宇宙論論文と算術テンソル�
 - [x] **宇宙論的斥力論文の改訂**:
   - [x] `papers/dst-cosmological-repulsion.tex` のギガパーセクの溝に関するPGA記述を、算術テンソル幾何学の非加法的射影・関係的距離の枠組みへ書き換える。
   - [x] `papers/japanese/dst-cosmological-repulsion-ja.tex` を英語版と完全に同期させる。
-- [ ] **算術テンソル幾何学論文およびその他論文の点検・改訂**:
-  - [ ] `dst-arithmetic-tensor-geometry`（英・日）のPGA参照を削除し、基礎論文・宇宙論論文からの参照先として記号・用語を統一する。
-  - [ ] `dst-quantum-gravity`、`dst-galactic-rotation`、`dst-electron-shell`、および元素別論文（`papers/atoms/`）にPGAへの孤立した参照（`\ref` や用語）が残っていないか確認し、あれば修正する。
+- [x] **算術テンソル幾何学論文およびその他論文の点検・改訂**:
+  - [x] `dst-arithmetic-tensor-geometry`（英・日）のPGA参照を削除し、基礎論文・宇宙論論文からの参照先として記号・用語を統一する。
+  - [x] `dst-quantum-gravity`、`dst-galactic-rotation`、`dst-electron-shell`、および元素別論文（`papers/atoms/`）にPGAへの孤立した参照（`\ref` や用語）が残っていないか確認し、あれば修正する。
+
+### Phase 3 点検・改訂結果（算術テンソル幾何学論文およびその他論文）
+
+- **算術テンソル幾何学論文（`papers/dst-arithmetic-tensor-geometry.tex` / `papers/japanese/dst-arithmetic-tensor-geometry-ja.tex`）**:
+  - Phase 2.1 の改訂結果を全文点検し、PGA 関連語彙の残存ゼロを確認。基礎論文・宇宙論論文・量子重力論文からの参照先として、関係的距離 $d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_b-\mathbf{x}_a\|$、双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)=\mathbb{C}^2\otimes\mathcal{H}_N^{\otimes 3}$、未来光円錐フィルター $m(u)$、凸包平均幅 $\mathcal{W}_\phi$、有界非線形因子 $\Omega(\mathbf{x})=\cos\beta(\mathbf{x})$、非加法的射影（`\label{sec:projection}`）、および $\widehat{\mathbb{Z}}\cong\prod_p\mathbb{Z}_p$ の記号・用語が一貫していることを確認済み。
+- **量子重力論文（`papers/dst-quantum-gravity.tex` / `papers/japanese/dst-quantum-gravity-ja.tex`、英日同期・PDF 再ビルド済）**:
+  - 導入（EN L58 / JA L56）、存在論対応表 `tab:ontology-map`（EN L85 / JA L83）、第 2.2 節（見出し・平方 $+1$ 可換射影子と極小左イデアルの実次元 $4$ 境界；旧 $G(3,1,1)$ ヌル倍加を削除）、第 4.3 節 `subsec:two-body`（等時刻の関係的距離 $d_{\mathrm{rel}}(a,b)$ と単一事象ローターが遅延係数を定めない旨へ刷新）、第 8.3 節（$\mathrm{Cl}(3,1)$ の 6 バイベクトルが $\mathfrak{so}(3,1)$ として閉じる旨へ修正）、第 9.1 節（導入・比較表 `tab:qg-comparison`・創発重力比較の 3 箇所）、および参考文献（`\bibitem{dst-atg}` 追加）を英日対で改訂。
+  - 本文に PGA 廃止経緯は一切記載せず、英語 38 頁・日本語 34 頁の PDF を未解決参照・引用ゼロで再ビルド済み。
+- **元素別論文・共通片および生成スクリプト（英日同期・全 PDF 再ビルド済）**:
+  - `papers/atoms/common/assumptions.tex` / `papers/atoms/japanese/common/assumptions.tex`（L20）、`papers/atoms/dst-002helium.tex` / `dst-002helium-ja.tex`、`papers/atoms/dst-008oxygen.tex` / `dst-008oxygen-ja.tex`、および `scripts/apply_foundation.py`（L425）の「equal-time motors／等時刻モーター」を、各論文の既存用語に揃えて「equal-time reduction／等時刻還元」へ置換。
+  - 共通片 `assumptions.tex` を `\input` する英語元素論文 15 編（H–P）および日本語元素論文 11 編（H–Na）の PDF をすべて再ビルドし、未解決参照・引用ゼロおよび `python3 scripts/emit_data.py --check` の通過を確認。
+- **その他分野別論文の孤立参照点検**:
+  - `dst-galactic-rotation`、`dst-electron-shell`、`dst-elliptic-curve`、`dst-bec`、およびその他元素別論文を含め、`papers/`・`scripts/` 全体で PGA 関連語彙・削除済みラベル（`sec:pga` 等）の残存ゼロを全文検索で確認（`dst-009fluorine` の 4 電子エネルギー `E_4` のみ偽陽性）。
 
 ---
 

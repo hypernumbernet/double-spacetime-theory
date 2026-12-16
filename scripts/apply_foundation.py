@@ -422,7 +422,7 @@ def claim_language(text: str, japanese: bool) -> str:
     )
     text = text.replace(
         "rather than an external import or the output of an equal-time Faraday boost",
-        "The Fokker kernel is an assumption under investigation: an input, not a consequence of the equal-time motors",
+        "The Fokker kernel is an assumption under investigation: an input, not a consequence of the equal-time reduction",
     )
     return text
 
