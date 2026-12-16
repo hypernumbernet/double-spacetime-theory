@@ -7,8 +7,7 @@ import DoubleSpacetimeTheory.Quantum.Entanglement
 # Electron-shell force channel, grooves, curvature balance, shell counts, and Pauli exclusion
 
 This module formalizes the single-center force, barrier-groove, Bohm curvature-balance,
-angular-seat, and dual-spinor Pauli exclusion results of `papers/dst-electron-shell.tex`
-and `papers/japanese/dst-electron-shell-ja.tex`:
+angular-seat, and dual-spinor Pauli exclusion results of `papers/dst-electron-shell.tex`:
 
 1. **Weak-field series algebra**: exact rational coefficients for
    `Ω_E(U) = 1 - U + (1/2) U² - (3/10) U³ + (57/280) U⁴`,

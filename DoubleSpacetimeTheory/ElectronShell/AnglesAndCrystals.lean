@@ -5,7 +5,7 @@ import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
 
 This module formalizes the molecular-envelope, bond-angle, tetrahedral-isotropy,
 two-shell ionic-crystal, and crystallographic-restriction results of
-`papers/dst-electron-shell.tex` and `papers/japanese/dst-electron-shell-ja.tex`:
+`papers/dst-electron-shell.tex`:
 
 1. **Water molecule tangential and radial balances**:
    - Positive electron tangential force `T_e(θ) > 0` on `(0, π)` whenever `φ(d_ee) > φ(d_ep) > 0`

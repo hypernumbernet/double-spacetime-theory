@@ -9,7 +9,6 @@ ion = "H I"
 quantity = "I1"
 dst = "13.59829"
 method = "reduced-mass stationary balance"
-method_ja = "換算質量の定常釣り合い"
 ref = "H_I1"
 summary = true
 
@@ -20,7 +19,6 @@ ion = "He I"
 quantity = "I1"
 dst = "24.5765"
 method = "6-term Hylleraas"
-method_ja = "6 項 Hylleraas"
 ref = "He_I1"
 summary = true
 
@@ -31,7 +29,6 @@ ion = "He I"
 quantity = "I1"
 dst = "24.5876"
 method = "Hylleraas--Pekeris limit"
-method_ja = "Hylleraas--Pekeris 極限"
 ref = "He_I1"
 summary = true
 
@@ -42,7 +39,6 @@ ion = "He II"
 quantity = "I2"
 dst = "54.4182"
 method = "Dirac $1s_{1/2}$"
-method_ja = "Dirac $1s_{1/2}$"
 ref = "He_I2"
 summary = false
 
@@ -53,7 +49,6 @@ ion = "Li I"
 quantity = "I1"
 dst = "5.3415"
 method = "3-parameter determinant"
-method_ja = "3 パラメータ行列式"
 ref = "Li_I1"
 summary = true
 
@@ -64,7 +59,6 @@ ion = "Li I"
 quantity = "I1"
 dst = "5.3914"
 method = "Hylleraas limit"
-method_ja = "Hylleraas 極限"
 ref = "Li_I1"
 summary = true
 
@@ -75,7 +69,6 @@ ion = "Li III"
 quantity = "I3"
 dst = "122.456"
 method = "Dirac $1s_{1/2}$"
-method_ja = "Dirac $1s_{1/2}$"
 ref = "Li_I3"
 summary = false
 
@@ -86,7 +79,6 @@ ion = "Li-"
 quantity = "EA"
 dst = "0.5370"
 method = "$2\\times 2$ CI"
-method_ja = "$2\\times 2$ CI"
 ref = "Li_EA"
 summary = true
 
@@ -97,7 +89,6 @@ ion = "Be I"
 quantity = "I1"
 dst = "8.1190"
 method = "2-parameter determinant"
-method_ja = "2 パラメータ行列式"
 ref = "Be_I1"
 summary = true
 
@@ -108,7 +99,6 @@ ion = "Be I"
 quantity = "I1"
 dst = "9.3220"
 method = "ECG limit"
-method_ja = "ECG 極限"
 ref = "Be_I1"
 summary = true
 
@@ -119,7 +109,6 @@ ion = "Be IV"
 quantity = "I4"
 dst = "217.724"
 method = "Dirac $1s_{1/2}$"
-method_ja = "Dirac $1s_{1/2}$"
 ref = "Be_I4"
 summary = false
 
@@ -130,7 +119,6 @@ ion = "B I"
 quantity = "I1"
 dst = "8.023"
 method = "2-STO $2p$"
-method_ja = "2-STO $2p$"
 ref = "B_I1"
 summary = true
 
@@ -141,7 +129,6 @@ ion = "B I"
 quantity = "I1"
 dst = "8.2998"
 method = "ECG limit"
-method_ja = "ECG 極限"
 ref = "B_I1"
 summary = true
 
@@ -152,7 +139,6 @@ ion = "B V"
 quantity = "I5"
 dst = "340.239"
 method = "Dirac $1s_{1/2}$"
-method_ja = "Dirac $1s_{1/2}$"
 ref = "B_I5"
 summary = false
 
@@ -163,7 +149,6 @@ ion = "B-"
 quantity = "EA"
 dst = "0.2797"
 method = "correlated MRCI/ECG"
-method_ja = "相関 MRCI/ECG"
 ref = "B_EA"
 summary = true
 
@@ -174,7 +159,6 @@ ion = "C I"
 quantity = "I1"
 dst = "10.794"
 method = "2-STO $2p$"
-method_ja = "2-STO $2p$"
 ref = "C_I1"
 summary = true
 
@@ -185,7 +169,6 @@ ion = "C I"
 quantity = "I1"
 dst = "11.268"
 method = "correlated limit"
-method_ja = "相関極限"
 ref = "C_I1"
 summary = true
 
@@ -196,7 +179,6 @@ ion = "C VI"
 quantity = "I6"
 dst = "490.017"
 method = "Dirac $1s_{1/2}$"
-method_ja = "Dirac $1s_{1/2}$"
 ref = "C_I6"
 summary = false
 
@@ -207,7 +189,6 @@ ion = "C-"
 quantity = "EA"
 dst = "1.262"
 method = "correlated limit"
-method_ja = "相関極限"
 ref = "C_EA"
 summary = true
 
@@ -218,7 +199,6 @@ ion = "N I"
 quantity = "I1"
 dst = "13.979"
 method = "2-STO $2p$"
-method_ja = "2-STO $2p$"
 ref = "N_I1"
 summary = true
 
@@ -229,7 +209,6 @@ ion = "N I"
 quantity = "I1"
 dst = "14.547"
 method = "correlated limit"
-method_ja = "相関極限"
 ref = "N_I1"
 summary = true
 
@@ -240,7 +219,6 @@ ion = "N VII"
 quantity = "I7"
 dst = "667.088"
 method = "Dirac $1s_{1/2}$"
-method_ja = "Dirac $1s_{1/2}$"
 ref = "N_I7"
 summary = false
 
@@ -251,7 +229,6 @@ ion = "O I"
 quantity = "I1"
 dst = "11.842"
 method = "2-STO $2p$ determinant"
-method_ja = "2-STO $2p$ 行列式"
 ref = "O_I1"
 summary = true
 
@@ -262,7 +239,6 @@ ion = "O I"
 quantity = "I1"
 dst = "13.619"
 method = "correlated limit"
-method_ja = "相関極限"
 ref = "O_I1"
 summary = true
 
@@ -273,7 +249,6 @@ ion = "O VIII"
 quantity = "I8"
 dst = "871.4764"
 method = "Dirac $1s_{1/2}$"
-method_ja = "Dirac $1s_{1/2}$"
 ref = "O_I8"
 summary = false
 
@@ -284,7 +259,6 @@ ion = "O-"
 quantity = "EA"
 dst = "-0.969"
 method = "2-STO $2p$ determinant"
-method_ja = "2-STO $2p$ 行列式"
 ref = "O_EA"
 summary = true
 
@@ -295,7 +269,6 @@ ion = "O-"
 quantity = "EA"
 dst = "1.464"
 method = "correlated limit"
-method_ja = "相関極限"
 ref = "O_EA"
 summary = true
 
@@ -306,7 +279,6 @@ ion = "F I"
 quantity = "I1"
 dst = "14.546"
 method = "double-zeta"
-method_ja = "double-zeta"
 ref = "F_I1"
 summary = true
 
@@ -317,7 +289,6 @@ ion = "F IX"
 quantity = "I9"
 dst = "1103.220"
 method = "Dirac $1s_{1/2}$"
-method_ja = "Dirac $1s_{1/2}$"
 ref = "F_I9"
 summary = false
 
@@ -328,6 +299,5 @@ ion = "F-"
 quantity = "EA"
 dst = "0.081"
 method = "double-zeta"
-method_ja = "double-zeta"
 ref = "F_EA"
 summary = true

@@ -7,8 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 # Quantum gravity sector: projectors, Dirac covariance & antiparticle, no-signalling,
 # discrete dual-step spinor errors, candidate particle-rotor action, and interior clocks
 
-This module formalizes the core mathematical theorems of `papers/dst-quantum-gravity.tex`
-and `papers/japanese/dst-quantum-gravity-ja.tex` beyond `Quantum.Spinor` and
+This module formalizes the core mathematical theorems of `papers/dst-quantum-gravity.tex` beyond `Quantum.Spinor` and
 `Quantum.Entanglement`:
 
 1. **Square-+1 projectors in `Cl(3,1) ≅ ℍ ⊗ ℍ`**:

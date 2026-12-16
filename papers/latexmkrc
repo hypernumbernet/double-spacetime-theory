@@ -1,4 +1,4 @@
-# English papers in this directory. LuaLaTeX for papers/japanese/ is set there.
+# English papers in this directory.
 # Aux -> papers/work/, PDF -> papers/pdf/ (subdir latexmkrc files point here too).
 $pdf_mode = 1;
 $pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';

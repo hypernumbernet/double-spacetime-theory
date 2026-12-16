@@ -1,10 +1,10 @@
 # Double Spacetime Theory (`double-spacetime-theory`)
 
-二重時空理論（Double Spacetime Theory, DST）の論文（英語・日本語）および Lean 4 による数学的形式化を管理するリポジトリです。基礎論文に加え、量子重力、銀河力学、宇宙論的斥力、電子殻、および水素からネオンまでの元素別論文を、英語と日本語の対で維持しています。
+二重時空理論（Double Spacetime Theory, DST）の英語論文および Lean 4 による数学的形式化を管理するリポジトリです。基礎論文に加え、量子重力、銀河力学、宇宙論的斥力、電子殻、および水素からネオンまでの元素別論文を維持しています。
 
 ## プロジェクトの位置づけ
 
-本リポジトリは、先行する未発表草稿群（`double-spacetime-doc`）で展開された二重時空理論プロジェクトの一環として、**ねじれ不整合の記述にキリング形式を使わない形**へと基礎理論を書き換え、Lean 4 で検証しながら再構築するためのリポジトリです。開発経緯として、32 次元射影幾何代数 $G(3,1,1)$（PGA）による関係的間隔の記帳を廃止し、代数コアを 16 次元 $\mathrm{Cl}(3,1)$ に純化したうえで、背景多様体を置かない関係的距離・非加法的射影・局所大域構造は算術テンソル幾何学論文へ委譲しています。
+本リポジトリは、先行する未発表草稿群で展開された二重時空理論プロジェクトの一環として、**ねじれ不整合の記述にキリング形式を使わない形**へと基礎理論を書き換え、Lean 4 で検証しながら再構築するためのリポジトリです。開発経緯として、32 次元射影幾何代数 $G(3,1,1)$（PGA）による関係的間隔の記帳を廃止し、代数コアを 16 次元 $\mathrm{Cl}(3,1)$ に純化したうえで、背景多様体を置かない関係的距離・非加法的射影・局所大域構造は算術テンソル幾何学論文へ委譲しています。
 
 重力（一次ポストニュートン試験、多層ねじれ星、地平線・特異点の不在、捕獲光線の内部転回帰還）、核力（斥力ハードコア、核密度飽和、原始ねじれ星としての原子核、魔法数の席数記帳）、符号付き静電力と電子殻（定常ボーム--シュレーディンガー均衡、主殻収容数、共有結合・金属結合・結晶、水素からネオンまでの元素別検証）、$S^3$ 双対コンパクト性（暗黒物質なしの銀河回転曲線、不規則銀河と逆転銀河、パイオニア異常）、超長距離の弱い斥力（正時間の枠角勾配、宇宙論的時間反転溝）、電磁ファラデー・バイベクトル代数と平坦通常図上の関係的距離（算術テンソル幾何学への接続）、および量子セクター（双対スピノル、もつれ、符号付き時間に結合したディラック場、地平なき情報回復、収縮と重力の構造的制約）は、本定式化に継承・検証されています。
 
@@ -41,22 +41,22 @@
 
 ## 論文
 
-各論文は英語版と日本語版の対です。英語版は `pdflatex`、日本語版は `lualatex` で組みます。
+論文は `pdflatex` で組みます。
 
 ### 基礎・分野別
 
-| 英語 | 日本語 | 内容 |
-| --- | --- | --- |
-| `papers/double-spacetime-theory.tex` | `papers/japanese/double-spacetime-theory-ja.tex` | 符号付き時間と地平なき重力の代数的存在論（基礎） |
-| `papers/dst-quantum-gravity.tex` | `papers/japanese/dst-quantum-gravity-ja.tex` | 双対スピノル存在論、符号付き時間、地平なき多層重力 |
-| `papers/dst-galactic-rotation.tex` | `papers/japanese/dst-galactic-rotation-ja.tex` | 暗黒物質なしの回転曲線、$S^3$ 対数図トルク、不規則銀河と逆転銀河 |
-| `papers/dst-cosmological-repulsion.tex` | `papers/japanese/dst-cosmological-repulsion-ja.tex` | 正時間の枠角勾配、宇宙論的時間反転溝、コンパクト $S^3$ 中和 |
-| `papers/dst-electron-shell.tex` | `papers/japanese/dst-electron-shell-ja.tex` | 符号付き静電力による球面溝、共有結合、金属結合、結晶 |
-| `papers/dst-arithmetic-tensor-geometry.tex` | `papers/japanese/dst-arithmetic-tensor-geometry-ja.tex` | 算術テンソル幾何学とDSTの関係的距離・非加法的射影・局所大域構造 |
+| ファイル | 内容 |
+| --- | --- |
+| `papers/double-spacetime-theory.tex` | 符号付き時間と地平なき重力の代数的存在論（基礎） |
+| `papers/dst-quantum-gravity.tex` | 双対スピノル存在論、符号付き時間、地平なき多層重力 |
+| `papers/dst-galactic-rotation.tex` | 暗黒物質なしの回転曲線、$S^3$ 対数図トルク、不規則銀河と逆転銀河 |
+| `papers/dst-cosmological-repulsion.tex` | 正時間の枠角勾配、宇宙論的時間反転溝、コンパクト $S^3$ 中和 |
+| `papers/dst-electron-shell.tex` | 符号付き静電力による球面溝、共有結合、金属結合、結晶 |
+| `papers/dst-arithmetic-tensor-geometry.tex` | 算術テンソル幾何学とDSTの関係的距離・非加法的射影・局所大域構造 |
 
 ### 元素別（符号付き時間の電子殻）
 
-英語版は `papers/atoms/`、日本語版は `papers/atoms/japanese/` にあります。ファイル幹は `dst-00N<element>` と `dst-00N<element>-ja` です。
+`papers/atoms/` にあります。ファイル幹は `dst-00N<element>` です。
 
 | 番号 | 元素 | 主な検証対象 |
 | --- | --- | --- |
@@ -81,11 +81,9 @@ lake build
 
 ### 論文 PDF のビルド
 
-`.tex` はその場のまま編集します。中間ファイルは `papers/work/`（gitignore）、完成 PDF は `papers/pdf/` に、ソースと同じ相対パスで出力されます。各ディレクトリの `latexmkrc` が `aux_dir` / `out_dir` を直接指定します。
+`.tex` はその場のまま編集します。中間ファイルは `papers/work/`（gitignore）、完成 PDF は `papers/pdf/` に、ソースと同じ相対パスで出力されます。各ディレクトリの `latexmkrc` が `aux_dir` / `out_dir` と `pdflatex` を指定します。
 
-各ディレクトリの `latexmkrc` がその場のエンジンを決めます。英語版（`papers/` と `papers/atoms/`）は `pdflatex`、日本語版（`papers/japanese/` と `papers/atoms/japanese/`）は `lualatex` です。
-
-英語の基礎論文:
+基礎論文:
 
 ```bash
 cd papers
@@ -93,28 +91,12 @@ latexmk -r latexmkrc double-spacetime-theory.tex
 # -> papers/pdf/double-spacetime-theory.pdf
 ```
 
-日本語の基礎論文:
-
-```bash
-cd papers/japanese
-latexmk -r latexmkrc double-spacetime-theory-ja.tex
-# -> papers/pdf/japanese/double-spacetime-theory-ja.pdf
-```
-
-英語の元素別論文（例: 酸素）:
+元素別論文（例: 酸素）:
 
 ```bash
 cd papers/atoms
 latexmk -r latexmkrc dst-008oxygen.tex
 # -> papers/pdf/atoms/dst-008oxygen.pdf
-```
-
-日本語の元素別論文（例: 酸素）:
-
-```bash
-cd papers/atoms/japanese
-latexmk -r latexmkrc dst-008oxygen-ja.tex
-# -> papers/pdf/atoms/japanese/dst-008oxygen-ja.pdf
 ```
 
 分野別論文も同じ要領で、対応するディレクトリから `latexmk -r latexmkrc <ファイル名>` を実行します。
@@ -127,16 +109,16 @@ latexmk -r latexmkrc dst-008oxygen-ja.tex
 
 1. **新論文にキリング形式および PGA の廃止・撤回について書かないこと**
    - 先行草稿群（キリング形式を用いた定式化や $1/\gamma_s$ 形式など）は**未発表**であり、論文としての撤回や訂正の告知は必要ありません。
-   - したがって、本リポジトリの新論文（英語・日本語とも）本文中には「キリング形式を廃止した」「キリング形式を使わない」「以前の定式化とは異なり」といった旧草稿への言及や廃止宣言を記載せず、独立して完結した理論論文として記述すること。
+   - したがって、本リポジトリの新論文本文中には「キリング形式を廃止した」「キリング形式を使わない」「以前の定式化とは異なり」といった旧草稿への言及や廃止宣言を記載せず、独立して完結した理論論文として記述すること。
    - 同様に、32 次元射影幾何代数 $G(3,1,1)$（PGA）による関係的間隔の記帳を廃止した経緯についても、本文中に「PGAを廃止した」「以前は $G(3,1,1)$ を用いていた」「PGAから算術テンソル幾何学へ移行した」といった言及や廃止宣言を記載せず、最初から $\mathrm{Cl}(3,1)$ と算術テンソル幾何学で独立して完結した理論論文として記述すること。
    - 旧草稿群との開発経緯や関係性の記録は、論文本文ではなく本 `README.md` などの管理ドキュメントにのみ残すこと。
 
 2. **符号付き時間因子 $\Omega = \cos\beta$ を保つこと**
    - $\Omega$ を $|\cos\beta|$ のように絶対値で定義せず、符号付き共役ノルム $\Omega = \cos\beta$ として扱い、$\cos\beta < 0$ において時間がマイナスとなり力が引力から斥力へ反転するという物理的予言（重力・核力・クーロン力・電子殻・宇宙論的時間反転溝）を一貫して維持すること。
 
-3. **英語論文・日本語論文・Lean 4 形式化の三者同期**
+3. **英語論文と Lean 4 形式化の同期**
    - CODATA 2018 の定数、NIST および文献の参照値、イオン化エネルギーと電子親和力の結果行、Hylleraas 係数は `data/` だけを編集する。`python3 scripts/emit_data.py` が Lean と TeX を生成する。生成物は手で直さない。`python3 scripts/emit_data.py --check` で再生成との一致を確認する。
-   - 理論の数式・数値・命題を更新した場合は、対応する英語論文と日本語論文の対（基礎論文、分野別論文、元素別論文）と、対応する Lean 4 モジュールのすべてを同期させ、`lake build` と該当 PDF のコンパイルがエラーなく完了することを確認すること。
+   - 理論の数式・数値・命題を更新した場合は、対応する英語論文（基礎論文、分野別論文、元素別論文）と、対応する Lean 4 モジュールのすべてを同期させ、`lake build` と該当 PDF のコンパイルがエラーなく完了することを確認すること。
    - 元素別論文の数値・スペクトル・結合は、基礎論文および電子殻論文の一般定理と整合させること。
    - 電荷チャンネルでは、ラム・シフトが許す電磁特性長の上限と、DST の無パラメータ電荷時空長 $\ell_Q=\sqrt{\alpha}\,\ell_P$ とを区別すること。換算コンプトン波長 $\ell_C=\hbar/(m_e c)$ や古典電子半径を電磁特性長として置かないこと。古典的な球面溝・多面体・点状共有結合正方形は $\hbar\to 0$ の臨界点として扱い、量子束縛状態は定常均衡 $Q+V_E=E$ から記述すること。
 

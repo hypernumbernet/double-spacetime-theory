@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 /-!
 # Machine-checked DST claims for dual-Hilbert arithmetic tensor geometry
 
-Paper ledger for `papers/japanese/dst-arithmetic-tensor-geometry-ja.tex`.
+Paper ledger for `papers/dst-arithmetic-tensor-geometry.tex`.
 The dual Hilbert space is positive definite; Wintner's trace obstruction keeps the
 canonical commutation relation on the usual chart; circular convolution diagonalizes
 under the finite Fourier transform; the finite Weyl pair is a Hilbert–Schmidt basis of

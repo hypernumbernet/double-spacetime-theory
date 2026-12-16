@@ -6,7 +6,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 # Radial boundary vibrations, scale-independent wavelength ratios, and thermal radiation
 
 This module formalizes the boundary-vibration, wavelength-ratio, and thermal-spectrum results
-of `papers/dst-electron-shell.tex` and `papers/japanese/dst-electron-shell-ja.tex`:
+of `papers/dst-electron-shell.tex`:
 
 1. **Radial oscillation, tangential shift, equipartition, Larmor power, and collision impulse**:
    - Polar tangential mean-radius shift `δr = m_e ⟨v_θ²⟩ / (|F'| r_*)`, reducing to `A² / r_*`

@@ -119,16 +119,6 @@ ADDENDA = {
     ),
 }
 
-ADDENDA_JA = {
-    "dst-001hydrogen-ja.tex": "\(E_{1s}\) の meV 未満の残差を埋める放射ラム・シフトと、\(\mathrm{H}_{2}\) の核スピン統計は、現在研究中の仮定である。",
-    "dst-002helium-ja.tex": r"\(2^{3}P_{J}\) のブライト微細構造、\(^{3}\mathrm{He}\) の核磁気モーメント、および \(T_{\mathrm{BEC}}\) から \(T_{\lambda}\) へのずれは、現在研究中の仮定である。",
-    "dst-003lithium-ja.tex": r"価電子ゼーマン間隔を超える \(^{6}\mathrm{Li}\) と \(^{7}\mathrm{Li}\) の超微細定数は、現在研究中の仮定である。",
-    "dst-004beryllium-ja.tex": r"束縛された \(\mathrm{Be}^{-}\) は主張しない。それを束縛する経路は現在研究中の仮定である。",
-    "dst-005boron-ja.tex": r"\(\mathrm{EA}(\mathrm{B})\) の光脱離値は観測入力である。DST の行はそれとの残差を述べる。",
-    "dst-006carbon-ja.tex": r"\(2\times 2\) CI を超える動的相関と、ダイヤモンド--グラファイトの層間結合は、現在研究中の仮定である。",
-    "dst-007nitrogen-ja.tex": r"非束縛の \(\mathrm{N}^{-}\) 共鳴と、静的なピラミッド井戸を超える \(\mathrm{NH}_{3}\) の反転障壁は、現在研究中の仮定である。",
-}
-
 Z_OF = {
     "001": (1, 1),
     "002": (2, 2),
@@ -370,24 +360,7 @@ def replace_ledger(text: str, addendum: str, paragraph: str) -> str:
     return text[:begin] + block + text[end:]
 
 
-def claim_language(text: str, japanese: bool) -> str:
-    if japanese:
-        text = re.sub(
-            r"(電荷時空長(?:(?!を選択する).){0,120})を選択する",
-            r"\1を、現在研究中の仮定として採用する",
-            text,
-        )
-        text = text.replace(
-            "定常量子状態としては選ばず",
-            "定常量子状態としては Herbst--Salpeter 下界により排除し",
-        )
-        text = text.replace(
-            "定常量子状態としては選ばない",
-            "定常量子状態としては Herbst--Salpeter 下界により排除する",
-        )
-        text = text.replace("を定常量子状態から区別し", "を定常量子状態から排除し")
-        text = text.replace("定常量子状態からは区別される", "定常量子状態からは Herbst--Salpeter 下界によって排除される")
-        return text
+def claim_language(text: str) -> str:
     text = text.replace(
         "selecting DST's parameter-free",
         "adopting as an assumption under investigation DST's parameter-free",
@@ -429,30 +402,20 @@ def claim_language(text: str, japanese: bool) -> str:
 
 def patch_paper(path: Path) -> None:
     text = path.read_text()
-    japanese = path.parent.name == "japanese"
     number = path.name[4:7]
     text = replace_preamble(text)
-    text = claim_language(text, japanese)
+    text = claim_language(text)
     z, n = Z_OF[number]
     text = insert_groove(text, z, n)
     slug = SLUG_OF[number]
-    if japanese:
-        ion = f"\\input{{../common/ionization/{slug}-ja.tex}}"
-        caption = (
-            "系列共通の列によるイオン化エネルギーと電子親和力。"
-            "列は原子番号、イオン、DST の値、出典付きの参照値、残差（DST から参照値を引いた値）、計算法である。"
-        )
-        paragraph = "この元素に残る境界。"
-        addendum = ADDENDA_JA[path.name]
-    else:
-        ion = f"\\input{{common/ionization/{slug}.tex}}"
-        caption = (
-            "Ionization energies and electron affinities on the series columns: "
-            "nuclear charge, ion, DST value, reference with source, residual "
-            "(DST minus reference), and method."
-        )
-        paragraph = "Element-specific boundaries."
-        addendum = ADDENDA[path.name]
+    ion = f"\\input{{common/ionization/{slug}.tex}}"
+    caption = (
+        "Ionization energies and electron affinities on the series columns: "
+        "nuclear charge, ion, DST value, reference with source, residual "
+        "(DST minus reference), and method."
+    )
+    paragraph = "Element-specific boundaries."
+    addendum = ADDENDA[path.name]
     if "\\label{tab:energies}" in text:
         text = replace_caption_before(text, "\\label{tab:energies}", caption)
         text = replace_tabular_after(text, "\\label{tab:energies}", ion)
@@ -494,7 +457,7 @@ def patch_root_and_readme() -> None:
         "Hylleraas 係数は `data/` だけを編集する。`python3 scripts/emit_data.py` が Lean と TeX を生成する。"
         "生成物は手で直さない。`python3 scripts/emit_data.py --check` で再生成との一致を確認する。\n"
     )
-    anchor = "   - 理論の数式・数値・命題を更新した場合は、対応する英語論文と日本語論文の対"
+    anchor = "   - 理論の数式・数値・命題を更新した場合は、対応する英語論文と"
     if "data/` だけを編集する" not in doc:
         doc = doc.replace(anchor, bullet + anchor)
     readme.write_text(doc)
@@ -506,8 +469,6 @@ def main() -> None:
             continue
         patch_lean_file(path)
     for path in sorted(ATOMS.glob("dst-00*.tex")):
-        patch_paper(path)
-    for path in sorted((ATOMS / "japanese").glob("dst-00*.tex")):
         patch_paper(path)
     patch_root_and_readme()
     print("patched lean and papers")

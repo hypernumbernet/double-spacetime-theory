@@ -5,8 +5,7 @@ import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
 
 This module formalizes the one-center polyhedral equilibria, midplane two-nucleus family,
 full 12-coordinate 3D covalent-square Hessian, charge-2 helium no-square theorem, and
-metallic coordination scaling of `papers/dst-electron-shell.tex` and
-`papers/japanese/dst-electron-shell-ja.tex`:
+metallic coordination scaling of `papers/dst-electron-shell.tex`:
 
 1. **General symmetric one-center polyhedral equilibria**:
    exact dichotomy for any symmetric figure whose chords exceed the radius (`c_i > 1`):
