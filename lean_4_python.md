@@ -35,7 +35,7 @@
 | **不動の代数コア** | **Lean 4** (`DoubleSpacetimeTheory/`) | $\mathrm{Cl}(3,1)$ 双四元数代数、双対写像、符号付き時間因子 $\Omega = \cos\beta$ の基本恒等式、双曲構成則からの 1PN 導出、離散格子・席数・不変量など **形式証明として残す価値がある命題** | 必須（`lake build`） |
 | **共有計算道具箱** | **Python** (`calc/`) | $\Omega = \cos\beta$、双曲構成則 $\sinh^2(\beta/\sqrt{2})=U$、電荷変調因子 $\kappa(\beta)$、放出法則 $a^i=-\Omega^3 c^2\partial_i\Omega$、$\mathrm{Cl}(3,1)$ 演算など再利用可能な関数群 | 必須（`verify/` からインポートしてテスト。Lean コア式とのクロスチェックあり） |
 | **論文の裏付け検証** | **Python** (`verify/`) | ポストニュートン近似の数値確認、極限挙動、負時間領域（$\Omega < 0$）での符号反転、元素別数値比較、銀河・宇宙論・量子セクターの記号・数値検算 | 必須（`pytest` でCI） |
-| **自由な実験場** | **Python** (`lab/`) | ワープ航法の試算、算術テンソル幾何学の探索、新仮説のプロトタイピング | 任意（CI対象外）。論文に載せたら `verify/` へ昇格必須 |
+| **自由な実験場** | **Python** (`lab/`) | ワープ航法の試算、数論的テンソル幾何学の探索、新仮説のプロトタイピング | 任意（CI対象外）。論文に載せたら `verify/` へ昇格必須 |
 | **単一情報源** | **Data / Scripts** (`data/`, `scripts/`) | CODATA・NIST・イオン化・Hylleraas 等の**観測／台帳入力**。TeX / Lean（残存分）/ Python への供給。将来 Rust も同じ観測 `data/` を読む。理論基準値の生成物はここに手で混ぜない（Phase 5） | 必須（`emit_data.py --check`） |
 
 ### 2.1 構成則・コア式（表記の正本）
@@ -106,7 +106,7 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 | 銀河回転 | `dst-galactic-rotation.tex` | `Gravity/Galactic*`（**A**・verify 待ち） | `test_galactic.py` | 拡張 |
 | 宇宙論的斥力 | `dst-cosmological-repulsion.tex` | `Gravity/Cosmological*`（**A**・verify 待ち） | `test_cosmology.py` | 拡張 |
 | 量子重力・ディラック | `dst-quantum-gravity.tex` | `Quantum/*`（**A**・verify 待ち） | `test_quantum.py` | 拡張 |
-| 算術テンソル幾何 | `dst-arithmetic-tensor-geometry.tex` | `Comparison/ArithmeticTensorGeometry`（**A**） | `lab/` → 必要なら verify | 探索 |
+| 数論的テンソル幾何 | `dst-arithmetic-tensor-geometry.tex` | `Comparison/ArithmeticTensorGeometry`（**A**） | `lab/` → 必要なら verify | 探索 |
 | その他草稿論文 | `dst-bec.tex`, `dst-elliptic-curve.tex` 等 | （状況による） | 原則 `lab/` | 探索 |
 
 **ルール:** 表で「MVP／拡張」のセルが空のままカテゴリ B/C として Lean を削除してはならない。
