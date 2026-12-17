@@ -220,4 +220,97 @@ noncomputable abbrev nist_O_I1 : ℝ := 13.618055
 /-- O VIII I8: 871.40991 eV (NIST, nist-o). -/
 noncomputable abbrev nist_O_I8 : ℝ := 871.40991
 
+/-- P- EA: 0.746607 eV (literature, pelaez2011). -/
+noncomputable abbrev nist_P_EA : ℝ := 0.746607
+
+/-- P I I1: 10.486686 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I1 : ℝ := 10.486686
+
+/-- P X I10: 424.40 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I10 : ℝ := 424.40
+
+/-- P XI I11: 479.44 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I11 : ℝ := 479.44
+
+/-- P XII I12: 560.62 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I12 : ℝ := 560.62
+
+/-- P XIII I13: 611.741 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I13 : ℝ := 611.741
+
+/-- P XIV I14: 2816.909 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I14 : ℝ := 2816.909
+
+/-- P XV I15: 3069.842145 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I15 : ℝ := 3069.842145
+
+/-- P II I2: 19.769490 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I2 : ℝ := 19.769490
+
+/-- P III I3: 30.202640 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I3 : ℝ := 30.202640
+
+/-- P IV I4: 51.443870 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I4 : ℝ := 51.443870
+
+/-- P V I5: 65.025110 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I5 : ℝ := 65.025110
+
+/-- P VI I6: 220.430000 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I6 : ℝ := 220.430000
+
+/-- P VII I7: 263.57 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I7 : ℝ := 263.57
+
+/-- P VIII I8: 309.60 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I8 : ℝ := 309.60
+
+/-- P IX I9: 372.31 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_P_I9 : ℝ := 372.31
+
+/-- Si- EA: 1.389521 eV (literature, blondel2005). -/
+noncomputable abbrev nist_Si_EA : ℝ := 1.389521
+
+/-- Si I I1: 8.151680 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I1 : ℝ := 8.151680
+
+/-- Si X I10: 401.38 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I10 : ℝ := 401.38
+
+/-- Si XI I11: 476.273 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I11 : ℝ := 476.273
+
+/-- Si XII I12: 523.415 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I12 : ℝ := 523.415
+
+/-- Si XIII I13: 2437.658 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I13 : ℝ := 2437.658
+
+/-- Si XIV I14: 2673.178000 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I14 : ℝ := 2673.178000
+
+/-- Si II I2: 16.345850 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I2 : ℝ := 16.345850
+
+/-- Si III I3: 33.493000 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I3 : ℝ := 33.493000
+
+/-- Si IV I4: 45.141790 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I4 : ℝ := 45.141790
+
+/-- Si V I5: 166.767000 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I5 : ℝ := 166.767000
+
+/-- Si VI I6: 205.279 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I6 : ℝ := 205.279
+
+/-- Si VII I7: 246.57 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I7 : ℝ := 246.57
+
+/-- Si VIII I8: 303.59 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I8 : ℝ := 303.59
+
+/-- Si IX I9: 351.28 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Si_I9 : ℝ := 351.28
+
 end DoubleSpacetimeTheory

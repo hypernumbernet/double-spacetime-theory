@@ -1101,3 +1101,543 @@ dst = "0.406"
 method = "split-shell $3\\times 3$ CI vs 1-det"
 ref = "Al_EA"
 summary = true
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si I"
+quantity = "I1"
+dst = "7.648"
+method = "frozen-core 1-det"
+ref = "Si_I1"
+summary = true
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si I"
+quantity = "I1"
+dst = "7.652"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Si_I1"
+summary = true
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si II"
+quantity = "I2"
+dst = "15.700"
+method = "frozen-core 1-det"
+ref = "Si_I2"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si II"
+quantity = "I2"
+dst = "15.717"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Si_I2"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si III"
+quantity = "I3"
+dst = "31.981"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Si_I3"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si III"
+quantity = "I3"
+dst = "33.028"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Si_I3"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si III"
+quantity = "I3"
+dst = "33.089"
+method = "$4\\times 4$ valence CI"
+ref = "Si_I3"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si IV"
+quantity = "I4"
+dst = "44.605"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Si_I4"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si IV"
+quantity = "I4"
+dst = "44.631"
+method = "frozen-core multi-STO Fock"
+ref = "Si_I4"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si V"
+quantity = "I5"
+dst = "163.781"
+method = "common-core DZ"
+ref = "Si_I5"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si V"
+quantity = "I5"
+dst = "165.441"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Si_I5"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si V"
+quantity = "I5"
+dst = "166.660"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Si_I5"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si VI"
+quantity = "I6"
+dst = "203.799"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Si_I6"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si VI"
+quantity = "I6"
+dst = "204.838"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Si_I6"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si VII"
+quantity = "I7"
+dst = "243.198"
+method = "common-core DZ"
+ref = "Si_I7"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si VIII"
+quantity = "I8"
+dst = "302.627"
+method = "common-core DZ"
+ref = "Si_I8"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si IX"
+quantity = "I9"
+dst = "350.104"
+method = "common-core DZ"
+ref = "Si_I9"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si X"
+quantity = "I10"
+dst = "400.108"
+method = "common-core DZ"
+ref = "Si_I10"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si XI"
+quantity = "I11"
+dst = "469.404"
+method = "single determinant"
+ref = "Si_I11"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si XI"
+quantity = "I11"
+dst = "474.205"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Si_I11"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si XII"
+quantity = "I12"
+dst = "521.479"
+method = "common-core"
+ref = "Si_I12"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si XII"
+quantity = "I12"
+dst = "521.839"
+method = "Wilson $2s$"
+ref = "Si_I12"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si XIII"
+quantity = "I13"
+dst = "2432.795"
+method = "6-term Hylleraas + recoil"
+ref = "Si_I13"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si XIV"
+quantity = "I14"
+dst = "2673.658"
+method = "Dirac $1s_{1/2}$"
+ref = "Si_I14"
+summary = false
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si-"
+quantity = "EA"
+dst = "0.959"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Si_EA"
+summary = true
+
+[[row]]
+z = 14
+element = "Si"
+ion = "Si-"
+quantity = "EA"
+dst = "1.398"
+method = "$\\{3p^3,3p3d^2\\}$ $2\\times 2$ CI vs 1-det"
+ref = "Si_EA"
+summary = true
+
+[[row]]
+z = 15
+element = "P"
+ion = "P I"
+quantity = "I1"
+dst = "10.039"
+method = "frozen-core 1-det"
+ref = "P_I1"
+summary = true
+
+[[row]]
+z = 15
+element = "P"
+ion = "P I"
+quantity = "I1"
+dst = "10.041"
+method = "near-limit RHF ($8s+8p$)"
+ref = "P_I1"
+summary = true
+
+[[row]]
+z = 15
+element = "P"
+ion = "P II"
+quantity = "I2"
+dst = "19.173"
+method = "frozen-core 1-det"
+ref = "P_I2"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P II"
+quantity = "I2"
+dst = "19.191"
+method = "near-limit RHF ($8s+8p$)"
+ref = "P_I2"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P III"
+quantity = "I3"
+dst = "29.428"
+method = "frozen-core 1-det"
+ref = "P_I3"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P III"
+quantity = "I3"
+dst = "29.464"
+method = "near-limit RHF ($8s+8p$)"
+ref = "P_I3"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P IV"
+quantity = "I4"
+dst = "49.706"
+method = "near-limit RHF ($8s+8p$)"
+ref = "P_I4"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P IV"
+quantity = "I4"
+dst = "50.834"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "P_I4"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P IV"
+quantity = "I4"
+dst = "50.908"
+method = "$4\\times 4$ valence CI"
+ref = "P_I4"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P V"
+quantity = "I5"
+dst = "64.359"
+method = "near-limit RHF ($8s+8p$)"
+ref = "P_I5"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P V"
+quantity = "I5"
+dst = "64.412"
+method = "frozen-core multi-STO Fock"
+ref = "P_I5"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P VI"
+quantity = "I6"
+dst = "217.465"
+method = "common-core DZ"
+ref = "P_I6"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P VI"
+quantity = "I6"
+dst = "219.160"
+method = "near-limit RHF ($5s+4p$)"
+ref = "P_I6"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P VI"
+quantity = "I6"
+dst = "220.223"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "P_I6"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P VII"
+quantity = "I7"
+dst = "262.036"
+method = "near-limit RHF ($5s+4p$)"
+ref = "P_I7"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P VII"
+quantity = "I7"
+dst = "262.950"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "P_I7"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P VIII"
+quantity = "I8"
+dst = "306.015"
+method = "common-core DZ"
+ref = "P_I8"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P IX"
+quantity = "I9"
+dst = "371.426"
+method = "common-core DZ"
+ref = "P_I9"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P X"
+quantity = "I10"
+dst = "423.415"
+method = "common-core DZ"
+ref = "P_I10"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P XI"
+quantity = "I11"
+dst = "477.919"
+method = "common-core DZ"
+ref = "P_I11"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P XII"
+quantity = "I12"
+dst = "553.107"
+method = "single determinant"
+ref = "P_I12"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P XII"
+quantity = "I12"
+dst = "558.232"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "P_I12"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P XIII"
+quantity = "I13"
+dst = "609.285"
+method = "common-core"
+ref = "P_I13"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P XIII"
+quantity = "I13"
+dst = "609.649"
+method = "Wilson $2s$"
+ref = "P_I13"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P XIV"
+quantity = "I14"
+dst = "2810.367"
+method = "6-term Hylleraas + recoil"
+ref = "P_I14"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P XV"
+quantity = "I15"
+dst = "3070.452"
+method = "Dirac $1s_{1/2}$"
+ref = "P_I15"
+summary = false
+
+[[row]]
+z = 15
+element = "P"
+ion = "P-"
+quantity = "EA"
+dst = "-0.543"
+method = "near-limit RHF ($8s+8p$)"
+ref = "P_EA"
+summary = true
+
+[[row]]
+z = 15
+element = "P"
+ion = "P-"
+quantity = "EA"
+dst = "0.043"
+method = "$3p^2\\to 3d^2$ pair CI ($\\zeta_{3d}=1.15$)"
+ref = "P_EA"
+summary = true

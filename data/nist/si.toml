@@ -1,0 +1,134 @@
+[[quantity]]
+id = "Si_I1"
+ion = "Si I"
+quantity = "I1"
+value = "8.151680"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I2"
+ion = "Si II"
+quantity = "I2"
+value = "16.345850"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I3"
+ion = "Si III"
+quantity = "I3"
+value = "33.493000"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I4"
+ion = "Si IV"
+quantity = "I4"
+value = "45.141790"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I5"
+ion = "Si V"
+quantity = "I5"
+value = "166.767000"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I6"
+ion = "Si VI"
+quantity = "I6"
+value = "205.279"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I7"
+ion = "Si VII"
+quantity = "I7"
+value = "246.57"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I8"
+ion = "Si VIII"
+quantity = "I8"
+value = "303.59"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I9"
+ion = "Si IX"
+quantity = "I9"
+value = "351.28"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I10"
+ion = "Si X"
+quantity = "I10"
+value = "401.38"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I11"
+ion = "Si XI"
+quantity = "I11"
+value = "476.273"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I12"
+ion = "Si XII"
+quantity = "I12"
+value = "523.415"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I13"
+ion = "Si XIII"
+quantity = "I13"
+value = "2437.658"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_I14"
+ion = "Si XIV"
+quantity = "I14"
+value = "2673.178000"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Si_EA"
+ion = "Si-"
+quantity = "EA"
+value = "1.389521"
+unit = "eV"
+kind = "literature"
+cite = "blondel2005"

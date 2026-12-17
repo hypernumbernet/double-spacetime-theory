@@ -102,7 +102,7 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 | 基礎重力・1PN・ねじれ星 | `double-spacetime-theory.tex` | `Gravity/Constitutive`, `Light`, `TorsionStar`, …（**A**） | `test_gravity.py`（実装済） | **MVP** |
 | 電子殻・電荷チャンネル | `dst-electron-shell.tex` | `ForceAndGroove`, `GrooveExclusion`, …（**A**） | `test_electron.py`（実装済） | **MVP** |
 | 元素別（H–Ne） | `papers/atoms/dst-00{1–10}*.tex` | `ElectronShell/{Hydrogen…Neon}*`（**B・Full のみ**） | `test_atoms.py`（H–Ne 実装済） | **MVP** |
-| 元素別（Na–P および Lean 先行分） | `dst-011`…`dst-015` 等 | `Sodium`…`Aluminium` 等（**B・Full のみ・ゲート前**） | `test_atoms.py` 拡張 | 拡張 |
+| 元素別（Na–P および Lean 先行分） | `dst-011`…`dst-015` 等 | `Sodium`…`Phosphorus` 等（**B・Full のみ・ゲート前**） | `test_atoms.py`（H–P） | 拡張 |
 | 銀河回転 | `dst-galactic-rotation.tex` | `Gravity/Galactic*`（**A**・verify 待ち） | `test_galactic.py` | 拡張 |
 | 宇宙論的斥力 | `dst-cosmological-repulsion.tex` | `Gravity/Cosmological*`（**A**・verify 待ち） | `test_cosmology.py` | 拡張 |
 | 量子重力・ディラック | `dst-quantum-gravity.tex` | `Quantum/*`（**A**・verify 待ち） | `test_quantum.py` | 拡張 |
@@ -141,7 +141,7 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 - [x] NIST / イオン化などの SSOT を、論文・Lean の元素範囲（少なくとも H–Ne、可能なら Na–Al / Si–P）に揃える拡張計画を立て、不足分を `data/` に追加する。
 
   * H–Ne: `data/nist/ne.toml` と ionization 行を追加済み。計画表は `data/README.md`。
-  * Na–Al / Si–P: 拡張予定（Lean・論文先行。NIST TOML は未追加）。
+  * Na–Al / Si–P: `data/nist/{na,mg,al,si,p}.toml` と `data/ionization.toml` を追加済み。`verify/test_atoms.py` は H–P。
 
 - [x] MVP 検証を実装する:
 
@@ -186,7 +186,7 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 | `ElectronShell/Nist.lean` ＋ `data/nist/*.toml` | `test_atoms.py` | H–Ne の I1（および Ne I10）リテラルが SSOT と一致 | **通過** |
 | `ElectronShell/{Hydrogen…Neon}*`（イオン化台帳） | `test_atoms.py` | `data/ionization.toml` の DST−NIST 残差帳簿（H I1 $<10^{-3}\,\mathrm{eV}$ 等）。**元素 Lean 本体の削除許可ではない** | **通過（MVP 配線）** |
 
-**未通過（拡張・Phase 3 以降）:** `test_galactic.py` / `test_cosmology.py` / `test_quantum.py` 未実装；Na–P の NIST TOML 未追加；対応 Lean（`Gravity/Galactic*`、`Gravity/Cosmological*`、`Quantum/*`）は **A としてデフォルトルート維持**。元素 Na–Al は Full ルートのみ。
+**未通過（拡張・Phase 3 以降）:** `test_galactic.py` / `test_cosmology.py` / `test_quantum.py` 未実装。対応 Lean（`Gravity/Galactic*`、`Gravity/Cosmological*`、`Quantum/*`）は **A としてデフォルトルート維持**。元素 Na–P は Full ルートのみ。NIST TOML は H–P まで追加済み。
 
 **Phase 3 後:** デフォルトルートは A のみ。B 元素モジュールはファイル残置＋`DoubleSpacetimeTheoryFull`。ファイル削除は保持期間（A＋pytest 連続 3 サイクル緑）と元素本体ゲート完了まで禁止。
 
@@ -206,8 +206,8 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 - [x] カバレッジ表（§4）で MVP／当該拡張の `verify/` が埋まっていることを確認する。
 
-  * MVP: `test_gravity.py` / `test_electron.py` / `test_atoms.py`（H–Ne）実装済、`pytest` **43 passed**。
-  * 拡張未埋まり: `test_galactic.py` / `test_cosmology.py` / `test_quantum.py`、Na–P NIST TOML。対応 Lean は **A または B候補（ゲート前）** としてルート維持／Full に残置。
+  * MVP: `test_gravity.py` / `test_electron.py` / `test_atoms.py` 実装済。`test_atoms.py` は H–P、`pytest verify/` は **59 passed**。
+  * 拡張未埋まり: `test_galactic.py` / `test_cosmology.py` / `test_quantum.py`。対応 Lean は **A または B候補（ゲート前）** としてルート維持／Full に残置。Na–P の NIST TOML は追加済み。
 
 - [x] カテゴリ B/C はいきなり `main` から消さず、退避ブランチまたはタグに残し、**保持期間（目安: ゲート通過後も少なくとも数サイクルの CI 緑）** を決めてから削除する。
 
@@ -235,7 +235,7 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 | **A** | `Comparison/ArithmeticTensorGeometry` | 接続命題 |
 | **A** | `ElectronShell/{ForceAndGroove,GrooveExclusion,ShellCalculus,MultiBodyAndCovalent,AnglesAndCrystals,VibrationsAndThermal,HydrogenDipole}` | 殻の構造定理・排除・結晶・振動 |
 | **B-retained** | `ElectronShell/{Codata,Nist}` | 生成埋め込み。ゲート通過済だが A（`ForceAndGroove` 等）が依存 → **ルート維持**。依存解消後に削除可 |
-| **B（ルート外・ファイル残置）** | `ElectronShell/HylleraasCoeffs`、H–Ne 元素群（`Hydrogen*`…`Neon*`、`HydrogenMolecule`）、Na–Al 元素群（`Sodium*`…`Aluminium*`） | H–Ne は MVP イオン化配線のみゲート通過。構造定理混在のため **ファイル削除禁止**。Na–Al は verify 未 → ゲート前 |
+| **B（ルート外・ファイル残置）** | `ElectronShell/HylleraasCoeffs`、H–Ne 元素群（`Hydrogen*`…`Neon*`、`HydrogenMolecule`）、Na–P 元素群（`Sodium*`…`Phosphorus*`） | H–Ne は MVP イオン化配線のみゲート通過。構造定理混在のため **ファイル削除禁止**。Na–P は Full のみ。`verify/test_atoms.py` は H–P |
 | **C 候補** | `Basic.lean` | 未参照の `hello`。PGA 残滓は無し |
 
 #### 成功指標（Phase 3）

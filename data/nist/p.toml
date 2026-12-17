@@ -1,0 +1,143 @@
+[[quantity]]
+id = "P_I1"
+ion = "P I"
+quantity = "I1"
+value = "10.486686"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I2"
+ion = "P II"
+quantity = "I2"
+value = "19.769490"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I3"
+ion = "P III"
+quantity = "I3"
+value = "30.202640"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I4"
+ion = "P IV"
+quantity = "I4"
+value = "51.443870"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I5"
+ion = "P V"
+quantity = "I5"
+value = "65.025110"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I6"
+ion = "P VI"
+quantity = "I6"
+value = "220.430000"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I7"
+ion = "P VII"
+quantity = "I7"
+value = "263.57"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I8"
+ion = "P VIII"
+quantity = "I8"
+value = "309.60"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I9"
+ion = "P IX"
+quantity = "I9"
+value = "372.31"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I10"
+ion = "P X"
+quantity = "I10"
+value = "424.40"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I11"
+ion = "P XI"
+quantity = "I11"
+value = "479.44"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I12"
+ion = "P XII"
+quantity = "I12"
+value = "560.62"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I13"
+ion = "P XIII"
+quantity = "I13"
+value = "611.741"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I14"
+ion = "P XIV"
+quantity = "I14"
+value = "2816.909"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_I15"
+ion = "P XV"
+quantity = "I15"
+value = "3069.842145"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "P_EA"
+ion = "P-"
+quantity = "EA"
+value = "0.746607"
+unit = "eV"
+kind = "literature"
+cite = "pelaez2011"

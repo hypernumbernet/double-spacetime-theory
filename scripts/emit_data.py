@@ -65,7 +65,7 @@ ALIASES = [
     ("MuN", "muN"),
 ]
 
-ELEMENTS = ["H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al"]
+ELEMENTS = ["H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P"]
 SLUG = {
     "H": "h",
     "He": "he",
@@ -80,6 +80,8 @@ SLUG = {
     "Na": "na",
     "Mg": "mg",
     "Al": "al",
+    "Si": "si",
+    "P": "p",
 }
 
 

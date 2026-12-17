@@ -16,7 +16,7 @@
 | H–F | 既存 | `nist/{h…f}.toml` + ionization 行 |
 | Ne | Phase 2 で追加 | `nist/ne.toml`（`Ne_I1`–`Ne_I10`）。EA は非束縛のため行なし |
 | Na–Al | 追加済み | `nist/na.toml`（`Na_I1`–`Na_I11`, `Na_EA`）、`nist/mg.toml`（`Mg_I1`–`Mg_I12`、EA なし）、`nist/al.toml`（`Al_I1`–`Al_I13`, `Al_EA`） |
-| Si–P | 拡張予定 | 同上（`dst-014`, `dst-015`） |
+| Si–P | 追加済み | `nist/si.toml`（`Si_I1`–`Si_I14`, `Si_EA`）、`nist/p.toml`（`P_I1`–`P_I15`, `P_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

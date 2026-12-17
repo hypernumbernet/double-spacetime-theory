@@ -35,6 +35,10 @@ def mgHyllCoeffs3 : List ℚ := [1, 22 / 1000, 3 / 1000]
 def mgHyllCoeffs6 : List ℚ := [1, 34 / 1000, 4 / 1000, 6 / 1000, 2 / 1000, -(3 / 1000)]
 def alHyllCoeffs3 : List ℚ := [1, 20 / 1000, 3 / 1000]
 def alHyllCoeffs6 : List ℚ := [1, 32 / 1000, 4 / 1000, 9 / 1000, 2 / 1000, -(3 / 1000)]
+def siHyllCoeffs3 : List ℚ := [1, 18 / 1000, 3 / 1000]
+def siHyllCoeffs6 : List ℚ := [1, 31 / 1000, 3 / 1000, 5 / 1000, 2 / 1000, -(3 / 1000)]
+def pHyllCoeffs3 : List ℚ := [1, 17 / 1000, 3 / 1000]
+def pHyllCoeffs6 : List ℚ := [1, 25 / 1000, 3 / 1000, -(2 / 1000), 1 / 1000, -(2 / 1000)]
 
 abbrev liHyllCoeffs6 : List ℚ := hyllCoeffsZ3
 abbrev beHyllCoeffs6 : List ℚ := hyllCoeffsZ4

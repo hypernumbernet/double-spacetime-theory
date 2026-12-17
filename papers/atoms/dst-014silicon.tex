@@ -1068,32 +1068,11 @@ Stage & Configuration & Ground level & Step & SZ / 1-det & DZ / RHF / CI & Refer
 
 \begin{table}[ht]
 \centering
-\caption{Ionization energies and electron affinity on the series columns:
-nuclear charge, ion, DST value, reference with source, residual (DST
-minus reference), and method.}
+\caption{Ionization energies and electron affinity across all fourteen ionization stages on the series columns: nuclear charge, ion, DST value, reference with source, residual (DST minus reference), and method.}
 \label{tab:energies}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}rrrrll@{}}
-\toprule
-Z & Ion & DST (eV) & Reference (source) & Residual (eV) & Method \\
-\midrule
-14 & \(\mathrm{Si}^{-}\) (EA) & 0.959 & 1.389521 (photodet., blondel2005) & $-0.430521$ & near-limit RHF ($8s+8p$) \\
-14 & \(\mathrm{Si}^{-}\) (EA) & 1.398 & 1.389521 (photodet., blondel2005) & $+0.008479$ & $\{3p^3,3p3d^2\}$ $2\times 2$ CI vs 1-det \\
-14 & Si I & 7.648 & 8.151680 (NIST, nist-asd) & $-0.503680$ & frozen-core 1-det \\
-14 & Si I & 7.652 & 8.151680 (NIST, nist-asd) & $-0.499680$ & near-limit RHF ($8s+8p$) \\
-14 & Si II & 15.717 & 16.345850 (NIST, nist-asd) & $-0.628850$ & near-limit RHF ($8s+8p$) \\
-14 & Si III & 31.981 & 33.493000 (NIST, nist-asd) & $-1.512000$ & near-limit RHF ($8s+8p$) \\
-14 & Si III & 33.028 & 33.493000 (NIST, nist-asd) & $-0.465000$ & $2\times 2$ $\{3s^2,3p^2\}$ CI \\
-14 & Si III & 33.089 & 33.493000 (NIST, nist-asd) & $-0.404000$ & $4\times 4$ valence CI \\
-14 & Si IV & 44.605 & 45.141790 (NIST, nist-asd) & $-0.536790$ & near-limit RHF ($8s+8p$) \\
-14 & Si IV & 44.631 & 45.141790 (NIST, nist-asd) & $-0.510790$ & frozen-core multi-STO Fock \\
-14 & Si V & 163.781 & 166.767000 (NIST, nist-asd) & $-2.986000$ & common-core DZ \\
-14 & Si V & 165.441 & 166.767000 (NIST, nist-asd) & $-1.326000$ & near-limit RHF ($5s+4p$) \\
-14 & Si V & 166.660 & 166.767000 (NIST, nist-asd) & $-0.107000$ & multi-channel pair CI ($5s+4p$) \\
-14 & Si XIV & 2673.658 & 2673.178000 (NIST, nist-asd) & $+0.480000$ & Dirac $1s_{1/2}$ \\
-\bottomrule
-\end{tabular}
+\input{common/ionization/si.tex}
 \end{table}
 
 \subsection{The half-filled silicon anion \texorpdfstring{\(\mathrm{Si}^{-}\)}{Si-} (\texorpdfstring{\([\mathrm{Ne}]3s^2 3p^3\;{}^4S^\circ_{3/2}\)}{[Ne] 3s2 3p3 4So3/2}): strong RHF binding, all three bound Hund terms, and \texorpdfstring{\(3p^2\to 3d^2\)}{3p2->3d2} angular CI}

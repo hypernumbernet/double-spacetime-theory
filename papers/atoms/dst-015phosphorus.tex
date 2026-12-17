@@ -1103,31 +1103,11 @@ Stage & Configuration & Ground level & Step & SZ / 1-det & DZ / RHF / CI & Refer
 
 \begin{table}[ht]
 \centering
-\caption{Ionization energies and electron affinity on the series columns:
-nuclear charge, ion, DST value, reference with source, residual (DST
-minus reference), and method.}
+\caption{Ionization energies and electron affinity across all fifteen ionization stages on the series columns: nuclear charge, ion, DST value, reference with source, residual (DST minus reference), and method.}
 \label{tab:energies}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}rrrrll@{}}
-\toprule
-Z & Ion & DST (eV) & Reference (source) & Residual (eV) & Method \\
-\midrule
-15 & \(\mathrm{P}^{-}\) (EA) & $-0.543$ & 0.746607 (photodet., pelaez2011) & $-1.289607$ & near-limit RHF ($8s+8p$) \\
-15 & \(\mathrm{P}^{-}\) (EA) & $+0.043$ & 0.746607 (photodet., pelaez2011) & $-0.703607$ & $3p^2\to 3d^2$ pair CI ($\zeta_{3d}=1.15$) \\
-15 & P I & 10.041 & 10.486686 (NIST, nist-asd) & $-0.445686$ & near-limit RHF ($8s+8p$) \\
-15 & P II & 19.191 & 19.769490 (NIST, nist-asd) & $-0.578490$ & near-limit RHF ($8s+8p$) \\
-15 & P III & 29.464 & 30.202640 (NIST, nist-asd) & $-0.738640$ & near-limit RHF ($8s+8p$) \\
-15 & P IV & 49.706 & 51.443870 (NIST, nist-asd) & $-1.737870$ & near-limit RHF ($8s+8p$) \\
-15 & P IV & 50.834 & 51.443870 (NIST, nist-asd) & $-0.609870$ & $2\times 2$ $\{3s^2,3p^2\}$ CI \\
-15 & P IV & 50.908 & 51.443870 (NIST, nist-asd) & $-0.535870$ & $4\times 4$ valence CI \\
-15 & P V & 64.359 & 65.025110 (NIST, nist-asd) & $-0.666110$ & near-limit RHF ($8s+8p$) \\
-15 & P VI & 217.465 & 220.430000 (NIST, nist-asd) & $-2.965000$ & common-core DZ \\
-15 & P VI & 219.160 & 220.430000 (NIST, nist-asd) & $-1.270000$ & near-limit RHF ($5s+4p$) \\
-15 & P VI & 220.223 & 220.430000 (NIST, nist-asd) & $-0.207000$ & multi-channel pair CI ($5s+4p$) \\
-15 & P XV & 3070.452 & 3069.842145 (NIST, nist-asd) & $+0.609855$ & Dirac $1s_{1/2}$ \\
-\bottomrule
-\end{tabular}
+\input{common/ionization/p.tex}
 \end{table}
 
 \subsection{The correlation-bound phosphorus anion \texorpdfstring{\(\mathrm{P}^{-}\)}{P-} (\texorpdfstring{\([\mathrm{Ne}]3s^2 3p^4\;{}^3P_{2,1,0}\)}{[Ne] 3s2 3p4 3P2,1,0}): RHF unbinding, antiparallel pair correlation, and inverted fine structure}
