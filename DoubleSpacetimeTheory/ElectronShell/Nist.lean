@@ -73,6 +73,30 @@ noncomputable abbrev nist_Ne_I1 : ℝ := 21.564541
 /-- Ne X I10: 1362.199256 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Ne_I10 : ℝ := 1362.199256
 
+/-- Ne II I2: 40.96297 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I2 : ℝ := 40.96297
+
+/-- Ne III I3: 63.4233 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I3 : ℝ := 63.4233
+
+/-- Ne IV I4: 97.1900 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I4 : ℝ := 97.1900
+
+/-- Ne V I5: 126.247 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I5 : ℝ := 126.247
+
+/-- Ne VI I6: 157.934 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I6 : ℝ := 157.934
+
+/-- Ne VII I7: 207.271 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I7 : ℝ := 207.271
+
+/-- Ne VIII I8: 239.0970 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I8 : ℝ := 239.0970
+
+/-- Ne IX I9: 1195.8082 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I9 : ℝ := 1195.8082
+
 /-- O- EA: 1.4611136 eV (literature, blondel2005). -/
 noncomputable abbrev nist_O_EA : ℝ := 1.4611136
 

@@ -8,6 +8,78 @@ kind = "NIST"
 cite = "nist-asd"
 
 [[quantity]]
+id = "Ne_I2"
+ion = "Ne II"
+quantity = "I2"
+value = "40.96297"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ne_I3"
+ion = "Ne III"
+quantity = "I3"
+value = "63.4233"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ne_I4"
+ion = "Ne IV"
+quantity = "I4"
+value = "97.1900"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ne_I5"
+ion = "Ne V"
+quantity = "I5"
+value = "126.247"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ne_I6"
+ion = "Ne VI"
+quantity = "I6"
+value = "157.934"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ne_I7"
+ion = "Ne VII"
+quantity = "I7"
+value = "207.271"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ne_I8"
+ion = "Ne VIII"
+quantity = "I8"
+value = "239.0970"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ne_I9"
+ion = "Ne IX"
+quantity = "I9"
+value = "1195.8082"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
 id = "Ne_I10"
 ion = "Ne X"
 quantity = "I10"

@@ -335,6 +335,126 @@ summary = true
 [[row]]
 z = 10
 element = "Ne"
+ion = "Ne II"
+quantity = "I2"
+dst = "38.071"
+method = "double-zeta"
+ref = "Ne_I2"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne II"
+quantity = "I2"
+dst = "39.386"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ne_I2"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne II"
+quantity = "I2"
+dst = "41.594"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Ne_I2"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne III"
+quantity = "I3"
+dst = "60.544"
+method = "double-zeta"
+ref = "Ne_I3"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne IV"
+quantity = "I4"
+dst = "95.802"
+method = "double-zeta"
+ref = "Ne_I4"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne V"
+quantity = "I5"
+dst = "125.111"
+method = "double-zeta"
+ref = "Ne_I5"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne VI"
+quantity = "I6"
+dst = "157.025"
+method = "double-zeta"
+ref = "Ne_I6"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne VII"
+quantity = "I7"
+dst = "202.671"
+method = "single determinant"
+ref = "Ne_I7"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne VII"
+quantity = "I7"
+dst = "206.161"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ne_I7"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne VIII"
+quantity = "I8"
+dst = "238.302"
+method = "common-core"
+ref = "Ne_I8"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne VIII"
+quantity = "I8"
+dst = "238.644"
+method = "Wilson $2s$"
+ref = "Ne_I8"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
+ion = "Ne IX"
+quantity = "I9"
+dst = "1194.701"
+method = "6-term Hylleraas + recoil"
+ref = "Ne_I9"
+summary = false
+
+[[row]]
+z = 10
+element = "Ne"
 ion = "Ne X"
 quantity = "I10"
 dst = "1362.348"

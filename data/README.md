@@ -14,7 +14,7 @@
 | 範囲 | 状態 | メモ |
 | --- | --- | --- |
 | H–F | 既存 | `nist/{h…f}.toml` + ionization 行 |
-| Ne | Phase 2 で追加 | `nist/ne.toml`（`Ne_I1`, `Ne_I10`）。EA は非束縛のため行なし |
+| Ne | Phase 2 で追加 | `nist/ne.toml`（`Ne_I1`–`Ne_I10`）。EA は非束縛のため行なし |
 | Na–Al | 拡張予定 | Lean / 論文は先行。NIST 行を `nist/{na,mg,al}.toml` に追加し ionization を揃える |
 | Si–P | 拡張予定 | 同上（`dst-014`, `dst-015`） |
 

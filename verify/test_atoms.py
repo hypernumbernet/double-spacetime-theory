@@ -103,6 +103,19 @@ def test_neon_high_ion_dirac_near_nist(observational_nist) -> None:
     assert abs(rows[0].dst - ref.value) < 0.2
 
 
+def test_neon_ionization_stages_cover_i1_through_i10(observational_nist) -> None:
+    """Every neon removal stage I1–I10 has a ledger row and a resolved NIST id."""
+    rows = ionization_rows_for("Ne")
+    for stage in range(1, 11):
+        quantity = f"I{stage}"
+        stage_rows = [row for row in rows if row.quantity == quantity]
+        assert stage_rows, f"no {quantity} rows for Ne"
+        ref = observational_nist[f"Ne_{quantity}"]
+        for row in stage_rows:
+            assert row.ref == ref.id
+            assert abs(row.dst - ref.value) < 5.0
+
+
 def test_summary_flag_marks_cross_element_rows(theory_ionization_rows) -> None:
     summary = [r for r in theory_ionization_rows if r.summary]
     assert summary, "expected at least one summary=true ionization row"
