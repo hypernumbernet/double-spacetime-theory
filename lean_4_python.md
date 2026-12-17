@@ -253,7 +253,9 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 ### Phase 4: 運用ルール・CI・AI向けガイドラインの更新
 
-- [ ] `.github/workflows/` を更新する。現行の Lean-only ワークフローに対し、少なくとも次を **ジョブ分離**（失敗原因が分かるように）する:
+記録日: 2026-12-17。
+
+- [x] `.github/workflows/` を更新する。現行の Lean-only ワークフローに対し、少なくとも次を **ジョブ分離**（失敗原因が分かるように）する:
 
   * `lake build`（Lean コア）
   * `pytest`（`verify/`）
@@ -261,13 +263,22 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
   Mathlib キャッシュと pip キャッシュを活かし、実行時間悪化を抑える。
 
-- [ ] `README.md` の同期ルールを **「英語論文 ⇔ 検証スイート（Lean コア ＋ Python `verify/`）」** へ改定し、§2.2 の意思決定木を短く引用する。
+  * 実施: `.github/workflows/lean_action_ci.yml` を並列3ジョブ `lean` / `pytest` / `emit-data` に分離。
+  * `lean`: `leanprover/lean-action@v1` でデフォルト `lake build`（カテゴリ A）。`use-mathlib-cache: true` と `use-github-cache: true`（`.lake` の GitHub Actions キャッシュ）。`DoubleSpacetimeTheoryFull` は CI に入れない。
+  * `pytest`: Python 3.11、`actions/setup-python` の `cache: pip`、`pip install -e .`、`python -m pytest verify/ -q`。
+  * `emit-data`: Python 3.11（追加依存なし）、`python3 scripts/emit_data.py --check`。
 
-- [ ] AI向けルールを具体パスで更新する（例: `README.md` および `.cursor/rules/` または `AGENTS.md` のいずれか既存方針に合わせる）:
+- [x] `README.md` の同期ルールを **「英語論文 ⇔ 検証スイート（Lean コア ＋ Python `verify/`）」** へ改定し、§2.2 の意思決定木を短く引用する。
+
+  * 規則 3 を改定。冒頭の位置づけにハイブリッド（`calc/` / `verify/` / `lab/`）を追記。ビルド節に `pytest verify/`、`emit_data.py --check`、`lake build DoubleSpacetimeTheoryFull` を追加。規則 2 に $\sinh^2(\beta/\sqrt{2})=U$（$\beta/2$ 禁止）を追記。
+
+- [x] AI向けルールを具体パスで更新する（例: `README.md` および `.cursor/rules/` または `AGENTS.md` のいずれか既存方針に合わせる）:
 
   * 複雑な式変形や数値推測を頭の中だけで行わず、まず `calc/` を `lab/` で実行して手応えを確認する。
   * 確立した導出・数値検証は `verify/` に残し、純粋な代数コアのみ Lean 4 に書く。
   * 構成則は必ず $\sinh^2(\beta/\sqrt{2})=U$ を使う（$\beta/2$ と書かない）。
+
+  * 実施: `.cursor/rules/hybrid-workflow.mdc`（`alwaysApply: true`）。上の3点に加え、$\Omega=\cos\beta$（絶対値なし）、`data/` のみ編集、`lab/` は CI 外で採用時は `verify/` へ昇格。詳細は README と本計画 §2.2 へ委譲。
 
 ### Phase 5: 将来のRustシミュレータ統合に向けた準備（オプション）
 

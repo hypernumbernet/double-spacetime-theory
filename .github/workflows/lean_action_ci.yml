@@ -6,9 +6,39 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  lean:
+    name: lake build
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
+        with:
+          # Default target is DoubleSpacetimeTheory (category A). Full route stays local-only.
+          build: "true"
+          use-mathlib-cache: "true"
+          use-github-cache: "true"
+
+  pytest:
+    name: pytest verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install calc
+        run: pip install -e .
+      - name: Run verify suite
+        run: python -m pytest verify/ -q
+
+  emit-data:
+    name: emit_data --check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check generated Lean and TeX
+        run: python3 scripts/emit_data.py --check
