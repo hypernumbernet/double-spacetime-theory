@@ -18,7 +18,7 @@
 
 3. **将来のRustシミュレータ統合への布石**
 
-   * 別リポジトリ（`double-spacetime-simulator`）との将来的な統合を見据え、`data/` を単一情報源（SSOT）としたデータ・基準値のインターフェースを整える。
+   * 別リポジトリ（`double-spacetime-simulator`）との将来的な統合を見据え、**観測入力**は `data/` を SSOT として共有し、**理論フィクスチャ**（論文／Lean が明示する少数の基準スカラー）は観測 TOML と混ぜず別レーンで渡す。詳細は Phase 5。
 
 4. **成功指標（Before / After で測る）**
 
@@ -36,7 +36,7 @@
 | **共有計算道具箱** | **Python** (`calc/`) | $\Omega = \cos\beta$、双曲構成則 $\sinh^2(\beta/\sqrt{2})=U$、電荷変調因子 $\kappa(\beta)$、放出法則 $a^i=-\Omega^3 c^2\partial_i\Omega$、$\mathrm{Cl}(3,1)$ 演算など再利用可能な関数群 | 必須（`verify/` からインポートしてテスト。Lean コア式とのクロスチェックあり） |
 | **論文の裏付け検証** | **Python** (`verify/`) | ポストニュートン近似の数値確認、極限挙動、負時間領域（$\Omega < 0$）での符号反転、元素別数値比較、銀河・宇宙論・量子セクターの記号・数値検算 | 必須（`pytest` でCI） |
 | **自由な実験場** | **Python** (`lab/`) | ワープ航法の試算、算術テンソル幾何学の探索、新仮説のプロトタイピング | 任意（CI対象外）。論文に載せたら `verify/` へ昇格必須 |
-| **単一情報源** | **Data / Scripts** (`data/`, `scripts/`) | CODATA・NIST・イオン化・Hylleraas 等。TeX / Lean（残存分）/ Python への供給。将来は Rust も同じ `data/` を読む | 必須（`emit_data.py --check`） |
+| **単一情報源** | **Data / Scripts** (`data/`, `scripts/`) | CODATA・NIST・イオン化・Hylleraas 等の**観測／台帳入力**。TeX / Lean（残存分）/ Python への供給。将来 Rust も同じ観測 `data/` を読む。理論基準値の生成物はここに手で混ぜない（Phase 5） | 必須（`emit_data.py --check`） |
 
 ### 2.1 構成則・コア式（表記の正本）
 
@@ -282,11 +282,17 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 
 ### Phase 5: 将来のRustシミュレータ統合に向けた準備（オプション）
 
-- [ ] `verify/` から理論基準値を `data/` へ JSON 等で書き出せる設計を検討する。ファイルには **`schema_version`** を含める。
+ハイブリッド基盤（Phase 1–4）が安定したあとの布石。スキーマ合意より先に**式の正本差分**を明らかにする。理論フィクスチャを観測 `data/` に書き戻さない（規則 4・§6.2 の自己正当化防止）。
 
-- [ ] `double-spacetime-simulator`（Rust）側と、同じ `data/` を読むクロスチェック用スキーマを合意する。
+- [ ] **前提:** `double-spacetime-simulator` の `dst-math` と、本リポの Lean／`calc/core` 正本との式差分を短いメモに列挙する（少なくとも構成則 $\sinh^2(\beta/\sqrt{2})=U$、放出法則 $a^i=-\Omega^3 c^2\partial_i\Omega$、$\Omega=\cos\beta$）。差分が残る間は「同じファイルを読んでいるが物理が違う」状態を契約完了とみなさない。
 
-- [ ] 将来 `lab/` から Rust コアを呼ぶ場合（PyO3 / `maturin` 等）のインターフェース方針を短いメモとして残す。
+- [ ] **観測 SSOT の共有:** Rust 側が `data/codata2018.toml`（必要なら NIST の一部）を読む方針を合意する。手編集は本リポの `data/` のみ。シミュレータ内の `G` 等ハードコードはここに寄せる。
+
+- [ ] **理論フィクスチャは別レーン:** 論文／Lean が明示する**少数のスカラー**（例: 弱場 1PN 係数、最外ヌル因子）だけを、`data/generated/` または `artifacts/reference/` 等へ **`schema_version` 付き**で書き出す設計を検討する。観測 TOML と混在させない。生成物・手編集禁止。`verify/` の全期待値ダンプや、テストが自分で書いた値を読む循環は置かない。
+
+- [ ] **初期クロスチェック:** PyO3 より先に、上記フィクスチャを Rust テストが読むゴールデンファイル方式を既定とする。
+
+- [ ] **PyO3 / `maturin`（降格・任意）:** `lab/` から N 体などシミュレータ性能が必要になったときだけ、呼び出し方向と境界を短いメモに残す。Phase 5 の必須条件にはしない。
 
 ## 6. Python検証における品質ガードレール
 
