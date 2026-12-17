@@ -9,7 +9,7 @@ relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 # Mathlib's header linter requires an Apache copyright block and a LICENSE file.
 # This repository does not use that header.
-linter.style.header = false
+weak.linter.style.header = false
 maxSynthPendingDepth = 3
 
 [[require]]
@@ -19,6 +19,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "DoubleSpacetimeTheory"
+
+# Phase 3 retention: full pre-slim import surface (A + B). Not the default CI target.
+[[lean_lib]]
+name = "DoubleSpacetimeTheoryFull"
+roots = ["DoubleSpacetimeTheoryFull"]
 
 [[lean_exe]]
 name = "double-spacetime-theory"

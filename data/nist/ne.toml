@@ -1,0 +1,17 @@
+[[quantity]]
+id = "Ne_I1"
+ion = "Ne I"
+quantity = "I1"
+value = "21.564541"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ne_I10"
+ion = "Ne X"
+quantity = "I10"
+value = "1362.199256"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

@@ -1,8 +1,13 @@
 # CODATA 2018 input constants. Edit this file, then run scripts/emit_data.py.
 # alpha and alpha_inv are the independently rounded CODATA 2018 tabulations.
 # Their product is not exactly 1. rydberg_cm is R_infinity in cm^-1
-# (10973731.568160 m^-1). Derived scales (a0, hartree, rydberg) are defined
-# from these inputs in the generated Codata.lean, not stored as second literals.
+# (10973731.568160 m^-1). Derived scales (a0, hartree, rydberg, ell_Q, …)
+# are computed in generated Codata.lean and in calc/constants.py, not stored
+# as second literals here.
+#
+# G is an observational input used by Python (ℓ_Q = √α ℓ_P). Lean Codata.lean
+# does not yet emit G; add it to emit_data LEAN_INPUTS only when a Lean module
+# needs the generated abbrev.
 
 [input]
 me = "9.1093837015e-31"
@@ -18,3 +23,4 @@ n_a = "6.02214076e23"
 mu_0 = "1.25663706212e-6"
 u_amu = "1.66053906660e-27"
 rydberg_cm = "109737.31568160"
+G = "6.67430e-11"

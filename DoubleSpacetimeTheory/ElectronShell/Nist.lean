@@ -67,6 +67,12 @@ noncomputable abbrev nist_N_I1 : ℝ := 14.534
 /-- N VII I7: 667 eV (NIST, nist-n). -/
 noncomputable abbrev nist_N_I7 : ℝ := 667
 
+/-- Ne I I1: 21.564541 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I1 : ℝ := 21.564541
+
+/-- Ne X I10: 1362.199256 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ne_I10 : ℝ := 1362.199256
+
 /-- O- EA: 1.4611136 eV (literature, blondel2005). -/
 noncomputable abbrev nist_O_EA : ℝ := 1.4611136
 
