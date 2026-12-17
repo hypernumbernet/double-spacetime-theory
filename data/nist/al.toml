@@ -1,0 +1,125 @@
+[[quantity]]
+id = "Al_I1"
+ion = "Al I"
+quantity = "I1"
+value = "5.985769"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I2"
+ion = "Al II"
+quantity = "I2"
+value = "18.82855"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I3"
+ion = "Al III"
+quantity = "I3"
+value = "28.447642"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I4"
+ion = "Al IV"
+quantity = "I4"
+value = "119.9924"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I5"
+ion = "Al V"
+quantity = "I5"
+value = "153.8252"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I6"
+ion = "Al VI"
+quantity = "I6"
+value = "190.49"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I7"
+ion = "Al VII"
+quantity = "I7"
+value = "241.76"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I8"
+ion = "Al VIII"
+quantity = "I8"
+value = "284.64"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I9"
+ion = "Al IX"
+quantity = "I9"
+value = "330.21"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I10"
+ion = "Al X"
+quantity = "I10"
+value = "398.65"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I11"
+ion = "Al XI"
+quantity = "I11"
+value = "442.005"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I12"
+ion = "Al XII"
+quantity = "I12"
+value = "2085.97693"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_I13"
+ion = "Al XIII"
+quantity = "I13"
+value = "2304.140359"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Al_EA"
+ion = "Al-"
+quantity = "EA"
+value = "0.432830"
+unit = "eV"
+kind = "literature"
+cite = "scheer1998"

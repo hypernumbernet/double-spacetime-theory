@@ -1,0 +1,107 @@
+[[quantity]]
+id = "Na_I1"
+ion = "Na I"
+quantity = "I1"
+value = "5.139077"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I2"
+ion = "Na II"
+quantity = "I2"
+value = "47.28636"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I3"
+ion = "Na III"
+quantity = "I3"
+value = "71.6200"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I4"
+ion = "Na IV"
+quantity = "I4"
+value = "98.936"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I5"
+ion = "Na V"
+quantity = "I5"
+value = "138.404"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I6"
+ion = "Na VI"
+quantity = "I6"
+value = "172.23"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I7"
+ion = "Na VII"
+quantity = "I7"
+value = "208.504"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I8"
+ion = "Na VIII"
+quantity = "I8"
+value = "264.192"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I9"
+ion = "Na IX"
+quantity = "I9"
+value = "299.856"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I10"
+ion = "Na X"
+quantity = "I10"
+value = "1465.0992"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_I11"
+ion = "Na XI"
+quantity = "I11"
+value = "1648.702285"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Na_EA"
+ion = "Na-"
+quantity = "EA"
+value = "0.54790"
+unit = "eV"
+kind = "literature"
+cite = "hotop1985"

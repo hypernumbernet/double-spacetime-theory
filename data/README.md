@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | H–F | 既存 | `nist/{h…f}.toml` + ionization 行 |
 | Ne | Phase 2 で追加 | `nist/ne.toml`（`Ne_I1`–`Ne_I10`）。EA は非束縛のため行なし |
-| Na–Al | 拡張予定 | Lean / 論文は先行。NIST 行を `nist/{na,mg,al}.toml` に追加し ionization を揃える |
+| Na–Al | 追加済み | `nist/na.toml`（`Na_I1`–`Na_I11`, `Na_EA`）、`nist/mg.toml`（`Mg_I1`–`Mg_I12`、EA なし）、`nist/al.toml`（`Al_I1`–`Al_I13`, `Al_EA`） |
 | Si–P | 拡張予定 | 同上（`dst-014`, `dst-015`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  

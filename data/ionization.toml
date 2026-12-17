@@ -461,3 +461,643 @@ dst = "1362.348"
 method = "Dirac $1s_{1/2}$"
 ref = "Ne_I10"
 summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na I"
+quantity = "I1"
+dst = "4.919"
+method = "frozen-core SZ $3s$"
+ref = "Na_I1"
+summary = true
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na I"
+quantity = "I1"
+dst = "4.956"
+method = "near-limit RHF ($7s+4p$)"
+ref = "Na_I1"
+summary = true
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na II"
+quantity = "I2"
+dst = "44.250"
+method = "common-core DZ"
+ref = "Na_I2"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na II"
+quantity = "I2"
+dst = "45.737"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Na_I2"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na II"
+quantity = "I2"
+dst = "47.354"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Na_I2"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na III"
+quantity = "I3"
+dst = "70.076"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Na_I3"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na III"
+quantity = "I3"
+dst = "71.199"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Na_I3"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na IV"
+quantity = "I4"
+dst = "95.873"
+method = "common-core DZ"
+ref = "Na_I4"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na V"
+quantity = "I5"
+dst = "137.229"
+method = "common-core DZ"
+ref = "Na_I5"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na VI"
+quantity = "I6"
+dst = "171.108"
+method = "common-core DZ"
+ref = "Na_I6"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na VII"
+quantity = "I7"
+dst = "207.564"
+method = "common-core DZ"
+ref = "Na_I7"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na VIII"
+quantity = "I8"
+dst = "259.140"
+method = "single determinant"
+ref = "Na_I8"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na VIII"
+quantity = "I8"
+dst = "262.960"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Na_I8"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na IX"
+quantity = "I9"
+dst = "298.888"
+method = "common-core"
+ref = "Na_I9"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na IX"
+quantity = "I9"
+dst = "299.236"
+method = "Wilson $2s$"
+ref = "Na_I9"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na X"
+quantity = "I10"
+dst = "1463.412"
+method = "6-term Hylleraas + recoil"
+ref = "Na_I10"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na XI"
+quantity = "I11"
+dst = "1648.910"
+method = "Dirac $1s_{1/2}$"
+ref = "Na_I11"
+summary = false
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na-"
+quantity = "EA"
+dst = "0.430"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Na_EA"
+summary = true
+
+[[row]]
+z = 11
+element = "Na"
+ion = "Na-"
+quantity = "EA"
+dst = "0.435"
+method = "$4\\times 4$ valence CI"
+ref = "Na_EA"
+summary = true
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg I"
+quantity = "I1"
+dst = "6.638"
+method = "near-limit RHF ($7s+4p$)"
+ref = "Mg_I1"
+summary = true
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg I"
+quantity = "I1"
+dst = "7.450"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Mg_I1"
+summary = true
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg I"
+quantity = "I1"
+dst = "7.506"
+method = "$4\\times 4$ valence CI"
+ref = "Mg_I1"
+summary = true
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg II"
+quantity = "I2"
+dst = "14.724"
+method = "frozen-core SZ $3s$"
+ref = "Mg_I2"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg II"
+quantity = "I2"
+dst = "14.732"
+method = "frozen-core multi-STO Fock"
+ref = "Mg_I2"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg II"
+quantity = "I2"
+dst = "14.689"
+method = "near-limit RHF ($7s+4p$)"
+ref = "Mg_I2"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg III"
+quantity = "I3"
+dst = "77.127"
+method = "common-core DZ"
+ref = "Mg_I3"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg III"
+quantity = "I3"
+dst = "78.679"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Mg_I3"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg III"
+quantity = "I3"
+dst = "80.181"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Mg_I3"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg IV"
+quantity = "I4"
+dst = "107.708"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Mg_I4"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg IV"
+quantity = "I4"
+dst = "108.805"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Mg_I4"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg V"
+quantity = "I5"
+dst = "138.111"
+method = "common-core DZ"
+ref = "Mg_I5"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg VI"
+quantity = "I6"
+dst = "185.519"
+method = "common-core DZ"
+ref = "Mg_I6"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg VII"
+quantity = "I7"
+dst = "223.945"
+method = "common-core DZ"
+ref = "Mg_I7"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg VIII"
+quantity = "I8"
+dst = "264.927"
+method = "common-core DZ"
+ref = "Mg_I8"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg IX"
+quantity = "I9"
+dst = "322.419"
+method = "single determinant"
+ref = "Mg_I9"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg IX"
+quantity = "I9"
+dst = "326.568"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Mg_I9"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg X"
+quantity = "I10"
+dst = "366.279"
+method = "common-core"
+ref = "Mg_I10"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg X"
+quantity = "I10"
+dst = "366.632"
+method = "Wilson $2s$"
+ref = "Mg_I10"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg XI"
+quantity = "I11"
+dst = "1759.329"
+method = "6-term Hylleraas + recoil"
+ref = "Mg_I11"
+summary = false
+
+[[row]]
+z = 12
+element = "Mg"
+ion = "Mg XII"
+quantity = "I12"
+dst = "1962.945"
+method = "Dirac $1s_{1/2}$"
+ref = "Mg_I12"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al I"
+quantity = "I1"
+dst = "5.436"
+method = "frozen-core 1-det"
+ref = "Al_I1"
+summary = true
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al I"
+quantity = "I1"
+dst = "5.510"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Al_I1"
+summary = true
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al II"
+quantity = "I2"
+dst = "17.515"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Al_I2"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al II"
+quantity = "I2"
+dst = "18.513"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Al_I2"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al II"
+quantity = "I2"
+dst = "18.575"
+method = "$4\\times 4$ valence CI"
+ref = "Al_I2"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al III"
+quantity = "I3"
+dst = "28.032"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Al_I3"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al III"
+quantity = "I3"
+dst = "28.034"
+method = "frozen-core multi-STO Fock"
+ref = "Al_I3"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al IV"
+quantity = "I4"
+dst = "116.991"
+method = "common-core DZ"
+ref = "Al_I4"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al IV"
+quantity = "I4"
+dst = "118.532"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Al_I4"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al IV"
+quantity = "I4"
+dst = "119.831"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Al_I4"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al V"
+quantity = "I5"
+dst = "152.246"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Al_I5"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al V"
+quantity = "I5"
+dst = "153.390"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Al_I5"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al VI"
+quantity = "I6"
+dst = "187.226"
+method = "common-core DZ"
+ref = "Al_I6"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al VII"
+quantity = "I7"
+dst = "240.655"
+method = "common-core DZ"
+ref = "Al_I7"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al VIII"
+quantity = "I8"
+dst = "283.613"
+method = "common-core DZ"
+ref = "Al_I8"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al IX"
+quantity = "I9"
+dst = "329.110"
+method = "common-core DZ"
+ref = "Al_I9"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al X"
+quantity = "I10"
+dst = "392.508"
+method = "single determinant"
+ref = "Al_I10"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al X"
+quantity = "I10"
+dst = "396.984"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Al_I10"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al XI"
+quantity = "I11"
+dst = "440.477"
+method = "common-core"
+ref = "Al_I11"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al XI"
+quantity = "I11"
+dst = "440.834"
+method = "Wilson $2s$"
+ref = "Al_I11"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al XII"
+quantity = "I12"
+dst = "2082.456"
+method = "6-term Hylleraas + recoil"
+ref = "Al_I12"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al XIII"
+quantity = "I13"
+dst = "2304.512"
+method = "Dirac $1s_{1/2}$"
+ref = "Al_I13"
+summary = false
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al-"
+quantity = "EA"
+dst = "0.019"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Al_EA"
+summary = true
+
+[[row]]
+z = 13
+element = "Al"
+ion = "Al-"
+quantity = "EA"
+dst = "0.406"
+method = "split-shell $3\\times 3$ CI vs 1-det"
+ref = "Al_EA"
+summary = true

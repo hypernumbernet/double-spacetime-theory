@@ -1,0 +1,107 @@
+[[quantity]]
+id = "Mg_I1"
+ion = "Mg I"
+quantity = "I1"
+value = "7.646236"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I2"
+ion = "Mg II"
+quantity = "I2"
+value = "15.035271"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I3"
+ion = "Mg III"
+quantity = "I3"
+value = "80.1436"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I4"
+ion = "Mg IV"
+quantity = "I4"
+value = "109.2654"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I5"
+ion = "Mg V"
+quantity = "I5"
+value = "141.33"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I6"
+ion = "Mg VI"
+quantity = "I6"
+value = "186.76"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I7"
+ion = "Mg VII"
+quantity = "I7"
+value = "225.02"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I8"
+ion = "Mg VIII"
+quantity = "I8"
+value = "265.924"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I9"
+ion = "Mg IX"
+quantity = "I9"
+value = "327.99"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I10"
+ion = "Mg X"
+quantity = "I10"
+value = "367.489"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I11"
+ion = "Mg XI"
+quantity = "I11"
+value = "1761.8049"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mg_I12"
+ion = "Mg XII"
+quantity = "I12"
+value = "1962.663889"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

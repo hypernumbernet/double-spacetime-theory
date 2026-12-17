@@ -1006,31 +1006,11 @@ Stage & Configuration & Ground level & Step & SZ / 1-det & DZ / RHF / CI & Refer
 
 \begin{table}[ht]
 \centering
-\caption{Ionization energies and electron affinity on the series columns:
-nuclear charge, ion, DST value, reference with source, residual (DST
-minus reference), and method.}
+\caption{Ionization energies and electron affinity across all thirteen ionization stages on the series columns: nuclear charge, ion, DST value, reference with source, residual (DST minus reference), and method.}
 \label{tab:energies}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}rrrrll@{}}
-\toprule
-Z & Ion & DST (eV) & Reference (source) & Residual (eV) & Method \\
-\midrule
-13 & \(\mathrm{Al}^{-}\) (EA) & 0.019 & 0.432830 (photodet., scheer1998) & $-0.413830$ & near-limit RHF ($8s+8p$) \\
-13 & \(\mathrm{Al}^{-}\) (EA) & 0.406 & 0.432830 (photodet., scheer1998) & $-0.026830$ & split-shell $3\times 3$ CI vs 1-det \\
-13 & Al I & 5.436 & 5.985769 (NIST, nist-asd) & $-0.549769$ & frozen-core 1-det \\
-13 & Al I & 5.510 & 5.985769 (NIST, nist-asd) & $-0.475769$ & near-limit RHF ($8s+8p$) \\
-13 & Al II & 17.515 & 18.828550 (NIST, nist-asd) & $-1.313550$ & near-limit RHF ($8s+8p$) \\
-13 & Al II & 18.513 & 18.828550 (NIST, nist-asd) & $-0.315550$ & $2\times 2$ $\{3s^2,3p^2\}$ CI \\
-13 & Al II & 18.575 & 18.828550 (NIST, nist-asd) & $-0.253550$ & $4\times 4$ valence CI \\
-13 & Al III & 28.032 & 28.447642 (NIST, nist-asd) & $-0.415642$ & near-limit RHF ($8s+8p$) \\
-13 & Al III & 28.034 & 28.447642 (NIST, nist-asd) & $-0.413642$ & frozen-core multi-STO Fock \\
-13 & Al IV & 116.991 & 119.992400 (NIST, nist-asd) & $-3.001400$ & common-core DZ \\
-13 & Al IV & 118.532 & 119.992400 (NIST, nist-asd) & $-1.460400$ & near-limit RHF ($5s+4p$) \\
-13 & Al IV & 119.831 & 119.992400 (NIST, nist-asd) & $-0.161400$ & multi-channel pair CI ($5s+4p$) \\
-13 & Al XIII & 2304.512 & 2304.140359 (NIST, nist-asd) & $+0.371641$ & Dirac $1s_{1/2}$ \\
-\bottomrule
-\end{tabular}
+\input{common/ionization/al.tex}
 \end{table}
 
 \subsection{The bound aluminium anion \texorpdfstring{\(\mathrm{Al}^{-}\)}{Al-} (\texorpdfstring{\([\mathrm{Ne}]3s^2 3p^2\;{}^3P_0\)}{[Ne] 3s2 3p2 3P0}): Hund's-rule exchange and split-shell \texorpdfstring{\(3\times 3\) CI}{3x3 CI}}

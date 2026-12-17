@@ -958,27 +958,11 @@ Stage & Configuration & Ground level & Step & SZ / 1-det & DZ / RHF / CI & Refer
 
 \begin{table}[ht]
 \centering
-\caption{Ionization energies on the series columns: nuclear charge, ion,
-DST value, reference with source, residual (DST minus reference), and
-method. Ground-state \(\mathrm{Mg}^{-}\) is unbound.}
+\caption{Ionization energies across all twelve ionization stages on the series columns: nuclear charge, ion, DST value, reference with source, residual (DST minus reference), and method. Ground-state \(\mathrm{Mg}^{-}\) is unbound.}
 \label{tab:energies}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}rrrrll@{}}
-\toprule
-Z & Ion & DST (eV) & Reference (source) & Residual (eV) & Method \\
-\midrule
-12 & Mg I & 6.638 & 7.646236 (NIST, nist-asd) & $-1.008236$ & near-limit RHF ($7s+4p$) \\
-12 & Mg I & 7.450 & 7.646236 (NIST, nist-asd) & $-0.196236$ & $2\times 2$ $\{3s^2,3p^2\}$ CI \\
-12 & Mg I & 7.506 & 7.646236 (NIST, nist-asd) & $-0.140236$ & $4\times 4$ valence CI \\
-12 & Mg II & 14.689 & 15.035271 (NIST, nist-asd) & $-0.346271$ & near-limit RHF ($7s+4p$) \\
-12 & Mg II & 14.732 & 15.035271 (NIST, nist-asd) & $-0.303271$ & frozen-core multi-STO Fock \\
-12 & Mg III & 77.127 & 80.143600 (NIST, nist-asd) & $-3.016600$ & common-core DZ \\
-12 & Mg III & 78.679 & 80.143600 (NIST, nist-asd) & $-1.464600$ & near-limit RHF ($5s+4p$) \\
-12 & Mg III & 80.181 & 80.143600 (NIST, nist-asd) & $+0.037400$ & multi-channel pair CI ($5s+4p$) \\
-12 & Mg XII & 1962.945 & 1962.663889 (NIST, nist-asd) & $+0.281111$ & Dirac $1s_{1/2}$ \\
-\bottomrule
-\end{tabular}
+\input{common/ionization/mg.tex}
 \end{table}
 
 \subsection{Variational unbinding of ground-state \texorpdfstring{\(\mathrm{Mg}^{-}\)}{Mg-} (\texorpdfstring{\([\mathrm{Ne}]3s^2 3p\;{}^2P^\circ\)}{[Ne] 3s2 3p 2Po})}

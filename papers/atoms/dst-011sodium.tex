@@ -885,26 +885,11 @@ Stage & Configuration & Ground level & Step & SZ / 1-det & DZ / RHF & Reference\
 
 \begin{table}[ht]
 \centering
-\caption{Ionization energies and electron affinity on the series columns:
-nuclear charge, ion, DST value, reference with source, residual (DST
-minus reference), and method.}
+\caption{Ionization energies and electron affinity across all eleven ionization stages on the series columns: nuclear charge, ion, DST value, reference with source, residual (DST minus reference), and method.}
 \label{tab:energies}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}rrrrll@{}}
-\toprule
-Z & Ion & DST (eV) & Reference (source) & Residual (eV) & Method \\
-\midrule
-11 & Na I & 4.919 & 5.139077 (NIST, nist-asd) & $-0.220077$ & frozen-core SZ $3s$ \\
-11 & Na I & 4.956 & 5.139077 (NIST, nist-asd) & $-0.183077$ & near-limit RHF ($7s+4p$) \\
-11 & Na II & 44.250 & 47.286360 (NIST, nist-asd) & $-3.036360$ & common-core DZ \\
-11 & Na II & 45.737 & 47.286360 (NIST, nist-asd) & $-1.549360$ & near-limit RHF ($5s+4p$) \\
-11 & Na II & 47.354 & 47.286360 (NIST, nist-asd) & $+0.067640$ & multi-channel pair CI ($5s+4p$) \\
-11 & Na XI & 1648.910 & 1648.702285 (NIST, nist-asd) & $+0.207715$ & Dirac $1s_{1/2}$ \\
-11 & Na$^{-}$ & 0.430 & 0.547900 (Hotop--Lineberger, hotop1985) & $-0.117900$ & $2\times 2$ $\{3s^2,3p^2\}$ CI \\
-11 & Na$^{-}$ & 0.435 & 0.547900 (Hotop--Lineberger, hotop1985) & $-0.112900$ & $4\times 4$ valence CI \\
-\bottomrule
-\end{tabular}
+\input{common/ionization/na.tex}
 \end{table}
 
 \subsection{The sodium anion \texorpdfstring{\(\mathrm{Na}^{-}\)}{Na-} (\texorpdfstring{\([\mathrm{Ne}]3s^2\;{}^1S_0\)}{[Ne] 3s2 1S0}) and correlation-driven electron affinity}

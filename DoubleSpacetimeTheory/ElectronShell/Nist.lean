@@ -7,6 +7,48 @@ import Mathlib.Basic.Real.Basic
 
 namespace DoubleSpacetimeTheory
 
+/-- Al- EA: 0.432830 eV (literature, scheer1998). -/
+noncomputable abbrev nist_Al_EA : ℝ := 0.432830
+
+/-- Al I I1: 5.985769 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I1 : ℝ := 5.985769
+
+/-- Al X I10: 398.65 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I10 : ℝ := 398.65
+
+/-- Al XI I11: 442.005 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I11 : ℝ := 442.005
+
+/-- Al XII I12: 2085.97693 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I12 : ℝ := 2085.97693
+
+/-- Al XIII I13: 2304.140359 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I13 : ℝ := 2304.140359
+
+/-- Al II I2: 18.82855 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I2 : ℝ := 18.82855
+
+/-- Al III I3: 28.447642 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I3 : ℝ := 28.447642
+
+/-- Al IV I4: 119.9924 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I4 : ℝ := 119.9924
+
+/-- Al V I5: 153.8252 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I5 : ℝ := 153.8252
+
+/-- Al VI I6: 190.49 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I6 : ℝ := 190.49
+
+/-- Al VII I7: 241.76 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I7 : ℝ := 241.76
+
+/-- Al VIII I8: 284.64 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I8 : ℝ := 284.64
+
+/-- Al IX I9: 330.21 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Al_I9 : ℝ := 330.21
+
 /-- B- EA: 0.2797 eV (literature, scheer1998). -/
 noncomputable abbrev nist_B_EA : ℝ := 0.2797
 
@@ -61,11 +103,83 @@ noncomputable abbrev nist_Li_I2 : ℝ := 75.640
 /-- Li III I3: 122.454 eV (NIST, nist-li). -/
 noncomputable abbrev nist_Li_I3 : ℝ := 122.454
 
+/-- Mg I I1: 7.646236 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I1 : ℝ := 7.646236
+
+/-- Mg X I10: 367.489 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I10 : ℝ := 367.489
+
+/-- Mg XI I11: 1761.8049 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I11 : ℝ := 1761.8049
+
+/-- Mg XII I12: 1962.663889 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I12 : ℝ := 1962.663889
+
+/-- Mg II I2: 15.035271 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I2 : ℝ := 15.035271
+
+/-- Mg III I3: 80.1436 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I3 : ℝ := 80.1436
+
+/-- Mg IV I4: 109.2654 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I4 : ℝ := 109.2654
+
+/-- Mg V I5: 141.33 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I5 : ℝ := 141.33
+
+/-- Mg VI I6: 186.76 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I6 : ℝ := 186.76
+
+/-- Mg VII I7: 225.02 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I7 : ℝ := 225.02
+
+/-- Mg VIII I8: 265.924 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I8 : ℝ := 265.924
+
+/-- Mg IX I9: 327.99 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mg_I9 : ℝ := 327.99
+
 /-- N I I1: 14.534 eV (NIST, nist-n). -/
 noncomputable abbrev nist_N_I1 : ℝ := 14.534
 
 /-- N VII I7: 667 eV (NIST, nist-n). -/
 noncomputable abbrev nist_N_I7 : ℝ := 667
+
+/-- Na- EA: 0.54790 eV (literature, hotop1985). -/
+noncomputable abbrev nist_Na_EA : ℝ := 0.54790
+
+/-- Na I I1: 5.139077 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I1 : ℝ := 5.139077
+
+/-- Na X I10: 1465.0992 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I10 : ℝ := 1465.0992
+
+/-- Na XI I11: 1648.702285 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I11 : ℝ := 1648.702285
+
+/-- Na II I2: 47.28636 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I2 : ℝ := 47.28636
+
+/-- Na III I3: 71.6200 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I3 : ℝ := 71.6200
+
+/-- Na IV I4: 98.936 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I4 : ℝ := 98.936
+
+/-- Na V I5: 138.404 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I5 : ℝ := 138.404
+
+/-- Na VI I6: 172.23 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I6 : ℝ := 172.23
+
+/-- Na VII I7: 208.504 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I7 : ℝ := 208.504
+
+/-- Na VIII I8: 264.192 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I8 : ℝ := 264.192
+
+/-- Na IX I9: 299.856 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Na_I9 : ℝ := 299.856
 
 /-- Ne I I1: 21.564541 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Ne_I1 : ℝ := 21.564541
