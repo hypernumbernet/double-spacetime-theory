@@ -20,7 +20,7 @@ rev = "v4.36.0"
 [[lean_lib]]
 name = "DoubleSpacetimeTheory"
 
-# Phase 3 retention: full pre-slim import surface (A + B). Not the default CI target.
+# Phase 3 retention: imports DoubleSpacetimeTheory plus category B. Not the default CI target.
 [[lean_lib]]
 name = "DoubleSpacetimeTheoryFull"
 roots = ["DoubleSpacetimeTheoryFull"]

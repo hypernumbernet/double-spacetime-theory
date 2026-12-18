@@ -1,55 +1,12 @@
 -- Phase 3 retention root (A + B). Baseline tag: lean-phase3-pre-slim-20261217
 -- Default CI uses DoubleSpacetimeTheory.lean (A only). See lean_4_python.md §Phase 3.
+-- Category A imports live in DoubleSpacetimeTheory.lean. Do not restate them here.
 
-import DoubleSpacetimeTheory.Algebra.Biquaternion
-import DoubleSpacetimeTheory.Algebra.Twisted
-import DoubleSpacetimeTheory.Algebra.Cl31
-import DoubleSpacetimeTheory.Algebra.DualMap
-import DoubleSpacetimeTheory.Algebra.MulTable
-import DoubleSpacetimeTheory.Algebra.NullRotor
-import DoubleSpacetimeTheory.Algebra.PoincareMoment
-import DoubleSpacetimeTheory.Kinematics.Rotors
-import DoubleSpacetimeTheory.Kinematics.Sandwich
-import DoubleSpacetimeTheory.Kinematics.Effective
-import DoubleSpacetimeTheory.Kinematics.ThreeSphereLog
-import DoubleSpacetimeTheory.Gravity.RestFrame
-import DoubleSpacetimeTheory.Gravity.Conformal
-import DoubleSpacetimeTheory.Gravity.FourMomentum
-import DoubleSpacetimeTheory.Gravity.Constitutive
-import DoubleSpacetimeTheory.Gravity.Light
-import DoubleSpacetimeTheory.Gravity.Clock
-import DoubleSpacetimeTheory.Gravity.Continuation
-import DoubleSpacetimeTheory.Gravity.Ledger
-import DoubleSpacetimeTheory.Discrete.Dirichlet
-import DoubleSpacetimeTheory.Discrete.Fourier
-import DoubleSpacetimeTheory.Discrete.Weyl
-import DoubleSpacetimeTheory.Discrete.Lattice
-import DoubleSpacetimeTheory.Gravity.TorsionStar
-import DoubleSpacetimeTheory.Gravity.Channels
-import DoubleSpacetimeTheory.Gravity.Galactic
-import DoubleSpacetimeTheory.Gravity.GalacticInstability
-import DoubleSpacetimeTheory.Gravity.GalacticPaperVerification
-import DoubleSpacetimeTheory.Gravity.CosmologicalRepulsion
-import DoubleSpacetimeTheory.Gravity.CosmologicalDynamics
-import DoubleSpacetimeTheory.Electromagnetism.Faraday
-import DoubleSpacetimeTheory.Electromagnetism.TwoBody
-import DoubleSpacetimeTheory.Electromagnetism.DirectAction
-import DoubleSpacetimeTheory.Quantum.Spinor
-import DoubleSpacetimeTheory.Quantum.Entanglement
-import DoubleSpacetimeTheory.Quantum.Dirac
-import DoubleSpacetimeTheory.Quantum.DiracGravity
-import DoubleSpacetimeTheory.Electromagnetism.Breit
-import DoubleSpacetimeTheory.Quantum.CollapseGravity
-import DoubleSpacetimeTheory.Quantum.QuantumGravity
-import DoubleSpacetimeTheory.Quantum.PaperVerification
-import DoubleSpacetimeTheory.ElectronShell.Codata
-import DoubleSpacetimeTheory.ElectronShell.Nist
-import DoubleSpacetimeTheory.ElectronShell.ShellCalculus
+import DoubleSpacetimeTheory
+
+-- Category B: element modules (files stay on disk; off the default route).
 import DoubleSpacetimeTheory.ElectronShell.HylleraasCoeffs
-import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
-import DoubleSpacetimeTheory.ElectronShell.GrooveExclusion
 import DoubleSpacetimeTheory.ElectronShell.Hydrogen
-import DoubleSpacetimeTheory.ElectronShell.HydrogenDipole
 import DoubleSpacetimeTheory.ElectronShell.Helium
 import DoubleSpacetimeTheory.ElectronShell.HeliumSpectrum
 import DoubleSpacetimeTheory.ElectronShell.HeliumResponse
@@ -117,9 +74,3 @@ import DoubleSpacetimeTheory.ElectronShell.PhosphorusNeutral
 import DoubleSpacetimeTheory.ElectronShell.PhosphorusResponse
 import DoubleSpacetimeTheory.ElectronShell.PhosphorusBonding
 import DoubleSpacetimeTheory.ElectronShell.HydrogenMolecule
-import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
-import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
-import DoubleSpacetimeTheory.ElectronShell.VibrationsAndThermal
-import DoubleSpacetimeTheory.Kinematics.EllipticLevel
-import DoubleSpacetimeTheory.Discrete.Factorization
-import DoubleSpacetimeTheory.Comparison.ArithmeticTensorGeometry

@@ -1,5 +1,5 @@
 -- Category A root (Phase 3). See lean_4_python.md §Phase 3.
--- Full pre-slim surface: lake build DoubleSpacetimeTheoryFull
+-- DoubleSpacetimeTheoryFull.lean imports this file and adds category B only.
 
 -- Algebra
 import DoubleSpacetimeTheory.Algebra.Biquaternion

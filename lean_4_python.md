@@ -61,7 +61,7 @@
 ```
 double-spacetime-theory/
 ├── DoubleSpacetimeTheory.lean      # [Lean 4] カテゴリ A ルート（デフォルト lake build）
-├── DoubleSpacetimeTheoryFull.lean  # [Lean 4] A+B 保持ルート（Phase 3 退避）
+├── DoubleSpacetimeTheoryFull.lean  # [Lean 4] A を import し、カテゴリ B だけを追加する保持ルート
 ├── DoubleSpacetimeTheory/          # [Lean 4] モジュール本体（B ファイルは当面残置）
 ├── calc/                    # [Python] DST共有計算コア（道具箱）
 │   ├── __init__.py
@@ -214,7 +214,7 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 - [x] カテゴリ B/C はいきなり `main` から消さず、退避ブランチまたはタグに残し、**保持期間（目安: ゲート通過後も少なくとも数サイクルの CI 緑）** を決めてから削除する。
 
   * 退避タグ: `lean-phase3-pre-slim-20261217`（スリム前のフルツリー基準点）。
-  * 保持ターゲット: `DoubleSpacetimeTheoryFull.lean`（`lake build DoubleSpacetimeTheoryFull`）。B の `.lean` ファイルはディスク上に残す。
+  * 保持ターゲット: `DoubleSpacetimeTheoryFull.lean`（`lake build DoubleSpacetimeTheoryFull`）。`import DoubleSpacetimeTheory` とカテゴリ B のモジュールだけを書く。A の import は再掲しない。B の `.lean` ファイルはディスク上に残す。
   * **保持期間:** デフォルト `lake build`（A）＋ `pytest verify/` が **連続 3 サイクル緑**になるまで B ファイルを削除しない。元素本体（H–Ne）はイオン化台帳ゲートのみ通過のため、**ファイル削除は verify 拡充または明示的な分割まで禁止**（ルートから外すのみ）。
   * C: PGA 残滓モジュールは無し。`Basic.lean`（`hello` のみ・未参照）は C 候補（削除は保持期間後で可）。
 
