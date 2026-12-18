@@ -109,6 +109,8 @@ Lean を削る前に、対応する `verify/` が存在するかをこの表で�
 | 数論的テンソル幾何 | `dst-arithmetic-tensor-geometry.tex` | `Comparison/ArithmeticTensorGeometry`（**A**） | `lab/` → 必要なら verify | 探索 |
 | その他草稿論文 | `dst-bec.tex`, `dst-elliptic-curve.tex` 等 | （状況による） | 原則 `lab/` | 探索 |
 
+元素行のイオン化台帳は `test_atoms.py` に残し、主要数値は `test_hydrogen.py` … `test_phosphorus.py` で再計算する。
+
 **ルール:** 表で「MVP／拡張」のセルが空のままカテゴリ B/C として Lean を削除してはならない。
 
 ## 5. 段階的移行計画・チェックリスト

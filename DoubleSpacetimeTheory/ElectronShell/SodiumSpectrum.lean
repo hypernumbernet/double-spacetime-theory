@@ -20,7 +20,7 @@ real-bracket verifications for Sections 4.3, 4.4, and 5.1 of `papers/atoms/dst-0
    exact unscreened `Z = 11` Slater integrals (`187/81`, `176/729`, `649/243`, `1232/6561`),
    variational `2³S₁`, `2¹S₀` (`2×2` `{1s², 1s2s}` upper root), `2³P°`, and `2¹P°` energies,
    the widened `2³P° < 2¹S₀` crossing (`+0.876 eV`), the astrophysical soft X-ray `w, i, f`
-   triplet (`1.1014, 1.1094, 1.1201 nm`, all within `0.10%` of NIST), and the UV line `116.40 nm`.
+   triplet (`1.1014, 1.1094, 1.1200 nm`, all within `0.10%` of NIST), and the UV line `116.40 nm`.
 3. **`Na IX` (`1s² 2s`, `1s² 2p`) on the common `1s(171/16)²` core:**
    exact Table 4 `2s` (`I₉ = 298.888 eV`, `K → L` cliff `4.8909` vs NIST `4.8860`), three-parameter
    Wilson `2s` (`-125.21964 Ha`, `I₉ = 299.236 eV`, within `0.21%` of NIST `299.856 eV`), and the
@@ -256,7 +256,7 @@ private lemma naSpecWavelength_bounds {dE dE_lo dE_hi lam_lo lam_hi : ℝ}
 
 /-- Complete `Na X` excited ordering (`1¹S₀ < 2³S₁ < 2³P° < 2¹S₀ < 2¹P° < -60.5 Ha`),
 widened `2³P° < 2¹S₀` crossing (`+0.876 eV`), astrophysical soft X-ray `w, i, f` triplet
-(`1.1014, 1.1094, 1.1201 nm`, all within `0.10%` of NIST `1.1003, 1.1083, 1.1192 nm`),
+(`1.1014, 1.1094, 1.1200 nm`, all within `0.10%` of NIST `1.1003, 1.1083, 1.1192 nm`),
 and ultraviolet `2³P° → 2³S₁` transition (`116.40 nm`). -/
 theorem sodium_x_soft_xray_triplet_and_crossing :
     let E_gnd : ℝ := naHyll6E
@@ -276,7 +276,7 @@ theorem sodium_x_soft_xray_triplet_and_crossing :
       0.8749 < (E_21S - E_23P) * naHa23 ∧ (E_21S - E_23P) * naHa23 < 0.877 ∧
       1.1013 < lam_w ∧ lam_w < 1.1015 ∧
       1.1093 < lam_i ∧ lam_i < 1.1095 ∧
-      1.1200 < lam_f ∧ lam_f < 1.1202 ∧
+      1.1199 < lam_f ∧ lam_f < 1.1201 ∧
       116.39 < lam_uv ∧ lam_uv < 116.41 := by
   dsimp only
   obtain ⟨_, _, _, _, _, _, h23S_lo_q, h23S_hi_q, h11_q, h22_lo_q, h22_hi_q,
@@ -317,7 +317,7 @@ theorem sodium_x_soft_xray_triplet_and_crossing :
     (by norm_num) (by linarith only [h23P_lo, hgnd_hi]) (by linarith only [h23P_hi, hgnd_lo])
     (by norm_num) (by norm_num) (by norm_num)
   have hf := naSpecWavelength_bounds (dE := (naExc2SEnergy (525119 / 100000) false : ℝ) - naHyll6E)
-    (dE_lo := 40.68031) (dE_hi := 40.68033) (lam_lo := 1.1200) (lam_hi := 1.1202)
+    (dE_lo := 40.68031) (dE_hi := 40.68033) (lam_lo := 1.1199) (lam_hi := 1.1201)
     (by norm_num) (by linarith only [h23S_lo, hgnd_hi]) (by linarith only [h23S_hi, hgnd_lo])
     (by norm_num) (by norm_num) (by norm_num)
   have huv := naSpecWavelength_bounds
