@@ -1,6 +1,13 @@
 import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.NumberTheory.ZetaValues
+import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
 /-!
 # Radial boundary vibrations, scale-independent wavelength ratios, and thermal radiation
@@ -29,9 +36,14 @@ of `papers/dst-electron-shell.tex`:
    - Strict thermal shifting of both the power ratio `w(ν₂, T) / w(ν₁, T)` and the weighted mean
      frequency `(ν₁ w₁ + ν₂ w₂) / (w₁ + w₂) ∈ (ν₁, ν₂)` for any two fixed roots `0 < ν₁ < ν₂`.
    - Enclosure mean frequency `⟨x⟩ = 24 ζ(5) / (π⁴ / 15) ∈ (3, 4)`, strictly above `x_ν ∈ (5/2, 3)`.
+4. **Blackbody prefactor.** `∫_0^∞ x³ / (eˣ − 1) dx = π⁴ / 15`. The outward
+   hemisphere projects an isotropic energy density `u` to the exitance `c u / 4`.
+   One polarization of the cavity measure `d³k / (2π)³` is `4π ν² / c³`; two
+   polarizations give `8π ν² / c³`. The resulting energy density is `(4σ / c) T⁴`
+   and the exitance is `σ T⁴`, with `σ = 2 π⁵ k_B⁴ / (15 h³ c²)`.
 -/
 
-open Real Filter Topology
+open Real Filter Topology MeasureTheory Set intervalIntegral
 
 namespace DoubleSpacetimeTheory
 
@@ -399,5 +411,192 @@ theorem enclosure_mean_in_three_four {ζ₅ : ℝ} (hlo : 1 < ζ₅) (hhi : ζ�
   have hpi4_lo : (3.14 : ℝ) ^ 4 < π ^ 4 := by gcongr; exact Real.pi_gt_d2
   have hpi4_hi : π ^ 4 < (3.15 : ℝ) ^ 4 := by gcongr; exact Real.pi_lt_d2
   exact ⟨(lt_div_iff₀ hpi4_pos).mpr (by nlinarith), (div_lt_iff₀ hpi4_pos).mpr (by nlinarith)⟩
+
+/-! ### 4. Blackbody prefactor: Bose integral, hemisphere, mode density, Stefan constant -/
+
+/-- Geometric series for the Bose factor: `1 / (exp x − 1) = ∑_{n ≥ 1} exp(−n x)`. -/
+lemma bose_geometric_series {x : ℝ} (hx : 0 < x) :
+    ∑' n : ℕ, Real.exp (-((n : ℝ) + 1) * x) = 1 / (Real.exp x - 1) := by
+  set r : ℝ := Real.exp (-x)
+  have hr0 : 0 ≤ r := (Real.exp_pos _).le
+  have hr1 : r < 1 := by
+    change Real.exp (-x) < 1
+    rw [Real.exp_lt_one_iff]
+    linarith
+  have hterm : ∀ n : ℕ, Real.exp (-((n : ℝ) + 1) * x) = r ^ (n + 1) := by
+    intro n
+    have hmul : -((n : ℝ) + 1) * x = ((n + 1 : ℕ) : ℝ) * (-x) := by
+      rw [Nat.cast_add, Nat.cast_one]
+      ring
+    rw [hmul, Real.exp_nat_mul (-x) (n + 1)]
+  have hgeom : ∑' n : ℕ, r ^ n = (1 - r)⁻¹ := tsum_geometric_of_lt_one hr0 hr1
+  have htail : ∑' n : ℕ, r ^ (n + 1) = r * ∑' n : ℕ, r ^ n := by
+    rw [← tsum_mul_left]
+    refine tsum_congr fun n => ?_
+    rw [pow_succ, mul_comm]
+  have hclosed : r / (1 - r) = 1 / (Real.exp x - 1) := by
+    have hrinv : r = (Real.exp x)⁻¹ := by
+      rw [show r = Real.exp (-x) by rfl, Real.exp_neg]
+    rw [hrinv]
+    field_simp
+  calc ∑' n : ℕ, Real.exp (-((n : ℝ) + 1) * x)
+      = ∑' n : ℕ, r ^ (n + 1) := tsum_congr hterm
+    _ = r * ∑' n : ℕ, r ^ n := htail
+    _ = r * (1 - r)⁻¹ := by rw [hgeom]
+    _ = r / (1 - r) := by rw [div_eq_mul_inv]
+    _ = 1 / (Real.exp x - 1) := hclosed
+
+/-- `∫_0^∞ x³ / (exp x − 1) dx = π⁴ / 15`. -/
+theorem bose_third_moment :
+    ∫ x in Ioi (0 : ℝ), x ^ 3 / (Real.exp x - 1) = π ^ 4 / 15 := by
+  let μ : Measure ℝ := volume.restrict (Ioi (0 : ℝ))
+  let F : ℕ → ℝ → ℝ := fun n x => x ^ 3 * Real.exp (-((n : ℝ) + 1) * x)
+  have hF_int : ∀ n : ℕ, Integrable (F n) μ := by
+    intro n
+    have hb : 0 < (n : ℝ) + 1 := by positivity
+    have hint := integrableOn_rpow_mul_exp_neg_mul_rpow (s := 3) (p := 1)
+      (b := (n : ℝ) + 1) (by norm_num) (by norm_num) hb
+    refine hint.congr_fun (fun x _ => ?_) measurableSet_Ioi
+    simp [F]
+  have hterm (n : ℕ) :
+      ∫ x in Ioi (0 : ℝ), F n x = 6 / ((n : ℝ) + 1) ^ 4 := by
+    set r : ℝ := (n : ℝ) + 1
+    have hr : 0 < r := by positivity
+    have hgamma := integral_rpow_mul_exp_neg_mul_Ioi (a := (4 : ℝ)) (r := r) (by norm_num) hr
+    have hG : Real.Gamma 4 = 6 := by
+      have hfac := Real.Gamma_nat_eq_factorial 3
+      rw [show ((3 : ℕ) : ℝ) + 1 = 4 by norm_num] at hfac
+      rw [hfac]
+      simp [Nat.factorial]
+    have hint_eq : ∫ t in Ioi (0 : ℝ), t ^ ((4 : ℝ) - 1) * Real.exp (-(r * t)) =
+        ∫ x in Ioi (0 : ℝ), F n x := by
+      refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
+      have hpow : t ^ ((4 : ℝ) - 1) = t ^ 3 := by
+        rw [show (4 : ℝ) - 1 = (3 : ℕ) by norm_num]
+        exact Real.rpow_natCast t 3
+      rw [hpow]
+      dsimp [F]
+      rw [neg_mul]
+    have hcoeff : (1 / r) ^ (4 : ℝ) * 6 = 6 / r ^ 4 := by
+      rw [one_div, Real.inv_rpow (le_of_lt hr), mul_comm, ← div_eq_mul_inv]
+      exact congrArg (fun a => (6 : ℝ) / a) (Real.rpow_natCast r 4)
+    rw [← hint_eq, hgamma, hG, hcoeff]
+  have hnorm (n : ℕ) : ∫ x, ‖F n x‖ ∂μ = ∫ x in Ioi (0 : ℝ), F n x := by
+    have hnn : ∀ᵐ x ∂μ, 0 ≤ F n x := by
+      refine ae_restrict_of_forall_mem measurableSet_Ioi ?_
+      intro x hx
+      have hx0 : 0 ≤ x := hx.le
+      exact mul_nonneg (pow_nonneg hx0 3) (Real.exp_pos _).le
+    refine integral_congr_ae ?_
+    filter_upwards [hnn] with x hx
+    exact Real.norm_of_nonneg hx
+  have hsummable : Summable fun n : ℕ => ∫ x, ‖F n x‖ ∂μ := by
+    have hshift : Summable fun n : ℕ => (1 : ℝ) / ((n + 1 : ℕ) : ℝ) ^ 4 :=
+      (summable_nat_add_iff (f := fun n : ℕ => (1 : ℝ) / (n : ℝ) ^ 4) 1).mpr
+        hasSum_zeta_four.summable
+    have heq : (fun n : ℕ => ∫ x, ‖F n x‖ ∂μ) =
+        fun n : ℕ => (6 : ℝ) * (1 / ((n + 1 : ℕ) : ℝ) ^ 4) := by
+      funext n
+      rw [hnorm n, hterm n]
+      have hcast : (n : ℝ) + 1 = ((n + 1 : ℕ) : ℝ) := by
+        rw [Nat.cast_add, Nat.cast_one]
+      rw [hcast, mul_one_div]
+    rw [heq]
+    exact hshift.mul_left 6
+  have hinterchange := integral_tsum_of_summable_integral_norm (μ := μ) hF_int hsummable
+  have hsum_integrals : ∑' n : ℕ, ∫ x, F n x ∂μ = π ^ 4 / 15 := by
+    have heq' : ∀ n, ∫ x, F n x ∂μ = 6 / ((n : ℝ) + 1) ^ 4 := hterm
+    simp_rw [heq']
+    have hzeta : ∑' n : ℕ, (1 : ℝ) / (n : ℝ) ^ 4 = π ^ 4 / 90 := hasSum_zeta_four.tsum_eq
+    have hzero : (1 : ℝ) / ((0 : ℕ) : ℝ) ^ 4 = 0 := by simp
+    rw [hasSum_zeta_four.summable.tsum_eq_zero_add, hzero, zero_add] at hzeta
+    have htail : ∑' n : ℕ, (1 : ℝ) / ((n : ℝ) + 1) ^ 4 = π ^ 4 / 90 := by
+      have hfun : (fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1) ^ 4) =
+          fun n : ℕ => (1 : ℝ) / ((n + 1 : ℕ) : ℝ) ^ 4 := by
+        funext n
+        rw [Nat.cast_add, Nat.cast_one]
+      rw [hfun]
+      exact hzeta
+    have hscale : ∑' n : ℕ, (6 : ℝ) / ((n : ℝ) + 1) ^ 4 =
+        6 * ∑' n : ℕ, (1 : ℝ) / ((n : ℝ) + 1) ^ 4 := by
+      rw [← tsum_mul_left]
+      refine tsum_congr fun n => ?_
+      rw [mul_one_div]
+    rw [hscale, htail]
+    ring
+  have hpoint : ∀ x ∈ Ioi (0 : ℝ), ∑' n : ℕ, F n x = x ^ 3 / (Real.exp x - 1) := by
+    intro x hx
+    dsimp [F]
+    rw [tsum_mul_left, bose_geometric_series hx, mul_one_div]
+  have htsum_eq : ∫ x, (∑' n : ℕ, F n x) ∂μ =
+      ∫ x in Ioi (0 : ℝ), x ^ 3 / (Real.exp x - 1) := by
+    refine setIntegral_congr_fun measurableSet_Ioi ?_
+    intro x hx
+    exact hpoint x hx
+  rw [← htsum_eq, ← hinterchange, hsum_integrals]
+
+/-- `∫_0^{π/2} cosθ sinθ dθ = 1/2`, the polar weight of the outward hemisphere. -/
+theorem hemisphere_cosine_moment :
+    ∫ θ in (0 : ℝ)..(π / 2), Real.cos θ * Real.sin θ = 1 / 2 := by
+  have hderiv : ∀ θ ∈ uIcc (0 : ℝ) (π / 2),
+      HasDerivAt (fun t => (1 / 2) * Real.sin t ^ 2) (Real.cos θ * Real.sin θ) θ := by
+    intro θ _
+    have hpow := (Real.hasDerivAt_sin θ).pow 2
+    have hmul := hpow.const_mul (1 / 2 : ℝ)
+    convert hmul using 1
+    ring
+  have hint : IntervalIntegrable (fun θ : ℝ => Real.cos θ * Real.sin θ) volume 0 (π / 2) :=
+    (Real.continuous_cos.mul Real.continuous_sin).intervalIntegrable _ _
+  rw [integral_eq_sub_of_hasDerivAt hderiv hint, Real.sin_pi_div_two, Real.sin_zero]
+  ring
+
+/-- A full turn in azimuth contributes `2π`. -/
+theorem azimuth_full_turn : ∫ _ in (0 : ℝ)..(2 * π), (1 : ℝ) = 2 * π := by
+  simp [intervalIntegral.integral_const]
+
+/-- Isotropic radiation of energy density `u` exits a surface at rate `c u / 4`. -/
+theorem isotropic_exitance {c u : ℝ} :
+    (c * u / (4 * π)) *
+        (∫ _ in (0 : ℝ)..(2 * π), (1 : ℝ)) *
+        (∫ θ in (0 : ℝ)..(π / 2), Real.cos θ * Real.sin θ)
+      = c * u / 4 := by
+  rw [azimuth_full_turn, hemisphere_cosine_moment]
+  field_simp
+
+/-- One polarization of `d³k / (2π)³`, with `k = 2π ν / c`, is `4π ν² / c³`. -/
+theorem cavity_mode_density_one_polarization {ν c : ℝ} (hc : c ≠ 0) :
+    (1 / (2 * π) ^ 3) * (4 * π * (2 * π * ν / c) ^ 2 * (2 * π / c)) =
+      4 * π * ν ^ 2 / c ^ 3 := by
+  field_simp [hc]
+
+/-- Two transverse polarizations give the mode density `8π ν² / c³`. -/
+theorem cavity_mode_density_two_polarizations {ν c : ℝ} (hc : c ≠ 0) :
+    2 * ((1 / (2 * π) ^ 3) * (4 * π * (2 * π * ν / c) ^ 2 * (2 * π / c))) =
+      8 * π * ν ^ 2 / c ^ 3 := by
+  rw [cavity_mode_density_one_polarization hc]
+  ring
+
+/-- Cavity energy density `(8π h / c³) (k_B T / h)⁴ ∫ x³/(eˣ−1) dx` equals
+`(4σ / c) T⁴`, and the hemisphere exitance equals `σ T⁴`, where
+`σ = 2 π⁵ k_B⁴ / (15 h³ c²)`. -/
+theorem blackbody_energy_density_and_exitance {h c kB T : ℝ} (hh : h ≠ 0) (hc : c ≠ 0) :
+    let σ := 2 * π ^ 5 * kB ^ 4 / (15 * h ^ 3 * c ^ 2)
+    let u := (8 * π * h / c ^ 3) * (kB * T / h) ^ 4 *
+      (∫ x in Ioi (0 : ℝ), x ^ 3 / (Real.exp x - 1))
+    u = (4 / c) * σ * T ^ 4 ∧ (c / 4) * u = σ * T ^ 4 := by
+  intro σ u
+  have hinteg : ∫ x in Ioi (0 : ℝ), x ^ 3 / (Real.exp x - 1) = π ^ 4 / 15 :=
+    bose_third_moment
+  have hu : u = (8 * π * h / c ^ 3) * (kB * T / h) ^ 4 * (π ^ 4 / 15) := by
+    dsimp [u]; rw [hinteg]
+  refine ⟨?_, ?_⟩
+  · rw [hu]
+    dsimp [σ]
+    field_simp [hh, hc]
+    ring
+  · rw [hu]
+    dsimp [σ]
+    field_simp [hh, hc]
+    ring
 
 end DoubleSpacetimeTheory

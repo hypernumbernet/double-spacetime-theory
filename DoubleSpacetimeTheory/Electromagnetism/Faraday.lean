@@ -33,6 +33,10 @@ This module establishes purely within `Cl(3,1)` (with no external bilinear form)
    - Under `μ_p = (4/3) μ_u - (1/3) μ_d`, `μ_n = (4/3) μ_d - (1/3) μ_u`, and
      `μ_u = -2 μ_d` (`μ_d ≠ 0`), we obtain `μ_n / μ_p = -2/3` and
      `(μ_p + μ_n) / (μ_p - μ_n) = 1/5`.
+6. **Two transverse polarizations.** A plane wave traveling along `+z` with
+   `B = ẑ × E` is Clifford-null if and only if its longitudinal electric
+   component vanishes, and the surviving wave is parametrized exactly by the
+   pair `(E₁, E₂)`.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -586,5 +590,84 @@ theorem circularWave_non_drive (E₀ σ φ v_z : ℝ) (hσ : σ ^ 2 = 1) :
         = σ * E₀ ^ 2 * (Real.cos φ ^ 2 + Real.sin φ ^ 2) := by ring
       _ = σ * E₀ ^ 2 := by rw [hsc, mul_one]
   exact ⟨hsq, hmean, hkick, hbeam, hpoynt1, hpoynt2⟩
+
+/-! ### Two transverse polarizations of a null plane wave -/
+
+/-- The spatial frame vectors `e₁` and `e₂` are linearly independent. -/
+lemma e1_e2_linearIndependent {a b : ℝ} (h : a • e1 + b • e2 = 0) : a = 0 ∧ b = 0 := by
+  let cK : Quat →ₗ[ℝ] ℝ :=
+    { toFun := fun q => q.imK, map_add' := fun x y => by simp, map_smul' := fun r x => by simp }
+  let cI : Quat →ₗ[ℝ] ℝ :=
+    { toFun := fun q => q.imI, map_add' := fun x y => by simp, map_smul' := fun r x => by simp }
+  let cJ : Quat →ₗ[ℝ] ℝ :=
+    { toFun := fun q => q.imJ, map_add' := fun x y => by simp, map_smul' := fun r x => by simp }
+  have hpack : qK ⊗ₜ[ℝ] (a • qI + b • qJ) = 0 := by
+    have h1 : a • e1 = qK ⊗ₜ[ℝ] (a • qI) := by
+      simp [e1, pure, ← TensorProduct.tmul_smul]
+    have h2 : b • e2 = qK ⊗ₜ[ℝ] (b • qJ) := by
+      simp [e2, pure, ← TensorProduct.tmul_smul]
+    rw [h1, h2, ← TensorProduct.tmul_add] at h
+    exact h
+  let read (c : Quat →ₗ[ℝ] ℝ) :=
+    (TensorProduct.lid ℝ ℝ).toLinearMap ∘ₗ TensorProduct.map cK c
+  have hread (c : Quat →ₗ[ℝ] ℝ) :
+      read c (qK ⊗ₜ[ℝ] (a • qI + b • qJ)) = c (a • qI + b • qJ) := by
+    simp [read, cK, qK, TensorProduct.map_tmul, TensorProduct.lid_tmul]
+  have ha : a = 0 := by
+    have h0 := congrArg (read cI) hpack
+    rw [hread cI] at h0
+    simpa [cI, qI, qJ] using h0
+  have hb : b = 0 := by
+    have h0 := congrArg (read cJ) hpack
+    rw [hread cJ] at h0
+    simpa [cJ, qI, qJ] using h0
+  exact ⟨ha, hb⟩
+
+/-- A `+z` plane wave with `B = ẑ × E` is Clifford-null exactly when `E₃ = 0`.
+The null waves are the real span of the two linear polarizations
+`(E, B) = (E₁, 0, 0, 0, E₁, 0)` and `(0, E₂, 0, -E₂, 0, 0)`, and the map
+`(E₁, E₂) ↦ F` is injective. -/
+theorem transverse_plusZ_two_polarizations (E₁ E₂ E₃ : ℝ) :
+    (faraday E₁ E₂ E₃ (-E₂) E₁ 0 * faraday E₁ E₂ E₃ (-E₂) E₁ 0 = 0 ↔ E₃ = 0) ∧
+    (E₃ = 0 →
+      faraday E₁ E₂ E₃ (-E₂) E₁ 0 =
+        E₁ • faraday 1 0 0 0 1 0 + E₂ • faraday 0 1 0 (-1) 0 0) ∧
+    (∀ E₁' E₂' : ℝ,
+      faraday E₁ E₂ 0 (-E₂) E₁ 0 = faraday E₁' E₂' 0 (-E₂') E₁' 0 →
+        E₁ = E₁' ∧ E₂ = E₂') := by
+  have hone : (1 : Bi) ≠ 0 := by
+    intro h1
+    let cRe : Quat →ₗ[ℝ] ℝ :=
+      { toFun := fun q => q.re, map_add' := fun x y => by simp, map_smul' := fun r x => by simp }
+    have h0 := congrArg ((TensorProduct.lid ℝ ℝ).toLinearMap ∘ₗ TensorProduct.map cRe cRe) h1
+    rw [one_def] at h0
+    simp [TensorProduct.map_tmul, TensorProduct.lid_tmul, cRe] at h0
+  have hsq := faraday_sq E₁ E₂ E₃ (-E₂) E₁ 0
+  have hcoeff : E₁ ^ 2 + E₂ ^ 2 + E₃ ^ 2 - ((-E₂) ^ 2 + E₁ ^ 2 + 0 ^ 2) = E₃ ^ 2 := by ring
+  have hdot : 2 * (E₁ * -E₂ + E₂ * E₁ + E₃ * 0) = 0 := by ring
+  rw [hcoeff, hdot, zero_smul, sub_zero] at hsq
+  refine ⟨?_, ?_, ?_⟩
+  · rw [hsq, smul_eq_zero, or_iff_left hone, sq_eq_zero_iff]
+  · intro hE3
+    rw [hE3]
+    unfold faraday
+    module
+  · intro E₁' E₂' hEq
+    have hkick := faraday_lorentz_force E₁ E₂ 0 (-E₂) E₁ 0 0 0 0
+    have hkick' := faraday_lorentz_force E₁' E₂' 0 (-E₂') E₁' 0 0 0 0
+    have hsame : (1 / 2 : ℝ) • (faraday E₁ E₂ 0 (-E₂) E₁ 0 * fourVel 0 0 0 -
+        fourVel 0 0 0 * faraday E₁ E₂ 0 (-E₂) E₁ 0) =
+        (1 / 2 : ℝ) • (faraday E₁' E₂' 0 (-E₂') E₁' 0 * fourVel 0 0 0 -
+          fourVel 0 0 0 * faraday E₁' E₂' 0 (-E₂') E₁' 0) := by
+      rw [hEq]
+    rw [hkick, hkick'] at hsame
+    simp only [mul_zero, zero_mul, sub_zero, add_zero, zero_smul, zero_add] at hsame
+    have hdiff : (E₁ - E₁') • e1 + (E₂ - E₂') • e2 = 0 := by
+      rw [sub_smul, sub_smul]
+      have hsub : E₁ • e1 + E₂ • e2 - (E₁' • e1 + E₂' • e2) = 0 := sub_eq_zero.mpr hsame
+      convert hsub using 1
+      abel
+    obtain ⟨hE₁, hE₂⟩ := e1_e2_linearIndependent hdiff
+    exact ⟨eq_of_sub_eq_zero hE₁, eq_of_sub_eq_zero hE₂⟩
 
 end DoubleSpacetimeTheory
