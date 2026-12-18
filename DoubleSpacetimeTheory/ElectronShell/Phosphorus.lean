@@ -10,8 +10,9 @@ set_option linter.style.longLine false
 # The phosphorus atom in DST
 
 Certificates for `papers/atoms/dst-015phosphorus.tex`: the `³¹P` mass, `Z = 15` scale bounds,
-the odd `D_{13h}` cage inside the null surface, the Dirac `1s` residual, sixteen-body recoil,
-and the Curie appendage `15` (neutral `⁴S`) then `27/2` (`P⁻`).
+the odd `D_{13h}` cage inside the null surface, the Dirac `1s` residual, the kinetic ceiling
+`4/(15α)`, the Herbst–Salpeter floor, sixteen-body recoil, and the Curie appendage `15`
+(neutral `⁴S`) then `27/2` (`P⁻`).
 -/
 
 namespace DoubleSpacetimeTheory
@@ -138,6 +139,61 @@ theorem phosphorus_ion_dirac_1s_brackets :
   have hB_hi : pDiracBind pEta31 1 (1 / 2) < (3070.47 : ℝ) := by
     rw [h1s_id]; nlinarith only [hmc2_hi, hg1_lo]
   exact ⟨hB_lo, hB_hi, by linarith only [hB_lo], by linarith only [hB_hi]⟩
+
+/-! ### Relativistic exclusion of the `ℓ_E`-scale cage -/
+
+/-- Relativistic kinetic-to-well ceiling `4 / (15 α) ∈ (36.5429, 36.5430)`. -/
+theorem phosphorus_relativistic_kinetic_exclusion {m c hbar_v ke2 lE : ℝ}
+    (hm : 0 < m) (hc : 0 < c) (hh : 0 < hbar_v) (hke2 : 0 < ke2) (hlE : 0 < lE) :
+    let Trel := Real.sqrt ((hbar_v * c / lE) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2
+    let Vwell := 15 * ke2 / (4 * lE)
+    Trel / Vwell < 4 * hbar_v * c / (15 * ke2) ∧
+      36.5429 < 4 / (15 * alpha) ∧ 4 / (15 * alpha) < 36.5430 := by
+  dsimp only
+  have hV : 0 < 15 * ke2 / (4 * lE) := by positivity
+  have hsqrt : Real.sqrt ((hbar_v * c / lE) ^ 2 + (m * c ^ 2) ^ 2) < hbar_v * c / lE + m * c ^ 2 := by
+    rw [Real.sqrt_lt' (by positivity)]
+    have hcross : 0 < (hbar_v * c / lE) * (m * c ^ 2) := by positivity
+    nlinarith [hcross]
+  have hTrel : Real.sqrt ((hbar_v * c / lE) ^ 2 + (m * c ^ 2) ^ 2) - m * c ^ 2 < hbar_v * c / lE := by
+    linarith
+  refine ⟨?_, by norm_num [alpha], by norm_num [alpha]⟩
+  · rw [div_lt_iff₀ hV]
+    have hEq : (4 * hbar_v * c / (15 * ke2)) * (15 * ke2 / (4 * lE)) = hbar_v * c / lE := by
+      field_simp [hke2.ne', hlE.ne']
+    linarith
+
+/-- Herbst–Salpeter floor near `-7610.07 eV` per electron (`-114.151 keV` for `N = 15`). -/
+theorem phosphorus_herbst_salpeter_bound :
+    let mc2_eV : ℝ := me * cLight ^ 2 / eCharge
+    let eta_hs : ℝ := π * 15 * alpha / 2
+    let hs_eV : ℝ := -mc2_eV * (1 - Real.sqrt (1 - eta_hs ^ 2))
+    (-7610.11 : ℝ) < hs_eV ∧ hs_eV < (-7610.05 : ℝ) ∧
+      (-114.152 : ℝ) < 15 * hs_eV / 1000 ∧ 15 * hs_eV / 1000 < (-114.150 : ℝ) := by
+  dsimp only
+  have hmc2_lo : (510998.94 : ℝ) < me * cLight ^ 2 / eCharge := by norm_num [me, cLight, eCharge]
+  have hmc2_hi : me * cLight ^ 2 / eCharge < (510998.96 : ℝ) := by norm_num [me, cLight, eCharge]
+  have hpi_lo : (3.141592 : ℝ) < π := pi_gt_d6
+  have hpi_hi : π < (3.141593 : ℝ) := pi_lt_d6
+  have heta_lo : (0.1719397 : ℝ) < π * 15 * alpha / 2 := by dsimp only [alpha]; nlinarith only [hpi_lo]
+  have heta_hi : π * 15 * alpha / 2 < (0.1719399 : ℝ) := by dsimp only [alpha]; nlinarith only [hpi_hi]
+  have hsq_lo : (0.9851074 : ℝ) < Real.sqrt (1 - (π * 15 * alpha / 2) ^ 2) := by
+    have hcmp : (0.9851074 : ℝ) ^ 2 < 1 - (0.1719399 : ℝ) ^ 2 := by norm_num
+    have he2 : (π * 15 * alpha / 2) ^ 2 < (0.1719399 : ℝ) ^ 2 := by
+      rw [sq_lt_sq, abs_of_nonneg (by positivity), abs_of_nonneg (by norm_num)]; exact heta_hi
+    rw [Real.lt_sqrt (by norm_num)]; linarith only [hcmp, he2]
+  have hsq_hi : Real.sqrt (1 - (π * 15 * alpha / 2) ^ 2) < (0.9851075 : ℝ) := by
+    have hcmp : 1 - (0.1719397 : ℝ) ^ 2 < (0.9851075 : ℝ) ^ 2 := by norm_num
+    have he2 : (0.1719397 : ℝ) ^ 2 < (π * 15 * alpha / 2) ^ 2 := by
+      rw [sq_lt_sq, abs_of_nonneg (by norm_num), abs_of_nonneg (by positivity)]; exact heta_lo
+    rw [Real.sqrt_lt' (by norm_num)]; linarith only [hcmp, he2]
+  have hhs_lo : (-7610.11 : ℝ) <
+      -(me * cLight ^ 2 / eCharge) * (1 - Real.sqrt (1 - (π * 15 * alpha / 2) ^ 2)) := by
+    nlinarith only [hmc2_hi, hsq_lo]
+  have hhs_hi : -(me * cLight ^ 2 / eCharge) *
+      (1 - Real.sqrt (1 - (π * 15 * alpha / 2) ^ 2)) < (-7610.05 : ℝ) := by
+    nlinarith only [hmc2_lo, hsq_hi]
+  exact ⟨hhs_lo, hhs_hi, by linarith only [hhs_lo], by linarith only [hhs_hi]⟩
 
 /-! ### Recoil and the Curie appendage -/
 

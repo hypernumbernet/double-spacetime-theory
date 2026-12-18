@@ -114,11 +114,19 @@ def _capped_hex(height: float, stagger: bool) -> list[tuple[int, float]]:
 
 
 def _bipyramid(n_eq: int) -> list[tuple[int, float]]:
+    """Closed chords of an ``n_eq``-gonal bipyramid on the unit sphere.
+
+    Equatorial steps run through ``j = 1, …, floor((n-1)/2)``. An even polygon
+    replaces the final step by ``n/2`` diameters of length 2.
+    """
     chords = [(1, 2.0), (2 * n_eq, math.sqrt(2.0))]
-    for step in range(1, n_eq // 2):
+    last = n_eq // 2
+    for step in range(1, last):
         chords.append((n_eq, 2 * math.sin(step * math.pi / n_eq)))
     if n_eq % 2 == 0:
         chords.append((n_eq // 2, 2.0))
+    else:
+        chords.append((n_eq, 2 * math.sin(last * math.pi / n_eq)))
     return chords
 
 
@@ -281,13 +289,18 @@ def test_fourteen_charge_signed_well_table() -> None:
 
 
 def test_fifteen_charge_bipyramid_enters_reversed_layer() -> None:
+    """Outermost signed well of the Z=15 tridecagonal bipyramid.
+
+    The radial force stays negative throughout [0.9, 1.0], so x=0.9833 is
+    not a stationary point. The outermost-well minimum is x_*=1.09995.
+    """
     chords = _bipyramid(13)
-    root = _brent(lambda x: _balance(x, chords, 15), 0.9, 1.0)
+    root = _brent(lambda x: _balance(x, chords, 15), 1.02, 1.25)
     shortest = min(length for _, length in chords)
-    assert_abs_close(root, 0.9833, abs_tol=5e-5)
+    assert_abs_close(root, 1.09995, abs_tol=5e-5)
     assert shortest * root < channel_null_radius(1.0, 0)
-    assert_abs_close(shortest * 1.10, 0.5265, abs_tol=5e-5)
-    assert_abs_close(shortest * root, 0.4706, abs_tol=5e-5)
+    assert_abs_close(shortest * root, 0.52647, abs_tol=5e-5)
+    assert _balance(0.9, chords, 15) < 0 < _balance(1.15, chords, 15)
 
 
 def test_hylleraas_mass_conventions() -> None:
