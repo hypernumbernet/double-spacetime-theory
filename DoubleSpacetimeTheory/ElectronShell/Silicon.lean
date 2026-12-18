@@ -252,14 +252,24 @@ theorem silicon_polyhedra_ordering_and_null_margin :
   exact ⟨hr_hi, hchord, lt_trans hr_hi (lt_trans hmid hchord), by norm_num, by norm_num, by norm_num,
     by norm_num, by norm_num, by norm_num⟩
 
-/-- `O_h` chord multiplicities add to `91`, and three of the six chord families are the closed forms
-`6√3`, `6√2`, and `3√6`. -/
+/-- Closed Coulomb sum of the fourteen rhombic-dodecahedron vertices. -/
+noncomputable abbrev siOhCoulombSum : ℝ :=
+  7 / 2 + 6 * Real.sqrt 2 + 6 * Real.sqrt 3 + 3 * Real.sqrt 6 +
+    12 * Real.sqrt (3 + Real.sqrt 3) + 12 * Real.sqrt (3 - Real.sqrt 3)
+
+/-- The fourteen vertices of the spherical rhombic dodecahedron have chord sum
+`7/2 + 6√2 + 6√3 + 3√6 + 12√(3+√3) + 12√(3−√3) = 69.342378…`,
+so `C_far ∈ (4.953027, 4.953028)`. -/
 theorem silicon_oh_coulomb_sum :
     24 + 12 + 12 + 12 + 24 + 7 = 91 ∧
       (12 : ℝ) / (2 / Real.sqrt 3) = 6 * Real.sqrt 3 ∧
       (12 : ℝ) / Real.sqrt 2 = 6 * Real.sqrt 2 ∧
-      (12 : ℝ) / (2 * Real.sqrt (2 / 3)) = 3 * Real.sqrt 6 := by
-  refine ⟨by norm_num, ?_, ?_, ?_⟩
+      (12 : ℝ) / (2 * Real.sqrt (2 / 3)) = 3 * Real.sqrt 6 ∧
+      (24 : ℝ) / Real.sqrt (2 - 2 / Real.sqrt 3) = 12 * Real.sqrt (3 + Real.sqrt 3) ∧
+      (24 : ℝ) / Real.sqrt (2 + 2 / Real.sqrt 3) = 12 * Real.sqrt (3 - Real.sqrt 3) ∧
+      69.342378 < siOhCoulombSum ∧ siOhCoulombSum < 69.342379 ∧
+      4.953027 < siOhCoulombSum / 14 ∧ siOhCoulombSum / 14 < 4.953028 := by
+  refine ⟨by norm_num, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have hne : Real.sqrt 3 ≠ 0 := by positivity
     field_simp [hne]; norm_num
   · have hne : Real.sqrt 2 ≠ 0 := by positivity
@@ -270,6 +280,62 @@ theorem silicon_oh_coulomb_sum :
     have hne : 2 * Real.sqrt (2 / 3) ≠ 0 := by positivity
     field_simp [hne]
     linarith [hmul]
+  · have h3 : 0 < Real.sqrt 3 := by positivity
+    have hone : (1 : ℝ) < Real.sqrt 3 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+    have hden : 0 < 2 - 2 / Real.sqrt 3 := by
+      have hdiv : 2 / Real.sqrt 3 < 2 := by rw [div_lt_iff₀ h3]; nlinarith [hone]
+      linarith
+    have hnum : 0 < 3 + Real.sqrt 3 := by positivity
+    have hsq : (2 - 2 / Real.sqrt 3) * (3 + Real.sqrt 3) = 4 := by
+      field_simp [h3.ne']; ring_nf; rw [Real.sq_sqrt (by norm_num)]; ring
+    have hroot :
+        Real.sqrt (2 - 2 / Real.sqrt 3) * Real.sqrt (3 + Real.sqrt 3) = 2 := by
+      have hsq2 :
+          (Real.sqrt (2 - 2 / Real.sqrt 3) * Real.sqrt (3 + Real.sqrt 3)) ^ 2 = 2 ^ 2 := by
+        rw [mul_pow, Real.sq_sqrt hden.le, Real.sq_sqrt hnum.le, hsq]; norm_num
+      exact (sq_eq_sq₀ (by positivity) (by norm_num)).mp hsq2
+    rw [div_eq_iff (by positivity : Real.sqrt (2 - 2 / Real.sqrt 3) ≠ 0)]
+    nlinarith [hroot]
+  · have h3 : 0 < Real.sqrt 3 := by positivity
+    have hden : 0 < 2 + 2 / Real.sqrt 3 := by positivity
+    have hnum : 0 < 3 - Real.sqrt 3 := by
+      have hsqrt : Real.sqrt 3 < 2 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+      linarith
+    have hsq : (2 + 2 / Real.sqrt 3) * (3 - Real.sqrt 3) = 4 := by
+      field_simp [h3.ne']; ring_nf; rw [Real.sq_sqrt (by norm_num)]; ring
+    have hroot :
+        Real.sqrt (2 + 2 / Real.sqrt 3) * Real.sqrt (3 - Real.sqrt 3) = 2 := by
+      have hsq2 :
+          (Real.sqrt (2 + 2 / Real.sqrt 3) * Real.sqrt (3 - Real.sqrt 3)) ^ 2 = 2 ^ 2 := by
+        rw [mul_pow, Real.sq_sqrt hden.le, Real.sq_sqrt hnum.le, hsq]; norm_num
+      exact (sq_eq_sq₀ (by positivity) (by norm_num)).mp hsq2
+    rw [div_eq_iff (by positivity : Real.sqrt (2 + 2 / Real.sqrt 3) ≠ 0)]
+    nlinarith [hroot]
+  · have h2_lo : (1.414213562 : ℝ) < Real.sqrt 2 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+    have h2_hi : Real.sqrt 2 < (1.414213563 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+    have h3_lo : (1.732050807 : ℝ) < Real.sqrt 3 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+    have h3_hi : Real.sqrt 3 < (1.732050808 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+    have h6_lo : (2.449489742 : ℝ) < Real.sqrt 6 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+    have h6_hi : Real.sqrt 6 < (2.449489743 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
+    have ha_lo : (2.175327747 : ℝ) < Real.sqrt (3 + Real.sqrt 3) := by
+      rw [Real.lt_sqrt (by positivity)]
+      nlinarith only [h3_lo]
+    have ha_hi : Real.sqrt (3 + Real.sqrt 3) < (2.175327748 : ℝ) := by
+      rw [Real.sqrt_lt' (by positivity)]
+      nlinarith only [h3_hi]
+    have hb_lo : (1.126032500 : ℝ) < Real.sqrt (3 - Real.sqrt 3) := by
+      rw [Real.lt_sqrt (by norm_num)]
+      have hcmp : (1.126032500 : ℝ) ^ 2 < 3 - 1.732050808 := by norm_num
+      linarith only [hcmp, h3_hi]
+    have hb_hi : Real.sqrt (3 - Real.sqrt 3) < (1.126032501 : ℝ) := by
+      rw [Real.sqrt_lt' (by positivity)]
+      nlinarith only [h3_lo]
+    unfold siOhCoulombSum
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · nlinarith only [h2_lo, h3_lo, h6_lo, ha_lo, hb_lo]
+    · nlinarith only [h2_hi, h3_hi, h6_hi, ha_hi, hb_hi]
+    · nlinarith only [h2_lo, h3_lo, h6_lo, ha_lo, hb_lo]
+    · nlinarith only [h2_hi, h3_hi, h6_hi, ha_hi, hb_hi]
 
 /-- Relativistic kinetic-to-well ceiling `4 / (14 α) ∈ (39.1530, 39.1532)`. -/
 theorem silicon_relativistic_kinetic_exclusion {m c hbar_v ke2 lE : ℝ}

@@ -202,9 +202,10 @@ observable outcome:
   at \(r_c^{(10)}=1.0776\,a_0\), versus \(+1.099\,\mathrm{eV}\) in FCC
   aluminium), pinning down the Period-3 metal/semiconductor transition
   with zero fitted parameters---yet its \(4.3\)-fold smaller unbinding
-  deficit relative to carbon (\(-15.02\,\mathrm{eV}\)) and compact
-  metallic equilibrium (\(r_s^*=1.845\,a_0\), \(22\%\) denser than
-  diamond-Si) directly foreshadow both the \(11.3\,\mathrm{GPa}\)
+  deficit relative to carbon (\(-15.02\,\mathrm{eV}\)) and its compact
+  metallic equilibrium at \(r_s^*=1.845\,a_0\), whose atomic volume is
+  \(22\%\) smaller than the atomic volume of diamond silicon, directly
+  foreshadow both the \(11.3\,\mathrm{GPa}\)
   diamond-to-\(\beta\text{-Sn}\) metallization and the negative melting
   volume of liquid silicon.
 \end{enumerate}
@@ -489,7 +490,12 @@ both high sixfold axial symmetry and full octahedral cubic symmetry on
   \(\bigl(24,\sqrt{2-2/\sqrt3}\bigr)\), \(\bigl(12,2/\sqrt3\bigr)\),
   \(\bigl(12,\sqrt2\bigr)\), \(\bigl(12,2\sqrt{2/3}\bigr)\),
   \(\bigl(24,\sqrt{2+2/\sqrt3}\bigr)\), and \((7,2)\), summing to \(91\)
-  pairs and \(\sum_{i<j}d_{ij}^{-1}=69.3423784\));
+  pairs). The fourteen vertices of this rhombic dodecahedron, placed on a
+  common sphere about the silicon nucleus, have the Coulomb sum
+  \(\sum_{i<j}d_{ij}^{-1}
+   =\tfrac72+6\sqrt{2}+6\sqrt{3}+3\sqrt{6}
+    +12\sqrt{3+\sqrt{3}}+12\sqrt{3-\sqrt{3}}
+   =69.3423784\);
   \item the \emph{bicapped hexagonal prism} (\(D_{6h}\), eclipsed
   \(1+6+6+1\) stacking with two aligned regular hexagons at
   \(z=\pm h R\), whose Coulomb minimum at \(h=0.4623975\) gives
@@ -498,7 +504,11 @@ both high sixfold axial symmetry and full octahedral cubic symmetry on
   at \(z=\pm R\) and a regular equatorial dodecagon with exact
   closed-form chords \((1,2)\), \((24,\sqrt2)\),
   \(\bigl(12,2\sin(j\pi/12)\bigr)\) for \(j=1,\ldots,5\), and \((6,2)\),
-  summing to \(91\) pairs and \(\sum_{i<j}d_{ij}^{-1}=77.2779243\)).
+  summing to \(91\) pairs). The fourteen vertices of this dodecagonal
+  bipyramid have the Coulomb sum
+  \(\sum_{i<j}d_{ij}^{-1}
+   =\tfrac{31}{2}+18\sqrt{2}+4\sqrt{3}+12\sqrt{6}
+   =77.2779243\).
 \end{enumerate}
 Holding the far-field vertex angles fixed and solving
 \(-196v'(x)+\sum_d m_d d\,v'(dx)=0\) in the outermost signed potential
@@ -557,10 +567,14 @@ specific to \(N=14\):
   (\(0.024\,\ell_E\)). Because the adjacent-vertex chord of an
   \((N-2)\)-gonal bipyramid shrinks as \(2\sin(\pi/(N-2))\), \(N=14\)
   marks the \emph{largest} atomic number for which the equatorial
-  bipyramid still keeps all interelectron chords inside the outer
-  positive-time region (at \(N=15\), \(2\sin(\pi/13)\cdot 1.10\approx 0.527<0.5458\),
-  crossing into the first negative-time reversed layer). Positive
-  breathing curvature \({\cal V}''(x_*)>0\) tests only radial scaling and
+  bipyramid still keeps every interelectron chord outside the outermost
+  time-reversal boundary. The fifteen-electron \(D_{13h}\) bipyramid
+  around a nucleus of charge \(+15e\) has its common-radius stationary
+  point at \(x_*=0.9833\), where the shortest equatorial chord is
+  \(0.4706\,\ell_E\), inside
+  \(r_{E,0}^{\rm null}=0.545772\,\ell_E\). Even at the representative
+  radius \(x=1.10\), that same chord is already \(0.5265\,\ell_E\).
+  Positive breathing curvature \({\cal V}''(x_*)>0\) tests only radial scaling and
   does not imply multidimensional mechanical stability.
 \end{itemize}
 
@@ -743,8 +757,11 @@ while specific mass polarization
 \(\langle\mathbf p_1\cdot\mathbf p_2\rangle=1.7432\,\mathrm{a.u.}\)
 raises \(^{28}\mathrm{Si}^{12+}\) by \(+0.930\,\mathrm{meV}\)
 (\(+0.898\,\mathrm{meV}\) in \(^{29}\mathrm{Si}^{12+}\) and
-\(+0.868\,\mathrm{meV}\) in \(^{30}\mathrm{Si}^{12+}\)). Combining
-reduced-mass scaling with first-order mass polarization yields
+\(+0.868\,\mathrm{meV}\) in \(^{30}\mathrm{Si}^{12+}\)). The six-term
+ionization \(2432.843\,\mathrm{eV}\) in Table~\ref{tab:core} is the
+infinite-mass value. Scaling that ionization by the \(^{28}\mathrm{Si}\)
+reduced-mass factor \(\eta_{28}\) produces \(2432.796\,\mathrm{eV}\), and
+subtracting the \(0.930\,\mathrm{meV}\) specific shift leaves
 \(I_{13}^{\rm nr}(^{28}\mathrm{Si})=2432.795\,\mathrm{eV}\), together
 with isotope shifts
 \(I_{13}(^{29}\mathrm{Si})-I_{13}(^{28}\mathrm{Si})=1.679\,\mathrm{meV}\)
@@ -1808,7 +1825,7 @@ inside DST's covalent bonding framework:
   valence overlap ordering \emph{inverts} cleanly relative to carbon:
   \(S_{3p\sigma}=0.3660>S_{3p\pi}=0.3022\) (at the mean exponent
   \(\zeta_{\rm avg}=1.408\), \(S_{3p\sigma}=0.3851\) exceeds
-  \(S_{3p\pi}=0.2242\) by \(72\%\)). Without \(3s\text{--}3p_\sigma\)
+  \(S_{3p\pi}=0.2244\) by \(72\%\)). Without \(3s\text{--}3p_\sigma\)
   mixing, \(\sigma_g(3p)\) sits strictly \emph{below} \(\pi_u(3p)\)
   (by \(-0.22\,\mathrm{eV}\)); solving the \(2\times 2\) \(\sigma_g\)
   Wolfsberg--Helmholz secular block (\(K_{\rm WH}=7/4\), RHF orbital
