@@ -8,6 +8,7 @@
 | `nist/*.toml` | NIST / 文献のイオン化・電子親和力 |
 | `ionization.toml` | DST 結果行と NIST id の対応（残差は生成時に計算） |
 | `hylleraas.toml` | Hylleraas 変分係数の証憑 |
+| `cosmology.toml` | 銀河加速度尺度 `a_gal`、`H_0`、`Ω_Λ`。`L_U` は置かない。Python が直接読み、Lean / TeX へは出さない |
 
 ## 元素カバレッジ計画
 

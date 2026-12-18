@@ -1,6 +1,6 @@
 """Shared calculation toolbox for Double Spacetime Theory."""
 
-from calc.constants import load_codata, load_ionization_rows, load_nist
+from calc.constants import load_codata, load_cosmology, load_ionization_rows, load_nist
 from calc.core import (
     channel_beta,
     channel_eq_radius,
@@ -29,6 +29,7 @@ __all__ = [
     "field_potential",
     "kappa",
     "load_codata",
+    "load_cosmology",
     "load_ionization_rows",
     "load_nist",
     "omega",

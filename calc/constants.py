@@ -2,12 +2,13 @@
 
 Policy (Phase 2): Python reads ``data/*.toml`` directly. ``scripts/emit_data.py``
 continues to generate Lean and TeX only; it does **not** emit this module.
-Derived scales (``a0``, Hartree, ``ℓ_Q``, …) are computed here from the inputs
-and are never second-copied into ``data/``.
+Derived scales (Bohr ``a0``, Hartree, ``ℓ_Q``, ``L_U``, ``Λ_eff``, …) are
+computed here from the inputs and are never second-copied into ``data/``.
 """
 
 from __future__ import annotations
 
+import math
 import tomllib
 from dataclasses import dataclass
 from functools import lru_cache
@@ -15,8 +16,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CODATA_PATH = ROOT / "data" / "codata2018.toml"
+COSMOLOGY_PATH = ROOT / "data" / "cosmology.toml"
 NIST_DIR = ROOT / "data" / "nist"
 IONIZATION_PATH = ROOT / "data" / "ionization.toml"
+
+# IAU 2012 astronomical unit (m). One parsec is ``648000/π`` AU (IAU 2015).
+AU_M = 149_597_870_700.0
 
 
 def _f(token: str) -> float:
@@ -83,6 +88,50 @@ class Codata2018:
         return self.ell_q / self.a0
 
 
+def mpc_m() -> float:
+    """One megaparsec in metres (IAU parsec × 10⁶)."""
+    return 1e6 * (648_000.0 / math.pi) * AU_M
+
+
+def gpc_m() -> float:
+    """One gigaparsec in metres."""
+    return 1e3 * mpc_m()
+
+
+@dataclass(frozen=True)
+class CosmologyInputs:
+    """Paper calibration for galactic acceleration and late-time expansion.
+
+    ``a_gal`` is the galactic acceleration scale (m s⁻²). It is not the Bohr
+    radius :attr:`Codata2018.a0`. ``L_U`` and ``Λ_eff`` are derived and are
+    not stored in ``data/cosmology.toml``.
+    """
+
+    a_gal: float
+    h0_km_s_mpc: float
+    omega_lambda: float
+
+    @property
+    def h0_si(self) -> float:
+        """``H_0`` in s⁻¹. ``h0_km_s_mpc`` is in km s⁻¹ Mpc⁻¹."""
+        return self.h0_km_s_mpc * 1_000.0 / mpc_m()
+
+    def l_u(self, c: float) -> float:
+        """``L_U = c / (√Ω_Λ H_0)`` in metres.
+
+        ``c`` is the CODATA speed of light (m s⁻¹).
+        """
+        if c <= 0.0:
+            raise ValueError("l_u requires c > 0")
+        if self.omega_lambda <= 0.0 or self.h0_si <= 0.0:
+            raise ValueError("l_u requires Ω_Λ > 0 and H_0 > 0")
+        return c / (math.sqrt(self.omega_lambda) * self.h0_si)
+
+    def lambda_eff(self, c: float) -> float:
+        """``Λ_eff = 3 / L_U²`` in m⁻²."""
+        return 3.0 / self.l_u(c) ** 2
+
+
 @dataclass(frozen=True)
 class NistQuantity:
     """One NIST / literature reference row from ``data/nist/*.toml``."""
@@ -132,6 +181,16 @@ def load_codata() -> Codata2018:
         u_amu=_f(raw["u_amu"]),
         rydberg_cm=_f(raw["rydberg_cm"]),
         G=_f(raw["G"]),
+    )
+
+
+@lru_cache(maxsize=1)
+def load_cosmology() -> CosmologyInputs:
+    raw = tomllib.loads(COSMOLOGY_PATH.read_text(encoding="utf-8"))["input"]
+    return CosmologyInputs(
+        a_gal=_f(raw["a_gal"]),
+        h0_km_s_mpc=_f(raw["h0_km_s_mpc"]),
+        omega_lambda=_f(raw["omega_lambda"]),
     )
 
 

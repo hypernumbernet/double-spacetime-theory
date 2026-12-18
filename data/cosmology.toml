@@ -1,0 +1,14 @@
+# Galactic and cosmological calibration used by the DST papers.
+# These are observational inputs, not CODATA. They are not derived scales.
+# Derived quantities (L_U, Λ_eff) are computed in calc/constants.py
+# and are not stored here.
+#
+# Python reads this file directly. scripts/emit_data.py does not emit it
+# to Lean or TeX.
+
+[input]
+# Galactic acceleration scale (m s^-2). Not the Bohr radius.
+a_gal = "1.2e-10"
+# Hubble parameter (km s^-1 Mpc^-1) and late-time density parameter.
+h0_km_s_mpc = "70"
+omega_lambda = "0.7"

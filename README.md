@@ -158,20 +158,7 @@ latexmk -r latexmkrc dst-008oxygen.tex
 
 この節は、論文の裏付けを Lean と Python で分けたうえで、まだ終わっていない作業です。代数の恒等式と、構成則から従う形式証明は普段の `lake build` に置きます。元素ごとの形式化は `DoubleSpacetimeTheoryFull` に置き、必要なときだけ型検査します。数値・極限・元素の照合は Python の `verify/` に置きます。この分業は続けます。切り分けの直前の全体は、タグ `lean-phase3-pre-slim-20261217` に残してあります。
 
-残っているのは次の二つです。
-
-1. 銀河回転、宇宙論的斥力、量子重力の数値テストが `verify/` にまだないこと。対応する Lean の形式証明は普段のビルドに残します。
-2. 別リポジトリ [double-spacetime-simulator](https://github.com/hypernumbernet/double-spacetime-simulator) と、式と観測入力を突き合わせる作業にまだ着手していないこと。
-
-### Python にまだ無い検証
-
-銀河回転、宇宙論的斥力、量子重力は、論文と Lean の形式証明はあります。`verify/` の数値テストはまだありません。形式証明は普段の `lake build` に残します。級数の端や恒等式を形式証明しているファイル（名前に `PaperVerification` を含むもの）も、Lean に残します。
-
-| 領域 | 論文 | Lean | 追加するテスト |
-| --- | --- | --- | --- |
-| 銀河回転 | `papers/dst-galactic-rotation.tex` | `Gravity/Galactic*` | `verify/test_galactic.py` |
-| 宇宙論的斥力 | `papers/dst-cosmological-repulsion.tex` | `Gravity/Cosmological*` | `verify/test_cosmology.py` |
-| 量子重力・ディラック | `papers/dst-quantum-gravity.tex` | `Quantum/*` | `verify/test_quantum.py` |
+残っているのは、別リポジトリ [double-spacetime-simulator](https://github.com/hypernumbernet/double-spacetime-simulator) と、式と観測入力を突き合わせる作業です。まだ着手していません。
 
 数論的テンソル幾何と、`papers/dst-bec.tex`・`papers/dst-elliptic-curve.tex` などの草稿は、論文に載せるまで `lab/` に置きます。
 
