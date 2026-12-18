@@ -75,7 +75,7 @@
 
 ### Lean 4 形式化の検証
 
-通常はカテゴリ A（代数コア）だけをビルドします。
+通常の `lake build` は、代数の恒等式と、構成則から従う形式証明だけを対象にします。元素ごとの形式化は `DoubleSpacetimeTheoryFull` に置き、普段のビルドには含めません。この分業は続けます。`DoubleSpacetimeTheoryFull` は、後から消すための一時的なまとめではありません。
 
 ```bash
 lake build
@@ -140,14 +140,47 @@ latexmk -r latexmkrc dst-008oxygen.tex
 
 3. **英語論文と検証スイート（Lean コア ＋ Python `verify/`）の同期**
    - CODATA 2018 の定数、NIST および文献の参照値、イオン化エネルギーと電子親和力の結果行、Hylleraas 係数は `data/` だけを編集する。`python3 scripts/emit_data.py` が Lean と TeX を生成する。生成物は手で直さない。`python3 scripts/emit_data.py --check` で再生成との一致を確認する。
-   - 新しい命題の置き場所は次のとおり（詳細は `lean_4_python.md` §2.2）。
-     - 純粋な代数恒等式・不変量・構成則からの構造的帰結 → Lean コア。必要なら `verify/` に数値の健全性テストを足す。
-     - 解析近似・数値表・元素別照合・変更頻度の高い応用検算 → `calc/` と `verify/`。Lean には置かない。
+   - 新しい命題の置き場所は次のとおり。
+     - 純粋な代数恒等式・不変量・構成則からの構造的帰結 → 普段の `lake build`（`DoubleSpacetimeTheory.lean`）。必要なら `verify/` に数値の健全性テストを足す。
+     - 元素ごとの形式化 → `DoubleSpacetimeTheoryFull`。普段のビルドには含めない。このルートは残す。
+     - 解析近似・数値表・元素別の数値照合・変更頻度の高い応用検算 → `calc/` と `verify/`。
      - まだ論文に載せない探索 → `lab/` のみ。論文または README に採用したら `verify/` へ移し、pytest にする。
      - 観測入力（$G$, $\alpha$, $a_0$, $L_U$、NIST 行など） → `data/` のみ編集する。生成物は手で直さない。
+   - `verify/` では、SymPy のシンボルに `real=True` 等を明記し、$\Omega<0$ を含む境界も見る。導出式をそのまま期待値にせず、既知極限、NIST/CODATA、Lean に書いてある式と照合する。許容誤差のヘルパは `verify/` で共有し、単位系はテスト名または docstring に書く。
    - 理論の数式・数値・命題を更新した場合は、対応する英語論文（基礎論文、分野別論文、元素別論文）と、上の置き場所に従って Lean コアおよび／または `verify/` を同期させ、`lake build`、`pytest verify/`、該当 PDF のコンパイルがエラーなく完了することを確認すること。
    - 元素別論文の数値・スペクトル・結合は、基礎論文および電子殻論文の一般定理と整合させること。
    - 電荷チャンネルでは、ラム・シフトが許す電磁特性長の上限と、DST の無パラメータ電荷時空長 $\ell_Q=\sqrt{\alpha}\,\ell_P$ とを区別すること。換算コンプトン波長 $\ell_C=\hbar/(m_e c)$ や古典電子半径を電磁特性長として置かないこと。古典的な球面溝・多面体・点状共有結合正方形は $\hbar\to 0$ の臨界点として扱い、量子束縛状態は定常均衡 $Q+V_E=E$ から記述すること。
 
 4. **観測入力と理論的導出の境界を明確に保つこと**
    - 万有引力定数 $G$、微細構造定数 $\alpha$、核の反転尺度や MeV 束縛深さ、銀河加速度スケール $a_0$、宇宙加速が固定する $L_U$、自由核子質量差 $m_n - m_p$、元素質量・核スピン・分光基準など、代数から導出されない観測入力は、論文内の台帳（境界節）において入力として明示すること。
+
+## 検証の分担で残っている作業
+
+この節は、論文の裏付けを Lean と Python で分けたうえで、まだ終わっていない作業です。代数の恒等式と、構成則から従う形式証明は普段の `lake build` に置きます。元素ごとの形式化は `DoubleSpacetimeTheoryFull` に置き、必要なときだけ型検査します。数値・極限・元素の照合は Python の `verify/` に置きます。この分業は続けます。切り分けの直前の全体は、タグ `lean-phase3-pre-slim-20261217` に残してあります。
+
+残っているのは次の二つです。
+
+1. 銀河回転、宇宙論的斥力、量子重力の数値テストが `verify/` にまだないこと。対応する Lean の形式証明は普段のビルドに残します。
+2. 別リポジトリ [double-spacetime-simulator](https://github.com/hypernumbernet/double-spacetime-simulator) と、式と観測入力を突き合わせる作業にまだ着手していないこと。
+
+### Python にまだ無い検証
+
+銀河回転、宇宙論的斥力、量子重力は、論文と Lean の形式証明はあります。`verify/` の数値テストはまだありません。形式証明は普段の `lake build` に残します。級数の端や恒等式を形式証明しているファイル（名前に `PaperVerification` を含むもの）も、Lean に残します。
+
+| 領域 | 論文 | Lean | 追加するテスト |
+| --- | --- | --- | --- |
+| 銀河回転 | `papers/dst-galactic-rotation.tex` | `Gravity/Galactic*` | `verify/test_galactic.py` |
+| 宇宙論的斥力 | `papers/dst-cosmological-repulsion.tex` | `Gravity/Cosmological*` | `verify/test_cosmology.py` |
+| 量子重力・ディラック | `papers/dst-quantum-gravity.tex` | `Quantum/*` | `verify/test_quantum.py` |
+
+数論的テンソル幾何と、`papers/dst-bec.tex`・`papers/dst-elliptic-curve.tex` などの草稿は、論文に載せるまで `lab/` に置きます。
+
+### 別リポジトリのシミュレータ
+
+シミュレータは [hypernumbernet/double-spacetime-simulator](https://github.com/hypernumbernet/double-spacetime-simulator) です。式と観測入力の突き合わせは、まだ着手していません。始めるときは次の順にします。論文や Lean が定める少数の基準値を、観測入力の `data/` に書き戻しません。
+
+1. シミュレータ側の `dst-math` と、本リポジトリの Lean および `calc/` に書いてある式との違いをメモします。少なくとも構成則 $\sinh^2(\beta/\sqrt{2})=U$、放出法則 $a^i=-\Omega^3 c^2\partial_i\Omega$、$\Omega=\cos\beta$ を見ます。式が一致するまで、統合は完了していません。
+2. Rust が `data/codata2018.toml`（必要なら NIST の一部）を読むようにします。手編集は本リポジトリの `data/` だけにし、シミュレータ内に直書きされた $G$ などはここに寄せます。
+3. 論文または Lean が明示する少数の数（弱場の一次ポストニュートン係数、最外のヌル因子など）は、版を示す `schema_version` を付け、観測の TOML とは別の場所（例: `artifacts/reference/`）へ書き出します。生成物は手で直しません。`verify/` の期待値をまとめて書き出し、テストがそれを読み返す形にはしません。
+4. 最初の突き合わせは、その書き出した値を Rust のテストが読む形にします。
+5. Rust を Python から呼ぶ仕組み（PyO3 / `maturin`）は、最初からは入れません。`lab/` で N 体などの計算速度が必要になったときだけ、どちらがどちらを呼ぶかをメモします。

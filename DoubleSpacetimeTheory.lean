@@ -1,5 +1,6 @@
--- Category A root (Phase 3). See lean_4_python.md §Phase 3.
--- DoubleSpacetimeTheoryFull.lean imports this file and adds category B only.
+-- Algebraic core. DoubleSpacetimeTheoryFull.lean imports this and adds the element modules.
+-- That split stays. Galactic, cosmology, and quantum formal proofs stay here.
+-- Their numerical checks belong in verify/. See README「検証の分担で残っている作業」.
 
 -- Algebra
 import DoubleSpacetimeTheory.Algebra.Biquaternion

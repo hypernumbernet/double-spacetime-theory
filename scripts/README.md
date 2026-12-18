@@ -22,7 +22,7 @@ python3 scripts/emit_data.py --check  # 生成物が古いと非ゼロ終了
 `emit_data.py` は Lean / TeX のみを出力し、`calc/constants.py` は生成しない。  
 `--check` の対象も Lean / TeX / Hylleraas 生成物に限る。
 
-将来 Lean の `Codata.lean` / `Nist.lean` をカテゴリ B に移しても、**TeX 生成と Python の `data/` 読みは維持**する。
+生成した Lean をどのルートが import していても、**TeX 生成と Python の `data/` 読みは維持**する。
 
 ## `hylleraas_coeffs.py`（係数生成）
 

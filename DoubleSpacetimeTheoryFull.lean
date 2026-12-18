@@ -1,10 +1,12 @@
--- Phase 3 retention root (A + B). Baseline tag: lean-phase3-pre-slim-20261217
--- Default CI uses DoubleSpacetimeTheory.lean (A only). See lean_4_python.md §Phase 3.
--- Category A imports live in DoubleSpacetimeTheory.lean. Do not restate them here.
+-- Element formalization. This root stays; it is not a temporary holding root.
+-- Default CI builds DoubleSpacetimeTheory.lean only.
+-- Tree before this split: tag lean-phase3-pre-slim-20261217.
+-- See README「検証の分担で残っている作業」.
+-- Core imports live in DoubleSpacetimeTheory.lean. Do not restate them here.
 
 import DoubleSpacetimeTheory
 
--- Category B: element modules (files stay on disk; off the default route).
+-- Element modules. Typechecked via this root.
 import DoubleSpacetimeTheory.ElectronShell.HylleraasCoeffs
 import DoubleSpacetimeTheory.ElectronShell.Hydrogen
 import DoubleSpacetimeTheory.ElectronShell.Helium

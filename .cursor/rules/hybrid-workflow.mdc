@@ -5,10 +5,10 @@ alwaysApply: true
 
 # ハイブリッド検証（DST）
 
-詳細な執筆規則は `README.md`。置き場所の全文は `lean_4_python.md` §2.2。
+詳細な執筆規則と、検証の分担で残っている作業は `README.md`。
 
 - 複雑な式変形や数値の推測を頭の中だけで行わない。まず `calc/` の関数を `lab/` で実行し、手応えを確認してから論文・Lean・`verify/` に書く。
-- 確立した導出と数値検証は `verify/` に残す。純粋な代数恒等式・不変量・構成則からの構造的帰結だけを Lean 4（`DoubleSpacetimeTheory/`）に書く。
+- 確立した数値検証は `verify/` に残す。代数の恒等式・不変量・構成則からの構造的帰結は普段の `lake build`（`DoubleSpacetimeTheory.lean`）に書く。元素ごとの形式化は `DoubleSpacetimeTheoryFull` に置き、この分業は続ける。
 - 双曲構成則は必ず $\sinh^2(\beta/\sqrt{2})=U$ とする（$\beta/2$ と書かない）。符号付き時間因子は $\Omega=\cos\beta$ とし、絶対値を取らない。
 - 観測入力は `data/` だけを編集する。`scripts/emit_data.py` の生成物（Lean・TeX）は手で直さない。
 - `lab/` は CI 対象外。論文・README・正式な予言に採用したら `verify/` へ移し、pytest にする。
