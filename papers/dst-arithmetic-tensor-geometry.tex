@@ -116,13 +116,13 @@ The $N^2$ unitary operators $W(r, s) \equiv M_r S_s$ ($r, s \in \mathbb{Z}/N\mat
 \begin{equation}
 \frac{1}{N}\operatorname{Tr}\bigl(W(r, s)^\dagger W(r', s')\bigr) = \delta_{r,r'}\delta_{s,s'},
 \end{equation}
-and therefore form a linearly independent set of $N^2$ matrices that fills $\dim_{\mathbb{C}} M_N(\mathbb{C}) = N^2$, giving a basis of $M_N(\mathbb{C})$. They close under the twisted product with symplectic 2-cocycle $\omega((r_1,s_1), (r_2,s_2)) = \zeta_N^{-s_1 r_2}$:
+and therefore form a linearly independent set of $N^2$ matrices that fills $\dim_{\mathbb{C}} M_N(\mathbb{C}) = N^2$, giving a basis of $M_N(\mathbb{C})$. Moving $S_{s_1}$ past $M_{r_2}$ contributes the inverse of the character in the Weyl relation. Thus the ordered basis $M_rS_s$ has the following twisted product:
 \begin{equation}
-W(r_1, s_1)\, W(r_2, s_2) = \zeta_N^{-s_1 r_2}\, W(r_1 + r_2 \bmod N, \, s_1 + s_2 \bmod N).
+W(r_1, s_1)\, W(r_2, s_2) = \zeta_N^{s_1 r_2}\, W(r_1 + r_2 \bmod N, \, s_1 + s_2 \bmod N).
 \end{equation}
-Shift and winding multiplication each have exact order $N$ as unitaries, and the matrix identity $M_r S_s = \zeta_N^{-r s} S_s M_r$ holds. The order-3 structure tensor of the finite Weyl algebra $\mathcal{A}_N = \operatorname{span}_{\mathbb{C}}\{W(r, s)\}$ is
+The generators $S_1$ and $M_1$ each have exact order $N$. The order-3 structure tensor of the finite Weyl algebra $\mathcal{A}_N = \operatorname{span}_{\mathbb{C}}\{W(r, s)\}$ is
 \begin{equation}
-T_{\mathrm{Weyl}, N} = \sum_{r_1, s_1, r_2, s_2 \in \mathbb{Z}/N\mathbb{Z}} \zeta_N^{-s_1 r_2}\, |r_1, s_1\rangle \otimes |r_2, s_2\rangle \otimes |r_1 + r_2, \, s_1 + s_2\rangle.
+T_{\mathrm{Weyl}, N} = \sum_{r_1, s_1, r_2, s_2 \in \mathbb{Z}/N\mathbb{Z}} \zeta_N^{s_1 r_2}\, |r_1, s_1\rangle \otimes |r_2, s_2\rangle \otimes |r_1 + r_2, \, s_1 + s_2\rangle.
 \end{equation}
 Because the operators $W(r, s)$ already supply a basis of $M_N(\mathbb{C})$, the finite Weyl algebra is isomorphic as an algebra to the full matrix ring ($\mathcal{A}_N \cong M_N(\mathbb{C})$) by a concrete basis identification, without appeal to abstract Wedderburn theory alone. Consequently, \textbf{the structure tensor $T_{\mathrm{Weyl}, N}$ determined by DST's finite Weyl pair is exactly isomorphic to the $N \times N$ matrix-multiplication tensor $\langle N, N, N \rangle$ that is the principal object of OpenAI's tensor Euclidean geometry}:
 \begin{equation}
@@ -216,7 +216,15 @@ m(u) = \big(\|u\|^2, \, \mathbf{r}(u)\big) \in \mathbb{R}^{1,3}, \qquad Q(m(u)) 
 \end{equation}
 (including the interference law $m^\mu(u+v) = m^\mu(u) + m^\mu(v) + 2\operatorname{Re}(u^\dagger\sigma^\mu v)$), the timelike probability current $J(u, iu) = (2\|u\|^2, 0, 0, 0)$ from chiral mass pairing ($Q(J) = -4\|u\|^4 < 0$), and the interaction-layer signed time factor $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1,1]$. Because $m(u)$ is quadratic with the interference cross-term $2\operatorname{Re}(u^\dagger\sigma^\mu v)$, multipoint contractions inside $\mathcal{H}_{\mathrm{dual}}(N)$ are governed by convex-hull mean widths $\mathcal{W}_\phi$ rather than pairwise coordinate sums, and the interaction layer enters through the bounded nonlinear factor $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x})$, the projection onto flat-chart observables is inherently non-additive rather than a global Euclidean additive sum.
 
-Under this native integration, the remaining research question concentrates on a single sharp point: the exact identification of the projection that carries the Euclidean information geometry determined by the prime-resolved spectral evaluations $\phi_p$ of $T_{\mathbb{Z}/N\mathbb{Z}}$ and $T_{\mathrm{Weyl}, N}$ inside $\mathcal{H}_{\mathrm{dual}}(N)$, through the future light-cone filter $m(u)$ and signed time $\Omega = \cos\beta$, onto ordinary-chart observables (mass spectra, scattering phase shifts, unitary return spectra of multilayer torsion stars, or the usual-chart relational distance $d_{\mathrm{rel}}$).
+There is a finite operational distinction here. In the companion paper
+\emph{Extended Quantum Logic in Double Spacetime Theory}, a calibrated
+spin interferometer reads $\operatorname{Tr}(\rho M_rS_s)$ on a lattice
+state $\rho$. In particular $M_{-1}$ has real part $\cos(2\pi j/N)$ at
+site $j$. The readout is linear in the density matrix at fixed settings;
+interference in the amplitudes does not require nonlinear probabilities.
+The calibration is additional physical input. It does not identify the
+map from the prime-resolved spectral evaluations $\phi_p$ of the tensors
+to mass spectra, scattering phases, return spectra or $d_{\mathrm{rel}}$.
 
 \section{Conclusion and Epistemic Summary Ledger}
 \label{sec:atg-conclusion}

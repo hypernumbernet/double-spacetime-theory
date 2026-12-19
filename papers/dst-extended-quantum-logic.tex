@@ -57,7 +57,13 @@ conjugate retains a nontrivial subgroup average for every odd divisor greater
 than one. On the doubled branch a noncommuting pair survives at modulus two.
 For a fixed geometric setting we characterize finite-dimensional probabilities
 that are independent of the ensemble decomposition. The light-cone filter is
-quadratic in a spinor but linear in its density matrix. For binary responses
+quadratic in a spinor but linear in its density matrix. For a chosen finite
+Weyl operator, preservation of spin populations and one phase-matched
+calibration per eigenbasis vector determine a unique CPTP readout, even
+on correlated inputs. We bound its error from imperfect calibration.
+With a fresh spin, its two transverse coordinates recover the lattice
+state and both families of divisibility probabilities across settings.
+For binary responses
 reweighted separately on each ensemble member, we compute the exact discrepancy
 between two preparations and exhibit its dependence on signed time.
 For an integer observed modulo the resolution, we separate finite
@@ -132,7 +138,15 @@ Let \(\{|m\rangle\mid m\in\mathbb{Z}/N\mathbb{Z}\}\) be the standard basis of \(
   \qquad
   Z_{N}|m\rangle=\omega_{N}^{m}|m\rangle.
 \end{equation}
-These operators satisfy the commutation relation \(Z_{N}X_{N}=\omega_{N}X_{N}Z_{N}\). The same finite Weyl pair appears in the arithmetic tensor geometry study as the shift--character pair \((S_{s},M_{r})\), with \(X_{N}=S_{1}\) and \(Z_{N}=M_{1}\) up to the conventional sign of the Weyl phase. On the dual 3-torus the three axes carry independent copies of this pair, and the corresponding operator algebra is the threefold tensor product.
+These operators satisfy \(Z_N X_N=\omega_N X_N Z_N\). In the negative
+character convention of the companion paper \emph{Arithmetic Tensor
+Geometry}, \(S_s=X_N^s,\ M_r=Z_N^{-r}\), so \(Z_N=M_{-1}\).
+Writing \(W(r,s)=M_r S_s\), commuting \(S_s\) past \(M_{r'}\) gives
+\[
+ W(r,s)W(r',s')=\omega_N^{s r'}W(r+r',s+s').
+\]
+The phase matters when the two operators act on just one arm of an
+interferometer. The three axes carry independent copies of this pair.
 
 The interaction-layer frame angle is discretized on the same circle: each lattice site \(m\in\mathbb{Z}/N\mathbb{Z}\) carries the frame angle \(\beta_{m}=\frac{2\pi m}{N}\), and the signed time factor is \(\Omega_{m}=\cos\beta_{m}\), taken without an absolute value.
 
@@ -323,6 +337,192 @@ For a joint state \(\rho_{AB}\) and a fixed Bob effect \(F_g\),
 Indeed \(\mathcal A_x^*(I_{A'})=I_A\). This argument requires a local,
 nonselective operation and no dependence of Bob's setting on Alice's choice.
 Affineness alone does not impose locality on a joint operation.
+
+\subsection{A calibrated channel from the finite Weyl geometry}
+\label{sec:weyl-channel}
+
+Let \(L=\mathcal H_N^{\otimes 3}\) and take the output to be the spin
+space \(\mathbb C^2\). Choose \(W=W(r,s)\) on one axis, with identities
+on the other two. The following argument works for any finite-dimensional
+unitary \(W\) on \(L\). Use an orthonormal eigenbasis
+\(We_j=\lambda_j e_j\), including all multiplicities. Write \(X,Y,Z\)
+without subscripts for spin Pauli matrices, and put
+\[
+ |+\rangle=(|0\rangle+|1\rangle)/\sqrt2,\qquad
+ z(D)=\operatorname{Tr}(D X)+i\operatorname{Tr}(D Y)=2D_{10}
+\]
+for a spin density matrix \(D\). These are the transverse coordinates
+of the linear extension of the light-cone filter in
+Eq.~\eqref{eq:filter-trace}. A mixed output need not itself be null.
+
+\begin{definition}[Readout axioms for a fixed setting]
+\label{def:readout}
+The setting specifies the axis, \(W\), and a spin phase reference,
+independently of the preparation. Require:
+\begin{enumerate}
+ \item A nonselective CPTP map \(\mathcal C\) from spin and lattice
+       to spin, acting locally when there is an external system.
+ \item For each \(b=0,1\) and \(j\), input \(|b\rangle\otimes e_j\)
+       gives spin outcome \(b\) with certainty in the \(Z\) basis.
+ \item For input \(|+\rangle\otimes e_j\) with output \(D_j\), the
+       phase-matched spin component satisfies
+       \(\operatorname{Re}(\overline{\lambda_j}z(D_j))=1\).
+\end{enumerate}
+The last test measures the spin along
+\((\operatorname{Re}\lambda_j,\operatorname{Im}\lambda_j,0)\).
+It fixes a relative phase, not a joint input-output law.
+\end{definition}
+
+\begin{theorem}[Uniqueness from basis calibration]
+\label{thm:calibrated}
+These tests determine the channel on every joint input \(R\):
+\begin{equation}
+ \mathcal C_W(R)=\operatorname{Tr}_L(U_W R U_W^\dagger),\qquad
+ U_W=|0\rangle\langle0|\otimes I_L+|1\rangle\langle1|\otimes W .
+ \label{eq:controlled-weyl}
+\end{equation}
+If the first two axioms hold exactly but the last test has deficit
+\(\delta_j=1-\operatorname{Re}(\overline{\lambda_j}z(D_j))\), then
+\begin{equation}
+ \tfrac12\|\mathcal C(R)-\mathcal C_W(R)\|_1
+ \le \min\left\{1,\sqrt{2\sum_j\delta_j}\right\}.
+ \label{eq:calibration-bound}
+\end{equation}
+The bound also holds with an untouched finite reference system.
+\end{theorem}
+\begin{proof}
+Stack any Kraus family \(K_a\) of \(\mathcal C\) into the isometry
+\(Vv=\sum_a K_a v\otimes|a\rangle\). The wrong-spin probability on
+each basis input is the squared norm of its wrong-spin component.
+It vanishes, so by linearity there are isometries \(A,B\) from \(L\)
+to the environment with
+\[
+ V(|0\rangle\otimes v)=|0\rangle\otimes Av,\qquad
+ V(|1\rangle\otimes v)=|1\rangle\otimes Bv .
+\]
+In particular \(z(D_j)=\langle Ae_j,Be_j\rangle\), with the inner
+product linear in the second argument. Hence
+\begin{equation}
+ \|(B-AW)e_j\|^2=2-2\operatorname{Re}
+       \langle AWe_j,Be_j\rangle=2\delta_j .
+ \label{eq:arm-deficit}
+\end{equation}
+At zero deficit \(B=AW\), so \(V=(I_2\otimes A)U_W\). Discarding
+the environment removes the common isometry \(A\). Conversely,
+Eq.~\eqref{eq:controlled-weyl} meets the tests: its Kraus operators
+\(K_j=(I_2\otimes\langle e_j|)U_W\) satisfy
+\(\sum_j K_j^\dagger K_j=U_W^\dagger U_W=I\), and its calibrated spin
+is \((|0\rangle+\lambda_j|1\rangle)/\sqrt2\).
+
+For imperfect calibration compare \(V\) with \(V_0=(I_2\otimes A)U_W\).
+Their operator-norm distance is \(\|B-AW\|_{\rm op}\), bounded by the
+Hilbert--Schmidt norm in Eq.~\eqref{eq:arm-deficit} summed in quadrature.
+Expand \(VRV^\dagger-V_0RV_0^\dagger\) as
+\((V-V_0)RV^\dagger+V_0R(V-V_0)^\dagger\).
+Each term has trace norm at most \(\|V-V_0\|_{\rm op}\) since
+\(\|R\|_1=1\). Partial trace contracts trace distance, and tensoring
+the isometries with an identity preserves their operator-norm distance.
+This proves Eq.~\eqref{eq:calibration-bound}.
+\end{proof}
+
+\paragraph{What the geometry does not fix.}
+The Weyl pair supplies the phase labels, not the apparatus calibration.
+For example, \(\mathcal C_{Z_N}\) and \(\mathcal C_{Z_N^\dagger}\)
+pass the population tests and give the same \(X\) reading on every
+calibration site. At \(N=6,m=1\) both give \(1/2\), but their \(Y\)
+readings are \(+\sqrt3/2\) and \(-\sqrt3/2\). Also, if only phase
+and not visibility is prescribed, a subsequent spin dephasing
+\(D\mapsto (1+v)D/2+(1-v)ZDZ/2\), \(0<v<1\), multiplies every
+fringe by \(v\) without changing its phase. Neither weakened test
+selects the channel. Even exact calibration fixes neither a unique
+Kraus family nor a microscopic interaction Hamiltonian.
+
+\subsection{Reading the arithmetic propositions}
+\label{sec:weyl-readout}
+
+Writing \(R_{bc}=(\langle b|\otimes I)R(|c\rangle\otimes I)\),
+Eq.~\eqref{eq:controlled-weyl} gives
+\[
+ \mathcal C_W(R)=
+ \begin{pmatrix}
+ \operatorname{Tr}R_{00} & \operatorname{Tr}(R_{01}W^\dagger)\\
+ \operatorname{Tr}(WR_{10}) & \operatorname{Tr}R_{11}
+ \end{pmatrix}.
+\]
+For example, on one axis the state
+\((|0,1\rangle+|1,0\rangle)/\sqrt2\) gives unit \(X\) contrast
+for \(W=X_N\); the product of its marginals gives zero.
+The following readout therefore specifies the spin preparation.
+
+\begin{proposition}[Weyl moments and divisibility]
+\label{prop:weyl-readout}
+Prepare \(|+\rangle\langle+|\otimes\rho\), and let \(\rho_1\) be
+the reduced state of the selected axis. Denote the output fringe by
+\(z_W\). Suppressing the spectator identities, one has
+\begin{equation}
+ z_W=\operatorname{Tr}(\rho_1 W),\qquad
+ \rho_1=\frac1N\sum_{r,s\in C_N} z_{W(r,s)}\,W(r,s)^\dagger ,
+ \qquad C_N=\mathbb Z/N\mathbb Z .
+ \label{eq:weyl-inversion}
+\end{equation}
+For \(d\mid N,\ h=N/d\), put \(P_d=P_d^{(X,N)}\). Then
+\begin{equation}
+ \operatorname{Tr}(\rho_1 P_d)=\frac1d\sum_{t=0}^{d-1}z_{Z_N^{ht}},
+ \qquad
+ \operatorname{Tr}(\rho_1 F_N^\dagger P_d F_N)
+       =\frac1d\sum_{t=0}^{d-1}z_{X_N^{ht}} .
+ \label{eq:weyl-tests}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Here \(R_{10}=\rho/2\), giving the first identity. The trace of a
+nonidentity Weyl operator vanishes: a nonzero shift has no diagonal
+entries and a nontrivial character sums to zero. Thus the \(N^2\)
+adjoints \(W(r,s)^\dagger\) are an orthonormal basis for the inner
+product \(\operatorname{Tr}(A^\dagger B)/N\), proving inversion.
+The clock average at \(m\) sums \(e^{2\pi i tm/d}\) with weight
+\(1/d\), giving exactly the indicator of \(d\mid m\). Fourier
+conjugation replaces the clock by the inverse shift; negating \(t\)
+permutes the subgroup. Taking expectations proves both formulas.
+\end{proof}
+
+Equation~\eqref{eq:weyl-inversion} is tomography of one axis, not of
+correlations among the three axes. It uses separate spin measurements
+on repeated preparations. In Eq.~\eqref{eq:weyl-tests} both averages
+are real, so \(X\) alone suffices. Their summands are contrasts, not
+yes probabilities. Randomizing \(t\) uniformly gives the \(X=+1\)
+probability \((1+\operatorname{Tr}(\rho_1 P_d))/2\) for the first
+family. To realize a projection \(P\) as a single binary test instead,
+one can additionally implement the controlled reflection \(W=2P-I\).
+Then \(X=+1\) has probability \(\operatorname{Tr}(\rho_1 P)\) by
+Eq.~\eqref{eq:effect-pullback}. This reflection need not be a Weyl
+element. The readout does not specify a retained post-measurement lattice.
+
+\paragraph{Signed time and refinement.}
+For \(W=Z_N\) at site \(m\), \(z_W=e^{i\beta_m}\), so the signed
+component is precisely \(\Omega_m=\cos\beta_m\) and
+\(\Pr(X=+1)=(1+\Omega_m)/2\). A half-turn on the doubled branch
+negates the fringe and exchanges the probabilities. Under the
+same-angle inclusion \(6\to18\), all six clock fringes are unchanged.
+Yet the first average of Eq.~\eqref{eq:weyl-tests} for \(d=3\)
+changes from the indicator of \(\{0,3\}\) to one on all six old
+sites, as in Theorem~\ref{thm:transport}. No signed probability
+or state-dependent choice of setting is required.
+
+\paragraph{Local settings under CRT.}
+For \(N=ab\), \(a,b>1\) coprime, choose \(u=b^{-1}\bmod a\) and
+\(v=a^{-1}\bmod b\). In the residue basis
+\begin{equation}
+ W_N(r,s)\ \cong\ W_a(ur,s)\otimes W_b(vr,s).
+ \label{eq:weyl-crt}
+\end{equation}
+Indeed \(m=bu\,m_a+av\,m_b\bmod N\) splits the negative character,
+while the shift adds \(s\) to both residues. Iteration gives the
+prime-power settings. For a product state the complex fringe factors;
+for a correlated state it is a joint moment. A test \(d\mid a\)
+in Eq.~\eqref{eq:weyl-tests} acts only on the \(a\) factor, since
+\(N/d\) is a multiple of \(b\). This is the operational role of the
+arithmetic factorization, independent of any assumed spectral distance.
 
 \section{Mathematical Problems and Boundary Conditions}
 \label{sec:problems}
@@ -802,6 +1002,15 @@ covered by \path{cptp_channel_exact_no_signalling} in
 \path{Quantum/CollapseGravity.lean}. The general representation and steering
 arguments are proofs in this paper, not Lean formalizations.
 
+In \path{Quantum/WeylChannel.lean}, \path{weyl_isometry} and
+\path{complete} establish the finite Weyl isometry and two-arm Kraus
+completeness. Theorems \path{output_entry} and \path{fringe} compute
+the spin entries. In the two-isometry representation,
+\path{calibration_deficit} proves Eq.~\eqref{eq:arm-deficit} and
+\path{unique_output} proves equality on arbitrary joint matrices at
+zero deficit. The reduction from the operational axioms to two isometries,
+the trace-distance bound and the tomography argument are proofs here.
+
 For Problem~3, \path{Discrete/Refinement.lean} proves the two denominator
 criteria, stabilization on old labels in Eq.~\eqref{eq:angle-strong-limit},
 compatibility of finite characters under refinement, and the half-turn
@@ -840,6 +1049,15 @@ input and output dimensions, and compute both ensembles directly from the
 singlet. The comparison with Eq.~\eqref{eq:signed-gap} includes equal weights,
 both signs of \(\Omega\) and the scalar boundary.
 
+The tests in \path{verify/test_weyl_channel.py} compare the rectangular
+Kraus matrices of \path{calc/weyl_channel.py} with a direct partial
+trace and an effect pullback. They vary the discarded isometry and
+visibility, distinguish the two clock orientations, and reconstruct
+one-axis states at \(N=5,6,9\). For \(N=5,6,9,15,18\) they compare
+both subgroup averages with direct masks, Fourier conjugation and
+controlled reflections. Separate checks cover the CRT inverse factors
+and the signed clock at \(6\to18\).
+
 For Problem~3, \path{verify/test_quantum_lattice.py} checks
 Eq.~\eqref{eq:fourier-limit} at finite stages on every old basis vector
 for \(B=5\to6,5\to7,8\to9\) on both branches. It compares the FFT with
@@ -863,8 +1081,15 @@ At fixed geometry, independence of the ensemble decomposition is equivalent
 to a unique effect for each binary test. Spinor interference is compatible
 with this criterion. Unequal componentwise reweighting fails it for every
 nonscalar effect. In the signed example the polarity reversal exchanges
-the two responses but leaves their preparation gap unchanged. Deriving a
-measurement channel from a specific geometry remains open.
+the two responses but leaves their preparation gap unchanged.
+
+For finite Weyl geometry, spin population tests and phase-matched
+calibration select a unique CPTP readout even for correlated inputs.
+A fresh spin reads out signed time, the two divisibility families and,
+across all Weyl settings, the selected axis's density matrix. Geometry
+alone does not impose this calibration. Deriving it dynamically or
+connecting spectral distances and mean widths to masses or scattering
+observables remains open.
 
 The null-free limits retain all odd prime powers and at most one factor
 of two. Fourier transport preserves residue tests as subgroup averages,

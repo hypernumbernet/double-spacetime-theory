@@ -68,6 +68,15 @@ def _channel(kraus: Sequence[np.ndarray]) -> np.ndarray:
     return k
 
 
+def apply_channel(kraus: Sequence[np.ndarray], rho: np.ndarray) -> np.ndarray:
+    """Apply all Kraus branches without conditioning on the environment."""
+    k = _channel(kraus)
+    r = _positive(rho, state=True)
+    if len(r) != k.shape[2]:
+        raise ValueError("state dimension does not match the channel input")
+    return (k @ r @ k.conj().transpose(0, 2, 1)).sum(axis=0)
+
+
 def pullback(kraus: Sequence[np.ndarray], effect: np.ndarray) -> np.ndarray:
     """Pull an output effect back to the input of a trace-preserving channel."""
     k = _channel(kraus)
