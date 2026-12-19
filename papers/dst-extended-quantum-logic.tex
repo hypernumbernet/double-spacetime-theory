@@ -64,7 +64,7 @@ The purpose of this paper is to make precise the essential extensions that this 
   \label{tab:correspondence}
   \renewcommand{\arraystretch}{1.35}
   \small
-  \begin{tabularx}{\textwidth}{@{}L{0.18\textwidth}L{0.36\textwidth}X@{}}
+  \begin{tabularx}{\textwidth}{@{}L{0.18\textwidth}L{0.36\textwidth}>{\raggedright\arraybackslash}X@{}}
     \toprule
     \textbf{Ingredient} & \textbf{Standard quantum logic (BvN / effect algebra)} & \textbf{Corresponding DST structure and role} \\
     \midrule
@@ -82,7 +82,7 @@ The purpose of this paper is to make precise the essential extensions that this 
       Context and separation structure from the relational distance \(d_{\mathrm{rel}}\), CRT prime factorization, and the future light-cone filter \(m(u)\) \\
     Probability measure (state) &
       Linear trace measure \(\operatorname{Tr}(\rho P)\) by Gleason's theorem &
-      Linear CPTP channels retained, together with Markov-type approximate truth-value estimates for the finite truncation \(Q_{B}\) \\
+      Linear CPTP channels retained, together with Markov-type approximate truth values at finite truncation \(Q_{B}\) \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -273,7 +273,7 @@ This separation yields a consistent system that retains the non-additivity of sp
 
 To complete DST quantum logic as a full axiom system and a formal proof, the following four mathematical problems must be solved and fixed explicitly.
 
-\subsection{Problem 1: Compatibility of Null-Site Exclusion (\(4\nmid N\)) with Lattice Inclusion Hierarchies}
+\subsection{Problem 1: Compatibility of Null-Site Exclusion (Resolution Not Divisible by Four) with Lattice Inclusion Hierarchies}
 \label{sec:problem-null}
 
 When a hierarchy of proposition lattices is built by raising the coarse-graining resolution \(B\), adopting the least common multiple \(D_{B}=\operatorname{lcm}(1,\dots,B)\) itself as \(N\) collides with null-site exclusion: for \(B\ge 4\) one has \(4\mid D_{B}\).
@@ -287,7 +287,7 @@ When a hierarchy of proposition lattices is built by raising the coarse-graining
 
 The relational distance, the convex-hull mean width \(\mathcal{W}_{\phi}\), and the construction of \(\Omega=\cos\beta\) in arithmetic tensor geometry are intrinsically non-additive and nonlinear. By contrast, the state space of quantum logic (the assignment of probabilities to propositions) must be strictly affine (linear). Importing non-additivity into the probability measure itself would break the no-signalling condition. Non-additivity must therefore be confined to the geometric parameters that index propositions, and linearity of the state map must be fixed as an axiom.
 
-\subsection{Problem 3: Direction of the Limit (Pontryagin Duality of \(\mathbb{Q}/\mathbb{Z}\) and \(\widehat{\mathbb{Z}}\))}
+\subsection{Problem 3: Direction of the Limit (Pontryagin Duality of Rationals Modulo Integers and the Profinite Integers)}
 \label{sec:problem-limit}
 
 Sending the resolution \(N\) of the discrete dual circle to infinity admits two distinct directions, corresponding to Pontryagin duality.
