@@ -1,0 +1,337 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}[definition]{Remark}
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{theorem}[definition]{Theorem}
+
+\title{Extended Quantum Logic in Double Spacetime Theory:\\
+Arithmetic Noncommutative Lattices, Signed-Time Involutions,\\
+and Two-Layer Effect Algebras}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper formulates the mathematical structure and open problems required to extend standard Birkhoff--von Neumann quantum logic into Double Spacetime Theory (DST). DST is founded on the sixteen-real-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\), the signed time factor \(\Omega=\cos\beta\), finite Weyl pairs on the discrete dual circle \(\mathbb{Z}/N\mathbb{Z}\), and arithmetic tensor geometry on the flat usual chart, while the quantum sector retains linear CPTP channels and the no-signalling condition. We show that the orthomodular lattice of projections on a single Hilbert space extends in DST along three axes: (1)~arithmetic multiscale quantum logic based on Chinese-remainder (CRT) factorization and noncommuting divisibility projections; (2)~causal polarity and bidirectional temporal quantum logic induced by \(\Omega=\cos\beta\) and the dual map; and (3)~a two-layer effect algebra mediated by the future light-cone filter and non-additive projection. We then record four unresolved boundary problems---compatibility of the null-site exclusion rule \(4\nmid N\) with lattice inclusion hierarchies, separation of geometric non-additivity from probabilistic linearity, the direction of Pontryagin-dual limits, and the exponential trade-off between arithmetic truncation error and the return-time ceiling---and present a staged plan for formalization and numerical verification.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{Introduction}
+\label{sec:introduction}
+
+In the standard quantum logic founded by Birkhoff and von Neumann, elementary propositions about a physical system (Yes/No measurements) are identified with orthogonal projections \(P=P^{\dagger}=P^{2}\) on a complex Hilbert space \(\mathcal{H}\), and the set \(\mathcal{L}(\mathcal{H})\) of all such projections forms an orthomodular lattice that violates the distributive law. For the more general setting of unsharp measurements (POVMs), the established framework is the effect algebra of the operator interval \([0,I]\).
+
+Double Spacetime Theory (DST), by contrast, assumes no background curved spacetime manifold. It takes as primitive the pair of a usual spacetime frame and a compact dual spacetime frame \(S^{3}\cong\mathrm{SU}(2)\) inside the sixteen-real-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\cong\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\), together with the signed time factor \(\Omega=\cos\beta\in[-1,1]\). The quantum sector of DST separates the continuous Lorentz symmetry \(\mathrm{SO}^{+}(3,1)\) from the finite-dimensional dual interior \(\mathcal{H}_{\mathrm{dual}}(N)\) by Wintner's trace obstruction, and it retains linear CPTP channels and the no-signalling condition while excluding nonlinear Born-rule reweighting.
+
+The purpose of this paper is to make precise the essential extensions that this algebraic and geometric structure of DST brings to standard quantum logic, and to organize the mathematical problems that must be settled on the way to a rigorous axiom system and a machine-checkable formalization. Table~\ref{tab:correspondence} records the overall correspondence between standard quantum logic and the DST extension.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Structural correspondence between standard quantum logic and DST quantum logic.}
+  \label{tab:correspondence}
+  \renewcommand{\arraystretch}{1.35}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.18\textwidth}L{0.36\textwidth}X@{}}
+    \toprule
+    \textbf{Ingredient} & \textbf{Standard quantum logic (BvN / effect algebra)} & \textbf{Corresponding DST structure and role} \\
+    \midrule
+    Stage of elementary propositions &
+      Projection lattice \(\mathcal{L}(\mathcal{H})\) on a single Hilbert space \(\mathcal{H}\) &
+      Two-layer structure: the modular lattice of the finite-dimensional dual interior \(\mathcal{H}_{\mathrm{dual}}(N)\), and observational propositions on the flat usual chart \\
+    Negation and involution &
+      Orthocomplement \(P\mapsto P^{\perp}\) alone &
+      Orthocomplement together with the time-reversal involution (causal polarity) \(\tau\) arising from the dual map \(X\mapsto Xi\) and \(\operatorname{sgn}(\Omega)\) \\
+    Noncommutativity and complementarity &
+      Failure of distributivity from the canonical commutation of continuous position and momentum &
+      Arithmetic complementarity from the discrete Weyl pair \((X_{N},Z_{N})\) and the frame-angle / dual-phase divisibility projections \((P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)})\) \\
+    Separation and contextuality &
+      Local commutativity from spacelike separation on a background Minkowski spacetime &
+      Context and separation structure from the relational distance \(d_{\mathrm{rel}}\), CRT prime factorization, and the future light-cone filter \(m(u)\) \\
+    Probability measure (state) &
+      Linear trace measure \(\operatorname{Tr}(\rho P)\) by Gleason's theorem &
+      Linear CPTP channels retained, together with Markov-type approximate truth-value estimates for the finite truncation \(Q_{B}\) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Algebraic Stage and Basic Setup}
+\label{sec:stage}
+
+The stage of quantum logic in DST is the finite-dimensional dual interior, separated from the external degrees of freedom on the flat usual chart.
+
+\begin{definition}[Dual interior and discrete dual 3-torus]
+\label{def:dual-interior}
+Let the integer \(N>4\) be the resolution of the discrete dual circle \(\mathbb{Z}/N\mathbb{Z}\). Write \(\mathcal{H}_{N}:=\ell^{2}(\mathbb{Z}/N\mathbb{Z})\) for the square-summable amplitudes on that circle. Combining the \(\mathrm{SU}(2)\) dual-spinor space \(\mathbb{C}^{2}\) with the discrete dual 3-torus \((\mathbb{Z}/N\mathbb{Z})^{3}\) yields the dual-interior Hilbert space of DST,
+\begin{equation}
+  \mathcal{H}_{\mathrm{dual}}(N)
+  :=
+  \mathbb{C}^{2}\otimes\mathcal{H}_{N}^{\otimes 3}
+  =
+  \mathbb{C}^{2}\otimes\ell^{2}(\mathbb{Z}/N\mathbb{Z})^{\otimes 3}.
+\end{equation}
+Its dimension is \(\dim\mathcal{H}_{\mathrm{dual}}(N)=2N^{3}\). For \(N>4\) one has \(N\ge 5\), hence \(2N^{3}\ge 250\).
+\end{definition}
+
+Let \(\{|m\rangle\mid m\in\mathbb{Z}/N\mathbb{Z}\}\) be the standard basis of \(\mathcal{H}_{N}\), and let \(\omega_{N}:=e^{2\pi i/N}\) be a primitive \(N\)th root of unity. The discrete Heisenberg--Weyl representation (discrete Weyl pair) consisting of the shift operator \(X_{N}\) and the clock operator \(Z_{N}\) is defined by
+\begin{equation}
+  X_{N}|m\rangle=|m+1\bmod N\rangle,
+  \qquad
+  Z_{N}|m\rangle=\omega_{N}^{m}|m\rangle.
+\end{equation}
+These operators satisfy the commutation relation \(Z_{N}X_{N}=\omega_{N}X_{N}Z_{N}\). The same finite Weyl pair appears in the arithmetic tensor geometry study as the shift--character pair \((S_{s},M_{r})\), with \(X_{N}=S_{1}\) and \(Z_{N}=M_{1}\) up to the conventional sign of the Weyl phase. On the dual 3-torus the three axes carry independent copies of this pair, and the corresponding operator algebra is the threefold tensor product.
+
+The interaction-layer frame angle is discretized on the same circle: each lattice site \(m\in\mathbb{Z}/N\mathbb{Z}\) carries the frame angle \(\beta_{m}=\frac{2\pi m}{N}\), and the signed time factor is \(\Omega_{m}=\cos\beta_{m}\), taken without an absolute value.
+
+\begin{definition}[Null-site exclusion and minimal angular gap]
+\label{def:null-exclusion}
+On the usual lattice \(\beta_{m}=\frac{2\pi m}{N}\), the condition that excludes the singular sites \(\cos\beta_{m}=0\) of the time-reversal barriers (that is, \(\beta_{m}\equiv\pm\pi/2\pmod{2\pi}\)) is equivalent to \(4\nmid N\). The minimal angular gap \(\delta_{N}>0\) is then
+\begin{equation}
+  \delta_{N}
+  =
+  \begin{cases}
+    \dfrac{\pi}{2N} & \text{if \(N\) is odd}, \\[8pt]
+    \dfrac{\pi}{N}  & \text{if \(N\equiv 2\pmod{4}\)},
+  \end{cases}
+\end{equation}
+and \(|\Omega_{m}|\ge\sin\delta_{N}>0\) holds at every lattice site \(m\).
+\end{definition}
+
+\section{Arithmetic Multiscale Quantum Logic}
+\label{sec:arithmetic}
+
+The discrete dual circle of DST carries a natural product decomposition through prime factorization. This yields a noncommutative logic of coarse-graining scales and divisibility conditions that is absent from standard quantum logic. The construction is stated first on a single axis \(\mathcal{H}_{N}\) and then lifted axiswise to the dual 3-torus.
+
+\subsection{CRT Factorization and the Commutative Arithmetic Boolean Sublattice}
+\label{sec:crt}
+
+Let the prime factorization of the resolution be \(N=\prod_{p}p^{a_{p}}\). The Chinese-remainder ring isomorphism \(\mathbb{Z}/N\mathbb{Z}\cong\prod_{p}\mathbb{Z}/p^{a_{p}}\mathbb{Z}\) induces the tensor-product decomposition of the single-axis state space
+\begin{equation}
+  \mathcal{H}_{N}
+  =
+  \ell^{2}(\mathbb{Z}/N\mathbb{Z})
+  \cong
+  \bigotimes_{p}\ell^{2}(\mathbb{Z}/p^{a_{p}}\mathbb{Z}),
+\end{equation}
+and likewise decomposes the discrete Weyl pair \((X_{N},Z_{N})\) into a tensor product of local Weyl pairs, one for each prime \(p\). On the dual 3-torus the same factorization applies independently on each axis:
+\begin{equation}
+  \ell^{2}((\mathbb{Z}/N\mathbb{Z})^{3})
+  \cong
+  \Bigl(\bigotimes_{p}\ell^{2}(\mathbb{Z}/p^{a_{p}}\mathbb{Z})\Bigr)^{\otimes 3}.
+\end{equation}
+
+\begin{definition}[Divisibility projections]
+\label{def:divisibility}
+For a prime power \(p^{k}\) with \(p^{k}\mid N\), the frame-angle (position) divisibility projection \(P_{p,k}^{(X)}\) and the dual-phase (momentum) divisibility projection \(\widetilde{P}_{p,k}^{(Z)}\), the latter obtained through the discrete Fourier transform \(F_{N}\), are defined by
+\begin{equation}
+  P_{p,k}^{(X)}
+  :=
+  \sum_{\substack{m\in\mathbb{Z}/N\mathbb{Z}\\ p^{k}\mid m}}
+  |m\rangle\langle m|,
+  \qquad
+  \widetilde{P}_{p,k}^{(Z)}
+  :=
+  F_{N}^{\dagger}P_{p,k}^{(X)}F_{N}.
+\end{equation}
+The same formulae apply on each axis of \(\mathcal{H}_{N}^{\otimes 3}\).
+\end{definition}
+
+The operator \(P_{p,k}^{(X)}\) is the finite-lattice filter corresponding to the open ideal \(p^{k}\widehat{\mathbb{Z}}\) of the profinite integer ring \(\widehat{\mathbb{Z}}\cong\prod_{p}\mathbb{Z}_{p}\). Distinct such projections commute with one another.
+
+\begin{proposition}[Arithmetic Boolean sublattice]
+\label{prop:boolean}
+The family of frame-angle divisibility projections \(\{P_{p,k}^{(X)}\mid p^{k}\mid N\}\) satisfies idempotence \((P_{p,k}^{(X)})^{2}=P_{p,k}^{(X)}\), self-adjointness \((P_{p,k}^{(X)})^{\dagger}=P_{p,k}^{(X)}\), and, for distinct primes \(p\neq q\), the product rule
+\begin{equation}
+  P_{p,k}^{(X)}P_{q,l}^{(X)}=P_{p^{k}q^{l}}^{(X)}.
+\end{equation}
+Consequently the sublattice \(\mathcal{B}_{N}^{(X)}\subset\mathcal{L}(\mathcal{H}_{N})\) that they generate is a classical Boolean algebra satisfying the distributive law, and the meet \(\wedge\) corresponds to conjunction of divisibility conditions. The same Boolean structure holds axiswise on \(\mathcal{H}_{N}^{\otimes 3}\).
+\end{proposition}
+
+\subsection{Noncommutativity with Dual Divisibility Projections and Arithmetic Uncertainty}
+\label{sec:complementarity}
+
+If the frame-angle divisibility projections \(P_{p,k}^{(X)}\) and the dual-phase divisibility projections \(\widetilde{P}_{p,k}^{(Z)}\) are placed in one and the same proposition lattice \(\mathcal{L}_{\mathrm{arith}}(N)\), conjugacy under the discrete Fourier transform yields in general \([P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)}]\neq 0\), and the distributive law
+\begin{equation}
+  P_{p,k}^{(X)}\wedge\bigl(\widetilde{P}_{p,k}^{(Z)}\vee(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
+  \neq
+  \bigl(P_{p,k}^{(X)}\wedge\widetilde{P}_{p,k}^{(Z)}\bigr)
+  \vee
+  \bigl(P_{p,k}^{(X)}\wedge(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
+\end{equation}
+fails. This means that an essential trade-off exists between how finely the frame angle can be resolved at a prime power \(p^{k}\) and how sharply the period of the dual phase can be resolved. We call this structure \textbf{arithmetic complementarity}.
+
+\subsection{Finite Truncation and Quantitative Approximate Truth Values}
+\label{sec:truncation}
+
+The truncated projection that collects every prime-power condition of resolution at most \(B\) is defined by
+\begin{equation}
+  Q_{B}:=\bigwedge_{p^{k}\le B}P_{p,k}^{(X)}.
+\end{equation}
+When an infinite-resolution proposition of the \(\widehat{\mathbb{Z}}\) limit is tested on a finite lattice of size \(N\), the arithmetic false-positive rate \(\varepsilon_{B}\) produced by the truncation \(Q_{B}\) is controlled by a Markov-type bound involving the Chebyshev function \(\psi(B)=\log\operatorname{lcm}(1,\dots,B)\) and the expected cyclic distance \(\mu\):
+\begin{equation}
+  \varepsilon_{B}\le\mu\,e^{-\psi(B)}.
+\end{equation}
+DST arithmetic quantum logic therefore functions as a quantitative logic that carries, besides binary truth values, an approximate fidelity lower bound at finite resolution.
+
+\section{Signed Time Factor, Causal Polarity, and Temporal Quantum Logic}
+\label{sec:signed-time}
+
+Standard quantum temporal logic treats only a one-way or time-symmetric order generated by a time-evolution unitary \(U(t)\). In DST the signed time factor \(\Omega=\cos\beta\) switches the orientation of proper time (\(d\tau=\Omega\,dt\)), so propositions acquire a causal-polarity structure.
+
+\subsection{Conservation of a Nonnegative Probability Measure and Polarized Propositions}
+\label{sec:polarity}
+
+The Dirac Hamiltonian on the flat usual chart, written with the signed time factor \(\Omega(\mathbf{x})\), is
+\begin{equation}
+  H_{\Omega}=\Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega+m\Omega\beta_{D}.
+\end{equation}
+The operator \(H_{\Omega}\) remains Hermitian in the negative-time region \(\Omega<0\), and it strictly preserves nonnegativity of the Born probability density together with conservation of total probability. The extension of quantum logic in DST therefore proceeds by attaching \textbf{causal polarity} as an attribute of propositions, while keeping the probability measure in \([0,1]\).
+
+\begin{definition}[Causal polarity and time-reversal involution]
+\label{def:polarity}
+For each lattice site \(m\) of a discrete dual circle satisfying \(4\nmid N\), define the causal-polarity map \(\sigma:\mathbb{Z}/N\mathbb{Z}\to\{+1,-1\}\) by \(\sigma(m):=\operatorname{sgn}(\cos\beta_{m})\). The frame-angle state space then decomposes as a direct sum of a positive-time subspace \(\mathcal{H}_{+}\) and a negative-time subspace \(\mathcal{H}_{-}\),
+\begin{equation}
+  \ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}.
+\end{equation}
+Furthermore, the antiunitary or unitary involution \(\tau\) induced by the dual map \(X\mapsto Xi\) of the biquaternion algebra \(\mathrm{Cl}(3,1)\) exchanges \(\mathcal{H}_{+}\) and \(\mathcal{H}_{-}\), and assigns to each proposition \(P\in\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) the polarity-reversed proposition \(\tau(P)\).
+\end{definition}
+
+The proposition lattice of DST therefore carries two independent involutions: the orthocomplement \(P\mapsto P^{\perp}\) and the time-reversal involution \(P\mapsto\tau(P)\).
+
+\subsection{Bidirectional Temporal Modalities Guaranteed by the Horizonless Condition}
+\label{sec:temporal}
+
+In a system that possesses a general-relativistic event horizon, propositions inside the horizon are in principle unverifiable for an exterior observer, and the accessibility relation of temporal logic is severed into a one-way relation. In DST, by contrast, the null-site exclusion \(4\nmid N\) guarantees \(|\Omega|\ge\sin\delta_{N}>0\), so the local coordinate speed of light \(|d\mathbf{x}/dt|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) never vanishes.
+
+Consequently, even a signal or quantum state that enters a strong-field region of radius \(R\) (a multilayer torsion star) can travel back and forth between positive-time and negative-time layers within the finite coordinate-time ceiling
+\begin{equation}
+  T_{\mathrm{return}}\le\frac{2R}{c\sin^{2}\delta_{N}}.
+\end{equation}
+Logically, this means that the temporal modal operators ``eventually reachable'' (\(\Diamond\)) and ``necessarily returnable in finite time'' (\(\Box_{\mathrm{ret}}\)) close on a reversible Kripke accessibility relation, without interruption by singularities or information loss.
+
+\section{Two-Layer Effect Algebra and Quantum Contextuality}
+\label{sec:effects}
+
+In DST a quantum state resides in the dual interior \(\mathcal{H}_{\mathrm{dual}}(N)\) and is projected onto the relational distance \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_{b}-\mathbf{x}_{a}\|\) of the flat usual chart, and onto macroscopic observables, through the future light-cone filter \(m(u)\), the convex-hull mean width \(\mathcal{W}_{\phi}\), and the bounded nonlinear factor \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\).
+
+\subsection{Avoiding the Two-Dimensional Exception and Gleason--Kochen--Specker Contextuality}
+\label{sec:gleason}
+
+A single \(\mathrm{SU}(2)\) spinor space \(\mathbb{C}^{2}\) is two-dimensional, so Gleason's theorem does not apply and noncontextual hidden-variable models cannot be excluded. The dual interior of DST, \(\mathcal{H}_{\mathrm{dual}}(N)=\mathbb{C}^{2}\otimes\ell^{2}(\mathbb{Z}/N\mathbb{Z})^{\otimes 3}\), has dimension \(2N^{3}\ge 250\ge 3\) whenever \(N>4\).
+
+\begin{theorem}[Contextuality and uniqueness of states on the DST dual interior]
+\label{thm:gleason-ks}
+Let \(N>4\). Every completely additive probability measure \(\mu\) on the projection lattice \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) of the dual interior is uniquely represented as a linear trace measure \(\mu(P)=\operatorname{Tr}(\rho P)\) for a density operator \(\rho\) (Gleason's theorem). Moreover, \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) strictly exhibits Kochen--Specker quantum contextuality.
+\end{theorem}
+
+\subsection{Filtered Two-Layer Effect Algebra and the No-Signalling Condition}
+\label{sec:two-layer}
+
+A sharp projection proposition \(P\in\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) of the interior, upon passing through the future light-cone filter \(m(u)\) and coarse-graining onto the flat usual chart, is in general sent to an effect operator with continuous weights (\(0\le E\le I\)) rather than to a sharp projection.
+
+Formulating the passage from the interior layer to the usual-chart layer as the dual map \(\mathcal{E}^{*}:\mathcal{E}(\mathcal{H}_{\mathrm{obs}})\to\mathcal{E}(\mathcal{H}_{\mathrm{dual}}(N))\) of a linear CPTP channel in the Heisenberg picture yields the following two-layer structure.
+\begin{itemize}
+  \item \textbf{Interior layer (sharp projection lattice).} The orthomodular lattice on \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\). It carries arithmetic complementarity and the causal-polarity involution.
+  \item \textbf{Usual-chart layer (filtered effect algebra).} A family of effects depending on the future light-cone filter \(m(u)\) and on the geometric parameters \((\beta,\Omega,\mathcal{W}_{\phi})\). Probability assignment is the affine (linear) map \(\rho\mapsto\operatorname{Tr}(\rho\,\mathcal{E}^{*}(E))\).
+\end{itemize}
+This separation yields a consistent system that retains the non-additivity of spatial geometry (the nonlinearity of \(\mathcal{W}_{\phi}\) and of the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=U\)) while leaving the no-signalling condition of quantum probability intact.
+
+\section{Mathematical Problems and Boundary Conditions}
+\label{sec:problems}
+
+To complete DST quantum logic as a full axiom system and a formal proof, the following four mathematical problems must be solved and fixed explicitly.
+
+\subsection{Problem 1: Compatibility of Null-Site Exclusion (\(4\nmid N\)) with Lattice Inclusion Hierarchies}
+\label{sec:problem-null}
+
+When a hierarchy of proposition lattices is built by raising the coarse-graining resolution \(B\), adopting the least common multiple \(D_{B}=\operatorname{lcm}(1,\dots,B)\) itself as \(N\) collides with null-site exclusion: for \(B\ge 4\) one has \(4\mid D_{B}\).
+\begin{itemize}
+  \item \textbf{Limitation of a half-shift lattice.} The half-shift \(\beta_{m}=\frac{2\pi(m+1/2)}{N}\) avoids \(\cos\beta_{m}=0\) even when \(4\mid N\). Raising the resolution from \(N_{1}\) to \(N_{2}\) with \(N_{1}\mid N_{2}\), however, fails to include the old lattice sites among the new ones, so the natural embedding of proposition lattices \(\mathcal{L}_{N_{1}}\hookrightarrow\mathcal{L}_{N_{2}}\) is broken.
+  \item \textbf{Design by products of odd prime powers.} To preserve the lattice inclusion hierarchy strictly, it is rational to restrict the \(2\)-adic valuation to \(v_{2}(N)\le 1\) and to adopt the odd-prime-power product \(D_{B}^{\mathrm{odd}}:=\operatorname{lcm}\{p^{k}\le B\mid p\text{ is an odd prime}\}\) (or \(N=2D_{B}^{\mathrm{odd}}\)), placing a causality-derived truncation only on the \(p=2\) sector.
+\end{itemize}
+
+\subsection{Problem 2: Strict Separation of Projective Non-additivity from Linearity of Probability Measures}
+\label{sec:problem-linearity}
+
+The relational distance, the convex-hull mean width \(\mathcal{W}_{\phi}\), and the construction of \(\Omega=\cos\beta\) in arithmetic tensor geometry are intrinsically non-additive and nonlinear. By contrast, the state space of quantum logic (the assignment of probabilities to propositions) must be strictly affine (linear). Importing non-additivity into the probability measure itself would break the no-signalling condition. Non-additivity must therefore be confined to the geometric parameters that index propositions, and linearity of the state map must be fixed as an axiom.
+
+\subsection{Problem 3: Direction of the Limit (Pontryagin Duality of \(\mathbb{Q}/\mathbb{Z}\) and \(\widehat{\mathbb{Z}}\))}
+\label{sec:problem-limit}
+
+Sending the resolution \(N\) of the discrete dual circle to infinity admits two distinct directions, corresponding to Pontryagin duality.
+\begin{itemize}
+  \item Refinement of the frame-angle lattice is the inductive limit \(\varinjlim\mathbb{Z}/N\mathbb{Z}\cong\mathbb{Q}/\mathbb{Z}\). As a proposition lattice this corresponds to the inductive limit of finite-dimensional projection lattices (an AF-algebraic union of discrete propositions).
+  \item The shift and internal-label side is the projective limit \(\varprojlim\mathbb{Z}/N\mathbb{Z}\cong\widehat{\mathbb{Z}}\). On the dual 3-torus the same limit is \(\varprojlim(\mathbb{Z}/N\mathbb{Z})^{3}\cong\widehat{\mathbb{Z}}^{3}\), corresponding to the projection lattice of a continuous von Neumann algebra on \(L^{2}(\widehat{\mathbb{Z}})\), or on \(L^{2}(\widehat{\mathbb{Z}}^{3})\) for the three-axis interior.
+\end{itemize}
+When the logical system is discussed in the infinite-resolution limit, these two directions must be kept distinct. A closed algebraic axiom system should first be established at finite \(N\), and the topology of the limiting passage should then be stated explicitly.
+
+\subsection{Problem 4: Exponential Trade-off between Arithmetic Truncation Error and the Return-Time Ceiling}
+\label{sec:problem-tradeoff}
+
+If the resolution \(N\) of the physical discrete lattice and the arithmetic truncation parameter \(B\) are coupled directly by \(N=D_{B}^{\mathrm{odd}}\), the minimal angular gap becomes \(\delta_{N}\sim\pi/D_{B}^{\mathrm{odd}}\sim\pi e^{-\psi(B)}\). One then obtains the exponential trade-off
+\begin{equation}
+  \varepsilon_{B}\le\mu\,e^{-\psi(B)},
+  \qquad
+  T_{\mathrm{return}}\le\frac{2R}{c\sin^{2}\delta_{N}}\approx\frac{2R}{\pi^{2}c}\,e^{2\psi(B)}.
+\end{equation}
+Raising the arithmetic verification accuracy therefore increases the return-time ceiling of temporal logic at twice the exponential rate. The physical lattice resolution \(N\) and the logical or numerical truncation threshold \(B\) should accordingly be treated as independent parameters.
+
+\section{Research Plan for Formalization and Numerical Verification}
+\label{sec:plan}
+
+Exploiting the hybrid organization of the existing DST repository---Lean~4 algebraic formalization assets (the discrete Heisenberg--Weyl representation modules) and the Python verification base (\texttt{calc/}, \texttt{verify/}, and \texttt{lab/})---we construct a prototype in the following two stages.
+
+\subsection{Minimal Axiom System and Four Basic Theorems in Lean~4}
+\label{sec:lean}
+
+The following four theorems, which close by finite-dimensional algebraic computation and avoid heavy analytic number theory, are to be implemented in the Lean~4 core.
+\begin{enumerate}
+  \item \textbf{Null-site exclusion and polarity decomposition.} Under \(4\nmid N\), \(|\cos\beta_{m}|\ge\sin\delta_{N}>0\) holds, no degenerate proposition (\(\Omega=0\)) exists, and \(\ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}\) is a direct-sum decomposition.
+  \item \textbf{CRT factorization of the discrete Weyl pair.} For coprime \(m_{1},m_{2}\), the tensor-product decomposition of \((X_{m_{1}m_{2}},Z_{m_{1}m_{2}})\) and preservation of the commutation relation, including the axiswise lift to \(\mathcal{H}_{N}^{\otimes 3}\).
+  \item \textbf{Divisibility-projection lattice and failure of distributivity.} The projections \(P_{p,k}^{(X)}\) form a Boolean sublattice, and an explicit counter-example is constructed in which distributivity fails once \(\widetilde{P}_{p,k}^{(Z)}\) is adjoined.
+  \item \textbf{Finite-lattice Markov bound.} The false-positive upper bound for the truncated projection \(Q_{B}\) and the return-time ceiling are stated as separate estimates.
+\end{enumerate}
+
+\subsection{Numerical Verification of Contextuality and the Trade-off in Python}
+\label{sec:python}
+
+On \texttt{lab/} and \texttt{verify/}, the quantitative behaviour of the truncation error \(\varepsilon_{B}\) and the return-time ceiling \(T_{\mathrm{return}}\) is evaluated for the odd-prime-power product \(N=D_{B}^{\mathrm{odd}}\). Concrete Kochen--Specker-type and Bell-type contextuality inequalities are then constructed on \(\mathcal{H}_{\mathrm{dual}}(N)\) from the frame-angle and dual-phase divisibility projections, and the degree of arithmetic contextuality specific to DST is checked numerically. Physical constants and observational inputs remain strictly separated from algebraic derivation, and consistency with the data ledger is maintained.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper has formulated three axes that extend standard Birkhoff--von Neumann quantum logic into Double Spacetime Theory: an arithmetic noncommutative lattice, causal polarity and bidirectional temporal logic associated with signed time, and a two-layer effect algebra mediated by the future light-cone filter. The linear CPTP structure of DST and the discrete Weyl pair provide a firm foundation for integrating number-theoretic coarse-graining and negative-time dynamics into the logical system while preserving the consistency of quantum probability. The most effective next step is to proceed, in light of the four boundary problems organized here (in particular the compatibility of \(4\nmid N\) with lattice inclusion hierarchies, and the separation of \(N\) from \(B\)), to formal proofs of the minimal axiom system in Lean~4 and to numerical verification of contextuality in Python.
+
+\end{document}
