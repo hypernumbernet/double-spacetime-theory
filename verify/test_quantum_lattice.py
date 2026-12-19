@@ -1,7 +1,7 @@
-"""Dimensionless one-axis tests for Problem 1 of dst-extended-quantum-logic.
+"""Dimensionless one-axis tests for Problems 1 and 3 of dst-extended-quantum-logic.
 
 Enumerate small grids in turns independently of the integer criteria in
-Discrete/Resolution.lean. Only the signed cosine check converts to radians.
+Discrete/Resolution.lean. Fourier phases and signed cosines use radians.
 """
 
 from fractions import Fraction
@@ -127,6 +127,62 @@ def test_angle_corner_vs_unital_amplification() -> None:
     assert not np.array_equal(j @ (np.eye(n) - p) @ j.T, np.eye(fine) - j @ p @ j.T)
     assert np.array_equal(np.kron(np.eye(3), p), q)
     assert np.array_equal(np.kron(np.eye(3), np.eye(n) - p), np.eye(fine) - q)
+
+
+@pytest.mark.parametrize("b,c", [(5, 6), (5, 7), (8, 9)])
+def test_fourier_refinement_on_every_old_basis_vector(b: int, c: int) -> None:
+    """Identity, a new prime, and a higher power of an existing prime."""
+    for n, fine in zip(resolutions(b)[1:], resolutions(c)[1:]):
+        r = fine // n
+        assert r % 2 == 1
+        cols = [angle_image(n, fine, m) for m in range(n)]
+        rows = [residue_label(n, fine, k) for k in range(fine)]
+        j = np.zeros((fine, n))
+        j[cols, np.arange(n)] = 1
+        fj = np.fft.fft(j, axis=0, norm="ortho")
+        # Direct character evaluation on the quotient, including the sign.
+        phase = np.outer(rows, np.arange(n)) % n
+        vf = np.exp(-1j * tau * phase / n) / np.sqrt(n) / np.sqrt(r)
+        assert_abs_close(np.abs(fj - vf), 0)
+
+        k = np.arange(fine)
+        for d in ([3] if n % 2 else [2, 3, 6]):
+            masked = fj * (k % d == 0)[:, None]
+            dual = np.fft.ifft(masked, axis=0, norm="ortho")
+            # Translate the *old* labels before embedding the subgroup average.
+            expected = sum(np.roll(j, -t * (n // d), axis=1) for t in range(d)) / d
+            assert_abs_close(np.abs(dual - expected), 0)
+            if d == 2:
+                # Even-label projection and half-turn average still fail to commute on |0>.
+                commutator = (k % 2 == 0) * dual[:, 0] - dual[:, 0]
+                assert_abs_close(np.linalg.norm(commutator), 0.5)
+
+        signed = omega(tau * k / fine)
+        assert_abs_close(signed[cols], omega(tau * np.arange(n) / n))
+        if n % 2 == 0:
+            shifted = np.roll(j, fine // 2, axis=0)
+            assert np.array_equal(shifted, np.roll(j, n // 2, axis=1))
+            assert_abs_close(signed[:, None] * shifted, -shifted * signed[cols])
+            fa = np.fft.fft(shifted, axis=0, norm="ortho")
+            assert_abs_close(np.abs(fa - (-1) ** k[:, None] * fj), 0)
+
+
+def test_fixed_angle_tests_stabilize_on_old_subspaces() -> None:
+    """Use exact labels even when the fine grid is too large to enumerate."""
+    for b in (5, 8):
+        old = resolutions(b).odd
+        for u in (1, 3, 5, 9, 15):
+            # Once old*u divides the odd LCM, the ratio absorbs all of u.
+            for c in (old * u, old * u + 2):
+                for n, fine in zip(resolutions(b)[1:], resolutions(c)[1:]):
+                    assert pulled_divisor(n, fine, u) == 1
+                    if n % 2 == 0:
+                        assert pulled_divisor(n, fine, 2 * u) == 2
+                    for m in range(n):
+                        label = angle_image(n, fine, m)
+                        assert label % u == 0
+                        if n % 2 == 0:
+                            assert (label % (2 * u) == 0) == (m % 2 == 0)
 
 
 def test_invalid_resolutions_and_divisors() -> None:

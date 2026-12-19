@@ -50,6 +50,11 @@ whereas two half-shifted grids are nested exactly for odd \(r\). On the ordinary
 grid the same-angle inclusion preserves a fixed test \(d\mid m\), \(d\mid N\),
 exactly when \(\gcd(d,r)=1\). A different, unital inclusion preserves all such
 tests. We construct nested null-free resolutions admitting a polarity exchange.
+We identify the discrete angle groups and their compact duals for the odd
+and doubled-odd hierarchies. Under same-angle refinement a fixed odd
+divisibility test converges strongly to the identity, whereas its Fourier
+conjugate retains a nontrivial subgroup average for every odd divisor greater
+than one. On the doubled branch a noncommuting pair survives at modulus two.
 For a fixed geometric setting we characterize finite-dimensional probabilities
 that are independent of the ensemble decomposition. The light-cone filter is
 quadratic in a spinor but linear in its density matrix. For binary responses
@@ -179,7 +184,10 @@ For a prime power \(p^{k}\) with \(p^{k}\mid N\), the frame-angle (position) div
 The same formulae apply on each axis of \(\mathcal{H}_{N}^{\otimes 3}\).
 \end{definition}
 
-The operator \(P_{p,k}^{(X)}\) is the finite-lattice filter corresponding to the open ideal \(p^{k}\widehat{\mathbb{Z}}\) of the profinite integer ring \(\widehat{\mathbb{Z}}\cong\prod_{p}\mathbb{Z}_{p}\). Distinct such projections commute with one another.
+Under reduction of labels, \(P_{p,k}^{(X)}\) tests the image of the open ideal
+\(p^{k}\widehat{\mathbb{Z}}\) of \(\widehat{\mathbb{Z}}\cong\prod_{p}\mathbb{Z}_{p}\).
+Distinct such projections commute. Same-angle inclusion has a different
+limit (Section~\ref{sec:problem-limit}).
 
 \begin{proposition}[Arithmetic Boolean sublattice]
 \label{prop:boolean}
@@ -308,7 +316,9 @@ Affineness alone does not impose locality on a joint operation.
 \section{Mathematical Problems and Boundary Conditions}
 \label{sec:problems}
 
-We address the first two problems at finite resolution and specify the scope of the remaining two.
+We treat the first two problems at finite resolution, construct the dual
+limits of the two null-free hierarchies in Problem~3, and specify what is
+needed to formulate the trade-off in Problem~4.
 
 \subsection{Problem 1: Compatibility of Null-Site Exclusion (Resolution Not Divisible by Four) with Lattice Inclusion Hierarchies}
 \label{sec:problem-null}
@@ -491,15 +501,182 @@ are proportional to \(w_i D(p_i)\), not \(w_i\). Its conditional yes rate
 is then \(h(\sum_i w_i p_i)\), independent of the decomposition. Equation~\eqref{eq:signed-gap}
 requires changing the component responses while keeping their original weights.
 
-\subsection{Problem 3: Direction of the Limit (Pontryagin Duality of Rationals Modulo Integers and the Profinite Integers)}
+\subsection{Problem 3: Dual Limits of the Null-Free Hierarchies}
 \label{sec:problem-limit}
 
-For the unrestricted divisibility system of all resolutions there are two directions, corresponding to Pontryagin duality. The following group identifications do not apply unchanged to \(O_B\) or \(E_B\): neither sequence is cofinal, since no term is divisible by four.
-\begin{itemize}
-  \item Refinement of the frame-angle lattice by \(m\mapsto rm\) gives \(\varinjlim\mathbb{Z}/N\mathbb{Z}\cong\mathbb{Q}/\mathbb{Z}\). Its same-angle projection maps preserve only relative orthocomplements.
-  \item The shift and internal-label side is the projective limit \(\varprojlim\mathbb{Z}/N\mathbb{Z}\cong\widehat{\mathbb{Z}}\). On the dual 3-torus the same limit is \(\varprojlim(\mathbb{Z}/N\mathbb{Z})^{3}\cong\widehat{\mathbb{Z}}^{3}\), corresponding to the projection lattice of a continuous von Neumann algebra on \(L^{2}(\widehat{\mathbb{Z}})\), or on \(L^{2}(\widehat{\mathbb{Z}}^{3})\) for the three-axis interior.
-\end{itemize}
-When the logical system is discussed in the infinite-resolution limit, these two directions must be kept distinct. A closed algebraic axiom system should first be established at finite \(N\), and the topology of the limiting passage should then be stated explicitly.
+Write \(C_N=\mathbb Z/N\mathbb Z\). For \(M=rN\) the two maps of
+Problem~1 go in opposite directions:
+\[
+ i_{N,M}:C_N\longrightarrow C_M,\quad m\longmapsto rm,
+ \qquad q_{M,N}:C_M\longrightarrow C_N,\quad k\longmapsto k\bmod N .
+\]
+Over all resolutions their direct and inverse limits are respectively
+\(\mathbb Q/\mathbb Z\) and \(\widehat{\mathbb Z}\). Neither null-free
+hierarchy is cofinal in this system. In particular, retaining a half-turn
+does not require retaining the full ring of \(2\)-adic integers.
+
+\begin{theorem}[Branchwise Pontryagin duality]
+\label{thm:branch-duality}
+Let \(A=\varinjlim_i C_N\) have the discrete topology and
+\(K=\varprojlim_q C_N\) the inverse-limit topology. On the odd branch
+\(N=O_B\) these groups are
+\[
+ A_o=\{a\in\mathbb Q/\mathbb Z:\operatorname{ord}(a)\text{ is odd}\},
+ \qquad K_o=\prod_{p\ne 2}\mathbb Z_p .
+\]
+On the doubled branch \(N=E_B\) they are
+\[
+ A_e=A_o\oplus\{0,1/2\}\subset\mathbb Q/\mathbb Z,\qquad
+ K_e=K_o\times C_2 .
+\]
+On either branch the following pairing identifies each group with the
+continuous character group of the other:
+\begin{equation}
+ \chi_a(x)=\exp(-2\pi i m x_N/N),\qquad
+ a=m/N\bmod 1,\quad x=(x_N)_N\in K .
+ \label{eq:branch-pairing}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The map \(m\mapsto m/N\bmod 1\) identifies \(i_{N,M}\) with inclusion.
+Every positive odd integer \(u\) divides \(O_B\) once \(B\ge u\).
+Thus the reduced denominators on the two branches are respectively the
+odd integers and the integers not divisible by four. In the second case
+an element of order \(2u\), \(u\) odd, differs from \(1/2\) by an element
+of odd order. The two summands intersect trivially. Both unions are dense
+in the usual circle since the mesh tends to zero, but their direct-limit
+topology is discrete: every subset pulls back to an open set at each stage.
+
+By CRT, compatible residues specify a \(p\)-adic integer at every odd
+prime, since all powers of that prime eventually occur. The doubled branch
+also specifies one residue modulo two. Conversely these data reconstruct
+each \(x_N\) by CRT, continuously in both directions since every finite
+coordinate uses only finitely many residues.
+
+Replacing \(m,N\) by \(rm,rN\) in Eq.~\eqref{eq:branch-pairing} leaves the
+phase unchanged modulo \(2\pi\). Characters of \(A\) restrict to characters
+of the cyclic stages, whose unique labels therefore form a compatible
+family \(x\). The compact-open topology here is pointwise convergence on
+finite sets, exactly the inverse-limit topology. Conversely, a continuous
+character of \(K\) sends some open subgroup \(\ker(x\mapsto x_N)\) into
+the open right semicircle. The only subgroup of the circle contained there
+is trivial, so the character factors through \(C_N\) and equals \(\chi_a\).
+The same semicircle condition on all of compact \(K\) isolates the trivial
+character, giving the discrete dual topology.
+\end{proof}
+
+\begin{theorem}[Fourier transport]
+\label{thm:fourier-transport}
+With counting measure on \(C_N\), let
+\[
+ (F_N f)(k)=N^{-1/2}\sum_{m\in C_N}e^{-2\pi i km/N}f(m),
+ \qquad (V_{N,M}g)(k)=r^{-1/2}g(q_{M,N}k).
+\]
+For the same-angle isometry \(J=J_{N,M}\) of Theorem~\ref{thm:transport},
+\begin{equation}
+ F_M J=V_{N,M}F_N,\qquad
+ \mathcal F:\ell^2(A)\xrightarrow{\ \simeq\ } L^2(K,\mu),
+ \quad \mathcal F|a\rangle=\chi_a ,
+ \label{eq:fourier-limit}
+\end{equation}
+where \(\mu\) is Haar probability measure and \(\mathcal F\) is unitary.
+\end{theorem}
+\begin{proof}
+Each residue has \(r\) lifts, so \(V_{N,M}\) is isometric. On \(|m\rangle\)
+both sides give \(M^{-1/2}\exp(-2\pi i km/N)\) at \(k\). Embed the angle
+space by \(U_N|m\rangle=|m/N\rangle\) and the residue space by
+\((W_Ng)(x)=\sqrt N\,g(x_N)\). Each fiber has measure \(1/N\), and
+\(U_M J=U_N,\ W_M V_{N,M}=W_N\). Hence \(W_N F_N\) defines an isometry
+on the union of the angle spaces, which contains every finitely supported
+vector. Its range contains all functions depending on a finite quotient.
+These functions separate points, contain constants and are closed under
+products and conjugation, so they are uniformly dense in \(C(K)\) and
+dense in \(L^2(K,\mu)\). This proves surjectivity after completion.
+\end{proof}
+
+Tensoring three copies gives the transform from \(\ell^2(A^3)\) to
+\(L^2(K^3,\mu^{\otimes3})\), with the identity on the spinor factor.
+Any three finite stages admit a common refinement. The map \(V_{N,M}\)
+embeds vectors; it is not the unital map \(\Phi_{N,M}\) on matrices.
+The group limits alone do not select a von Neumann algebra of observables.
+
+\begin{proposition}[Which divisibility tests survive?]
+\label{prop:limit-tests}
+Fix \(d\) dividing some stage, and use the tail on which \(d\mid N\).
+On the residue side the test is multiplication by
+\(\mathbf 1_{dK}\), where \(dK=\{x:x_N=0\bmod d\}\) has measure \(1/d\).
+On the angle side its Fourier conjugate is the projection
+\begin{equation}
+ R_d=\mathcal F^\dagger \mathbf 1_{dK}\mathcal F
+     =\frac1d\sum_{t=0}^{d-1}T_{t/d},
+ \qquad T_b|a\rangle=|a+b\rangle .
+ \label{eq:subgroup-average}
+\end{equation}
+In contrast, the angle-diagonal tests extended by zero satisfy
+\begin{equation}
+ \operatorname*{s-lim}_{B\to\infty} U_N P_d^N U_N^\dagger
+ =\begin{cases}
+ I & d\text{ odd},\\
+ S & d\text{ even (doubled branch only)},
+ \end{cases}
+ \qquad S|a\rangle=\mathbf 1_{A_o}(a)|a\rangle .
+ \label{eq:angle-strong-limit}
+\end{equation}
+Neither convergence is in operator norm.
+\end{proposition}
+\begin{proof}
+The description of \(dK\) follows coordinatewise from Theorem~\ref{thm:branch-duality}.
+Reduction modulo \(d\) is onto, so its fibers have equal measure.
+By Theorem~\ref{thm:transport}, \(P_d^M V_{N,M}=V_{N,M}P_d^N\).
+Equivalently \(\mathbf 1_{dK} W_N=W_N P_d^N\), whence
+\(R_d U_N=U_N F_N^\dagger P_d^N F_N\).
+Translation by \(t/d\) becomes multiplication by \(\chi_{t/d}\);
+the average of these \(d\) roots of unity is one for \(d\mid x_N\)
+and zero otherwise. This proves Eq.~\eqref{eq:subgroup-average}.
+
+Now fix an old angle \(a=m/N_0\) at \(N_0=O_{B_0}\) or \(2O_{B_0}\).
+Write \(d=u\) or \(2u\), \(u\) odd. For sufficiently large \(B\),
+\(O_{B_0}u\mid O_B\), so \(r=N/N_0\) is odd and divisible by \(u\).
+The new label \(rm\) always passes the odd test. It passes the even
+test precisely for \(m\) even, equivalently \(a\in A_o\) on the doubled
+branch. Thus the projections eventually agree with the stated limit on
+each finitely supported vector. Their uniform norm bound of one gives
+strong convergence. At every finite stage there is an odd-order angle
+outside its image; its unit vector is fixed by the limit but killed by the
+zero extension. This rules out norm convergence in both cases.
+\end{proof}
+
+For example, at \(210\to630\) the tests \(d=3,6\) on the old angles
+reduce to the identity and the even-label test, respectively.
+In the doubled limit \(R_2=(I+T_{1/2})/2\) and
+\[
+ [S,R_2]|0\rangle=-\tfrac12|1/2\rangle .
+\]
+Thus a noncommuting pair remains even though every fixed odd
+angle-diagonal test has become trivial.
+
+\begin{proposition}[Polarity without a uniform gap]
+On either branch let \(\Omega|a\rangle=\cos(2\pi a)|a\rangle\).
+Then \(\ker\Omega=0\) but \(0\) belongs to its continuous spectrum.
+On the doubled branch the finite involutions \(A_N\) induce \(T_{1/2}\),
+which exchanges the positive and negative spectral subspaces and acts
+under \(\mathcal F\) by multiplication by \((-1)^{x_2}\), where \(x_2\)
+is the reduction modulo two.
+\end{proposition}
+\begin{proof}
+Same-angle inclusion preserves the signed cosine and hence both sign
+projections. Neither \(1/4\) nor \(3/4\) lies in \(A\), so no diagonal
+entry vanishes. Yet the angles approach \(1/4\) arbitrarily closely.
+The corresponding unit vectors have images of arbitrarily small norm;
+the range contains all finitely supported vectors but cannot be all of
+\(\ell^2(A)\) by the bounded inverse theorem. On the doubled branch,
+\(U_N A_N=T_{1/2}U_N\) and \(\Omega T_{1/2}=-T_{1/2}\Omega\).
+Equation~\eqref{eq:branch-pairing} gives \(\chi_{1/2}(x)=(-1)^{x_2}\).
+On the odd branch \(1/2\notin A_o\), so there is no such translation.
+Both sign subspaces are nevertheless countably infinite-dimensional
+by density in the circle; an abstract unitary exchange of their bases
+is possible and need not implement a half-turn.
+\end{proof}
 
 \subsection{Problem 4: Exponential Trade-off between Arithmetic Truncation Error and the Return-Time Ceiling}
 \label{sec:problem-tradeoff}
@@ -523,6 +700,13 @@ The two-spinor case of Eq.~\eqref{eq:remote-marginal} for pure inputs is
 covered by \path{cptp_channel_exact_no_signalling} in
 \path{Quantum/CollapseGravity.lean}. The general representation and steering
 arguments are proofs in this paper, not Lean formalizations.
+
+For Problem~3, \path{Discrete/Refinement.lean} proves the two denominator
+criteria, stabilization on old labels in Eq.~\eqref{eq:angle-strong-limit},
+compatibility of finite characters under refinement, and the half-turn
+label and character identities. The topological duality, Hilbert space
+completion, strong convergence and spectral assertions are proved here,
+not in Lean.
 
 \subsection{Minimal Axiom System and Four Basic Theorems in Lean~4}
 \label{sec:lean}
@@ -548,6 +732,13 @@ input and output dimensions, and compute both ensembles directly from the
 singlet. The comparison with Eq.~\eqref{eq:signed-gap} includes equal weights,
 both signs of \(\Omega\) and the scalar boundary.
 
+For Problem~3, \path{verify/test_quantum_lattice.py} checks
+Eq.~\eqref{eq:fourier-limit} at finite stages on every old basis vector
+for \(B=5\to6,5\to7,8\to9\) on both branches. It compares the FFT with
+direct character evaluation, the conjugated masks with translation
+averages, and the doubled half-turn with the parity character. Exact
+integer tests check stabilization without allocating the fine grid.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
@@ -558,7 +749,14 @@ to a unique effect for each binary test. Spinor interference is compatible
 with this criterion. Unequal componentwise reweighting fails it for every
 nonscalar effect. In the signed example the polarity reversal exchanges
 the two responses but leaves their preparation gap unchanged. Deriving a
-measurement channel from a specific geometry, specifying the limiting maps,
-and comparing truncation with an independent target remain open.
+measurement channel from a specific geometry and comparing truncation
+with an independent target remain open.
+
+The null-free limits retain all odd prime powers and at most one factor
+of two. Fourier transport preserves residue tests as subgroup averages,
+while fixed odd angle tests converge strongly to the identity. The extra
+factor of two supports both a noncommuting pair of projections and the
+half-turn exchanging time polarities. Neither branch has a uniform
+positive lower bound on the magnitude of the signed time factor.
 
 \end{document}
