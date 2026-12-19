@@ -52,6 +52,7 @@ import DoubleSpacetimeTheory.Electromagnetism.Breit
 -- Quantum (incl. PaperVerification → A)
 import DoubleSpacetimeTheory.Quantum.Spinor
 import DoubleSpacetimeTheory.Quantum.Entanglement
+import DoubleSpacetimeTheory.Quantum.ExtendedLogic
 import DoubleSpacetimeTheory.Quantum.Dirac
 import DoubleSpacetimeTheory.Quantum.DiracGravity
 import DoubleSpacetimeTheory.Quantum.CollapseGravity

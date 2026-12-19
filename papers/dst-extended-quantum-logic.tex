@@ -43,7 +43,18 @@ and Two-Layer Effect Algebras}
 \maketitle
 
 \begin{abstract}
-We study three extensions of Birkhoff--von Neumann quantum logic in Double Spacetime Theory (DST): arithmetic propositions on a finite dual circle, causal polarity from the signed factor \(\Omega=\cos\beta\), and a two-layer effect algebra with linear quantum probabilities. We classify finite refinements that avoid null sites and distinguish preservation of angles from preservation of divisibility. Under refinement \(N\to rN\), the ordinary grid retains every angle, whereas two half-shifted grids are nested exactly for odd \(r\). On the ordinary grid the same-angle inclusion preserves a fixed divisibility test \(d\mid m\), \(d\mid N\), exactly when \(\gcd(d,r)=1\). A different, unital inclusion preserves all such tests. We construct nested null-free resolutions admitting a polarity exchange, and identify which finite truncation predicates they support. We also specify the remaining questions about probabilistic linearity, dual limits and return-time estimates.
+We study arithmetic propositions on a finite dual circle, causal polarity from
+\(\Omega=\cos\beta\), and a two-layer effect algebra in Double Spacetime Theory
+(DST). Under refinement \(N\to rN\), the ordinary grid retains every angle,
+whereas two half-shifted grids are nested exactly for odd \(r\). On the ordinary
+grid the same-angle inclusion preserves a fixed test \(d\mid m\), \(d\mid N\),
+exactly when \(\gcd(d,r)=1\). A different, unital inclusion preserves all such
+tests. We construct nested null-free resolutions admitting a polarity exchange.
+For a fixed geometric setting we characterize finite-dimensional probabilities
+that are independent of the ensemble decomposition. The light-cone filter is
+quadratic in a spinor but linear in its density matrix. For binary responses
+reweighted separately on each ensemble member, we compute the exact discrepancy
+between two preparations and exhibit its dependence on signed time.
 \end{abstract}
 
 \tableofcontents
@@ -245,7 +256,11 @@ Logically, this means that the temporal modal operators ``eventually reachable''
 \section{Two-Layer Effect Algebra and Quantum Contextuality}
 \label{sec:effects}
 
-In DST a quantum state resides in the dual interior \(\mathcal{H}_{\mathrm{dual}}(N)\) and is projected onto the relational distance \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_{b}-\mathbf{x}_{a}\|\) of the flat usual chart, and onto macroscopic observables, through the future light-cone filter \(m(u)\), the convex-hull mean width \(\mathcal{W}_{\phi}\), and the bounded nonlinear factor \(\Omega(\mathbf{x})=\cos\beta(\mathbf{x})\).
+The dual interior carries the state. A measurement on the usual chart may
+depend on the relational distance \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_b-\mathbf{x}_a\|\),
+the convex-hull mean width \(\mathcal W_\phi\), and the signed factor
+\(\Omega=\cos\beta\). We distinguish these settings from the spinor being
+measured by the future light-cone filter \(m(u)\).
 
 \subsection{Avoiding the Two-Dimensional Exception and Gleason--Kochen--Specker Contextuality}
 \label{sec:gleason}
@@ -260,19 +275,40 @@ Let \(N>4\). Every completely additive probability measure \(\mu\) on the projec
 \subsection{Filtered Two-Layer Effect Algebra and the No-Signalling Condition}
 \label{sec:two-layer}
 
-A sharp projection proposition \(P\in\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) of the interior, upon passing through the future light-cone filter \(m(u)\) and coarse-graining onto the flat usual chart, is in general sent to an effect operator with continuous weights (\(0\le E\le I\)) rather than to a sharp projection.
+Fix a geometric setting \(g\) and finite-dimensional input and output spaces
+\(\mathcal H_{\mathrm{dual}}(N)\) and \(\mathcal H_{\mathrm{obs}}\).
+States travel from the interior to the chart; effects travel in the opposite
+direction. For a completely positive trace-preserving (CPTP) channel with
+\(\sum_j K_{g,j}^\dagger K_{g,j}=I_{\mathrm{in}}\), the two descriptions are
+\begin{equation}
+  \mathcal E_g(\rho)=\sum_j K_{g,j}\rho K_{g,j}^\dagger,\qquad
+  F_g=\mathcal E_g^*(E)=\sum_j K_{g,j}^\dagger E K_{g,j}.
+  \label{eq:effect-pullback}
+\end{equation}
+Even a sharp output test \(E\) can give a nonprojective interior effect \(F_g\).
+Positivity and unitality of the dual give \(0\le F_g\le I_{\mathrm{in}}\)
+and pull the complementary test back to \(I_{\mathrm{in}}-F_g\). By cyclicity,
+\(\operatorname{Tr}(\mathcal E_g(\rho)E)=\operatorname{Tr}(\rho F_g)\).
+This extends the available interior tests without changing its lattice of
+sharp projections.
 
-Formulating the passage from the interior layer to the usual-chart layer as the dual map \(\mathcal{E}^{*}:\mathcal{E}(\mathcal{H}_{\mathrm{obs}})\to\mathcal{E}(\mathcal{H}_{\mathrm{dual}}(N))\) of a linear CPTP channel in the Heisenberg picture yields the following two-layer structure.
-\begin{itemize}
-  \item \textbf{Interior layer (sharp projection lattice).} The orthomodular lattice \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) carries arithmetic complementarity and, for \(N\equiv2\pmod4\), the causal-polarity involution.
-  \item \textbf{Usual-chart layer (filtered effect algebra).} A family of effects depending on the future light-cone filter \(m(u)\) and on the geometric parameters \((\beta,\Omega,\mathcal{W}_{\phi})\). Probability assignment is the affine (linear) map \(\rho\mapsto\operatorname{Tr}(\rho\,\mathcal{E}^{*}(E))\).
-\end{itemize}
-This separation yields a consistent system that retains the non-additivity of spatial geometry (the nonlinearity of \(\mathcal{W}_{\phi}\) and of the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=U\)) while leaving the no-signalling condition of quantum probability intact.
+\paragraph{What locality requires.}
+Let Alice choose a local channel \(\mathcal A_x\) and discard its outcome.
+For a joint state \(\rho_{AB}\) and a fixed Bob effect \(F_g\),
+\begin{equation}
+  \operatorname{Tr}\!\left[(\mathcal A_x\otimes\mathrm{id})(\rho_{AB})
+                 (I_{A'}\otimes F_g)\right]
+  =\operatorname{Tr}\!\left[\rho_{AB}(I_A\otimes F_g)\right].
+  \label{eq:remote-marginal}
+\end{equation}
+Indeed \(\mathcal A_x^*(I_{A'})=I_A\). This argument requires a local,
+nonselective operation and no dependence of Bob's setting on Alice's choice.
+Affineness alone does not impose locality on a joint operation.
 
 \section{Mathematical Problems and Boundary Conditions}
 \label{sec:problems}
 
-We give a finite solution to the first problem and specify the scope of the remaining three.
+We address the first two problems at finite resolution and specify the scope of the remaining two.
 
 \subsection{Problem 1: Compatibility of Null-Site Exclusion (Resolution Not Divisible by Four) with Lattice Inclusion Hierarchies}
 \label{sec:problem-null}
@@ -326,7 +362,134 @@ This repeats the subspace in each block, hence preserves meets, joins and ambien
 \subsection{Problem 2: Strict Separation of Projective Non-additivity from Linearity of Probability Measures}
 \label{sec:problem-linearity}
 
-The relational distance, the convex-hull mean width \(\mathcal{W}_{\phi}\), and the construction of \(\Omega=\cos\beta\) in arithmetic tensor geometry are intrinsically non-additive and nonlinear. By contrast, the state space of quantum logic (the assignment of probabilities to propositions) must be strictly affine (linear). Importing non-additivity into the probability measure itself would break the no-signalling condition. Non-additivity must therefore be confined to the geometric parameters that index propositions, and linearity of the state map must be fixed as an axiom.
+The distinction is between adding amplitudes and mixing preparations.
+Let \(u\in\mathbb C^2\), \(R_u=uu^\dagger\), and let \(X,Y,Z\) denote the
+Pauli matrices on the spin factor, not the lattice Weyl pair. The DST filter is
+\begin{equation}
+  m(u)=(\operatorname{Tr}R_u,\operatorname{Tr}(R_u X),
+                \operatorname{Tr}(R_u Y),\operatorname{Tr}(R_u Z)).
+  \label{eq:filter-trace}
+\end{equation}
+For example, the \(Y\) component is \(2\operatorname{Im}(\bar u_0 u_1)\).
+For the computational basis, \(m(e_0+e_1)=(2,2,0,0)\), whereas
+\(m(e_0)+m(e_1)=(2,0,0,0)\). The former includes the cross terms
+\(e_0e_1^\dagger+e_1e_0^\dagger\). After normalization these preparations
+give the pure \(X\)-up state and the mixture \(I/2\), respectively.
+Equation~\eqref{eq:filter-trace} is linear in \(R_u\); the spatial coordinates
+are expectations, not themselves probabilities.
+
+\begin{theorem}[Fixed-setting separation]
+\label{thm:fixed-setting}
+Let \(p_g\) assign a number in \([0,1]\) to each density matrix on a nonzero
+finite-dimensional Hilbert space. At fixed \(g\) the following are equivalent:
+\begin{enumerate}
+  \item Any two finite ensembles of density matrices with the same average
+        state have the same average response.
+  \item \(p_g(t\rho+(1-t)\sigma)=t p_g(\rho)+(1-t)p_g(\sigma)\) for \(0\le t\le1\).
+  \item There is a unique effect \(F_g\) with \(p_g(\rho)=\operatorname{Tr}(\rho F_g)\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Compare a two-member ensemble to its average treated as a singleton to
+obtain the second condition from the first. Conversely, iterate binary
+mixing, discarding zero weights. To obtain the third condition, set
+\[
+  L(A)=(\operatorname{Tr}A)\,p_g(A/\operatorname{Tr}A)
+  \quad (A\ge0,\ A\ne0),\qquad L(0)=0.
+\]
+This is positively homogeneous. Mixing the normalized matrices with weights
+proportional to their traces gives \(L(A+B)=L(A)+L(B)\).
+Extend by \(L(A-B)=L(A)-L(B)\): if \(A-B=C-D\), then \(A+D=C+B\),
+so the extension is well defined. Every Hermitian matrix is such a difference.
+The real trace inner product on Hermitian matrices therefore represents this
+real-linear functional by a unique Hermitian \(F_g\). Testing unit vectors
+gives \(0\le v^\dagger F_g v\le1\), hence \(0\le F_g\le I\).
+The trace formula implies the first condition by linearity.
+\end{proof}
+
+This finite-dimensional argument applies even to a single spin factor.
+Unlike Theorem~\ref{thm:gleason-ks}, it fixes a test and varies the state.
+It imposes no linearity in \(g\): distances, \(\mathcal W_\phi\), or
+\(\sinh^2(\beta/\sqrt{2})=U\) may enter the choice of a channel.
+Recomputing \(g\) from each hidden preparation instead would require a new
+check of the first condition. The theorem does not select a unique channel.
+
+\paragraph{When decomposition dependence permits signalling.}
+Suppose Alice can steer Bob by ordinary quantum measurements and Bob's
+unconditional response is the average of \(p_g\) on the conditional states,
+using Alice's Born weights. Under these assumptions the first condition is
+also necessary for no signalling for all shared states. Indeed, for any
+ensemble \(\rho=\sum_i w_i\rho_i\) with positive weights, purify \(\rho\)
+as \(\sum_k\sqrt{\lambda_k}|k\rangle_A|k\rangle_B\) in its eigenbasis on
+its support. Alice can use the effects
+\[
+  M_i=\left(\rho^{-1/2}w_i\rho_i\rho^{-1/2}\right)^{\mathsf T}.
+\]
+These are positive and sum to the identity on that support. Bob's
+unnormalized conditional state is \(\sqrt{\rho}\,M_i^{\mathsf T}\sqrt{\rho}
+=w_i\rho_i\). Thus two different averages could be distinguished without
+Alice sending her outcome. Conversely, if the averages agree, Alice's
+choice of decomposition is invisible. A function applied only to the
+unchanged reduced matrix cannot distinguish these choices, even if nonlinear;
+it need not obey the assumed rule for averaging conditional responses.
+
+\begin{proposition}[Exact gap for binary reweighting]
+\label{prop:bias-gap}
+Fix \(a,b>0\) and write \(D(p)=ap+b(1-p)\), \(h(p)=ap/D(p)\).
+For \(p,q,t\in[0,1]\) and \(s=tp+(1-t)q\),
+\begin{equation}
+  h(s)-t h(p)-(1-t)h(q)
+  =\frac{ab(a-b)t(1-t)(p-q)^2}{D(s)D(p)D(q)} .
+  \label{eq:bias-gap}
+\end{equation}
+Consequently \(\rho\mapsto h(\operatorname{Tr}(\rho F))\) is affine on all
+states exactly when \(a=b\) or the effect \(F\) is a scalar multiple of \(I\).
+\end{proposition}
+\begin{proof}
+Subtract \(h(y)\) from \(h(x)\) to get \(ab(x-y)/(D(x)D(y))\).
+Use this identity for \(x=s\) and \(y=p,q\), and average with weights
+\(t,1-t\). All denominators are positive. A nonscalar effect admits two
+eigenstates with distinct responses \(p,q\), so any \(0<t<1\) detects
+unequal weights. Equal weights give the identity function; a scalar effect
+gives a constant response.
+\end{proof}
+
+\paragraph{A signed-time example on the spin factor.}
+As an example, not a constitutive prediction, take the output test
+\(E=|0\rangle\langle0|\) and Kraus operators
+\[
+  K_0=\sqrt{(1+\Omega)/2}\,I,\qquad K_1=\sqrt{(1-\Omega)/2}\,X,
+  \qquad F_\Omega=\mathcal E_\Omega^*(E)=\tfrac12(I+\Omega Z).
+\]
+The last equality follows from \(XZX=-Z\). The two eigenvalues
+\(p=(1+\Omega)/2,\ q=(1-\Omega)/2\) exchange under polarity reversal.
+They stay in \([0,1]\), including for \(\Omega<0\). The spin test extends
+to the full interior by tensoring with the identity on the lattice factors.
+
+Share the singlet \((|01\rangle-|10\rangle)/\sqrt2\). Alice's \(Z\) or
+\(X\) measurement prepares the corresponding opposite eigenstates on Bob's
+side with equal weights. Both ensembles average to \(I/2\); Bob's fixed
+test has probabilities \(p,q\) in the first and \(1/2,1/2\) in the second.
+The ordinary average is \(1/2\) in either case. If Bob instead applies \(h\)
+to each conditional probability, Eq.~\eqref{eq:bias-gap} gives
+\begin{equation}
+  \overline h_X-\overline h_Z
+  =\frac{2ab(a-b)\Omega^2}
+         {(a+b)\big[(a+b)^2-(a-b)^2\Omega^2\big]} .
+  \label{eq:signed-gap}
+\end{equation}
+The gap is even in \(\Omega\) although the contrast \(p-q=\Omega\) is signed.
+For \(a:b=2:1\), \(\overline h_X=2/3\) while \(\overline h_Z=1/2\)
+at \(\Omega=\pm1\) and \(22/35\) at \(\Omega=\pm1/2\).
+The scalar boundary \(\Omega=0\) gives no gap and is absent on the
+null-free grids of Problem~1. Thus every site of those grids witnesses
+unequal weights in this model.
+
+Ordinary postselection is different. If the yes and no events are accepted
+with probabilities proportional to \(a,b\), the accepted ensemble weights
+are proportional to \(w_i D(p_i)\), not \(w_i\). Its conditional yes rate
+is then \(h(\sum_i w_i p_i)\), independent of the decomposition. Equation~\eqref{eq:signed-gap}
+requires changing the component responses while keeping their original weights.
 
 \subsection{Problem 3: Direction of the Limit (Pontryagin Duality of Rationals Modulo Integers and the Profinite Integers)}
 \label{sec:problem-limit}
@@ -353,6 +516,14 @@ The ceiling grows quadratically in \(O_B\), but the matched finite test already 
 
 The finite arithmetic of Problem~1 is formalized in \texttt{Discrete/Resolution.lean}: quarter-turn equations, half-shift parity, LCM divisibility, availability on the matched branches, the nonzero distance bound and the two predicate pullbacks. The operator identities in Theorem~\ref{thm:transport} follow here by basis evaluation; their matrix checks are numerical, not Lean operator proofs.
 
+For Problem~2, \path{Quantum/ExtendedLogic.lean} proves fixed-observable
+trace affineness, rectangular Kraus trace duality, Eq.~\eqref{eq:filter-trace},
+and Eq.~\eqref{eq:bias-gap} with its equality criterion for proper mixtures.
+The two-spinor case of Eq.~\eqref{eq:remote-marginal} for pure inputs is
+covered by \path{cptp_channel_exact_no_signalling} in
+\path{Quantum/CollapseGravity.lean}. The general representation and steering
+arguments are proofs in this paper, not Lean formalizations.
+
 \subsection{Minimal Axiom System and Four Basic Theorems in Lean~4}
 \label{sec:lean}
 
@@ -364,14 +535,30 @@ The broader formalization has four targets:
   \item \textbf{Finite-lattice Markov bound.} The false-positive upper bound for \(Q_{B,N}\) and the return-time ceiling are separate estimates.
 \end{enumerate}
 
-\subsection{Numerical Verification of Contextuality and the Trade-off in Python}
+\subsection{Numerical Verification in Python}
 \label{sec:python}
 
 The module \path{calc/quantum_lattice.py} computes refinements using exact arithmetic. The tests in \path{verify/test_quantum_lattice.py} enumerate rational turns on small grids, compare signed cosines and check the two projection maps on \(6\to18\). Investigating truncation against an independent target and constructing contextuality inequalities from the two families of projections remain future work.
 
+The finite-matrix routines in \path{calc/quantum_effects.py} implement
+mixtures, spin coordinates, effect pullbacks and remote marginals.
+The tests in \path{verify/test_quantum_effects.py} compare coherent and
+incoherent inputs, cross a signed-time barrier, check channels with unequal
+input and output dimensions, and compute both ensembles directly from the
+singlet. The comparison with Eq.~\eqref{eq:signed-gap} includes equal weights,
+both signs of \(\Omega\) and the scalar boundary.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
-Null-site exclusion is compatible with nested finite angle grids. The choice \(N=2D_B^{\mathrm{odd}}>4\) also supports an exact exchange of positive and negative time sites. Refining an existing prime power, however, separates two meanings of inclusion: preserving the angle rescales the divisor of the image projection, while repeating the projection in residue blocks preserves its divisor and the ambient orthocomplement. Any limiting logic must specify which maps it uses and which arithmetic tests are available. The separation of geometry from linear probability and the quantitative comparison with an independent truncation target remain open.
+Null-site exclusion is compatible with nested finite angle grids. The choice \(N=2D_B^{\mathrm{odd}}>4\) also supports an exact exchange of positive and negative time sites. Refining an existing prime power, however, separates two meanings of inclusion: preserving the angle rescales the divisor of the image projection, while repeating the projection in residue blocks preserves its divisor and the ambient orthocomplement.
+
+At fixed geometry, independence of the ensemble decomposition is equivalent
+to a unique effect for each binary test. Spinor interference is compatible
+with this criterion. Unequal componentwise reweighting fails it for every
+nonscalar effect. In the signed example the polarity reversal exchanges
+the two responses but leaves their preparation gap unchanged. Deriving a
+measurement channel from a specific geometry, specifying the limiting maps,
+and comparing truncation with an independent target remain open.
 
 \end{document}
