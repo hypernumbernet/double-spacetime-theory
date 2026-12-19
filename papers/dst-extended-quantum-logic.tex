@@ -60,6 +60,11 @@ that are independent of the ensemble decomposition. The light-cone filter is
 quadratic in a spinor but linear in its density matrix. For binary responses
 reweighted separately on each ensemble member, we compute the exact discrepancy
 between two preparations and exhibit its dependence on signed time.
+For an integer observed modulo the resolution, we separate finite
+false positives from nonzero labels observed as zero. At matched cutoffs
+the worst error under a fixed positive first-moment budget decays as
+the inverse square root of the return-time ceiling. Every fixed law
+with finite first absolute moment has faster decay.
 \end{abstract}
 
 \tableofcontents
@@ -98,7 +103,7 @@ The purpose of this paper is to make precise the essential extensions that this 
       Context and separation structure from the relational distance \(d_{\mathrm{rel}}\), CRT prime factorization, and the future light-cone filter \(m(u)\) \\
     Probability measure (state) &
       Linear trace measure \(\operatorname{Tr}(\rho P)\) by Gleason's theorem &
-      Linear CPTP channels retained, together with Markov-type approximate truth values at finite truncation \(Q_{B}\) \\
+      Linear CPTP channels retained, together with Markov-type approximate truth values at finite truncation \(Q_{B,N}\) \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -255,11 +260,17 @@ The decomposition alone does not imply exchange: for odd \(N\) the two dimension
 
 In a system that possesses a general-relativistic event horizon, propositions inside the horizon are in principle unverifiable for an exterior observer, and the accessibility relation of temporal logic is severed into a one-way relation. In DST, by contrast, the null-site exclusion \(4\nmid N\) guarantees \(|\Omega|\ge\sin\delta_{N}>0\), so the local coordinate speed of light \(|d\mathbf{x}/dt|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) never vanishes.
 
-Consequently, even a signal or quantum state that enters a strong-field region of radius \(R\) (a multilayer torsion star) can travel back and forth between positive-time and negative-time layers within the finite coordinate-time ceiling
+Suppose a light ray in a strong-field region of radius \(R\) admits a
+return path between the two time layers of total length at most \(2R\).
+Integrating the reciprocal speed along this path gives the coordinate-time ceiling
 \begin{equation}
   T_{\mathrm{return}}\le\frac{2R}{c\sin^{2}\delta_{N}}.
 \end{equation}
-Logically, this means that the temporal modal operators ``eventually reachable'' (\(\Diamond\)) and ``necessarily returnable in finite time'' (\(\Box_{\mathrm{ret}}\)) close on a reversible Kripke accessibility relation, without interruption by singularities or information loss.
+On a reversible Kripke accessibility relation with such paths, the
+modalities ``eventually reachable'' (\(\Diamond\)) and ``necessarily
+returnable in finite time'' (\(\Box_{\mathrm{ret}}\)) thus admit a
+finite travel-time bound. The speed floor alone does not establish
+the existence or length of a return path.
 
 \section{Two-Layer Effect Algebra and Quantum Contextuality}
 \label{sec:effects}
@@ -317,8 +328,8 @@ Affineness alone does not impose locality on a joint operation.
 \label{sec:problems}
 
 We treat the first two problems at finite resolution, construct the dual
-limits of the two null-free hierarchies in Problem~3, and specify what is
-needed to formulate the trade-off in Problem~4.
+limits of the two null-free hierarchies in Problem~3, and derive a sharp
+worst-case trade-off for an independent integer target in Problem~4.
 
 \subsection{Problem 1: Compatibility of Null-Site Exclusion (Resolution Not Divisible by Four) with Lattice Inclusion Hierarchies}
 \label{sec:problem-null}
@@ -681,12 +692,102 @@ is possible and need not implement a half-turn.
 \subsection{Problem 4: Exponential Trade-off between Arithmetic Truncation Error and the Return-Time Ceiling}
 \label{sec:problem-tradeoff}
 
-The choice of hierarchy affects the proposed trade-off. For either \(N=O_B\) or \(N=E_B\), the two cases of Definition~\ref{def:null-exclusion} give the same gap:
+The finite test can be exact on the circle and still give a wrong answer
+about an integer. Fix a law on \(\mathbb Z\) for a label \(X\), independent
+of both the test cutoff \(B\) and the resolution \(N\). The target is
+\(X=0\); the observation is \(j=X\bmod N\), obtained by reduction, not
+by same-angle inclusion. This is an additional preparation assumption:
+the distribution of \(j\) alone does not specify the law of \(X\).
+For \(d\ge1\) write
+\[
+ A(d)=\Pr(X\ne0,\ d\mid X).
+\]
+
+\begin{theorem}[Two errors and two cutoffs]
+\label{thm:two-errors}
+For \(M=M_{B,N}\), the probability of accepting a nonzero integer is
 \begin{equation}
-  \delta_N=\frac{\pi}{2O_B},\qquad
-  T_{\mathrm{return}}\le\frac{2R}{c\sin^2(\pi/(2O_B))}.
+ \label{eq:two-errors}
+ \Pr(X\ne0,\ M\mid j)=A(M)=\varepsilon_{B,N}+A(N).
 \end{equation}
-The ceiling grows quadratically in \(O_B\), but the matched finite test already selects only zero. A trade-off involving a nonzero error therefore requires an independently specified target and resolution; it cannot be inferred from the full \(D_B\) bound on these branches.
+For \(B,K\ge2\) and \(N=sO_K>4\), \(s\in\{1,2\}\), one has
+\begin{equation}
+ \label{eq:two-cutoffs}
+ M_{B,sO_K}=sO_{\min(B,K)}.
+\end{equation}
+Thus for \(K\le B\) the finite error vanishes. For \(K\ge B\) the
+integer error is independent of \(K\), while the finite error is
+nondecreasing in \(K\).
+\end{theorem}
+\begin{proof}
+Since \(M\mid N\), the test \(M\mid j\) is equivalent to \(M\mid X\).
+If \(j\ne0\), then \(X\ne0\) automatically. If \(j=0\), the test always
+passes and the wrong answers are exactly the nonzero multiples of \(N\).
+This disjoint partition proves Eq.~\eqref{eq:two-errors}.
+In \(\gcd(sO_K,D_B)\) the odd part is the smaller of the two nested
+odd LCMs. The factor of two is exactly the one in \(s\), since \(B\ge2\).
+For \(K\le B\) this gives \(M=N\). For \(K\ge B\), \(M=sO_B\) stays
+fixed and \(A(sO_K)\) cannot increase because \(sO_K\mid sO_{K+1}\).
+\end{proof}
+
+For instance, take \(B=5\) and \(X=15\) with certainty. At \(N=15\)
+the observation is zero; at \(N=105\) it is the accepted nonzero label
+15. The pair \((\varepsilon_{B,N},A(N))\) changes from \((0,1)\) to
+\((1,0)\). On the doubled branch both \(30\) and \(210\) reject 15.
+
+\begin{theorem}[Sharp moment bound and return-time ceiling]
+\label{thm:moment-ceiling}
+For \(0\le L<\infty\), the largest integer error over all laws with
+first absolute moment at most \(L\) is
+\begin{equation}
+ \label{eq:sharp-moment}
+ W_{B,N}(L):=\max_{\mathbb E|X|\le L} A(M_{B,N})
+   =\min\{1,L/M_{B,N}\}.
+\end{equation}
+For fixed \(R,c>0\) and either branch \(N=sO_K>4\), the return-time
+ceiling for paths of length at most \(2R\) is
+\begin{equation}
+ \label{eq:stage-ceiling}
+ C_K=\frac{2R}{c\sin^2(\pi/(2O_K))},\qquad T_{\mathrm{return}}\le C_K .
+\end{equation}
+At matched stages \(K=B\), for fixed \(L>0\),
+\begin{equation}
+ \label{eq:matched-product}
+ \lim_{B\to\infty} C_B\,W_{B,sO_B}(L)^2
+   =\frac{8RL^2}{c\pi^2s^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+On the error event, \(|X|\ge M\). Taking expectations gives
+\(M A(M)\le\mathbb E|X|\). Put mass \(p=\min\{1,L/M\}\) at \(M\)
+and the remaining mass at zero. This law has moment \(pM\le L\) and
+error \(p\), including when \(M=N\).
+Both cases of Definition~\ref{def:null-exclusion} give the same gap
+\(\delta_N=\pi/(2O_K)\), hence the same ceiling by
+Section~\ref{sec:temporal}. Since \(O_B\to\infty\), eventually
+\(W_{B,sO_B}(L)=L/(sO_B)\). Now
+\(\sin x/x\to1\) gives \(C_B\sim 8R O_B^2/(c\pi^2)\), proving the limit.
+\end{proof}
+
+The exponential rates refer to the cutoff, not to elapsed time.
+By the prime number theorem in the form \(\psi(B)\sim B\),
+\(\log O_B=\psi(B)-\lfloor\log_2 B\rfloor\log 2=B+o(B)\).
+Consequently \(W_{B,sO_B}(L)=\exp(-B+o(B))\) for fixed \(L>0\),
+whereas \(cC_B/(2R)=\exp(2B+o(B))\). Repeated stages give plateaus.
+At matched stages with the same ceiling, doubling halves the worst-case error when
+\(L\le O_B\). Increasing \(K\) beyond \(B\) can raise the ceiling
+without improving the integer test.
+
+The maximizing law in Eq.~\eqref{eq:sharp-moment} may change with the
+stage. In fact, for any one fixed law with finite first absolute moment,
+\[
+  M A(M)\le \mathbb E\!\left[|X|\,\mathbf 1_{\{|X|\ge M\}}\right]
+  \longrightarrow 0\qquad(M\to\infty)
+\]
+by dominated convergence. Thus the product in Eq.~\eqref{eq:matched-product}
+with the actual error of that law in place of \(W\) tends to zero.
+Neither the error of a particular preparation nor the actual return
+time has a positive lower bound from the trade-off.
 
 \section{Research Plan for Formalization and Numerical Verification}
 \label{sec:plan}
@@ -708,6 +809,13 @@ label and character identities. The topological duality, Hilbert space
 completion, strong convergence and spectral assertions are proved here,
 not in Lean.
 
+For Problem~4, \path{Discrete/Truncation.lean} proves the pointwise
+weight partition underlying Eq.~\eqref{eq:two-errors}, the two-stage
+divisor in Eq.~\eqref{eq:two-cutoffs}, the finite weighted bounds for
+cyclic distance and integer magnitude, and equality of the two angular
+gaps. The optimization over laws and the asymptotic statements are
+proved in this paper, not in Lean.
+
 \subsection{Minimal Axiom System and Four Basic Theorems in Lean~4}
 \label{sec:lean}
 
@@ -716,13 +824,13 @@ The broader formalization has four targets:
   \item \textbf{Null-site exclusion and polarity decomposition.} Under \(4\nmid N\), \(|\cos\beta_{m}|\ge\sin\delta_{N}>0\) holds, no degenerate proposition (\(\Omega=0\)) exists, and \(\ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}\) is a direct-sum decomposition.
   \item \textbf{CRT factorization of the discrete Weyl pair.} For coprime \(m_{1},m_{2}\), the tensor-product decomposition of \((X_{m_{1}m_{2}},Z_{m_{1}m_{2}})\) and preservation of the commutation relation, including the axiswise lift to \(\mathcal{H}_{N}^{\otimes 3}\).
   \item \textbf{Divisibility-projection lattice and failure of distributivity.} The projections \(P_{p,k}^{(X)}\) form a Boolean sublattice, and an explicit counter-example is constructed in which distributivity fails once \(\widetilde{P}_{p,k}^{(Z)}\) is adjoined.
-  \item \textbf{Finite-lattice Markov bound.} The false-positive upper bound for \(Q_{B,N}\) and the return-time ceiling are separate estimates.
+  \item \textbf{Finite-lattice Markov bound.} Bound the finite false-positive mass for \(Q_{B,N}\) by cyclic distance and the integer error by the first absolute moment. The return-time ceiling uses the angular gap separately.
 \end{enumerate}
 
 \subsection{Numerical Verification in Python}
 \label{sec:python}
 
-The module \path{calc/quantum_lattice.py} computes refinements using exact arithmetic. The tests in \path{verify/test_quantum_lattice.py} enumerate rational turns on small grids, compare signed cosines and check the two projection maps on \(6\to18\). Investigating truncation against an independent target and constructing contextuality inequalities from the two families of projections remain future work.
+The module \path{calc/quantum_lattice.py} computes refinements using exact arithmetic. The tests in \path{verify/test_quantum_lattice.py} enumerate rational turns on small grids, compare signed cosines and check the two projection maps on \(6\to18\). Constructing contextuality inequalities from the two families of projections remains future work.
 
 The finite-matrix routines in \path{calc/quantum_effects.py} implement
 mixtures, spin coordinates, effect pullbacks and remote marginals.
@@ -739,6 +847,13 @@ direct character evaluation, the conjugated masks with translation
 averages, and the doubled half-turn with the parity character. Exact
 integer tests check stabilization without allocating the fine grid.
 
+For Problem~4, the same tests group signed integers by residue and
+check all available divisors directly against the error split. They
+vary both cutoffs, verify the extremizing two-point laws, and compare
+\(cC_K/(2R)\) with the reciprocal of the smallest squared signed cosine
+on small grids. Larger stages check the normalized limit in
+Eq.~\eqref{eq:matched-product} without enumerating sites.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
@@ -749,8 +864,7 @@ to a unique effect for each binary test. Spinor interference is compatible
 with this criterion. Unequal componentwise reweighting fails it for every
 nonscalar effect. In the signed example the polarity reversal exchanges
 the two responses but leaves their preparation gap unchanged. Deriving a
-measurement channel from a specific geometry and comparing truncation
-with an independent target remain open.
+measurement channel from a specific geometry remains open.
 
 The null-free limits retain all odd prime powers and at most one factor
 of two. Fourier transport preserves residue tests as subgroup averages,
@@ -758,5 +872,12 @@ while fixed odd angle tests converge strongly to the identity. The extra
 factor of two supports both a noncommuting pair of projections and the
 half-turn exchanging time polarities. Neither branch has a uniform
 positive lower bound on the magnitude of the signed time factor.
+
+For a fixed integer target, refining beyond the test cutoff can turn
+an integer observed as zero into a visible false positive without
+reducing the total error. At matched stages all remaining errors are
+nonzero integers observed as zero. The inverse-square-root law relates
+the worst such error under a moment budget to a travel-time ceiling,
+not a measured error to a measured delay.
 
 \end{document}

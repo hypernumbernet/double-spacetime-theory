@@ -1,11 +1,13 @@
-"""Exact one-axis grids for DST quantum logic (angles measured in turns).
+"""One-axis grids for DST quantum logic (angles measured in turns).
 
-Arithmetic is defined even for the initial resolutions 1..4; the physical
-dual circle uses N > 4. No operation enumerates the sites of a resolution.
+Grid arithmetic is exact even for the initial resolutions 1..4; the
+floating-point return ceiling uses the physical dual circle N > 4.
+No operation enumerates the sites of a resolution.
 """
 
+from collections.abc import Mapping
 from fractions import Fraction
-from math import gcd, lcm
+from math import gcd, lcm, pi, sin
 from typing import NamedTuple
 
 
@@ -34,11 +36,54 @@ def available_divisor(n: int, bound: int) -> int:
     return gcd(n, resolutions(bound).full)
 
 
+class TruncationErrors(NamedTuple):
+    finite: Fraction
+    alias: Fraction
+
+    @property
+    def total(self) -> Fraction:
+        return self.finite + self.alias
+
+
+def truncation_errors(
+    n: int, bound: int, weights: Mapping[int, int | Fraction]
+) -> TruncationErrors:
+    """Split false positives for X=0, normalizing finite integer-label weights."""
+    divisor = available_divisor(n, bound)
+    mass = accepted = alias = Fraction(0)
+    for x, w in weights.items():
+        if w < 0:
+            raise ValueError("weights must be nonnegative")
+        mass += w
+        if x != 0 and x % divisor == 0:
+            accepted += w
+            if x % n == 0:
+                alias += w
+    if not mass:
+        raise ValueError("total weight must be positive")
+    return TruncationErrors((accepted - alias) / mass, alias / mass)
+
+
+def worst_integer_error(n: int, bound: int, moment: int | Fraction) -> Fraction:
+    """Maximum integer false-positive probability under E|X| ≤ moment."""
+    if moment < 0:
+        raise ValueError("moment must be nonnegative")
+    return min(Fraction(1), Fraction(moment, available_divisor(n, bound)))
+
+
 def has_null_site(n: int, *, half_shift: bool = False) -> bool:
     """Check the entire grid before any sites are removed."""
     if n <= 0:
         raise ValueError("N must be positive")
     return n % 4 == (2 if half_shift else 0)
+
+
+def normalized_return_ceiling(n: int) -> float:
+    """Dimensionless c C / (2R) for an ordinary null-free grid."""
+    if n <= 4 or has_null_site(n):
+        raise ValueError("the return ceiling requires N > 4 and 4 not dividing N")
+    odd = n if n % 2 else n // 2
+    return 1 / sin(pi / (2 * odd)) ** 2
 
 
 def site_turn(n: int, m: int, *, half_shift: bool = False) -> Fraction:

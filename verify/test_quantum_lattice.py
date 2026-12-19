@@ -1,9 +1,10 @@
-"""Dimensionless one-axis tests for Problems 1 and 3 of dst-extended-quantum-logic.
+"""Dimensionless one-axis tests for Problems 1, 3 and 4 of dst-extended-quantum-logic.
 
 Enumerate small grids in turns independently of the integer criteria in
 Discrete/Resolution.lean. Fourier phases and signed cosines use radians.
 """
 
+from collections import Counter
 from fractions import Fraction
 from math import gcd, lcm, pi, sin, tau
 
@@ -15,12 +16,15 @@ from calc.quantum_lattice import (
     angle_image,
     available_divisor,
     has_null_site,
+    normalized_return_ceiling,
     pulled_divisor,
     residue_label,
     resolutions,
     site_turn,
+    truncation_errors,
+    worst_integer_error,
 )
-from verify.tolerances import assert_abs_close
+from verify.tolerances import assert_abs_close, assert_rel_close
 
 
 def grid(n: int, half: bool) -> dict[Fraction, int]:
@@ -185,6 +189,73 @@ def test_fixed_angle_tests_stabilize_on_old_subspaces() -> None:
                             assert (label % (2 * u) == 0) == (m % 2 == 0)
 
 
+def test_integer_errors_against_residue_histograms() -> None:
+    """Count each available predicate on residues, including negative inputs."""
+    weights = {-210: 3, -105: 1, -15: 4, -1: 2, 0: 7, 15: 3, 30: 1, 210: 2}
+    mass = sum(weights.values())
+    moment = sum(abs(x) * w for x, w in weights.items())
+    for n in (6, 15, 30, 105, 210, 315, 630):
+        hist = Counter()
+        for x, w in weights.items():
+            hist[x % n] += w
+        cyclic = sum(min(j, n - j) * w for j, w in hist.items())
+        for b in range(1, 12):
+            tests = [d for d in range(1, b + 1) if n % d == 0]
+            finite = sum(w for j, w in hist.items() if j and all(j % d == 0 for d in tests))
+            errors = truncation_errors(n, b, weights)
+            assert errors.finite == Fraction(finite, mass)
+            assert errors.alias == Fraction(hist[0] - weights[0], mass)
+            assert errors.finite * lcm(*tests) <= Fraction(cyclic, mass)
+            assert errors.total <= worst_integer_error(n, b, Fraction(moment, mass))
+
+
+def test_cutoff_and_resolution_are_independent() -> None:
+    for b in range(2, 17):
+        for k in range(3, 17):
+            for s, n in enumerate(resolutions(k)[1:], 1):
+                if n > 4:
+                    assert available_divisor(n, b) == s * resolutions(min(b, k)).odd
+
+    # B=5: the same wrong answer moves from the zero bin to a nonzero bin.
+    assert truncation_errors(15, 5, {15: 1}) == (0, 1)
+    assert truncation_errors(105, 5, {15: 1}) == (1, 0)
+    assert truncation_errors(105, 7, {15: 1}) == (0, 0)
+    for n in (30, 210):
+        assert truncation_errors(n, 5, {15: 1}) == (0, 0)
+
+
+@pytest.mark.parametrize("n,first_pass", [(15, 15), (105, 15), (30, 30), (210, 30)])
+def test_sharp_first_moment_bound(n: int, first_pass: int) -> None:
+    for cap in (0, Fraction(3, 2), first_pass, 2 * first_pass):
+        worst = worst_integer_error(n, 5, cap)
+        # A law supported at zero and the first nonzero accepted magnitude.
+        assert worst * first_pass <= cap
+        assert worst == 1 or worst * first_pass == cap
+        for x in (first_pass, -first_pass):
+            errors = truncation_errors(n, 5, {0: 1 - worst, x: worst})
+            assert errors.total == worst
+            assert errors.alias == (worst if n == first_pass else 0)
+
+
+def test_normalized_ceiling_and_matched_product() -> None:
+    """c C/(2R) from the slowest site; the moment cap is one lattice step."""
+    for k in range(5, 10):
+        _, odd, doubled = resolutions(k)
+        assert normalized_return_ceiling(odd) == normalized_return_ceiling(doubled)
+        for n in (odd, doubled):
+            signed = omega(tau * np.arange(n) / n)
+            assert min(signed) < 0 < max(signed)
+            assert_rel_close(normalized_return_ceiling(n), 1 / min(signed**2))
+    for s in (1, 2):
+        products = []
+        for b in (5, 6, 7, 8, 9, 20):
+            n = s * resolutions(b).odd
+            products.append(normalized_return_ceiling(n) * float(worst_integer_error(n, b, 1))**2)
+        a, b6, b7, b8, b9, last = products
+        assert a == b6 > b7 == b8 > b9 > last
+        assert_rel_close(last, 4 / (pi * s)**2)
+
+
 def test_invalid_resolutions_and_divisors() -> None:
     with pytest.raises(ValueError):
         resolutions(0)
@@ -196,3 +267,11 @@ def test_invalid_resolutions_and_divisors() -> None:
         residue_label(0, 10, 1)
     with pytest.raises(ValueError):
         pulled_divisor(6, 18, 4)
+    for weights in ({}, {0: 0}, {0: 2, 1: -1}):
+        with pytest.raises(ValueError):
+            truncation_errors(15, 5, weights)
+    with pytest.raises(ValueError):
+        worst_integer_error(15, 5, -1)
+    for n in (3, 4, 8):
+        with pytest.raises(ValueError):
+            normalized_return_ceiling(n)
