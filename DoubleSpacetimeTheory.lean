@@ -40,6 +40,7 @@ import DoubleSpacetimeTheory.Discrete.Dirichlet
 import DoubleSpacetimeTheory.Discrete.Fourier
 import DoubleSpacetimeTheory.Discrete.Weyl
 import DoubleSpacetimeTheory.Discrete.Lattice
+import DoubleSpacetimeTheory.Discrete.Resolution
 import DoubleSpacetimeTheory.Discrete.Factorization
 
 -- Electromagnetism

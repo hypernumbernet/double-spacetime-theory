@@ -43,7 +43,7 @@ and Two-Layer Effect Algebras}
 \maketitle
 
 \begin{abstract}
-This paper formulates the mathematical structure and open problems required to extend standard Birkhoff--von Neumann quantum logic into Double Spacetime Theory (DST). DST is founded on the sixteen-real-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\), the signed time factor \(\Omega=\cos\beta\), finite Weyl pairs on the discrete dual circle \(\mathbb{Z}/N\mathbb{Z}\), and arithmetic tensor geometry on the flat usual chart, while the quantum sector retains linear CPTP channels and the no-signalling condition. We show that the orthomodular lattice of projections on a single Hilbert space extends in DST along three axes: (1)~arithmetic multiscale quantum logic based on Chinese-remainder (CRT) factorization and noncommuting divisibility projections; (2)~causal polarity and bidirectional temporal quantum logic induced by \(\Omega=\cos\beta\) and the dual map; and (3)~a two-layer effect algebra mediated by the future light-cone filter and non-additive projection. We then record four unresolved boundary problems---compatibility of the null-site exclusion rule \(4\nmid N\) with lattice inclusion hierarchies, separation of geometric non-additivity from probabilistic linearity, the direction of Pontryagin-dual limits, and the exponential trade-off between arithmetic truncation error and the return-time ceiling---and present a staged plan for formalization and numerical verification.
+We study three extensions of Birkhoff--von Neumann quantum logic in Double Spacetime Theory (DST): arithmetic propositions on a finite dual circle, causal polarity from the signed factor \(\Omega=\cos\beta\), and a two-layer effect algebra with linear quantum probabilities. We classify finite refinements that avoid null sites and distinguish preservation of angles from preservation of divisibility. Under refinement \(N\to rN\), the ordinary grid retains every angle, whereas two half-shifted grids are nested exactly for odd \(r\). On the ordinary grid the same-angle inclusion preserves a fixed divisibility test \(d\mid m\), \(d\mid N\), exactly when \(\gcd(d,r)=1\). A different, unital inclusion preserves all such tests. We construct nested null-free resolutions admitting a polarity exchange, and identify which finite truncation predicates they support. We also specify the remaining questions about probabilistic linearity, dual limits and return-time estimates.
 \end{abstract}
 
 \tableofcontents
@@ -73,7 +73,7 @@ The purpose of this paper is to make precise the essential extensions that this 
       Two-layer structure: the modular lattice of the finite-dimensional dual interior \(\mathcal{H}_{\mathrm{dual}}(N)\), and observational propositions on the flat usual chart \\
     Negation and involution &
       Orthocomplement \(P\mapsto P^{\perp}\) alone &
-      Orthocomplement together with the time-reversal involution (causal polarity) \(\tau\) arising from the dual map \(X\mapsto Xi\) and \(\operatorname{sgn}(\Omega)\) \\
+      Orthocomplement and, on the even null-free branch, a half-turn exchanging the two causal polarities \\
     Noncommutativity and complementarity &
       Failure of distributivity from the canonical commutation of continuous position and momentum &
       Arithmetic complementarity from the discrete Weyl pair \((X_{N},Z_{N})\) and the frame-angle / dual-phase divisibility projections \((P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)})\) \\
@@ -195,15 +195,16 @@ fails. This means that an essential trade-off exists between how finely the fram
 \subsection{Finite Truncation and Quantitative Approximate Truth Values}
 \label{sec:truncation}
 
-The truncated projection that collects every prime-power condition of resolution at most \(B\) is defined by
+Write \(P_d^{(X,N)}\) for the projection onto labels divisible by \(d\mid N\), including \(P_1^{(X,N)}=I\). For an integer \(B\ge1\), put \(D_B=\operatorname{lcm}(1,\ldots,B)\). A divisibility test on residue classes must be independent of the representative. Thus only the following part of the truncation is available on the finite circle:
 \begin{equation}
-  Q_{B}:=\bigwedge_{p^{k}\le B}P_{p,k}^{(X)}.
+  Q_{B,N}:=\bigwedge_{\substack{p^k\le B\\p^k\mid N}}P_{p,k}^{(X)}
+  =P_{M_{B,N}}^{(X,N)},\qquad M_{B,N}=\gcd(N,D_B).
 \end{equation}
-When an infinite-resolution proposition of the \(\widehat{\mathbb{Z}}\) limit is tested on a finite lattice of size \(N\), the arithmetic false-positive rate \(\varepsilon_{B}\) produced by the truncation \(Q_{B}\) is controlled by a Markov-type bound involving the Chebyshev function \(\psi(B)=\log\operatorname{lcm}(1,\dots,B)\) and the expected cyclic distance \(\mu\):
+Indeed the largest available exponent at each prime is the smaller of its exponents in \(N\) and \(D_B\). For a measured label \(0\le j<N\), let \(\mu_N\) be the expectation of \(\min(j,N-j)\) in lattice steps. If \(j\ne0\) passes the test, both \(j\) and \(N-j\) are positive multiples of \(M_{B,N}\). Hence
 \begin{equation}
-  \varepsilon_{B}\le\mu\,e^{-\psi(B)}.
+  \varepsilon_{B,N}:=\Pr(j\ne0,\ M_{B,N}\mid j)\le\mu_N/M_{B,N}.
 \end{equation}
-DST arithmetic quantum logic therefore functions as a quantitative logic that carries, besides binary truth values, an approximate fidelity lower bound at finite resolution.
+The denominator is \(e^{\psi(B)}=D_B\) only if \(D_B\mid N\). This is a false positive relative to the zero label on the finite circle. It does not count distinct infinite-resolution labels that reduce to zero.
 
 \section{Signed Time Factor, Causal Polarity, and Temporal Quantum Logic}
 \label{sec:signed-time}
@@ -225,10 +226,10 @@ For each lattice site \(m\) of a discrete dual circle satisfying \(4\nmid N\), d
 \begin{equation}
   \ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}.
 \end{equation}
-Furthermore, the antiunitary or unitary involution \(\tau\) induced by the dual map \(X\mapsto Xi\) of the biquaternion algebra \(\mathrm{Cl}(3,1)\) exchanges \(\mathcal{H}_{+}\) and \(\mathcal{H}_{-}\), and assigns to each proposition \(P\in\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) the polarity-reversed proposition \(\tau(P)\).
+When \(N\equiv2\pmod4\), define \(A_N|m\rangle=|m+N/2\bmod N\rangle\). This unitary involution exchanges the summands because \(\cos(\beta_m+\pi)=-\cos\beta_m\). On a chosen axis, tensoring with identities on the other factors defines the polarity reversal \(\tau(P)=A_N P A_N^\dagger\).
 \end{definition}
 
-The proposition lattice of DST therefore carries two independent involutions: the orthocomplement \(P\mapsto P^{\perp}\) and the time-reversal involution \(P\mapsto\tau(P)\).
+The decomposition alone does not imply exchange: for odd \(N\) the two dimensions sum to an odd number, so no unitary or antiunitary can exchange them. On the even branch \(\tau\) fixes the identity, unlike orthocomplementation. Identifying this finite half-turn with a representation of the algebraic dual map \(X\mapsto Xi\) requires a separate construction.
 
 \subsection{Bidirectional Temporal Modalities Guaranteed by the Horizonless Condition}
 \label{sec:temporal}
@@ -263,7 +264,7 @@ A sharp projection proposition \(P\in\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))
 
 Formulating the passage from the interior layer to the usual-chart layer as the dual map \(\mathcal{E}^{*}:\mathcal{E}(\mathcal{H}_{\mathrm{obs}})\to\mathcal{E}(\mathcal{H}_{\mathrm{dual}}(N))\) of a linear CPTP channel in the Heisenberg picture yields the following two-layer structure.
 \begin{itemize}
-  \item \textbf{Interior layer (sharp projection lattice).} The orthomodular lattice on \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\). It carries arithmetic complementarity and the causal-polarity involution.
+  \item \textbf{Interior layer (sharp projection lattice).} The orthomodular lattice \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) carries arithmetic complementarity and, for \(N\equiv2\pmod4\), the causal-polarity involution.
   \item \textbf{Usual-chart layer (filtered effect algebra).} A family of effects depending on the future light-cone filter \(m(u)\) and on the geometric parameters \((\beta,\Omega,\mathcal{W}_{\phi})\). Probability assignment is the affine (linear) map \(\rho\mapsto\operatorname{Tr}(\rho\,\mathcal{E}^{*}(E))\).
 \end{itemize}
 This separation yields a consistent system that retains the non-additivity of spatial geometry (the nonlinearity of \(\mathcal{W}_{\phi}\) and of the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=U\)) while leaving the no-signalling condition of quantum probability intact.
@@ -271,16 +272,56 @@ This separation yields a consistent system that retains the non-additivity of sp
 \section{Mathematical Problems and Boundary Conditions}
 \label{sec:problems}
 
-To complete DST quantum logic as a full axiom system and a formal proof, the following four mathematical problems must be solved and fixed explicitly.
+We give a finite solution to the first problem and specify the scope of the remaining three.
 
 \subsection{Problem 1: Compatibility of Null-Site Exclusion (Resolution Not Divisible by Four) with Lattice Inclusion Hierarchies}
 \label{sec:problem-null}
 
-When a hierarchy of proposition lattices is built by raising the coarse-graining resolution \(B\), adopting the least common multiple \(D_{B}=\operatorname{lcm}(1,\dots,B)\) itself as \(N\) collides with null-site exclusion: for \(B\ge 4\) one has \(4\mid D_{B}\).
-\begin{itemize}
-  \item \textbf{Limitation of a half-shift lattice.} The half-shift \(\beta_{m}=\frac{2\pi(m+1/2)}{N}\) avoids \(\cos\beta_{m}=0\) even when \(4\mid N\). Raising the resolution from \(N_{1}\) to \(N_{2}\) with \(N_{1}\mid N_{2}\), however, fails to include the old lattice sites among the new ones, so the natural embedding of proposition lattices \(\mathcal{L}_{N_{1}}\hookrightarrow\mathcal{L}_{N_{2}}\) is broken.
-  \item \textbf{Design by products of odd prime powers.} To preserve the lattice inclusion hierarchy strictly, it is rational to restrict the \(2\)-adic valuation to \(v_{2}(N)\le 1\) and to adopt the odd-prime-power product \(D_{B}^{\mathrm{odd}}:=\operatorname{lcm}\{p^{k}\le B\mid p\text{ is an odd prime}\}\) (or \(N=2D_{B}^{\mathrm{odd}}\)), placing a causality-derived truncation only on the \(p=2\) sector.
-\end{itemize}
+Fix \(N>4\) and \(N'=rN\) with \(r\) a positive integer. We require every site of the grid to be available; deleting null sites before computing the occupied-site gap is a different convention. There are two questions: which sites survive at the same angle, and which propositions retain their truth values?
+
+\begin{theorem}[Null sites and angle inclusion]
+\label{thm:angle-inclusion}
+For \(a=0,1/2\) let \(G_N^a=\{(m+a)/N:0\le m<N,\ m\in\mathbb Z\}\) in turns. The ordinary grid contains a null site exactly when \(4\mid N\), and the half-shifted grid exactly when \(N\equiv2\pmod4\). The ordinary grids are nested for every \(r\). The half-shifted grids are nested for odd \(r\) and disjoint for even \(r\).
+\end{theorem}
+\begin{proof}
+The two null turns are \(1/4,3/4\). Thus \(4m+4a\) must equal \(N\) or \(3N\). Reduction modulo four gives the stated conditions; in either case \(m=(N-4a)/4\) realizes the first turn when the condition holds. Equality of turns forces the unique fine label
+\[
+    j=rm+(r-1)a.
+\]
+This lies in \([0,rN)\) and is integral exactly under the stated parity conditions. The formula composes under successive refinements. In particular, \(G_8^{1/2}\) retains all eight sites at resolution 24 and none at 16, although all three grids avoid null sites.
+\end{proof}
+
+\paragraph{Choice of resolutions.}
+For \(B\ge4\), \(4\mid D_B\). Half-shifting that sequence removes the null sites but loses inclusion at each subsequent doubling. Instead put
+\[
+ O_B=D_B^{\mathrm{odd}}
+ =\operatorname{lcm}\{k\le B:k\ge1,\ k\text{ odd}\}
+ =D_B/2^{\lfloor\log_2 B\rfloor},\qquad E_B=2O_B .
+\]
+The odd LCM takes the largest available power of each odd prime. Both \(O_B\) and \(E_B\) divide their respective successors, avoid ordinary null sites and have odd refinement ratios. Keep only stages with \(N>4\); repeated resolutions are identity maps. For example \(E_3=E_4=6\), \(E_5=E_6=30\), and \(E_8=210\) increases to \(E_9=630\). The branch \(E_B\) retains the test modulo two and admits the polarity exchange of Definition~\ref{def:polarity}. It is compatible with angle inclusion since \(r(m+N/2)=rm+rN/2\) modulo \(rN\). Neither branch supports tests modulo four. On either matched branch \(N\mid D_B\), so \(Q_{B,N}=|0\rangle\langle0|\) and \(\varepsilon_{B,N}=0\).
+
+\begin{theorem}[Two ways of transporting propositions]
+\label{thm:transport}
+Write \(P_d^N=P_d^{(X,N)}\) and define the ordinary same-angle isometry \(J|m\rangle=|rm\rangle\). For \(d\mid N\),
+\begin{equation}
+ J^\dagger P_d^{rN}J=P_{d/\gcd(d,r)}^N,\qquad
+ JP_d^N J^\dagger=P_{rd}^{rN}.
+\end{equation}
+Consequently \(P_d^{rN}J=JP_d^N\) holds exactly when \(\gcd(d,r)=1\). In contrast, pulling back the test along the quotient \(j\mapsto j\bmod N\) preserves the same divisor for every \(r\).
+\end{theorem}
+\begin{proof}
+After cancelling \(g=\gcd(d,r)\), the condition \(d\mid rm\) is equivalent to \(d/g\mid m\). For \(g>1\) the old label \(m=d/g<N\) distinguishes the tests. The image of all old multiples of \(d\) consists precisely of the fine multiples of \(rd\), proving the second equality. Finally \(d\mid N\) implies \(d\mid(j\bmod N)\) if and only if \(d\mid j\).
+\end{proof}
+
+For \(6\to18\) and \(d=3\), only \(0,3\) pass on the old grid, but every old angle passes the fine test. This obstruction also occurs within the proposed hierarchy at \(210\to630\). All fixed divisors of \(N\) survive simultaneously exactly when \(\gcd(N,r)=1\); growth of an existing prime power violates this requirement.
+
+\paragraph{Which projection lattice is embedded?}
+The angle map embeds subspaces into \(\operatorname{ran}J\), preserving intersections and spans. Its top is \(JJ^\dagger=P_r^{rN}\), so \(J(I-P)J^\dagger=JJ^\dagger-JPJ^\dagger\) is a relative orthocomplement, not the ambient one when \(r>1\). For a unital embedding, order the fine labels as \(j=bN+m\), \(0\le b<r\), and use
+\[
+ \Phi_{N,rN}(P)=I_r\otimes P,\qquad
+ \Phi_{N,rN}(P_d^N)=P_d^{rN}.
+\]
+This repeats the subspace in each block, hence preserves meets, joins and ambient orthocomplements. Repeating the blocks again gives \(\Phi_{rN,srN}\circ\Phi_{N,rN}=\Phi_{N,srN}\). It implements the quotient pullback on diagonal propositions, not the same-angle inclusion. These constructions apply independently on each axis; they do not assert compatibility with every Fourier-conjugate projection.
 
 \subsection{Problem 2: Strict Separation of Projective Non-additivity from Linearity of Probability Measures}
 \label{sec:problem-linearity}
@@ -290,9 +331,9 @@ The relational distance, the convex-hull mean width \(\mathcal{W}_{\phi}\), and 
 \subsection{Problem 3: Direction of the Limit (Pontryagin Duality of Rationals Modulo Integers and the Profinite Integers)}
 \label{sec:problem-limit}
 
-Sending the resolution \(N\) of the discrete dual circle to infinity admits two distinct directions, corresponding to Pontryagin duality.
+For the unrestricted divisibility system of all resolutions there are two directions, corresponding to Pontryagin duality. The following group identifications do not apply unchanged to \(O_B\) or \(E_B\): neither sequence is cofinal, since no term is divisible by four.
 \begin{itemize}
-  \item Refinement of the frame-angle lattice is the inductive limit \(\varinjlim\mathbb{Z}/N\mathbb{Z}\cong\mathbb{Q}/\mathbb{Z}\). As a proposition lattice this corresponds to the inductive limit of finite-dimensional projection lattices (an AF-algebraic union of discrete propositions).
+  \item Refinement of the frame-angle lattice by \(m\mapsto rm\) gives \(\varinjlim\mathbb{Z}/N\mathbb{Z}\cong\mathbb{Q}/\mathbb{Z}\). Its same-angle projection maps preserve only relative orthocomplements.
   \item The shift and internal-label side is the projective limit \(\varprojlim\mathbb{Z}/N\mathbb{Z}\cong\widehat{\mathbb{Z}}\). On the dual 3-torus the same limit is \(\varprojlim(\mathbb{Z}/N\mathbb{Z})^{3}\cong\widehat{\mathbb{Z}}^{3}\), corresponding to the projection lattice of a continuous von Neumann algebra on \(L^{2}(\widehat{\mathbb{Z}})\), or on \(L^{2}(\widehat{\mathbb{Z}}^{3})\) for the three-axis interior.
 \end{itemize}
 When the logical system is discussed in the infinite-resolution limit, these two directions must be kept distinct. A closed algebraic axiom system should first be established at finite \(N\), and the topology of the limiting passage should then be stated explicitly.
@@ -300,38 +341,37 @@ When the logical system is discussed in the infinite-resolution limit, these two
 \subsection{Problem 4: Exponential Trade-off between Arithmetic Truncation Error and the Return-Time Ceiling}
 \label{sec:problem-tradeoff}
 
-If the resolution \(N\) of the physical discrete lattice and the arithmetic truncation parameter \(B\) are coupled directly by \(N=D_{B}^{\mathrm{odd}}\), the minimal angular gap becomes \(\delta_{N}\sim\pi/D_{B}^{\mathrm{odd}}\sim\pi e^{-\psi(B)}\). One then obtains the exponential trade-off
+The choice of hierarchy affects the proposed trade-off. For either \(N=O_B\) or \(N=E_B\), the two cases of Definition~\ref{def:null-exclusion} give the same gap:
 \begin{equation}
-  \varepsilon_{B}\le\mu\,e^{-\psi(B)},
-  \qquad
-  T_{\mathrm{return}}\le\frac{2R}{c\sin^{2}\delta_{N}}\approx\frac{2R}{\pi^{2}c}\,e^{2\psi(B)}.
+  \delta_N=\frac{\pi}{2O_B},\qquad
+  T_{\mathrm{return}}\le\frac{2R}{c\sin^2(\pi/(2O_B))}.
 \end{equation}
-Raising the arithmetic verification accuracy therefore increases the return-time ceiling of temporal logic at twice the exponential rate. The physical lattice resolution \(N\) and the logical or numerical truncation threshold \(B\) should accordingly be treated as independent parameters.
+The ceiling grows quadratically in \(O_B\), but the matched finite test already selects only zero. A trade-off involving a nonzero error therefore requires an independently specified target and resolution; it cannot be inferred from the full \(D_B\) bound on these branches.
 
 \section{Research Plan for Formalization and Numerical Verification}
 \label{sec:plan}
 
-Exploiting the hybrid organization of the existing DST repository---Lean~4 algebraic formalization assets (the discrete Heisenberg--Weyl representation modules) and the Python verification base (\texttt{calc/}, \texttt{verify/}, and \texttt{lab/})---we construct a prototype in the following two stages.
+The finite arithmetic of Problem~1 is formalized in \texttt{Discrete/Resolution.lean}: quarter-turn equations, half-shift parity, LCM divisibility, availability on the matched branches, the nonzero distance bound and the two predicate pullbacks. The operator identities in Theorem~\ref{thm:transport} follow here by basis evaluation; their matrix checks are numerical, not Lean operator proofs.
 
 \subsection{Minimal Axiom System and Four Basic Theorems in Lean~4}
 \label{sec:lean}
 
-The following four theorems, which close by finite-dimensional algebraic computation and avoid heavy analytic number theory, are to be implemented in the Lean~4 core.
+The broader formalization has four targets:
 \begin{enumerate}
   \item \textbf{Null-site exclusion and polarity decomposition.} Under \(4\nmid N\), \(|\cos\beta_{m}|\ge\sin\delta_{N}>0\) holds, no degenerate proposition (\(\Omega=0\)) exists, and \(\ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}\) is a direct-sum decomposition.
   \item \textbf{CRT factorization of the discrete Weyl pair.} For coprime \(m_{1},m_{2}\), the tensor-product decomposition of \((X_{m_{1}m_{2}},Z_{m_{1}m_{2}})\) and preservation of the commutation relation, including the axiswise lift to \(\mathcal{H}_{N}^{\otimes 3}\).
   \item \textbf{Divisibility-projection lattice and failure of distributivity.} The projections \(P_{p,k}^{(X)}\) form a Boolean sublattice, and an explicit counter-example is constructed in which distributivity fails once \(\widetilde{P}_{p,k}^{(Z)}\) is adjoined.
-  \item \textbf{Finite-lattice Markov bound.} The false-positive upper bound for the truncated projection \(Q_{B}\) and the return-time ceiling are stated as separate estimates.
+  \item \textbf{Finite-lattice Markov bound.} The false-positive upper bound for \(Q_{B,N}\) and the return-time ceiling are separate estimates.
 \end{enumerate}
 
 \subsection{Numerical Verification of Contextuality and the Trade-off in Python}
 \label{sec:python}
 
-On \texttt{lab/} and \texttt{verify/}, the quantitative behaviour of the truncation error \(\varepsilon_{B}\) and the return-time ceiling \(T_{\mathrm{return}}\) is evaluated for the odd-prime-power product \(N=D_{B}^{\mathrm{odd}}\). Concrete Kochen--Specker-type and Bell-type contextuality inequalities are then constructed on \(\mathcal{H}_{\mathrm{dual}}(N)\) from the frame-angle and dual-phase divisibility projections, and the degree of arithmetic contextuality specific to DST is checked numerically. Physical constants and observational inputs remain strictly separated from algebraic derivation, and consistency with the data ledger is maintained.
+The module \path{calc/quantum_lattice.py} computes refinements using exact arithmetic. The tests in \path{verify/test_quantum_lattice.py} enumerate rational turns on small grids, compare signed cosines and check the two projection maps on \(6\to18\). Investigating truncation against an independent target and constructing contextuality inequalities from the two families of projections remain future work.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper has formulated three axes that extend standard Birkhoff--von Neumann quantum logic into Double Spacetime Theory: an arithmetic noncommutative lattice, causal polarity and bidirectional temporal logic associated with signed time, and a two-layer effect algebra mediated by the future light-cone filter. The linear CPTP structure of DST and the discrete Weyl pair provide a firm foundation for integrating number-theoretic coarse-graining and negative-time dynamics into the logical system while preserving the consistency of quantum probability. The most effective next step is to proceed, in light of the four boundary problems organized here (in particular the compatibility of \(4\nmid N\) with lattice inclusion hierarchies, and the separation of \(N\) from \(B\)), to formal proofs of the minimal axiom system in Lean~4 and to numerical verification of contextuality in Python.
+Null-site exclusion is compatible with nested finite angle grids. The choice \(N=2D_B^{\mathrm{odd}}>4\) also supports an exact exchange of positive and negative time sites. Refining an existing prime power, however, separates two meanings of inclusion: preserving the angle rescales the divisor of the image projection, while repeating the projection in residue blocks preserves its divisor and the ambient orthocomplement. Any limiting logic must specify which maps it uses and which arithmetic tests are available. The separation of geometry from linear probability and the quantitative comparison with an independent truncation target remain open.
 
 \end{document}
