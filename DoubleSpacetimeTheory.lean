@@ -55,6 +55,7 @@ import DoubleSpacetimeTheory.Electromagnetism.Breit
 import DoubleSpacetimeTheory.Quantum.Spinor
 import DoubleSpacetimeTheory.Quantum.Entanglement
 import DoubleSpacetimeTheory.Quantum.ExtendedLogic
+import DoubleSpacetimeTheory.Quantum.ArithmeticContextuality
 import DoubleSpacetimeTheory.Quantum.WeylChannel
 import DoubleSpacetimeTheory.Quantum.Dirac
 import DoubleSpacetimeTheory.Quantum.DiracGravity

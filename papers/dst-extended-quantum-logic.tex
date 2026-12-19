@@ -32,7 +32,7 @@
 \newtheorem{theorem}[definition]{Theorem}
 
 \title{Extended Quantum Logic in Double Spacetime Theory:\\
-Arithmetic Noncommutative Lattices, Signed-Time Involutions,\\
+Arithmetic Contextuality, Signed-Time Involutions,\\
 and Two-Layer Effect Algebras}
 
 \author{https://github.com/hypernumbernet}
@@ -45,7 +45,15 @@ and Two-Layer Effect Algebras}
 \begin{abstract}
 We study arithmetic propositions on a finite dual circle, causal polarity from
 \(\Omega=\cos\beta\), and a two-layer effect algebra in Double Spacetime Theory
-(DST). Under refinement \(N\to rN\), the ordinary grid retains every angle,
+(DST). On one cyclic register of dimension \(N\), we classify the binary
+divisibility tests in the position and Fourier bases. All states admit
+a joint probability model for the commuting contexts exactly when \(N\)
+is a prime power. Otherwise, for the two smallest distinct prime factors
+\(p,q\), the largest absolute CHSH score is
+\(2\sqrt{1+4\sqrt{(p-1)(q-1)}/(pq)}\). We give an attaining state,
+transport all four correlations under refinement and, for odd \(N\),
+bound discrete Wigner negativity from below using those correlations.
+Under refinement \(N\to rN\), the ordinary grid retains every angle,
 whereas two half-shifted grids are nested exactly for odd \(r\). On the ordinary
 grid the same-angle inclusion preserves a fixed test \(d\mid m\), \(d\mid N\),
 exactly when \(\gcd(d,r)=1\). A different, unital inclusion preserves all such
@@ -83,7 +91,25 @@ In the standard quantum logic founded by Birkhoff and von Neumann, elementary pr
 
 Double Spacetime Theory (DST), by contrast, assumes no background curved spacetime manifold. It takes as primitive the pair of a usual spacetime frame and a compact dual spacetime frame \(S^{3}\cong\mathrm{SU}(2)\) inside the sixteen-real-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\cong\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\), together with the signed time factor \(\Omega=\cos\beta\in[-1,1]\). The quantum sector of DST separates the continuous Lorentz symmetry \(\mathrm{SO}^{+}(3,1)\) from the finite-dimensional dual interior \(\mathcal{H}_{\mathrm{dual}}(N)\) by Wintner's trace obstruction, and it retains linear CPTP channels and the no-signalling condition while excluding nonlinear Born-rule reweighting.
 
-The purpose of this paper is to make precise the essential extensions that this algebraic and geometric structure of DST brings to standard quantum logic, and to organize the mathematical problems that must be settled on the way to a rigorous axiom system and a machine-checkable formalization. Table~\ref{tab:correspondence} records the overall correspondence between standard quantum logic and the DST extension.
+Can a register exhibit contextuality if the only questions asked are
+whether a position or a Fourier label is divisible by a chosen integer?
+Dimension alone does not answer this question. For example, the tests
+at dimension nine admit a joint model for every state, while four tests
+at dimension six attain a score of \(2.787694\) against a noncontextual
+bound of two. Theorems~\ref{thm:prime-chain} and~\ref{thm:arithmetic-chsh}
+give the classification. They use only finite cyclic quantum mechanics,
+independently of the interpretation of time or of the spin readout.
+
+The distinction between measurement scenarios matters here. Vourdas
+\cite{vourdas} takes chains in the divisor lattice as contexts and
+studies the join of subsystems. We use the usual joint spectral
+measurements of commuting binary projections. The compatibility-graph
+criterion of Xu and Cabello \cite{xu} concerns the existence of a
+realization of a graph; we keep the projections fixed. Starting from
+the CHSH inequality \cite{chsh} and the two-projection analysis of
+Kiukas and Werner \cite{kiukas}, we determine which arithmetic settings
+attain the optimum, including when the two pairs share prime factors.
+Table~\ref{tab:correspondence} places these questions in the wider DST setting.
 
 \begin{table}[htbp]
   \centering
@@ -106,7 +132,7 @@ The purpose of this paper is to make precise the essential extensions that this 
       Arithmetic complementarity from the discrete Weyl pair \((X_{N},Z_{N})\) and the frame-angle / dual-phase divisibility projections \((P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)})\) \\
     Separation and contextuality &
       Local commutativity from spacelike separation on a background Minkowski spacetime &
-      Context and separation structure from the relational distance \(d_{\mathrm{rel}}\), CRT prime factorization, and the future light-cone filter \(m(u)\) \\
+      Commuting contexts on one cyclic register; CRT factors supply compatible settings without assuming spatial separation \\
     Probability measure (state) &
       Linear trace measure \(\operatorname{Tr}(\rho P)\) by Gleason's theorem &
       Linear CPTP channels retained, together with Markov-type approximate truth values at finite truncation \(Q_{B,N}\) \\
@@ -167,7 +193,10 @@ and \(|\Omega_{m}|\ge\sin\delta_{N}>0\) holds at every lattice site \(m\).
 \section{Arithmetic Multiscale Quantum Logic}
 \label{sec:arithmetic}
 
-The discrete dual circle of DST carries a natural product decomposition through prime factorization. This yields a noncommutative logic of coarse-graining scales and divisibility conditions that is absent from standard quantum logic. The construction is stated first on a single axis \(\mathcal{H}_{N}\) and then lifted axiswise to the dual 3-torus.
+The discrete dual circle carries a product decomposition through prime
+factorization. We study the resulting divisibility tests within standard
+quantum logic on a single axis \(\mathcal{H}_{N}\). They lift to the
+dual 3-torus by tensoring with identities.
 
 \subsection{CRT Factorization and the Commutative Arithmetic Boolean Sublattice}
 \label{sec:crt}
@@ -220,7 +249,45 @@ Consequently the sublattice \(\mathcal{B}_{N}^{(X)}\subset\mathcal{L}(\mathcal{H
 \subsection{Noncommutativity with Dual Divisibility Projections and Arithmetic Uncertainty}
 \label{sec:complementarity}
 
-If the frame-angle divisibility projections \(P_{p,k}^{(X)}\) and the dual-phase divisibility projections \(\widetilde{P}_{p,k}^{(Z)}\) are placed in one and the same proposition lattice \(\mathcal{L}_{\mathrm{arith}}(N)\), conjugacy under the discrete Fourier transform yields in general \([P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)}]\neq 0\), and the distributive law
+For any \(d,e\mid N\), write \(P_d\) for the position mask of multiples
+of \(d\) and \(Q_e=F_N^\dagger P_e F_N\) for the Fourier mask.
+Here \(Q_e\) has one index, unlike the truncation \(Q_{B,N}\) below.
+Composite masks are products of prime-power masks in the same basis.
+Set \(A_d=2P_d-I\), \(B_e=2Q_e-I\), with yes encoded as \(+1\).
+
+\begin{proposition}[Arithmetic of a pair of projections]
+\label{prop:arithmetic-pair}
+Put \(t=t_N(d,e)=de/\gcd(N,de)\) and \(s(t)=2\sqrt{t-1}/t\).
+Then
+\begin{equation}
+ [P_d,Q_e]=0\ \Longleftrightarrow\ de\mid N,\qquad
+ (P_dQ_eP_d)^2=t^{-1}P_dQ_eP_d,\qquad
+ \tfrac12\|[A_d,B_e]\|_{\rm op}=s(t).
+ \label{eq:arith-pair}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write \(h=N/e\). Character orthogonality gives
+\(Q_e=e^{-1}\sum_{j=0}^{e-1}X_N^{jh}\). Each coset of the subgroup
+generated by \(h\) has \(e\) sites, and on it \(Q_e\) projects onto
+the uniform unit vector \(u\). Modulo \(d\), the step \(h\) has order
+\(d/\gcd(d,h)=t\). Thus a coset either misses the mask or contains
+exactly \(e/t\) selected sites. The coset of zero always meets it.
+On a meeting coset \(P_du\) has squared norm \(1/t\), proving the
+compression identity. At \(t=1\) the mask is constant on every coset.
+Otherwise the normalized selected and unselected parts of \(u\) span
+an invariant plane on which
+\[
+ P_d=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q_e=\frac1t\begin{pmatrix}1&\sqrt{t-1}\\\sqrt{t-1}&t-1\end{pmatrix}.
+\]
+The projections commute on its orthogonal complement within the coset.
+Taking the commutator on the plane proves the norm and the converse.
+\end{proof}
+
+In particular, if \(p^a\) exactly divides \(N\), the two tests at
+the same power \(p^k\) fail to commute precisely for \(2k>a\).
+In that case the plane above witnesses failure of distributivity:
 \begin{equation}
   P_{p,k}^{(X)}\wedge\bigl(\widetilde{P}_{p,k}^{(Z)}\vee(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
   \neq
@@ -228,7 +295,42 @@ If the frame-angle divisibility projections \(P_{p,k}^{(X)}\) and the dual-phase
   \vee
   \bigl(P_{p,k}^{(X)}\wedge(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
 \end{equation}
-fails. This means that an essential trade-off exists between how finely the frame angle can be resolved at a prime power \(p^{k}\) and how sharply the period of the dual phase can be resolved. We call this structure \textbf{arithmetic complementarity}.
+On the plane the left side is a line and the right side is zero.
+This arithmetic complementarity by itself does not imply contextuality.
+
+\subsection{When the divisibility tests admit a joint model}
+\label{sec:arithmetic-contexts}
+
+Take as measurement labels just the individual \(P_d,Q_e\) on one
+register. A context is any pairwise commuting subset, with joint
+probabilities given by the Born rule for products of outcome projections.
+For a fixed state, noncontextuality means that a single probability
+distribution on assignments of signs to all labels has these context
+marginals. We do not add arbitrary measurements from the algebra
+generated by the labels, or require a preparation-noncontextual model.
+
+\begin{theorem}[Prime-power joint model]
+\label{thm:prime-chain}
+If \(N=p^a\), the divisibility scenario is noncontextual for every state.
+\end{theorem}
+\begin{proof}
+Omit the constant tests. By Eq.~\eqref{eq:arith-pair}, \(P_{p^i}\)
+commutes with \(Q_{p^j}\) exactly for \(i+j\le a\). Hence the maximal
+contexts, in order, are
+\[
+ \mathcal C_k=\{P_{p^i}:1\le i\le a-k\}
+ \cup\{Q_{p^j}:1\le j\le k\},\qquad 0\le k\le a .
+\]
+Every commuting subset lies in one of them by taking \(k\) to be its
+largest Fourier exponent, or zero if none occurs. Start with the law
+on \(\mathcal C_0\). At step \(k\), the intersection with all previously
+introduced labels is exactly \(\mathcal C_k\cap\mathcal C_{k-1}\).
+The two Born marginals there agree by summing over the omitted outcomes.
+Append the new Fourier sign using its conditional law in \(\mathcal C_k\)
+given the intersection, choosing any law on zero-mass events. This
+preserves every earlier marginal and realizes the new one. This is the
+running-intersection construction for a chordal graph \cite{xu}.
+\end{proof}
 
 \subsection{Finite Truncation and Quantitative Approximate Truth Values}
 \label{sec:truncation}
@@ -304,6 +406,10 @@ A single \(\mathrm{SU}(2)\) spinor space \(\mathbb{C}^{2}\) is two-dimensional, 
 \label{thm:gleason-ks}
 Let \(N>4\). Every completely additive probability measure \(\mu\) on the projection lattice \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) of the dual interior is uniquely represented as a linear trace measure \(\mu(P)=\operatorname{Tr}(\rho P)\) for a density operator \(\rho\) (Gleason's theorem). Moreover, \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) strictly exhibits Kochen--Specker quantum contextuality.
 \end{theorem}
+
+\noindent This statement concerns the full lattice \cite{gleason,ks}.
+It does not imply a violation for the restricted measurements of
+Section~\ref{sec:arithmetic-contexts}.
 
 \subsection{Filtered Two-Layer Effect Algebra and the No-Signalling Condition}
 \label{sec:two-layer}
@@ -524,6 +630,165 @@ in Eq.~\eqref{eq:weyl-tests} acts only on the \(a\) factor, since
 \(N/d\) is a multiple of \(b\). This is the operational role of the
 arithmetic factorization, independent of any assumed spectral distance.
 
+\subsection{An exact CHSH bound for a single cyclic register}
+\label{sec:arithmetic-chsh}
+
+Choose \(A=A_d,\ A'=B_e,\ B=A_f,\ B'=B_g\) as in
+Proposition~\ref{prop:arithmetic-pair}. The four contexts are the pairs
+with one label from each side. They exist exactly when \(dg\mid N\)
+and \(fe\mid N\). Write
+\begin{equation}
+ H=A(B+B')+A'(B-B'),\qquad
+ S=\operatorname{Tr}(\rho H)
+ =E_{00}+E_{01}+E_{10}-E_{11}.
+ \label{eq:arith-chsh}
+\end{equation}
+Here \(E_{ij}\) is the expectation of the product of the two observed
+signs. On every global assignment exactly one of \(B+B'\) and \(B-B'\)
+is zero and the other is \(\pm2\). Thus \(|S|\le2\) in every joint
+model \cite{chsh}. The two sides need not be spatially separated.
+
+\begin{theorem}[Single-register classification and optimum]
+\label{thm:arithmetic-chsh}
+For the four fixed compatible cross pairs above, put
+\(t=t_N(d,e)\), \(u=t_N(f,g)\). Then
+\begin{equation}
+ \max_\rho |S|=\|H\|_{\rm op}=2\sqrt{1+s(t)s(u)} .
+ \label{eq:arith-fixed}
+\end{equation}
+The divisibility scenario admits a contextual state if and only if
+\(N\) has at least two distinct prime factors. In that case, let
+\(p<q\) be the two smallest, with \(p^a,q^b\) their full powers in \(N\).
+Over all choices of two labels on each side with commuting cross pairs,
+and over all states, the sharp bound is
+\begin{equation}
+ M_N=2\sqrt{1+s(p)s(q)},\qquad
+ (d,e,f,g)=(p^a,p,q^b,q)\quad\text{attains it}.
+ \label{eq:arith-optimum}
+\end{equation}
+The same optimum therefore holds if only prime-power tests are available.
+\end{theorem}
+\begin{proof}
+Let \(K=[A,A']/(2i)\), \(L=[B,B']/(2i)\). These are commuting
+Hermitian operators. Squaring gives the standard identity
+\cite{kiukas}
+\[
+ H^2=4I-[A,A'][B,B']=4(I+KL).
+\]
+The norm bounds on \(K,L\) give the upper bound in
+Eq.~\eqref{eq:arith-fixed}, with equality immediate if either vanishes.
+For the reverse inequality one cannot simply multiply norms: the two
+pairs need not act on disjoint tensor factors.
+
+Suppose \(t,u>1\). By the coset planes of
+Proposition~\ref{prop:arithmetic-pair}, \(K^2/s(t)^2\) is the
+orthogonal projection onto the sum of the active planes. Its action
+on \(|0\rangle\) is the average of the site vectors in the selected
+part of the zero coset. The same holds for \(L^2/s(u)^2\).
+These two averages have positive inner product since both contain zero
+with positive coefficient. The two commuting projections therefore have
+nonzero common range. On it \(KL\) has eigenvalues of magnitude
+\(s(t)s(u)\); conjugation by \(A\) reverses \(K\) and preserves \(L\),
+so the positive sign occurs. This proves the equality.
+
+For any prime \(\ell\), let \(v_\ell(N)=m\) and let \(i,j,k,l\)
+be its exponents in \(d,e,f,g\), respectively. Cross compatibility
+gives \(i+l,k+j\le m\). Thus \(i+j\) and \(k+l\) cannot both exceed
+\(m\), so \(\gcd(t,u)=1\). Also \(t,u\mid N\). When both exceed
+one, their smallest prime divisors are distinct, and \(s(x)\)
+decreases for \(x\ge2\). Their product of incompatibilities is
+therefore at most \(s(p)s(q)\). The displayed settings have \(t=p\)
+and \(u=q\) and satisfy both cross conditions. Pairs drawn from a
+single basis on either side give \(H^2=4I\); swapping labels or
+reversing signs does not change the norm argument. The violation and
+Theorem~\ref{thm:prime-chain} finish the classification.
+\end{proof}
+
+\paragraph{Preparing an attaining state.}
+The following construction avoids diagonalizing an \(N\)-dimensional
+matrix. Use the orthonormal sites
+\[
+ |i,j\rangle_{\rm sub}=|iN/p+jN/q\bmod N\rangle,\qquad
+ 0\le i<p,\quad 0\le j<q .
+\]
+In each index use logical zero for the site zero and logical one for
+the uniform unit vector over its nonzero sites. The position tests
+select zero in the respective indices, while the shift averages project
+onto the uniform vectors over the entire indices. Hence on the two
+logical qubits the respective pairs are \(Z,c_pZ+s(p)X\) and
+\(Z,c_qZ+s(q)X\), with \(c_j=2/j-1\). These Pauli matrices act on
+encoded degrees of freedom, not on the additional readout spin.
+In the basis \(\Phi_-=(|00\rangle-|11\rangle)/\sqrt2\),
+\(\Psi_+=(|01\rangle+|10\rangle)/\sqrt2\) of an invariant plane,
+\[
+ H=\begin{pmatrix}x&y\\y&-x\end{pmatrix},\quad
+ x=1+c_p+c_q-c_pc_q+s(p)s(q),\quad
+ y=s(p)(1-c_q)+s(q)(1-c_p).
+\]
+Since \(x^2+y^2=M_N^2\) and \(y>0\), normalizing
+\((M_N+x)\Phi_-+y\Psi_+\) gives a state with score \(+M_N\).
+At \(N=6\) its correlations are
+\[
+ (E_{ij})=\frac1{\sqrt3}
+ \begin{pmatrix}1&1\\\sqrt2&-\sqrt2\end{pmatrix},
+ \qquad S=2(1+\sqrt2)/\sqrt3\simeq2.787694 .
+\]
+
+\paragraph{Four measurement settings.}
+On repeated preparations use the same two binary tests for each label
+wherever it occurs. For a chosen cross pair \(U,V\), the probabilities
+for \(a,b\in\{-1,1\}\) are
+\(\operatorname{Tr}[\rho(I+aU)(I+bV)]/4\).
+At the optimum the CRT registers can be measured separately: for each
+factor, read the residue in the computational basis or after a local
+quantum Fourier transform, then apply the specified divisibility test.
+No postselection is needed. Alternatively, a controlled \(UV\) in
+Section~\ref{sec:weyl-readout} reads the product expectation, but
+product readout alone does not establish joint measurability or the
+identity of a label across contexts. The bound presumes ideal joint
+measurements; this is not a device-independent Bell experiment.
+
+\paragraph{A Wigner-negativity witness in odd dimension.}
+For odd \(N\), including composite \(N\), use the cyclic discrete
+Wigner function \cite{gross} with \(2^{-1}\) taken modulo \(N\):
+\[
+ W_\rho(x,k)=\frac1N\sum_{y\in C_N} e^{-2\pi i ky/N}
+ \langle x+y/2|\rho|x-y/2\rangle .
+\]
+It is real by Hermiticity and sums to one. Write
+\(\mathcal N(W)=(\sum_{x,k}|W(x,k)|-1)/2\) for the negative mass.
+
+\begin{proposition}[Four correlations bound the negative mass]
+\label{prop:arith-wigner}
+Under the cross conditions of Eq.~\eqref{eq:arith-chsh}, for odd \(N\),
+\begin{equation}
+ |S|\le 2\sum_{x,k}|W_\rho(x,k)|,\qquad
+ \mathcal N(W_\rho)\ge\max\{0,(|S|-2)/4\}.
+ \label{eq:arith-wigner}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The position and frequency marginals follow by Fourier summation.
+For a mixed pair with \(de\mid N\), summing over \(e\mid k\)
+restricts \(y\) to multiples of \(N/e\) and gives coefficient \(1/e\).
+Then \(d\mid y/2\) in \(C_N\), so \(d\mid x\) tests either endpoint.
+Consequently
+\[
+ \sum_{d\mid x,\ e\mid k} W_\rho(x,k)=\operatorname{Tr}(\rho P_d Q_e).
+\]
+Pairs in the same basis use just the corresponding marginal. Thus
+every cross correlation is the signed average of the product of the
+ordinary divisibility signs on phase space. The pointwise CHSH score
+has magnitude two, so the triangle inequality proves the claim.
+\end{proof}
+
+At \(N=15\), the settings \((3,3,5,5)\) give \(M_{15}\simeq2.648960\),
+certifying negative mass of at least \(0.1622\) for the attaining state.
+The general signed-weight argument also appears in qudit Bell tests
+\cite{meyer}. Here the relevant step is the mixed-marginal identity
+for a composite cyclic register. This is a sufficient witness of
+negativity, not a converse or a claim of computational speedup.
+
 \section{Mathematical Problems and Boundary Conditions}
 \label{sec:problems}
 
@@ -571,6 +836,30 @@ After cancelling \(g=\gcd(d,r)\), the condition \(d\mid rm\) is equivalent to \(
 \end{proof}
 
 For \(6\to18\) and \(d=3\), only \(0,3\) pass on the old grid, but every old angle passes the fine test. This obstruction also occurs within the proposed hierarchy at \(210\to630\). All fixed divisors of \(N\) survive simultaneously exactly when \(\gcd(N,r)=1\); growth of an existing prime power violates this requirement.
+
+\begin{proposition}[Transport of a contextuality witness]
+\label{prop:arith-transport}
+Under the same-angle isometry \(J\), replace the settings
+\((d,e,f,g)\) by \((rd,e,rf,g)\) and the state by \(J\rho J^\dagger\).
+All four joint outcome laws and the fixed-setting optimum are preserved.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{thm:transport} gives \(P_{rd}^{rN}J=JP_d^N\).
+For the Fourier test \(Q_e^N\), the fine shifts by \(jrN/e\)
+intertwine with the old shifts by \(jN/e\); averaging gives
+\(Q_e^{rN}J=JQ_e^N\). The identities extend to complements and products,
+so each joint law is unchanged. The cross divisibilities are preserved,
+as is \(t_{rN}(rd,e)=t_N(d,e)\), proving the norm assertion by
+Eq.~\eqref{eq:arith-fixed}.
+\end{proof}
+
+For \(6\to18\), keeping \((2,2,3,3)\) fixed makes the second pair
+commute since \(3\cdot3\mid18\). Even reoptimizing the state gives
+at most two. On the embedded maximizing state \(P_3\) now acts as
+identity, and the first logical qubit has zero \(Z\) and \(X\) means.
+Only \(E_{01}-E_{11}\) remains, giving \(M_6/2\).
+The transported settings \((6,2,9,3)\) retain \(M_6\); so does
+\((2,2,9,3)\) on the embedded state since \(2\) is coprime to \(3\).
 
 \paragraph{Which projection lattice is embedded?}
 The angle map embeds subspaces into \(\operatorname{ran}J\), preserving intersections and spans. Its top is \(JJ^\dagger=P_r^{rN}\), so \(J(I-P)J^\dagger=JJ^\dagger-JPJ^\dagger\) is a relative orthocomplement, not the ambient one when \(r>1\). For a unital embedding, order the fine labels as \(j=bN+m\), \(0\le b<r\), and use
@@ -1002,6 +1291,14 @@ covered by \path{cptp_channel_exact_no_signalling} in
 \path{Quantum/CollapseGravity.lean}. The general representation and steering
 arguments are proofs in this paper, not Lean formalizations.
 
+In \path{Quantum/ArithmeticContextuality.lean}, \path{deterministic_score}
+and \path{signed_score_bound} give the sign identity and its weighted
+bound. Theorems \path{reflection_square} and \path{chsh_square} prove
+the ring identities, \path{disjoint_excess} the prime-exponent step,
+and \path{refine_compatible} the scaled cross condition. The coset
+analysis, gluing of probability laws, spectral optimization and Wigner
+marginals are proved here, not formalized in Lean.
+
 In \path{Quantum/WeylChannel.lean}, \path{weyl_isometry} and
 \path{complete} establish the finite Weyl isometry and two-arm Kraus
 completeness. Theorems \path{output_entry} and \path{fringe} compute
@@ -1039,7 +1336,20 @@ The broader formalization has four targets:
 \subsection{Numerical Verification in Python}
 \label{sec:python}
 
-The module \path{calc/quantum_lattice.py} computes refinements using exact arithmetic. The tests in \path{verify/test_quantum_lattice.py} enumerate rational turns on small grids, compare signed cosines and check the two projection maps on \(6\to18\). Constructing contextuality inequalities from the two families of projections remains future work.
+The module \path{calc/quantum_lattice.py} computes refinements using exact arithmetic. The tests in \path{verify/test_quantum_lattice.py} enumerate rational turns on small grids, compare signed cosines and check the two projection maps on \(6\to18\).
+
+The function \path{optimal_witness} in
+\path{calc/arithmetic_contextuality.py} returns the four divisors and
+the normalized site amplitudes. For \(5\le N\le60,\ 4\nmid N\),
+\path{verify/test_arithmetic_contextuality.py} compares the masks and
+translation averages with direct Fourier conjugation, selects commuting
+cross pairs by matrix multiplication, and checks the spectral norms
+against Eq.~\eqref{eq:arith-fixed}. It reconstructs the global laws
+at \(N=9,25,27\), verifies the four joint distributions and their shared
+marginals on the attaining states, and tests witness transport including
+\(6\to18\). Separate checks use complex mixed states for the Wigner
+marginals and the explicit states at \(N=15,21,45\) for the negativity
+bound. These are finite matrix checks, not experimental observations.
 
 The finite-matrix routines in \path{calc/quantum_effects.py} implement
 mixtures, spin coordinates, effect pullbacks and remote marginals.
@@ -1075,6 +1385,14 @@ Eq.~\eqref{eq:matched-product} without enumerating sites.
 \section{Conclusion}
 \label{sec:conclusion}
 
+On a single cyclic register, divisibility tests in two Fourier-related
+bases separate incompatibility from contextuality. Prime powers allow
+incompatible tests but admit a joint model for every state. Two
+distinct prime factors suffice for a violation, and the two smallest
+determine its optimum. Scaling the position divisors transports the
+four distributions even when keeping the labels fixed destroys the
+violation. In odd dimension the same data bound Wigner negativity.
+
 Null-site exclusion is compatible with nested finite angle grids. The choice \(N=2D_B^{\mathrm{odd}}>4\) also supports an exact exchange of positive and negative time sites. Refining an existing prime power, however, separates two meanings of inclusion: preserving the angle rescales the divisor of the image projection, while repeating the projection in residue blocks preserves its divisor and the ambient orthocomplement.
 
 At fixed geometry, independence of the ensemble decomposition is equivalent
@@ -1104,5 +1422,39 @@ reducing the total error. At matched stages all remaining errors are
 nonzero integers observed as zero. The inverse-square-root law relates
 the worst such error under a moment budget to a travel-time ceiling,
 not a measured error to a measured delay.
+
+\begin{thebibliography}{9}
+\bibitem{vourdas}
+A.~Vourdas, The complete Heyting algebra of subsystems and contextuality,
+\emph{J. Math. Phys.} \textbf{54}, 082105 (2013),
+\href{https://arxiv.org/abs/1310.3604}{arXiv:1310.3604}.
+\bibitem{xu}
+Z.-P.~Xu and A.~Cabello, Necessary and sufficient condition for
+contextuality from incompatibility, \emph{Phys. Rev. A} \textbf{99},
+020101(R) (2019), \href{https://arxiv.org/abs/1805.02032}{arXiv:1805.02032}.
+\bibitem{chsh}
+J.~F.~Clauser, M.~A.~Horne, A.~Shimony and R.~A.~Holt,
+Proposed experiment to test local hidden-variable theories,
+\emph{Phys. Rev. Lett.} \textbf{23}, 880--884 (1969).
+\bibitem{kiukas}
+J.~Kiukas and R.~F.~Werner, Maximal violation of Bell inequalities by
+position measurements, \emph{J. Math. Phys.} \textbf{51}, 072105 (2010),
+\href{https://arxiv.org/abs/0912.3740}{arXiv:0912.3740}.
+\bibitem{gleason}
+A.~M.~Gleason, Measures on the closed subspaces of a Hilbert space,
+\emph{J. Math. Mech.} \textbf{6}, 885--893 (1957).
+\bibitem{ks}
+S.~Kochen and E.~P.~Specker, The problem of hidden variables in quantum
+mechanics, \emph{J. Math. Mech.} \textbf{17}, 59--87 (1967).
+\bibitem{gross}
+D.~Gross, Hudson's theorem for finite-dimensional quantum systems,
+\emph{J. Math. Phys.} \textbf{47}, 122107 (2006),
+\href{https://arxiv.org/abs/quant-ph/0602001}{arXiv:quant-ph/0602001}.
+\bibitem{meyer}
+U.~I.~Meyer, I.~\v{S}upi\'c, D.~Markham and F.~Grosshans,
+Qudit Clauser-Horne-Shimony-Holt inequality and nonlocality from
+Wigner negativity, \emph{Quantum} \textbf{10}, 2139 (2026),
+\href{https://arxiv.org/abs/2405.14367}{arXiv:2405.14367}.
+\end{thebibliography}
 
 \end{document}
