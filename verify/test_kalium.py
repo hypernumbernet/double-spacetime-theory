@@ -70,6 +70,27 @@ def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float,
     ]
 
 
+def _c2v_19() -> list[float]:
+    """Global C2v Coulomb Thomson minimizer (1+2+2+2+4+4+4 = 19) from the printed coordinates."""
+    z1, z2, z3 = 0.5402937, -0.1966975, -0.3327332
+    quartets = [
+        (0.3839817, 0.6384203),
+        (0.7175495, -0.0707401),
+        (0.3819553, -0.8230779),
+    ]
+    pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
+    for z in (z1, z3):
+        x = math.sqrt(1.0 - z * z)
+        pts.extend([(x, 0.0, z), (-x, 0.0, z)])
+    y2 = math.sqrt(1.0 - z2 * z2)
+    pts.extend([(0.0, y2, z2), (0.0, -y2, z2)])
+    for x, z in quartets:
+        y = math.sqrt(1.0 - x * x - z * z)
+        pts.extend([(x, y, z), (x, -y, z), (-x, y, z), (-x, -y, z)])
+    assert len(pts) == 19
+    return pair_lengths(pts)
+
+
 def _c6v_19(h1: float, h2: float, h3: float) -> list[float]:
     pts = [(0.0, 0.0, 1.0)] + _ring(h1, 6, 0.0) + _ring(h2, 6, math.pi / 6) + _ring(h3, 6, 0.0)
     return pair_lengths(pts)
@@ -151,13 +172,16 @@ def test_k39_mass_scale_bounds_111pct_breakdown_and_dirac() -> None:
 
 def test_nineteen_charge_polyhedra_and_first_millikappa_breach() -> None:
     """Prime-19 polyhedra inversion and first |kappa| > 10^-3 negative-time breach in D17h."""
+    c2v_len = _c2v_19()
     c6v_len = _c6v_19(0.6045300, -0.0528996, -0.7123631)
     c9vs_len = _c9v_19(0.4276212, -0.5270671, math.pi / 9)
     c9ve_len = _c9v_19(0.4279080, -0.5273540, 0.0)
     d17_grp = bipyramid_chords(17)
     assert sum(mult for mult, _ in d17_grp) == 171
+    assert_abs_close(coulomb_lengths(c2v_len), 135.0894676, abs_tol=2e-6)
 
     specs = {
+        "C2v": (c2v_len, 7.10997, 1.09840, 0.83908, -48.98167, 11.567),
         "C6v": (c6v_len, 7.12651, 1.09896, 0.77126, -48.98458, 11.593),
         "C9v-s": (c9vs_len, 7.29296, 1.10244, 0.64086, -48.99957, 11.734),
         "C9v-e": (c9ve_len, 7.29315, 1.10248, 0.64075, -48.99960, 11.733),
@@ -190,7 +214,27 @@ def test_nineteen_charge_polyhedra_and_first_millikappa_breach() -> None:
     assert_abs_close(omega, -0.179085, abs_tol=5e-6)
     assert_abs_close(kap, -1.3532e-3, abs_tol=2e-7)
 
-    # Key pairwise crossings confirming signed-well energy inversion
+    # Key pairwise crossings confirming complete five-way signed-well energy inversion
+    assert_abs_close(
+        brent(lambda x: energy_lengths(x, c2v_len, 19) - energy_lengths(x, c6v_len, 19), 1.8, 2.3),
+        2.02762,
+        abs_tol=1e-4,
+    )
+    assert_abs_close(
+        brent(lambda x: energy_lengths(x, c2v_len, 19) - energy_lengths(x, c9vs_len, 19), 1.6, 2.2),
+        1.88703,
+        abs_tol=1e-4,
+    )
+    assert_abs_close(
+        brent(lambda x: energy_lengths(x, c2v_len, 19) - energy_lengths(x, c9ve_len, 19), 1.6, 2.2),
+        1.89023,
+        abs_tol=1e-4,
+    )
+    assert_abs_close(
+        brent(lambda x: energy_lengths(x, c2v_len, 19) - energy_groups(x, d17_grp, 19), 1.3, 1.8),
+        1.50944,
+        abs_tol=1e-4,
+    )
     assert_abs_close(
         brent(lambda x: energy_lengths(x, c9vs_len, 19) - energy_lengths(x, c9ve_len, 19), 4.0, 7.5),
         5.72089,
