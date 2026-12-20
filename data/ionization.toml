@@ -1901,3 +1901,283 @@ dst = "1.470"
 method = "$3p^2\\to 3d^2$ pair CI ($\\zeta_{3d}=1.45$)"
 ref = "S_EA"
 summary = true
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl I"
+quantity = "I1"
+dst = "11.800"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Cl_I1"
+summary = true
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl I"
+quantity = "I1"
+dst = "12.616"
+method = "multi-channel pair CI ($8s+8p$)"
+ref = "Cl_I1"
+summary = true
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl II"
+quantity = "I2"
+dst = "22.371"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Cl_I2"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl III"
+quantity = "I3"
+dst = "39.113"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Cl_I3"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl IV"
+quantity = "I4"
+dst = "52.447"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Cl_I4"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl V"
+quantity = "I5"
+dst = "66.732"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Cl_I5"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl VI"
+quantity = "I6"
+dst = "94.696"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Cl_I6"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl VI"
+quantity = "I6"
+dst = "96.086"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Cl_I6"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl VI"
+quantity = "I6"
+dst = "96.159"
+method = "$4\\times 4$ valence CI"
+ref = "Cl_I6"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl VII"
+quantity = "I7"
+dst = "113.321"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Cl_I7"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl VII"
+quantity = "I7"
+dst = "113.286"
+method = "frozen-core multi-STO Fock"
+ref = "Cl_I7"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl VIII"
+quantity = "I8"
+dst = "345.331"
+method = "common-core DZ"
+ref = "Cl_I8"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl VIII"
+quantity = "I8"
+dst = "347.219"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Cl_I8"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl VIII"
+quantity = "I8"
+dst = "348.438"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Cl_I8"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl IX"
+quantity = "I9"
+dst = "399.210"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Cl_I9"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl IX"
+quantity = "I9"
+dst = "400.264"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Cl_I9"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl X"
+quantity = "I10"
+dst = "452.119"
+method = "common-core DZ"
+ref = "Cl_I10"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XI"
+quantity = "I11"
+dst = "529.486"
+method = "common-core DZ"
+ref = "Cl_I11"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XII"
+quantity = "I12"
+dst = "590.485"
+method = "common-core DZ"
+ref = "Cl_I12"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XIII"
+quantity = "I13"
+dst = "653.964"
+method = "common-core DZ"
+ref = "Cl_I13"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XIV"
+quantity = "I14"
+dst = "740.929"
+method = "single determinant"
+ref = "Cl_I14"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XIV"
+quantity = "I14"
+dst = "746.689"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Cl_I14"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XV"
+quantity = "I15"
+dst = "805.310"
+method = "common-core"
+ref = "Cl_I15"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XV"
+quantity = "I15"
+dst = "805.678"
+method = "Wilson $2s$"
+ref = "Cl_I15"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XVI"
+quantity = "I16"
+dst = "3647.102"
+method = "6-term Hylleraas + recoil"
+ref = "Cl_I16"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl XVII"
+quantity = "I17"
+dst = "3947.229"
+method = "Dirac $1s_{1/2}$"
+ref = "Cl_I17"
+summary = false
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl-"
+quantity = "EA"
+dst = "2.572"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Cl_EA"
+summary = true
+
+[[row]]
+z = 17
+element = "Cl"
+ion = "Cl-"
+quantity = "EA"
+dst = "3.399"
+method = "multi-channel pair CI ($8s+8p$)"
+ref = "Cl_EA"
+summary = true

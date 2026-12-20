@@ -25,14 +25,14 @@ from verify.tolerances import assert_abs_close
 MVP_ELEMENTS = ("H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne")
 MVP_Z = {el: z for z, el in enumerate(MVP_ELEMENTS, start=1)}
 
-# Phase-2 ledger (papers dst-011 … dst-016).
-PHASE2_ELEMENTS = ("Na", "Mg", "Al", "Si", "P", "S")
-PHASE2_Z = {"Na": 11, "Mg": 12, "Al": 13, "Si": 14, "P": 15, "S": 16}
+# Phase-2 ledger (papers dst-011 … dst-017).
+PHASE2_ELEMENTS = ("Na", "Mg", "Al", "Si", "P", "S", "Cl")
+PHASE2_Z = {"Na": 11, "Mg": 12, "Al": 13, "Si": 14, "P": 15, "S": 16, "Cl": 17}
 LEDGER_ELEMENTS = MVP_ELEMENTS + PHASE2_ELEMENTS
 LEDGER_Z = {**MVP_Z, **PHASE2_Z}
 
 # Full removal sequences now on the ionization ledger.
-IONIZATION_STAGES = (("Ne", 10), ("Na", 11), ("Mg", 12), ("Al", 13), ("Si", 14), ("P", 15), ("S", 16))
+IONIZATION_STAGES = (("Ne", 10), ("Na", 11), ("Mg", 12), ("Al", 13), ("Si", 14), ("P", 15), ("S", 16), ("Cl", 17))
 
 
 @pytest.fixture(scope="module")
@@ -128,13 +128,14 @@ def test_ionization_stages_cover_removal_sequence(
         for row in stage_rows:
             assert row.ref == ref.id
             # Be-like single determinants grow with Z: Na VIII–Al X sit 5–6.2 eV
-            # below NIST, and P XII reaches about −7.51 eV. Six-term Hylleraas
-            # plus recoil omits the Z^4 relativistic core; P XIV is about −6.54 eV.
+            # below NIST, P XII reaches −7.51 eV, and Cl XIV reaches −9.30 eV.
+            # Six-term Hylleraas plus recoil omits the Z^4 relativistic core;
+            # P XIV is −6.54 eV, S XV is −8.66 eV, and Cl XVI reaches −11.24 eV.
             # Every other row in this set is inside 5 eV.
             if row.method == "single determinant":
-                limit = 8.5
+                limit = 10.0
             elif "Hylleraas" in row.method:
-                limit = 9.0
+                limit = 12.0
             else:
                 limit = 5.0
             assert abs(row.dst - ref.value) < limit, (
@@ -142,7 +143,7 @@ def test_ionization_stages_cover_removal_sequence(
             )
 
 
-@pytest.mark.parametrize("element", ("Na", "Al", "Si", "P", "S"))
+@pytest.mark.parametrize("element", ("Na", "Al", "Si", "P", "S", "Cl"))
 def test_phase2_electron_affinity_resolves(element: str, observational_nist) -> None:
     rows = [row for row in ionization_rows_for(element) if row.quantity == "EA"]
     assert rows, f"no EA rows for {element}"

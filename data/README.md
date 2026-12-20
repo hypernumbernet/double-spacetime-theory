@@ -19,6 +19,7 @@
 | Na–Al | 追加済み | `nist/na.toml`（`Na_I1`–`Na_I11`, `Na_EA`）、`nist/mg.toml`（`Mg_I1`–`Mg_I12`、EA なし）、`nist/al.toml`（`Al_I1`–`Al_I13`, `Al_EA`） |
 | Si–P | 追加済み | `nist/si.toml`（`Si_I1`–`Si_I14`, `Si_EA`）、`nist/p.toml`（`P_I1`–`P_I15`, `P_EA`） |
 | S | 追加済み | `nist/s.toml`（`S_I1`–`S_I16`, `S_EA`） |
+| Cl | 追加済み | `nist/cl.toml`（`Cl_I1`–`Cl_I17`, `Cl_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

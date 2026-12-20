@@ -1,0 +1,161 @@
+[[quantity]]
+id = "Cl_I1"
+ion = "Cl I"
+quantity = "I1"
+value = "12.967633"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I2"
+ion = "Cl II"
+quantity = "I2"
+value = "23.81364"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I3"
+ion = "Cl III"
+quantity = "I3"
+value = "39.80"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I4"
+ion = "Cl IV"
+quantity = "I4"
+value = "53.24"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I5"
+ion = "Cl V"
+quantity = "I5"
+value = "67.68"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I6"
+ion = "Cl VI"
+quantity = "I6"
+value = "96.94"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I7"
+ion = "Cl VII"
+quantity = "I7"
+value = "114.2013"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I8"
+ion = "Cl VIII"
+quantity = "I8"
+value = "348.306"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I9"
+ion = "Cl IX"
+quantity = "I9"
+value = "400.851"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I10"
+ion = "Cl X"
+quantity = "I10"
+value = "456.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I11"
+ion = "Cl XI"
+quantity = "I11"
+value = "530.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I12"
+ion = "Cl XII"
+quantity = "I12"
+value = "591.58"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I13"
+ion = "Cl XIII"
+quantity = "I13"
+value = "656.30"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I14"
+ion = "Cl XIV"
+quantity = "I14"
+value = "750.23"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I15"
+ion = "Cl XV"
+quantity = "I15"
+value = "809.198"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I16"
+ion = "Cl XVI"
+quantity = "I16"
+value = "3658.34366"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_I17"
+ion = "Cl XVII"
+quantity = "I17"
+value = "3946.29179"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cl_EA"
+ion = "Cl-"
+quantity = "EA"
+value = "3.612725"
+unit = "eV"
+kind = "literature"
+cite = "berzinsh1995"
