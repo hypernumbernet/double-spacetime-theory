@@ -1,0 +1,152 @@
+[[quantity]]
+id = "S_I1"
+ion = "S I"
+quantity = "I1"
+value = "10.360017"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I2"
+ion = "S II"
+quantity = "I2"
+value = "23.33788"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I3"
+ion = "S III"
+quantity = "I3"
+value = "34.86"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I4"
+ion = "S IV"
+quantity = "I4"
+value = "47.222"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I5"
+ion = "S V"
+quantity = "I5"
+value = "72.5945"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I6"
+ion = "S VI"
+quantity = "I6"
+value = "88.0529"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I7"
+ion = "S VII"
+quantity = "I7"
+value = "280.954"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I8"
+ion = "S VIII"
+quantity = "I8"
+value = "328.794"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I9"
+ion = "S IX"
+quantity = "I9"
+value = "379.84"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I10"
+ion = "S X"
+quantity = "I10"
+value = "447.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I11"
+ion = "S XI"
+quantity = "I11"
+value = "504.55"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I12"
+ion = "S XII"
+quantity = "I12"
+value = "564.41"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I13"
+ion = "S XIII"
+quantity = "I13"
+value = "651.96"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I14"
+ion = "S XIV"
+quantity = "I14"
+value = "706.994"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I15"
+ion = "S XV"
+quantity = "I15"
+value = "3223.781"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_I16"
+ion = "S XVI"
+quantity = "I16"
+value = "3494.188"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "S_EA"
+ion = "S-"
+quantity = "EA"
+value = "2.077104"
+unit = "eV"
+kind = "literature"
+cite = "blondel2006"

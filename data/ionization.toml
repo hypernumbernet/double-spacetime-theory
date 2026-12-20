@@ -1641,3 +1641,263 @@ dst = "0.043"
 method = "$3p^2\\to 3d^2$ pair CI ($\\zeta_{3d}=1.15$)"
 ref = "P_EA"
 summary = true
+
+[[row]]
+z = 16
+element = "S"
+ion = "S I"
+quantity = "I1"
+dst = "9.042"
+method = "near-limit RHF ($8s+8p$)"
+ref = "S_I1"
+summary = true
+
+[[row]]
+z = 16
+element = "S"
+ion = "S II"
+quantity = "I2"
+dst = "22.861"
+method = "near-limit RHF ($8s+8p$)"
+ref = "S_I2"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S III"
+quantity = "I3"
+dst = "34.151"
+method = "near-limit RHF ($8s+8p$)"
+ref = "S_I3"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S IV"
+quantity = "I4"
+dst = "46.477"
+method = "near-limit RHF ($8s+8p$)"
+ref = "S_I4"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S V"
+quantity = "I5"
+dst = "70.644"
+method = "near-limit RHF ($8s+8p$)"
+ref = "S_I5"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S V"
+quantity = "I5"
+dst = "71.778"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "S_I5"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S V"
+quantity = "I5"
+dst = "71.936"
+method = "$4\\times 4$ valence CI"
+ref = "S_I5"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S VI"
+quantity = "I6"
+dst = "87.301"
+method = "near-limit RHF ($8s+8p$)"
+ref = "S_I6"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S VI"
+quantity = "I6"
+dst = "87.269"
+method = "frozen-core multi-STO Fock"
+ref = "S_I6"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S VII"
+quantity = "I7"
+dst = "278.017"
+method = "common-core DZ"
+ref = "S_I7"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S VII"
+quantity = "I7"
+dst = "279.808"
+method = "near-limit RHF ($5s+4p$)"
+ref = "S_I7"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S VII"
+quantity = "I7"
+dst = "281.092"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "S_I7"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S VIII"
+quantity = "I8"
+dst = "327.183"
+method = "near-limit RHF ($5s+4p$)"
+ref = "S_I8"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S VIII"
+quantity = "I8"
+dst = "328.177"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "S_I8"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S IX"
+quantity = "I9"
+dst = "375.669"
+method = "common-core DZ"
+ref = "S_I9"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S X"
+quantity = "I10"
+dst = "447.046"
+method = "common-core DZ"
+ref = "S_I10"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S XI"
+quantity = "I11"
+dst = "503.540"
+method = "common-core DZ"
+ref = "S_I11"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S XII"
+quantity = "I12"
+dst = "562.539"
+method = "common-core DZ"
+ref = "S_I12"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S XIII"
+quantity = "I13"
+dst = "643.615"
+method = "single determinant"
+ref = "S_I13"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S XIII"
+quantity = "I13"
+dst = "649.064"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "S_I13"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S XIV"
+quantity = "I14"
+dst = "703.895"
+method = "common-core"
+ref = "S_I14"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S XIV"
+quantity = "I14"
+dst = "704.261"
+method = "Wilson $2s$"
+ref = "S_I14"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S XV"
+quantity = "I15"
+dst = "3215.124"
+method = "6-term Hylleraas + recoil"
+ref = "S_I15"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S XVI"
+quantity = "I16"
+dst = "3494.950"
+method = "Dirac $1s_{1/2}$"
+ref = "S_I16"
+summary = false
+
+[[row]]
+z = 16
+element = "S"
+ion = "S-"
+quantity = "EA"
+dst = "0.918"
+method = "near-limit RHF ($8s+8p$)"
+ref = "S_EA"
+summary = true
+
+[[row]]
+z = 16
+element = "S"
+ion = "S-"
+quantity = "EA"
+dst = "1.470"
+method = "$3p^2\\to 3d^2$ pair CI ($\\zeta_{3d}=1.45$)"
+ref = "S_EA"
+summary = true
