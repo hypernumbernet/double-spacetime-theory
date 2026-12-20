@@ -2181,3 +2181,284 @@ dst = "3.399"
 method = "multi-channel pair CI ($8s+8p$)"
 ref = "Cl_EA"
 summary = true
+
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar I"
+quantity = "I1"
+dst = "14.774"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Ar_I1"
+summary = true
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar I"
+quantity = "I1"
+dst = "15.709"
+method = "multi-channel pair CI ($8s+8p$)"
+ref = "Ar_I1"
+summary = true
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar II"
+quantity = "I2"
+dst = "26.398"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Ar_I2"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar II"
+quantity = "I2"
+dst = "27.293"
+method = "multi-channel pair CI ($8s+8p$)"
+ref = "Ar_I2"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar III"
+quantity = "I3"
+dst = "39.170"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Ar_I3"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar IV"
+quantity = "I4"
+dst = "58.667"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Ar_I4"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar V"
+quantity = "I5"
+dst = "73.964"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Ar_I5"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar VI"
+quantity = "I6"
+dst = "90.163"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Ar_I6"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar VII"
+quantity = "I7"
+dst = "121.825"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Ar_I7"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar VII"
+quantity = "I7"
+dst = "123.058"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Ar_I7"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar VII"
+quantity = "I7"
+dst = "123.512"
+method = "$4\\times 4$ valence CI"
+ref = "Ar_I7"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar VIII"
+quantity = "I8"
+dst = "142.367"
+method = "near-limit RHF ($8s+8p$)"
+ref = "Ar_I8"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar VIII"
+quantity = "I8"
+dst = "142.329"
+method = "frozen-core multi-STO Fock"
+ref = "Ar_I8"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar IX"
+quantity = "I9"
+dst = "419.663"
+method = "common-core DZ"
+ref = "Ar_I9"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar IX"
+quantity = "I9"
+dst = "421.581"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ar_I9"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar IX"
+quantity = "I9"
+dst = "422.883"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Ar_I9"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar X"
+quantity = "I10"
+dst = "478.043"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ar_I10"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar X"
+quantity = "I10"
+dst = "479.064"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Ar_I10"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XI"
+quantity = "I11"
+dst = "535.465"
+method = "common-core DZ"
+ref = "Ar_I11"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XII"
+quantity = "I12"
+dst = "618.745"
+method = "common-core DZ"
+ref = "Ar_I12"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XIII"
+quantity = "I13"
+dst = "684.226"
+method = "common-core DZ"
+ref = "Ar_I13"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XIV"
+quantity = "I14"
+dst = "752.198"
+method = "common-core DZ"
+ref = "Ar_I14"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XV"
+quantity = "I15"
+dst = "845.048"
+method = "single determinant"
+ref = "Ar_I15"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XV"
+quantity = "I15"
+dst = "851.143"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ar_I15"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XVI"
+quantity = "I16"
+dst = "913.529"
+method = "common-core"
+ref = "Ar_I16"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XVI"
+quantity = "I16"
+dst = "913.899"
+method = "Wilson $2s$"
+ref = "Ar_I16"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XVII"
+quantity = "I17"
+dst = "4106.291"
+method = "6-term Hylleraas + recoil"
+ref = "Ar_I17"
+summary = false
+
+[[row]]
+z = 18
+element = "Ar"
+ion = "Ar XVIII"
+quantity = "I18"
+dst = "4427.364"
+method = "Dirac $1s_{1/2}$"
+ref = "Ar_I18"
+summary = false

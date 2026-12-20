@@ -43,6 +43,8 @@ def sHyllCoeffs3 : List ℚ := [1, 16 / 1000, 3 / 1000]
 def sHyllCoeffs6 : List ℚ := [1, 23 / 1000, 3 / 1000, 8 / 1000, 1 / 1000, -(2 / 1000)]
 def clHyllCoeffs3 : List ℚ := [1, 15 / 1000, 2 / 1000]
 def clHyllCoeffs6 : List ℚ := [1, 23 / 1000, 3 / 1000, 6 / 1000, 1 / 1000, -(2 / 1000)]
+def arHyllCoeffs3 : List ℚ := [1, 14 / 1000, 2 / 1000]
+def arHyllCoeffs6 : List ℚ := [1, 22 / 1000, 2 / 1000, 3 / 1000, 1 / 1000, -(2 / 1000)]
 
 abbrev liHyllCoeffs6 : List ℚ := hyllCoeffsZ3
 abbrev beHyllCoeffs6 : List ℚ := hyllCoeffsZ4

@@ -49,6 +49,60 @@ noncomputable abbrev nist_Al_I8 : ℝ := 284.64
 /-- Al IX I9: 330.21 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Al_I9 : ℝ := 330.21
 
+/-- Ar I I1: 15.7596119 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I1 : ℝ := 15.7596119
+
+/-- Ar X I10: 479.76 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I10 : ℝ := 479.76
+
+/-- Ar XI I11: 540.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I11 : ℝ := 540.4
+
+/-- Ar XII I12: 619.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I12 : ℝ := 619.0
+
+/-- Ar XIII I13: 685.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I13 : ℝ := 685.5
+
+/-- Ar XIV I14: 755.13 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I14 : ℝ := 755.13
+
+/-- Ar XV I15: 855.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I15 : ℝ := 855.5
+
+/-- Ar XVI I16: 918.375 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I16 : ℝ := 918.375
+
+/-- Ar XVII I17: 4120.66559 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I17 : ℝ := 4120.66559
+
+/-- Ar XVIII I18: 4426.2296 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I18 : ℝ := 4426.2296
+
+/-- Ar II I2: 27.62967 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I2 : ℝ := 27.62967
+
+/-- Ar III I3: 40.735 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I3 : ℝ := 40.735
+
+/-- Ar IV I4: 59.58 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I4 : ℝ := 59.58
+
+/-- Ar V I5: 74.84 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I5 : ℝ := 74.84
+
+/-- Ar VI I6: 91.290 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I6 : ℝ := 91.290
+
+/-- Ar VII I7: 124.41 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I7 : ℝ := 124.41
+
+/-- Ar VIII I8: 143.4567 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I8 : ℝ := 143.4567
+
+/-- Ar IX I9: 422.60 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ar_I9 : ℝ := 422.60
+
 /-- B- EA: 0.2797 eV (literature, scheer1998). -/
 noncomputable abbrev nist_B_EA : ℝ := 0.2797
 

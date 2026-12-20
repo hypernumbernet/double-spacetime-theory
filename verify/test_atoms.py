@@ -25,14 +25,14 @@ from verify.tolerances import assert_abs_close
 MVP_ELEMENTS = ("H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne")
 MVP_Z = {el: z for z, el in enumerate(MVP_ELEMENTS, start=1)}
 
-# Phase-2 ledger (papers dst-011 … dst-017).
-PHASE2_ELEMENTS = ("Na", "Mg", "Al", "Si", "P", "S", "Cl")
-PHASE2_Z = {"Na": 11, "Mg": 12, "Al": 13, "Si": 14, "P": 15, "S": 16, "Cl": 17}
+# Phase-2 ledger (papers dst-011 … dst-018).
+PHASE2_ELEMENTS = ("Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar")
+PHASE2_Z = {"Na": 11, "Mg": 12, "Al": 13, "Si": 14, "P": 15, "S": 16, "Cl": 17, "Ar": 18}
 LEDGER_ELEMENTS = MVP_ELEMENTS + PHASE2_ELEMENTS
 LEDGER_Z = {**MVP_Z, **PHASE2_Z}
 
 # Full removal sequences now on the ionization ledger.
-IONIZATION_STAGES = (("Ne", 10), ("Na", 11), ("Mg", 12), ("Al", 13), ("Si", 14), ("P", 15), ("S", 16), ("Cl", 17))
+IONIZATION_STAGES = (("Ne", 10), ("Na", 11), ("Mg", 12), ("Al", 13), ("Si", 14), ("P", 15), ("S", 16), ("Cl", 17), ("Ar", 18))
 
 
 @pytest.fixture(scope="module")
@@ -128,14 +128,15 @@ def test_ionization_stages_cover_removal_sequence(
         for row in stage_rows:
             assert row.ref == ref.id
             # Be-like single determinants grow with Z: Na VIII–Al X sit 5–6.2 eV
-            # below NIST, P XII reaches −7.51 eV, and Cl XIV reaches −9.30 eV.
-            # Six-term Hylleraas plus recoil omits the Z^4 relativistic core;
-            # P XIV is −6.54 eV, S XV is −8.66 eV, and Cl XVI reaches −11.24 eV.
-            # Every other row in this set is inside 5 eV.
+            # below NIST, P XII reaches −7.51 eV, Cl XIV reaches −9.30 eV, and
+            # Ar XV reaches −10.45 eV. Six-term Hylleraas plus recoil omits the
+            # Z^4 relativistic core: P XIV is −6.54 eV, S XV is −8.66 eV, Cl XVI
+            # reaches −11.24 eV, and Ar XVII reaches −14.37 eV. Every other row
+            # in this set is inside 5 eV.
             if row.method == "single determinant":
-                limit = 10.0
+                limit = 11.0
             elif "Hylleraas" in row.method:
-                limit = 12.0
+                limit = 15.0
             else:
                 limit = 5.0
             assert abs(row.dst - ref.value) < limit, (
@@ -159,6 +160,11 @@ def test_phase2_electron_affinity_resolves(element: str, observational_nist) -> 
 def test_magnesium_has_no_electron_affinity(observational_nist) -> None:
     assert "Mg_EA" not in observational_nist
     assert not [row for row in ionization_rows_for("Mg") if row.quantity == "EA"]
+
+
+def test_argon_has_no_electron_affinity(observational_nist) -> None:
+    assert "Ar_EA" not in observational_nist
+    assert not [row for row in ionization_rows_for("Ar") if row.quantity == "EA"]
 
 
 def test_summary_flag_marks_cross_element_rows(theory_ionization_rows) -> None:

@@ -1,0 +1,161 @@
+[[quantity]]
+id = "Ar_I1"
+ion = "Ar I"
+quantity = "I1"
+value = "15.7596119"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I2"
+ion = "Ar II"
+quantity = "I2"
+value = "27.62967"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I3"
+ion = "Ar III"
+quantity = "I3"
+value = "40.735"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I4"
+ion = "Ar IV"
+quantity = "I4"
+value = "59.58"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I5"
+ion = "Ar V"
+quantity = "I5"
+value = "74.84"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I6"
+ion = "Ar VI"
+quantity = "I6"
+value = "91.290"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I7"
+ion = "Ar VII"
+quantity = "I7"
+value = "124.41"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I8"
+ion = "Ar VIII"
+quantity = "I8"
+value = "143.4567"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I9"
+ion = "Ar IX"
+quantity = "I9"
+value = "422.60"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I10"
+ion = "Ar X"
+quantity = "I10"
+value = "479.76"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I11"
+ion = "Ar XI"
+quantity = "I11"
+value = "540.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I12"
+ion = "Ar XII"
+quantity = "I12"
+value = "619.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I13"
+ion = "Ar XIII"
+quantity = "I13"
+value = "685.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I14"
+ion = "Ar XIV"
+quantity = "I14"
+value = "755.13"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I15"
+ion = "Ar XV"
+quantity = "I15"
+value = "855.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I16"
+ion = "Ar XVI"
+quantity = "I16"
+value = "918.375"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I17"
+ion = "Ar XVII"
+quantity = "I17"
+value = "4120.66559"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ar_I18"
+ion = "Ar XVIII"
+quantity = "I18"
+value = "4426.2296"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

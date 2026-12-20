@@ -20,6 +20,7 @@
 | Si–P | 追加済み | `nist/si.toml`（`Si_I1`–`Si_I14`, `Si_EA`）、`nist/p.toml`（`P_I1`–`P_I15`, `P_EA`） |
 | S | 追加済み | `nist/s.toml`（`S_I1`–`S_I16`, `S_EA`） |
 | Cl | 追加済み | `nist/cl.toml`（`Cl_I1`–`Cl_I17`, `Cl_EA`） |
+| Ar | 追加済み | `nist/ar.toml`（`Ar_I1`–`Ar_I18`、EA は非束縛のため行なし） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。
