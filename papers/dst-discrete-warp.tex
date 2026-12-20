@@ -1,0 +1,444 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}[proposition]{Remark}
+
+\title{Arithmetic Subspaces and Discrete Warp Structure\\
+in Double Spacetime Theory:\\
+Prime Hierarchies, Divisibility Projections,\\
+Causal Polarity, and Multi-Stage Navigation}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Attempts to construct superluminal travel (warp navigation) inside general relativity require an extreme distortion of the metric of a single smooth spacetime manifold, and they encounter severe obstructions: negative energy density, event horizons, and a breakdown of causality. This paper formulates, from the internal structure of Double Spacetime Theory (DST) based on the sixteen-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\), the signed time factor \(\Omega=\cos\beta\in[-1,1]\), and arithmetic tensor geometry (ATG), a mechanism by which a subspace with a different effective light speed \(c'\) emerges while the local speed bound \(|d\mathbf{x}/dt|\le c\Omega^2\le c\) is fully retained. Concretely, combining the rational product formula for integer steps obtained by quantizing relational distance on the flat usual chart with the divisibility projection \(P_{p,k}\) on the profinite integers \(\widehat{\mathbb{Z}}\cong\prod_p\mathbb{Z}_p\) yields a discrete effective-light-speed spectrum \(c'_{p,k}=p^k c\Omega^2\) with no new free constant. Imposing the null-site exclusion \(4\nmid N\) that supports DST's horizonless and singularity-free conditions reserves the prime \(p=2\) exclusively for reversal of causal polarity, restricts warp subspaces to odd primes \(p\ge 3\), and shows that those subspaces decouple automatically from ordinary low-energy physics in the continuum limit. Three mathematical problems for physical implementation are then posed. For the trade-off between resolution and the return-time ceiling, a numerical evaluation of single odd-prime specialized lattices \(N=2p^k\) identifies the shallow modes \(p=3,5,7\) with \(k=1\) as optimal. For the constraint of discrete node hopping, dynamic switching of the minimal specialized pair \((N=6,10)\), together with a B\'ezout decomposition and a two-stage CRT algorithm, reaches a neighbourhood of an arbitrary continuum destination with no asymptotic degradation of effective speed. The remaining core tasks are a linear CPTP construction of the boarding and alighting protocol, a quantitative energy and dissipation cost for maintaining the locked state, and a hybrid coupling to the two-layer Hamiltonian.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{Introduction: Switch the Measurement of Distance}
+\label{sec:introduction}
+
+In physics the light-speed barrier \(c\) is a causal boundary written into the geometry of spacetime, beyond a mere limit on engine power. Warp solutions of general relativity, typified by the Alcubierre metric~\cite{alcubierre1994}, attempt to bypass that barrier by stretching and compressing the surrounding spacetime manifold while keeping the local speed of the craft at or below \(c\). As long as a rigid distance structure is assumed on a single smooth manifold, an extreme deformation of the metric brings a violation of the energy conditions (negative energy density) and the formation of a horizon that the craft cannot control from inside.
+
+The key that inverts this deadlock is the idea of \textbf{switching the projection channel that measures the distance between two points, rather than forcing a distortion of space}.
+
+Double Spacetime Theory (DST) assumes neither a curved background spacetime manifold independent of matter nor a rigid translation group of flat space~\cite{dst-main,dst-atg}. The algebraic foundation of DST is the sixteen-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\cong\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\), and every macroscopic phenomenon is recorded directly as the relational distance \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_b-\mathbf{x}_a\|\) on a flat usual chart. The decisive point is that \(d_{\mathrm{rel}}\) is an observed quantity that appears only after the state of the internal discrete dual lattice \(\mathbb{Z}/N\mathbb{Z}\), and of its projective limit the profinite integers \(\widehat{\mathbb{Z}}\cong\prod_p\mathbb{Z}_p\), has passed through the \textbf{non-additive projection} formed by the future light-cone filter \(m(u)\), the mean width of a convex hull \(\mathcal{W}_\phi\), and the bounded signed time factor \(\Omega(x)=\cos\beta(x)\).
+
+If distance on the usual chart is merely the observational result of one projection (Archimedean distance), then a phenomenon equivalent to travel through a subspace with a different light speed \(c'\gg c\) ought to follow from the internal structure of the theory by switching the projection channel, while the internal local speed bound remains intact. This paper connects that idea of an arithmetic subspace rigorously to the existing axioms of DST, and systematizes its mathematical structure, automatic decoupling, numerical evaluation of time cost, multi-stage discrete navigation algorithm, and remaining dynamical and quantum-information problems.
+
+\section{The DST Framework and Three Subspace Routes}
+\label{sec:framework}
+
+\subsection{Basic Structure and the Local Speed Bound}
+
+In DST every massive particle carries, inside \(\mathrm{Cl}(3,1)\), a pair consisting of a usual-spacetime frame (hyperbolic and non-compact) and a dual-spacetime frame (elliptic, compact \(S^3\cong\mathrm{SU}(2)\), and time-reversed). From the frame angle \(\beta\), the angular difference of the two frames, one defines the \textbf{signed time factor}, taken without an absolute value,
+\begin{equation}
+  \Omega=\cos\beta\in[-1,1].
+\end{equation}
+The mass-shell Hamiltonian of a particle of mass \(m\) and momentum \(\mathbf{p}\) moving on the flat usual chart is
+\begin{equation}
+  H(\mathbf{x},\mathbf{p})=\Omega\sqrt{\Omega^2 c^2 p^2+m^2 c^4},
+\end{equation}
+and the canonical equation \(\dot{\mathbf{x}}=\partial H/\partial\mathbf{p}\) bounds the coordinate speed strictly by
+\begin{equation}
+  \left|\frac{d\mathbf{x}}{dt}\right|\le c\Omega^2\le c.
+\end{equation}
+Boundedness of \(\Omega=\cos\beta\) is the backbone of DST: it supports the absence of singularities in gravity, the nuclear force and electrostatics, and the agreement of first post-Newtonian (1PN) tests in the Solar System. Warp navigation must therefore be written as a transfer to another channel while \(|\Omega|\le 1\) is fully maintained, rather than by breaking boundedness through a condition such as \(\Omega>1\).
+
+\subsection{\texorpdfstring{Three Routes to a Subspace with a Different Light Speed \(c'\)}{Three Routes to a Subspace with a Different Light Speed c'}}
+
+Once the constraints of a background manifold or a rigid translation group are lifted, the ways of implementing a subspace with a different characteristic speed \(c'\gg c\) inside DST fall into three routes.
+
+\begin{enumerate}
+  \item \textbf{Route 1: a two-layer Hamiltonian and gating of the time-reversal barrier (subspace phase-transition type).}\\
+  A second Hamiltonian sector with characteristic speed \(c'\gg c\) is introduced beside the usual layer of light speed \(c\). The existing mechanism by which the discrete dual lattice \(\beta\in(2\pi/N)\mathbb{Z}\) hops in finite time between the positive-time layer (\(\Omega>0\)) and the negative-time layer (\(\Omega<0\)), avoiding \(\cos\beta=0\), is used as a phase-transition gate from the usual layer to the subspace layer.
+  \item \textbf{Route 2: an effective light speed \(c'_{p,k}\) at each prime hierarchy of arithmetic tensor geometry (projection-compression type).}\\
+  A new physical constant \(c'\) is left unintroduced. The product formula that relates Archimedean distance on the usual chart to internal \(p\)-adic distance is used instead. Switching the mode, by the divisibility projection \(P_{p,k}\), onto a chosen prime hierarchy (the ideal \(p^k\widehat{\mathbb{Z}}\)) keeps the internal speed bound \(c\Omega^2\) and produces an effective light speed \(c'_{p,k}=p^k c\Omega^2\) upon reprojection onto the usual chart.
+  \item \textbf{Route 3: a great-circle shortcut on the compact dual space \(S^3\) (topological dive type).}\\
+  The craft travels a short geodesic on the compact dual space \(S^3\cong\mathrm{SU}(2)\) that produces the galactic rotation curve \(v^2(r)=v_{\mathrm{bar}}^2(r)\,x\coth x\), and is reprojected onto the usual chart at the destination phase.
+\end{enumerate}
+
+Table~\ref{tab:routes} compares the three routes. Route~1 is well suited to a dynamical prototype, and Route~3 shares its stage with galactic dynamics. Route~2 occupies the most essential position, because it derives the ratio \(c'/c\) itself from the arithmetic foundation of DST with no new free constant. The remainder of the paper develops the mathematics of Route~2.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of the three DST routes to a subspace with a different light speed \(c'\).}
+  \label{tab:routes}
+  \renewcommand{\arraystretch}{1.35}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.18\textwidth} Y Y Y@{}}
+    \toprule
+    \textbf{Criterion} & \textbf{Route 1: two-layer Hamiltonian} & \textbf{Route 2: ATG prime hierarchy (this paper)} & \textbf{Route 3: \(S^3\) topological dive} \\
+    \midrule
+    Nature of the subspace & Second kinematic sector with light speed \(c'\) & Chosen \(p\)-adic neighbourhood or coarse-grained projection channel & Geodesic on the compact dual space \(S^3\) \\
+    New constants & \(c'\) and an interlayer coupling must be introduced & \textbf{None} (the ratio emerges from the prime hierarchy \(p^k\)) & An inverse projection relating coordinates to \(S^3\) phase is required \\
+    Match to existing physics & A decoupling condition from low-energy matter is mandatory & Odd-prime hierarchies become trivial in the continuum limit and \textbf{match automatically} & Compatibility with the galactic patch radius \(R=\sqrt{GM/a_0}\) is required \\
+    Mathematical focus & Transition conditions and a dynamical estimate of the energy barrier & Product formula, divisibility projection, and CPTP channels & Design of a navigation map that specifies the destination \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{\texorpdfstring{Emergence of the Effective-Light-Speed Spectrum \(c'_{p,k}\) from the Product Formula and Divisibility Projections}{Emergence of the Effective-Light-Speed Spectrum c'p,k from the Product Formula and Divisibility Projections}}
+\label{sec:spectrum}
+
+\subsection{Quantization of Relational Distance and the Adelic Product Formula}
+
+The profinite integers \(\widehat{\mathbb{Z}}\cong\prod_p\mathbb{Z}_p\) retain only the finite places (\(p\)-adic valuations) and do not contain the infinite place \(|\cdot|_\infty\) that measures Euclidean distance on the usual chart. The first step that extracts an effective light speed from the prime hierarchies of ATG is therefore to quantize the relational distance \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_b-\mathbf{x}_a\|\) on the flat usual chart by a fundamental lattice length \(a_{\mathrm{grid}}\), and to connect it to \(\mathbb{Q}^\times\) or to the adele ring \(\mathbb{A}_{\mathbb{Q}}\) through the integer step
+\begin{equation}
+  n=\frac{d_{\mathrm{rel}}(a,b)}{a_{\mathrm{grid}}}\in\mathbb{Z}_{>0}.
+\end{equation}
+
+For every positive integer \(n\), the Archimedean absolute value \(|n|_\infty=n\) and the \(p\)-adic absolute values \(|n|_p=p^{-v_p(n)}\) over all primes \(p\) (\(v_p(n)\) being the largest number of times \(p\) divides \(n\)) satisfy the exact \textbf{product formula}
+\begin{equation}
+  |n|_\infty\cdot\prod_p |n|_p=1
+  \quad\Longleftrightarrow\quad
+  \log n+\sum_p\log |n|_p=0.
+\end{equation}
+This identity governs a quantitative trade-off between Archimedean and non-Archimedean (\(p\)-adic) distance. However far apart two points may lie on the usual chart (\(n\gg 1\)), if the gap \(n\) is divisible by a high power \(p^k\) of a chosen prime \(p\), the separation in the \(p\)-adic neighbourhood shrinks exponentially to \(|n|_p\le p^{-k}\).
+
+\subsection{\texorpdfstring{Pontryagin Duality and the Divisibility Projection \(P_{p,k}\)}{Pontryagin Duality and the Divisibility Projection Pp,k}}
+
+On the discrete dual lattice of DST, refining the angle lattice as the subgroup \(\frac1N\mathbb{Z}/\mathbb{Z}\) of the circle \(S^1=\mathbb{R}/\mathbb{Z}\) produces, in the limit, the \textbf{direct limit} \(\mathbb{Q}/\mathbb{Z}\cong\bigoplus_p\mathbb{Q}_p/\mathbb{Z}_p\). The Pontryagin dual, on the shift and internal-label side, is the \textbf{projective limit} \(\widehat{\mathbb{Z}}=\varprojlim_N\mathbb{Z}/N\mathbb{Z}\cong\prod_p\mathbb{Z}_p\)~\cite{dst-eql}.
+
+On the finite-resolution Hilbert space \(\ell^2(\mathbb{Z}/N\mathbb{Z})\), for a prime power satisfying \(p^k\mid N\), the \textbf{divisibility projection}
+\begin{equation}
+  P_{p,k}=\sum_{p^k\mid m}\Pi_m
+\end{equation}
+onto the subgroup (ideal) \(p^k\mathbb{Z}/N\mathbb{Z}\) is constructed exactly as a power sum of the discrete Weyl pair \((X_N,Z_N)\). The operators \(P_{p,k}\) are idempotent and self-adjoint, and distinct primes commute through \(P_{p,k}P_{q,l}=P_{p^k q^l}\).
+
+\subsection{Derivation of the Discrete Effective-Light-Speed Spectrum}
+
+Consider a protocol in which the craft travels while its internal state is locked to the eigenspace of the divisibility projection \(P_{p,k}\) (the lattice of multiples of \(p^k\)).
+
+\begin{proposition}[Effective-light-speed spectrum from a prime hierarchy]
+\label{prop:spectrum}
+Suppose the internal propagation speed of the craft respects the DST local bound \(|ds_{\mathrm{int}}/dt|\le c\Omega^2\), the state is locked to the eigenspace of \(P_{p,k}\), the craft traverses the \(p\)-adically compressed distance
+\begin{equation}
+  \Delta s_p=|n|_p\cdot d_{\mathrm{rel}}\le p^{-k}d_{\mathrm{rel}},
+\end{equation}
+and the state is then reprojected onto the usual chart. The effective light speed observed on the usual chart is
+\begin{equation}
+  c'_{p,k}=\frac{d_{\mathrm{rel}}}{\Delta t}=p^k\,c\Omega^2.
+\end{equation}
+In the flat limit \(\Omega=1\) one obtains the discrete spectrum \(c'_{p,k}=p^k c\).
+\end{proposition}
+
+\begin{proof}
+The time required to traverse the compressed distance \(\Delta s_p=p^{-k}d_{\mathrm{rel}}\) at the internal ceiling speed \(c\Omega^2\) is \(\Delta t=\Delta s_p/(c\Omega^2)=p^{-k}d_{\mathrm{rel}}/(c\Omega^2)\). Upon return to the Archimedean projection at the endpoint, the displacement on the usual chart is recorded as \(d_{\mathrm{rel}}\), so the effective speed is \(d_{\mathrm{rel}}/\Delta t=p^k c\Omega^2\).
+\end{proof}
+
+No new speed constant \(c'\) is introduced in this derivation. The ``speed'' of the subspace is specified discretely by the purely arithmetic quantum numbers of the prime \(p\) and the hierarchy depth \(k\).
+
+\section{Null-Site Exclusion and Automatic Decoupling of Odd-Prime Subspaces}
+\label{sec:decoupling}
+
+The argument of the previous section, taken alone, would appear to make every prime \(p\) equally available for warp. Imposing the DST physical requirement of \textbf{null-site exclusion} produces a sharp division of labour between \(p=2\) and the odd primes \(p\ge 3\).
+
+\subsection{\texorpdfstring{Null-Site Exclusion \(4\nmid N\) and Reservation of \(p=2\) for Causal Polarity}{Null-Site Exclusion 4 does not divide N, and Reservation of p=2 for Causal Polarity}}
+
+To prevent event horizons and singularities, the discrete dual lattice \(\beta\in\frac{2\pi}{N}\mathbb{Z}\) (\(N>4\)) must exclude the null sites at which \(\cos\beta=0\) (\(\beta\equiv\pi/2,\,3\pi/2\pmod{2\pi}\)). From
+\begin{equation}
+  \frac{2\pi m}{N}=\frac{\pi}{2}\iff 4m=N
+\end{equation}
+one sees that a null site lies on the lattice whenever \(4\mid N\). Raising the resolution \(B\) while avoiding those sites requires the \textbf{doubled-odd branch}, which limits the \(2\)-adic depth to \(v_2(N)\le 1\),
+\begin{equation}
+  N=E_B=2D_B^{\mathrm{odd}},\qquad
+  D_B^{\mathrm{odd}}=\prod_{2<p\le B}p^{\lfloor\log_p B\rfloor}.
+\end{equation}
+The minimum angular offset is then held strictly at
+\begin{equation}
+  \delta_N=\frac{\pi}{2D_B^{\mathrm{odd}}}>0,
+\end{equation}
+which guarantees \(|\Omega|\ge\sin\delta_N>0\) and a coordinate light-speed floor \(c\sin^2\delta_N>0\).
+
+As already shown in the extended quantum logic of DST~\cite{dst-eql}, the single remaining factor of \(2\) in \(E_B=2D_B^{\mathrm{odd}}\) is reserved to support the noncommuting projection pair \([S,R_2]\neq 0\), which survives the lattice-refinement limit, and the half-turn involution \(T_{1/2}\) that exchanges the positive-time and negative-time layers. Deep \(2\)-adic hierarchies \(2^k\) with \(k\ge 2\) are therefore structurally forbidden as warp channels. In other words, \textbf{\(p=2\) is reserved for causal polarity (time reversal) and cannot be used as a warp subspace}.
+
+\subsection{\texorpdfstring{Automatic Decoupling of Odd Primes \(p\ge 3\)}{Automatic Decoupling of Odd Primes p at least 3}}
+
+The channels available as warp subspaces are therefore only the \textbf{odd primes \(p\ge 3\)} belonging to the odd part \(\widehat{\mathbb{Z}}^{\mathrm{odd}}=\prod_{p>2}\mathbb{Z}_p\).
+
+Every subspace theory faces the same hardest question---\textbf{if a subspace with \(c'\gg c\) exists, why do ordinary Solar-System gravity (1PN) and atomic electron shells (the Lamb shift) observe only the light speed \(c\), with no subspace effect at all?} (the decoupling problem). The extended quantum logic of DST supplies a natural answer.
+
+In the lattice-refinement limit \(B\to\infty\), \textbf{every fixed odd divisibility test converges strongly to the identity \(I\) and collapses trivially}~\cite{dst-eql}. In the continuum (coarse-graining) limit inhabited by ordinary low-energy physics, the nontrivial structure of the odd-prime hierarchies \(p\ge 3\) is therefore hidden automatically, and the only observed structures are the causal polarity supported by \(p=2\) and the ordinary light speed \(c\). Access to an odd-prime subspace requires an active operation that pulls the system off the continuum limit and resonantly locks it to a chosen finite resolution and divisibility projection \(P_{p,k}\).
+
+\section{Three Mathematical Problems for Physical Implementation, and Design Constraints}
+\label{sec:challenges}
+
+Raising the discrete warp structure of ATG prime hierarchies from a mathematical idea to a testable physical model requires the following three concrete problems. Problem~2 is given an optimal lattice design based on the numerical evaluation of Section~\ref{sec:numerical_eval}. Problem~1 is solved by a constructive proof in Section~\ref{sec:crt_navigation}. The remaining Problem~3 is treated as the core task of the next phase in Section~\ref{sec:conclusion}.
+
+\subsection{Problem 1: Discrete Node Hopping (Warp Beacons) and Approximation by the Chinese Remainder Theorem}
+
+Distance compression by the product formula acts directly only when the lattice step \(n\) between the two points is divisible by \(p^k\). The craft therefore performs \textbf{discrete node hopping} among the \(p^k\) lattice points (warp nodes) that appear on the usual chart, rather than a continuous warp that glides freely to an arbitrary continuum coordinate. Reaching a neighbourhood of an arbitrary destination requires a navigation algorithm that combines divisibility projections of several distinct odd primes \(p_1,p_2,\dots\) and approximates a neighbourhood of an arbitrary point on the usual chart densely by the Chinese remainder theorem (CRT).
+
+\subsection{\texorpdfstring{Problem 2: Exponential Trade-off between Resolution \(B\) and the Return-Time Ceiling \(C_B\)}{Problem 2: Exponential Trade-off between Resolution B and the Return-Time Ceiling CB}}
+
+A larger effective light speed \(c'_{p,k}=p^k c\) requires a resolution \(B\) (\(N=2D_B^{\mathrm{odd}}\)) large enough to accommodate a large prime power \(p^k\). Increasing \(B\) decreases the arithmetic truncation error \(\varepsilon_B\) exponentially according to the Chebyshev function \(\psi(B)=\sum_{p^k\le B}\log p\), while the minimum angular offset \(\delta_N=\pi/(2D_B^{\mathrm{odd}})\) also shrinks exponentially. The coordinate-time ceiling for returning through the time-reversal barrier then grows as
+\begin{equation}
+  T_{\mathrm{return}}\le\frac{2R}{c\sin^2\delta_N}\approx\frac{8R}{\pi^2 c}\,\bigl(D_B^{\mathrm{odd}}\bigr)^2,
+\end{equation}
+and therefore \textbf{explodes at twice the exponential rate}. This strict trade-off means that the simple strategy of leaping across a galaxy in one hop with a single huge \(p^k\) fails on time cost. A physically realistic navigation is likely to be a \emph{multi-stage discrete warp} that selects small odd primes (\(p=3,5,7\), and similar) and a moderate depth \(k\), and repeats hops while keeping the return-time ceiling under control.
+
+\subsection{Problem 3: Boarding Protocol as a Linear CPTP Channel, and Energy--Dissipation Cost}
+
+The operations that lock the state from the ordinary sector into the eigenspace of \(P_{p,k}\) (boarding the subspace) and restore the Archimedean projection at the destination (alighting) must be formulated as \textbf{linear CPTP (completely positive trace-preserving) channels} that respect the no-signalling condition of DST quantum logic. Nonlinear Born-rule reweighting is excluded, because it produces ensemble-decomposition dependence and superluminal signalling.
+
+Quantifying the decoherence and dissipation that accompany a switch of projection channel, and the energy required to maintain the locked state, against a quantum-information-thermodynamic dissipation trade-off of the form \(F_{\mathrm{diss}}^2\le\Gamma_{\mathrm{tot}}D_p\), is the sharpest test of the physical feasibility of a warp drive.
+
+\subsection{Three Design Constraints that Protect the Precision of DST}
+
+In solving these problems, the following three points are fixed as design constraints so that the precise physical predictions already established by DST remain intact.
+\begin{enumerate}
+  \item \textbf{Threshold decoupling.} Coupling to an odd-prime subspace opens only when a resonant excitation of a chosen discrete lattice mode is met, so that no extra term leaks into ordinary gravitational or electromagnetic phenomena.
+  \item \textbf{Causality and frame alignment.} Combining a channel of different light speed \(c'_{p,k}\) without restriction with Lorentz transformations on the usual chart risks closed timelike curves (communication into the past). Boarding and alighting are therefore aligned with a cosmological rest frame (or an arithmetic lattice frame).
+  \item \textbf{Absolute maintenance of the boundedness of \(\Omega\).} Every navigation mode keeps \(|\Omega|\le 1\), preserving the absence of singularities and event horizons.
+\end{enumerate}
+
+\section{\texorpdfstring{Quantitative Resolution of Problem 2: Distance Compression and Return-Time Ceilings for Small Odd Primes \(p=3,5,7\)}{Quantitative Resolution of Problem 2: Distance Compression and Return-Time Ceilings for Small Odd Primes p=3,5,7}}
+\label{sec:numerical_eval}
+
+To quantify the trade-off between resolution and the return-time ceiling identified in Problem~2, this section evaluates distance-compression gain and return-time cost for the small odd primes \(p\in\{3,5,7\}\), on two constructions: the \textbf{uniform-resolution lattice \(N=2D_B^{\mathrm{odd}}\)} and the \textbf{single odd-prime specialized lattice \(N=2p^k\)}.
+
+\subsection{Definition of the Evaluation Metrics}
+
+In the flat limit \(\Omega=1\), the distance-compression ratio (effective-light-speed ratio) obtained from the divisibility projection \(P_{p,k}\) is defined by
+\begin{equation}
+  G_{p,k}\equiv\frac{c'_{p,k}}{c}=p^k.
+\end{equation}
+The multiplier of the return-time ceiling of the time-reversal barrier relative to the reference coordinate time \(T_0\equiv 2R/c\) (the dimensionless return-time cost) is evaluated by
+\begin{equation}
+  C_N\equiv\frac{T_{\mathrm{return}}^{\max}}{T_0}=\frac{1}{\sin^2\delta_N}.
+\end{equation}
+As a dimensionless efficiency that measures the effective-light-speed ratio obtained per unit return-time cost, the \textbf{hop efficiency}
+\begin{equation}
+  \eta\equiv\frac{G_{p,k}}{C_N}=p^k\sin^2\delta_N
+\end{equation}
+is introduced. A larger \(\eta\) means that a higher distance compression is realized while the explosion of the return-time ceiling is held down.
+
+\subsection{Cost Explosion on the Uniform-Resolution Lattice}
+
+First consider the uniform-resolution lattice \(N=E_B=2D_B^{\mathrm{odd}}\) (minimum angular offset \(\delta_N=\pi/(2D_B^{\mathrm{odd}})\)), which accommodates every odd prime power up to the resolution \(B\) at once. Table~\ref{tab:uniform_lattice} records the numerical results at the principal stages \(B\) at which a power of \(p\in\{3,5,7\}\) is newly incorporated.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Return-time multiplier \(C_B\) and maximum hop efficiency \(\eta\) on the uniform-resolution lattice \(N=2D_B^{\mathrm{odd}}\) (\(p\in\{3,5,7\}\)).}
+  \label{tab:uniform_lattice}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}r r r c c c c@{}}
+    \toprule
+    \(B\) & \(D_B^{\mathrm{odd}}\) & \(N=2D_B^{\mathrm{odd}}\) & \(\delta_N\,[\mathrm{rad}]\) & Return-time multiplier \(C_B\) & Largest \(p^k\le B\) & Hop efficiency \(\eta\) \\
+    \midrule
+    \(3\)  & \(3\)             & \(6\)              & \(5.236\times 10^{-1}\) & \(4.000\times 10^{0}\)  & \(3^1=3\)  & \(7.500\times 10^{-1}\) \\
+    \(5\)  & \(15\)            & \(30\)             & \(1.047\times 10^{-1}\) & \(9.152\times 10^{1}\)  & \(5^1=5\)  & \(5.463\times 10^{-2}\) \\
+    \(7\)  & \(105\)           & \(210\)            & \(1.496\times 10^{-2}\) & \(4.469\times 10^{3}\)  & \(7^1=7\)  & \(1.567\times 10^{-3}\) \\
+    \(9\)  & \(315\)           & \(630\)            & \(4.987\times 10^{-3}\) & \(4.022\times 10^{4}\)  & \(3^2=9\)  & \(2.238\times 10^{-4}\) \\
+    \(11\) & \(3{,}465\)       & \(6{,}930\)        & \(4.533\times 10^{-4}\) & \(4.866\times 10^{6}\)  & \(3^2=9\)  & \(1.850\times 10^{-6}\) \\
+    \(13\) & \(45{,}045\)      & \(90{,}090\)       & \(3.487\times 10^{-5}\) & \(8.223\times 10^{8}\)  & \(3^2=9\)  & \(1.094\times 10^{-8}\) \\
+    \(25\) & \(1.673\times 10^{9}\) & \(3.346\times 10^{9}\) & \(9.388\times 10^{-10}\) & \(1.135\times 10^{18}\) & \(5^2=25\) & \(2.203\times 10^{-17}\) \\
+    \(27\) & \(5.020\times 10^{9}\) & \(1.004\times 10^{10}\) & \(3.129\times 10^{-10}\) & \(1.021\times 10^{19}\) & \(3^3=27\) & \(2.644\times 10^{-18}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:uniform_lattice} shows that raising \(B\) from \(3\) to \(27\) on the uniform-resolution lattice increases the attainable effective-light-speed ratio only from \(3c\) to \(27c\) (a factor of nine), while the product of the other odd primes included along the way (\(11,13,17,19,23\)) drives \(D_B^{\mathrm{odd}}\) upward, so that the return-time multiplier \(C_B\) explodes from \(4.00\) to \(1.02\times 10^{19}\), about nineteen orders of magnitude. Using \(E_B=2D_B^{\mathrm{odd}}\), which carries every prime uniformly, as the control lattice of warp navigation is therefore completely unrealistic on time cost.
+
+\subsection{Evaluation of the Single Odd-Prime Lattice and Optimality of Multi-Stage Discrete Warp}
+
+To avoid that excess cost, evaluate the \textbf{single odd-prime specialized lattice}
+\begin{equation}
+  N=2p^k,\qquad\delta_N=\frac{\pi}{2p^k},
+\end{equation}
+which discards the odd primes unused by the voyage and retains only one odd prime power \(p^k\) together with the factor \(2\) reserved for causal polarity. This construction satisfies \(4\nmid N\) exactly, so it realizes the smallest resolution while maintaining null-site exclusion and the causal-polarity half-turn \(T_{1/2}\). Table~\ref{tab:single_prime_lattice} records the numerical results for \(p\in\{3,5,7\}\) and \(k\in\{1,2,3\}\).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Distance-compression ratio \(p^k\), return-time multiplier \(C_{p,k}\) and hop efficiency \(\eta_{p,k}\) on the single odd-prime lattice \(N=2p^k\).}
+  \label{tab:single_prime_lattice}
+  \renewcommand{\arraystretch}{1.25}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}c c r r c c c@{}}
+    \toprule
+    \(p\) & \(k\) & \(p^k\) & \(N=2p^k\) & \(\delta_N\,[\mathrm{rad}]\) & \(C_{p,k}\) & \(\eta_{p,k}\) \\
+    \midrule
+    \(3\) & \(1\) & \(3\)   & \(6\)   & \(5.236\times 10^{-1}\) & \(4.000\times 10^{0}\) & \(7.500\times 10^{-1}\) \\
+    \(3\) & \(2\) & \(9\)   & \(18\)  & \(1.745\times 10^{-1}\) & \(3.316\times 10^{1}\) & \(2.714\times 10^{-1}\) \\
+    \(3\) & \(3\) & \(27\)  & \(54\)  & \(5.818\times 10^{-2}\) & \(2.958\times 10^{2}\) & \(9.128\times 10^{-2}\) \\
+    \midrule
+    \(5\) & \(1\) & \(5\)   & \(10\)  & \(3.142\times 10^{-1}\) & \(1.047\times 10^{1}\) & \(4.775\times 10^{-1}\) \\
+    \(5\) & \(2\) & \(25\)  & \(50\)  & \(6.283\times 10^{-2}\) & \(2.536\times 10^{2}\) & \(9.857\times 10^{-2}\) \\
+    \(5\) & \(3\) & \(125\) & \(250\) & \(1.257\times 10^{-2}\) & \(6.333\times 10^{3}\) & \(1.974\times 10^{-2}\) \\
+    \midrule
+    \(7\) & \(1\) & \(7\)   & \(14\)  & \(2.244\times 10^{-1}\) & \(2.020\times 10^{1}\) & \(3.466\times 10^{-1}\) \\
+    \(7\) & \(2\) & \(49\)  & \(98\)  & \(3.206\times 10^{-2}\) & \(9.734\times 10^{2}\) & \(5.034\times 10^{-2}\) \\
+    \(7\) & \(3\) & \(343\) & \(686\) & \(4.580\times 10^{-3}\) & \(4.768\times 10^{4}\) & \(7.194\times 10^{-3}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The specialized lattice \(N=2p^k\) suppresses the return-time multiplier dramatically relative to the uniform lattice (for example, \(3^3=27\) drops from \(1.02\times 10^{19}\) to \(295.8\)). Even on the specialized lattice, however, the small-angle approximation \(\sin\delta_N\approx\pi/(2p^k)\) yields the strict scaling
+\begin{equation}
+  C_{p,k}\approx\frac{4}{\pi^2}\,p^{2k},\qquad
+  \eta_{p,k}\approx\frac{\pi^2}{4}\,p^{-k}.
+\end{equation}
+The return-time cost therefore grows as the \textbf{square} of the effective-light-speed ratio, and the hop efficiency \(\eta_{p,k}\) falls exponentially with the hierarchy depth \(k\).
+
+The numerical evaluation yields the following two quantitative design principles for discrete warp navigation.
+\begin{enumerate}
+  \item \textbf{Advantage of the smallest odd prime and the shallow modes.} Among all combinations, the highest hop efficiency is \((p,k)=(3,1)\) (\(N=6\), \(C=4.00\), \(\eta=0.750\)), followed by \((5,1)\) (\(\eta=0.477\)) and \((7,1)\) (\(\eta=0.347\)). Aiming at a large effective light speed in a single step (for example \(7^3=343c\)) drives the return-time multiplier up to \(4.77\times 10^4\), so on physical cost the shallow modes \(k=1\) (at most \(k=2\)) form the optimal region.
+  \item \textbf{Multi-stage discrete warp by dynamic lattice switching.} Reconciling long-distance travel with approach to an arbitrary destination neighbourhood is most rational as a multi-stage discrete warp that switches dynamically among low-resolution specialized lattices such as \(N=6,10,14\), accumulating small odd-prime steps, rather than assembling a huge uniform lattice \(2D_B^{\mathrm{odd}}\) that carries every prime at once.
+\end{enumerate}
+
+\section{Mathematical Resolution of Problem 1: B\'ezout Decomposition and Multi-Stage CRT Navigation}
+\label{sec:crt_navigation}
+
+As noted in Problem~1, the divisibility projection \(P_{p,k}\) of a single odd-prime mode \((p,k)\) compresses distance only when the quantized step \(n\) between the two points is a multiple of \(p^k\). This section shows that dynamic switching of the low-resolution specialized lattices \(N=2p^k\), whose optimality was established in Section~\ref{sec:numerical_eval}, reaches \textbf{an arbitrary integer step \(n\) (and a neighbourhood of an arbitrary continuum coordinate on the three-dimensional usual chart) with zero error and without sacrificing effective light speed}.
+
+\subsection{Exact Reachability Theorem with Two Odd-Prime Modes}
+
+Consider a craft that can switch dynamically between the specialized lattices \(N_1=2M_1\) and \(N_2=2M_2\) corresponding to two coprime odd prime powers \(M_1=p_1^{k_1}\) and \(M_2=p_2^{k_2}\) (\(\gcd(M_1,M_2)=1\)). On a one-dimensional axis the minimal hop units of the two modes are \(M_1\) steps and \(M_2\) steps.
+
+\begin{proposition}[Exact reachability of an arbitrary lattice point by multi-stage discrete warp]
+\label{prop:reachability}
+When two coprime odd prime powers \(M_1,M_2\) are used, the following hold.
+\begin{enumerate}
+  \item \textbf{Bidirectional hops (forward and backward motion allowed).} For every integer step \(n\in\mathbb{Z}\) there exist integers \(a,b\in\mathbb{Z}\) such that
+  \begin{equation}
+    n=a M_1+b M_2,\qquad |b|\le\left\lfloor\frac{M_1}{2}\right\rfloor
+  \end{equation}
+  holds exactly.
+  \item \textbf{Unidirectional hops (no reverse hop and no overshoot).} Every integer step beyond the Frobenius number \(g(M_1,M_2)=M_1 M_2-M_1-M_2\),
+  \begin{equation}
+    n\ge(M_1-1)(M_2-1),
+  \end{equation}
+  can be written exactly as \(n=a M_1+b M_2\) with nonnegative integers \(a,b\in\mathbb{Z}_{\ge 0}\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since \(\gcd(M_1,M_2)=1\), \(M_2\) has a multiplicative inverse \(M_2^{-1}\) in \(\mathbb{Z}/M_1\mathbb{Z}\). Choose the unique integer \(b\) in the absolutely least residue system \(\{-\lfloor M_1/2\rfloor,\dots,\lfloor M_1/2\rfloor\}\) among the solutions \(b\equiv n M_2^{-1}\pmod{M_1}\) of the congruence \(b M_2\equiv n\pmod{M_1}\). Then \(n-b M_2\) is divisible by \(M_1\), so \(a=(n-b M_2)/M_1\in\mathbb{Z}\) yields \(n=a M_1+b M_2\).
+
+(2) By Sylvester's theorem (the two-variable Frobenius coin problem), the largest integer that cannot be written as a nonnegative integer linear combination of coprime positive integers \(M_1,M_2\) is \(g(M_1,M_2)=M_1 M_2-M_1-M_2\). Every integer satisfying \(n\ge g(M_1,M_2)+1=(M_1-1)(M_2-1)\) is therefore representable by a nonnegative pair \((a,b)\).
+\end{proof}
+
+In particular, for the two smallest odd-prime modes \((M_1,M_2)=(3,5)\) (specialized lattices \(N=6\) and \(N=10\)), which attained the highest hop efficiencies in Section~\ref{sec:numerical_eval}, the Frobenius number is \(g(3,5)=7\). Thus \textbf{every integer distance of at least \(8\) steps can be reached exactly by a combination of \(3\)-step hops and \(5\)-step hops, with no reverse hop}. If bidirectional hops are allowed, Table~\ref{tab:bezout_3_5} shows that the adjustment by \(5\)-step hops is at most \(\pm 1\) (\(|b|\le 1\)).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bidirectional B\'ezout decomposition \(n=3a+5b\) for the optimal modes \((M_1,M_2)=(3,5)\).}
+  \label{tab:bezout_3_5}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{}c c c Y@{}}
+    \toprule
+    Residue class \(n\bmod 3\) & Adjustment count \(b\) (\(p=5\)) & Principal hop count \(a\) (\(p=3\)) & Navigation protocol \\
+    \midrule
+    \(n\equiv 0\pmod 3\) & \(0\)  & \(n/3\)       & Direct travel on the \(N=6\) lattice alone \\
+    \(n\equiv 1\pmod 3\) & \(-1\) & \((n+5)/3\) & Advance on \(N=6\), then a single reverse fine adjustment on \(N=10\) \\
+    \(n\equiv 2\pmod 3\) & \(+1\) & \((n-5)/3\) & Advance on \(N=6\), then a single forward fine adjustment on \(N=10\) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Coarse--Fine Hybrid CRT Algorithm and Asymptotic Effective Light Speed}
+
+On a long voyage (\(n\gg 1\)), a \textbf{two-stage hybrid navigation algorithm} that combines a fast principal mode \(M_{\mathrm{main}}=p^k\) with the low-resolution modes \((M_1,M_2)=(3,5)\) that guarantee arrival is effective for reconciling high effective light speed with exact arrival.
+
+For a target step \(n\ge M_{\mathrm{main}}+8\), decompose the hops as follows.
+\begin{enumerate}
+  \item \textbf{Coarse adjustment (principal voyage).} Choose the quotient \(q=\lfloor(n-8)/M_{\mathrm{main}}\rfloor\) so that the remainder \(r\) is at least the Frobenius threshold \(8\), and hop \(q M_{\mathrm{main}}\) steps at once in the principal mode \(M_{\mathrm{main}}\).
+  \item \textbf{Fine adjustment (final approach).} For the remaining steps \(r=n-q M_{\mathrm{main}}\) (\(8\le r<M_{\mathrm{main}}+8\)), apply part~(2) of the proposition to write \(r=3a+5b\) (\(a,b\ge 0\)), and land at the destination by switching the specialized lattices \(N=6,10\).
+\end{enumerate}
+
+This algorithm is a hierarchical form of the constructive solution of the Chinese remainder theorem for coprime moduli. In the flat limit \(\Omega=1\), the total duration \(\Delta t_{\mathrm{total}}\) is bounded above by the sum of the principal-voyage duration, a constant-order fine-adjustment time \(\Delta t_{\mathrm{fine}}=O(M_{\mathrm{main}}a_{\mathrm{grid}}/c)\), and the return-time ceiling \(T_{\mathrm{switch}}=O(T_0 C_{p,k})\) that accompanies a lattice switch. In the long-distance limit \(n\to\infty\) the mean effective light speed therefore converges as
+\begin{equation}
+  c'_{\mathrm{eff}}(n)=\frac{n\,a_{\mathrm{grid}}}{\Delta t_{\mathrm{total}}}
+  =\frac{M_{\mathrm{main}}\,c}{1+O(M_{\mathrm{main}}/n)}
+  \xrightarrow{\;n\to\infty\;}M_{\mathrm{main}}\,c.
+\end{equation}
+In other words, \textbf{the asymptotic degradation of effective light speed caused by discrete node hopping is zero}.
+
+\subsection{Extension to the Three-Dimensional Usual Chart and Boundedness of the Residual Error}
+
+The one-dimensional algorithm extends at once to an arbitrary continuum coordinate \(\mathbf{x}_b=(x_b,y_b,z_b)\) on the flat usual chart \(\mathbb{R}^3\). Taking the departure point \(\mathbf{x}_a\) as the origin, quantize the relative displacement \(\Delta\mathbf{x}=\mathbf{x}_b-\mathbf{x}_a\) by the fundamental lattice length \(a_{\mathrm{grid}}\) to the nearest lattice vector
+\begin{equation}
+  \mathbf{n}=(n_x,n_y,n_z)\in\mathbb{Z}^3,\qquad
+  n_i=\operatorname{round}\!\left(\frac{\Delta x_i}{a_{\mathrm{grid}}}\right),
+\end{equation}
+and run the two-stage algorithm independently on each coordinate axis \(i\in\{x,y,z\}\). The Euclidean distance between the arrival point \(\mathbf{x}_{\mathrm{arr}}=\mathbf{x}_a+a_{\mathrm{grid}}\mathbf{n}\) and the continuum destination \(\mathbf{x}_b\) is then bounded strictly by
+\begin{equation}
+  |\mathbf{x}_b-\mathbf{x}_{\mathrm{arr}}|\le\frac{\sqrt{3}}{2}\,a_{\mathrm{grid}}.
+\end{equation}
+The fundamental lattice length \(a_{\mathrm{grid}}\) is microscopic, so arrival in a neighbourhood of an arbitrary continuum destination (Problem~1) is solved completely by dynamic switching of the minimal specialized pair \((N=6,10)\), without assembling a huge uniform lattice \(2D_B^{\mathrm{odd}}\).
+
+\section{Conclusion and Outlook}
+\label{sec:conclusion}
+
+This paper formulated the mathematical structure by which a discrete effective-light-speed spectrum \(c'_{p,k}=p^k c\Omega^2\) emerges from the prime hierarchies of arithmetic tensor geometry in Double Spacetime Theory, with no extrapolated speed constant. Null-site exclusion \(4\nmid N\) assigns \(p=2\) exclusively to causal polarity, cuts out only the odd primes \(p\ge 3\) as subspace channels, and at the same time produces automatic decoupling in the continuum limit. That outcome is a symbolic consequence in which the algebra, arithmetic and quantum logic of DST lie on a single line.
+
+Of the three mathematical problems posed in Section~\ref{sec:challenges}, Problem~2 (the trade-off between resolution and the return-time ceiling) was settled by the numerical evaluation of Section~\ref{sec:numerical_eval}, which identified the advantage of the shallow modes of the single odd-prime lattices \(N=2p^k\) (\(N=6,10,14\)). Problem~1 (the destination constraint of discrete node hopping) was settled by the B\'ezout decomposition and two-stage CRT algorithm of Section~\ref{sec:crt_navigation}: dynamic switching of the minimal specialized pair \((N=6,10)\) reaches a neighbourhood of an arbitrary continuum coordinate with no asymptotic degradation of speed.
+
+With the geometric and arithmetic navigation foundation in place, the remaining core reduces to the following two research tasks.
+\begin{enumerate}
+  \item \textbf{Completion of Problem~3: a linear CPTP construction of the boarding and alighting protocol, and quantification of energy and dissipation cost.}\\
+  Taking as given the dynamic switching of the low-resolution specialized lattices \(N=6,10,14\) identified in Sections~\ref{sec:numerical_eval} and~\ref{sec:crt_navigation}, the sequence of operations that locks the state from the ordinary sector into the eigenspace of \(P_{p,k}\) (boarding) and restores the Archimedean projection at the destination (alighting) must be written as a concrete linear CPTP channel (Kraus-operator representation) that respects no-signalling. Quantifying the decoherence of a channel switch and the energy required to maintain the locked state, against the DST dissipation trade-off among force, decoherence and heating (\(F_{\mathrm{diss}}^2\le\Gamma_{\mathrm{tot}}D_p\)), is the decisive step for evaluating the physical feasibility of a warp drive.
+  \item \textbf{Hybrid coupling to Route~1 (the two-layer Hamiltonian).}\\
+  An urgent task is a hybrid construction that integrates \textbf{Route~2 (the discrete effective light speed \(c'_{p,k}=p^k c\Omega^2\) from ATG prime hierarchies, and the specialized lattices \(N=2p^k\))}, whose arithmetic justification is completed here, with \textbf{Route~1 (the two-layer Hamiltonian of the usual layer \(c\) and the subspace layer \(c'\), and the gating mechanism of the time-reversal barrier)}. Formulating resonant excitation of a divisibility-projection mode on a specialized lattice as the interlayer coupling and threshold structure of the two-layer Hamiltonian would yield a complete theoretical model that describes the energy barrier and time evolution of a subspace transition dynamically, while keeping decoupling from low-energy physics.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-atg}
+Arithmetic Tensor Geometry and Dual-Hilbert Integration in Double Spacetime Theory: Cyclic Convolution Tensors, Finite Weyl Pairs, and Prime-Resolved Spectral Geometry (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-arithmetic-tensor-geometry.pdf}.
+
+\bibitem{dst-eql}
+Extended Quantum Logic in Double Spacetime Theory: Arithmetic Contextuality, Signed-Time Involutions, and Two-Layer Effect Algebras (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-extended-quantum-logic.pdf}.
+
+\bibitem{alcubierre1994}
+M.~Alcubierre, The warp drive: hyper-fast travel within general relativity,
+\textit{Class.\ Quantum Grav.} \textbf{11}, L73--L77 (1994).
+
+\end{thebibliography}
+
+\end{document}
