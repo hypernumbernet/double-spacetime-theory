@@ -44,6 +44,7 @@ import DoubleSpacetimeTheory.Discrete.Resolution
 import DoubleSpacetimeTheory.Discrete.Refinement
 import DoubleSpacetimeTheory.Discrete.Truncation
 import DoubleSpacetimeTheory.Discrete.Factorization
+import DoubleSpacetimeTheory.Discrete.DiscreteWarp
 
 -- Electromagnetism
 import DoubleSpacetimeTheory.Electromagnetism.Faraday
@@ -57,6 +58,7 @@ import DoubleSpacetimeTheory.Quantum.Entanglement
 import DoubleSpacetimeTheory.Quantum.ExtendedLogic
 import DoubleSpacetimeTheory.Quantum.ArithmeticContextuality
 import DoubleSpacetimeTheory.Quantum.WeylChannel
+import DoubleSpacetimeTheory.Quantum.WarpChannel
 import DoubleSpacetimeTheory.Quantum.Dirac
 import DoubleSpacetimeTheory.Quantum.DiracGravity
 import DoubleSpacetimeTheory.Quantum.CollapseGravity

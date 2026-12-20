@@ -5,23 +5,37 @@ Paper table entries are the four-significant-figure roundings of those
 exact values. Bézout and Frobenius checks are exact integer arithmetic.
 """
 
-from math import pi, sin
+from math import cos, exp, log, pi, sin, sqrt
 
+import numpy as np
 import pytest
+from sympy import factorint
 
 from calc.discrete_warp import (
+    alighting_channel,
     bezout_min_abs,
+    boarding_channel,
+    boarding_kraus,
+    canonical_velocity,
+    divisibility_projection,
+    divisibility_projection_weyl,
     frobenius_number,
     hop_efficiency,
     hop_gain,
+    hybrid_effective_speed,
+    hybrid_speed_lower_bound,
     hybrid_split,
+    lindblad_lock_generator,
+    lindblad_lock_trajectory,
     max_monitored_prime_power,
     nonnegative_combination,
+    pos_time_projection,
     specialized_lattice_row,
     specialized_resolution,
     uniform_lattice_row,
 )
 from calc.quantum_lattice import has_null_site, normalized_return_ceiling, resolutions
+from calc.weyl_channel import weyl
 from verify.tolerances import assert_rel_close
 
 UNIFORM_BOUNDS = (3, 5, 7, 9, 11, 13, 25, 27)
@@ -175,3 +189,160 @@ def test_three_dimensional_rounding_bound() -> None:
     # Worst-case nearest-lattice residual on the unit cube of side a_grid.
     residual = ((0.5) ** 2 + (0.5) ** 2 + (0.5) ** 2) ** 0.5
     assert_rel_close(residual, 3**0.5 / 2)
+
+
+def test_canonical_velocity_local_speed_bound() -> None:
+    c = 2.99792458e8
+    for beta in (-2.7, -1.1, 0.0, 0.4, 2.2, pi):
+        om = cos(beta)
+        for m in (0.0, 1e-30, 1.0):
+            for p in (-1e5, -1.0, 0.0, 1.0, 1e5):
+                v = canonical_velocity(om, p, m, c=c)
+                assert abs(v) <= c * om**2 + 1e-6
+                assert c * om**2 <= c + 1e-12
+                if m == 0.0 and p != 0.0 and abs(om) > 1e-12:
+                    assert_rel_close(abs(v), c * om**2)
+
+
+def test_rational_product_formula_and_padic_compression() -> None:
+    for n in (1, 6, 15, 27, 45, 105, 315, 2025, 3465):
+        fac = factorint(n)
+        prod_padic = 1.0
+        log_sum = log(n)
+        for p, e in fac.items():
+            norm_p = p ** (-e)
+            prod_padic *= norm_p
+            log_sum += log(norm_p)
+        assert_rel_close(n * prod_padic, 1.0)
+        assert abs(log_sum) < 1e-12
+
+
+@pytest.mark.parametrize(("n", "d1", "d2"), [(6, 2, 3), (10, 2, 5), (30, 3, 5), (210, 5, 7)])
+def test_divisibility_projection_weyl_power_sum_and_algebra(n: int, d1: int, d2: int) -> None:
+    p1 = divisibility_projection(n, d1)
+    p2 = divisibility_projection(n, d2)
+    p12 = divisibility_projection(n, d1 * d2)
+    assert np.allclose(p1, divisibility_projection_weyl(n, d1), atol=1e-12)
+    assert np.allclose(p2, divisibility_projection_weyl(n, d2), atol=1e-12)
+    assert np.allclose(p1 @ p1, p1, atol=1e-12)
+    assert np.allclose(p1.conj().T, p1, atol=1e-12)
+    assert_rel_close(np.trace(p1).real, n / d1)
+    assert np.allclose(p1 @ p2, p12, atol=1e-12)
+    assert np.allclose(p1 @ p2, p2 @ p1, atol=1e-12)
+
+
+def test_exact_analytic_bounds_and_global_monotonicity() -> None:
+    # Exact closed forms at N = 6 and N = 10.
+    row3 = specialized_lattice_row(3, 1)
+    row5 = specialized_lattice_row(5, 1)
+    assert_rel_close(row3["return_multiplier"], 4.0)
+    assert_rel_close(row3["efficiency"], 0.75)
+    assert_rel_close(row5["return_multiplier"], 6.0 + 2.0 * sqrt(5.0))
+    assert_rel_close(row5["efficiency"], (15.0 - 5.0 * sqrt(5.0)) / 8.0)
+
+    # Exact two-sided bounds and strict global monotonicity over odd M >= 3.
+    prev_eta = float("inf")
+    for m in range(3, 101, 2):
+        n = 2 * m
+        c_val = normalized_return_ceiling(n)
+        eta = hop_efficiency(m, n)
+        assert (4.0 / pi**2) * m**2 < c_val <= (4.0 / 9.0) * m**2 + 1e-12
+        assert 9.0 / (4.0 * m) - 1e-12 <= eta < (pi**2) / (4.0 * m)
+        assert eta < prev_eta
+        prev_eta = eta
+
+
+def test_hybrid_effective_speed_exact_bounds_and_asymptotics() -> None:
+    for main_gain in (5, 7, 9, 25, 27):
+        for t_switch in (0.0, 12.5):
+            for n in (main_gain + 8, 500, 10_000, 500_000):
+                eff = hybrid_effective_speed(n, main_gain, t_switch=t_switch)
+                low = hybrid_speed_lower_bound(n, main_gain, t_switch=t_switch)
+                assert low - 1e-12 <= eff <= main_gain + 1e-12
+            eff_far = hybrid_effective_speed(10_000_000, main_gain, t_switch=t_switch)
+            assert_rel_close(eff_far, float(main_gain), rel_tol=1e-4)
+
+
+@pytest.mark.parametrize("d", [3, 5, 7, 9, 25])
+@pytest.mark.parametrize("gauge", ["polarity", "parity"])
+def test_cptp_boarding_alighting_and_lindblad_locking(d: int, gauge: str) -> None:
+    n = 2 * d
+    p_d = divisibility_projection(n, d)
+    p_2 = divisibility_projection(n, 2)
+    pi_pos = pos_time_projection(d)
+    t_half = weyl(n, 0, d)
+    ks = boarding_kraus(d, gauge=gauge)
+
+    # CPTP completeness: sum K_r^dag K_r == I.
+    comp = sum(k.conj().T @ k for k in ks)
+    assert np.allclose(comp, np.eye(n), atol=1e-12)
+
+    # Non-unitality witness: B(I) = d * P_d.
+    assert np.allclose(boarding_channel(d, np.eye(n), gauge=gauge), d * p_d, atol=1e-12)
+
+    # Random mixed density matrix.
+    rng = np.random.default_rng(100 + d)
+    mat = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
+    rho = mat @ mat.conj().T
+    rho /= np.trace(rho)
+
+    locked = boarding_channel(d, rho, gauge=gauge)
+    assert np.allclose(np.trace(locked), 1.0, atol=1e-12)
+    assert np.allclose(p_d @ locked @ p_d, locked, atol=1e-12)
+    assert np.allclose(boarding_channel(d, locked, gauge=gauge), locked, atol=1e-12)
+    # T_{1/2} covariance.
+    flipped = t_half @ rho @ t_half.conj().T
+    assert np.allclose(
+        boarding_channel(d, flipped, gauge=gauge),
+        t_half @ locked @ t_half.conj().T,
+        atol=1e-12,
+    )
+    # Gauge-specific conservation law.
+    if gauge == "parity":
+        assert np.allclose(np.trace(p_2 @ locked), np.trace(p_2 @ rho), atol=1e-12)
+    else:
+        assert np.allclose(np.trace(pi_pos @ locked), np.trace(pi_pos @ rho), atol=1e-12)
+        # Positive-time pure pole locking: Pi_+ rho Pi_+ -> |0><0|.
+        rho_pos = pi_pos @ rho @ pi_pos
+        rho_pos /= np.trace(rho_pos)
+        pole0 = np.zeros((n, n), dtype=complex)
+        pole0[0, 0] = 1.0
+        assert np.allclose(boarding_channel(d, rho_pos, gauge="polarity"), pole0, atol=1e-12)
+
+    # Alighting twirl properties: unital, disperses P_d to I/d, and forms an exact
+    # recovery pair B_d(A_d(rho_locked)) = rho_locked on the locked subspace for every gauge.
+    assert np.allclose(alighting_channel(d, np.eye(n), gauge=gauge), np.eye(n), atol=1e-12)
+    assert np.allclose(alighting_channel(d, p_d, gauge=gauge), np.eye(n) / d, atol=1e-12)
+    assert np.allclose(
+        boarding_channel(d, alighting_channel(d, locked, gauge=gauge), gauge=gauge),
+        locked,
+        atol=1e-12,
+    )
+    if gauge == "parity":
+        # Even shifts form a subgroup of Z/(2d)Z, so B o A = B on every input state.
+        assert np.allclose(
+            boarding_channel(d, alighting_channel(d, rho, gauge=gauge), gauge=gauge),
+            locked,
+            atol=1e-12,
+        )
+    else:
+        # Polarity alighting disperses |0><0| strictly onto the uniform positive-time sector.
+        pole0 = np.zeros((n, n), dtype=complex)
+        pole0[0, 0] = 1.0
+        assert np.allclose(alighting_channel(d, pole0, gauge="polarity"), pi_pos / d, atol=1e-12)
+
+    # Continuous-time GKSL Lindblad trajectory & exact exponential decay.
+    gamma = 1.7
+    t = 0.65
+    dt = 1e-7
+    rho_t = lindblad_lock_trajectory(d, gamma, rho, t, gauge=gauge)
+    num_deriv = (
+        lindblad_lock_trajectory(d, gamma, rho, t + dt, gauge=gauge)
+        - lindblad_lock_trajectory(d, gamma, rho, t - dt, gauge=gauge)
+    ) / (2.0 * dt)
+    assert np.allclose(num_deriv, lindblad_lock_generator(d, gamma, rho_t, gauge=gauge), atol=1e-6)
+    q_d = np.eye(n) - p_d
+    assert_rel_close(
+        np.trace(q_d @ rho_t).real,
+        exp(-gamma * t) * np.trace(q_d @ rho).real,
+    )

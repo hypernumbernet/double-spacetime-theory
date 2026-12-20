@@ -42,7 +42,7 @@ Causal Polarity, and Multi-Stage Navigation}
 \maketitle
 
 \begin{abstract}
-Attempts to construct superluminal travel (warp navigation) inside general relativity require an extreme distortion of the metric of a single smooth spacetime manifold, and they encounter severe obstructions: negative energy density, event horizons, and a breakdown of causality. This paper formulates, from the internal structure of Double Spacetime Theory (DST) based on the sixteen-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\), the signed time factor \(\Omega=\cos\beta\in[-1,1]\), and arithmetic tensor geometry (ATG), a mechanism by which a subspace with a different effective light speed \(c'\) emerges while the local speed bound \(|d\mathbf{x}/dt|\le c\Omega^2\le c\) is fully retained. Concretely, combining the rational product formula for integer steps obtained by quantizing relational distance on the flat usual chart with the divisibility projection \(P_{p,k}\) on the profinite integers \(\widehat{\mathbb{Z}}\cong\prod_p\mathbb{Z}_p\) yields a discrete effective-light-speed spectrum \(c'_{p,k}=p^k c\Omega^2\) with no new free constant. Imposing the null-site exclusion \(4\nmid N\) that supports DST's horizonless and singularity-free conditions reserves the prime \(p=2\) exclusively for reversal of causal polarity, restricts warp subspaces to odd primes \(p\ge 3\), and shows that those subspaces decouple automatically from ordinary low-energy physics in the continuum limit. Three mathematical problems for physical implementation are then posed. For the trade-off between resolution and the return-time ceiling, a numerical evaluation of single odd-prime specialized lattices \(N=2p^k\) identifies the shallow modes \(p=3,5,7\) with \(k=1\) as optimal. For the constraint of discrete node hopping, dynamic switching of the minimal specialized pair \((N=6,10)\), together with a B\'ezout decomposition and a two-stage CRT algorithm, reaches a neighbourhood of an arbitrary continuum destination with no asymptotic degradation of effective speed. The remaining core tasks are a linear CPTP construction of the boarding and alighting protocol, a quantitative energy and dissipation cost for maintaining the locked state, and a hybrid coupling to the two-layer Hamiltonian.
+Attempts to construct superluminal travel (warp navigation) inside general relativity require an extreme distortion of the metric of a single smooth spacetime manifold, and they encounter severe obstructions: negative energy density, event horizons, and a breakdown of causality. This paper formulates, from the internal structure of Double Spacetime Theory (DST) based on the sixteen-dimensional biquaternion algebra \(\mathrm{Cl}(3,1)\), the signed time factor \(\Omega=\cos\beta\in[-1,1]\), and arithmetic tensor geometry (ATG), a mechanism by which a subspace with a different effective light speed \(c'\) emerges while the local speed bound \(|d\mathbf{x}/dt|\le c\Omega^2\le c\) is fully retained. Concretely, combining the rational product formula for integer steps obtained by quantizing relational distance on the flat usual chart with the divisibility projection \(P_{p,k}\) on the profinite integers \(\widehat{\mathbb{Z}}\cong\prod_p\mathbb{Z}_p\) yields a discrete effective-light-speed spectrum \(c'_{p,k}=p^k c\Omega^2\) with no new free constant. Imposing the null-site exclusion \(4\nmid N\) that supports DST's horizonless and singularity-free conditions reserves the prime \(p=2\) exclusively for reversal of causal polarity, restricts warp subspaces to odd primes \(p\ge 3\), and ensures that fixed odd frame-angle divisibility tests decouple automatically from ordinary low-energy physics in the continuum limit. Three mathematical problems for physical implementation are then addressed. For the trade-off between resolution and the return-time ceiling, exact two-sided bounds and strict global monotonicity of hop efficiency on single odd-prime lattices \(N=2p^k\) prove that \((p,k)=(3,1)\) (\(N=6\)) is the unique global optimum, followed strictly by \((5,1)\) and \((7,1)\), and that every specialized lattice dominates the uniform lattice \(2D_B^{\mathrm{odd}}\). For the constraint of discrete node hopping, dynamic switching of the minimal specialized pair \((N=6,10)\), together with a unique minimum-adjustment B\'ezout decomposition and a two-stage CRT algorithm, reaches a neighbourhood of an arbitrary continuum destination with exact finite-distance speed bounds and zero asymptotic degradation of effective speed. For the boarding and alighting protocol, an explicit family of linear, no-signalling CPTP Kraus channels on \(N=2p^k\) is constructed that deterministically locks arbitrary states into the two-dimensional flat-pole subspace \(\mathrm{ran}(P_{p,k})\) (\(|\Omega|=1\)), admits canonical gauges preserving algebraic parity or physical signed-time polarity, pairs reversibly on locked states with a unital alighting twirl, witnesses Landauer entropy export \(\log(p^k)\), and is generated in continuous time by an exactly solvable GKSL (Lindblad) master equation. The remaining core tasks are a microscopic spatial-envelope estimate of leakage and dissipation against \(F_{\mathrm{diss}}^2\le\Gamma_{\mathrm{tot}}D_p\), and a hybrid coupling to the two-layer Hamiltonian.
 \end{abstract}
 
 \tableofcontents
@@ -72,10 +72,13 @@ The mass-shell Hamiltonian of a particle of mass \(m\) and momentum \(\mathbf{p}
 \begin{equation}
   H(\mathbf{x},\mathbf{p})=\Omega\sqrt{\Omega^2 c^2 p^2+m^2 c^4},
 \end{equation}
-and the canonical equation \(\dot{\mathbf{x}}=\partial H/\partial\mathbf{p}\) bounds the coordinate speed strictly by
+and the canonical equation \(\dot{\mathbf{x}}=\partial H/\partial\mathbf{p}\) yields
 \begin{equation}
-  \left|\frac{d\mathbf{x}}{dt}\right|\le c\Omega^2\le c.
+  \frac{d\mathbf{x}}{dt}=\frac{\Omega^3 c^2\mathbf{p}}{\sqrt{\Omega^2 c^2 p^2+m^2 c^4}},
+  \qquad
+  \left|\frac{d\mathbf{x}}{dt}\right|\le c\Omega^2\le c,
 \end{equation}
+for every \(\Omega\in[-1,1]\) and \(c>0\), with the ceiling \(c\Omega^2\) attained identically in the massless limit \(m=0\) (\(\mathbf{p}\neq\mathbf{0}\)) and strict inequality \(|d\mathbf{x}/dt|<c\Omega^2\) for \(m>0\), \(\Omega\neq 0\).
 Boundedness of \(\Omega=\cos\beta\) is the backbone of DST: it supports the absence of singularities in gravity, the nuclear force and electrostatics, and the agreement of first post-Newtonian (1PN) tests in the Solar System. Warp navigation must therefore be written as a transfer to another channel while \(|\Omega|\le 1\) is fully maintained, rather than by breaking boundedness through a condition such as \(\Omega>1\).
 
 \subsection{\texorpdfstring{Three Routes to a Subspace with a Different Light Speed \(c'\)}{Three Routes to a Subspace with a Different Light Speed c'}}
@@ -133,11 +136,14 @@ This identity governs a quantitative trade-off between Archimedean and non-Archi
 
 On the discrete dual lattice of DST, refining the angle lattice as the subgroup \(\frac1N\mathbb{Z}/\mathbb{Z}\) of the circle \(S^1=\mathbb{R}/\mathbb{Z}\) produces, in the limit, the \textbf{direct limit} \(\mathbb{Q}/\mathbb{Z}\cong\bigoplus_p\mathbb{Q}_p/\mathbb{Z}_p\). The Pontryagin dual, on the shift and internal-label side, is the \textbf{projective limit} \(\widehat{\mathbb{Z}}=\varprojlim_N\mathbb{Z}/N\mathbb{Z}\cong\prod_p\mathbb{Z}_p\)~\cite{dst-eql}.
 
-On the finite-resolution Hilbert space \(\ell^2(\mathbb{Z}/N\mathbb{Z})\), for a prime power satisfying \(p^k\mid N\), the \textbf{divisibility projection}
+On the finite-resolution Hilbert space \(\ell^2(\mathbb{Z}/N\mathbb{Z})\), for any positive divisor \(d\mid N\) (in particular a prime power \(d=p^k\mid N\)), the \textbf{divisibility projection}
 \begin{equation}
-  P_{p,k}=\sum_{p^k\mid m}\Pi_m
+  P_d=\sum_{\substack{m\in\mathbb{Z}/N\mathbb{Z}\\d\mid m}}\Pi_m
+     =\frac{1}{d}\sum_{t=0}^{d-1}\bigl(M_{N/d}\bigr)^t,
+  \qquad
+  P_{p,k}\equiv P_{p^k},
 \end{equation}
-onto the subgroup (ideal) \(p^k\mathbb{Z}/N\mathbb{Z}\) is constructed exactly as a power sum of the discrete Weyl pair \((X_N,Z_N)\). The operators \(P_{p,k}\) are idempotent and self-adjoint, and distinct primes commute through \(P_{p,k}P_{q,l}=P_{p^k q^l}\).
+onto the subgroup (ideal) \(d\mathbb{Z}/N\mathbb{Z}\) is realized identically as a finite power sum of the discrete Weyl clock operator \(M_r\) (with \((M_r f)(j)=\chi_r(j)f(j)\) and \(M_{N/d}=(Z_N)^{N/d}\)). Each \(P_d\) is idempotent (\(P_d^2=P_d\)), self-adjoint (\(P_d^\dagger=P_d\)), and has rank \(\operatorname{tr}(P_d)=N/d\). Any two divisors satisfy the commutative product law \(P_{d_1}P_{d_2}=P_{\operatorname{lcm}(d_1,d_2)}\), which specializes for distinct primes \(p\neq q\) to \(P_{p,k}P_{q,l}=P_{p^k q^l}\).
 
 \subsection{Derivation of the Discrete Effective-Light-Speed Spectrum}
 
@@ -145,19 +151,23 @@ Consider a protocol in which the craft travels while its internal state is locke
 
 \begin{proposition}[Effective-light-speed spectrum from a prime hierarchy]
 \label{prop:spectrum}
-Suppose the internal propagation speed of the craft respects the DST local bound \(|ds_{\mathrm{int}}/dt|\le c\Omega^2\), the state is locked to the eigenspace of \(P_{p,k}\), the craft traverses the \(p\)-adically compressed distance
+Suppose the quantized relational step \(n=d_{\mathrm{rel}}/a_{\mathrm{grid}}\) is divisible by \(p^k\), the state is locked to the eigenspace of \(P_{p,k}\) so that the craft traverses the coarse-grained compressed internal distance
 \begin{equation}
-  \Delta s_p=|n|_p\cdot d_{\mathrm{rel}}\le p^{-k}d_{\mathrm{rel}},
+  \Delta s_{p,k}=p^{-k}d_{\mathrm{rel}},
 \end{equation}
-and the state is then reprojected onto the usual chart. The effective light speed observed on the usual chart is
+which coincides with the \(p\)-adic compression \(|n|_p d_{\mathrm{rel}}\) whenever \(v_p(n)=k\) (while deeper valuations \(v_p(n)=l>k\) belong to the deeper hierarchy \(P_{p,l}\) with \(|n|_p d_{\mathrm{rel}}=p^{-l}d_{\mathrm{rel}}<p^{-k}d_{\mathrm{rel}}\)), and the internal propagation speed respects the DST local bound \(0<|ds_{\mathrm{int}}/dt|=v_{\mathrm{int}}\le c\Omega^2\). Upon reprojection onto the usual chart, the observed effective speed satisfies
 \begin{equation}
-  c'_{p,k}=\frac{d_{\mathrm{rel}}}{\Delta t}=p^k\,c\Omega^2.
+  \frac{d_{\mathrm{rel}}}{\Delta t}=p^k v_{\mathrm{int}}\le p^k c\Omega^2,
 \end{equation}
-In the flat limit \(\Omega=1\) one obtains the discrete spectrum \(c'_{p,k}=p^k c\).
+attaining the discrete effective-light-speed ceiling
+\begin{equation}
+  c'_{p,k}=p^k\,c\Omega^2
+\end{equation}
+when \(v_{\mathrm{int}}=c\Omega^2\). In the flat limit \(|\Omega|=1\) one obtains the discrete spectrum \(c'_{p,k}=p^k c\).
 \end{proposition}
 
 \begin{proof}
-The time required to traverse the compressed distance \(\Delta s_p=p^{-k}d_{\mathrm{rel}}\) at the internal ceiling speed \(c\Omega^2\) is \(\Delta t=\Delta s_p/(c\Omega^2)=p^{-k}d_{\mathrm{rel}}/(c\Omega^2)\). Upon return to the Archimedean projection at the endpoint, the displacement on the usual chart is recorded as \(d_{\mathrm{rel}}\), so the effective speed is \(d_{\mathrm{rel}}/\Delta t=p^k c\Omega^2\).
+Traversing the compressed distance \(\Delta s_{p,k}=p^{-k}d_{\mathrm{rel}}\) at internal speed \(v_{\mathrm{int}}\in(0,c\Omega^2]\) takes coordinate time \(\Delta t=\Delta s_{p,k}/v_{\mathrm{int}}=p^{-k}d_{\mathrm{rel}}/v_{\mathrm{int}}\). Upon return to the Archimedean projection at the endpoint, the displacement on the usual chart is recorded as \(d_{\mathrm{rel}}\), so \(d_{\mathrm{rel}}/\Delta t=p^k v_{\mathrm{int}}\le p^k c\Omega^2\), with equality \(c'_{p,k}=p^k c\Omega^2\) when \(v_{\mathrm{int}}=c\Omega^2\).
 \end{proof}
 
 No new speed constant \(c'\) is introduced in this derivation. The ``speed'' of the subspace is specified discretely by the purely arithmetic quantum numbers of the prime \(p\) and the hierarchy depth \(k\).
@@ -192,12 +202,12 @@ The channels available as warp subspaces are therefore only the \textbf{odd prim
 
 Every subspace theory faces the same hardest question---\textbf{if a subspace with \(c'\gg c\) exists, why do ordinary Solar-System gravity (1PN) and atomic electron shells (the Lamb shift) observe only the light speed \(c\), with no subspace effect at all?} (the decoupling problem). The extended quantum logic of DST supplies a natural answer.
 
-In the lattice-refinement limit \(B\to\infty\), \textbf{every fixed odd divisibility test converges strongly to the identity \(I\) and collapses trivially}~\cite{dst-eql}. In the continuum (coarse-graining) limit inhabited by ordinary low-energy physics, the nontrivial structure of the odd-prime hierarchies \(p\ge 3\) is therefore hidden automatically, and the only observed structures are the causal polarity supported by \(p=2\) and the ordinary light speed \(c\). Access to an odd-prime subspace requires an active operation that pulls the system off the continuum limit and resonantly locks it to a chosen finite resolution and divisibility projection \(P_{p,k}\).
+In the lattice-refinement limit \(B\to\infty\) along same-angle inclusion, \textbf{every fixed odd frame-angle (angle-diagonal) divisibility test converges strongly to the identity \(I\) and collapses trivially}, whereas the Fourier-dual residue tests \(R_d\) remain nontrivial on the dual register and the doubled-odd branch preserves the even-angle parity test \(S\), the half-turn \(T_{1/2}\), and the noncommuting pair \([S,R_2]\neq 0\)~\cite{dst-eql}. In the continuum (coarse-graining) limit inhabited by ordinary low-energy physics, the nontrivial frame-angle structure of the odd-prime hierarchies \(p\ge 3\) is therefore hidden automatically, and the only observed angle-sector structures are the causal polarity supported by \(p=2\) and the ordinary light speed \(c\). Access to an odd-prime subspace requires an active operation that pulls the system off the continuum limit and resonantly locks it to a chosen finite resolution and divisibility projection \(P_{p,k}\).
 
 \section{Three Mathematical Problems for Physical Implementation, and Design Constraints}
 \label{sec:challenges}
 
-Raising the discrete warp structure of ATG prime hierarchies from a mathematical idea to a testable physical model requires the following three concrete problems. Problem~2 is given an optimal lattice design based on the numerical evaluation of Section~\ref{sec:numerical_eval}. Problem~1 is solved by a constructive proof in Section~\ref{sec:crt_navigation}. The remaining Problem~3 is treated as the core task of the next phase in Section~\ref{sec:conclusion}.
+Raising the discrete warp structure of ATG prime hierarchies from a mathematical idea to a testable physical model requires the following three concrete problems. Problem~2 is given an optimal lattice design with exact global bounds in Section~\ref{sec:numerical_eval}. Problem~1 is solved constructively in Section~\ref{sec:crt_navigation}. The linear CPTP channel algebra and continuous-time Lindblad locking dynamics of Problem~3 are constructed in Section~\ref{sec:cptp_boarding}, leaving microscopic dissipation budgets and two-layer Hamiltonian coupling for the next phase summarized in Section~\ref{sec:conclusion}.
 
 \subsection{Problem 1: Discrete Node Hopping (Warp Beacons) and Approximation by the Chinese Remainder Theorem}
 
@@ -310,7 +320,33 @@ which discards the odd primes unused by the voyage and retains only one odd prim
   \end{tabular}
 \end{table}
 
-The specialized lattice \(N=2p^k\) suppresses the return-time multiplier dramatically relative to the uniform lattice (for example, \(3^3=27\) drops from \(1.02\times 10^{19}\) to \(295.8\)). Even on the specialized lattice, however, the small-angle approximation \(\sin\delta_N\approx\pi/(2p^k)\) yields the strict scaling
+The specialized lattice \(N=2p^k\) suppresses the return-time multiplier dramatically relative to the uniform lattice (for example, \(3^3=27\) drops from \(1.02\times 10^{19}\) to \(295.8\)). Moreover, the numerical ranking in Table~\ref{tab:single_prime_lattice} is not limited to \(p\in\{3,5,7\}\) and \(k\le 3\); it is governed by exact global bounds valid for every odd modulus \(M\ge 3\).
+
+\begin{proposition}[Exact analytic bounds, global monotonicity, and uniform-lattice dominance]
+\label{prop:global_opt}
+Let \(M\ge 3\) be any odd integer and set \(N=2M\) (so \(4\nmid N\) and \(\delta_{2M}=\pi/(2M)\in(0,\pi/6]\)). Then:
+\begin{enumerate}
+  \item \textbf{Exact two-sided bounds.} The return-time multiplier \(C_{2M}=1/\sin^2(\pi/(2M))\) and hop efficiency \(\eta_{2M}=M\sin^2(\pi/(2M))\) satisfy
+  \begin{equation}
+    \frac{4}{\pi^2}\,M^2 < C_{2M} \le \frac{4}{9}\,M^2,
+    \qquad
+    \frac{9}{4M} \le \eta_{2M} < \frac{\pi^2}{4M},
+  \end{equation}
+  with exact equality at the leading mode \(M=3\) (\(C_6=4\), \(\eta_6=\tfrac{3}{4}\)), and exact algebraic closed forms at \(M=5\): \(C_{10}=6+2\sqrt{5}\) and \(\eta_{10}=(15-5\sqrt{5})/8\).
+  \item \textbf{Strict global monotonicity.} The continuous function \(x\mapsto x\sin^2(\pi/(2x))\) is strictly decreasing on \([3,\infty)\). Consequently \(\eta_{2M_2}<\eta_{2M_1}\) for all odd integers \(3\le M_1<M_2\), and \((p,k)=(3,1)\) (\(N=6\)) is the unique global maximizer of hop efficiency over all odd prime powers \(p^k\ge 3\), followed strictly by \((5,1)\) and \((7,1)\).
+  \item \textbf{Universal dominance over the uniform lattice.} For every resolution bound \(B\ge M\), \(M\mid D_B^{\mathrm{odd}}\) implies \(M\le D_B^{\mathrm{odd}}\), whence \(C_{2M}\le C_{2D_B^{\mathrm{odd}}}\) and \(\eta(M,2M)\ge \eta(M,2D_B^{\mathrm{odd}})\) (with strict inequality whenever \(M<D_B^{\mathrm{odd}}\)).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Since \(\sin t\ge t\cos t\) on \([0,\pi/2]\), the ratio \((\sin t)/t\) is decreasing on \((0,\pi/6]\), giving \((3/\pi)x\le\sin x<x\) for all \(x\in(0,\pi/6]\). Substituting \(x=\pi/(2M)\) yields \(3/(2M)\le\sin(\pi/(2M))<\pi/(2M)\); squaring and taking reciprocals gives both inequalities. At \(M=3\), \(\sin(\pi/6)=\tfrac12\); at \(M=5\), \(\sin(\pi/10)=\cos(2\pi/5)=(\sqrt{5}-1)/4\), giving \(C_{10}=16/(\sqrt{5}-1)^2=6+2\sqrt{5}\) and \(\eta_{10}=5/(6+2\sqrt{5})=(15-5\sqrt{5})/8\).
+
+(2) Differentiating \(g(x)=x\sin^2(\pi/(2x))\) for \(x>3\) yields \(g'(x)=\sin u\,(\sin u-2u\cos u)\) with \(u=\pi/(2x)\in(0,\pi/6)\). Because \(f(t)=2t\cos t-\sin t\) has derivative \(f'(t)=\cos t-2t\sin t>0\) on \((0,\pi/6)\) (as \(\cos t\ge\sqrt{3}/2\) while \(2t\sin t<(\pi/3)(1/2)=\pi/6<\sqrt{3}/2\)) and \(f(0)=0\), one has \(\sin u<2u\cos u\) and hence \(g'(x)<0\) for all \(x>3\).
+
+(3) Every odd integer \(M\le B\) divides \(D_B^{\mathrm{odd}}\), so \(M\le D_B^{\mathrm{odd}}\) and \(\delta_{2D_B^{\mathrm{odd}}}\le\delta_{2M}\le\pi/6\). Monotonicity of \(\sin\) on \([0,\pi/2]\) then gives \(C_{2M}\le C_{2D_B^{\mathrm{odd}}}\) and \(\eta(M,2M)\ge\eta(M,2D_B^{\mathrm{odd}})\).
+\end{proof}
+
+As \(M=p^k\) grows, Proposition~\ref{prop:global_opt} confirms the asymptotic scaling
 \begin{equation}
   C_{p,k}\approx\frac{4}{\pi^2}\,p^{2k},\qquad
   \eta_{p,k}\approx\frac{\pi^2}{4}\,p^{-k}.
@@ -336,7 +372,7 @@ Consider a craft that can switch dynamically between the specialized lattices \(
 \label{prop:reachability}
 When two coprime odd prime powers \(M_1,M_2\) are used, the following hold.
 \begin{enumerate}
-  \item \textbf{Bidirectional hops (forward and backward motion allowed).} For every integer step \(n\in\mathbb{Z}\) there exist integers \(a,b\in\mathbb{Z}\) such that
+  \item \textbf{Bidirectional hops (forward and backward motion allowed).} For every integer step \(n\in\mathbb{Z}\) there exists a \emph{unique} pair of integers \((a,b)\in\mathbb{Z}^2\) such that
   \begin{equation}
     n=a M_1+b M_2,\qquad |b|\le\left\lfloor\frac{M_1}{2}\right\rfloor
   \end{equation}
@@ -345,14 +381,14 @@ When two coprime odd prime powers \(M_1,M_2\) are used, the following hold.
   \begin{equation}
     n\ge(M_1-1)(M_2-1),
   \end{equation}
-  can be written exactly as \(n=a M_1+b M_2\) with nonnegative integers \(a,b\in\mathbb{Z}_{\ge 0}\).
+  can be written exactly as \(n=a M_1+b M_2\) with nonnegative integers \(a,b\in\mathbb{Z}_{\ge 0}\), whereas \(g(M_1,M_2)\) admits no such nonnegative representation.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(1) Since \(\gcd(M_1,M_2)=1\), \(M_2\) has a multiplicative inverse \(M_2^{-1}\) in \(\mathbb{Z}/M_1\mathbb{Z}\). Choose the unique integer \(b\) in the absolutely least residue system \(\{-\lfloor M_1/2\rfloor,\dots,\lfloor M_1/2\rfloor\}\) among the solutions \(b\equiv n M_2^{-1}\pmod{M_1}\) of the congruence \(b M_2\equiv n\pmod{M_1}\). Then \(n-b M_2\) is divisible by \(M_1\), so \(a=(n-b M_2)/M_1\in\mathbb{Z}\) yields \(n=a M_1+b M_2\).
+(1) Since \(\gcd(M_1,M_2)=1\), \(M_2\) has a multiplicative inverse \(M_2^{-1}\) in \(\mathbb{Z}/M_1\mathbb{Z}\). Because \(M_1\) is odd, the absolutely least residue system \(\{-\lfloor M_1/2\rfloor,\dots,\lfloor M_1/2\rfloor\}\) has exact cardinality \(M_1\) and contains a unique solution \(b\equiv n M_2^{-1}\pmod{M_1}\). Then \(n-b M_2\) is divisible by \(M_1\), so \(a=(n-b M_2)/M_1\in\mathbb{Z}\) is uniquely determined and satisfies \(n=a M_1+b M_2\).
 
-(2) By Sylvester's theorem (the two-variable Frobenius coin problem), the largest integer that cannot be written as a nonnegative integer linear combination of coprime positive integers \(M_1,M_2\) is \(g(M_1,M_2)=M_1 M_2-M_1-M_2\). Every integer satisfying \(n\ge g(M_1,M_2)+1=(M_1-1)(M_2-1)\) is therefore representable by a nonnegative pair \((a,b)\).
+(2) By Sylvester's theorem (the two-variable Frobenius coin problem), the largest integer that cannot be written as a nonnegative integer linear combination of coprime integers \(M_1,M_2\ge 2\) is \(g(M_1,M_2)=M_1 M_2-M_1-M_2\): indeed, if \(M_1 M_2-M_1-M_2=a M_1+b M_2\) with \(a,b\ge 0\), coprimality forces \(M_1\mid(b+1)\) and \(M_2\mid(a+1)\), implying \(a M_1+b M_2\ge 2 M_1 M_2-M_1-M_2\), a contradiction. Conversely, for \(n\ge(M_1-1)(M_2-1)\), taking the least nonnegative residue \(b\in\{0,\dots,M_1-1\}\) with \(b M_2\equiv n\pmod{M_1}\) gives \(a=(n-b M_2)/M_1\ge\bigl((M_1-1)(M_2-1)-(M_1-1)M_2\bigr)/M_1> -1\), hence \(a\in\mathbb{Z}_{\ge 0}\).
 \end{proof}
 
 In particular, for the two smallest odd-prime modes \((M_1,M_2)=(3,5)\) (specialized lattices \(N=6\) and \(N=10\)), which attained the highest hop efficiencies in Section~\ref{sec:numerical_eval}, the Frobenius number is \(g(3,5)=7\). Thus \textbf{every integer distance of at least \(8\) steps can be reached exactly by a combination of \(3\)-step hops and \(5\)-step hops, with no reverse hop}. If bidirectional hops are allowed, Table~\ref{tab:bezout_3_5} shows that the adjustment by \(5\)-step hops is at most \(\pm 1\) (\(|b|\le 1\)).
@@ -383,13 +419,23 @@ For a target step \(n\ge M_{\mathrm{main}}+8\), decompose the hops as follows.
   \item \textbf{Fine adjustment (final approach).} For the remaining steps \(r=n-q M_{\mathrm{main}}\) (\(8\le r<M_{\mathrm{main}}+8\)), apply part~(2) of the proposition to write \(r=3a+5b\) (\(a,b\ge 0\)), and land at the destination by switching the specialized lattices \(N=6,10\).
 \end{enumerate}
 
-This algorithm is a hierarchical form of the constructive solution of the Chinese remainder theorem for coprime moduli. In the flat limit \(\Omega=1\), the total duration \(\Delta t_{\mathrm{total}}\) is bounded above by the sum of the principal-voyage duration, a constant-order fine-adjustment time \(\Delta t_{\mathrm{fine}}=O(M_{\mathrm{main}}a_{\mathrm{grid}}/c)\), and the return-time ceiling \(T_{\mathrm{switch}}=O(T_0 C_{p,k})\) that accompanies a lattice switch. In the long-distance limit \(n\to\infty\) the mean effective light speed therefore converges as
+This algorithm is a hierarchical form of the constructive solution of the Chinese remainder theorem for coprime moduli. In the flat limit \(|\Omega|=1\), a single compressed step in any mode takes coordinate duration \(a_{\mathrm{grid}}/c\), so the total duration of the voyage is
 \begin{equation}
-  c'_{\mathrm{eff}}(n)=\frac{n\,a_{\mathrm{grid}}}{\Delta t_{\mathrm{total}}}
-  =\frac{M_{\mathrm{main}}\,c}{1+O(M_{\mathrm{main}}/n)}
-  \xrightarrow{\;n\to\infty\;}M_{\mathrm{main}}\,c.
+  \Delta t_{\mathrm{total}}=(q+a+b)\frac{a_{\mathrm{grid}}}{c}+T_{\mathrm{switch}},
 \end{equation}
-In other words, \textbf{the asymptotic degradation of effective light speed caused by discrete node hopping is zero}.
+where \(T_{\mathrm{switch}}\ge 0\) is the constant switching overhead bounded by \(O(T_0 C_{p,k})\) across the at most three lattices \((M_{\mathrm{main}},3,5)\). Since \(r=3a+5b\le M_{\mathrm{main}}+7\) implies \(a+b\le r/3\) and \(q M_{\mathrm{main}}=n-r\), for every principal mode \(M_{\mathrm{main}}\ge 5\) (so that both fine-adjustment modes satisfy \(3<5\le M_{\mathrm{main}}\)) one has \(n\le M_{\mathrm{main}}(q+a+b)\le n+(M_{\mathrm{main}}-3)(M_{\mathrm{main}}+7)/3\). Consequently the mean effective light speed obeys the exact two-sided bound
+\begin{equation}
+  \frac{M_{\mathrm{main}}\,c}{1+\dfrac{(M_{\mathrm{main}}-3)(M_{\mathrm{main}}+7)}{3n}+\dfrac{M_{\mathrm{main}}\,c\,T_{\mathrm{switch}}}{n\,a_{\mathrm{grid}}}}
+  \;\le\;
+  c'_{\mathrm{eff}}(n)=\frac{n\,a_{\mathrm{grid}}}{\Delta t_{\mathrm{total}}}
+  \;\le\;
+  M_{\mathrm{main}}\,c,
+\end{equation}
+and therefore converges as
+\begin{equation}
+  \lim_{n\to\infty} c'_{\mathrm{eff}}(n)=M_{\mathrm{main}}\,c.
+\end{equation}
+In other words, \textbf{the asymptotic degradation of effective light speed caused by discrete node hopping is zero}. At finite distance, the explicit denominator also sharpens the trade-off of Section~\ref{sec:numerical_eval}: the crossover distance \(n_*\) needed to approach \(M_{\mathrm{main}}c\) grows as \(O(M_{\mathrm{main}}^2)\) from fine adjustment and as \(O(M_{\mathrm{main}} c T_{\mathrm{switch}}/a_{\mathrm{grid}})=O(M_{\mathrm{main}}^3 R/a_{\mathrm{grid}})\) from lattice switching, reinforcing the preference for shallow odd-prime modes.
 
 \subsection{Extension to the Three-Dimensional Usual Chart and Boundedness of the Residual Error}
 
@@ -398,25 +444,156 @@ The one-dimensional algorithm extends at once to an arbitrary continuum coordina
   \mathbf{n}=(n_x,n_y,n_z)\in\mathbb{Z}^3,\qquad
   n_i=\operatorname{round}\!\left(\frac{\Delta x_i}{a_{\mathrm{grid}}}\right),
 \end{equation}
-and run the two-stage algorithm independently on each coordinate axis \(i\in\{x,y,z\}\). The Euclidean distance between the arrival point \(\mathbf{x}_{\mathrm{arr}}=\mathbf{x}_a+a_{\mathrm{grid}}\mathbf{n}\) and the continuum destination \(\mathbf{x}_b\) is then bounded strictly by
+and execute the navigation protocol along each coordinate axis \(i\in\{x,y,z\}\) (with sign reversal for \(n_i<0\)): components with \(|n_i|\ge M_{\mathrm{main}}+8\) use the two-stage algorithm, intermediate components \(8\le|n_i|<M_{\mathrm{main}}+8\) use the unidirectional \((3,5)\) fine stage directly, and the four small gaps \(|n_i|\in\{1,2,4,7\}\) below the Frobenius threshold use the bidirectional B\'ezout decomposition of Table~\ref{tab:bezout_3_5} (\(|b|\le 1\)). Because \(|\Delta x_i-n_i a_{\mathrm{grid}}|\le\tfrac12 a_{\mathrm{grid}}\) on each axis, the Euclidean distance between the arrival point \(\mathbf{x}_{\mathrm{arr}}=\mathbf{x}_a+a_{\mathrm{grid}}\mathbf{n}\) and the continuum destination \(\mathbf{x}_b\) is bounded strictly by
 \begin{equation}
   |\mathbf{x}_b-\mathbf{x}_{\mathrm{arr}}|\le\frac{\sqrt{3}}{2}\,a_{\mathrm{grid}}.
 \end{equation}
-The fundamental lattice length \(a_{\mathrm{grid}}\) is microscopic, so arrival in a neighbourhood of an arbitrary continuum destination (Problem~1) is solved completely by dynamic switching of the minimal specialized pair \((N=6,10)\), without assembling a huge uniform lattice \(2D_B^{\mathrm{odd}}\).
+Traversing the three coordinate axes sequentially preserves the local Euclidean speed bound \(|d\mathbf{x}/dt|\le c\Omega^2\) at every instant; since the Manhattan and Euclidean step lengths satisfy \(\|\mathbf{n}\|_2\le |n_x|+|n_y|+|n_z|\le\sqrt{3}\|\mathbf{n}\|_2\), the asymptotic three-dimensional Euclidean effective speed lies strictly in \(\bigl[\tfrac{1}{\sqrt{3}}M_{\mathrm{main}}c,\,M_{\mathrm{main}}c\bigr]\). The fundamental lattice length \(a_{\mathrm{grid}}\) is microscopic, so arrival in a neighbourhood of an arbitrary continuum destination (Problem~1) is solved completely by dynamic switching of the minimal specialized pair \((N=6,10)\), without assembling a huge uniform lattice \(2D_B^{\mathrm{odd}}\).
+
+\section{Linear CPTP Boarding, Alighting, and Continuous-Time Lindblad Locking}
+\label{sec:cptp_boarding}
+
+With the optimal specialized lattices \(N=2d\) (\(d=p^k\ge 3\) odd) and multi-stage navigation established, we construct the linear quantum-channel layer of Problem~3: explicit completely positive trace-preserving (CPTP) Kraus maps for boarding and alighting on \(\mathcal{H}_{2d}=\ell^2(\mathbb{Z}/(2d)\mathbb{Z})\), together with their exact continuous-time GKSL (Lindblad) locking dynamics.
+
+\subsection{Flat-Pole Structure of the Locked Subspace}
+
+On a single odd-prime specialized lattice \(N=2d\) (\(d=p^k\ge 3\) odd), the frame-angle sites are \(\beta_m=\pi m/d\) (\(m\in\mathbb{Z}/(2d)\mathbb{Z}\)). Because \(d\mid m\iff m\in\{0,d\}\) modulo \(2d\), the divisibility projection \(P_d=\sum_{d\mid m}|m\rangle\langle m|\) has rank \(2\), and its range
+\begin{equation}
+  \mathrm{ran}(P_d)=\operatorname{span}\bigl\{|0\rangle,\,|d\rangle\bigr\}
+\end{equation}
+is a two-dimensional causal-polarity qubit supported strictly on the two flat poles \(\beta_0=0\) (\(\Omega_0=\cos 0=+1\)) and \(\beta_d=\pi\) (\(\Omega_d=\cos\pi=-1\)). On every basis state of the locked subspace, \(|\Omega|=1\) identically, realizing the flat-limit effective light speed \(c'_{p,k}=p^k c\) while the half-turn involution \(T_{1/2}=S_d\) exchanges the two poles.
+
+\subsection{Linear CPTP Boarding Channels and Two Canonical Gauges}
+
+A projective post-selection \(\rho\mapsto P_d\rho P_d/\operatorname{tr}(P_d\rho)\) is nonlinear and violates no-signalling~\cite{dst-eql}, whereas a unital pinching channel \(\rho\mapsto P_d\rho P_d+(I-P_d)\rho(I-P_d)\) locks a uniform input with probability only \(1/d\). Deterministic locking that respects linearity and no-signalling is achieved by coset-reset Kraus maps built from the Weyl shifts \(S_s\).
+
+Fix any coset representative map \(\sigma:\{0,\dots,d-1\}\to\mathbb{Z}/(2d)\mathbb{Z}\) satisfying \(\sigma(r)\equiv r\pmod{d}\) and \(\sigma(0)=0\), and define the \(d\) Kraus operators
+\begin{equation}
+  K_r^{(\sigma)}:=P_d\,S_{-\sigma(r)},\qquad r\in\{0,1,\dots,d-1\},
+\end{equation}
+and the corresponding linear map
+\begin{equation}
+  \mathcal{B}_d^{(\sigma)}(\rho):=\sum_{r=0}^{d-1} K_r^{(\sigma)}\rho\bigl(K_r^{(\sigma)}\bigr)^\dagger.
+\end{equation}
+Two canonical choices of \(\sigma\) play distinguished physical roles:
+\begin{enumerate}
+  \item \textbf{Parity-preserving gauge \(\sigma^{\mathrm{par}}\).} Set \(\sigma^{\mathrm{par}}(r)=r\) when \(r\) is even and \(\sigma^{\mathrm{par}}(r)=r+d\) when \(r\) is odd. Every shift \(\sigma^{\mathrm{par}}(r)\) is even, and the shifts form the subgroup \(2\mathbb{Z}/(2d)\mathbb{Z}\).
+  \item \textbf{Signed-time polarity-preserving gauge \(\sigma^{\Omega}\).} Set \(\sigma^{\Omega}(r)=r\) when \(2r<d\) and \(\sigma^{\Omega}(r)=r+d\) when \(2r>d\). Because \(d\) is odd, each coset \(\{r,r+d\}\) contains exactly one positive-time site (\(\Omega_m=\cos(\pi m/d)>0\iff 2m<d\text{ or }2m>3d\)), and \(\sigma^{\Omega}(r)\) selects that unique positive-time representative.
+\end{enumerate}
+
+\begin{proposition}[Linear CPTP boarding channels]
+\label{prop:cptp_boarding}
+For every odd \(d=p^k\ge 3\) and every valid coset gauge \(\sigma\), the channel \(\mathcal{B}_d^{(\sigma)}\) satisfies:
+\begin{enumerate}
+  \item \textbf{CPTP completeness and no-signalling.} \(\sum_{r=0}^{d-1}(K_r^{(\sigma)})^\dagger K_r^{(\sigma)}=I_{2d}\), so \(\mathcal{B}_d^{(\sigma)}\) is linear, completely positive, and trace-preserving (\(\operatorname{tr}\mathcal{B}_d^{(\sigma)}(\rho)=\operatorname{tr}\rho\)).
+  \item \textbf{Deterministic locking and idempotence.} For every operator \(\rho\),
+  \begin{equation}
+    P_d\,\mathcal{B}_d^{(\sigma)}(\rho)\,P_d=\mathcal{B}_d^{(\sigma)}(\rho),
+    \qquad
+    \operatorname{tr}\bigl(P_d\,\mathcal{B}_d^{(\sigma)}(\rho)\bigr)=\operatorname{tr}\rho,
+  \end{equation}
+  every locked state is a fixed point (\(\mathcal{B}_d^{(\sigma)}(P_d\rho P_d)=P_d\rho P_d\)), and \(\mathcal{B}_d^{(\sigma)}\circ\mathcal{B}_d^{(\sigma)}=\mathcal{B}_d^{(\sigma)}\).
+  \item \textbf{Causal-polarity covariance.} \(\mathcal{B}_d^{(\sigma)}(T_{1/2}\rho T_{1/2}^\dagger)=T_{1/2}\mathcal{B}_d^{(\sigma)}(\rho)T_{1/2}^\dagger\).
+  \item \textbf{Non-unitality and Landauer irreversibility.} \(\mathcal{B}_d^{(\sigma)}(I_{2d})=d\,P_d\neq I_{2d}\).
+  \item \textbf{Gauge-specific conservation laws.} The parity gauge preserves the algebraic parity projection \(P_2\) (\(\operatorname{tr}(P_2\mathcal{B}_d^{(\mathrm{par})}(\rho))=\operatorname{tr}(P_2\rho)\)), implementing the CRT partial-trace reset \(\mathrm{id}_{\mathbb{Z}/2\mathbb{Z}}\otimes\mathcal{R}_{|0\rangle\langle 0|}\). The signed-time polarity gauge preserves the physical positive-time sector projection \(\Pi_+=\sum_{\Omega_m>0}|m\rangle\langle m|\),
+  \begin{equation}
+    \operatorname{tr}\bigl(\Pi_+\,\mathcal{B}_d^{(\Omega)}(\rho)\bigr)=\operatorname{tr}(\Pi_+\rho),
+  \end{equation}
+  and locks every positive-time state (\(\Pi_+\rho\Pi_+=\rho\)) deterministically onto the pure flat positive-time pole \(|0\rangle\langle 0|\) (\(\Omega=+1\)) with zero leakage into the negative-time layer.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The matrix entry \((K_r^{(\sigma)})_{j,k}\) equals \(1\) iff \(d\mid j\) and \(k=j+\sigma(r)\), so \((K_r^{(\sigma)})^\dagger K_r^{(\sigma)}\) is the orthogonal projection onto the residue class \(k\equiv r\pmod{d}\). Summing over \(r=0,\dots,d-1\) partitions \(\mathbb{Z}/(2d)\mathbb{Z}\) and yields \(I_{2d}\).
+
+(2) Since \(P_d^2=P_d\) and \(P_d^\dagger=P_d\), \(P_d K_r^{(\sigma)}=K_r^{(\sigma)}\) for all \(r\), giving \(P_d\mathcal{B}_d^{(\sigma)}(\rho)P_d=\mathcal{B}_d^{(\sigma)}(\rho)\). Because \(\sigma(0)=0\) gives \(K_0^{(\sigma)}=P_d\) while \(K_r^{(\sigma)}P_d=0\) for \(r\neq 0\) (adding \(\sigma(r)\not\equiv 0\pmod d\) carries multiples of \(d\) out of \(d\mathbb{Z}/(2d)\mathbb{Z}\)), one obtains \(\mathcal{B}_d^{(\sigma)}(P_d\rho P_d)=P_d\rho P_d\), and idempotence follows immediately.
+
+(3) The half-turn \(T_{1/2}=S_d\) preserves divisibility by \(d\) and commutes with all shifts \(S_{-\sigma(r)}\), so \(T_{1/2}K_r^{(\sigma)}=K_r^{(\sigma)}T_{1/2}\) for every \(r\).
+
+(4) Each term satisfies \(K_r^{(\sigma)}(K_r^{(\sigma)})^\dagger=P_d S_{-\sigma(r)}S_{\sigma(r)}P_d=P_d\), so summing over \(d\) terms gives \(\mathcal{B}_d^{(\sigma)}(I_{2d})=d\,P_d\).
+
+(5) Under \(\sigma^{\mathrm{par}}\), every shift is even and thus preserves \(m\bmod 2\), giving \(P_2 K_r^{(\mathrm{par})}=K_r^{(\mathrm{par})}P_2\). Under \(\sigma^{\Omega}\), each \(\sigma^{\Omega}(r)\) lies in the positive-time sector while \(d+\sigma^{\Omega}(r)\) lies in the negative-time sector (as \(\cos(\beta+\pi)=-\cos\beta\)), so \(\Pi_+ K_r^{(\Omega)}=K_r^{(\Omega)}\Pi_+\). Trace cyclicity together with completeness (1) yields the stated conservation laws; in particular, a positive-time state is mapped into \(\mathrm{ran}(P_d)\cap\mathrm{ran}(\Pi_+)=\operatorname{span}\{|0\rangle\}\).
+\end{proof}
+
+Property~(4) gives an exact thermodynamic interpretation of boarding. Resetting a maximally mixed odd-prime register \(I_d/d\) to the pure locked state \(|0\rangle\langle 0|\) reduces the von Neumann entropy of the register by
+\begin{equation}
+  \Delta S_{\mathrm{board}}=\log d=k\log p,
+\end{equation}
+which by Landauer's principle requires exporting at least \(Q_{\mathrm{Landauer}}\ge k_B T\,k\log p\) of heat to an environment. Notably, this entropic cost is again minimized by the shallowest odd prime \((p,k)=(3,1)\) (\(k_B T\log 3\)), reinforcing the preference for \(N=6,10,14\) established in Section~\ref{sec:numerical_eval}.
+
+\subsection{Unital Alighting Twirl and Exact Locked-Subspace Recovery}
+
+Alighting from the locked subspace back onto the full specialized lattice is implemented by the unital shift twirl
+\begin{equation}
+  \mathcal{A}_d^{(\sigma)}(\rho):=\frac{1}{d}\sum_{r=0}^{d-1} S_{\sigma(r)}\rho\,S_{\sigma(r)}^\dagger.
+\end{equation}
+
+\begin{proposition}[Alighting twirl and exact recovery on locked states]
+\label{prop:alighting}
+For every odd \(d=p^k\ge 3\) and every coset gauge \(\sigma\):
+\begin{enumerate}
+  \item \(\mathcal{A}_d^{(\sigma)}\) is a unital CPTP channel (\(\mathcal{A}_d^{(\sigma)}(I_{2d})=I_{2d}\), \(\operatorname{tr}\mathcal{A}_d^{(\sigma)}(\rho)=\operatorname{tr}\rho\)).
+  \item \(\mathcal{A}_d^{(\sigma)}(P_d)=\tfrac{1}{d}I_{2d}\), dispersing the locked subspace uniformly across the lattice; in the polarity gauge, \(\mathcal{A}_d^{(\Omega)}(|0\rangle\langle 0|)=\tfrac{1}{d}\Pi_+\), dispersing the positive-time pole strictly onto the positive-time sector.
+  \item \textbf{Exact locked-subspace recovery.} For every operator \(\rho\),
+  \begin{equation}
+    \mathcal{B}_d^{(\sigma)}\!\bigl(\mathcal{A}_d^{(\sigma)}(P_d\rho P_d)\bigr)=P_d\rho P_d.
+  \end{equation}
+  Thus alighting from a locked subspace state and re-boarding recovers the encoded causal-polarity qubit with zero distortion. In the parity gauge, because the even shifts form a subgroup of \(\mathbb{Z}/(2d)\mathbb{Z}\), the stronger identity \(\mathcal{B}_d^{(\mathrm{par})}\circ\mathcal{A}_d^{(\mathrm{par})}=\mathcal{B}_d^{(\mathrm{par})}\) holds on every state \(\rho\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Unitality and trace preservation follow from unitarity of \(S_{\sigma(r)}\). Since \(S_{\sigma(r)}P_d S_{\sigma(r)}^\dagger=(K_r^{(\sigma)})^\dagger K_r^{(\sigma)}\), completeness gives \(\mathcal{A}_d^{(\sigma)}(P_d)=\tfrac{1}{d}I_{2d}\). For recovery, direct matrix evaluation yields \(K_{r'}^{(\sigma)}S_{\sigma(r)}P_d=\delta_{r',r}P_d\), because \(\sigma(r')-\sigma(r)\equiv r'-r\pmod d\) vanishes modulo \(d\) iff \(r'=r\). Substituting into \(\mathcal{B}_d^{(\sigma)}(\mathcal{A}_d^{(\sigma)}(P_d\rho P_d))\) collapses the double sum to \(\tfrac{1}{d}\sum_{r=0}^{d-1}P_d\rho P_d=P_d\rho P_d\).
+\end{proof}
+
+\subsection{Continuous-Time GKSL Locking Dynamics and Dissipation Interface}
+
+To describe boarding as a continuous physical relaxation rather than an instantaneous map, introduce the \(d-1\) non-identity jump operators \(L_r=\sqrt{\gamma}\,K_r^{(\sigma)}\) (\(r=1,\dots,d-1\), \(\gamma>0\)) and the GKSL (Lindblad) master equation \(\dot{\rho}=\mathcal{L}_d^{(\sigma)}(\rho)\), where
+\begin{equation}
+  \mathcal{L}_d^{(\sigma)}(\rho)
+  =\sum_{r=1}^{d-1}\!\left(L_r\rho L_r^\dagger-\frac12\{L_r^\dagger L_r,\rho\}\right).
+\end{equation}
+
+\begin{proposition}[Exact closed-form Lindblad locking trajectory and leakage balance]
+\label{prop:lindblad_locking}
+Set \(Q_d:=I_{2d}-P_d\). Then \(\sum_{r=1}^{d-1}L_r^\dagger L_r=\gamma\,Q_d\), the generator takes the closed form
+\begin{equation}
+  \mathcal{L}_d^{(\sigma)}(\rho)=\gamma\bigl(\mathcal{B}_d^{(\sigma)}(\rho)-P_d\rho P_d\bigr)-\frac{\gamma}{2}\{Q_d,\rho\},
+\end{equation}
+and for every initial state \(\rho_0\) the unique solution of \(\dot{\rho}=\mathcal{L}_d^{(\sigma)}(\rho)\) with \(\rho(0)=\rho_0\) is
+\begin{equation}
+  \rho(t)=e^{-\gamma t}\,Q_d\rho_0 Q_d+e^{-\gamma t/2}\bigl(P_d\rho_0 Q_d+Q_d\rho_0 P_d\bigr)
+          +P_d\rho_0 P_d+\bigl(1-e^{-\gamma t}\bigr)\bigl(\mathcal{B}_d^{(\sigma)}(\rho_0)-P_d\rho_0 P_d\bigr).
+\end{equation}
+In particular, the unlocked population decays exponentially as
+\begin{equation}
+  \operatorname{tr}\bigl(Q_d\rho(t)\bigr)=e^{-\gamma t}\operatorname{tr}(Q_d\rho_0),
+\end{equation}
+and \(\lim_{t\to\infty}\rho(t)=\mathcal{B}_d^{(\sigma)}(\rho_0)\). If an external perturbation unlocks the state at rate \(\lambda\ge 0\), the unlocked fraction obeys \(\dot{q}=-\gamma q+\lambda(1-q)\) with unique steady state \(q_{\mathrm{ss}}=\lambda/(\gamma+\lambda)\), so maintaining locking fidelity \(1-\varepsilon\) (\(0<\varepsilon<1\)) requires the pumping threshold
+\begin{equation}
+  \gamma\ge\lambda\,\frac{1-\varepsilon}{\varepsilon}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Splitting off the \(r=0\) term (\(K_0^{(\sigma)}=P_d\)) from completeness gives \(\sum_{r=1}^{d-1}(K_r^{(\sigma)})^\dagger K_r^{(\sigma)}=I_{2d}-P_d=Q_d\) and \(\sum_{r=1}^{d-1}K_r^{(\sigma)}\rho(K_r^{(\sigma)})^\dagger=\mathcal{B}_d^{(\sigma)}(\rho)-P_d\rho P_d\). Because \(K_r^{(\sigma)}P_d=0\) for \(r\ge 1\) and \(K_0^{(\sigma)}Q_d=0\), the cross terms \(P_d\rho_0 Q_d\) and \(Q_d\rho_0 P_d\) are annihilated by \(\mathcal{B}_d^{(\sigma)}\), while \(\mathcal{B}_d^{(\sigma)}(Q_d\rho_0 Q_d)=\mathcal{B}_d^{(\sigma)}(\rho_0)-P_d\rho_0 P_d\). Direct differentiation of \(\rho(t)\) then verifies \(\dot{\rho}(t)=\mathcal{L}_d^{(\sigma)}(\rho(t))\) entrywise, \(\rho(0)=\rho_0\), and \(\operatorname{tr}(Q_d\rho(t))=e^{-\gamma t}\operatorname{tr}(Q_d\rho_0)\). Setting \(-\gamma q_{\mathrm{ss}}+\lambda(1-q_{\mathrm{ss}})=0\) yields \(q_{\mathrm{ss}}=\lambda/(\gamma+\lambda)\le\varepsilon\iff\gamma\ge\lambda(1-\varepsilon)/\varepsilon\).
+\end{proof}
+
+Notice that the instantaneous total jump rate \(\Gamma_{\mathrm{eff}}(t)=\operatorname{tr}\bigl((\sum_{r=1}^{d-1}L_r^\dagger L_r)\rho(t)\bigr)=\gamma e^{-\gamma t}\operatorname{tr}(Q_d\rho_0)\) vanishes exponentially once the craft is locked, and under continuous external leakage \(\lambda\) settles to the steady-state rate \(\Gamma_{\mathrm{ss}}=\gamma q_{\mathrm{ss}}=\frac{\gamma\lambda}{\gamma+\lambda}\le\lambda\). When the locking operators carry a spatial localization envelope \(g_r(\mathbf{x})\) that generates an emergent dissipative force \(F_{\mathrm{diss}}\), the DST spatial-collapse trade-off \(F_{\mathrm{diss}}^2\le\Gamma_{\mathrm{tot}}D_p\) directly imposes the minimum momentum-diffusion heating floor \(\dot{E}_{\mathrm{heat}}=D_p/(2m)\ge F_{\mathrm{diss}}^2/(2m\Gamma_{\mathrm{tot}})\), providing a sharp bridge from the discrete channel algebra above to a future microscopic energy budget.
 
 \section{Conclusion and Outlook}
 \label{sec:conclusion}
 
-This paper formulated the mathematical structure by which a discrete effective-light-speed spectrum \(c'_{p,k}=p^k c\Omega^2\) emerges from the prime hierarchies of arithmetic tensor geometry in Double Spacetime Theory, with no extrapolated speed constant. Null-site exclusion \(4\nmid N\) assigns \(p=2\) exclusively to causal polarity, cuts out only the odd primes \(p\ge 3\) as subspace channels, and at the same time produces automatic decoupling in the continuum limit. That outcome is a symbolic consequence in which the algebra, arithmetic and quantum logic of DST lie on a single line.
+This paper formulated the mathematical structure by which a discrete effective-light-speed spectrum \(c'_{p,k}=p^k c\Omega^2\) emerges from the prime hierarchies of arithmetic tensor geometry in Double Spacetime Theory, with no extrapolated speed constant. Null-site exclusion \(4\nmid N\) assigns \(p=2\) exclusively to causal polarity, cuts out only the odd primes \(p\ge 3\) as subspace channels, and at the same time ensures automatic decoupling of fixed odd frame-angle divisibility tests in the continuum limit. That outcome is a symbolic consequence in which the algebra, arithmetic and quantum logic of DST lie on a single line.
 
-Of the three mathematical problems posed in Section~\ref{sec:challenges}, Problem~2 (the trade-off between resolution and the return-time ceiling) was settled by the numerical evaluation of Section~\ref{sec:numerical_eval}, which identified the advantage of the shallow modes of the single odd-prime lattices \(N=2p^k\) (\(N=6,10,14\)). Problem~1 (the destination constraint of discrete node hopping) was settled by the B\'ezout decomposition and two-stage CRT algorithm of Section~\ref{sec:crt_navigation}: dynamic switching of the minimal specialized pair \((N=6,10)\) reaches a neighbourhood of an arbitrary continuum coordinate with no asymptotic degradation of speed.
+Of the three mathematical problems posed in Section~\ref{sec:challenges}, Problem~2 (the trade-off between resolution and the return-time ceiling) was settled by the numerical evaluation and global analytic bounds of Section~\ref{sec:numerical_eval}, which proved that the shallowest single odd-prime lattice \((p,k)=(3,1)\) (\(N=6\)) is the unique global optimum of hop efficiency, followed strictly by \((5,1)\) and \((7,1)\), and that every specialized lattice \(N=2p^k\) dominates the uniform lattice \(2D_B^{\mathrm{odd}}\). Problem~1 (the destination constraint of discrete node hopping) was settled by the unique B\'ezout decomposition, Sylvester threshold, and two-stage CRT algorithm of Section~\ref{sec:crt_navigation}: dynamic switching of the minimal specialized pair \((N=6,10)\) reaches a neighbourhood of an arbitrary three-dimensional continuum coordinate with exact finite-distance bounds and zero asymptotic degradation of effective speed. For Problem~3, Section~\ref{sec:cptp_boarding} constructed the explicit linear CPTP boarding and alighting channels on \(N=2p^k\), identified canonical parity-preserving and signed-time-polarity-preserving gauges, established exact locked-subspace recovery and Landauer entropy export \(\log(p^k)\), and solved the continuous-time GKSL locking dynamics in closed form.
 
-With the geometric and arithmetic navigation foundation in place, the remaining core reduces to the following two research tasks.
+With the geometric, arithmetic navigation, and linear CPTP channel foundations in place, the remaining core reduces to the following two research tasks.
 \begin{enumerate}
-  \item \textbf{Completion of Problem~3: a linear CPTP construction of the boarding and alighting protocol, and quantification of energy and dissipation cost.}\\
-  Taking as given the dynamic switching of the low-resolution specialized lattices \(N=6,10,14\) identified in Sections~\ref{sec:numerical_eval} and~\ref{sec:crt_navigation}, the sequence of operations that locks the state from the ordinary sector into the eigenspace of \(P_{p,k}\) (boarding) and restores the Archimedean projection at the destination (alighting) must be written as a concrete linear CPTP channel (Kraus-operator representation) that respects no-signalling. Quantifying the decoherence of a channel switch and the energy required to maintain the locked state, against the DST dissipation trade-off among force, decoherence and heating (\(F_{\mathrm{diss}}^2\le\Gamma_{\mathrm{tot}}D_p\)), is the decisive step for evaluating the physical feasibility of a warp drive.
+  \item \textbf{Microscopic dissipation and energy budget for Problem~3.}\\
+  Building on the linear CPTP boarding channels \(\mathcal{B}_d^{(\sigma)}\), the Landauer floor \(k_B T k\log p\), and the GKSL leakage balance \(\gamma\ge\lambda(1-\varepsilon)/\varepsilon\) of Section~\ref{sec:cptp_boarding}, a physical realization must specify the spatial envelope of the locking jump operators, estimate the environmental unlocking rate \(\lambda\), and evaluate the resulting heating power and total energy budget against the DST dissipation trade-off \(F_{\mathrm{diss}}^2\le\Gamma_{\mathrm{tot}}D_p\).
   \item \textbf{Hybrid coupling to Route~1 (the two-layer Hamiltonian).}\\
-  An urgent task is a hybrid construction that integrates \textbf{Route~2 (the discrete effective light speed \(c'_{p,k}=p^k c\Omega^2\) from ATG prime hierarchies, and the specialized lattices \(N=2p^k\))}, whose arithmetic justification is completed here, with \textbf{Route~1 (the two-layer Hamiltonian of the usual layer \(c\) and the subspace layer \(c'\), and the gating mechanism of the time-reversal barrier)}. Formulating resonant excitation of a divisibility-projection mode on a specialized lattice as the interlayer coupling and threshold structure of the two-layer Hamiltonian would yield a complete theoretical model that describes the energy barrier and time evolution of a subspace transition dynamically, while keeping decoupling from low-energy physics.
+  An urgent task is a hybrid construction that integrates \textbf{Route~2 (the discrete effective light speed \(c'_{p,k}=p^k c\Omega^2\) from ATG prime hierarchies, the specialized lattices \(N=2p^k\), and the CPTP locking channel \(\mathcal{B}_d^{(\sigma)}\))}, whose arithmetic and channel justification is completed here, with \textbf{Route~1 (the two-layer Hamiltonian of the usual layer \(c\) and the subspace layer \(c'\), and the gating mechanism of the time-reversal barrier)}. Formulating resonant excitation of a divisibility-projection mode on a specialized lattice as the interlayer coupling and threshold structure of the two-layer Hamiltonian would yield a complete theoretical model that describes the energy barrier and time evolution of a subspace transition dynamically, while keeping decoupling from low-energy physics.
 \end{enumerate}
 
 \clearpage
