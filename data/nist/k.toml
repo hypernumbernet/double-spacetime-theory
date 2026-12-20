@@ -1,0 +1,179 @@
+[[quantity]]
+id = "K_I1"
+ion = "K I"
+quantity = "I1"
+value = "4.34066373"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I2"
+ion = "K II"
+quantity = "I2"
+value = "31.62500"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I3"
+ion = "K III"
+quantity = "I3"
+value = "45.8031"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I4"
+ion = "K IV"
+quantity = "I4"
+value = "60.917"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I5"
+ion = "K V"
+quantity = "I5"
+value = "82.66"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I6"
+ion = "K VI"
+quantity = "I6"
+value = "99.44"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I7"
+ion = "K VII"
+quantity = "I7"
+value = "117.56"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I8"
+ion = "K VIII"
+quantity = "I8"
+value = "154.87"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I9"
+ion = "K IX"
+quantity = "I9"
+value = "175.8174"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I10"
+ion = "K X"
+quantity = "I10"
+value = "503.67"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I11"
+ion = "K XI"
+quantity = "I11"
+value = "565.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I12"
+ion = "K XII"
+quantity = "I12"
+value = "631.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I13"
+ion = "K XIII"
+quantity = "I13"
+value = "714.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I14"
+ion = "K XIV"
+quantity = "I14"
+value = "786.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I15"
+ion = "K XV"
+quantity = "I15"
+value = "860.92"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I16"
+ion = "K XVI"
+quantity = "I16"
+value = "967.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I17"
+ion = "K XVII"
+quantity = "I17"
+value = "1034.542"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I18"
+ion = "K XVIII"
+quantity = "I18"
+value = "4610.80714"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_I19"
+ion = "K XIX"
+quantity = "I19"
+value = "4934.04979"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "K_EA"
+ion = "K-"
+quantity = "EA"
+value = "0.501459"
+unit = "eV"
+kind = "literature"
+cite = "andersson2000"

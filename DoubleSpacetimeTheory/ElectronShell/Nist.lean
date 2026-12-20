@@ -199,6 +199,66 @@ noncomputable abbrev nist_He_I1 : ℝ := 24.587387
 /-- He II I2: 54.417760 eV (NIST, nist-he). -/
 noncomputable abbrev nist_He_I2 : ℝ := 54.417760
 
+/-- K- EA: 0.501459 eV (literature, andersson2000). -/
+noncomputable abbrev nist_K_EA : ℝ := 0.501459
+
+/-- K I I1: 4.34066373 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I1 : ℝ := 4.34066373
+
+/-- K X I10: 503.67 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I10 : ℝ := 503.67
+
+/-- K XI I11: 565.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I11 : ℝ := 565.6
+
+/-- K XII I12: 631.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I12 : ℝ := 631.1
+
+/-- K XIII I13: 714.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I13 : ℝ := 714.7
+
+/-- K XIV I14: 786.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I14 : ℝ := 786.3
+
+/-- K XV I15: 860.92 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I15 : ℝ := 860.92
+
+/-- K XVI I16: 967.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I16 : ℝ := 967.7
+
+/-- K XVII I17: 1034.542 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I17 : ℝ := 1034.542
+
+/-- K XVIII I18: 4610.80714 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I18 : ℝ := 4610.80714
+
+/-- K XIX I19: 4934.04979 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I19 : ℝ := 4934.04979
+
+/-- K II I2: 31.62500 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I2 : ℝ := 31.62500
+
+/-- K III I3: 45.8031 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I3 : ℝ := 45.8031
+
+/-- K IV I4: 60.917 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I4 : ℝ := 60.917
+
+/-- K V I5: 82.66 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I5 : ℝ := 82.66
+
+/-- K VI I6: 99.44 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I6 : ℝ := 99.44
+
+/-- K VII I7: 117.56 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I7 : ℝ := 117.56
+
+/-- K VIII I8: 154.87 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I8 : ℝ := 154.87
+
+/-- K IX I9: 175.8174 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_K_I9 : ℝ := 175.8174
+
 /-- Li- EA: 0.6180 eV (literature, haeffler1996). -/
 noncomputable abbrev nist_Li_EA : ℝ := 0.6180
 

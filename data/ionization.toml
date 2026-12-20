@@ -2462,3 +2462,324 @@ dst = "4427.364"
 method = "Dirac $1s_{1/2}$"
 ref = "Ar_I18"
 summary = false
+
+
+[[row]]
+z = 19
+element = "K"
+ion = "K I"
+quantity = "I1"
+dst = "3.983"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I1"
+summary = true
+
+[[row]]
+z = 19
+element = "K"
+ion = "K I"
+quantity = "I1"
+dst = "3.993"
+method = "frozen-core multi-STO Fock"
+ref = "K_I1"
+summary = true
+
+[[row]]
+z = 19
+element = "K"
+ion = "K II"
+quantity = "I2"
+dst = "30.640"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I2"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K II"
+quantity = "I2"
+dst = "31.655"
+method = "multi-channel pair CI ($10s+8p$)"
+ref = "K_I2"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K III"
+quantity = "I3"
+dst = "44.430"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I3"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K III"
+quantity = "I3"
+dst = "45.413"
+method = "multi-channel pair CI ($10s+8p$)"
+ref = "K_I3"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K IV"
+quantity = "I4"
+dst = "59.266"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I4"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K V"
+quantity = "I5"
+dst = "81.392"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I5"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K VI"
+quantity = "I6"
+dst = "98.587"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I6"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K VII"
+quantity = "I7"
+dst = "116.650"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I7"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K VIII"
+quantity = "I8"
+dst = "152.101"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I8"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K VIII"
+quantity = "I8"
+dst = "153.438"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "K_I8"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K VIII"
+quantity = "I8"
+dst = "153.527"
+method = "$4\\times 4$ valence CI"
+ref = "K_I8"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K IX"
+quantity = "I9"
+dst = "174.557"
+method = "near-limit RHF ($10s+8p$)"
+ref = "K_I9"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K IX"
+quantity = "I9"
+dst = "174.517"
+method = "frozen-core multi-STO Fock"
+ref = "K_I9"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K X"
+quantity = "I10"
+dst = "500.779"
+method = "common-core DZ"
+ref = "K_I10"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K X"
+quantity = "I10"
+dst = "502.600"
+method = "near-limit RHF ($5s+4p$)"
+ref = "K_I10"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K X"
+quantity = "I10"
+dst = "503.678"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "K_I10"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XI"
+quantity = "I11"
+dst = "563.601"
+method = "near-limit RHF ($5s+4p$)"
+ref = "K_I11"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XI"
+quantity = "I11"
+dst = "564.472"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "K_I11"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XII"
+quantity = "I12"
+dst = "627.081"
+method = "near-limit RHF ($5s+4p$)"
+ref = "K_I12"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XIII"
+quantity = "I13"
+dst = "714.799"
+method = "common-core DZ"
+ref = "K_I13"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XIV"
+quantity = "I14"
+dst = "784.773"
+method = "common-core DZ"
+ref = "K_I14"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XV"
+quantity = "I15"
+dst = "857.236"
+method = "common-core DZ"
+ref = "K_I15"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XVI"
+quantity = "I16"
+dst = "955.969"
+method = "single determinant"
+ref = "K_I16"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XVI"
+quantity = "I16"
+dst = "962.387"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "K_I16"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XVII"
+quantity = "I17"
+dst = "1028.549"
+method = "common-core"
+ref = "K_I17"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XVII"
+quantity = "I17"
+dst = "1028.921"
+method = "Wilson $2s$"
+ref = "K_I17"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XVIII"
+quantity = "I18"
+dst = "4592.684"
+method = "6-term Hylleraas + recoil"
+ref = "K_I18"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K XIX"
+quantity = "I19"
+dst = "4935.420"
+method = "Dirac $1s_{1/2}$"
+ref = "K_I19"
+summary = false
+
+[[row]]
+z = 19
+element = "K"
+ion = "K-"
+quantity = "EA"
+dst = "0.424"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "K_EA"
+summary = true
+
+[[row]]
+z = 19
+element = "K"
+ion = "K-"
+quantity = "EA"
+dst = "0.428"
+method = "$4\\times 4$ valence CI"
+ref = "K_EA"
+summary = true
