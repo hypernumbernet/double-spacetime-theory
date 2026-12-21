@@ -1,0 +1,206 @@
+[[quantity]]
+id = "Ti_I1"
+ion = "Ti I"
+quantity = "I1"
+value = "6.82812"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I2"
+ion = "Ti II"
+quantity = "I2"
+value = "13.5755"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I3"
+ion = "Ti III"
+quantity = "I3"
+value = "27.49171"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I4"
+ion = "Ti IV"
+quantity = "I4"
+value = "43.26717"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I5"
+ion = "Ti V"
+quantity = "I5"
+value = "99.299"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I6"
+ion = "Ti VI"
+quantity = "I6"
+value = "119.53"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I7"
+ion = "Ti VII"
+quantity = "I7"
+value = "140.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I8"
+ion = "Ti VIII"
+quantity = "I8"
+value = "170.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I9"
+ion = "Ti IX"
+quantity = "I9"
+value = "192.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I10"
+ion = "Ti X"
+quantity = "I10"
+value = "215.92"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I11"
+ion = "Ti XI"
+quantity = "I11"
+value = "265.07"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I12"
+ion = "Ti XII"
+quantity = "I12"
+value = "291.502"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I13"
+ion = "Ti XIII"
+quantity = "I13"
+value = "787.84"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I14"
+ion = "Ti XIV"
+quantity = "I14"
+value = "863.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I15"
+ion = "Ti XV"
+quantity = "I15"
+value = "941.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I16"
+ion = "Ti XVI"
+quantity = "I16"
+value = "1044"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I17"
+ion = "Ti XVII"
+quantity = "I17"
+value = "1131"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I18"
+ion = "Ti XVIII"
+quantity = "I18"
+value = "1220.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I19"
+ion = "Ti XIX"
+quantity = "I19"
+value = "1346"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I20"
+ion = "Ti XX"
+quantity = "I20"
+value = "1425.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I21"
+ion = "Ti XXI"
+quantity = "I21"
+value = "6249.0226"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_I22"
+ion = "Ti XXII"
+quantity = "I22"
+value = "6625.81023"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ti_EA"
+ion = "Ti-"
+quantity = "EA"
+value = "0.07554"
+unit = "eV"
+kind = "literature"
+cite = "tang2018"

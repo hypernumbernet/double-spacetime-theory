@@ -661,4 +661,73 @@ noncomputable abbrev nist_Si_I8 : ℝ := 303.59
 /-- Si IX I9: 351.28 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Si_I9 : ℝ := 351.28
 
+/-- Ti- EA: 0.07554 eV (literature, tang2018). -/
+noncomputable abbrev nist_Ti_EA : ℝ := 0.07554
+
+/-- Ti I I1: 6.82812 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I1 : ℝ := 6.82812
+
+/-- Ti X I10: 215.92 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I10 : ℝ := 215.92
+
+/-- Ti XI I11: 265.07 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I11 : ℝ := 265.07
+
+/-- Ti XII I12: 291.502 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I12 : ℝ := 291.502
+
+/-- Ti XIII I13: 787.84 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I13 : ℝ := 787.84
+
+/-- Ti XIV I14: 863.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I14 : ℝ := 863.1
+
+/-- Ti XV I15: 941.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I15 : ℝ := 941.9
+
+/-- Ti XVI I16: 1044 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I16 : ℝ := 1044
+
+/-- Ti XVII I17: 1131 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I17 : ℝ := 1131
+
+/-- Ti XVIII I18: 1220.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I18 : ℝ := 1220.5
+
+/-- Ti XIX I19: 1346 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I19 : ℝ := 1346
+
+/-- Ti II I2: 13.5755 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I2 : ℝ := 13.5755
+
+/-- Ti XX I20: 1425.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I20 : ℝ := 1425.4
+
+/-- Ti XXI I21: 6249.0226 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I21 : ℝ := 6249.0226
+
+/-- Ti XXII I22: 6625.81023 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I22 : ℝ := 6625.81023
+
+/-- Ti III I3: 27.49171 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I3 : ℝ := 27.49171
+
+/-- Ti IV I4: 43.26717 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I4 : ℝ := 43.26717
+
+/-- Ti V I5: 99.299 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I5 : ℝ := 99.299
+
+/-- Ti VI I6: 119.53 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I6 : ℝ := 119.53
+
+/-- Ti VII I7: 140.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I7 : ℝ := 140.8
+
+/-- Ti VIII I8: 170.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I8 : ℝ := 170.4
+
+/-- Ti IX I9: 192.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ti_I9 : ℝ := 192.1
+
 end DoubleSpacetimeTheory

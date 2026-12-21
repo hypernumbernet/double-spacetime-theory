@@ -3465,3 +3465,354 @@ dst = "-1.294"
 method = "near-limit RHF ($3d^24s^2$, unbound)"
 ref = "Sc_EA"
 summary = true
+
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti I"
+quantity = "I1"
+dst = "5.514"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I1"
+summary = true
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti I"
+quantity = "I1"
+dst = "6.312"
+method = "$2\\times 2$ $\\{3d^24s^2,3d^24p^2\\}$ CI"
+ref = "Ti_I1"
+summary = true
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti II"
+quantity = "I2"
+dst = "12.856"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I2"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti III"
+quantity = "I3"
+dst = "26.697"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I3"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti IV"
+quantity = "I4"
+dst = "41.534"
+method = "frozen-core multi-STO Fock"
+ref = "Ti_I4"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti IV"
+quantity = "I4"
+dst = "42.402"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I4"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti V"
+quantity = "I5"
+dst = "98.246"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I5"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti V"
+quantity = "I5"
+dst = "99.518"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Ti_I5"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti VI"
+quantity = "I6"
+dst = "117.994"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I6"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti VI"
+quantity = "I6"
+dst = "119.340"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Ti_I6"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti VII"
+quantity = "I7"
+dst = "138.632"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I7"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti VIII"
+quantity = "I8"
+dst = "168.346"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I8"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti IX"
+quantity = "I9"
+dst = "191.127"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I9"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti X"
+quantity = "I10"
+dst = "214.736"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I10"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XI"
+quantity = "I11"
+dst = "261.293"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I11"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XI"
+quantity = "I11"
+dst = "262.942"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Ti_I11"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XI"
+quantity = "I11"
+dst = "263.039"
+method = "$4\\times 4$ valence CI"
+ref = "Ti_I11"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XII"
+quantity = "I12"
+dst = "289.354"
+method = "frozen-core multi-STO Fock"
+ref = "Ti_I12"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XII"
+quantity = "I12"
+dst = "289.399"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ti_I12"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XIII"
+quantity = "I13"
+dst = "786.921"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ti_I13"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XIII"
+quantity = "I13"
+dst = "788.072"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Ti_I13"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XIV"
+quantity = "I14"
+dst = "861.454"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ti_I14"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XIV"
+quantity = "I14"
+dst = "862.415"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Ti_I14"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XV"
+quantity = "I15"
+dst = "938.439"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ti_I15"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XVI"
+quantity = "I16"
+dst = "1043.842"
+method = "common-core DZ"
+ref = "Ti_I16"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XVII"
+quantity = "I17"
+dst = "1127.282"
+method = "common-core DZ"
+ref = "Ti_I17"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XVIII"
+quantity = "I18"
+dst = "1213.195"
+method = "common-core DZ"
+ref = "Ti_I18"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XIX"
+quantity = "I19"
+dst = "1329.562"
+method = "single determinant"
+ref = "Ti_I19"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XIX"
+quantity = "I19"
+dst = "1336.945"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ti_I19"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XX"
+quantity = "I20"
+dst = "1414.435"
+method = "common-core"
+ref = "Ti_I20"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XX"
+quantity = "I20"
+dst = "1414.810"
+method = "Wilson $2s$"
+ref = "Ti_I20"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XXI"
+quantity = "I21"
+dst = "6215.172"
+method = "6-term Hylleraas + recoil"
+ref = "Ti_I21"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti XXII"
+quantity = "I22"
+dst = "6628.066"
+method = "Dirac $1s_{1/2}$"
+ref = "Ti_I22"
+summary = false
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti-"
+quantity = "EA"
+dst = "-0.013"
+method = "diffuse RHF ($3d^24s^24p$, unbound)"
+ref = "Ti_EA"
+summary = true
+
+[[row]]
+z = 22
+element = "Ti"
+ion = "Ti-"
+quantity = "EA"
+dst = "-0.991"
+method = "near-limit RHF ($3d^34s^2$, unbound)"
+ref = "Ti_EA"
+summary = true
