@@ -127,6 +127,69 @@ noncomputable abbrev nist_C_I1 : ℝ := 11.3
 /-- C VI I6: 490 eV (NIST, nist-c). -/
 noncomputable abbrev nist_C_I6 : ℝ := 490
 
+/-- Ca- EA: 0.02455 eV (literature, petrunin1996). -/
+noncomputable abbrev nist_Ca_EA : ℝ := 0.02455
+
+/-- Ca I I1: 6.1131549210 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I1 : ℝ := 6.1131549210
+
+/-- Ca X I10: 211.275 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I10 : ℝ := 211.275
+
+/-- Ca XI I11: 591.60 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I11 : ℝ := 591.60
+
+/-- Ca XII I12: 658.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I12 : ℝ := 658.2
+
+/-- Ca XIII I13: 728.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I13 : ℝ := 728.6
+
+/-- Ca XIV I14: 817.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I14 : ℝ := 817.2
+
+/-- Ca XV I15: 894.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I15 : ℝ := 894.0
+
+/-- Ca XVI I16: 973.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I16 : ℝ := 973.7
+
+/-- Ca XVII I17: 1086.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I17 : ℝ := 1086.8
+
+/-- Ca XVIII I18: 1157.726 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I18 : ℝ := 1157.726
+
+/-- Ca XIX I19: 5128.8576 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I19 : ℝ := 5128.8576
+
+/-- Ca II I2: 11.871719 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I2 : ℝ := 11.871719
+
+/-- Ca XX I20: 5469.86358 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I20 : ℝ := 5469.86358
+
+/-- Ca III I3: 50.91316 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I3 : ℝ := 50.91316
+
+/-- Ca IV I4: 67.2732 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I4 : ℝ := 67.2732
+
+/-- Ca V I5: 84.34 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I5 : ℝ := 84.34
+
+/-- Ca VI I6: 108.78 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I6 : ℝ := 108.78
+
+/-- Ca VII I7: 127.21 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I7 : ℝ := 127.21
+
+/-- Ca VIII I8: 147.24 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I8 : ℝ := 147.24
+
+/-- Ca IX I9: 188.54 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ca_I9 : ℝ := 188.54
+
 /-- Cl- EA: 3.612725 eV (literature, berzinsh1995). -/
 noncomputable abbrev nist_Cl_EA : ℝ := 3.612725
 

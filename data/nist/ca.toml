@@ -1,0 +1,188 @@
+[[quantity]]
+id = "Ca_I1"
+ion = "Ca I"
+quantity = "I1"
+value = "6.1131549210"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I2"
+ion = "Ca II"
+quantity = "I2"
+value = "11.871719"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I3"
+ion = "Ca III"
+quantity = "I3"
+value = "50.91316"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I4"
+ion = "Ca IV"
+quantity = "I4"
+value = "67.2732"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I5"
+ion = "Ca V"
+quantity = "I5"
+value = "84.34"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I6"
+ion = "Ca VI"
+quantity = "I6"
+value = "108.78"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I7"
+ion = "Ca VII"
+quantity = "I7"
+value = "127.21"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I8"
+ion = "Ca VIII"
+quantity = "I8"
+value = "147.24"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I9"
+ion = "Ca IX"
+quantity = "I9"
+value = "188.54"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I10"
+ion = "Ca X"
+quantity = "I10"
+value = "211.275"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I11"
+ion = "Ca XI"
+quantity = "I11"
+value = "591.60"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I12"
+ion = "Ca XII"
+quantity = "I12"
+value = "658.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I13"
+ion = "Ca XIII"
+quantity = "I13"
+value = "728.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I14"
+ion = "Ca XIV"
+quantity = "I14"
+value = "817.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I15"
+ion = "Ca XV"
+quantity = "I15"
+value = "894.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I16"
+ion = "Ca XVI"
+quantity = "I16"
+value = "973.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I17"
+ion = "Ca XVII"
+quantity = "I17"
+value = "1086.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I18"
+ion = "Ca XVIII"
+quantity = "I18"
+value = "1157.726"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I19"
+ion = "Ca XIX"
+quantity = "I19"
+value = "5128.8576"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_I20"
+ion = "Ca XX"
+quantity = "I20"
+value = "5469.86358"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ca_EA"
+ion = "Ca-"
+quantity = "EA"
+value = "0.02455"
+unit = "eV"
+kind = "literature"
+cite = "petrunin1996"

@@ -2783,3 +2783,334 @@ dst = "0.428"
 method = "$4\\times 4$ valence CI"
 ref = "K_EA"
 summary = true
+
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca I"
+quantity = "I1"
+dst = "5.123"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I1"
+summary = true
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca I"
+quantity = "I1"
+dst = "5.818"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Ca_I1"
+summary = true
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca I"
+quantity = "I1"
+dst = "5.971"
+method = "$3\\times 3$ $\\{4s^2,4p^2,3d^2\\}$ CI"
+ref = "Ca_I1"
+summary = true
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca II"
+quantity = "I2"
+dst = "11.307"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I2"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca II"
+quantity = "I2"
+dst = "11.291"
+method = "frozen-core multi-STO Fock"
+ref = "Ca_I2"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca III"
+quantity = "I3"
+dst = "49.913"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I3"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca III"
+quantity = "I3"
+dst = "50.965"
+method = "multi-channel pair CI ($10s+8p$)"
+ref = "Ca_I3"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca IV"
+quantity = "I4"
+dst = "65.753"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I4"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca IV"
+quantity = "I4"
+dst = "66.885"
+method = "multi-channel pair CI ($10s+8p$)"
+ref = "Ca_I4"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca V"
+quantity = "I5"
+dst = "82.557"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I5"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca VI"
+quantity = "I6"
+dst = "107.248"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I6"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca VII"
+quantity = "I7"
+dst = "126.327"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I7"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca VIII"
+quantity = "I8"
+dst = "146.263"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I8"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca IX"
+quantity = "I9"
+dst = "185.451"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I9"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca IX"
+quantity = "I9"
+dst = "187.058"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Ca_I9"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca IX"
+quantity = "I9"
+dst = "187.514"
+method = "$4\\times 4$ valence CI"
+ref = "Ca_I9"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca X"
+quantity = "I10"
+dst = "209.778"
+method = "frozen-core multi-STO Fock"
+ref = "Ca_I10"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca X"
+quantity = "I10"
+dst = "209.820"
+method = "near-limit RHF ($10s+8p$)"
+ref = "Ca_I10"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XI"
+quantity = "I11"
+dst = "590.566"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ca_I11"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XI"
+quantity = "I11"
+dst = "591.743"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Ca_I11"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XII"
+quantity = "I12"
+dst = "656.110"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ca_I12"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XII"
+quantity = "I12"
+dst = "657.056"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Ca_I12"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XIII"
+quantity = "I13"
+dst = "724.115"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ca_I13"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XIV"
+quantity = "I14"
+dst = "817.720"
+method = "common-core DZ"
+ref = "Ca_I14"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XV"
+quantity = "I15"
+dst = "892.133"
+method = "common-core DZ"
+ref = "Ca_I15"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XVI"
+quantity = "I16"
+dst = "969.077"
+method = "common-core DZ"
+ref = "Ca_I16"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XVII"
+quantity = "I17"
+dst = "1073.696"
+method = "single determinant"
+ref = "Ca_I17"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XVII"
+quantity = "I17"
+dst = "1080.436"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ca_I17"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XVIII"
+quantity = "I18"
+dst = "1150.374"
+method = "common-core"
+ref = "Ca_I18"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XVIII"
+quantity = "I18"
+dst = "1150.747"
+method = "Wilson $2s$"
+ref = "Ca_I18"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XIX"
+quantity = "I19"
+dst = "5106.301"
+method = "6-term Hylleraas + recoil"
+ref = "Ca_I19"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca XX"
+quantity = "I20"
+dst = "5471.496"
+method = "Dirac $1s_{1/2}$"
+ref = "Ca_I20"
+summary = false
+
+[[row]]
+z = 20
+element = "Ca"
+ion = "Ca-"
+quantity = "EA"
+dst = "-0.148"
+method = "near-limit RHF ($10s+10p$, unbound)"
+ref = "Ca_EA"
+summary = true
