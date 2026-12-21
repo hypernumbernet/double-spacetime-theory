@@ -1,0 +1,252 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}[proposition]{Remark}
+
+\title{Rotating Multilayer Torsion Stars in Double Spacetime Theory:\\
+Ergoregions, Equatorial Shadow Perturbations,\\
+and Observational Signatures}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In Double Spacetime Theory (DST), strong-field compact objects are modeled without curved background spacetime manifolds, event horizons, or curvature singularities, emerging instead as static, spherically symmetric ``multilayer torsion stars'' governed by the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$ and the bounded signed time factor $\Omega = \cos\beta \in [-1, 1]$. In this paper, we extend the static DST compact object to a stationary, axisymmetric rotating configuration---the \textit{rotating multilayer torsion star}---as the DST counterpart to the Kerr black hole of General Relativity. The construction rests on two mathematical pillars: (i) an oblate spheroidal potential $U(\rho, z)$ on the flat ordinary chart that eliminates the Kerr ring singularity and closed timelike curves while replacing them with bounded, alternating positive- and negative-time toroidal layers, and (ii) a gravitomagnetic frame-dragging shift field $\mathbf{v}_d(\mathbf{x})$ parameterized by a strong-field coupling exponent $k$ that reproduces the exact 1PN Lense--Thirring precession for all $k$. Focusing on the equatorial plane ($z = 0$), we derive the first-order spin perturbation of the critical shadow impact parameter $b_{\mathrm{crit}}^\pm(\chi)$ via the envelope theorem and establish the exact ergoregion condition $2\chi/x^2 > \Omega(x)^{2-k}$. We show that the choice of $k \in \{0, 2, 3\}$ produces sharply distinguishable physical regimes---ranging from a $3.1\times$ enhanced shadow asymmetry with ubiquitous ergoshells ($k = 0$), to a Kerr-like moderate shift with an analytic ergoradius $x_{\mathrm{ergo}} = \sqrt{2\chi}$ ($k = 2$), to the complete absence of positive-time ergoregions for sub-extremal spins $\chi \le 1$ accompanied by frame-dragging reversal in negative-time layers ($k = 3$). Finally, we examine four astrophysical testbeds---Event Horizon Telescope shadow observations (M87* and Sgr A*), non-Blandford--Znajek relativistic jet acceleration via polar nozzle extrusion and counter-rotating magnetic shear, X-ray Fe K$\alpha$ reflection spectroscopy, and the ergoregion instability---and outline the roadmap toward non-perturbative ray tracing and algebraic determination of $k$ from $\mathrm{Cl}(3,1)$ versors.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{Introduction}
+
+In General Relativity (GR), the unique stationary, axisymmetric vacuum black hole solution is described by the Kerr metric in Boyer--Lindquist coordinates. While the Kerr spacetime accounts with remarkable precision for weak-field frame-dragging tests and current Event Horizon Telescope (EHT) imaging, its interior structure exhibits severe pathologies: an event horizon that enforces one-way causal trapping, an equatorial ring singularity of divergent curvature, closed timelike curves (CTCs) in the deep interior, and a cosmic censorship problem for super-extremal spins ($a > GM/c^2$).
+
+Double Spacetime Theory (DST) approaches gravitation from a fundamentally different foundation. Rather than positing a curved background spacetime manifold $g_{\mu\nu}$, DST formulates all macroscopic dynamics directly on a flat ordinary chart using the 16-dimensional biquaternion Clifford algebra $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$. Each massive particle carries a pair of internal frames---a non-compact ordinary frame and a compact, time-reversed dual frame ($S^3 \cong \mathrm{SU}(2)$)---separated by a frame angle $\beta(\mathbf{x})$. From $\beta$, DST defines the \textbf{signed time factor}
+\begin{equation}
+  \Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1],
+\end{equation}
+retaining its sign without taking an absolute value. The mass-shell Hamiltonian of a test particle of mass $m$ and momentum $\mathbf{p}$ on the flat ordinary chart is
+\begin{equation}
+  H(\mathbf{x}, \mathbf{p}) = \Omega\sqrt{\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4},
+\end{equation}
+which enforces a bounded local coordinate speed limit $|\dot{\mathbf{x}}| \le c\Omega^2 \le c$ and yields a bounded effective potential $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta) \in [-c^2/4, 0]$. Coupled with the hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = U = \ell_G/r$ (where $\ell_G = GM/c^2$) and the discrete dual lattice exclusion rule ($4 \nmid N$, ensuring $|\Omega| \ge \sin\delta_N > 0$), static spherical collapse in DST produces a horizonless, singularity-free \textbf{multilayer torsion star} whose exterior matches GR at 1PN ($\gamma = \beta_{\mathrm{PPN}} = 1$) while predicting a $+7.6\%$ larger shadow critical impact parameter ($b_0 \approx 5.593\,\ell_G$ vs.\ $3\sqrt{3}\,\ell_G \approx 5.196\,\ell_G$).
+
+In this work, we construct the rotating generalization of the multilayer torsion star, analyze its equatorial photon orbits and ergoregion structure, and identify decisive observational signatures that separate DST from the Kerr paradigm.
+
+\section{Mathematical Construction of the Rotating Torsion Star}
+
+To incorporate angular momentum $\mathbf{J}$ (with spin parameter $a = J/(Mc)$ and dimensionless spin $\chi = a/\ell_G$) without abandoning the flat ordinary chart or the boundedness of $\Omega = \cos\beta$, we combine two structural extensions: an oblate spheroidal deformation of the frame-angle potential and a gravitomagnetic frame-dragging coupling.
+
+\subsection{Oblate Spheroidal Potential and Resolution of the Ring Singularity}
+
+In the static spherical case, the dimensionless potential is $U(r) = \ell_G/r$. For a stationary, axisymmetric rotating source aligned with the $z$-axis, we apply the flat-chart complex shift (analogous to the Newman--Janis shift) in cylindrical coordinates $(\rho, z)$ to obtain the axisymmetric oblate spheroidal solution of Laplace's equation:
+\begin{equation}
+  U(\rho, z) = \operatorname{Re}\!\left(\frac{\ell_G}{\sqrt{\rho^2 + (z - ia)^2}}\right), \qquad \sinh^2\!\left(\frac{\beta(\rho, z)}{\sqrt{2}}\right) = U(\rho, z).
+\end{equation}
+Evaluating this potential on the equatorial plane ($z = 0$, $\rho = r$) with dimensionless radius $x = r/\ell_G$ reveals two distinct regions separated by the ring radius $x = \chi$:
+\begin{equation}
+  U(x, 0) = \begin{cases}
+    \dfrac{1}{\sqrt{x^2 - \chi^2}}, & x > \chi, \\[10pt]
+    0, & x < \chi.
+  \end{cases}
+\end{equation}
+In the Kerr spacetime, the ring $\rho = a, z = 0$ is a curvature singularity accompanied by CTCs. In DST, as $x \to \chi^+$, the potential $U \to \infty$, yet $\Omega = \cos\beta$ remains strictly bounded within $[-1, 1]$ and $\Phi_{\mathrm{eff}} \ge -c^2/4$ never diverges. Combined with the discrete dual lattice exclusion rule ($4 \nmid N$), neither a ring singularity nor an event horizon forms; instead, the ring is surrounded by nested toroidal shells of alternating positive-time (attractive, $\Omega > 0$) and negative-time (repulsive, $\Omega < 0$) layers. Inside the equatorial disk ($x < \chi$), $\sqrt{x^2 - \chi^2}$ becomes purely imaginary, its real part vanishes, and the frame angle returns to the flat value $\beta = 0$ ($\Omega = 1$). Along the polar axis ($\rho = 0$), the potential remains finite everywhere:
+\begin{equation}
+  U(0, z) = \frac{\ell_G}{\sqrt{z^2 + a^2}} \le \frac{1}{\chi}.
+\end{equation}
+
+\subsection{Gravitomagnetic Frame-Dragging Coupling}
+
+A rotating mass current induces an azimuthal frame-dragging shift velocity field $\mathbf{v}_d(\mathbf{x})$ in addition to the scalar frame angle $\beta$. To reproduce the exact 1PN Lense--Thirring precession of GR in the weak-field regime ($r \gg \ell_G, a$), the asymptotic behavior is fixed as
+\begin{equation}
+  \mathbf{v}_d(\mathbf{x}) \simeq -\frac{2G}{c^2 r^3}(\mathbf{J} \times \mathbf{r}) \qquad (r \gg \ell_G, a).
+\end{equation}
+Two primary mechanisms exist for coupling $\mathbf{v}_d(\mathbf{x})$ into DST dynamics:
+\begin{enumerate}
+  \item \textbf{Shift-field (ADM / Painlev\'e--Gullstrand-type) coupling}:
+  \begin{equation}
+    H(\mathbf{x}, \mathbf{p}) = \Omega(\mathbf{x})\sqrt{\Omega(\mathbf{x})^2 c^2 \mathbf{p}^2 + m^2 c^4} + \mathbf{v}_d(\mathbf{x}) \cdot \mathbf{p}.
+    \label{eq:shift_H}
+  \end{equation}
+  Hamilton's equation $\dot{\mathbf{x}} = \partial H / \partial \mathbf{p}$ yields
+  \begin{equation}
+    \dot{\mathbf{x}} = \frac{\Omega^3 c^2 \mathbf{p}}{\sqrt{\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4}} + \mathbf{v}_d(\mathbf{x}),
+  \end{equation}
+  directly producing directional anisotropy in the coordinate speed of light (faster in the prograde direction, slower in the retrograde direction).
+  \item \textbf{Minimal gauge / versor coupling in the Dirac sector $H_\Omega$}: Incorporating a gravitomagnetic vector potential $\mathbf{A}_g$ into the signed-time Dirac Hamiltonian $H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m\Omega\beta_D$, or unifying the boost angle $\beta$ and spatial rotation bivector $\boldsymbol{\phi}$ into a single $\mathrm{Cl}(3,1)$ Lorentz versor.
+\end{enumerate}
+
+A crucial strong-field branching point arises from how $\mathbf{v}_d(\mathbf{x})$ depends on $\Omega(\mathbf{x})$. Parameterizing the azimuthal frame-dragging angular velocity on the equatorial plane as
+\begin{equation}
+  \omega_d(r) = \Omega(r)^k \frac{2 c \ell_G a}{r^3},
+  \label{eq:omega_d}
+\end{equation}
+where $k$ is the \textbf{strong-field coupling exponent}, ensures that for any $k$, the weak-field expansion $\Omega = 1 - U + O(U^2)$ leaves the 1PN Lense--Thirring precession completely invariant. However, if $k$ is odd (such as $k = 3$), the frame-dragging direction \textbf{reverses in negative-time layers ($\Omega < 0$)}, aligning with the previously established reversal of de Sitter geodetic precession in the negative-time sector of DST.
+
+\subsection{Structural Comparison with the Kerr Black Hole}
+
+Table~\ref{tab:kerr_vs_dst} summarizes the fundamental physical contrasts between the Kerr solution and the DST rotating multilayer torsion star.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Physical comparison between the Kerr black hole (GR) and the rotating multilayer torsion star (DST)}
+  \label{tab:kerr_vs_dst}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+    \toprule
+    \textbf{Physical Feature} & \textbf{General Relativity (Kerr Solution)} & \textbf{DST (Rotating Multilayer Torsion Star)} \\
+    \midrule
+    Event horizon & Outer and inner horizons $r_\pm = \ell_G \pm \sqrt{\ell_G^2 - a^2}$ & \textbf{Absent.} Discrete dual lattice ($4 \nmid N$) maintains $|\Omega| \ge \sin\delta_N > 0$, allowing finite-time return \\
+    Singularity \& CTCs & Equatorial ring singularity and interior closed timelike curves & \textbf{Absent.} Effective potential is bounded ($\ge -c^2/4$); toroidal positive/negative layers wrap the ring \\
+    Super-extremal spin ($\chi > 1$) & Horizons vanish, exposing a naked singularity (cosmic censorship issue) & \textbf{Non-singular.} Simply forms a rapidly spinning oblate multilayer star without breakdown \\
+    Ergoregion & Interior of the static limit surface ($g_{tt} = 0$) & Region where frame-dragging exceeds local coordinate light speed: $|\mathbf{v}_d(\mathbf{x})| > c\Omega(\mathbf{x})^2$ \\
+    Energy extraction & Penrose process via negative-energy orbits ($E < 0$) inside the ergoregion & Ergoregion plus \textbf{negative-time layers ($\Omega < 0$)} that naturally supply $H < 0$ states \\
+    Shadow morphology & D-shaped asymmetry and slight mean-diameter shrinkage with increasing $\chi$ & Builds on the $+7.6\%$ static baseline with analogous D-shaped shift and shrinkage governed by $k$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Equatorial Photon Orbits, Shadow Shift, and Ergoregions}
+
+We now perform an explicit analytical calculation on the equatorial plane ($z = 0$) in the exterior positive-time region ($\Omega > 0$) using dimensionless coordinates $x = r/\ell_G$ and $\chi = a/\ell_G$.
+
+\subsection{Non-Rotating Benchmark ($\chi = 0$)}
+
+For a photon ($m = 0$) with angular momentum $L = p_\phi$, the shift-field Hamiltonian~\eqref{eq:shift_H} on the equatorial plane reduces to
+\begin{equation}
+  H = \Omega^2 c \sqrt{p_r^2 + \frac{L^2}{r^2}} + \omega_d(r)\,L.
+\end{equation}
+In the non-rotating limit ($\chi = 0$, $\omega_d = 0$), circular photon orbits ($p_r = 0$) have impact parameter $b(x) = cL/E = x / \Omega(x)^2$ (in units of $\ell_G$). Differentiating $b(x)$ with respect to $x$ under the constitutive law $\sinh^2(\beta/\sqrt{2}) = 1/x$ yields the exact transcendental condition for the static photon sphere $\beta_0$:
+\begin{equation}
+  \tan\beta_0 \tanh\!\left(\frac{\beta_0}{\sqrt{2}}\right) = \frac{1}{\sqrt{2}}.
+\end{equation}
+Solving this numerically gives $\beta_0 \approx 0.8992\,\mathrm{rad}$, $\Omega_0 = \cos\beta_0 \approx 0.6222$ ($\Omega_0^2 \approx 0.3872$), reproducing the known static DST photon sphere radius and critical impact parameter:
+\begin{equation}
+  x_0 = \frac{r_{\mathrm{ph}}}{\ell_G} \approx 2.1654 \quad (1.083\,r_s), \qquad b_0 = \frac{x_0}{\Omega_0^2} \approx 5.593\,\ell_G.
+\end{equation}
+
+\subsection{First-Order Shadow Perturbation via the Envelope Theorem}
+
+With nonzero rotation ($\chi > 0$), substituting~\eqref{eq:omega_d} into the circular orbit condition ($p_r = 0$) yields the prograde ($L > 0$, upper sign) and retrograde ($L < 0$, lower sign) impact parameter functions:
+\begin{equation}
+  b_\pm(x) = \frac{x}{\Omega(x)^2 \pm \dfrac{2\chi}{x^2}\,\Omega(x)^k}.
+  \label{eq:b_pm}
+\end{equation}
+
+\begin{proposition}[First-Order Equatorial Shadow Shift]
+For small dimensionless spin $\chi \ll 1$, the prograde ($+$) and retrograde ($-$) critical impact parameters of the rotating multilayer torsion star are given to first order in $\chi$ by
+\begin{equation}
+  b_{\mathrm{crit}}^\pm(\chi) = b_0 \mp \left(\frac{2\,\Omega_0^{k-4}}{x_0}\right)\chi + O(\chi^2),
+  \label{eq:shadow_shift}
+\end{equation}
+where $2/(x_0 \Omega_0^4) \approx 6.161$.
+\end{proposition}
+
+\begin{proof}
+Let $x_\pm(\chi) = x_0 + O(\chi)$ denote the extremum of $b_\pm(x)$ satisfying $\partial b_\pm / \partial x = 0$. Because the oblate spheroidal potential $U(x, 0) = (x^2 - \chi^2)^{-1/2} = x^{-1} + O(\chi^2)$ introduces no $O(\chi)$ correction to $\Omega(x)$, the only $O(\chi)$ dependence in $b_\pm(x)$ enters through the frame-dragging term $\pm (2\chi / x^2)\Omega(x)^k$. By the envelope theorem, the $O(\chi)$ shift in the photon-sphere radius $x_\pm(\chi) - x_0$ contributes only at $O(\chi^2)$ to the extremal value $b_{\mathrm{crit}}^\pm(\chi) = b_\pm(x_\pm(\chi))$. Evaluating~\eqref{eq:b_pm} at $x = x_0$ and expanding to first order in $\chi$ immediately yields
+\begin{equation}
+  b_{\mathrm{crit}}^\pm(\chi) = \frac{x_0}{\Omega_0^2}\left(1 \pm \frac{2\chi}{x_0^2}\,\Omega_0^{k-2}\right)^{-1} + O(\chi^2) = b_0 \mp \frac{2\,\Omega_0^{k-4}}{x_0}\,\chi + O(\chi^2).
+\end{equation}
+\end{proof}
+
+\subsection{Ergoregion Condition and Branching by the Coupling Exponent $k$}
+
+An observer cannot remain stationary ($\dot{\mathbf{x}} = \mathbf{0}$) whenever the frame-dragging speed $r\omega_d(r)$ exceeds the local coordinate speed of light $c\Omega(r)^2$ (equivalently, when the denominator of $b_-(x)$ vanishes). On the equatorial plane, the \textbf{ergoregion condition} is
+\begin{equation}
+  \frac{2\chi}{x^2} > \Omega(x)^{2-k}.
+  \label{eq:ergo_cond}
+\end{equation}
+Evaluating~\eqref{eq:shadow_shift} and~\eqref{eq:ergo_cond} for the three natural coupling exponents $k \in \{0, 2, 3\}$ reveals three sharply distinct physical regimes, summarized in Table~\ref{tab:k_branching}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Equatorial shadow shift and ergoregion structure for coupling exponents $k = 0, 2, 3$ compared with Kerr}
+  \label{tab:k_branching}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c c Y Y@{}}
+    \toprule
+    \textbf{Model} & \textbf{Shadow Shift $b_{\mathrm{crit}}^\pm(\chi)$} & \textbf{Ergoregion Condition} & \textbf{Positive-Time Ergoregion} & \textbf{Strong-Field / Negative-Time Behavior} \\
+    \midrule
+    GR (Kerr) & $5.196 \mp 2.00\,\chi$ & $r_{\mathrm{BL}} < 2\ell_G$ & Present for all $\chi > 0$ outside $r_+$ & Negative-energy orbits between $r_+$ and $r_{\mathrm{ergo}}$ \\
+    DST ($k = 0$) & $5.593 \mp \mathbf{6.16}\,\chi$ & $\dfrac{2\chi}{x^2} > \Omega(x)^2$ & \textbf{Ubiquitous for any $\chi > 0$} ($x_{\mathrm{ergo}} \approx 1.16, 1.82, 2.23$ at $\chi = 0.1, 0.5, 0.9$) & Shadow asymmetry is $\sim 3.1\times$ Kerr; fastest observational falsification \\
+    DST ($k = 2$) & $5.593 \mp \mathbf{2.39}\,\chi$ & $x < \sqrt{2\chi}$ & Exact analytic radius; emerges outside barrier ($0.546$) for $\chi \gtrsim 0.15$ & Closest shadow shift to Kerr ($\mp 2.00\,\chi$); dragging direction unchanged in $\Omega < 0$ \\
+    DST ($k = 3$) & $5.593 \mp \mathbf{1.48}\,\chi$ & $\dfrac{2\chi}{x^2}\Omega(x) > 1$ & \textbf{Absent for $\chi \le 1$} since $\max(2\Omega/x^2) \approx 0.66 < 1$ & Matches $\Omega^3$ release law; \textbf{frame-dragging reverses} in $\Omega < 0$ layers \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{remark}
+Two physical insights emerge directly from Table~\ref{tab:k_branching}:
+\begin{enumerate}
+  \item \textbf{Origin of the $3.1\times$ enhancement at $k = 0$}: Because the flat ordinary chart corresponds at 1PN to isotropic coordinates, the static DST photon sphere lies at $x_0 \approx 2.165$ rather than the Boyer--Lindquist radius $r_{\mathrm{BL}} = 3$. Without $\Omega^k$ suppression, the bare $1/x^3$ dragging is amplified by a geometric factor of $(3/2.165)^3 \approx 2.66$ at the photon sphere.
+  \item \textbf{Sharp bifurcation between $k = 2$ and $k = 3$}: The $k = 2$ branch yields a Kerr-like shadow shift ($\mp 2.39\,\chi$) and an exact analytic ergoradius $x_{\mathrm{ergo}} = \sqrt{2\chi}$. In contrast, $k = 3$ naturally echoes the odd-power $\Omega^3$ factor of the universal release law $a_i = -\Omega^3 c^2 \partial_i\Omega$ and reverses frame-dragging in negative-time layers, but eliminates positive-time ergoregions entirely for all sub-extremal spins $\chi \le 1$.
+\end{enumerate}
+\end{remark}
+
+\section{Astrophysical Signatures and Departure from Standard Jet Paradigms}
+
+The structure of the rotating multilayer torsion star connects directly to four active observational frontiers.
+
+\subsection{Event Horizon Telescope Shadows and the Sgr A* Tension}
+
+The static DST shadow diameter exceeds the Schwarzschild prediction by $+7.6\%$, placing it near the boundary of current EHT uncertainties ($\sim 10\%$). Notably, EHT observations of Sagittarius A* (Sgr A*, 2022 Paper VI) yield fractional deviations from GR of $\delta = -0.04^{+0.09}_{-0.10}$ (Keck prior) and $\delta = -0.08^{+0.09}_{-0.09}$ (VLTI prior), whose central values are slightly negative. Because spin-induced oblateness and prograde photon capture shrink the mean shadow diameter at $O(\chi^2)$, non-perturbative computation of $b_{\mathrm{crit}}(\chi, i)$ (as a function of spin $\chi$ and inclination $i$) provides a decisive quantitative test of whether high-spin DST rotating stars reconcile with Sgr A* and M87* or can be cleanly separated from Kerr by ngEHT.
+
+\subsection{Non-Blandford--Znajek Jet Acceleration: Polar Nozzle and Counter-Rotating Shear}
+
+In standard relativistic astrophysics, active galactic nucleus jets (such as M87*) are powered by the Blandford--Znajek (BZ) mechanism, which relies crucially on magnetic field lines threading a one-way event horizon under the Znajek boundary condition. Because DST possesses no event horizon, relativistic jet formation in a rotating multilayer torsion star must operate through a fundamentally different mechanism governed by three features:
+\begin{enumerate}
+  \item \textbf{Inner repulsive barrier}: Infalling magnetized plasma is not swallowed by a horizon; instead, it encounters the outermost time-reversal barrier ($x_0^{\mathrm{null}} \approx 0.5458$ in the static limit) and is forcibly repelled by the interior negative-time layer ($\Omega < 0$).
+  \item \textbf{Polar nozzle extrusion}: While the equatorial plane is walled off by nested positive- and negative-time toroidal barriers surrounding the ring $x = \chi$, the polar axis ($\rho = 0$) has a strictly finite potential ceiling $U(0, z) = \ell_G/\sqrt{z^2 + a^2} \le 1/\chi$. High-energy plasma and compressed magnetic flux bouncing off the equatorial repulsive shells are therefore naturally funneled through the lowest-barrier channel along the polar axis, creating a geometric \textit{nozzle effect}.
+  \item \textbf{Counter-rotating magnetic shear ($k = 3$)}: If the coupling exponent is odd ($k = 3$), frame-dragging reverses direction across the time-reversal barrier. Magnetic field lines straddling the barrier experience intense counter-rotating shear, triggering continuous large-scale magnetic reconnection and electromagnetic particle acceleration independent of any horizon boundary condition.
+\end{enumerate}
+
+\subsection{X-Ray Reflection Spectroscopy and Ergoregion Instability}
+
+Two additional observational channels constrain the rotating DST interior:
+\begin{itemize}
+  \item \textbf{Iron K$\alpha$ reflection lines and ISCO}: At 2PN order, DST deviates slightly from GR in both the optical refractive index ($U^2$ coefficient $2.00$ vs.\ $1.75$) and gravitational redshift ($U^3$ coefficient $-0.30$ vs.\ $-0.25$). Consequently, for identical mass and spin, the prograde innermost stable circular orbit (ISCO) and the redshifted wing of the broad Fe K$\alpha$ line exhibit systematic shifts relative to Kerr.
+  \item \textbf{Ergoregion instability and gravitational-wave echoes}: By Friedman's theorem (1978), horizonless rotating compact objects possessing an ergoregion are generically susceptible to the \textit{ergoregion instability}, as negative-energy modes cannot be absorbed by a horizon and grow exponentially. For DST branches that admit an ergoregion ($k = 0$ and $k = 2$ with $\chi \gtrsim 0.15$), determining whether negative-time reflection and discrete dual-lattice return stabilize these modes---or instead channel spin-down into continuous gravitational waves and post-merger gravitational-wave echoes---yields a sharp falsifiable prediction for LIGO/Virgo/KAGRA and LISA.
+\end{itemize}
+
+\section{Conclusion and Outlook}
+
+We have formulated the rotating multilayer torsion star as the axisymmetric, stationary counterpart of the Kerr black hole within Double Spacetime Theory. By combining an oblate spheroidal frame-angle potential with a 1PN-consistent gravitomagnetic shift field $\omega_d(r) = \Omega(r)^k (2c\ell_G a / r^3)$, the framework eliminates both the ring singularity and event horizons while producing concrete, testable predictions for equatorial shadows, ergoregions, and jet dynamics.
+
+Three immediate research steps will complete the quantitative validation of this framework:
+\begin{enumerate}
+  \item \textbf{Non-perturbative high-spin ray tracing}: Compute the full equatorial and off-equatorial shadow contours $b_{\mathrm{crit}}(\chi, i)$ for $\chi \in \{0.5, 0.9, 1.0, 1.2\}$, incorporating the exact oblate spheroidal potential $U = (x^2 - \chi^2)^{-1/2}$, and confront the resulting mean diameters and asymmetries with EHT Sgr A* and M87* bounds.
+  \item \textbf{Algebraic determination of the coupling exponent $k$}: Derive the rotating field from a unified $\mathrm{Cl}(3,1)$ Lorentz versor combining boost ($\beta$) and spatial rotation ($\boldsymbol{\phi}$) bivectors, fixing $k$ without free phenomenological parameters.
+  \item \textbf{Formal and numerical verification}: Encode the algebraic identities of the rotating versor and equatorial envelope-theorem bounds in Lean 4, and add high-spin numerical verification scripts to the DST verification suite.
+\end{enumerate}
+
+\end{document}
