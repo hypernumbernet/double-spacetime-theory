@@ -730,4 +730,76 @@ noncomputable abbrev nist_Ti_I8 : ℝ := 170.4
 /-- Ti IX I9: 192.1 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Ti_I9 : ℝ := 192.1
 
+/-- V- EA: 0.52766 eV (literature, fu2016). -/
+noncomputable abbrev nist_V_EA : ℝ := 0.52766
+
+/-- V I I1: 6.746187 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I1 : ℝ := 6.746187
+
+/-- V X I10: 230.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I10 : ℝ := 230.5
+
+/-- V XI I11: 255.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I11 : ℝ := 255.1
+
+/-- V XII I12: 308.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I12 : ℝ := 308.1
+
+/-- V XIII I13: 336.277 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I13 : ℝ := 336.277
+
+/-- V XIV I14: 896.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I14 : ℝ := 896.0
+
+/-- V XV I15: 976 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I15 : ℝ := 976
+
+/-- V XVI I16: 1060 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I16 : ℝ := 1060
+
+/-- V XVII I17: 1168 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I17 : ℝ := 1168
+
+/-- V XVIII I18: 1260 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I18 : ℝ := 1260
+
+/-- V XIX I19: 1355 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I19 : ℝ := 1355
+
+/-- V II I2: 14.634 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I2 : ℝ := 14.634
+
+/-- V XX I20: 1487 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I20 : ℝ := 1487
+
+/-- V XXI I21: 1571 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I21 : ℝ := 1571
+
+/-- V XXII I22: 6851.31 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I22 : ℝ := 6851.31
+
+/-- V XXIII I23: 7246.12625 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I23 : ℝ := 7246.12625
+
+/-- V III I3: 29.311 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I3 : ℝ := 29.311
+
+/-- V IV I4: 46.709 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I4 : ℝ := 46.709
+
+/-- V V I5: 65.2817 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I5 : ℝ := 65.2817
+
+/-- V VI I6: 128.13 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I6 : ℝ := 128.13
+
+/-- V VII I7: 150.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I7 : ℝ := 150.6
+
+/-- V VIII I8: 173.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I8 : ℝ := 173.4
+
+/-- V IX I9: 205.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_V_I9 : ℝ := 205.8
+
 end DoubleSpacetimeTheory

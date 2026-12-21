@@ -3816,3 +3816,364 @@ dst = "-0.991"
 method = "near-limit RHF ($3d^34s^2$, unbound)"
 ref = "Ti_EA"
 summary = true
+
+
+[[row]]
+z = 23
+element = "V"
+ion = "V I"
+quantity = "I1"
+dst = "5.813"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I1"
+summary = true
+
+[[row]]
+z = 23
+element = "V"
+ion = "V I"
+quantity = "I1"
+dst = "6.621"
+method = "$2\\times 2$ $\\{3d^34s^2,3d^34p^2\\}$ CI"
+ref = "V_I1"
+summary = true
+
+[[row]]
+z = 23
+element = "V"
+ion = "V II"
+quantity = "I2"
+dst = "13.360"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I2"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V III"
+quantity = "I3"
+dst = "28.367"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I3"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V IV"
+quantity = "I4"
+dst = "46.020"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I4"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V V"
+quantity = "I5"
+dst = "63.462"
+method = "frozen-core multi-STO Fock"
+ref = "V_I5"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V V"
+quantity = "I5"
+dst = "64.464"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I5"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V VI"
+quantity = "I6"
+dst = "127.186"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I6"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V VI"
+quantity = "I6"
+dst = "128.146"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "V_I6"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V VII"
+quantity = "I7"
+dst = "148.828"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I7"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V VII"
+quantity = "I7"
+dst = "149.779"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "V_I7"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V VIII"
+quantity = "I8"
+dst = "171.333"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I8"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V IX"
+quantity = "I9"
+dst = "203.524"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I9"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V X"
+quantity = "I10"
+dst = "228.142"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I10"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XI"
+quantity = "I11"
+dst = "253.582"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I11"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XII"
+quantity = "I12"
+dst = "303.787"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I12"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XII"
+quantity = "I12"
+dst = "305.539"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "V_I12"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XII"
+quantity = "I12"
+dst = "305.849"
+method = "$4\\times 4$ valence CI"
+ref = "V_I12"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XIII"
+quantity = "I13"
+dst = "333.702"
+method = "frozen-core multi-STO Fock"
+ref = "V_I13"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XIII"
+quantity = "I13"
+dst = "333.749"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "V_I13"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XIV"
+quantity = "I14"
+dst = "895.307"
+method = "near-limit RHF ($5s+4p$)"
+ref = "V_I14"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XIV"
+quantity = "I14"
+dst = "896.380"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "V_I14"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XV"
+quantity = "I15"
+dst = "974.313"
+method = "near-limit RHF ($5s+4p$)"
+ref = "V_I15"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XV"
+quantity = "I15"
+dst = "975.185"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "V_I15"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XVI"
+quantity = "I16"
+dst = "1055.772"
+method = "near-limit RHF ($5s+4p$)"
+ref = "V_I16"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XVII"
+quantity = "I17"
+dst = "1167.194"
+method = "common-core DZ"
+ref = "V_I17"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XVIII"
+quantity = "I18"
+dst = "1255.110"
+method = "common-core DZ"
+ref = "V_I18"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XIX"
+quantity = "I19"
+dst = "1345.494"
+method = "common-core DZ"
+ref = "V_I19"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XX"
+quantity = "I20"
+dst = "1467.701"
+method = "single determinant"
+ref = "V_I20"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XX"
+quantity = "I20"
+dst = "1475.405"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "V_I20"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XXI"
+quantity = "I21"
+dst = "1556.670"
+method = "common-core"
+ref = "V_I21"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XXI"
+quantity = "I21"
+dst = "1557.046"
+method = "Wilson $2s$"
+ref = "V_I21"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XXII"
+quantity = "I22"
+dst = "6810.417"
+method = "6-term Hylleraas + recoil"
+ref = "V_I22"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V XXIII"
+quantity = "I23"
+dst = "7248.748"
+method = "Dirac $1s_{1/2}$"
+ref = "V_I23"
+summary = false
+
+[[row]]
+z = 23
+element = "V"
+ion = "V-"
+quantity = "EA"
+dst = "-0.014"
+method = "diffuse RHF ($3d^34s^24p$, unbound)"
+ref = "V_EA"
+summary = true
+
+[[row]]
+z = 23
+element = "V"
+ion = "V-"
+quantity = "EA"
+dst = "-0.670"
+method = "near-limit RHF ($3d^44s^2$, unbound)"
+ref = "V_EA"
+summary = true
