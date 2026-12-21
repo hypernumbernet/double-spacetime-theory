@@ -3114,3 +3114,354 @@ dst = "-0.148"
 method = "near-limit RHF ($10s+10p$, unbound)"
 ref = "Ca_EA"
 summary = true
+
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc I"
+quantity = "I1"
+dst = "5.351"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I1"
+summary = true
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc I"
+quantity = "I1"
+dst = "6.078"
+method = "$2\\times 2$ $\\{3d4s^2,3d4p^2\\}$ CI"
+ref = "Sc_I1"
+summary = true
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc I"
+quantity = "I1"
+dst = "6.082"
+method = "$3\\times 3$ $\\{3d4s^2,3d4p^2,3d^3\\}$ CI"
+ref = "Sc_I1"
+summary = true
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc II"
+quantity = "I2"
+dst = "12.158"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I2"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc III"
+quantity = "I3"
+dst = "23.201"
+method = "frozen-core multi-STO Fock"
+ref = "Sc_I3"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc III"
+quantity = "I3"
+dst = "23.864"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I3"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc IV"
+quantity = "I4"
+dst = "72.473"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I4"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc IV"
+quantity = "I4"
+dst = "73.360"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Sc_I4"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc V"
+quantity = "I5"
+dst = "90.295"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I5"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc V"
+quantity = "I5"
+dst = "91.206"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Sc_I5"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc VI"
+quantity = "I6"
+dst = "109.039"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I6"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc VII"
+quantity = "I7"
+dst = "136.247"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I7"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc VIII"
+quantity = "I8"
+dst = "157.179"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I8"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc IX"
+quantity = "I9"
+dst = "178.957"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I9"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc X"
+quantity = "I10"
+dst = "221.846"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I10"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc X"
+quantity = "I10"
+dst = "223.398"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Sc_I10"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc X"
+quantity = "I10"
+dst = "223.491"
+method = "$4\\times 4$ valence CI"
+ref = "Sc_I10"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XI"
+quantity = "I11"
+dst = "248.046"
+method = "frozen-core multi-STO Fock"
+ref = "Sc_I11"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XI"
+quantity = "I11"
+dst = "248.090"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Sc_I11"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XII"
+quantity = "I12"
+dst = "685.316"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Sc_I12"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XII"
+quantity = "I12"
+dst = "686.664"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Sc_I12"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XIII"
+quantity = "I13"
+dst = "755.352"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Sc_I13"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XIII"
+quantity = "I13"
+dst = "756.441"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Sc_I13"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XIV"
+quantity = "I14"
+dst = "827.858"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Sc_I14"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XV"
+quantity = "I15"
+dst = "927.348"
+method = "common-core DZ"
+ref = "Sc_I15"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XVI"
+quantity = "I16"
+dst = "1006.297"
+method = "common-core DZ"
+ref = "Sc_I16"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XVII"
+quantity = "I17"
+dst = "1087.729"
+method = "common-core DZ"
+ref = "Sc_I17"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XVIII"
+quantity = "I18"
+dst = "1198.228"
+method = "single determinant"
+ref = "Sc_I18"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XVIII"
+quantity = "I18"
+dst = "1205.289"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Sc_I18"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XIX"
+quantity = "I19"
+dst = "1279.003"
+method = "common-core"
+ref = "Sc_I19"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XIX"
+quantity = "I19"
+dst = "1279.372"
+method = "Wilson $2s$"
+ref = "Sc_I19"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XX"
+quantity = "I20"
+dst = "5647.134"
+method = "6-term Hylleraas + recoil"
+ref = "Sc_I20"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc XXI"
+quantity = "I21"
+dst = "6035.683"
+method = "Dirac $1s_{1/2}$"
+ref = "Sc_I21"
+summary = false
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc-"
+quantity = "EA"
+dst = "-0.016"
+method = "diffuse RHF ($3d4s^24p$, unbound)"
+ref = "Sc_EA"
+summary = true
+
+[[row]]
+z = 21
+element = "Sc"
+ion = "Sc-"
+quantity = "EA"
+dst = "-1.294"
+method = "near-limit RHF ($3d^24s^2$, unbound)"
+ref = "Sc_EA"
+summary = true

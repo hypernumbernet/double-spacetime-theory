@@ -550,6 +550,72 @@ noncomputable abbrev nist_S_I8 : ℝ := 328.794
 /-- S IX I9: 379.84 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_S_I9 : ℝ := 379.84
 
+/-- Sc- EA: 0.179378 eV (literature, zhang2023). -/
+noncomputable abbrev nist_Sc_EA : ℝ := 0.179378
+
+/-- Sc I I1: 6.56149 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I1 : ℝ := 6.56149
+
+/-- Sc X I10: 225.18 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I10 : ℝ := 225.18
+
+/-- Sc XI I11: 249.798 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I11 : ℝ := 249.798
+
+/-- Sc XII I12: 687.36 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I12 : ℝ := 687.36
+
+/-- Sc XIII I13: 757.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I13 : ℝ := 757.7
+
+/-- Sc XIV I14: 833.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I14 : ℝ := 833.2
+
+/-- Sc XV I15: 926.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I15 : ℝ := 926.5
+
+/-- Sc XVI I16: 1008.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I16 : ℝ := 1008.6
+
+/-- Sc XVII I17: 1093.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I17 : ℝ := 1093.5
+
+/-- Sc XVIII I18: 1213.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I18 : ℝ := 1213.1
+
+/-- Sc XIX I19: 1287.957 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I19 : ℝ := 1287.957
+
+/-- Sc II I2: 12.79977 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I2 : ℝ := 12.79977
+
+/-- Sc XX I20: 5674.9036 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I20 : ℝ := 5674.9036
+
+/-- Sc XXI I21: 6033.75643 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I21 : ℝ := 6033.75643
+
+/-- Sc III I3: 24.756839 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I3 : ℝ := 24.756839
+
+/-- Sc IV I4: 73.4894 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I4 : ℝ := 73.4894
+
+/-- Sc V I5: 91.95 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I5 : ℝ := 91.95
+
+/-- Sc VI I6: 110.68 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I6 : ℝ := 110.68
+
+/-- Sc VII I7: 137.99 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I7 : ℝ := 137.99
+
+/-- Sc VIII I8: 158.08 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I8 : ℝ := 158.08
+
+/-- Sc IX I9: 180.03 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sc_I9 : ℝ := 180.03
+
 /-- Si- EA: 1.389521 eV (literature, blondel2005). -/
 noncomputable abbrev nist_Si_EA : ℝ := 1.389521
 
