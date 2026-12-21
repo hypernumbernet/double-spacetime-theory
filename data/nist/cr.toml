@@ -1,0 +1,224 @@
+[[quantity]]
+id = "Cr_I1"
+ion = "Cr I"
+quantity = "I1"
+value = "6.76651"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I2"
+ion = "Cr II"
+quantity = "I2"
+value = "16.486305"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I3"
+ion = "Cr III"
+quantity = "I3"
+value = "30.959"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I4"
+ion = "Cr IV"
+quantity = "I4"
+value = "49.16"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I5"
+ion = "Cr V"
+quantity = "I5"
+value = "69.46"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I6"
+ion = "Cr VI"
+quantity = "I6"
+value = "90.6349"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I7"
+ion = "Cr VII"
+quantity = "I7"
+value = "160.29"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I8"
+ion = "Cr VIII"
+quantity = "I8"
+value = "184.76"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I9"
+ion = "Cr IX"
+quantity = "I9"
+value = "209.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I10"
+ion = "Cr X"
+quantity = "I10"
+value = "244.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I11"
+ion = "Cr XI"
+quantity = "I11"
+value = "270.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I12"
+ion = "Cr XII"
+quantity = "I12"
+value = "296.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I13"
+ion = "Cr XIII"
+quantity = "I13"
+value = "354.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I14"
+ion = "Cr XIV"
+quantity = "I14"
+value = "384.163"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I15"
+ion = "Cr XV"
+quantity = "I15"
+value = "1011.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I16"
+ion = "Cr XVI"
+quantity = "I16"
+value = "1097.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I17"
+ion = "Cr XVII"
+quantity = "I17"
+value = "1188.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I18"
+ion = "Cr XVIII"
+quantity = "I18"
+value = "1294.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I19"
+ion = "Cr XIX"
+quantity = "I19"
+value = "1394.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I20"
+ion = "Cr XX"
+quantity = "I20"
+value = "1495.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I21"
+ion = "Cr XXI"
+quantity = "I21"
+value = "1634.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I22"
+ion = "Cr XXII"
+quantity = "I22"
+value = "1721.183"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I23"
+ion = "Cr XXIII"
+quantity = "I23"
+value = "7481.8624"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_I24"
+ion = "Cr XXIV"
+quantity = "I24"
+value = "7894.80289"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cr_EA"
+ion = "Cr-"
+quantity = "EA"
+value = "0.67584"
+unit = "eV"
+kind = "literature"
+cite = "bilodeau1998"

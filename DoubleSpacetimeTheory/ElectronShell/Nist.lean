@@ -244,6 +244,81 @@ noncomputable abbrev nist_Cl_I8 : ℝ := 348.306
 /-- Cl IX I9: 400.851 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Cl_I9 : ℝ := 400.851
 
+/-- Cr- EA: 0.67584 eV (literature, bilodeau1998). -/
+noncomputable abbrev nist_Cr_EA : ℝ := 0.67584
+
+/-- Cr I I1: 6.76651 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I1 : ℝ := 6.76651
+
+/-- Cr X I10: 244.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I10 : ℝ := 244.5
+
+/-- Cr XI I11: 270.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I11 : ℝ := 270.8
+
+/-- Cr XII I12: 296.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I12 : ℝ := 296.7
+
+/-- Cr XIII I13: 354.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I13 : ℝ := 354.7
+
+/-- Cr XIV I14: 384.163 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I14 : ℝ := 384.163
+
+/-- Cr XV I15: 1011.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I15 : ℝ := 1011.6
+
+/-- Cr XVI I16: 1097.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I16 : ℝ := 1097.2
+
+/-- Cr XVII I17: 1188.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I17 : ℝ := 1188.0
+
+/-- Cr XVIII I18: 1294.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I18 : ℝ := 1294.8
+
+/-- Cr XIX I19: 1394.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I19 : ℝ := 1394.5
+
+/-- Cr II I2: 16.486305 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I2 : ℝ := 16.486305
+
+/-- Cr XX I20: 1495.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I20 : ℝ := 1495.1
+
+/-- Cr XXI I21: 1634.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I21 : ℝ := 1634.1
+
+/-- Cr XXII I22: 1721.183 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I22 : ℝ := 1721.183
+
+/-- Cr XXIII I23: 7481.8624 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I23 : ℝ := 7481.8624
+
+/-- Cr XXIV I24: 7894.80289 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I24 : ℝ := 7894.80289
+
+/-- Cr III I3: 30.959 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I3 : ℝ := 30.959
+
+/-- Cr IV I4: 49.16 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I4 : ℝ := 49.16
+
+/-- Cr V I5: 69.46 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I5 : ℝ := 69.46
+
+/-- Cr VI I6: 90.6349 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I6 : ℝ := 90.6349
+
+/-- Cr VII I7: 160.29 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I7 : ℝ := 160.29
+
+/-- Cr VIII I8: 184.76 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I8 : ℝ := 184.76
+
+/-- Cr IX I9: 209.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cr_I9 : ℝ := 209.5
+
 /-- F- EA: 3.40119 eV (literature, blondel2001). -/
 noncomputable abbrev nist_F_EA : ℝ := 3.40119
 

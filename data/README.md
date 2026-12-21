@@ -26,6 +26,7 @@
 | Sc | 追加済み | `nist/sc.toml`（`Sc_I1`–`Sc_I21`, `Sc_EA`） |
 | Ti | 追加済み | `nist/ti.toml`（`Ti_I1`–`Ti_I22`, `Ti_EA`） |
 | V | 追加済み | `nist/v.toml`（`V_I1`–`V_I23`, `V_EA`） |
+| Cr | 追加済み | `nist/cr.toml`（`Cr_I1`–`Cr_I24`, `Cr_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

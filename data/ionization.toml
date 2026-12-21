@@ -4177,3 +4177,364 @@ dst = "-0.670"
 method = "near-limit RHF ($3d^44s^2$, unbound)"
 ref = "V_EA"
 summary = true
+
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr I"
+quantity = "I1"
+dst = "5.908"
+method = "near-limit RHF ($12s+9p+6d$, $3d^54s$)"
+ref = "Cr_I1"
+summary = true
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr II"
+quantity = "I2"
+dst = "15.283"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I2"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr III"
+quantity = "I3"
+dst = "29.953"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I3"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr IV"
+quantity = "I4"
+dst = "48.296"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I4"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr V"
+quantity = "I5"
+dst = "68.874"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I5"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr VI"
+quantity = "I6"
+dst = "88.766"
+method = "frozen-core multi-STO Fock"
+ref = "Cr_I6"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr VI"
+quantity = "I6"
+dst = "89.865"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I6"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr VII"
+quantity = "I7"
+dst = "159.258"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I7"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr VII"
+quantity = "I7"
+dst = "160.815"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Cr_I7"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr VIII"
+quantity = "I8"
+dst = "182.781"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I8"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr VIII"
+quantity = "I8"
+dst = "184.174"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Cr_I8"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr IX"
+quantity = "I9"
+dst = "207.152"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I9"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr X"
+quantity = "I10"
+dst = "241.785"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I10"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XI"
+quantity = "I11"
+dst = "268.215"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I11"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XII"
+quantity = "I12"
+dst = "295.456"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I12"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XIII"
+quantity = "I13"
+dst = "349.325"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I13"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XIII"
+quantity = "I13"
+dst = "351.169"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Cr_I13"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XIII"
+quantity = "I13"
+dst = "351.273"
+method = "$4\\times 4$ valence CI"
+ref = "Cr_I13"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XIV"
+quantity = "I14"
+dst = "381.078"
+method = "frozen-core multi-STO Fock"
+ref = "Cr_I14"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XIV"
+quantity = "I14"
+dst = "381.126"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cr_I14"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XV"
+quantity = "I15"
+dst = "1010.503"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Cr_I15"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XV"
+quantity = "I15"
+dst = "1011.899"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Cr_I15"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XVI"
+quantity = "I16"
+dst = "1094.106"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Cr_I16"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XVI"
+quantity = "I16"
+dst = "1095.286"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Cr_I16"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XVII"
+quantity = "I17"
+dst = "1180.142"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Cr_I17"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XVIII"
+quantity = "I18"
+dst = "1297.310"
+method = "common-core DZ"
+ref = "Cr_I18"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XIX"
+quantity = "I19"
+dst = "1389.706"
+method = "common-core DZ"
+ref = "Cr_I19"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XX"
+quantity = "I20"
+dst = "1484.566"
+method = "common-core DZ"
+ref = "Cr_I20"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XXI"
+quantity = "I21"
+dst = "1612.642"
+method = "single determinant"
+ref = "Cr_I21"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XXI"
+quantity = "I21"
+dst = "1620.667"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Cr_I21"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XXII"
+quantity = "I22"
+dst = "1705.708"
+method = "common-core"
+ref = "Cr_I22"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XXII"
+quantity = "I22"
+dst = "1706.085"
+method = "Wilson $2s$"
+ref = "Cr_I22"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XXIII"
+quantity = "I23"
+dst = "7432.874"
+method = "6-term Hylleraas + recoil"
+ref = "Cr_I23"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr XXIV"
+quantity = "I24"
+dst = "7897.830"
+method = "Dirac $1s_{1/2}$"
+ref = "Cr_I24"
+summary = false
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr-"
+quantity = "EA"
+dst = "-0.525"
+method = "diffuse RHF ($3d^54s^2$, unbound)"
+ref = "Cr_EA"
+summary = true
+
+[[row]]
+z = 24
+element = "Cr"
+ion = "Cr-"
+quantity = "EA"
+dst = "0.046"
+method = "$2\\times 2$ $\\{3d^54s^2,3d^54p^2\\}$ CI"
+ref = "Cr_EA"
+summary = true
