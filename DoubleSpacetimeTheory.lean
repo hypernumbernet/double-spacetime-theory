@@ -76,6 +76,7 @@ import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
 import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
 import DoubleSpacetimeTheory.ElectronShell.VibrationsAndThermal
 import DoubleSpacetimeTheory.ElectronShell.HydrogenDipole
+import DoubleSpacetimeTheory.ElectronShell.Metals
 
 -- Comparison
 import DoubleSpacetimeTheory.Comparison.ArithmeticTensorGeometry
