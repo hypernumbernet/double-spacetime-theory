@@ -18,7 +18,7 @@
 }
 
 \title{\textbf{Semiconductors in Double Spacetime Theory:\\
-Pauli Blockade, Relativistic Structure,\\
+Pauli Blockade, Substitutional Doping, Relativistic Structure,\\
 and Next-Generation Quantum Device Architecture}}
 \author{Double Spacetime Theory (DST) Research Note}
 \date{}
@@ -28,7 +28,7 @@ and Next-Generation Quantum Device Architecture}}
 \maketitle
 
 \begin{abstract}
-Within the framework of Double Spacetime Theory (DST), semiconductors are not merely intermediate materials between metals and insulators. Rather, they represent a critical state in which flat-normal-chart quantum stationary equilibrium, $Q + V_E = E$, and $\mathrm{SU}(2)$ dual-spinor Pauli blockade lock valence electrons at the boundary between isotropic delocalization (metallic cohesion) and directional localization (covalent or molecular bonding). This note synthesizes the DST account of semiconductors and their technological applications across four layers: (i) the strict null baseline for ambient bulk semiconductors and conventional CMOS, (ii) DST-specific structural explanations including Period-3 Pauli blockade, pressure-induced $\beta$-Sn metallization, the two-layer separation between classical geometry and quantum equilibrium, and the signed-time Dirac operator $H_\Omega$, (iii) falsifiable predictions in semiconductor nanostructures such as quantum dot rings and two-sublattice superlattices, and (iv) a concrete next-generation semiconductor quantum device architecture---an $N=6$ hybrid-dimensional $\mathrm{Si}/\mathrm{SiGe}$ quantum dot ring coupled to a single ancilla spin qubit for self-certifying CPTP readout---together with a three-generation development roadmap.
+Within the framework of Double Spacetime Theory (DST), semiconductors are not merely intermediate materials between metals and insulators. Rather, they represent a critical state in which flat-normal-chart quantum stationary equilibrium, $Q + V_E = E$, and $\mathrm{SU}(2)$ dual-spinor Pauli blockade lock valence electrons at the boundary between isotropic delocalization (metallic cohesion) and directional localization (covalent or molecular bonding). This note synthesizes the DST account of semiconductors and their technological applications across five layers: (i) the strict null baseline for ambient bulk semiconductors and conventional CMOS, (ii) DST-specific structural explanations including Period-3 Pauli blockade, pressure-induced $\beta$-Sn metallization, the two-layer separation between classical geometry and quantum equilibrium, and the signed-time Dirac operator $H_\Omega$, (iii) a first-principles model of substitutional doping ($n$-type $\mathrm{P}$ and $p$-type $\mathrm{B}$ as local breaking of the $3:2:1:0$ Pauli blockade) and single-atom transistors as minimal quantum stationary-equilibrium units, (iv) falsifiable predictions in semiconductor nanostructures such as quantum dot rings and two-sublattice superlattices, and (v) a concrete next-generation semiconductor quantum device architecture---an $N=6$ hybrid-dimensional $\mathrm{Si}/\mathrm{SiGe}$ quantum dot ring coupled to a single ancilla spin qubit (naturally realized by a $\mathrm{Si}:\mathrm{P}$ single-atom transistor) for self-certifying CPTP readout---together with a three-generation development roadmap.
 \end{abstract}
 
 \section{Introduction and the Ambient Bulk Null Baseline}
@@ -101,6 +101,51 @@ which intrinsically contains $g = 2$ minimal electromagnetic coupling without ad
 
 This operator reveals a structural isomorphism between topological insulators and strong-field DST spacetime. In topological semiconductors, band inversion reverses the sign of the effective mass term across a boundary, binding Jackiw--Rebbi chiral surface states. In DST, the signed-time factor $\Omega = \cos\beta$ changes sign across a discrete time-reversal barrier, flipping the sign of the mass term $m c^2 \Omega \beta_D$ and automatically binding area-law Jackiw--Rebbi chiral surface modes. Topological edge conduction and time-reversal barrier conduction are thus two realizations of the same mathematical mechanism.
 
+\section{Substitutional Doping and Single-Atom Transistors}
+\label{sec:doping}
+
+To bridge bulk semiconductor physics and atomic-scale devices, DST formulates substitutional doping and single-atom transistors directly from the local perturbation of the $3:2:1:0$ Pauli blockade and flat-normal-chart stationary equilibrium.
+
+\subsection{Local Breaking of the \texorpdfstring{$3:2:1:0$}{3:2:1:0} Pauli Blockade}
+
+At the effective Bohr radius of shallow impurities in silicon ($a_B^* = (\varepsilon_r m_0 / m^*) a_0 \sim 2\text{--}3\,\mathrm{nm}$), the charge-spacetime ratio satisfies $\ell_Q / a_B^* \sim 10^{-27} \ll 1$. Consistent with the null baseline, the screened impurity potential coincides with the effective Coulomb form $V_E^{\mathrm{eff}}(r) \approx \mp k e^2 / (\varepsilon_r r)$, reproducing standard shallow ionization energies ($\sim 45\,\mathrm{meV}$ in $\mathrm{Si}$). Structurally, however, DST accounts for $n$-type and $p$-type doping as complementary local disruptions of the host $\mathrm{Si}$ covalent cage:
+\begin{itemize}
+    \item \textbf{$n$-type doping ($\mathrm{P}$ substitution, $Z=15$; blockade saturation):} In elemental form, $\mathrm{P}$ ($3p^3$, ${}^4S^\circ_{3/2}$) departs from a 3D covalent network via equatorial bipyramidal negative-time-layer intrusion. When substituted into a $\mathrm{Si}$ lattice site, the four neighboring $\mathrm{Si}$ atoms enforce their $3:2:1:0$ Pauli blockade cage, locking four valence electrons into tetrahedral bonds. The fifth electron is excluded from the saturated covalent slots and settles into a spatially extended flat-normal-chart stationary equilibrium around the screened $\mathrm{P}^+$ core:
+    \begin{equation}
+    Q_{\mathrm{eff}} + V_E^{\mathrm{eff}}(r) = E_D.
+    \end{equation}
+    Because dielectric screening ($\varepsilon_r \approx 11.7$) and the conduction-band effective mass $m^*$ allow wide wavefunction spreading, $Q_{\mathrm{eff}}$ is greatly reduced, placing $E_D$ just below the conduction-band edge.
+    \item \textbf{$p$-type doping ($\mathrm{B}$ substitution, $Z=5$; blockade deficit):} Elemental $\mathrm{B}$ has an open $\ell=1$ dipole subshell ($2p^1$, forming trigonal bonds and icosahedral $\alpha$-$\mathrm{B}_{12}$) with only three valence electrons. Substituting $\mathrm{B}$ into $\mathrm{Si}$ leaves one $\mathrm{SU}(2)$ dual-spinor slot unoccupied across the four tetrahedral bonds---a local deficit in the $3:2:1:0$ Pauli blockade. Capturing an adjacent bonding electron forms a negatively charged $\mathrm{B}^-$ core, while the missing dual-spinor slot (a hole) is bound in stationary equilibrium $Q_{\mathrm{eff}} + V_E^{\mathrm{eff}}(r) = E_A$ just above the valence-band edge.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{DST formulation of substitutional doping in crystalline $\mathrm{Si}$.}
+\label{tab:doping}
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Dopant / Type} & \textbf{Perturbation to $3:2:1:0$ Blockade} & \textbf{Stationary Equilibrium State} & \textbf{Spinor Degeneracy} \\
+\midrule
+$\mathrm{P}$ ($n$-type, $Z=15$) & Blockade saturation: 4 electrons locked in tetrahedral cage; 1 excess electron excluded & Extended electron bound to $\mathrm{P}^+$ via $Q_{\mathrm{eff}} + V_E^{\mathrm{eff}} = E_D$ & $g_D = 2$ (two orthogonal $\mathrm{SU}(2)$ dual-spinor rays) \\
+$\mathrm{B}$ ($p$-type, $Z=5$) & Blockade deficit: 1 unoccupied $\mathrm{SU}(2)$ dual-spinor slot in tetrahedral cage & Extended hole bound to $\mathrm{B}^-$ via $Q_{\mathrm{eff}} + V_E^{\mathrm{eff}} = E_A$ & $g_A = 4$ (heavy/light hole spin--orbit quartet from $H_\Omega$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Carrier Statistics and Concentration-Driven Metallization}
+
+Thermal ionization of these shallow levels reproduces standard Fermi--Dirac carrier statistics, with the donor degeneracy $g_D = 2$ arising directly from the two orthogonal $\mathrm{SU}(2)$ dual-spinor rays and the acceptor degeneracy $g_A = 4$ arising from the heavy- and light-hole valence-band quartet generated by the signed-time Dirac operator $H_\Omega$.
+
+As the dopant concentration $n_{\mathrm{imp}}$ increases until adjacent $Q_{\mathrm{eff}} + V_E^{\mathrm{eff}}$ wavefunctions overlap ($n_{\mathrm{imp}}^{1/3} a_B^* \sim 0.25$), the local Pauli-blockade disruptions percolate across the crystal, merging into an impurity band and triggering a semiconductor-to-metal (Mott) transition. In DST, heavy-doping metallization is thus the \textbf{concentration-driven counterpart} to the pressure-induced $\beta$-$\mathrm{Sn}$ transition of Section~2.2: both represent a shift in $Q + V_E = E$ that releases valence carriers from directional Pauli blockade.
+
+\subsection{Single-Atom Transistors as Minimal DST Quantum Units}
+
+A single-atom transistor (SAT)---such as an individual $\mathrm{P}$ dopant deterministically placed in a $\mathrm{Si}$ channel between source, drain, and electrostatic gates---serves as the minimal physical realization of DST's two-layer quantum equilibrium:
+\begin{enumerate}
+    \item \textbf{Single-dopant Coulomb blockade:} Excluded from classical $\ell_E$-scale trough capture by the spectral bounds of Section~3.1, the isolated $\mathrm{P}$ atom acts as a naturally defined flat-normal-chart quantum well. Tuning the gate potential $V_g$ shifts $V_E^{\mathrm{eff}}$ and steps the dopant deterministically through three $\mathrm{SU}(2)$ spinor-occupation states: empty ($\mathrm{P}^+$), singly occupied ($\mathrm{P}^0$, doublet), and closed-shell singlet ($\mathrm{P}^-$), yielding sharp single-electron transport resonances.
+    \item \textbf{Direct integration as the ancilla readout unit ($q_{\mathrm{anc}}$):} Because an isolated $^{31}\mathrm{P}$ atom hosts a well-defined electron spin ($S = 1/2$) hyperfine-coupled to a long-lived nuclear spin ($I = 1/2$), a $\mathrm{Si}:\mathrm{P}$ SAT provides an ideal, CMOS-compatible physical realization of the single ancilla spin qubit $q_{\mathrm{anc}}$ required for the self-certifying CPTP readout protocol $\mathcal{C}_W$ developed in Section~\ref{sec:device}.
+\end{enumerate}
+
 \section{Falsifiable Predictions in Semiconductor Nanostructures}
 \label{sec:nanostructures}
 
@@ -136,7 +181,7 @@ In DST's two-layer effect algebra, internal Weyl geometry alone does not fix mea
 \midrule
 Arithmetic contextuality & Periodic $N$-site semiconductor quantum dot ring & Classical bound ($\le 2$) for prime powers ($N = 9$); jump to $M_6 \approx 2.787694$ for composite $N = 6$ \\
 Null-point exclusion ($4 \nmid N$) & Two-sublattice (A/B) superlattice or SSH-like dot chain & Odd divisibility tests trivialize under refinement; $\bmod\,2$ noncommuting pair $[S, R_2] \neq 0$ survives only for $N \equiv 2 \pmod 4$ \\
-CPTP calibrated readout & Quantum dot register coupled to an ancilla spin qubit & Unique linear CPTP channel $\mathcal{C}_W$ from transverse $(X,Y)$ readout; strict trace-distance bound under phase-calibration error \\
+CPTP calibrated readout & Quantum dot register coupled to an ancilla spin qubit (e.g., $\mathrm{Si}:\mathrm{P}$ SAT) & Unique linear CPTP channel $\mathcal{C}_W$ from transverse $(X,Y)$ readout; strict trace-distance bound under phase-calibration error \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -166,7 +211,7 @@ By DST's arithmetic contextuality theorem, performing divisibility tests in both
 The proposed chip comprises two tightly integrated subsystems:
 \begin{enumerate}
     \item \textbf{Cyclic register (main ring):} A closed 6-site semiconductor quantum dot ring---or, equivalently under the CRT decomposition, a 3-qubit register in which $q_0$ encodes the $\bmod\,2$ qubit sector and $(q_1, q_2)$ span the $\bmod\,3$ qutrit subspace $\{|00\rangle, |01\rangle, |10\rangle\}$. Electrostatic plunger and barrier gates independently tune site potentials and nearest-neighbor tunnel couplings.
-    \item \textbf{Readout and self-certification unit (ancilla spin qubit $q_{\mathrm{anc}}$):} A single electron spin qubit positioned at the ring center or adjacent to the register. Via exchange, capacitive, or microwave coupling to the main ring, $q_{\mathrm{anc}}$ implements the controlled discrete Weyl clock unitary
+    \item \textbf{Readout and self-certification unit (ancilla spin qubit $q_{\mathrm{anc}}$):} A single electron spin qubit---implemented either as a gate-defined dot or as an integrated $\mathrm{Si}:\mathrm{P}$ single-atom transistor (Section~\ref{sec:doping})---positioned at the ring center or adjacent to the register. Via exchange, capacitive, or microwave coupling to the main ring, $q_{\mathrm{anc}}$ implements the controlled discrete Weyl clock unitary
     \begin{equation}
     U_{Z_6} = |0\rangle\langle 0| \otimes I + |1\rangle\langle 1| \otimes Z_6.
     \end{equation}
@@ -227,7 +272,7 @@ Starting from the $N=6$ hybrid-dimensional core chip, DST points toward a three-
 \toprule
 \textbf{Generation / Domain} & \textbf{Device Structure} & \textbf{DST Design Principle} & \textbf{Expected Breakthrough} \\
 \midrule
-\textbf{Gen 1}\newline (Near-term; lab-verifiable) & $N=6$ $\mathrm{Si}/\mathrm{SiGe}$ quantum dot ring + 1 ancilla spin & Arithmetic contextuality ($M_6 \approx 2.788$) and unique CPTP readout $\mathcal{C}_W$ & High-density hybrid-dimensional processors beyond $2^n$; low-overhead, self-certifying readout \\
+\textbf{Gen 1}\newline (Near-term; lab-verifiable) & $N=6$ $\mathrm{Si}/\mathrm{SiGe}$ quantum dot ring + 1 ancilla spin ($\mathrm{Si}:\mathrm{P}$ SAT) & Arithmetic contextuality ($M_6 \approx 2.788$) and unique CPTP readout $\mathcal{C}_W$ & High-density hybrid-dimensional processors beyond $2^n$; low-overhead, self-certifying readout \\
 \addlinespace[4pt]
 \textbf{Gen 2}\newline (Scaling \& memory) & $N \equiv 2 \pmod 4$ two-sublattice superlattice / SSH quantum dot chain & $\bmod\,2$ noncommuting pair $[S, R_2] \neq 0$ surviving refinement under $4 \nmid N$ & Scalable quantum memory and error-resilient encodings that do not wash out with system size \\
 \addlinespace[4pt]
@@ -238,11 +283,10 @@ Starting from the $N=6$ hybrid-dimensional core chip, DST points toward a three-
 
 \section{Open Problems and Implementation Challenges}
 
-Advancing DST semiconductors from theoretical synthesis to full-scale devices requires resolving both foundational solid-state questions and device-level engineering challenges:
+Advancing DST semiconductors from theoretical synthesis to full-scale devices requires resolving the remaining foundational solid-state questions and device-level engineering challenges:
 
 \subsection{Foundational Solid-State Modeling}
 \begin{enumerate}
-    \item \textbf{Substitutional doping and single-atom transistors:} Formulating from first principles how replacing a $\mathrm{Si}$ atom with $\mathrm{B}$ ($p$-type) or $\mathrm{P}$ ($n$-type) locally breaks the $3:2:1:0$ Pauli blockade to produce shallow impurity levels, carrier statistics, and future single-atom dopant transistors.
     \item \textbf{Excitons:} Describing electron--hole bound states as composite $\mathrm{SU}(2)$ dual-spinor equilibria on the flat normal chart.
     \item \textbf{Depletion-layer dynamics:} Deriving $p$--$n$ junction space-charge equilibrium and transport directly from flat-normal-chart stationary equilibrium and discrete Weyl pairs.
 \end{enumerate}
