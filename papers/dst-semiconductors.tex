@@ -28,7 +28,7 @@ and Next-Generation Quantum Device Architecture}}
 \maketitle
 
 \begin{abstract}
-Within the framework of Double Spacetime Theory (DST), semiconductors are not merely intermediate materials between metals and insulators. Rather, they represent a critical state in which flat-normal-chart quantum stationary equilibrium, $Q + V_E = E$, and $\mathrm{SU}(2)$ dual-spinor Pauli blockade lock valence electrons at the boundary between isotropic delocalization (metallic cohesion) and directional localization (covalent or molecular bonding). This note synthesizes the DST account of semiconductors and their technological applications across five layers: (i) the strict null baseline for ambient bulk semiconductors and conventional CMOS, (ii) DST-specific structural explanations including Period-3 Pauli blockade, pressure-induced $\beta$-Sn metallization, the two-layer separation between classical geometry and quantum equilibrium, and the signed-time Dirac operator $H_\Omega$, (iii) a first-principles model of substitutional doping ($n$-type $\mathrm{P}$ and $p$-type $\mathrm{B}$ as local breaking of the $3:2:1:0$ Pauli blockade) and single-atom transistors as minimal quantum stationary-equilibrium units, (iv) falsifiable predictions in semiconductor nanostructures such as quantum dot rings and two-sublattice superlattices, and (v) a concrete next-generation semiconductor quantum device architecture---an $N=6$ hybrid-dimensional $\mathrm{Si}/\mathrm{SiGe}$ quantum dot ring coupled to a single ancilla spin qubit (naturally realized by a $\mathrm{Si}:\mathrm{P}$ single-atom transistor) for self-certifying CPTP readout---together with a three-generation development roadmap.
+Within the framework of Double Spacetime Theory (DST), semiconductors are not merely intermediate materials between metals and insulators. Rather, they represent a critical state in which flat-normal-chart quantum stationary equilibrium, $Q + V_E = E$, and $\mathrm{SU}(2)$ dual-spinor Pauli blockade lock valence electrons at the boundary between isotropic delocalization (metallic cohesion) and directional localization (covalent or molecular bonding). This note synthesizes the DST account of semiconductors and their technological applications across five layers: (i) the strict null baseline for ambient bulk semiconductors and conventional CMOS, (ii) DST-specific structural explanations including Period-3 Pauli blockade, pressure-induced $\beta$-Sn metallization, the two-layer separation between classical geometry and quantum equilibrium, and the signed-time Dirac operator $H_\Omega$, (iii) first-principles solid-state modeling of substitutional doping ($n$-type $\mathrm{P}$ and $p$-type $\mathrm{B}$ as local breaking of the $3:2:1:0$ Pauli blockade), composite $\mathrm{SU}(2)$ dual-spinor excitons, $p$--$n$ junction depletion-layer dynamics, and single-atom transistors as minimal quantum stationary-equilibrium units, (iv) falsifiable predictions in semiconductor nanostructures such as quantum dot rings and two-sublattice superlattices, and (v) a concrete next-generation semiconductor quantum device architecture---an $N=6$ hybrid-dimensional $\mathrm{Si}/\mathrm{SiGe}$ quantum dot ring coupled to a single ancilla spin qubit (naturally realized by a $\mathrm{Si}:\mathrm{P}$ single-atom transistor) for self-certifying CPTP readout---complete with $\bmod\,3$ qutrit leakage-suppression protocols, quantitative noise and coherence thresholds for $S > 2$ and $\mathcal{C}_W$, and a three-generation development roadmap.
 \end{abstract}
 
 \section{Introduction and the Ambient Bulk Null Baseline}
@@ -101,10 +101,10 @@ which intrinsically contains $g = 2$ minimal electromagnetic coupling without ad
 
 This operator reveals a structural isomorphism between topological insulators and strong-field DST spacetime. In topological semiconductors, band inversion reverses the sign of the effective mass term across a boundary, binding Jackiw--Rebbi chiral surface states. In DST, the signed-time factor $\Omega = \cos\beta$ changes sign across a discrete time-reversal barrier, flipping the sign of the mass term $m c^2 \Omega \beta_D$ and automatically binding area-law Jackiw--Rebbi chiral surface modes. Topological edge conduction and time-reversal barrier conduction are thus two realizations of the same mathematical mechanism.
 
-\section{Substitutional Doping and Single-Atom Transistors}
+\section{Substitutional Doping, Excitons, Junctions, and Single-Atom Transistors}
 \label{sec:doping}
 
-To bridge bulk semiconductor physics and atomic-scale devices, DST formulates substitutional doping and single-atom transistors directly from the local perturbation of the $3:2:1:0$ Pauli blockade and flat-normal-chart stationary equilibrium.
+To bridge bulk semiconductor physics and atomic-scale devices, DST formulates substitutional doping, excitonic bound states, $p$--$n$ junction depletion layers, and single-atom transistors directly from local perturbations of the $3:2:1:0$ Pauli blockade and flat-normal-chart stationary equilibrium.
 
 \subsection{Local Breaking of the \texorpdfstring{$3:2:1:0$}{3:2:1:0} Pauli Blockade}
 
@@ -120,14 +120,15 @@ At the effective Bohr radius of shallow impurities in silicon ($a_B^* = (\vareps
 
 \begin{table}[htbp]
 \centering
-\caption{DST formulation of substitutional doping in crystalline $\mathrm{Si}$.}
+\caption{DST formulation of substitutional doping and excitonic states in crystalline $\mathrm{Si}$.}
 \label{tab:doping}
 \begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
 \toprule
-\textbf{Dopant / Type} & \textbf{Perturbation to $3:2:1:0$ Blockade} & \textbf{Stationary Equilibrium State} & \textbf{Spinor Degeneracy} \\
+\textbf{Excited / Impurity Unit} & \textbf{Perturbation to $3:2:1:0$ Blockade} & \textbf{Stationary Equilibrium State} & \textbf{Spinor Degeneracy} \\
 \midrule
 $\mathrm{P}$ ($n$-type, $Z=15$) & Blockade saturation: 4 electrons locked in tetrahedral cage; 1 excess electron excluded & Extended electron bound to $\mathrm{P}^+$ via $Q_{\mathrm{eff}} + V_E^{\mathrm{eff}} = E_D$ & $g_D = 2$ (two orthogonal $\mathrm{SU}(2)$ dual-spinor rays) \\
 $\mathrm{B}$ ($p$-type, $Z=5$) & Blockade deficit: 1 unoccupied $\mathrm{SU}(2)$ dual-spinor slot in tetrahedral cage & Extended hole bound to $\mathrm{B}^-$ via $Q_{\mathrm{eff}} + V_E^{\mathrm{eff}} = E_A$ & $g_A = 4$ (heavy/light hole spin--orbit quartet from $H_\Omega$) \\
+Exciton ($e$--$h$ pair) & Coupled excess electron and unoccupied $\mathrm{SU}(2)$ dual-spinor slot & Composite two-body equilibrium $Q_{\mathrm{rel}} + Q_{\mathrm{cm}} + V_E^{\mathrm{eff}}(r_{eh}) = E_{\mathrm{ex}}$ & $g_{\mathrm{ex}} = 8$ ($2 \times 4$; splits into bright $J=1$ and dark $J=2$ manifolds) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -137,6 +138,29 @@ $\mathrm{B}$ ($p$-type, $Z=5$) & Blockade deficit: 1 unoccupied $\mathrm{SU}(2)$
 Thermal ionization of these shallow levels reproduces standard Fermi--Dirac carrier statistics, with the donor degeneracy $g_D = 2$ arising directly from the two orthogonal $\mathrm{SU}(2)$ dual-spinor rays and the acceptor degeneracy $g_A = 4$ arising from the heavy- and light-hole valence-band quartet generated by the signed-time Dirac operator $H_\Omega$.
 
 As the dopant concentration $n_{\mathrm{imp}}$ increases until adjacent $Q_{\mathrm{eff}} + V_E^{\mathrm{eff}}$ wavefunctions overlap ($n_{\mathrm{imp}}^{1/3} a_B^* \sim 0.25$), the local Pauli-blockade disruptions percolate across the crystal, merging into an impurity band and triggering a semiconductor-to-metal (Mott) transition. In DST, heavy-doping metallization is thus the \textbf{concentration-driven counterpart} to the pressure-induced $\beta$-$\mathrm{Sn}$ transition of Section~2.2: both represent a shift in $Q + V_E = E$ that releases valence carriers from directional Pauli blockade.
+
+\subsection{Excitons as Composite \texorpdfstring{$\mathrm{SU}(2)$}{SU(2)} Dual-Spinor Equilibria}
+
+Optical or electrical excitation promotes a valence electron out of the $3:2:1:0$ covalent cage, simultaneously creating a mobile excess electron ($S_e = 1/2$) and a mobile unoccupied dual-spinor slot (hole, $J_h = 3/2$ from $H_\Omega$). In DST, an \textbf{exciton} is the composite two-body flat-normal-chart stationary equilibrium of this pair:
+\begin{equation}
+Q_{\mathrm{rel}} + Q_{\mathrm{cm}} + V_E^{\mathrm{eff}}(r_{eh}) = E_{\mathrm{ex}},
+\end{equation}
+where $Q_{\mathrm{rel}}$ is governed by the reduced effective mass $\mu^* = (m_e^{*-1} + m_h^{*-1})^{-1}$ and $Q_{\mathrm{cm}}$ by the total mass $M^* = m_e^* + m_h^*$.
+\begin{itemize}
+    \item \textbf{Wannier--Mott and Frenkel regimes:} For Wannier--Mott excitons in $\mathrm{Si}$ or $\mathrm{GaAs}$ ($a_{\mathrm{ex}}^* = (\varepsilon_r m_0/\mu^*) a_0 \sim 5\text{--}15\,\mathrm{nm}$), $\ell_Q / a_{\mathrm{ex}}^* \sim 10^{-27} \ll 1$, so $V_E^{\mathrm{eff}}(r_{eh}) \approx -k e^2 / (\varepsilon_r r_{eh})$ reproduces the hydrogenic binding energy $E_b = \mu^* e^4 / \bigl(2(4\pi\varepsilon_0\varepsilon_r)^2 \hbar^2\bigr)$ and Rydberg series. In tightly bound Frenkel excitons ($a_{\mathrm{ex}}^* \sim a_{\mathrm{lat}}$), $\ell_Q / a_{\mathrm{lat}} \ll 1$ still holds and the spectral exclusion theorems of Section~3.1 prevent classical $\ell_E$-trough collapse.
+    \item \textbf{Spinor multiplet and photo-excited Mott transition:} Combining the electron doublet ($g_e = 2$) with the $H_\Omega$ hole quartet ($g_h = 4$) yields an 8-fold exciton manifold ($g_{\mathrm{ex}} = 8$) that splits under short-range $\mathrm{SU}(2)$ exchange into optically active bright ($J=1$) and dark ($J=2$) states. At high excitation density ($n_{\mathrm{ex}}^{1/3} a_{\mathrm{ex}}^* \sim 0.25$), overlapping $Q_{\mathrm{rel}} + V_E^{\mathrm{eff}}$ wavefunctions screen the attraction and drive an exciton Mott transition into an electron--hole plasma---the photo-excited counterpart to pressure-induced and doping-induced metallization.
+\end{itemize}
+
+\subsection{Depletion-Layer Dynamics and \texorpdfstring{$p$--$n$}{p-n} Junctions}
+
+Bringing a $p$-type region (acceptor density $N_A$, local blockade deficits) into contact with an $n$-type region (donor density $N_D$, local blockade saturations) creates a spatial gradient in the chemical potential of $\mathrm{SU}(2)$ dual-spinor occupancy. To minimize total $Q + V_E$ free energy, excess $n$-side electrons diffuse across the interface and recombine into unoccupied $p$-side dual-spinor slots, exposing fixed ionized cores ($\mathrm{B}^-$ on the $p$-side, $\mathrm{P}^+$ on the $n$-side).
+\begin{itemize}
+    \item \textbf{Space-charge equilibrium:} Across the resulting depletion width $W \sim 10^2\text{--}10^3\,\mathrm{nm}$, $\ell_Q / W \ll 1$ enforces the null baseline, reducing the DST charge-channel field equation to the screened Poisson equation $\nabla^2 V_E^{\mathrm{eff}} = -\rho / (\varepsilon_0 \varepsilon_r)$. Balancing electrostatic drift against $Q$-driven diffusion yields the built-in potential $V_{\mathrm{bi}} = (k_B T / e)\ln(N_A N_D / n_i^2)$ and depletion width
+    \begin{equation}
+    W(V_{\mathrm{bias}}) = \sqrt{\frac{2\varepsilon_0\varepsilon_r}{e}\left(\frac{1}{N_A} + \frac{1}{N_D}\right)(V_{\mathrm{bi}} - V_{\mathrm{bias}})}.
+    \end{equation}
+    \item \textbf{Rectification and discrete Weyl transport:} Forward bias ($V_{\mathrm{bias}} > 0$) lowers the effective barrier $e(V_{\mathrm{bi}} - V_{\mathrm{bias}})$, reproducing the Shockley diode law $I = I_0\bigl(\exp(e V_{\mathrm{bias}}/k_B T) - 1\bigr)$. In nanostructured $p$--$n$ junctions or superlattice barriers where site discreteness becomes resolved, coherent inter-site tunneling across the built-in electric field $\mathcal{E}_{\mathrm{bi}}$ is generated by the discrete Weyl translation $X_N$ and Bloch-momentum shift $Z_N$ (forming a Wannier--Stark ladder), bridging macroscopic rectification directly to the discrete algebraic sector of Section~\ref{sec:nanostructures}.
+\end{itemize}
 
 \subsection{Single-Atom Transistors as Minimal DST Quantum Units}
 
@@ -260,6 +284,49 @@ Readout bias and phase drift in semiconductor spin qubits are diagnosed in real 
     \item \textbf{Guaranteed error bound and polarity-inversion check:} Even in the presence of small phase-calibration errors or dephasing, the DST readout theorem guarantees a rigorous upper bound on the trace distance between the reconstructed and ideal states. Furthermore, applying a single $X$ gate to $q_0$ realizes the half-turn involution $A_6 = X_6^3$, sending $\Omega_m \to -\Omega_m$ across all six sites and strictly inverting the $X = +1$ outcome probability $(1 + \Omega_m)/2$; this supplies an immediate built-in self-check for readout-chain bias.
 \end{enumerate}
 
+\subsection{Qutrit Leakage Suppression and Realistic Noise Thresholds}
+\label{sec:thresholds}
+
+Deploying the $N=6$ register on real $\mathrm{Si}/\mathrm{SiGe}$ hardware requires addressing two engineering constraints: leakage out of the $\bmod\,3$ qutrit subspace and decoherence from nuclear-spin and charge noise. Both admit concrete, hardware-compatible solutions.
+
+\subsubsection{High-Fidelity Control of the \texorpdfstring{$\bmod\,3$}{mod 3} Qutrit Subspace}
+
+Under the 2-qubit encoding $\{|00\rangle, |01\rangle, |10\rangle\}$ of the $\bmod\,3$ sector, the unused state $|11\rangle$ acts as a leakage channel during $CH$, $\mathrm{CNOT}$, and $\mathrm{QFT}_3^\dagger$ operations. Three complementary mechanisms suppress and eliminate this leakage:
+\begin{enumerate}
+    \item \textbf{DRAG pulse shaping on exchange-coupled dots:} Compiling $\mathrm{QFT}_3^\dagger$ and state-preparation gates into native exchange pulses $J(t)\,\mathbf{S}_1\cdot\mathbf{S}_2$ and ESR/EDSR drives with Derivative Removal by Adiabatic Gate (DRAG) envelopes cancels spectral weight at the leakage transition frequency $\omega_{|10\rangle\leftrightarrow|11\rangle}$ (detuned by the inter-dot anharmonicity $\Delta_{\mathrm{anh}}$), suppressing per-gate leakage to $O\bigl((\Omega_{\mathrm{Rabi}}/\Delta_{\mathrm{anh}})^4\bigr) < 10^{-4}$.
+    \item \textbf{Native multilevel qutrit option:} Replacing $(q_1, q_2)$ with a single $\mathrm{Si}/\mathrm{SiGe}$ quantum dot utilizing three well-separated spin--valley--orbital levels (or a 3-dot single-electron charge/spin-bus register) natively eliminates $|11\rangle$ from the physical Hilbert space, reducing the register to $q_0 \otimes q_{\mathrm{tri}}$.
+    \item \textbf{Heralded leakage check:} An optional parity check on $(q_1, q_2)$ mapped onto $q_{\mathrm{anc}}$ flags residual $|11\rangle$ population for post-selection without disturbing the logical $\bmod\,3$ subspace.
+\end{enumerate}
+
+\subsubsection{Quantitative CHSH and CPTP Thresholds Under Device Noise}
+
+Under depolarizing and dephasing noise with aggregate visibility $V \in [0, 1]$, the observed CHSH score scales as $S_{\mathrm{obs}} = V M_6$. Violating the classical bound ($S_{\mathrm{obs}} > 2$) requires
+\begin{equation}
+V > V_{\mathrm{crit}} = \frac{2}{M_6} = \frac{\sqrt{3}}{1+\sqrt{2}} = \sqrt{3}(\sqrt{2}-1) \approx 0.717439.
+\end{equation}
+Modeling the circuit visibility as $V \approx V_{\mathrm{ro}}\,F_{2q}^{n_{2q}}\exp\bigl(-(t_{\mathrm{seq}}/T_2^*)^2\bigr)$ with $n_{2q} \approx 6$ two-qubit gates (state preparation plus $\mathrm{QFT}_3^\dagger$) and readout visibility $V_{\mathrm{ro}} \approx 0.95$, maintaining $S_{\mathrm{obs}} > 2$ requires $F_{2q} \gtrsim 0.955$ when $t_{\mathrm{seq}} \ll T_2^*$. Because isotopically purified $^{28}\mathrm{Si}/\mathrm{SiGe}$ quantum dots routinely achieve $F_{2q} > 0.99$ and $T_2^* \sim 10\text{--}20\,\mu\mathrm{s}$ (with $t_{\mathrm{seq}} \approx 0.5\text{--}1\,\mu\mathrm{s}$), arithmetic contextuality certification is well within current hardware capabilities.
+
+For the CPTP readout channel $\mathcal{C}_W$, let $\eta = \exp\bigl(-(t_{\mathrm{ro}}/T_2^*)^2\bigr)$ denote the ancilla dephasing visibility and $\delta\phi$ the phase-calibration error between the $X$ and $Y$ measurement axes. The noisy transverse expectation $z_{\mathrm{obs}} = \eta e^{i\delta\phi} z_{\mathrm{ideal}}$ satisfies the strict trace-distance bound
+\begin{equation}
+D_{\mathrm{tr}}(\rho_{\mathrm{obs}}, \rho_{\mathrm{ideal}}) = \frac{1}{2}|z_{\mathrm{obs}} - z_{\mathrm{ideal}}| \le \frac{1}{2}\sqrt{(1-\eta)^2 + 4\eta\sin^2(\delta\phi/2)}.
+\end{equation}
+Enforcing $D_{\mathrm{tr}} < 0.05$ requires $t_{\mathrm{ro}}/T_2^* \lesssim 0.27$ and $|\delta\phi| \lesssim 0.07\,\mathrm{rad}$ ($\approx 4^\circ$). With a controlled-$Z_6$ interaction time $t_{\mathrm{ro}} \approx 0.5\,\mu\mathrm{s}$, both a $^{28}\mathrm{Si}/\mathrm{SiGe}$ dot ancilla ($T_2^* \approx 20\,\mu\mathrm{s}$) and a $^{31}\mathrm{P}$ SAT ancilla ($T_2^* > 100\,\mu\mathrm{s}$) satisfy this bound with an order-of-magnitude margin (Table~\ref{tab:thresholds}).
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative hardware thresholds for the $N=6$ DST semiconductor quantum processor compared with current $^{28}\mathrm{Si}/\mathrm{SiGe}$ and $\mathrm{Si}:\mathrm{P}$ benchmarks.}
+\label{tab:thresholds}
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Metric / Protocol} & \textbf{DST Requirement} & \textbf{Current $^{28}\mathrm{Si}$ Benchmark} & \textbf{Status} \\
+\midrule
+CHSH visibility ($S > 2$) & $V > 0.7175$ ($F_{2q} \gtrsim 95.5\%$ for $n_{2q}=6$, $V_{\mathrm{ro}}=0.95$) & $F_{2q} > 99\%$, $V_{\mathrm{ro}} \sim 95\text{--}99\%$ & Achievable \\
+$\bmod\,3$ leakage per gate & $< 10^{-3}$ (to preserve $V$) & $< 10^{-4}$ with DRAG pulse shaping & Achievable \\
+CPTP readout ($D_{\mathrm{tr}} < 0.05$) & $t_{\mathrm{ro}}/T_2^* \lesssim 0.27$, $|\delta\phi| \lesssim 4^\circ$ & $t_{\mathrm{ro}} \approx 0.5\,\mu\mathrm{s}$, $T_2^* \sim 20\text{--}100\,\mu\mathrm{s}$ & Achievable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \subsection{Next-Generation Development Roadmap}
 
 Starting from the $N=6$ hybrid-dimensional core chip, DST points toward a three-generation semiconductor technology roadmap summarized in Table~\ref{tab:roadmap}.
@@ -281,20 +348,13 @@ Starting from the $N=6$ hybrid-dimensional core chip, DST points toward a three-
 \end{tabularx}
 \end{table}
 
-\section{Open Problems and Implementation Challenges}
+\section{Experimental Outlook and Scaling Milestones}
 
-Advancing DST semiconductors from theoretical synthesis to full-scale devices requires resolving the remaining foundational solid-state questions and device-level engineering challenges:
-
-\subsection{Foundational Solid-State Modeling}
+With the foundational solid-state models (doping, excitons, $p$--$n$ depletion layers, and single-atom transistors) and the Gen-1 device thresholds established, the remaining milestones center on experimental demonstration and architectural scaling:
 \begin{enumerate}
-    \item \textbf{Excitons:} Describing electron--hole bound states as composite $\mathrm{SU}(2)$ dual-spinor equilibria on the flat normal chart.
-    \item \textbf{Depletion-layer dynamics:} Deriving $p$--$n$ junction space-charge equilibrium and transport directly from flat-normal-chart stationary equilibrium and discrete Weyl pairs.
-\end{enumerate}
-
-\subsection{Device-Level Implementation Issues}
-\begin{enumerate}
-    \item \textbf{High-fidelity control of the $\bmod\,3$ qutrit subspace:} Developing pulse-shaping protocols to suppress leakage into the unused state $|11\rangle$ under the 2-qubit encoding, or optimizing native multilevel single-quantum-dot qutrit implementations.
-    \item \textbf{CHSH and CPTP thresholds under realistic device noise:} Quantitatively determining the gate-fidelity and coherence ($T_2^*$) requirements needed to maintain $S > 2$ and practical trace-distance bounds for $\mathcal{C}_W$ in the presence of $\mathrm{Si}/\mathrm{SiGe}$ nuclear-spin and charge noise.
+    \item \textbf{Gen-1 laboratory demonstration:} Fabricating and benchmarking the $N=6$ $^{28}\mathrm{Si}/\mathrm{SiGe}$ register with a coupled ancilla spin to simultaneously confirm $S > 2$ (vs.\ $S \le 2$ in the $N=9$ control mode) and polarity-inversion self-certification under $A_6 = X_6^3$.
+    \item \textbf{Multi-ring coupling and Gen-2 scaling:} Extending the single-ring $N=6$ primitive to coupled arrays along the $N \equiv 2 \pmod 4$ branch while preserving the noncommuting $\bmod\,2$ projector pair $[S, R_2] \neq 0$ against correlated charge noise.
+    \item \textbf{Engineered $\Omega_{\mathrm{eff}}(x)$ heterostructures (Gen 3):} Synthesizing narrow-gap topological superlattices ($\mathrm{HgTe}/\mathrm{CdTe}$ or $\mathrm{InAs}/\mathrm{GaSb}$) to directly map Jackiw--Rebbi chiral surface conduction onto DST time-reversal barrier transport.
 \end{enumerate}
 
 \end{document}
