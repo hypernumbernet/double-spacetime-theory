@@ -1,0 +1,224 @@
+[[quantity]]
+id = "Mn_I1"
+ion = "Mn I"
+quantity = "I1"
+value = "7.4340380"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I2"
+ion = "Mn II"
+quantity = "I2"
+value = "15.63999"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I3"
+ion = "Mn III"
+quantity = "I3"
+value = "33.668"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I4"
+ion = "Mn IV"
+quantity = "I4"
+value = "51.21"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I5"
+ion = "Mn V"
+quantity = "I5"
+value = "72.41"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I6"
+ion = "Mn VI"
+quantity = "I6"
+value = "95.604"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I7"
+ion = "Mn VII"
+quantity = "I7"
+value = "119.203"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I8"
+ion = "Mn VIII"
+quantity = "I8"
+value = "195.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I9"
+ion = "Mn IX"
+quantity = "I9"
+value = "221.89"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I10"
+ion = "Mn X"
+quantity = "I10"
+value = "248.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I11"
+ion = "Mn XI"
+quantity = "I11"
+value = "286.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I12"
+ion = "Mn XII"
+quantity = "I12"
+value = "314.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I13"
+ion = "Mn XIII"
+quantity = "I13"
+value = "343.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I14"
+ion = "Mn XIV"
+quantity = "I14"
+value = "402.95"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I15"
+ion = "Mn XV"
+quantity = "I15"
+value = "435.172"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I16"
+ion = "Mn XVI"
+quantity = "I16"
+value = "1133.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I17"
+ion = "Mn XVII"
+quantity = "I17"
+value = "1224.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I18"
+ion = "Mn XVIII"
+quantity = "I18"
+value = "1320.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I19"
+ion = "Mn XIX"
+quantity = "I19"
+value = "1430.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I20"
+ion = "Mn XX"
+quantity = "I20"
+value = "1537.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I21"
+ion = "Mn XXI"
+quantity = "I21"
+value = "1643.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I22"
+ion = "Mn XXII"
+quantity = "I22"
+value = "1788.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I23"
+ion = "Mn XXIII"
+quantity = "I23"
+value = "1879.873"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I24"
+ion = "Mn XXIV"
+quantity = "I24"
+value = "8140.7864"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Mn_I25"
+ion = "Mn XXV"
+quantity = "I25"
+value = "8571.95438"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

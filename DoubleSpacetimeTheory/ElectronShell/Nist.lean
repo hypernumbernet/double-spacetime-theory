@@ -445,6 +445,81 @@ noncomputable abbrev nist_Mg_I8 : ℝ := 265.924
 /-- Mg IX I9: 327.99 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Mg_I9 : ℝ := 327.99
 
+/-- Mn I I1: 7.4340380 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I1 : ℝ := 7.4340380
+
+/-- Mn X I10: 248.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I10 : ℝ := 248.6
+
+/-- Mn XI I11: 286.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I11 : ℝ := 286.1
+
+/-- Mn XII I12: 314.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I12 : ℝ := 314.4
+
+/-- Mn XIII I13: 343.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I13 : ℝ := 343.6
+
+/-- Mn XIV I14: 402.95 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I14 : ℝ := 402.95
+
+/-- Mn XV I15: 435.172 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I15 : ℝ := 435.172
+
+/-- Mn XVI I16: 1133.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I16 : ℝ := 1133.7
+
+/-- Mn XVII I17: 1224.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I17 : ℝ := 1224.1
+
+/-- Mn XVIII I18: 1320.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I18 : ℝ := 1320.3
+
+/-- Mn XIX I19: 1430.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I19 : ℝ := 1430.9
+
+/-- Mn II I2: 15.63999 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I2 : ℝ := 15.63999
+
+/-- Mn XX I20: 1537.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I20 : ℝ := 1537.2
+
+/-- Mn XXI I21: 1643.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I21 : ℝ := 1643.2
+
+/-- Mn XXII I22: 1788.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I22 : ℝ := 1788.7
+
+/-- Mn XXIII I23: 1879.873 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I23 : ℝ := 1879.873
+
+/-- Mn XXIV I24: 8140.7864 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I24 : ℝ := 8140.7864
+
+/-- Mn XXV I25: 8571.95438 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I25 : ℝ := 8571.95438
+
+/-- Mn III I3: 33.668 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I3 : ℝ := 33.668
+
+/-- Mn IV I4: 51.21 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I4 : ℝ := 51.21
+
+/-- Mn V I5: 72.41 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I5 : ℝ := 72.41
+
+/-- Mn VI I6: 95.604 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I6 : ℝ := 95.604
+
+/-- Mn VII I7: 119.203 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I7 : ℝ := 119.203
+
+/-- Mn VIII I8: 195.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I8 : ℝ := 195.5
+
+/-- Mn IX I9: 221.89 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mn_I9 : ℝ := 221.89
+
 /-- N I I1: 14.534 eV (NIST, nist-n). -/
 noncomputable abbrev nist_N_I1 : ℝ := 14.534
 

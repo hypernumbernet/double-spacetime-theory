@@ -4538,3 +4538,363 @@ dst = "0.046"
 method = "$2\\times 2$ $\\{3d^54s^2,3d^54p^2\\}$ CI"
 ref = "Cr_EA"
 summary = true
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn I"
+quantity = "I1"
+dst = "5.898"
+method = "near-limit RHF ($12s+9p+6d$, $3d^54s^2$)"
+ref = "Mn_I1"
+summary = true
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn I"
+quantity = "I1"
+dst = "6.690"
+method = "$2\\times 2$ $\\{3d^54s^2,3d^54p^2\\}$ CI"
+ref = "Mn_I1"
+summary = true
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn II"
+quantity = "I2"
+dst = "14.700"
+method = "near-limit RHF ($12s+9p+6d$, $3d^54s$)"
+ref = "Mn_I2"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn III"
+quantity = "I3"
+dst = "32.756"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I3"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn IV"
+quantity = "I4"
+dst = "50.500"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I4"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn V"
+quantity = "I5"
+dst = "71.770"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I5"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn VI"
+quantity = "I6"
+dst = "95.086"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I6"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn VII"
+quantity = "I7"
+dst = "117.356"
+method = "frozen-core multi-STO Fock"
+ref = "Mn_I7"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn VII"
+quantity = "I7"
+dst = "118.528"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I7"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn VIII"
+quantity = "I8"
+dst = "194.441"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I8"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn VIII"
+quantity = "I8"
+dst = "195.992"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Mn_I8"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn IX"
+quantity = "I9"
+dst = "219.813"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I9"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn IX"
+quantity = "I9"
+dst = "221.253"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Mn_I9"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn X"
+quantity = "I10"
+dst = "246.015"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I10"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XI"
+quantity = "I11"
+dst = "283.095"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I11"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XII"
+quantity = "I12"
+dst = "311.346"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I12"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XIII"
+quantity = "I13"
+dst = "340.407"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I13"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XIV"
+quantity = "I14"
+dst = "397.913"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I14"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XIV"
+quantity = "I14"
+dst = "399.862"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Mn_I14"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XIV"
+quantity = "I14"
+dst = "399.970"
+method = "$4\\times 4$ valence CI"
+ref = "Mn_I14"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XV"
+quantity = "I15"
+dst = "431.518"
+method = "frozen-core multi-STO Fock"
+ref = "Mn_I15"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XV"
+quantity = "I15"
+dst = "431.567"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Mn_I15"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XVI"
+quantity = "I16"
+dst = "1132.556"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Mn_I16"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XVI"
+quantity = "I16"
+dst = "1133.732"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Mn_I16"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XVII"
+quantity = "I17"
+dst = "1220.552"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Mn_I17"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XVII"
+quantity = "I17"
+dst = "1221.577"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Mn_I17"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XVIII"
+quantity = "I18"
+dst = "1310.983"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Mn_I18"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XIX"
+quantity = "I19"
+dst = "1434.233"
+method = "common-core DZ"
+ref = "Mn_I19"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XX"
+quantity = "I20"
+dst = "1531.108"
+method = "common-core DZ"
+ref = "Mn_I20"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XXI"
+quantity = "I21"
+dst = "1630.443"
+method = "common-core DZ"
+ref = "Mn_I21"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XXII"
+quantity = "I22"
+dst = "1764.387"
+method = "single determinant"
+ref = "Mn_I22"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XXII"
+quantity = "I22"
+dst = "1772.734"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Mn_I22"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XXIII"
+quantity = "I23"
+dst = "1861.549"
+method = "common-core"
+ref = "Mn_I23"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XXIII"
+quantity = "I23"
+dst = "1861.927"
+method = "Wilson $2s$"
+ref = "Mn_I23"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XXIV"
+quantity = "I24"
+dst = "8082.514"
+method = "6-term Hylleraas + recoil"
+ref = "Mn_I24"
+summary = false
+
+[[row]]
+z = 25
+element = "Mn"
+ion = "Mn XXV"
+quantity = "I25"
+dst = "8575.429"
+method = "Dirac $1s_{1/2}$"
+ref = "Mn_I25"
+summary = false
