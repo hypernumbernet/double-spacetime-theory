@@ -1,0 +1,151 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\geometry{margin=25mm}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{accent}{RGB}{25, 65, 115}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    pdftitle={Semiconductors in Double Spacetime Theory}
+}
+
+\title{\textbf{Semiconductors in Double Spacetime Theory:\\
+Pauli Blockade, Unified Relativistic Structure, and Nanostructure Predictions}}
+\author{Double Spacetime Theory (DST) Research Note}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Within the framework of Double Spacetime Theory (DST), semiconductors are not merely intermediate materials between metals and insulators. Rather, they represent a critical state in which flat-normal-chart quantum stationary equilibrium, $Q + V_E = E$, and $\mathrm{SU}(2)$ dual-spinor Pauli blockade lock valence electrons at the boundary between isotropic delocalization (metallic cohesion) and directional localization (covalent or molecular bonding). This note synthesizes the DST account of semiconductors across three layers: (i) the strict null baseline for ambient bulk semiconductors, (ii) DST-specific structural explanations including Period-3 Pauli blockade, pressure-induced $\beta$-Sn metallization, the two-layer separation between classical geometry and quantum equilibrium, and the signed-time Dirac operator $H_\Omega$, and (iii) falsifiable predictions in semiconductor nanostructures such as quantum dot rings and two-sublattice superlattices.
+\end{abstract}
+
+\section{Introduction and the Ambient Bulk Null Baseline}
+
+A central discipline of Double Spacetime Theory (DST) is to draw a sharp boundary between regimes where the theory must reproduce standard condensed-matter physics and regimes where genuinely distinct predictions emerge. In the charge channel of DST, the characteristic spacetime length is fixed by Lamb-shift observational bounds and the parameter-free hypothesis to
+\begin{equation}
+\ell_E = \ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}.
+\end{equation}
+At typical interatomic distances in solid-state semiconductors ($r \sim 10^{-10}\,\mathrm{m}$), the dimensionless ratio satisfies $\ell_Q / r \sim 10^{-26} \ll 1$. Consequently, the bounded electrostatic potential $V_E(r)$ coincides with the standard Coulomb potential to extraordinary precision.
+
+This establishes a strict \textbf{null baseline}: for bulk semiconductors such as $\mathrm{Si}$ and $\mathrm{GaAs}$ at ambient pressure and temperature, DST predicts no non-Coulombic anomalies in band gaps, lattice constants, or carrier mobilities. Reproducing standard band theory and density functional theory (DFT) results in this regime is a direct falsification requirement of the $\ell_Q$ hypothesis.
+
+\section{Pauli Blockade and Phase Bifurcation}
+
+Rather than postulating Bohr-like orbital conditions or ad hoc centrifugal barriers, DST constructs atomic shells and chemical bonding from flat-normal-chart \textbf{quantum stationary equilibrium},
+\begin{equation}
+Q + V_E = E,
+\end{equation}
+where $Q$ denotes the quantum curvature (kinetic) contribution arising from wavefunction spreading and $V_E$ is the bounded electrostatic potential, combined with the compact dual space $S^3 \cong \mathrm{SU}(2)$ carrying two orthogonal dual-spinor rays and $(2l+1)$ directional modes (yielding the principal shell capacity $2n^2$).
+
+\subsection{Core--Valence Separation and Directional Locking}
+
+The bifurcation between metallic, semiconducting, and molecular phases is governed by \textbf{Pauli blockade} between closed-shell core electrons and open-shell valence electrons:
+\begin{itemize}
+    \item \textbf{Repulsive $\mathrm{SU}(2)$ core:} Across the third period ($\mathrm{Na}$ through $\mathrm{Ar}$), the closed $\mathrm{Ne}$ core ($1s^2 2s^2 2p^6$) screens the nuclear charge while excluding valence electrons from the core region via $\mathrm{SU}(2)$ dual-spinor exclusion, acting as an effective repulsive core.
+    \item \textbf{Metallic delocalization ($Q$ minimization):} When delocalizing valence wavefunctions isotropically across the crystal lattice lowers $Q$ enough to reduce the total energy $E$ below that of isolated atoms, the solid condenses as a metal.
+    \item \textbf{Locking by Pauli blockade:} As the directional modes $(2l+1)$ of the open $3p$ dipole subshell become progressively occupied and blocked, valence electrons lose the freedom to lower $Q$ isotropically. A critical point is reached where directional covalent localization becomes energetically favored.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Phase bifurcation across Period-3 elements in DST.}
+\label{tab:period3}
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{Element} & \textbf{DST Electronic Feature} & \textbf{Pauli Blockade / Time-Layer State} & \textbf{Resulting Crystal Phase} \\
+\midrule
+$\mathrm{Na}, \mathrm{Mg}$ & $3s^1$ / $3s^2$ (near-degenerate $p$-subshell correlation) & $3p$ directional modes unblocked & Isotropic delocalization; bcc / hcp metals \\
+$\mathrm{Al}$ ($Z=13$) & Open $3p$ dipole subshell; ionization inversion & $3:2:1$ Pauli blockade & Incomplete directional locking; isotropic fcc metal \\
+$\mathrm{Si}$ ($Z=14$) & Hund's rule $3p^2\ ({}^3P_0)$; half-filled anion $\mathrm{Si}^-$ & Complete $3:2:1:0$ Pauli blockade & Isotropic delocalization halted; diamond-type covalent semiconductor \\
+$\mathrm{P}$ ($Z=15$) & Half-filled $3p^3\ ({}^4S^\circ_{3/2})$ & Equatorial bipyramidal negative-time-layer intrusion & Departure from 3D covalent network; molecular $\mathrm{P}_4$ and layered black phosphorus \\
+$\mathrm{S}$ ($Z=16$) & Post-half-filled $3p^4\ ({}^3P_2)$; four-stage Pauli--Stark sign rule & Deep $D_{14h}$ negative-time-layer intrusion & Molecular $\alpha$-$\mathrm{S}_8$ at ambient pressure; $\beta$-Po metal under high pressure \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pressure-Induced Semiconductor-to-Metal Transition}
+
+Compressing crystalline $\mathrm{Si}$ under high pressure reduces the atomic volume $V$ and forces localized covalent wavefunctions into tighter confinement, sharply increasing the quantum curvature contribution $Q$. At a critical volume, the balance in $Q + V_E = E$ shifts so that breaking the $3:2:1:0$ Pauli blockade and delocalizing the valence electrons yields a lower total energy than maintaining directional bonds. In DST, the pressure-induced transition of $\mathrm{Si}$ into the high-coordination $\beta$-$\mathrm{Sn}$ metallic phase is thus unified as a volume-driven release of Pauli blockade.
+
+\section{DST-Specific Structural Explanations}
+
+\subsection{Classical Geometric Skeleton vs.\ Quantum Equilibrium}
+
+In the classical limit ($\hbar \to 0$), the bounded charge-channel potential
+\begin{equation}
+V_E(r) = \frac{k q_1 q_2}{4\ell_E}\bigl(1 - \cos^4 \beta_E\bigr)
+\end{equation}
+contains scale-invariant static theorems expressed in units of $\ell_E$. These include zero-tangential-force covalent bond angles ($180^\circ \to 120^\circ \to 109.47^\circ$, the ideal tetrahedral angle), radial stiffness $S(r) = r^{-2}\,d\kappa/dr > 0$ circumventing Earnshaw's theorem, and two-shell reconstruction of the zincblende lattice shared by III--V and II--VI compound semiconductors.
+
+Crucially, however, real semiconductor crystals do not collapse into classical quartic spherical troughs at scale $\ell_E$. Three normalization-independent spectral exclusion theorems (the Herbst--Salpeter uniform lower bound, the Dirac--Coulomb min--max lower bound, and the isolated-trough zero-bound-state theorem) rigorously exclude classical trough capture. DST therefore enforces a clean two-layer separation: the tetrahedral and zincblende geometries appear as a scale-invariant classical skeleton, while physical crystals are assembled as quantum stationary equilibria $Q + V_E = E$ supported on the $\mathrm{SU}(2)$ Pauli exclusion core.
+
+\subsection{Signed-Time Dirac Field \texorpdfstring{$H_\Omega$}{H\_Omega} and Topological Semiconductors}
+
+In heavy-element and narrow-gap semiconductors ($\mathrm{Ge}$, $\mathrm{GaAs}$, $\mathrm{InSb}$, $\mathrm{HgTe}$), spin--orbit splitting of the valence band and band inversion govern electronic properties. DST derives these relativistic effects directly from the flat-normal-chart signed-time Dirac Hamiltonian shared with the gravitational sector:
+\begin{equation}
+H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m c^2 \Omega \beta_D,
+\end{equation}
+which intrinsically contains $g = 2$ minimal electromagnetic coupling without adding spin--orbit terms ad hoc.
+
+This operator reveals a structural isomorphism between topological insulators and strong-field DST spacetime. In topological semiconductors, band inversion reverses the sign of the effective mass term across a boundary, binding Jackiw--Rebbi chiral surface states. In DST, the signed-time factor $\Omega = \cos\beta$ changes sign across a discrete time-reversal barrier, flipping the sign of the mass term $m c^2 \Omega \beta_D$ and automatically binding area-law Jackiw--Rebbi chiral surface modes. Topological edge conduction and time-reversal barrier conduction are thus two realizations of the same mathematical mechanism.
+
+\section{Falsifiable Predictions in Semiconductor Nanostructures}
+
+While bulk ambient semiconductors obey the null baseline, \textbf{semiconductor nanostructures}---specifically $N$-site quantum dot rings and one-dimensional superlattices---offer precise control over site number $N$, potential profiles, and spin readout, making them prime platforms for testing the discrete algebraic sector of DST.
+
+\subsection{Arithmetic Contextuality in Quantum Dot Rings}
+
+A periodic $N$-site semiconductor quantum dot ring is algebraically isomorphic to the discrete Heisenberg--Weyl pair $(X_N, Z_N)$ on the discrete dual circle $\mathbb{Z}/N\mathbb{Z}$, where $X_N$ acts as lattice translation and $Z_N$ as Bloch-momentum shift. Applying divisibility projectors $(P_{p,k}, \widetilde{P}_{p,k})$ in both site and Bloch-momentum bases yields a number-theoretic selection rule for contextuality:
+\begin{itemize}
+    \item \textbf{Prime-power site numbers} (e.g., $N = 2^n$ or $N = 9 = 3^2$): Every quantum state admits a noncontextual (classical) joint probability model, bounding the CHSH score by $S \le 2$.
+    \item \textbf{Composite site numbers with distinct prime factors} (minimal case $N = 6 = 2 \times 3$): Arithmetic contextuality activates, with the maximum CHSH value determined solely by the two smallest prime factors $p < q$:
+    \begin{equation}
+    M_N = 2\sqrt{1 + s(p)\,s(q)}, \qquad s(p) = \frac{2\sqrt{p-1}}{p}.
+    \end{equation}
+    For $N = 6$, this jumps to $M_6 = 2(1+\sqrt{2})/\sqrt{3} \approx 2.787694 > 2$.
+\end{itemize}
+
+\subsection{Null-Point Exclusion \texorpdfstring{($4 \nmid N$)}{(4 does not divide N)} and Sublattice Noncommutativity}
+
+To avoid null lattice points ($\cos\beta = 0$) on the discrete dual circle, DST excludes multiples of $4$ from the lattice resolution ($4 \nmid N$). Under same-angle refinement approaching the continuum limit, fixed odd divisibility tests converge to the identity operator $I$ and trivialize. However, along the even branch $N \equiv 2 \pmod 4$, the half-turn polarity involution $T_{1/2}$ and the $\bmod\,2$ noncommuting projector pair $[S, R_2] \neq 0$ survive all the way to the continuum limit. Two-sublattice (A/B) semiconductor superlattices and SSH-like quantum dot chains provide a direct laboratory arena to test this distinction between $4 \mid N$ and $N \equiv 2 \pmod 4$.
+
+\subsection{CPTP Calibrated Readout and Polarity Inversion}
+
+In DST's two-layer effect algebra, internal Weyl geometry alone does not fix measurement-apparatus phase calibration or dephasing visibility. Coupling a quantum dot register to an ancilla spin qubit subject to spin-occupation conservation and eigenbasis phase-alignment calibration singles out a unique linear CPTP readout channel $\mathcal{C}_W$ extracting the transverse expectation $z(D) = \operatorname{Tr}(DX) + i\operatorname{Tr}(DY)$, together with a strict trace-distance error bound for imperfect calibration. In a negative-time regime ($\Omega < 0$), probabilities remain strictly nonnegative in $[0,1]$, while the real readout component $\Omega_m = \cos\beta_m$ flips sign, inverting the $X = +1$ outcome probability $(1 + \Omega_m)/2$ between positive- and negative-time layers.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of DST nanostructure testbeds and falsifiable signatures.}
+\label{tab:nanostructures}
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Test Theme} & \textbf{Semiconductor Implementation} & \textbf{DST Prediction / Check} \\
+\midrule
+Arithmetic contextuality & Periodic $N$-site semiconductor quantum dot ring & Classical bound ($\le 2$) for prime powers ($N = 9$); jump to $M_6 \approx 2.787694$ for composite $N = 6$ \\
+Null-point exclusion ($4 \nmid N$) & Two-sublattice (A/B) superlattice or SSH-like dot chain & Odd divisibility tests trivialize under refinement; $\bmod\,2$ noncommuting pair $[S, R_2] \neq 0$ survives only for $N \equiv 2 \pmod 4$ \\
+CPTP calibrated readout & Quantum dot register coupled to an ancilla spin qubit & Unique linear CPTP channel $\mathcal{C}_W$ from transverse $(X,Y)$ readout; strict trace-distance bound under phase-calibration error \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Open Problems}
+
+Several foundational semiconductor phenomena remain to be formulated from first principles within DST:
+\begin{enumerate}
+    \item \textbf{Substitutional doping:} Modeling how replacing a $\mathrm{Si}$ atom with $\mathrm{B}$ ($p$-type) or $\mathrm{P}$ ($n$-type) locally perturbs the $3:2:1:0$ Pauli blockade to generate shallow impurity levels and carrier statistics.
+    \item \textbf{Excitons:} Describing electron--hole bound states as composite $\mathrm{SU}(2)$ dual-spinor equilibria on the flat normal chart.
+    \item \textbf{Depletion-layer dynamics:} Deriving $p$--$n$ junction space-charge equilibrium and transport directly from flat-normal-chart stationary equilibrium and discrete Weyl pairs.
+\end{enumerate}
+
+\end{document}
