@@ -1,12 +1,12 @@
-\documentclass[a4paper]{article}
+\documentclass[a4paper,11pt]{article}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{amsthm}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{geometry}
 \usepackage{microtype}
-\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 
 \geometry{margin=25mm}
@@ -22,161 +22,275 @@
 \makeatother
 \emergencystretch=3em
 \hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-\definecolor{primary}{RGB}{22, 62, 110}
-\definecolor{accent}{RGB}{0, 115, 130}
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}[proposition]{Remark}
 
-\hypersetup{
-  pdftitle={Metals in Double Spacetime Theory: Unified Explanations and Falsifiable Predictions}
-}
+\title{Metallic Matter in Double Spacetime Theory:\\
+Unifying Explanations, Rigorous Spectral Bounds,\\
+and Falsifiable Predictions Across Extreme Regimes}
 
-\title{\textbf{\textcolor{primary}{Metals in Double Spacetime Theory:\\Unified Explanations, Null Baselines, and Falsifiable Predictions}}}
-\author{Double Spacetime Theory Research Notes}
-\date{}
+\author{https://github.com/hypernumbernet}
+\date{\today}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-We examine the physics of metals within the framework of Double Spacetime Theory (DST), drawing a sharp boundary between regimes where DST reproduces standard solid-state physics and regimes where it yields distinct unifying explanations and falsifiable predictions. Because Lamb-shift constraints fix the parameter-free charge spacetime length to $\ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}$, DST predicts a strict null baseline for ambient-pressure metals: no non-Coulomb anomalies appear in ordinary lattice constants or electrical conductivity. Beyond this baseline, DST unifies metallic cohesion, shell closure, Pauli occlusion, and relativistic heavy-metal effects under a single algebraic and geometric architecture consisting of $\mathrm{SU}(2)$ dual spinors, flat-chart quantum stationary equilibrium $Q + V_E = E$, and the signed-time Dirac operator $H_\Omega$. Finally, we identify four concrete frontiers where DST diverges from standard condensed-matter and gravitational theory: (i) Jackiw--Rebbi chiral conduction surfaces induced by spacetime time-reversal barriers in dense astrophysical crusts, (ii) a point-charge shift of the supercritical Dirac--Coulomb threshold to $Z_{\mathrm{crit}} = 137.31$, (iii) arithmetic contextuality and $\bmod\,2$ selection rules in mesoscopic metal rings governed by discrete Weyl pairs, and (iv) an exact gravity--decoherence--heating inequality $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ for metallic nanoresonator interferometry.
+Double Spacetime Theory (DST) formulates gravitation, nuclear binding, electromagnetism, and quantum mechanics on a flat ordinary chart using the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$, the bounded signed time factor $\Omega = \cos\beta \in [-1,1]$, and discrete dual-circle arithmetic. In this paper, we establish what DST uniquely explains and uniquely predicts for metallic matter. First, we draw a sharp ambient-pressure null baseline: because hydrogen $2s$--$2p$ Lamb-shift bounds restrict the electromagnetic characteristic length to $\ell_E < 2.5 \times 10^{-7}\,\mathrm{fm}$ and fix the parameter-free DST charge-spacetime length to the Reissner--Nordstr\"om scale $\ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}$, room-temperature, ambient-pressure metals exhibit no non-Coulomb deviations in lattice constants or conductivity. Three normalization-independent spectral theorems (Herbst--Salpeter, Dirac--Coulomb min--max, and isolated-trough zero-bound-state theorems) rigorously exclude the classical ($\hbar \to 0$) quartic spherical trough from stationary quantum states and guarantee the stability of all naturally occurring heavy metals and actinides. Second, we show how DST unifies metallic cohesion, the metal--nonmetal boundary across $\mathrm{Li}$--$\mathrm{P}$ (including Pauli-blockade ratios and high-pressure $\beta$-$\mathrm{Sn}$ metallization), heavy-element relativistic effects, Faraday-bivector electromagnetic response, and thermal radiation within a single geometric and algebraic architecture. Third, we derive four falsifiable predictions where DST diverges from standard condensed-matter and gravitational frameworks: (1) automatic emergence of Jackiw--Rebbi chiral conduction surfaces on static time-reversal barriers in high-density degenerate electron crusts, (2) a point-charge shift of the superheavy supercritical diving threshold to $Z_{\mathrm{crit}}\alpha = 1.0020$ ($Z_{\mathrm{crit}} = 137.31$), (3) arithmetic contextuality and calibration-bounded CPTP readout in mesoscopic metallic rings governed by discrete Weyl pairs $(X_N, Z_N)$ under the null-lattice exclusion rule $4 \nmid N$, and (4) a strict force--decoherence--heating inequality $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ for metallic nanoresonators and levitated superconducting microspheres. We conclude with a verification status ledger separating Lean~4 algebraic proofs, Python numerical checks, and open problems such as Cooper-pair superconductivity.
 \end{abstract}
 
-\section{\textcolor{primary}{Introduction}}
+\tableofcontents
+\vspace{1em}
 
-Standard solid-state physics describes metals by combining non-relativistic or relativistic quantum mechanics, the spin--statistics theorem, crystallographic symmetry, and density-functional or band-structure approximations as distinct ingredients. Double Spacetime Theory (DST) reformulates fundamental interactions on a flat ordinary chart without a curved background spacetime manifold, pairing a non-compact ordinary frame with a compact dual frame $S^3 \cong \mathrm{SU}(2)$ inside the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$.
+\section{Introduction}
 
-A disciplined physical evaluation of DST in condensed matter requires separating three layers:
+Standard condensed-matter physics achieves extraordinary quantitative accuracy by assembling several distinct theoretical ingredients: non-relativistic or relativistic quantum mechanics, the spin--statistics theorem for Pauli exclusion, Coulomb electrostatics, Bloch's theorem on periodic lattices, and external coupling to classical or semiclassical gravity. Double Spacetime Theory (DST) offers an alternative, unified foundation built directly on a flat ordinary chart without curved background spacetime manifolds. Its core algebraic structure is the 16-dimensional biquaternion Clifford algebra $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$, paired with a compact internal dual sphere $S^3 \cong \mathrm{SU}(2)$ and a discrete dual circle $\mathbb{Z}/N\mathbb{Z}$.
+
+When applying DST to metals, a disciplined theoretical analysis must separate two questions that are frequently conflated in alternative frameworks:
 \begin{enumerate}
-  \item \textbf{Ambient-pressure null baseline:} Where the theory must coincide with established metallic phenomenology, and how any deviation would falsify its parameter-free scale.
-  \item \textbf{Unified structural explanations:} How known metallic properties (shell closure, metallic versus covalent bonding, and heavy-element relativistic effects) emerge from a single set of DST principles.
-  \item \textbf{Falsifiable predictions:} Extreme astrophysical, superheavy, mesoscopic, and quantum-gravitational regimes in which DST makes quantitative predictions that differ from standard solid-state physics and general relativity.
+  \item \textbf{Where must DST reproduce standard solid-state physics exactly?} Identifying the parameter-free null baseline prevents spurious claims of non-Coulomb anomalies in ordinary laboratory metals.
+  \item \textbf{Where does DST provide either a unified structural explanation or a genuinely falsifiable prediction that departs from standard theory?}
 \end{enumerate}
 
-\section{\textcolor{primary}{Ambient-Pressure Null Baseline}}
+This paper provides a self-contained answer to both questions. Section~\ref{sec:null_baseline} establishes the ambient-pressure null baseline and the three rigorous spectral bounds that exclude classical trough localization while guaranteeing the stability of heavy metals. Section~\ref{sec:explanations} systematizes DST's unifying explanations for shell closure, metallic cohesion, the $\mathrm{Li}$--$\mathrm{P}$ metal--nonmetal boundary, heavy-metal relativistic effects, and electromagnetic/thermal responses, while explicitly marking superconductivity as an open problem. Section~\ref{sec:predictions} develops four concrete, falsifiable predictions across extreme gravitational, nuclear-charge, mesoscopic, and quantum-gravity regimes. Section~\ref{sec:roadmap} compiles a comparative overview, a verification status ledger (Lean~4 vs.\ Python vs.\ open work), and a quantitative falsification roadmap.
 
-In DST, the electrostatic (charge) channel is governed by the same hyperbolic constitutive law and bounded pair potential that regulate gravity and nuclear forces:
+\section{The Ambient-Pressure Null Baseline and Rigorous Spectral Bounds}
+\label{sec:null_baseline}
+
+\subsection{Bounded Charge-Channel Potential and the Parameter-Free Scale \texorpdfstring{$\ell_Q$}{ell\_Q}}
+
+In DST, every interaction channel is governed by the hyperbolic constitutive law linking the internal frame angle $\beta(r)$ to a dimensionless potential $U = \ell/r$:
 \begin{equation}
-  V_E(r) = \frac{k q_1 q_2}{4\ell_E}\left(1 - \cos^4\beta_E(r)\right), \qquad
-  \sinh^2\left(\frac{\beta_E}{\sqrt{2}}\right) = \frac{\ell_E}{r},
+  \sinh^2\!\left(\frac{\beta(r)}{\sqrt{2}}\right) = \frac{\ell}{r}, \qquad \Omega(r) = \cos\beta(r) \in [-1,1],
+  \label{eq:constitutive}
 \end{equation}
-where $k = 1/(4\pi\varepsilon_0)$ and $\ell_E$ is the electromagnetic characteristic length. In the weak-field regime ($\beta_E \ll 1$), $1 - \cos^4\beta_E \approx 2\beta_E^2 \approx 4\ell_E/r$, recovering the standard Coulomb potential $V_E(r) \approx k q_1 q_2 / r$.
-
-Precision spectroscopic measurements of the hydrogen $2s\text{--}2p$ Lamb shift impose stringent upper bounds on $\ell_E$, ruling out both the reduced Compton wavelength and the classical electron radius. In the parameter-free formulation of DST, the charge spacetime length is fixed to the Reissner--Nordstr\"om-like scale
+where $\Omega = \cos\beta$ is the \textbf{signed time factor}, retaining its sign across each time-reversal barrier $\beta = (n + \tfrac{1}{2})\pi$. In the electrostatic (charge) channel with characteristic length $\ell_E$, the bounded pair potential and modulated force between charges $q_1, q_2$ are
 \begin{equation}
-  \ell_E = \ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m},
+  V_E(r) = \frac{k q_1 q_2}{4\ell_E}\left(1 - \cos^4\beta_E(r)\right), \qquad F_E(r) = \kappa(\beta_E)\,\frac{k q_1 q_2}{r^2},
+  \label{eq:ve_fe}
 \end{equation}
-where $\alpha$ is the fine-structure constant and $\ell_P$ is the Planck length.
+with modulation factor
+\begin{equation}
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}.
+\end{equation}
+For opposite-sign charges ($q_1 q_2 = -Z e^2 < 0$), $\Omega_E$ changes sign at the time-reversal barriers $r_{E,n}^{\mathrm{null}} = \ell_E / \sinh^2\bigl((n + \tfrac{1}{2})\pi/\sqrt{2}\bigr)$, the outermost lying at $r_{E,0}^{\mathrm{null}} \approx 0.5458\,\ell_E$, where $V_E(r)$ forms a smooth quartic spherical trough of depth $-Z k e^2 / (4\ell_E)$.
 
-At typical metallic interatomic spacings ($r \sim 10^{-10}\,\mathrm{m}$), the dimensionless ratio $\ell_Q / r \sim 10^{-26}$ renders $\beta_E$ vanishingly small. Consequently, DST establishes a \textbf{strict null baseline}: under ambient laboratory conditions, the bounded electrostatic potential introduces no measurable deviations in metallic lattice constants, cohesive energies, or electrical conductivity. The absence of non-Coulomb electromagnetic anomalies in ordinary metals is therefore a necessary consistency condition of the $\ell_E = \ell_Q$ hypothesis.
+However, precision atomic spectroscopy imposes severe upper bounds on $\ell_E$:
+\begin{itemize}
+  \item The total hydrogen $2s$--$2p$ Lamb shift requires $\ell_E < 0.0256\,\mathrm{fm}$.
+  \item A $10\,\mathrm{kHz}$ residual bound tightens this to $\ell_E < 2.5 \times 10^{-7}\,\mathrm{fm}$.
+\end{itemize}
+These bounds decisively exclude both the reduced electron Compton wavelength ($\ell_C = \hbar/(m_e c) \approx 386.16\,\mathrm{fm}$) and the classical electron radius ($r_{\mathrm{cl}} \approx 2.818\,\mathrm{fm}$) as candidates for $\ell_E$. Instead, DST fixes the parameter-free charge-spacetime length to the Reissner--Nordstr\"om length corresponding to the gravitational radius $\ell_G = GM/c^2$:
+\begin{equation}
+  \ell_Q = \frac{\sqrt{G k}\,e}{c^2} = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m} \qquad \left(\lambda_Q = \frac{\ell_Q}{a_0} \approx 2.609 \times 10^{-26}\right).
+\end{equation}
 
-\section{\textcolor{primary}{DST-Specific Unifying Explanations of Metallicity}}
+\begin{proposition}[Ambient-Pressure Null Baseline for Metals]
+At metallic interatomic spacings $r \sim 10^{-10}\,\mathrm{m}$, the dimensionless charge-channel ratio satisfies $\ell_Q / r \sim 10^{-26} \ll 1$, so $\beta_E \ll 1$ and $V_E(r) = k q_1 q_2 / r + O(\ell_Q / r^2)$. Consequently, DST predicts \emph{zero measurable non-Coulomb deviation} in the equilibrium lattice constants, cohesive energies, Fermi surfaces, or electrical conductivities of ordinary room-temperature, ambient-pressure metals.
+\end{proposition}
 
-Although ambient metallic observables match standard calculations, DST derives them from a markedly different conceptual foundation.
+Rather than a weakness, this null baseline serves as a strict falsification criterion for the parameter-free $\ell_Q$ hypothesis: any confirmed non-Coulomb electrostatic anomaly at atomic or metallic scales would falsify $\ell_E = \ell_Q$.
 
-\subsection{\textcolor{accent}{Dual-Spinor Shell Closure and Pauli Occlusion}}
+\subsection{Three Rigorous Spectral Bounds and Heavy-Metal Stability}
 
-Rather than introducing antisymmetrization on an abstract Hilbert space as an independent postulate, DST counts electronic shell capacities from the compact dual space $S^3 \cong \mathrm{SU}(2)$. The principal shell capacity $2n^2$ arises from pairing the $(2l+1)$ directional angular-momentum modes with two orthogonal dual-spinor rays on $\mathrm{SU}(2)$.
+Because $V_E(r)$ forms a deep classical trough of depth $-Z k e^2/(4\ell_E)$ at $r \approx 0.5458\,\ell_E$, one must rigorously establish that electrons in heavy metals (such as $\mathrm{Au}$ at $Z=79$, $\mathrm{Hg}$ at $Z=80$, $\mathrm{Pb}$ at $Z=82$, or $\mathrm{U}$ at $Z=92$) cannot collapse into the trough. Localizing an electron to scale $\ell_E \ll \ell_C$ requires relativistic kinetic energy $T_{\mathrm{rel}} = \sqrt{(\hbar c / \ell_E)^2 + (m_e c^2)^2} - m_e c^2$, which overwhelms the trough depth. Beyond heuristic uncertainty estimates, DST establishes three normalization-independent spectral exclusion theorems from the pointwise Coulomb domination $0 \le V_1(r) < \min(1/r,\, 1/(4\ell_E))$:
 
-Atomic binding and metallic cohesion are formulated on the flat ordinary chart via quantum stationary equilibrium without Bohr orbit conditions or ad hoc centrifugal terms:
+\begin{enumerate}
+  \item \textbf{Herbst--Salpeter uniform lower bound ($Z \le 87$):} For an $N$-electron relativistic system, the ground-state energy obeys the $\ell_E$-independent lower bound
+  \begin{equation}
+    E_{\mathrm{rel}}(N) \ge -N m_e c^2 \left(1 - \sqrt{1 - \left(\frac{\pi Z \alpha}{2}\right)^2}\right) \qquad (Z \le 87),
+  \end{equation}
+  immediately guaranteeing relativistic stability across all non-radioactive heavy metals including gold, mercury, and lead.
+  \item \textbf{Dirac--Coulomb min--max lower bound ($Z \le 137$):} The single-particle Dirac spectrum remains bounded below by $m_e c^2\sqrt{1 - (Z\alpha)^2}$ throughout $Z \le 137$, with the supercritical diving threshold shifted slightly above $Z\alpha = 1$ at $\ell_E = \ell_Q$ (analyzed in Section~\ref{sec:pred_superheavy}).
+  \item \textbf{Isolated-trough zero-bound-state theorem ($r \le 4\ell_E$):} When restricted to the isolated trough well $r \le 4\ell_E$, no quantum bound state exists up to $Z \le 302$ under the Salpeter--Sobolev inequality and up to $Z \le 528$ under radial Dirac Pr\"ufer-angle analysis.
+\end{enumerate}
+
+Together, these three theorems rigorously exclude classical point-charge troughs, static polyhedra, and classical covalent squares as $\hbar \to 0$ critical points of $V_E$. All real atomic shells and metallic solids must therefore emerge from quantum stationary equilibrium on the flat ordinary chart.
+
+\section{DST-Specific Explanations: Unifying the Architecture of Metals}
+\label{sec:explanations}
+
+While ambient-pressure numerical observables match standard Coulomb quantum mechanics, DST reconstructs the conceptual pillars of metallic matter from a single algebraic and geometric framework.
+
+\subsection{Geometric Origin of Shell Closure, Metallic Cohesion, and the \texorpdfstring{$\mathrm{Li}$--$\mathrm{P}$}{Li--P} Boundary}
+
+In DST, quantum states live on the product of the compact dual spinor space $S^3 \cong \mathrm{SU}(2)$ ($\mathbb{C}^2$) and the discrete dual circle $\mathbb{Z}/N\mathbb{Z}$, projecting onto the flat ordinary chart through the future light-cone filter $m(u)$. Without invoking Bohr quantization conditions ($pr = n\hbar$) or ad hoc centrifugal barriers, quantum binding arises from the stationary quantum equilibrium on the flat ordinary chart:
 \begin{equation}
   Q + V_E = E,
 \end{equation}
-where $Q$ represents the quantum potential (kinetic spreading contribution) of the wavefunction. In this framework, metallic bonding occurs when delocalizing valence wavefunctions across a crystal lattice lowers $Q$ more than it raises the electrostatic core--valence energy $V_E$. Furthermore, the transition between directional covalent semiconductors and isotropic metals is quantified by \textbf{Pauli occlusion} of open-shell directional modes: for example, the $3:2:1$ Pauli occlusion in aluminum stabilizes face-centered cubic (fcc) metallic cohesion, whereas the complete $3:2:1:0$ Pauli occlusion in silicon favors the diamond-type semiconductor at ambient pressure before transitioning to $\beta$-Sn metallization under compression.
+where $Q$ is the quantum-potential / kinetic curvature contribution of the delocalized amplitude. The principal shell capacities $2, 8, 18, 32$ (generally $2n^2$) are counted directly as the pairing of $(2l+1)$ directional angular modes ($l = 0, 1, 2, 3$) with two orthogonal dual-spinor rays in $\mathbb{C}^2$.
 
-\subsection{\textcolor{accent}{Two-Layer Separation of Classical Rigidity and Quantum Cohesion}}
-
-In the classical limit ($\hbar \to 0$), the bounded potential $V_E(r)$ exhibits an outermost time-reversal barrier at $r_{E,0}^{\mathrm{null}} \approx 0.5458\,\ell_E$ ($\beta_E = \pi/2$), forming a flat-bottomed quartic spherical groove of depth $-Zke^2/(4\ell_E)$. This classical sector contains scale-invariant structural theorems, including Earnshaw-breaking rigidity $S(r) = r^{-2}\,d\kappa/dr > 0$, two-shell restoration (stabilizing rock-salt and CsCl-type geometries), and crystallographic restrictions excluding five-fold symmetry axes.
-
-However, spectral exclusion theorems in DST prove that an isolated quartic spherical groove at scale $\ell_Q$ supports no quantum bound states, because relativistic kinetic localization energy vastly exceeds the groove depth. Real metallic crystals are therefore strictly separated from the $\hbar \to 0$ classical critical manifold and are assembled solely by quantum stationary equilibrium $Q + V_E = E$.
-
-\subsection{\textcolor{accent}{Relativistic Heavy Metals via the Signed-Time Dirac Field}}
-
-For $d$- and $f$-block transition metals and heavy metals (such as gold, mercury, and lead), relativistic orbital contraction and spin--orbit coupling are essential. In DST, these effects are governed by the same flat-chart signed-time Dirac Hamiltonian that describes fermions in strong gravitational fields:
-\begin{equation}
-  H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m\Omega\beta_D,
-\end{equation}
-where $\Omega = \cos\beta \in [-1,1]$ is the signed time factor. Because $H_\Omega$ internally incorporates $g = 2$ minimal electromagnetic coupling, heavy-metal relativistic chemistry and gravitational spin dynamics are unified within a single self-adjoint operator.
-
-\section{\textcolor{primary}{Four Falsifiable Predictions Beyond Standard Solid-State Physics}}
-
-When metallic electronic systems are pushed into strong-field, superheavy, mesoscopic, or quantum-gravitational regimes, DST yields four sharp predictions that depart from standard theory.
-
-\subsection{\textcolor{accent}{Jackiw--Rebbi Chiral Conduction Surfaces at Time-Reversal Barriers}}
-
-In the signed-time Dirac operator $H_\Omega$, a discrete time-reversal barrier where $\Omega = \cos\beta$ changes sign from positive to negative binds \textbf{Jackiw--Rebbi-type chiral surface modes} (mid-gap states) whose degeneracy follows an area law.
-
-In conventional condensed matter, such chiral boundary states require engineered band inversions in topological insulators or Weyl semimetals. In DST, however, \emph{spacetime itself} supplies the sign inversion of $\Omega$ inside horizonless compact objects (multilayer twist stars). Consequently, an ordinary degenerate electron gas or dense metallic crust crossing a gravitational time-reversal barrier automatically forms a topological chiral conduction sheet along the barrier surface. Outside the barrier, the coordinate speed limit $c\Omega^2$ drops sharply; inside the negative-time layer ($\Omega < 0$), both the universal release acceleration
-\begin{equation}
-  a_i = -\Omega^3 c^2 \partial_i \Omega
-\end{equation}
-and geodetic spin precession reverse sign, altering magnetohydrodynamic transport and magnetic-field anchoring relative to general-relativistic compact stars.
-
-\subsection{\textcolor{accent}{Supercritical Dive Shift in Superheavy Metallic Systems (\texorpdfstring{$Z \approx 137$}{Z approx 137})}}
-
-In the standard point-nucleus Dirac--Coulomb problem, the ground-state energy $m_e c^2\sqrt{1 - (Z\alpha)^2}$ breaks down at $Z\alpha = 1$ ($Z = 137.036$), requiring finite nuclear size for regularization. In DST, the bounded electrostatic potential $V_E(r)$ with $\ell_E = \ell_Q$ establishes a rigorous Dirac--Coulomb min-max lower bound already at the point-charge level.
-
-As a result, the supercritical dive threshold shifts upward to
-\begin{equation}
-  Z_{\mathrm{crit}}\alpha = 1.0020 \quad \Longrightarrow \quad Z_{\mathrm{crit}} = 137.31.
-\end{equation}
-This provides a theory-specific regularization benchmark for inner-shell electronic structure in superheavy elements and heavy-ion collision quasi-molecules.
-
-\subsection{\textcolor{accent}{Arithmetic Contextuality in Mesoscopic Metal Rings}}
-
-The discrete dual circle $\mathbb{Z}/N\mathbb{Z}$ in DST carries the discrete Heisenberg--Weyl pair $(X_N, Z_N)$, which is mathematically isomorphic to the lattice translation operator $X_N$ and reciprocal-lattice (Bloch momentum) shift operator $Z_N$ on a periodic $N$-site mesoscopic metal ring (Aharonov--Bohm ring) or quantum-dot array.
-
-Applying DST's extended quantum logic to divisibility tests on site and momentum labels yields a number-theoretic selection rule absent from standard Bloch theory:
+Applying this core--valence separation and dual-spinor shell closure systematically across the elements $\mathrm{H}$ through $\mathrm{P}$ clarifies how DST distinguishes metallic cohesion from directional covalent and molecular solids:
 \begin{itemize}
-  \item \textbf{Prime-power versus composite site counts:} When the ring size $N$ is a prime power (e.g., $N = 9$), all divisibility-test statistics admit a non-contextual classical probability model. As soon as $N$ possesses at least two distinct prime factors (minimally $N = 6 = 2 \times 3$), the CHSH correlation violates the classical bound of $2$, reaching a maximum value of $2.787694$ determined solely by the two smallest prime factors $p < q$.
-  \item \textbf{Null-point exclusion and $\bmod\,2$ survival:} To avoid the null lattice points $\cos\beta = 0$, DST enforces $4 \nmid N$. Under same-angle continuum refinement, all fixed odd divisibility tests strongly converge to the identity operator $I$ and become trivial, whereas along the doubled branch $N = 2 \times \text{odd}$, a single non-commuting $\bmod\,2$ projection pair $[S, R_2] \neq 0$ survives in the limit. Mesoscopic metal rings with $N \equiv 2 \pmod 4$ thus offer a direct laboratory testbed for DST's discrete dual algebra.
+  \item \textbf{Alkali metals ($\mathrm{Li}, \mathrm{Na}$):} Closed dual-spinor core shells screen the nucleus and repel valence amplitude via Pauli exclusion. A single valence $s$ electron lowers its quantum curvature $Q$ substantially by delocalizing across the lattice, driving isotropic body-centered cubic (bcc) metallic cohesion.
+  \item \textbf{Alkaline-earth metals ($\mathrm{Be}, \mathrm{Mg}$):} Despite closed $2s^2$ / $3s^2$ subshells, near-degenerate $s$--$p$ correlation enables valence delocalization and stabilizes hexagonal close-packed (hcp) metallic cohesion.
+  \item \textbf{Polyvalent metals ($\mathrm{Al}$):} Opening of the $3p$ dipole subshell yields a $3:2:1$ Pauli-blockade pattern across directional modes, favoring face-centered cubic (fcc) metallic cohesion over directional covalent networks.
+  \item \textbf{Semiconductor-to-metal transition ($\mathrm{Si}$):} A complete $3:2:1:0$ Pauli blockade locks $\mathrm{Si}$ into a directional diamond-type covalent semiconductor at ambient pressure, whereas volume compression shifts the $Q + V_E$ balance into a delocalized high-pressure $\beta$-$\mathrm{Sn}$ metallic phase.
+  \item \textbf{Nonmetallic bifurcation ($\mathrm{P}$):} Half-filled $3p^3$ ($^4S^\circ_{3/2}$) shells with equatorial bipyramidal negative-time-layer intrusion stabilize directional molecular ($\mathrm{P}_4$) and layered (black phosphorus) structures rather than isotropic metallic bonding.
 \end{itemize}
 
-\subsection{\textcolor{accent}{Gravity--Decoherence--Heating Inequality in Metallic Nanoresonators}}
+\subsection{Two-Tier Separation of Classical Crystal Geometry and Quantum Cohesion}
 
-Modern interferometry experiments with levitated metallic nanoparticles and superconducting microspheres probe whether gravity induces wavefunction collapse. From linear completely positive trace-preserving (CPTP) channels constrained by strict no-signaling, DST proves that purely Hermitian spatial-localization dissipators generate zero gravitational force. A dissipative gravitational force $F_{\mathrm{diss}}$ requires a complex phase-biased channel and obeys the exact trade-off inequality
+DST separates the classical ($\hbar \to 0$) geometry of $V_E$ from quantum metallic cohesion into two rigorous tiers. In units of $\ell_E$, the scale-invariant static theorems of $V_E$ include zero-tangential-force covalent angles ($180^\circ \to 120^\circ \to 109.47^\circ$), lone-pair angle narrowing, Earnshaw-breaking radial stiffness $S(r) = r^{-2}\,d\kappa/dr > 0$, two-shell lattice restoration (rocksalt, $\mathrm{CsCl}$, zincblende, fluorite), and the crystallographic restriction excluding fivefold rotational symmetry. Real metallic crystals do not sit in the classical $\ell_E$-scale troughs (excluded by Section~\ref{sec:null_baseline}); rather, the crystalline symmetries and core--valence packing emerge when quantum stationary equilibrium $Q + V_E = E$ operates over the $\mathrm{SU}(2)$ Pauli-excluded ionic cores.
+
+\subsection{Heavy-Metal Relativistic Effects, Electromagnetic Response, and Thermal Radiation}
+
+For transition metals ($d$-shells) and heavy metals ($f$-shells and high $Z$ such as $\mathrm{Au}$, $\mathrm{Hg}$, $\mathrm{Pb}$), relativistic orbital contraction/expansion and spin--orbit coupling govern color, phase stability, and band structure. In DST, these effects require no external coupling postulates: they arise from the same non-singular, Hermitian signed-time Dirac Hamiltonian on the flat ordinary chart that governs gravitational coupling:
 \begin{equation}
-  F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}}\, D_p,
+  H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m c^2 \Omega \beta_D.
+  \label{eq:dirac_H}
 \end{equation}
-linking the force $F_{\mathrm{diss}}$, the total spatial decoherence rate $\Gamma_{\mathrm{tot}}$, and the momentum-diffusion (heating) rate $D_p$. This bound imposes a sharper experimental constraint on metallic nanoresonator interferometry than standard Penrose--Di\'osi collapse models.
+The Clifford-factored Dirac structure inside $\mathrm{Cl}(3,1)$ pairs two null images into a timelike probability current via rest mass, internally generates the exact $g = 2$ minimal electromagnetic coupling and Faraday bivector algebra, and constructs antiparticles via the dual map and quaternionic charge conjugation. In addition, the DST shell--crystal sector recovers Wien's displacement law and the Stefan--Boltzmann $T^4$ radiation law, ensuring consistency with metallic thermal emission and free-electron electromagnetic response.
 
-\section{\textcolor{primary}{Comparative Summary}}
+\begin{remark}[Open Problem: Superconductivity]
+While DST's element-by-element framework covers low-temperature quantum statistics in helium and $\mathrm{SU}(2)$ dual-spinor singlet pairing in $\mathrm{H}_2$, a first-principles derivation of metallic superconductivity---specifically the macroscopic condensation of $\mathrm{SU}(2)$ dual-spinor singlet Cooper pairs coupled to lattice phonons---remains an open problem reserved for future work.
+\end{remark}
 
-Table~\ref{tab:comparison} summarizes the contrast between standard solid-state physics and DST across ambient and extreme regimes.
+\section{Four Falsifiable Predictions of DST for Metallic Systems}
+\label{sec:predictions}
+
+Moving beyond ambient laboratory conditions into extreme gravitational, nuclear-charge, mesoscopic, and quantum-gravity regimes yields four sharp predictions where DST departs from standard solid-state and relativistic theories.
+
+\subsection{Prediction 1: Time-Reversal Barriers and Jackiw--Rebbi Chiral Conduction Surfaces}
+\label{sec:pred_chiral}
+
+Consider a high-density degenerate electron gas or metallic crust residing in a strong static gravitational field, such as the interior or crust of a horizonless, singularity-free static multilayer torsion star. In DST, the signed-time Dirac Hamiltonian~\eqref{eq:dirac_H} preserves a non-negative Born probability density at coordinate speeds bounded by $|\dot{\mathbf{x}}| \le c\Omega^2$ while intertwining time-sign reversal ($\Omega \to -\Omega$) with the internal dual map.
+
+Across a continuous barrier where $\Omega^2$ has a double zero, surface gravity vanishes and no stationary Hawking flux arises. On the discrete dual lattice ($4 \nmid N$), where $|\Omega| \ge \sin\delta_N > 0$ prevents horizons and bounds dynamic return times within $T_{\mathrm{return}} \le 2R / (c\sin^2\delta_N)$, a discrete sign-flipping barrier binds \textbf{Jackiw--Rebbi chiral surface modes} whose quasi-gap state count obeys an \textbf{area law}. This yields two distinct physical predictions for dense astrophysical metals:
+\begin{enumerate}
+  \item \textbf{Spacetime-induced topological conduction without band inversion:} In standard condensed-matter physics, chiral surface states require a material band inversion (as in topological insulators or Weyl semimetals). In DST, the sign flip of $\Omega = \cos\beta$ in the mass term $m c^2 \Omega \beta_D$ of $H_\Omega$ automatically turns any ordinary degenerate metallic electron gas straddling a gravitational time-reversal barrier into a topological chiral conduction sheet whose mode count scales with barrier area.
+  \item \textbf{Reversal of release acceleration and spin precession in negative-time layers:} Just outside the barrier, the local coordinate speed limit $c\Omega^2$ drops sharply; inside the negative-time layer ($\Omega < 0$), both the universal release law $a_i = -\Omega^3 c^2 \partial_i \Omega$ and the $3/2$ de Sitter geodetic spin precession reverse sign. Consequently, magnetic transport and electron-spin precession in ultra-dense compact-star metallic crusts behave qualitatively differently from General Relativity's Tolman--Oppenheimer--Volkoff (TOV) degenerate-gas models.
+\end{enumerate}
+
+\subsection{Prediction 2: Superheavy Metallic Regime \texorpdfstring{($Z \approx 137$)}{(Z approx 137)} and Point-Charge Supercriticality Shift}
+\label{sec:pred_superheavy}
+
+In the standard point-nucleus Dirac--Coulomb equation, the $1s_{1/2}$ ground-state energy $E = m_e c^2\sqrt{1 - (Z\alpha)^2}$ terminates at $Z\alpha = 1$ ($Z \approx 137.036$), requiring finite nuclear radius cutoffs to define electronic states and metallic bands for superheavy elements ($Z > 137$).
+
+In DST, the bounded electrostatic potential $V_E(r)$ with the parameter-free charge-spacetime length $\ell_E = \ell_Q = \sqrt{\alpha}\,\ell_P$ regularizes the short-distance singularity already at the point-charge level. The Dirac--Coulomb min--max analysis yields an exact shift of the point-charge supercritical diving threshold:
+\begin{equation}
+  Z_{\mathrm{crit}}\alpha = 1.0020 \qquad \Longleftrightarrow \qquad Z_{\mathrm{crit}} = 137.31.
+\end{equation}
+This establishes a parameter-free, theory-intrinsic reference threshold for core-level diving and inner-shell relativistic limits in theoretical superheavy metals and supercritical heavy-ion collision experiments, independent of nuclear charge-distribution modeling.
+
+\subsection{Prediction 3: Mesoscopic Metal Rings, Arithmetic Contextuality, and Calibration-Bounded CPTP Readout}
+\label{sec:pred_mesoscopic}
+
+A one-dimensional mesoscopic metallic ring (Aharonov--Bohm ring) or closed quantum-dot array with $N$ lattice sites and periodic boundary conditions is algebraically isomorphic to DST's discrete dual circle $\mathbb{Z}/N\mathbb{Z}$ equipped with the discrete Heisenberg--Weyl pair $(X_N, Z_N)$, where $X_N |j\rangle = |j+1 \bmod N\rangle$ generates lattice translation and $Z_N |j\rangle = e^{2\pi i j/N}|j\rangle$ generates reciprocal-lattice (Bloch momentum) shifts.
+
+For any prime power $p^k \mid N$, the divisibility projections in the site basis and the Fourier (momentum) basis close as finite geometric averages of Weyl powers:
+\begin{equation}
+  P_{p,k} = \frac{1}{p^k}\sum_{r=0}^{p^k - 1}\left(Z_N^{N/p^k}\right)^r, \qquad \widetilde{P}_{p,k} = \frac{1}{p^k}\sum_{r=0}^{p^k - 1}\left(X_N^{N/p^k}\right)^r.
+\end{equation}
+Mapping DST's extended quantum logic onto mesoscopic metallic rings produces four sharp, number-theoretic predictions absent from standard Bloch theory:
+
+\begin{enumerate}
+  \item \textbf{Prime-power vs.\ composite contextuality dichotomy:} Under coarse-grained divisibility tests in the site and momentum bases, a joint classical (non-contextual) probability model exists for \emph{all} quantum states if and only if the ring size $N$ is a prime power (e.g., $N = 9$). As soon as $N$ has two distinct prime factors, the system becomes contextual, and the exact maximum CHSH value is fixed solely by the two smallest prime factors $p < q$ of $N$:
+  \begin{equation}
+    M_N = 2\sqrt{1 + s(p)\,s(q)} \qquad \bigl(N = 6 = 2 \times 3 \implies M_6 \approx 2.787694 > 2\bigr).
+  \end{equation}
+  Moreover, in odd composite dimensions, the four divisibility correlations alone establish a rigorous lower bound on the negative mass of the discrete Wigner function.
+  \item \textbf{Null-point exclusion ($4 \nmid N$) and survival of $\bmod\,2$ non-commutativity:} To exclude the null lattice points $\cos\beta = 0$ ($\beta \equiv \pi/2, 3\pi/2 \pmod{2\pi}$), DST restricts lattice refinements to the doubled-odd branch $E_B = 2 O_B$ ($4 \nmid N$). In the continuum refinement limit ($B \to \infty$), every fixed odd-modulus angular divisibility test converges strongly to the identity operator $I$ and becomes trivial, whereas the sole remaining factor of $2$ preserves both the half-turn polarity involution $T_{1/2}$ and a non-commuting $\bmod\,2$ projection pair $[S, R_2] \neq 0$. Thus, metallic rings with $N \equiv 2 \pmod 4$ (even sublattice symmetry without $4 \mid N$) isolate the unique arithmetic non-commutativity that survives continuum refinement.
+  \item \textbf{Two-tier effect algebra and calibration-bounded CPTP readout:} In DST, internal Weyl geometry alone does not uniquely determine the physical readout apparatus---for instance, $Z_N$ and $Z_N^\dagger$ produce identical $X$-quadrature expectations, and dephasing noise can reduce interferometric visibility. Imposing only spin-population preservation and eigenbasis phase-matched calibration fixes a unique linear completely positive trace-preserving (CPTP) readout channel $\mathcal{C}_W$ (measurable via transverse spin components $z(D) = \operatorname{Tr}(DX) + i\operatorname{Tr}(DY)$ of a coupled probe spin), together with a rigorous trace-distance upper bound on imperfect calibration errors.
+  \item \textbf{Inverse-square-root resolution--return tradeoff:} Separating finite-lattice false positives from modular aliasing yields a truncation error bound $\varepsilon_B \le \mu e^{-\psi(B)}$ (where $\psi(B)$ is the Chebyshev function) that trades off against the barrier return-time factor $C_B \propto 1/\sin^2\delta_N$ via the inverse-square-root scaling law $C_B W^2 \to \text{const}$ under matched truncation ($K = B$).
+\end{enumerate}
+
+\subsection{Prediction 4: Metallic Nanoresonators and Gravitational Decoherence--Heating Bounds}
+\label{sec:pred_nano}
+
+Modern tabletop quantum-gravity experiments place metallic nanoparticles, nanomechanical resonators, and magnetically levitated superconducting microspheres into spatial superpositions to test whether wavefunction collapse generates gravity or induces gravitational decoherence.
+
+DST derives strict structural constraints on any causal collapse-induced force:
+\begin{enumerate}
+  \item \textbf{Elimination of nonlinear Born reweighting:} Nonlinear reweighting of the Born rule on entangled singlets permits superluminal signaling; hence any causal dynamical collapse must be a linear CPTP channel.
+  \item \textbf{Phase-bias requirement and strict force--decoherence--heating inequality:} Purely Hermitian spatial-localization dissipators produce \emph{zero} net force even when their collapse rate varies in space. A nonzero dissipative force arises solely from complex phase-biased jump operators,
+  \begin{equation}
+    F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}\!\left(g_k^* g_k'\right),
+  \end{equation}
+  and necessarily obeys the universal tradeoff between force $F_{\mathrm{diss}}$, total decoherence rate $\Gamma_{\mathrm{tot}}$, and momentum diffusion (heating) $D_p$:
+  \begin{equation}
+    F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}}\, D_p.
+    \label{eq:diss_tradeoff}
+  \end{equation}
+  \item \textbf{DST internal realization:} Inside DST, a Compton-rate phase bias, the Dirac velocity variance $c^2\Omega^4$ weighted by detailed-balance residence factors $|\Omega|^{-1}$, and proper-time rapidity-driven velocity-branch Kraus operators reproduce the universal release law $a_i = -\Omega^3 c^2 \partial_i \Omega$ across both positive- and negative-time layers.
+\end{enumerate}
+
+Inequality~\eqref{eq:diss_tradeoff} imposes a hard, model-independent lower bound on anomalous heating $D_p \ge F_{\mathrm{diss}}^2 / \Gamma_{\mathrm{tot}}$ in metallic nanoresonators and levitated superconducting spheres, sharply distinguishing DST from standard Di\'osi--Penrose collapse models that violate the phase-bias or heating constraints.
+
+\section{Comparative Summary, Verification Ledger, and Falsification Roadmap}
+\label{sec:roadmap}
+
+\subsection{Standard Solid-State Physics vs.\ Double Spacetime Theory}
+
+Table~\ref{tab:comparison} summarizes the conceptual and experimental contrasts across all metallic regimes.
 
 \begin{table}[htbp]
   \centering
-  \caption{Comparison of standard solid-state physics and Double Spacetime Theory (DST) for metallic systems.}
+  \caption{Comparison between standard condensed-matter/gravitational theory and Double Spacetime Theory (DST) across metallic regimes}
   \label{tab:comparison}
-  \renewcommand{\arraystretch}{1.35}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{4.4cm} X@{}}
+  \renewcommand{\arraystretch}{1.28}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y Y@{}}
     \toprule
-    \textbf{Regime / Aspect} & \textbf{Standard Theory} & \textbf{DST Explanation or Prediction} \\
+    \textbf{Regime / Aspect} & \textbf{Standard Theory} & \textbf{DST Explanation / Prediction} \\
     \midrule
-    Ambient-pressure metals &
-      Coulomb potential + DFT / band theory &
-      Exact agreement ($\ell_Q \approx 1.381 \times 10^{-36}\,\mathrm{m}$); absence of anomalies serves as a null baseline. \\
-    Shells and metallic bonding &
-      Spin--statistics, hybridization, free-electron gas &
-      $\mathrm{SU}(2)$ dual-spinor capacity $2n^2$, Pauli occlusion, and flat-chart equilibrium $Q + V_E = E$. \\
-    Dense astrophysical crusts &
-      TOV equations + ordinary degenerate electron gas &
-      Spacetime $\Omega$-reversal barriers bind Jackiw--Rebbi chiral conduction sheets; reversed precession inside $\Omega < 0$. \\
-    Superheavy limit ($Z \approx 137$) &
-      Point-nucleus breakdown at $Z\alpha = 1$ (nuclear size required) &
-      Bounded $V_E$ regularizes point charges and shifts threshold to $Z_{\mathrm{crit}} = 137.31$. \\
-    Mesoscopic metal rings &
-      Bloch theorem and AB oscillations (insensitive to prime factors of $N$) &
-      Arithmetic contextuality (prime-power vs.\ composite $N$) and surviving $\bmod\,2$ non-commuting pair for $4 \nmid N$. \\
-    Metallic nanoresonators &
-      Penrose--Di\'osi gravity-induced collapse models &
-      Exact no-signaling CPTP trade-off $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ between force, decoherence, and heating. \\
+    Ambient laboratory metals & Coulomb electrostatics + DFT / Bloch band theory & \textbf{Exact match} ($\ell_Q \approx 1.38 \times 10^{-36}\,\mathrm{m}$); absence of non-Coulomb anomalies serves as the $\ell_Q$ null baseline \\
+    Shell closure \& cohesion & Spin--statistics postulate, orbital hybridization, free-electron gas & $\mathrm{SU}(2)$ dual-spinor capacities $2n^2$, Pauli-blockade ratios ($\mathrm{Li}$--$\mathrm{P}$), flat-chart equilibrium $Q + V_E = E$ \\
+    Heavy-metal stability & Point-nucleus Dirac--Coulomb with finite nuclear radius & Three rigorous $\ell_E$-regularized spectral bounds (Herbst--Salpeter $Z \le 87$, Dirac min--max, zero trough states $Z \le 528$) \\
+    Dense compact-star crusts & TOV equation + ordinary degenerate electron gas & \textbf{Jackiw--Rebbi chiral conduction sheet} (area-law modes) on static $\Omega$-flip barriers; reversed acceleration/precession in $\Omega < 0$ \\
+    Superheavy limit ($Z \approx 137$) & Point-nucleus breakdown at $Z\alpha = 1$ ($Z = 137.036$) & Point-charge supercritical diving shifted rigorously to $Z_{\mathrm{crit}}\alpha = 1.0020$ ($Z_{\mathrm{crit}} = 137.31$) \\
+    Mesoscopic metal rings & Bloch theorem \& AB oscillations (insensitive to prime factorization of $N$) & \textbf{Arithmetic contextuality} (prime power vs.\ composite $M_N = 2\sqrt{1+s(p)s(q)}$; $4 \nmid N$ $\bmod\,2$ survival; calibrated CPTP readout $\mathcal{C}_W$) \\
+    Metallic nanoresonators & Di\'osi--Penrose or ad hoc collapse-heating models & Strict linear CPTP bound $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ with DST velocity-branch Kraus realization \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\section{\textcolor{primary}{Conclusion}}
+\subsection{Verification Status Ledger and Quantitative Falsification Roadmap}
 
-Double Spacetime Theory does not modify the everyday metallurgy of ambient-pressure solids; its parameter-free charge scale $\ell_Q$ guarantees full compatibility with precision atomic and condensed-matter data. Instead, its scientific value in metallic physics lies in unifying shell closure, Pauli occlusion, and relativistic heavy-metal dynamics within one algebraic structure, while generating four concrete, falsifiable predictions at the frontiers of strong-field astrophysics, superheavy atomic physics, mesoscopic quantum transport, and levitated nanoresonator interferometry.
+Consistent with the hybrid verification architecture of the DST repository, Table~\ref{tab:verification} separates established formal/numerical results from open research problems, and Table~\ref{tab:falsification} specifies the quantitative experimental falsification criteria.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Verification status ledger for metallic physics in DST}
+  \label{tab:verification}
+  \renewcommand{\arraystretch}{1.28}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l l Y@{}}
+    \toprule
+    \textbf{Component} & \textbf{Status} & \textbf{Verification Domain / Remaining Work} \\
+    \midrule
+    $\mathrm{Cl}(3,1)$ algebra, $\Omega=\cos\beta$, discrete Weyl pairs $(X_N, Z_N)$ & Verified (Lean~4) & Machine-checked algebraic identities, null-point exclusion ($4 \nmid N$), and finite-arithmetic calibration bounds \\
+    Spectral bounds, $\mathrm{Li}$--$\mathrm{P}$ cohesion, Pauli blockade, $Z_{\mathrm{crit}} = 137.31$ & Verified (Python) & Automated numerical checks in \texttt{calc/}/\texttt{verify/} against CODATA/NIST inputs and element-by-element papers \\
+    $d$- and $f$-shell transition / heavy metals via $H_\Omega$ & Open & First-principles relativistic Wigner--Seitz / plane-wave numerical templates in \texttt{calc/}/\texttt{verify/} \\
+    Metallic superconductivity (Cooper-pair condensation) & Open & Microscopic derivation of phonon-mediated $\mathrm{SU}(2)$ dual-spinor singlet condensation \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Quantitative falsification roadmap for DST predictions on metallic systems}
+  \label{tab:falsification}
+  \renewcommand{\arraystretch}{1.28}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c Y@{}}
+    \toprule
+    \textbf{Experimental Arena} & \textbf{DST Benchmark} & \textbf{Falsification Condition} \\
+    \midrule
+    Precision atomic / metallic spectroscopy & $\ell_E = \ell_Q \approx 1.381 \times 10^{-36}\,\mathrm{m}$ & Detection of non-Coulomb electrostatic deviations at $\ell_E > 2.5 \times 10^{-7}\,\mathrm{fm}$ falsifies $\ell_E = \ell_Q$ \\
+    Superheavy ion collisions & $Z_{\mathrm{crit}} = 137.31$ (point-charge baseline) & Deviation of point-charge extrapolated diving threshold inconsistent with bounded $V_E(\ell_Q)$ \\
+    Mesoscopic rings / quantum-dot arrays & $M_6 \approx 2.787694$ vs.\ $M_9 \le 2$ & Observation of CHSH $> 2$ under calibrated divisibility tests on prime-power $N$, or violation of $\mathcal{C}_W$ trace-distance bounds \\
+    Levitated metallic microspheres & $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ & Observation of collapse-induced gravitational force with anomalous momentum heating $D_p < F_{\mathrm{diss}}^2 / \Gamma_{\mathrm{tot}}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Double Spacetime Theory neither alters the well-tested Coulomb physics of ordinary room-temperature metals nor treats metallic matter as an isolated phenomenological sector. By fixing the charge-spacetime scale to $\ell_Q = \sqrt{\alpha}\,\ell_P$ and establishing three rigorous spectral exclusion bounds, DST recovers the ambient-pressure solid-state baseline while unifying shell capacities, the $\mathrm{Li}$--$\mathrm{P}$ metal--nonmetal boundary, heavy-element relativistic structure, and thermal radiation within a single $\mathrm{Cl}(3,1)$ and $\mathrm{SU}(2)$ architecture. At the same time, pushing metallic systems into four extreme frontiers---static gravitational time-reversal barriers, superheavy nuclear charges ($Z \approx 137$), discrete mesoscopic rings ($4 \nmid N$), and tabletop quantum-gravity nanoresonators---exposes sharp, quantitative predictions that can decisively test and falsify the framework.
 
 \end{document}
