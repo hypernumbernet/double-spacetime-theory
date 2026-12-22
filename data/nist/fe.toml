@@ -1,0 +1,242 @@
+[[quantity]]
+id = "Fe_I1"
+ion = "Fe I"
+quantity = "I1"
+value = "7.9024681"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I2"
+ion = "Fe II"
+quantity = "I2"
+value = "16.19921"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I3"
+ion = "Fe III"
+quantity = "I3"
+value = "30.651"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I4"
+ion = "Fe IV"
+quantity = "I4"
+value = "54.91"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I5"
+ion = "Fe V"
+quantity = "I5"
+value = "75.00"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I6"
+ion = "Fe VI"
+quantity = "I6"
+value = "98.985"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I7"
+ion = "Fe VII"
+quantity = "I7"
+value = "124.9671"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I8"
+ion = "Fe VIII"
+quantity = "I8"
+value = "151.060"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I9"
+ion = "Fe IX"
+quantity = "I9"
+value = "233.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I10"
+ion = "Fe X"
+quantity = "I10"
+value = "262.10"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I11"
+ion = "Fe XI"
+quantity = "I11"
+value = "290.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I12"
+ion = "Fe XII"
+quantity = "I12"
+value = "330.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I13"
+ion = "Fe XIII"
+quantity = "I13"
+value = "361.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I14"
+ion = "Fe XIV"
+quantity = "I14"
+value = "392.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I15"
+ion = "Fe XV"
+quantity = "I15"
+value = "456.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I16"
+ion = "Fe XVI"
+quantity = "I16"
+value = "489.312"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I17"
+ion = "Fe XVII"
+quantity = "I17"
+value = "1262.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I18"
+ion = "Fe XVIII"
+quantity = "I18"
+value = "1357.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I19"
+ion = "Fe XIX"
+quantity = "I19"
+value = "1460"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I20"
+ion = "Fe XX"
+quantity = "I20"
+value = "1575.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I21"
+ion = "Fe XXI"
+quantity = "I21"
+value = "1687.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I22"
+ion = "Fe XXII"
+quantity = "I22"
+value = "1798.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I23"
+ion = "Fe XXIII"
+quantity = "I23"
+value = "1950.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I24"
+ion = "Fe XXIV"
+quantity = "I24"
+value = "2045.759"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I25"
+ion = "Fe XXV"
+quantity = "I25"
+value = "8828.1864"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_I26"
+ion = "Fe XXVI"
+quantity = "I26"
+value = "9277.6886"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Fe_EA"
+ion = "Fe-"
+quantity = "EA"
+value = "0.151"
+unit = "eV"
+kind = "literature"
+cite = "andersen1999"

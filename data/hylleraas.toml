@@ -299,6 +299,18 @@ z = 25
 basis = "6"
 terms = ["1", "14/1000", "2/1000", "-4/1000", "1/1000", "-1/1000"]
 
+[[series]]
+name = "feHyllCoeffs3"
+z = 26
+basis = "3"
+terms = ["1", "10/1000", "2/1000"]
+
+[[series]]
+name = "feHyllCoeffs6"
+z = 26
+basis = "6"
+terms = ["1", "14/1000", "2/1000", "-9/1000", "1/1000", "-1/1000"]
+
 [[alias]]
 name = "liHyllCoeffs6"
 target = "hyllCoeffsZ3"

@@ -4898,3 +4898,393 @@ dst = "8575.429"
 method = "Dirac $1s_{1/2}$"
 ref = "Mn_I25"
 summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe I"
+quantity = "I1"
+dst = "6.274"
+method = "near-limit RHF ($12s+9p+6d$, $3d^64s^2$)"
+ref = "Fe_I1"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe I"
+quantity = "I1"
+dst = "7.113"
+method = "$2\\times 2$ $\\{3d^64s^2,3d^64p^2\\}$ CI"
+ref = "Fe_I1"
+summary = true
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe II"
+quantity = "I2"
+dst = "15.138"
+method = "near-limit RHF ($12s+9p+6d$, $3d^64s$)"
+ref = "Fe_I2"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe III"
+quantity = "I3"
+dst = "28.358"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Fe_I3"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe IV"
+quantity = "I4"
+dst = "54.116"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I4"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe V"
+quantity = "I5"
+dst = "74.603"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I5"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe VI"
+quantity = "I6"
+dst = "98.624"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I6"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe VII"
+quantity = "I7"
+dst = "124.566"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I7"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe VIII"
+quantity = "I8"
+dst = "149.159"
+method = "frozen-core multi-STO Fock"
+ref = "Fe_I8"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe VIII"
+quantity = "I8"
+dst = "150.389"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I8"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe IX"
+quantity = "I9"
+dst = "232.718"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I9"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe IX"
+quantity = "I9"
+dst = "234.350"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Fe_I9"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe X"
+quantity = "I10"
+dst = "259.935"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I10"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe X"
+quantity = "I10"
+dst = "261.391"
+method = "multi-channel pair CI ($12s+9p+6d$)"
+ref = "Fe_I10"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XI"
+quantity = "I11"
+dst = "287.972"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I11"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XII"
+quantity = "I12"
+dst = "327.470"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I12"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XIII"
+quantity = "I13"
+dst = "357.522"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I13"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XIV"
+quantity = "I14"
+dst = "388.375"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I14"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XV"
+quantity = "I15"
+dst = "449.531"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I15"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XV"
+quantity = "I15"
+dst = "451.572"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Fe_I15"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XV"
+quantity = "I15"
+dst = "451.684"
+method = "$4\\times 4$ valence CI"
+ref = "Fe_I15"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XVI"
+quantity = "I16"
+dst = "484.977"
+method = "frozen-core multi-STO Fock"
+ref = "Fe_I16"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XVI"
+quantity = "I16"
+dst = "485.027"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Fe_I16"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XVII"
+quantity = "I17"
+dst = "1261.552"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Fe_I17"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XVII"
+quantity = "I17"
+dst = "1262.724"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Fe_I17"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XVIII"
+quantity = "I18"
+dst = "1354.092"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Fe_I18"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XVIII"
+quantity = "I18"
+dst = "1355.072"
+method = "multi-channel pair CI ($5s+4p$)"
+ref = "Fe_I18"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XIX"
+quantity = "I19"
+dst = "1449.068"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Fe_I19"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XX"
+quantity = "I20"
+dst = "1577.962"
+method = "common-core DZ"
+ref = "Fe_I20"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XXI"
+quantity = "I21"
+dst = "1679.314"
+method = "common-core DZ"
+ref = "Fe_I21"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XXII"
+quantity = "I22"
+dst = "1783.124"
+method = "common-core DZ"
+ref = "Fe_I22"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XXIII"
+quantity = "I23"
+dst = "1922.936"
+method = "single determinant"
+ref = "Fe_I23"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XXIII"
+quantity = "I23"
+dst = "1931.579"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Fe_I23"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XXIV"
+quantity = "I24"
+dst = "2024.193"
+method = "common-core"
+ref = "Fe_I24"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XXIV"
+quantity = "I24"
+dst = "2024.571"
+method = "Wilson $2s$"
+ref = "Fe_I24"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XXV"
+quantity = "I25"
+dst = "8759.372"
+method = "6-term Hylleraas + recoil"
+ref = "Fe_I25"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe XXVI"
+quantity = "I26"
+dst = "9281.654"
+method = "Dirac $1s_{1/2}$"
+ref = "Fe_I26"
+summary = false
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe-"
+quantity = "EA"
+dst = "-0.203"
+method = "diffuse RHF ($3d^64s^24p$, unbound)"
+ref = "Fe_EA"
+summary = true
+
+[[row]]
+z = 26
+element = "Fe"
+ion = "Fe-"
+quantity = "EA"
+dst = "-2.082"
+method = "diffuse RHF ($3d^74s^2$, unbound)"
+ref = "Fe_EA"
+summary = true

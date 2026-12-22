@@ -328,6 +328,87 @@ noncomputable abbrev nist_F_I1 : ℝ := 17.42282
 /-- F IX I9: 1103.11753 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_F_I9 : ℝ := 1103.11753
 
+/-- Fe- EA: 0.151 eV (literature, andersen1999). -/
+noncomputable abbrev nist_Fe_EA : ℝ := 0.151
+
+/-- Fe I I1: 7.9024681 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I1 : ℝ := 7.9024681
+
+/-- Fe X I10: 262.10 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I10 : ℝ := 262.10
+
+/-- Fe XI I11: 290.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I11 : ℝ := 290.9
+
+/-- Fe XII I12: 330.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I12 : ℝ := 330.8
+
+/-- Fe XIII I13: 361.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I13 : ℝ := 361.0
+
+/-- Fe XIV I14: 392.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I14 : ℝ := 392.2
+
+/-- Fe XV I15: 456.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I15 : ℝ := 456.2
+
+/-- Fe XVI I16: 489.312 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I16 : ℝ := 489.312
+
+/-- Fe XVII I17: 1262.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I17 : ℝ := 1262.7
+
+/-- Fe XVIII I18: 1357.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I18 : ℝ := 1357.8
+
+/-- Fe XIX I19: 1460 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I19 : ℝ := 1460
+
+/-- Fe II I2: 16.19921 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I2 : ℝ := 16.19921
+
+/-- Fe XX I20: 1575.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I20 : ℝ := 1575.6
+
+/-- Fe XXI I21: 1687.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I21 : ℝ := 1687.0
+
+/-- Fe XXII I22: 1798.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I22 : ℝ := 1798.4
+
+/-- Fe XXIII I23: 1950.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I23 : ℝ := 1950.4
+
+/-- Fe XXIV I24: 2045.759 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I24 : ℝ := 2045.759
+
+/-- Fe XXV I25: 8828.1864 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I25 : ℝ := 8828.1864
+
+/-- Fe XXVI I26: 9277.6886 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I26 : ℝ := 9277.6886
+
+/-- Fe III I3: 30.651 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I3 : ℝ := 30.651
+
+/-- Fe IV I4: 54.91 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I4 : ℝ := 54.91
+
+/-- Fe V I5: 75.00 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I5 : ℝ := 75.00
+
+/-- Fe VI I6: 98.985 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I6 : ℝ := 98.985
+
+/-- Fe VII I7: 124.9671 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I7 : ℝ := 124.9671
+
+/-- Fe VIII I8: 151.060 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I8 : ℝ := 151.060
+
+/-- Fe IX I9: 233.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Fe_I9 : ℝ := 233.6
+
 /-- H I I1: 13.598433 eV (NIST, nist-h). -/
 noncomputable abbrev nist_H_I1 : ℝ := 13.598433
 
