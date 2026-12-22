@@ -106,7 +106,7 @@ lake build DoubleSpacetimeTheoryFull
 
 ### Python 検証
 
-Python 3.11 以上。リポジトリルートで editable インストールしたあと、論文の数値・極限検証と、生成物の一致を確認します。
+Python 3.14 以上。リポジトリルートで editable インストールしたあと、論文の数値・極限検証と、生成物の一致を確認します。
 
 ```bash
 python3 -m venv .venv
