@@ -6058,3 +6058,383 @@ dst = "-1.353"
 method = "diffuse RHF ($3d^94s^2$, unbound)"
 ref = "Ni_EA"
 summary = true
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu I"
+quantity = "I1"
+dst = "6.408"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s$)"
+ref = "Cu_I1"
+summary = true
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu II"
+quantity = "I2"
+dst = "17.527"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}$)"
+ref = "Cu_I2"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu III"
+quantity = "I3"
+dst = "34.409"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "Cu_I3"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu IV"
+quantity = "I4"
+dst = "55.431"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Cu_I4"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu V"
+quantity = "I5"
+dst = "78.840"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Cu_I5"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu VI"
+quantity = "I6"
+dst = "102.387"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Cu_I6"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu VII"
+quantity = "I7"
+dst = "139.002"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I7"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu VIII"
+quantity = "I8"
+dst = "166.940"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I8"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu IX"
+quantity = "I9"
+dst = "198.693"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I9"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu X"
+quantity = "I10"
+dst = "232.201"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I10"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XI"
+quantity = "I11"
+dst = "264.977"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I11"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XII"
+quantity = "I12"
+dst = "366.061"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I12"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XII"
+quantity = "I12"
+dst = "367.639"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Cu_I12"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XIII"
+quantity = "I13"
+dst = "398.713"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I13"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XIII"
+quantity = "I13"
+dst = "400.155"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Cu_I13"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XIV"
+quantity = "I14"
+dst = "432.153"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I14"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XV"
+quantity = "I15"
+dst = "478.770"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I15"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XVI"
+quantity = "I16"
+dst = "514.175"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I16"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XVII"
+quantity = "I17"
+dst = "550.380"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I17"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XVIII"
+quantity = "I18"
+dst = "622.564"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I18"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XVIII"
+quantity = "I18"
+dst = "625.387"
+method = "$4\\times 4$ valence CI"
+ref = "Cu_I18"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XIX"
+quantity = "I19"
+dst = "663.543"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Cu_I19"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XX"
+quantity = "I20"
+dst = "1688.807"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Cu_I20"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XX"
+quantity = "I20"
+dst = "1690.122"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Cu_I20"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXI"
+quantity = "I21"
+dst = "1794.728"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Cu_I21"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXI"
+quantity = "I21"
+dst = "1795.865"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Cu_I21"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXII"
+quantity = "I22"
+dst = "1903.070"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Cu_I22"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXIII"
+quantity = "I23"
+dst = "2049.984"
+method = "common-core DZ"
+ref = "Cu_I23"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXIV"
+quantity = "I24"
+dst = "2164.760"
+method = "common-core DZ"
+ref = "Cu_I24"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXV"
+quantity = "I25"
+dst = "2281.986"
+method = "common-core DZ"
+ref = "Cu_I25"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXVI"
+quantity = "I26"
+dst = "2439.401"
+method = "single determinant"
+ref = "Cu_I26"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXVI"
+quantity = "I26"
+dst = "2449.003"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Cu_I26"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXVII"
+quantity = "I27"
+dst = "2552.943"
+method = "common-core"
+ref = "Cu_I27"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXVII"
+quantity = "I27"
+dst = "2553.324"
+method = "Wilson $2s$"
+ref = "Cu_I27"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXVIII"
+quantity = "I28"
+dst = "10953.305"
+method = "6-term Hylleraas + recoil"
+ref = "Cu_I28"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu XXIX"
+quantity = "I29"
+dst = "11573.349"
+method = "Dirac $1s_{1/2}$"
+ref = "Cu_I29"
+summary = false
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu-"
+quantity = "EA"
+dst = "0.011"
+method = "diffuse RHF ($3d^{10}4s^2$, bound)"
+ref = "Cu_EA"
+summary = true
+
+[[row]]
+z = 29
+element = "Cu"
+ion = "Cu-"
+quantity = "EA"
+dst = "0.227"
+method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
+ref = "Cu_EA"
+summary = true

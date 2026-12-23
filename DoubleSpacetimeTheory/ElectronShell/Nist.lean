@@ -403,6 +403,96 @@ noncomputable abbrev nist_Cr_I8 : ℝ := 184.76
 /-- Cr IX I9: 209.5 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Cr_I9 : ℝ := 209.5
 
+/-- Cu- EA: 1.23578 eV (literature, bilodeau1998). -/
+noncomputable abbrev nist_Cu_EA : ℝ := 1.23578
+
+/-- Cu I I1: 7.726380 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I1 : ℝ := 7.726380
+
+/-- Cu X I10: 232.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I10 : ℝ := 232.2
+
+/-- Cu XI I11: 265.33 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I11 : ℝ := 265.33
+
+/-- Cu XII I12: 367.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I12 : ℝ := 367.0
+
+/-- Cu XIII I13: 401.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I13 : ℝ := 401.0
+
+/-- Cu XIV I14: 436.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I14 : ℝ := 436.0
+
+/-- Cu XV I15: 483.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I15 : ℝ := 483.1
+
+/-- Cu XVI I16: 518.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I16 : ℝ := 518.7
+
+/-- Cu XVII I17: 552.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I17 : ℝ := 552.8
+
+/-- Cu XVIII I18: 632.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I18 : ℝ := 632.5
+
+/-- Cu XIX I19: 670.608 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I19 : ℝ := 670.608
+
+/-- Cu II I2: 20.29239 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I2 : ℝ := 20.29239
+
+/-- Cu XX I20: 1690.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I20 : ℝ := 1690.5
+
+/-- Cu XXI I21: 1800 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I21 : ℝ := 1800
+
+/-- Cu XXII I22: 1918 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I22 : ℝ := 1918
+
+/-- Cu XXIII I23: 2044 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I23 : ℝ := 2044
+
+/-- Cu XXIV I24: 2179.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I24 : ℝ := 2179.4
+
+/-- Cu XXV I25: 2307.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I25 : ℝ := 2307.3
+
+/-- Cu XXVI I26: 2479.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I26 : ℝ := 2479.1
+
+/-- Cu XXVII I27: 2586.954 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I27 : ℝ := 2586.954
+
+/-- Cu XXVIII I28: 11062.4309 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I28 : ℝ := 11062.4309
+
+/-- Cu XXIX I29: 11567.6237 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I29 : ℝ := 11567.6237
+
+/-- Cu III I3: 36.841 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I3 : ℝ := 36.841
+
+/-- Cu IV I4: 57.38 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I4 : ℝ := 57.38
+
+/-- Cu V I5: 79.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I5 : ℝ := 79.8
+
+/-- Cu VI I6: 103.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I6 : ℝ := 103.0
+
+/-- Cu VII I7: 139.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I7 : ℝ := 139.0
+
+/-- Cu VIII I8: 166.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I8 : ℝ := 166.0
+
+/-- Cu IX I9: 198.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Cu_I9 : ℝ := 198.0
+
 /-- F- EA: 3.40119 eV (literature, blondel2001). -/
 noncomputable abbrev nist_F_EA : ℝ := 3.40119
 

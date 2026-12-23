@@ -31,6 +31,7 @@
 | Fe | 追加済み | `nist/fe.toml`（`Fe_I1`–`Fe_I26`, `Fe_EA`） |
 | Co | 追加済み | `nist/co.toml`（`Co_I1`–`Co_I27`, `Co_EA`） |
 | Ni | 追加済み | `nist/ni.toml`（`Ni_I1`–`Ni_I28`, `Ni_EA`） |
+| Cu | 追加済み | `nist/cu.toml`（`Cu_I1`–`Cu_I29`, `Cu_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

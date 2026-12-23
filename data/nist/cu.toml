@@ -1,0 +1,269 @@
+[[quantity]]
+id = "Cu_I1"
+ion = "Cu I"
+quantity = "I1"
+value = "7.726380"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I2"
+ion = "Cu II"
+quantity = "I2"
+value = "20.29239"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I3"
+ion = "Cu III"
+quantity = "I3"
+value = "36.841"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I4"
+ion = "Cu IV"
+quantity = "I4"
+value = "57.38"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I5"
+ion = "Cu V"
+quantity = "I5"
+value = "79.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I6"
+ion = "Cu VI"
+quantity = "I6"
+value = "103.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I7"
+ion = "Cu VII"
+quantity = "I7"
+value = "139.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I8"
+ion = "Cu VIII"
+quantity = "I8"
+value = "166.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I9"
+ion = "Cu IX"
+quantity = "I9"
+value = "198.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I10"
+ion = "Cu X"
+quantity = "I10"
+value = "232.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I11"
+ion = "Cu XI"
+quantity = "I11"
+value = "265.33"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I12"
+ion = "Cu XII"
+quantity = "I12"
+value = "367.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I13"
+ion = "Cu XIII"
+quantity = "I13"
+value = "401.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I14"
+ion = "Cu XIV"
+quantity = "I14"
+value = "436.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I15"
+ion = "Cu XV"
+quantity = "I15"
+value = "483.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I16"
+ion = "Cu XVI"
+quantity = "I16"
+value = "518.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I17"
+ion = "Cu XVII"
+quantity = "I17"
+value = "552.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I18"
+ion = "Cu XVIII"
+quantity = "I18"
+value = "632.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I19"
+ion = "Cu XIX"
+quantity = "I19"
+value = "670.608"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I20"
+ion = "Cu XX"
+quantity = "I20"
+value = "1690.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I21"
+ion = "Cu XXI"
+quantity = "I21"
+value = "1800"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I22"
+ion = "Cu XXII"
+quantity = "I22"
+value = "1918"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I23"
+ion = "Cu XXIII"
+quantity = "I23"
+value = "2044"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I24"
+ion = "Cu XXIV"
+quantity = "I24"
+value = "2179.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I25"
+ion = "Cu XXV"
+quantity = "I25"
+value = "2307.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I26"
+ion = "Cu XXVI"
+quantity = "I26"
+value = "2479.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I27"
+ion = "Cu XXVII"
+quantity = "I27"
+value = "2586.954"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I28"
+ion = "Cu XXVIII"
+quantity = "I28"
+value = "11062.4309"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_I29"
+ion = "Cu XXIX"
+quantity = "I29"
+value = "11567.6237"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cu_EA"
+ion = "Cu-"
+quantity = "EA"
+value = "1.23578"
+unit = "eV"
+kind = "literature"
+cite = "bilodeau1998"
