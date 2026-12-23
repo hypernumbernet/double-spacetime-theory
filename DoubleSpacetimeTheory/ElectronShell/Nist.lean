@@ -757,6 +757,93 @@ noncomputable abbrev nist_Ne_I8 : ℝ := 239.0970
 /-- Ne IX I9: 1195.8082 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Ne_I9 : ℝ := 1195.8082
 
+/-- Ni- EA: 1.15716 eV (literature, scheer1998). -/
+noncomputable abbrev nist_Ni_EA : ℝ := 1.15716
+
+/-- Ni I I1: 7.639878 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I1 : ℝ := 7.639878
+
+/-- Ni X I10: 224.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I10 : ℝ := 224.7
+
+/-- Ni XI I11: 319.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I11 : ℝ := 319.5
+
+/-- Ni XII I12: 351.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I12 : ℝ := 351.6
+
+/-- Ni XIII I13: 384.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I13 : ℝ := 384.5
+
+/-- Ni XIV I14: 429.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I14 : ℝ := 429.3
+
+/-- Ni XV I15: 462.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I15 : ℝ := 462.8
+
+/-- Ni XVI I16: 495.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I16 : ℝ := 495.4
+
+/-- Ni XVII I17: 571.07 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I17 : ℝ := 571.07
+
+/-- Ni XVIII I18: 607.020 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I18 : ℝ := 607.020
+
+/-- Ni XIX I19: 1540.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I19 : ℝ := 1540.1
+
+/-- Ni II I2: 18.168838 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I2 : ℝ := 18.168838
+
+/-- Ni XX I20: 1646 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I20 : ℝ := 1646
+
+/-- Ni XXI I21: 1758 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I21 : ℝ := 1758
+
+/-- Ni XXII I22: 1880 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I22 : ℝ := 1880
+
+/-- Ni XXIII I23: 2008.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I23 : ℝ := 2008.1
+
+/-- Ni XXIV I24: 2130.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I24 : ℝ := 2130.5
+
+/-- Ni XXV I25: 2295.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I25 : ℝ := 2295.6
+
+/-- Ni XXVI I26: 2399.259 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I26 : ℝ := 2399.259
+
+/-- Ni XXVII I27: 10288.8848 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I27 : ℝ := 10288.8848
+
+/-- Ni XXVIII I28: 10775.3948 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I28 : ℝ := 10775.3948
+
+/-- Ni III I3: 35.187 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I3 : ℝ := 35.187
+
+/-- Ni IV I4: 54.92 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I4 : ℝ := 54.92
+
+/-- Ni V I5: 76.06 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I5 : ℝ := 76.06
+
+/-- Ni VI I6: 108.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I6 : ℝ := 108.0
+
+/-- Ni VII I7: 132.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I7 : ℝ := 132.0
+
+/-- Ni VIII I8: 162.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I8 : ℝ := 162.0
+
+/-- Ni IX I9: 193.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ni_I9 : ℝ := 193.2
+
 /-- O- EA: 1.4611136 eV (literature, blondel2005). -/
 noncomputable abbrev nist_O_EA : ℝ := 1.4611136
 

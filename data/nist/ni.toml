@@ -1,0 +1,260 @@
+[[quantity]]
+id = "Ni_I1"
+ion = "Ni I"
+quantity = "I1"
+value = "7.639878"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I2"
+ion = "Ni II"
+quantity = "I2"
+value = "18.168838"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I3"
+ion = "Ni III"
+quantity = "I3"
+value = "35.187"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I4"
+ion = "Ni IV"
+quantity = "I4"
+value = "54.92"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I5"
+ion = "Ni V"
+quantity = "I5"
+value = "76.06"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I6"
+ion = "Ni VI"
+quantity = "I6"
+value = "108.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I7"
+ion = "Ni VII"
+quantity = "I7"
+value = "132.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I8"
+ion = "Ni VIII"
+quantity = "I8"
+value = "162.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I9"
+ion = "Ni IX"
+quantity = "I9"
+value = "193.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I10"
+ion = "Ni X"
+quantity = "I10"
+value = "224.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I11"
+ion = "Ni XI"
+quantity = "I11"
+value = "319.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I12"
+ion = "Ni XII"
+quantity = "I12"
+value = "351.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I13"
+ion = "Ni XIII"
+quantity = "I13"
+value = "384.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I14"
+ion = "Ni XIV"
+quantity = "I14"
+value = "429.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I15"
+ion = "Ni XV"
+quantity = "I15"
+value = "462.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I16"
+ion = "Ni XVI"
+quantity = "I16"
+value = "495.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I17"
+ion = "Ni XVII"
+quantity = "I17"
+value = "571.07"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I18"
+ion = "Ni XVIII"
+quantity = "I18"
+value = "607.020"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I19"
+ion = "Ni XIX"
+quantity = "I19"
+value = "1540.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I20"
+ion = "Ni XX"
+quantity = "I20"
+value = "1646"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I21"
+ion = "Ni XXI"
+quantity = "I21"
+value = "1758"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I22"
+ion = "Ni XXII"
+quantity = "I22"
+value = "1880"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I23"
+ion = "Ni XXIII"
+quantity = "I23"
+value = "2008.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I24"
+ion = "Ni XXIV"
+quantity = "I24"
+value = "2130.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I25"
+ion = "Ni XXV"
+quantity = "I25"
+value = "2295.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I26"
+ion = "Ni XXVI"
+quantity = "I26"
+value = "2399.259"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I27"
+ion = "Ni XXVII"
+quantity = "I27"
+value = "10288.8848"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_I28"
+ion = "Ni XXVIII"
+quantity = "I28"
+value = "10775.3948"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ni_EA"
+ion = "Ni-"
+quantity = "EA"
+value = "1.15716"
+unit = "eV"
+kind = "literature"
+cite = "scheer1998"

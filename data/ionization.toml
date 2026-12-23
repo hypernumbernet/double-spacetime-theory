@@ -5668,3 +5668,393 @@ dst = "-1.707"
 method = "diffuse RHF ($3d^84s^2$, unbound)"
 ref = "Co_EA"
 summary = true
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni I"
+quantity = "I1"
+dst = "6.983"
+method = "near-limit RHF ($12s+9p+6d$, vs $3d^84s$)"
+ref = "Ni_I1"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni I"
+quantity = "I1"
+dst = "7.833"
+method = "$2\\times 2$ $\\{3d^84s^2,3d^84p^2\\}$ CI"
+ref = "Ni_I1"
+summary = true
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni II"
+quantity = "I2"
+dst = "15.262"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "Ni_I2"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni II"
+quantity = "I2"
+dst = "15.892"
+method = "near-limit RHF ($12s+9p+6d$, $3d^84s$)"
+ref = "Ni_I2"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni III"
+quantity = "I3"
+dst = "32.934"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Ni_I3"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni IV"
+quantity = "I4"
+dst = "53.291"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Ni_I4"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni V"
+quantity = "I5"
+dst = "74.184"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Ni_I5"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni VI"
+quantity = "I6"
+dst = "107.367"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I6"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni VII"
+quantity = "I7"
+dst = "132.893"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I7"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni VIII"
+quantity = "I8"
+dst = "162.097"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I8"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni IX"
+quantity = "I9"
+dst = "193.090"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I9"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni X"
+quantity = "I10"
+dst = "223.556"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I10"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XI"
+quantity = "I11"
+dst = "318.503"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I11"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XI"
+quantity = "I11"
+dst = "320.994"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Ni_I11"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XII"
+quantity = "I12"
+dst = "349.368"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I12"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XII"
+quantity = "I12"
+dst = "351.593"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Ni_I12"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XIII"
+quantity = "I13"
+dst = "381.038"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I13"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XIV"
+quantity = "I14"
+dst = "425.376"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I14"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XV"
+quantity = "I15"
+dst = "459.031"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I15"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XVI"
+quantity = "I16"
+dst = "493.474"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I16"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XVII"
+quantity = "I17"
+dst = "561.878"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I17"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XVII"
+quantity = "I17"
+dst = "564.230"
+method = "$4\\times 4$ valence CI"
+ref = "Ni_I17"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XVIII"
+quantity = "I18"
+dst = "601.038"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ni_I18"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XIX"
+quantity = "I19"
+dst = "1539.515"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ni_I19"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XIX"
+quantity = "I19"
+dst = "1540.799"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Ni_I19"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XX"
+quantity = "I20"
+dst = "1641.029"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ni_I20"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XX"
+quantity = "I20"
+dst = "1642.107"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Ni_I20"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXI"
+quantity = "I21"
+dst = "1744.955"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ni_I21"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXII"
+quantity = "I22"
+dst = "1885.837"
+method = "common-core DZ"
+ref = "Ni_I22"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXIII"
+quantity = "I23"
+dst = "1996.141"
+method = "common-core DZ"
+ref = "Ni_I23"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXIV"
+quantity = "I24"
+dst = "2108.897"
+method = "common-core DZ"
+ref = "Ni_I24"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXV"
+quantity = "I25"
+dst = "2260.442"
+method = "single determinant"
+ref = "Ni_I25"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXV"
+quantity = "I25"
+dst = "2269.724"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ni_I25"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXVI"
+quantity = "I26"
+dst = "2369.889"
+method = "common-core"
+ref = "Ni_I26"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXVI"
+quantity = "I26"
+dst = "2370.269"
+method = "Wilson $2s$"
+ref = "Ni_I26"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXVII"
+quantity = "I27"
+dst = "10194.798"
+method = "6-term Hylleraas + recoil"
+ref = "Ni_I27"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni XXVIII"
+quantity = "I28"
+dst = "10780.481"
+method = "Dirac $1s_{1/2}$"
+ref = "Ni_I28"
+summary = false
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni-"
+quantity = "EA"
+dst = "-0.482"
+method = "diffuse RHF ($3d^84s^24p$, unbound)"
+ref = "Ni_EA"
+summary = true
+
+[[row]]
+z = 28
+element = "Ni"
+ion = "Ni-"
+quantity = "EA"
+dst = "-1.353"
+method = "diffuse RHF ($3d^94s^2$, unbound)"
+ref = "Ni_EA"
+summary = true
