@@ -1,0 +1,332 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{Strong-Field MHD and Non-Rotating Multilayer Torsion-Star Pulsars:\\
+BEC-like Collective Emission and Discontinuous Glitches\\
+in Double Spacetime Theory}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Double Spacetime Theory (DST) describes gravitation, electromagnetism, and quantum mechanics in a unified way on a flat ordinary chart, using the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$ and the bounded signed time factor $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$. In weak-field regions such as the solar surface ($U \sim 10^{-6}$), DST agrees exactly with the standard theory through first post-Newtonian (1PN) order, so ordinary solar MHD phenomena reduce to the standard description. This paper formulates the DST-specific plasma dynamics that appear in the strong-field regime of multilayer torsion stars, where the dimensionless potential reaches $U \gtrsim 0.5$, and constructs a \emph{non-rotating multilayer torsion-star pulsar model} that discards the conventional rapidly rotating lighthouse picture. Concretely, we show that the full pulsar period band from milliseconds to about ten seconds, together with a secular period increase ($\dot{P} > 0$), follows naturally from the coordinate-light-speed attenuation $c\sin^2\delta_N$ on the discrete dual lattice ($4 \nmid N$) and from the nonlinear oscillation of plasma trapped in the quartic spherical groove of the outermost time-reversal barrier. We then formulate the origin of the ultra-high-brightness pulses, which differ qualitatively from ordinary thermal emission, as BEC-like condensation, phase locking, and Dicke superradiance ($I_{\mathrm{coh}} \propto N_{\mathrm{coh}}^2$) arising from Jackiw--Rebbi chiral conduction surfaces on the time-reversal barrier and from $\mathrm{SU}(2)$ pairing correlations. Finally, we analyze quantized jumps of the discrete lattice resolution $N$ and interlayer avalanches of the multilayer shells as the mechanism by which continuous mass loss produces discontinuous glitches ($\Delta P < 0$), and we show that the framework of energy paid in advance (secular dissipation) plus structure paid in arrears (critical snap-back) quantitatively reconciles the observed absence of supernova-scale brightening at a glitch.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{Introduction: From Weak-Field Agreement to the Distinct Strong-Field Plasma Regime}
+
+Double Spacetime Theory (DST) does not assume a curved background spacetime manifold independent of matter. Dynamics are described on a flat ordinary chart using the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$ and the signed time factor $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$~\cite{dst-main}. The dimensionless gravitational potential $U = \ell_G / r = GM / (c^2 r)$ and the internal frame angle $\beta$ are related by the hyperbolic constitutive law
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U = \frac{\ell_G}{r}, \qquad \Omega = \cos\beta.
+\end{equation}
+
+In weak-field regions such as the solar surface and corona ($U_\odot \approx 2.12 \times 10^{-6}$), the gravitational, electromagnetic, and cosmological channels of DST agree exactly with the standard theory through first post-Newtonian (1PN) order. Solar MHD phenomena such as the magnetic support of prominences, the solar wind, and coronal mass ejections (CMEs) therefore admit exactly the same description as conventional standard MHD.
+
+Taking this weak-field agreement as given, the present paper formulates the MHD plasma dynamics of the strong-field regime ($U \gtrsim 0.5$) of multilayer torsion stars, together with the \textbf{pulsar mechanism of a non-rotating multilayer torsion star} that discards the conventional rapidly rotating lighthouse model (round-trip oscillation echoes, collective emission from BEC-like condensation, and discontinuous glitches of the energy-advance / structure-arrears type), and carries out a quantitative check.
+
+\section{DST-Specific Plasma Dynamics in Strong-Field MHD}
+
+\subsection{Gravitational Modulation Factor and Attenuation of the Local Coordinate Light Speed}
+
+Substituting the hyperbolic constitutive law into the local coordinate speed limit $|\dot{\mathbf{x}}| \le c\Omega^2$ derived from the mass-shell Hamiltonian $H = \Omega\sqrt{\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4}$ on the flat ordinary chart, the universal release law $a_i = -\Omega^3 c^2 \partial_i \Omega$, and the bounded effective potential $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta)$ yields the exact gravitational modulation factor $\kappa(\beta)$ relative to Newtonian gravity:
+\begin{equation}
+  a_r^{\mathrm{DST}} = -\kappa(\beta)\,\frac{GM}{r^2}, \qquad
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}
+  = \cos^2\beta\,\frac{\sin(2\beta)}{2\sqrt{2}\sqrt{U(1+U)}}.
+\end{equation}
+
+Table~\ref{tab:strong_field} compares DST with general relativity (the Schwarzschild solution in isotropic coordinates) in the strong-field regime ($U = 0.5 \sim 2.5$). In DST the discrete dual lattice ($4 \nmid N$) excludes the exact null site $\cos\beta = 0$, so that even on the barrier one retains $|\Omega| \ge \sin\delta_N > 0$ and a coordinate light speed $c\Omega^2 \ge c\sin^2\delta_N > 0$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparison of DST and general relativity (GR) in the strong-field regime ($U = 0.5 \sim 2.5$).}
+  \label{tab:strong_field}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c c c c c c Y@{}}
+    \toprule
+    $r / \ell_G$ & $U$ & $\beta\,[\mathrm{rad}]$ & $\Omega$ & Light-speed ratio (DST/GR) & $\kappa$ (DST/GR) & Physical distinction \\
+    \midrule
+    $2.0$ & $0.50$ & $0.931$ & $+0.597$ & $0.356$ / $0.384$ & $+0.139$ / $+0.157$ & DST has stronger light-speed reduction and gravitational attenuation \\
+    $1.0$ & $1.00$ & $1.246$ & $+0.319$ & $0.102$ / $0.148$ & $+0.0153$ / $+0.0293$ & DST coordinate gravity falls to about half of GR \\
+    \textbf{$0.5458$} & \textbf{$1.832$} & \textbf{$\pi/2$} & \textbf{$0^*$} & \textbf{$0^*$} / $0.0119$ & \textbf{$0$} / $+0.00088$ & \textbf{Outermost time-reversal barrier} (bottom of the quartic spherical groove) \\
+    $0.50$ & $2.00$ & $1.621$ & $-0.050$ & $0.0025$ / $0$ & $-3.6\times 10^{-5}$ / $0$ & GR event horizon / DST already in a negative-time repulsive layer \\
+    $0.40$ & $2.50$ & $1.752$ & $-0.180$ & $0.0325$ / (interior) & $-0.00138$ / (collapse) & GR collapses to a singularity / DST has strong outward repulsion \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Three DST-Specific Phenomena in Strong-Field Plasma}
+
+\begin{enumerate}
+  \item \textbf{Sharp drop of the critical magnetic field for magnetic support, and ``potential-groove levitation without a magnetic field.''}\\
+  The critical field required to support plasma by magnetic tension $f_{\mathrm{mag}} = B^2/(\mu_0 R_c)$ drops sharply as $B_{\mathrm{min}} \propto \sqrt{|\kappa(\beta)|}$ (about $12\%$ of the Newtonian estimate at $r = 1.0\,\ell_G$). At the outermost time-reversal barrier $r_0 \approx 0.5458\,\ell_G$, moreover, $\kappa = 0$ and $\Phi_{\mathrm{eff}}$ attains its minimum $-c^2/4$, so plasma levitates stably in the gravitational potential groove (the quartic spherical groove) even without a magnetic field. Interior to the barrier ($r < r_0$), $\kappa$ turns negative (antigravity) and pushes the plasma outward.
+  \item \textbf{Absence of an event horizon and finite-time return.}\\
+  Because the effective potential is bounded, $\Phi_{\mathrm{eff}} \ge -c^2/4$, and the discrete dual lattice excludes a horizon, plasma or electromagnetic waves that fall inside the barrier are turned around by the repulsion of the negative-time layer and can return and recede to the exterior in finite time.
+  \item \textbf{Jackiw--Rebbi chiral conduction surfaces on the time-reversal barrier.}\\
+  By the structure of the signed-time Dirac Hamiltonian $H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m c^2 \Omega \beta_D$, Jackiw--Rebbi chiral surface conduction modes~\cite{jackiw-rebbi1976,dst-qg} are automatically bound on the discrete barrier surface where the sign of $\Omega$ reverses. An ordinary degenerate plasma therefore forms a dissipationless topological current sheet solely by the sign reversal of spacetime, providing the source of magnetic-field maintenance and electromagnetic radiation on strong-field compact objects.
+\end{enumerate}
+
+\section{Non-Rotating Multilayer Torsion-Star Pulsar Model}
+
+Standard astrophysics interprets a pulsar as the phenomenon in which the X-ray and radio emission nozzles of the magnetic poles of a strongly magnetized neutron star sweep across the line of sight like a lighthouse as the star rotates rapidly. This premise, however, is accompanied by the following physical awkwardnesses:
+\begin{itemize}
+  \item The fastest millisecond pulsars require extreme rigid-body rotation of more than $700$ revolutions per second (equatorial speeds reaching $15\text{--}20\%$ of the speed of light).
+  \item Extremely narrow and stable X-ray and radio nozzles must remain fixed at positions offset from the rotation axis.
+  \item To explain ``glitches,'' in which a star that ought to be spinning down by losing rotational energy suddenly speeds up, one must separately postulate an independent internal mechanism: the unpinning of superfluid neutron vortices.
+\end{itemize}
+
+DST instead takes the standpoint that \textbf{``the pulsar is not rotating (it is a non-rotating multilayer torsion star).''} Periodic pulses, secular period increase ($\dot{P} > 0$), and sudden glitches ($\Delta P < 0$) are then described in a unified way by round-trip oscillation echoes at the outermost time-reversal barrier, BEC-like collective emission, and discrete structural transitions.
+
+\section{Quantitative Calculation of the Round-Trip Oscillation Echo}
+
+The pulse period of a non-rotating multilayer torsion star can be evaluated quantitatively from two complementary aspects: (A)~the round-trip echo of electromagnetic waves and relativistic plasma mediated by the discrete dual lattice, and (B)~the nonlinear round-trip oscillation of plasma trapped in the quartic spherical groove. Taking a solar-mass reference object $M = 1.4\,M_\odot$, the gravitational characteristic length and the fundamental light-crossing time are
+\begin{equation}
+  \ell_G = \frac{GM}{c^2} \approx 2.067\,\mathrm{km}, \qquad \tau_0 = \frac{\ell_G}{c} \approx 6.895\,\mu\mathrm{s}.
+\end{equation}
+
+\subsection{Calculation (A): Round-Trip Echo Period of Electromagnetic Waves and Plasma on the Discrete Dual Lattice}
+
+On the discrete dual lattice $\beta \in (2\pi/N)\mathbb{Z}\ (4 \nmid N)$, the lower bound on the coordinate speed of electromagnetic waves and relativistic plasma passing near the outermost time-reversal barrier $r_0 \approx 0.5458\,\ell_G$ (minimum angular distance $\delta_N \sim \pi/(2N)$) is $v_{\min} = c\sin^2\delta_N$. Taking the effective round-trip spatial width to be $\Delta R = \eta\,\ell_G$ ($\eta$ a dimensionless turning-layer width), the echo period $P_{\mathrm{echo}}$ for one round-trip return scales as
+\begin{equation}
+  P_{\mathrm{echo}} \sim \frac{2\Delta R}{c\sin^2\delta_N} = \frac{2\eta\,\tau_0}{\sin^2\delta_N}.
+\end{equation}
+
+Table~\ref{tab:echo_period} lists the correspondence between the minimum time factor $\Omega_{\min} = \sin\delta_N$ and the echo period $P_{\mathrm{echo}}$ for $\eta = 1$ (macroscopic stellar scale) and $\tau_0 = 6.895\,\mu\mathrm{s}$. Without assuming rigid rotation at all, the coordinate-light-speed attenuation $c\sin^2\delta_N$ of the discrete dual lattice alone naturally reproduces the full pulsar period band from milliseconds to about ten seconds. Moreover, because the plasma is abruptly decelerated and re-accelerated at the turning point of entry into the negative-time layer and repulsive reversal, the pulse waveform is a sharp spike rather than a monotonic sinusoid.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Minimum time factor $\Omega_{\min} = \sin\delta_N$ and round-trip echo period $P_{\mathrm{echo}}$ ($\eta=1$, $M=1.4\,M_\odot$).}
+  \label{tab:echo_period}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c c c c Y@{}}
+    \toprule
+    $\Omega_{\min} = \sin\delta_N$ & Lattice resolution $N \sim \pi/(2\delta_N)$ & Light-speed ratio $\Omega_{\min}^2$ & Period $P_{\mathrm{echo}}$ & Corresponding observed pulsar band \\
+    \midrule
+    $1.0 \times 10^{-1}$ & $\sim 16$ & $1.0 \times 10^{-2}$ & $1.38\,\mathrm{ms}$ & Fastest millisecond pulsars (PSR~J1748$-$2446ad class) \\
+    $3.0 \times 10^{-2}$ & $\sim 52$ & $9.0 \times 10^{-4}$ & $15.3\,\mathrm{ms}$ & Ordinary millisecond pulsars and the Crab pulsar neighbourhood \\
+    $1.0 \times 10^{-2}$ & $\sim 157$ & $1.0 \times 10^{-4}$ & $138\,\mathrm{ms}$ & Young pulsars (Vela pulsar class) \\
+    $3.7 \times 10^{-3}$ & $\sim 425$ & $1.4 \times 10^{-5}$ & $1.00\,\mathrm{s}$ & Standard radio pulsars \\
+    $1.2 \times 10^{-3}$ & $\sim 1310$ & $1.4 \times 10^{-6}$ & $9.6\,\mathrm{s}$ & Magnetars (long-period X-ray pulsars) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Calculation (B): Exact Nonlinear Oscillation Period of Plasma in the Quartic Spherical Groove}
+
+We compute exactly, from a quartic expansion of the effective potential, the round-trip oscillation of a plasma blob trapped around the outermost time-reversal barrier $r_0 \approx 0.54577\,\ell_G$ ($\beta = \pi/2$). Differentiating both sides of the hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = \ell_G/r$ with respect to $r$ gives
+\begin{equation}
+  \frac{1}{\sqrt{2}}\sinh(\sqrt{2}\beta)\frac{d\beta}{dr} = -\frac{\ell_G}{r^2}.
+\end{equation}
+At the barrier $\beta = \pi/2$ one has $U_0 = \sinh^2(\pi/(2\sqrt{2})) \approx 1.83227$ and $\sinh(\pi/\sqrt{2}) = 2\sqrt{U_0(1+U_0)} \approx 4.5561$, so the spatial gradient of the frame angle is fixed exactly by
+\begin{equation}
+  \left|\frac{d\beta}{dr}\right|_{r_0} = \frac{\sqrt{2}\,U_0^2}{\ell_G \sinh(\pi/\sqrt{2})} \approx \frac{1.0421}{\ell_G} \equiv \frac{\alpha_0}{\ell_G}.
+\end{equation}
+
+Substituting $\beta = \pi/2 + \delta\beta$ ($\delta\beta \approx -\alpha_0\,\delta r / \ell_G$) into the effective potential $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta)$, the potential depth measured from the bottom becomes a pure quartic potential well (the quartic spherical groove):
+\begin{equation}
+  \Delta \Phi(\delta r) = \Phi_{\mathrm{eff}}(r) + \frac{c^2}{4} \approx \frac{c^2}{4}(\delta\beta)^4 = \frac{1}{4}\lambda\,(\delta r)^4,
+  \qquad \lambda \equiv \frac{\alpha_0^4\,c^2}{\ell_G^4} \approx 1.179\,\frac{c^2}{\ell_G^4}.
+\end{equation}
+
+Writing the oscillation energy per unit mass as $\varepsilon = E_{\mathrm{osc}}/m$ (maximum amplitude $r_{\max} = (4\varepsilon/\lambda)^{1/4}$), the exact round-trip period $P_{\mathrm{osc}}$ of a one-dimensional quartic oscillator can be integrated using the beta function $B(1/4, 1/2) = \Gamma(1/4)\Gamma(1/2)/\Gamma(3/4) \approx 5.2441$:
+\begin{equation}
+  P_{\mathrm{osc}} = 4 \int_0^{r_{\max}} \frac{d(\delta r)}{\sqrt{2\left(\varepsilon - \frac{1}{4}\lambda(\delta r)^4\right)}}
+  = \frac{B(1/4, 1/2)}{\lambda^{1/4}\,\varepsilon^{1/4}}
+  \approx 5.03\,\tau_0 \left(\frac{c^2}{\varepsilon}\right)^{1/4}
+  = 5.03\,\frac{GM}{c^3}\left(\frac{c^2}{\varepsilon}\right)^{1/4}.
+  \label{eq:quartic_period}
+\end{equation}
+
+A numerical check at $M = 1.4\,M_\odot$ ($\tau_0 = 6.895\,\mu\mathrm{s}$) gives $P_{\mathrm{osc}} \approx 3.47\,\mathrm{ms}$ for $\varepsilon / c^2 = 10^{-8}$ and $P_{\mathrm{osc}} \approx 34.7\,\mathrm{ms}$ for $\varepsilon / c^2 = 10^{-12}$ (matching the Crab pulsar period of $33\,\mathrm{ms}$). In practice the coordinate-speed attenuation factor $\Omega^2$ at barrier passage multiplies the motion, so that, together with the discrete-lattice effect, millisecond-to-second periodic oscillations arise without strain.
+
+\section{Unified Account of Secular Period Increase and Mass-Loss Glitches}
+
+Logarithmic differentiation of the period formula $P_{\mathrm{osc}} \propto M\,\varepsilon^{-1/4}$ of~\eqref{eq:quartic_period} yields the two principal pulsar timing phenomena simultaneously from a single equation:
+\begin{equation}
+  \frac{dP}{P} = \frac{dM}{M} - \frac{1}{4}\frac{d\varepsilon}{\varepsilon}.
+  \label{eq:dp_p}
+\end{equation}
+\begin{enumerate}
+  \item \textbf{Secular period increase ($\dot{P} > 0$): gradual radiative dissipation of oscillation energy.}\\
+  In the secular phase, where the rate of change of the stellar mass $M$ is sufficiently smaller than the dissipation rate of the oscillation energy ($|\dot{\varepsilon}/\varepsilon| \gg |\dot{M}/M|$), plasma oscillating back and forth in the quartic spherical groove loses oscillation energy $\varepsilon$ by electromagnetic radiation ($\dot{\varepsilon} < 0$). Unlike a quadratic harmonic oscillator, the period of a quartic well is inversely proportional to the $-1/4$ power of the energy, so the period necessarily continues to lengthen:
+  \begin{equation}
+    \frac{\dot{P}}{P} \approx -\frac{1}{4}\frac{\dot{\varepsilon}}{\varepsilon} > 0.
+  \end{equation}
+  \item \textbf{Sudden glitches ($\Delta P < 0$): contraction of the resonator scale.}\\
+  When the resonator scale shrinks, either by contraction of the gravitational characteristic length $\ell_G = GM/c^2$ accompanying mass loss of the star itself or by a transition of the discrete lattice resolution, the period shortens discontinuously (the frequency jumps upward):
+  \begin{equation}
+    \frac{\Delta P}{P} = \frac{\Delta \ell_G}{\ell_G} = \frac{\Delta M}{M} < 0 \quad \Longleftrightarrow \quad \frac{\Delta f}{f} = -\frac{\Delta M}{M} > 0.
+  \end{equation}
+\end{enumerate}
+
+\section{Pulsar-Specific Collective Emission: BEC-like Condensation and Superradiance on the Barrier}
+
+Ordinary thermal radiation is incoherent: charged particles in the plasma collide and accelerate with random phases and emit light. The brightness temperature is therefore bounded, and thermal radiation cannot explain the anomalously high brightness temperatures or the sharp pulse waveforms of pulsars. At the outermost DST time-reversal barrier ($r_0 \approx 0.5458\,\ell_G$), \textbf{macroscopic coherence analogous to Bose--Einstein condensation (BEC) and collective emission} arise through the following three-stage quantum-mechanical mechanism.
+
+\begin{enumerate}
+  \item \textbf{Bosonic condensation by the chiral conduction surface and $\mathrm{SU}(2)$ pairing correlations (a BEC-like state).}\\
+  On the time-reversal barrier, dissipationless Jackiw--Rebbi chiral surface conduction modes, topologically protected by the sign reversal of the signed-time Dirac Hamiltonian $H_\Omega$, are bound. In addition, electrons and nucleons trapped at high density at the bottom of the quartic spherical groove ($\Phi_{\mathrm{eff}} = -c^2/4$) evade Pauli exclusion by forming singlet pairing correlations of $\mathrm{SU}(2)$ dual spinors (Cooper-pair-like bosonization), and form a BEC-like condensed shell in which a macroscopic number of particles occupy the lowest energy level of the groove.
+  \item \textbf{``Forced phase locking'' by the sharp drop of the coordinate light speed.}\\
+  In an ordinary high-temperature plasma, quantum phases are immediately destroyed by thermal motion of the particles (decoherence). Near a DST barrier, however, the local coordinate speed limit is compressed extremely to $c\Omega^2 \ge c\sin^2\delta_N$, so the motional degrees of freedom are almost frozen. Particles in the condensed shell therefore lose their thermal scatter and are forcibly synchronized (phase-locked) to a single discrete phase (clock) of the discrete dual lattice $\mathbb{Z}/N\mathbb{Z}$.
+  \item \textbf{Dicke superradiance at the turning point (collective emission).}\\
+  At the instant when a phase-aligned condensate of $N_{\mathrm{coh}}$ particles, oscillating back and forth in the quartic spherical groove, is reflected collectively by the repulsive wall of the negative-time layer ($\Omega < 0$), the acceleration phases of all charged particles coincide exactly. Whereas the intensity of random thermal radiation is proportional to the particle number ($I \propto N$), collective emission with aligned phases adds the electromagnetic-field amplitudes, so the radiated intensity grows explosively as
+  \begin{equation}
+    I_{\mathrm{coh}} \propto N_{\mathrm{coh}}^2
+  \end{equation}
+  ~\cite{dicke1954}. This is the identity of the ``ultra-high-brightness, narrow, highly polarized'' pulse emission that differs qualitatively from thermal radiation.
+\end{enumerate}
+
+\section{Mechanism of Discontinuous Glitches and the Energy-Advance / Structure-Arrears Model}
+
+Collective emission causes the star to lose energy (mass $M$) continuously, little by little. For the period change nevertheless to fail to remain smooth, and to jump at some instant as a discontinuous glitch ($\Delta P < 0$), a threshold (quantization or a phase transition) is required that converts ``continuous accumulation of strain'' into ``discrete release.''
+
+\subsection{Three Physical Mechanisms That Produce Discontinuous Glitches}
+
+\begin{enumerate}
+  \item \textbf{Quantized jump of the discrete dual lattice $N$ (the most DST-intrinsic mechanism).}\\
+  As continuous collective emission gradually contracts the stellar mass $M$ (and therefore the barrier radius set by $\ell_G$), a topological mismatch (strain) accumulates between the geometric surface area of the barrier and the sub-gap state count of the chiral surface modes bound on it (which obeys an area law), as well as the discrete lattice resolution $N$. Because $N$ can take only discrete integers satisfying $4 \nmid N$, the lattice state jumps discontinuously as $N \to N - \Delta N$ at the instant the strain exceeds a critical threshold.
+  \item \textbf{Interlayer avalanche of the multilayer torsion star (shell rearrangement).}\\
+  A multilayer torsion star has a nested-shell structure in which positive-time (attractive) layers and negative-time (repulsive) layers alternate. As the mass $M$ decreases continuously, each barrier radius $r_{G,n}^{\mathrm{null}} = \ell_G / \sinh^2((n+1/2)\pi/\sqrt{2})$ tends to contract inward, but the BEC condensates and degenerate matter of each layer continue to resist up to a critical stress by quantum rigidity and topological protection. At the instant the limit is exceeded, an inner layer avalanches at once into the adjacent negative-time layer (an interlayer phase transition), and the structure contracts in steps.
+  \item \textbf{Critical collapse of the BEC condensate (phase slip).}\\
+  When the BEC condensate of the quartic spherical groove loses the balance between continuous radiative dissipation and recondensation and reaches a critical phase gradient, a macroscopic phase slip analogous to the emission of superfluid vortex lines occurs discontinuously, and the oscillation mode of the groove jumps to a lower quantum state.
+\end{enumerate}
+
+\subsection{Resolution of the Brightening Problem by Energy Paid in Advance plus Structure Paid in Arrears}
+
+In a naive mass-loss model, a mass fraction $\Delta M/M \sim 10^{-6}$ would be converted into energy all at once at the instant of the glitch, contradicting the observed absence of a supernova-scale instantaneous brightening of $\Delta E \sim 10^{41}\,\mathrm{J}$. Introducing the framework of \textbf{energy paid in advance (secular dissipation) plus structure paid in arrears (critical snap-back)}, which combines continuous collective emission with discrete structural transitions, resolves this contradiction in an essential way.
+
+\begin{enumerate}
+  \item \textbf{Ordinary times (the secular phase): continuous advance payment of energy.}\\
+  By collective emission (and non-electromagnetic cooling), the stellar mass $M$ is already decreasing continuously, little by little, in ordinary times.
+  \item \textbf{Accumulation of strain: pinning of the structure.}\\
+  The BEC-like condensate on the outermost time-reversal barrier and the discrete dual lattice $N$ possess quantum rigidity and discreteness ($4 \nmid N$). They therefore do not contract smoothly at once whenever the mass decreases, but retain the original resonator size and lattice state while storing topological strain.
+  \item \textbf{The instant of the glitch: arrears payment of structure alone (snap-back).}\\
+  At the instant the strain exceeds the critical threshold, the resonator radius or the lattice resolution $N$ jumps at once to a new equilibrium ($\Delta P < 0$). The energy corresponding to $\Delta M c^2$ has already been radiated little by little during the long secular phase preceding the glitch, so only the small residual difference of strain energy at the structural switch is released at the glitch instant, and no supernova-scale brightening occurs.
+\end{enumerate}
+
+Applying this advance-payment model to a young pulsar (Vela class: total radiated luminosity $L \sim 7 \times 10^{29}\,\mathrm{W}$, glitch interval $\Delta t \sim 3\,\text{years} \approx 10^8\,\mathrm{s}$), the integrated radiated energy between glitches is
+\begin{equation}
+  E_{\mathrm{rad}} = L \cdot \Delta t \sim 7 \times 10^{37}\,\mathrm{J}
+  \quad \Longrightarrow \quad
+  \frac{\Delta M_{\mathrm{rad}}}{M} = \frac{E_{\mathrm{rad}}}{M c^2} \sim 3 \times 10^{-10}.
+\end{equation}
+Micro-glitches ($\Delta P/P \sim 10^{-9}$ class) are accounted for, at the order-of-magnitude level, by the integrated energy of ordinary collective emission alone. Giant glitches ($\Delta P/P \sim 10^{-6}$ class), by contrast, are fully reconciled by (a)~advance payment of non-electromagnetic secular emission such as ordinary neutrino cooling, and (b)~a ``lever principle'' in which the ordinary tiny mass loss ($\sim 10^{-9}$) triggers a jump of the discrete lattice $N$ or a rearrangement of the multilayer shells, amplifying only the period change $\Delta P/P$ to the $10^{-6}$ scale.
+
+\subsection{Quantitative Estimate: Minimum Jump of the Discrete Lattice \texorpdfstring{$N$}{N} and Constraints on the Turning-Layer Width \texorpdfstring{$\eta$}{eta}}
+
+In the general echo-period formula $P_{\mathrm{echo}} \sim 2\eta\tau_0 / \sin^2\delta_N$, taking $\delta_N \sim \pi/(2N) \ll 1$ gives $P_{\mathrm{echo}} \propto \ell_G N^2$. The relative period change that includes both the mass change and the lattice-resolution jump is therefore
+\begin{equation}
+  \frac{\Delta P}{P} \approx \frac{\Delta M}{M} + 2\frac{\Delta N}{N}.
+\end{equation}
+
+Table~\ref{tab:glitch_jump} gives a quantitative evaluation under the assumption that the minimum lattice jump $\Delta N = -2$, which preserves the null-site exclusion condition ($4 \nmid N$) and the even--odd symmetry ($N \equiv 2 \pmod 4$), produces the glitch.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Period change $|\Delta P/P|$ from the minimum lattice jump ($\Delta N = -2$) and constraints on the turning-layer width $\Delta R = \eta\,\ell_G$.}
+  \label{tab:glitch_jump}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c c c Y@{}}
+    \toprule
+    Assumed turning-layer width $\Delta R$ & Typical $\eta$ & $N$ giving $P \sim 0.1\,\mathrm{s}$ & $|\Delta P/P|$ & Consistency with observed glitches \\
+    \midrule
+    Whole-star scale ($\sim 2\,\mathrm{km}$) & $1$ & $\sim 1.6 \times 10^2$ & $\sim 2.5 \times 10^{-2}$ & Too large ($10^4$ times larger than observed) \\
+    Thin BEC / chiral shell ($\sim 2\,\mu\mathrm{m}$) & $10^{-9}$ & $\sim 1.0 \times 10^6$ & $\sim 4.0 \times 10^{-6}$ & \textbf{Matches Vela-class giant glitches} \\
+    Microscopic Compton shell ($\sim 2\,\mathrm{pm}$) & $10^{-15}$ & $\sim 1.0 \times 10^9$ & $\sim 4.0 \times 10^{-9}$ & \textbf{Matches Crab-class micro-glitches} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+This estimate yields a clear theoretical selection criterion: if the discrete lattice jump ($\Delta N = -2$) is the direct cause of the glitch, the effective turning-layer width $\Delta R = \eta\,\ell_G$ in which the round-trip echo occurs must be the thickness of the microscopic BEC / chiral conduction shell stuck to the barrier surface ($\mu\mathrm{m}$ or thinner); conversely, if the turning-layer width is macroscopic ($\eta \sim O(1)$), the interlayer avalanche of the multilayer shells carries the principal role.
+
+\subsection{Unified Picture of the Secular Phase, the Glitch, and the Recovery Phase}
+
+Table~\ref{tab:unified_phases} summarizes the three-phase physical picture of the pulsar obtained by integrating the preceding discussion.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Unified picture of the secular phase, the glitch, and the recovery phase in a non-rotating multilayer torsion-star pulsar.}
+  \label{tab:unified_phases}
+  \renewcommand{\arraystretch}{1.28}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y c Y@{}}
+    \toprule
+    Phase & Dominant physical process & Continuous / discontinuous & Effect on the period $P$ \\
+    \midrule
+    \textbf{Secular phase} & Collective emission (superradiance) by the BEC-like condensate on the barrier gradually reduces the oscillation energy $\varepsilon$ and a tiny amount of mass $M$ (energy paid in advance) & Continuous & $\dot{P}/P \approx -\frac{1}{4}\dot{\varepsilon}/\varepsilon > 0$ (smooth period increase) \\
+    \textbf{Glitch} & Topological strain accumulated by continuous mass loss exceeds the limit, and a jump of the discrete lattice $N$ or an interlayer avalanche of the multilayer shells occurs (structure paid in arrears) & \textbf{Discontinuous} & $\Delta P/P < 0$ (discontinuous period shortening; no brightening) \\
+    \textbf{Post-glitch recovery} & The shock of the discontinuous snap-back temporarily re-excites the oscillation energy $\varepsilon$ of the quartic spherical groove, which then dissipates again by collective emission & Continuous & The period returns exponentially to the original trend (recovery) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conclusions and Remaining Verification Tasks}
+
+This paper has formulated a non-rotating multilayer torsion-star pulsar model, based on the strong-field MHD dynamics of Double Spacetime Theory, that does not assume rapid rigid-body rotation. By integrating the nonlinear oscillation of the quartic spherical groove, the coordinate-light-speed attenuation of the discrete dual lattice, Dicke superradiance from BEC-like condensation on the barrier, and the discontinuous glitch mechanism of the energy-advance / structure-arrears type, we have shown that the pulsar period band, secular period increase, ultra-high-brightness collective emission, glitches without brightening, and the subsequent recovery all fit into a single coherent framework.
+
+The verification tasks for confrontation with future precision observations reduce to the following three points.
+\begin{enumerate}
+  \item \textbf{First-principles calculation of the BEC / chiral-shell thickness $\Delta R$.}\\
+  Compute $\Delta R = \eta\,\ell_G$ from the spatial decay length of the barrier-bound solution (the Jackiw--Rebbi zero mode) of the signed-time Dirac equation $H_\Omega$, and thereby select theoretically whether the principal cause of glitches is the discrete lattice jump (microscopic $\eta$) or the interlayer avalanche (macroscopic $\eta$).
+  \item \textbf{A non-rotational origin of the S-shaped sweep of the polarization angle.}\\
+  Test whether the rotation of the linear polarization angle within a pulse, interpreted in the standard model as the rotational passage of the magnetic pole, can be derived from the phase rotation of the $\mathrm{Cl}(3,1)$ Faraday bivector at barrier passage and from the interaction with the BEC condensate on the chiral conduction surface.
+  \item \textbf{Quantification of non-electromagnetic advance payment and the lever principle in giant glitches.}\\
+  For Vela-class giant glitches ($\Delta P/P \sim 10^{-6}$), construct a quantitative model of the relative contributions of secular mass loss by neutrino cooling and of the amplification ratio (lever principle) produced by the discrete lattice jump.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number $1/2$,''
+\textit{Phys.\ Rev.\ D} \textbf{13}, 3398--3409 (1976).
+
+\bibitem{dicke1954}
+R.~H.~Dicke,
+``Coherence in spontaneous radiation processes,''
+\textit{Phys.\ Rev.} \textbf{93}, 99--110 (1954).
+
+\end{thebibliography}
+
+\end{document}
