@@ -22,6 +22,8 @@
 \emergencystretch=3em
 \hfuzz=0.5pt
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
 
 \title{Strong-Field MHD and Non-Rotating Multilayer Torsion-Star Pulsars:\\
 BEC-like Collective Emission and Discontinuous Glitches\\
@@ -70,10 +72,11 @@ Table~\ref{tab:strong_field} compares DST with general relativity (the Schwarzsc
   \caption{Comparison of DST and general relativity (GR) in the strong-field regime ($U = 0.5 \sim 2.5$).}
   \label{tab:strong_field}
   \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3.5pt}
   \small
   \begin{tabularx}{\textwidth}{@{}c c c c c c Y@{}}
     \toprule
-    $r / \ell_G$ & $U$ & $\beta\,[\mathrm{rad}]$ & $\Omega$ & Light-speed ratio (DST/GR) & $\kappa$ (DST/GR) & Physical distinction \\
+    \tabhead{$r/\ell_G$} & \tabhead{$U$} & \tabhead{$\beta$\\$[\mathrm{rad}]$} & \tabhead{$\Omega$} & \tabhead{$v/c$\\(DST/GR)} & \tabhead{$\kappa$\\(DST/GR)} & Physical distinction \\
     \midrule
     $2.0$ & $0.50$ & $0.931$ & $+0.597$ & $0.356$ / $0.384$ & $+0.139$ / $+0.157$ & DST has stronger light-speed reduction and gravitational attenuation \\
     $1.0$ & $1.00$ & $1.246$ & $+0.319$ & $0.102$ / $0.148$ & $+0.0153$ / $+0.0293$ & DST coordinate gravity falls to about half of GR \\
@@ -127,10 +130,11 @@ Table~\ref{tab:echo_period} lists the correspondence between the minimum time fa
   \caption{Minimum time factor $\Omega_{\min} = \sin\delta_N$ and round-trip echo period $P_{\mathrm{echo}}$ ($\eta=1$, $M=1.4\,M_\odot$).}
   \label{tab:echo_period}
   \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4.5pt}
   \small
   \begin{tabularx}{\textwidth}{@{}c c c c Y@{}}
     \toprule
-    $\Omega_{\min} = \sin\delta_N$ & Lattice resolution $N \sim \pi/(2\delta_N)$ & Light-speed ratio $\Omega_{\min}^2$ & Period $P_{\mathrm{echo}}$ & Corresponding observed pulsar band \\
+    \tabhead{$\Omega_{\min}$\\$=\sin\delta_N$} & \tabhead{Lattice resolution\\$N\sim\pi/(2\delta_N)$} & \tabhead{Light-speed ratio\\$\Omega_{\min}^2$} & \tabhead{Period\\$P_{\mathrm{echo}}$} & Observed pulsar band \\
     \midrule
     $1.0 \times 10^{-1}$ & $\sim 16$ & $1.0 \times 10^{-2}$ & $1.38\,\mathrm{ms}$ & Fastest millisecond pulsars (PSR~J1748$-$2446ad class) \\
     $3.0 \times 10^{-2}$ & $\sim 52$ & $9.0 \times 10^{-4}$ & $15.3\,\mathrm{ms}$ & Ordinary millisecond pulsars and the Crab pulsar neighbourhood \\
@@ -256,10 +260,11 @@ Table~\ref{tab:glitch_jump} gives a quantitative evaluation under the assumption
   \caption{Period change $|\Delta P/P|$ from the minimum lattice jump ($\Delta N = -2$) and constraints on the turning-layer width $\Delta R = \eta\,\ell_G$.}
   \label{tab:glitch_jump}
   \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4.5pt}
   \small
-  \begin{tabularx}{\textwidth}{@{}l c c c Y@{}}
+  \begin{tabularx}{\textwidth}{@{}L{0.28\textwidth} c c c Y@{}}
     \toprule
-    Assumed turning-layer width $\Delta R$ & Typical $\eta$ & $N$ giving $P \sim 0.1\,\mathrm{s}$ & $|\Delta P/P|$ & Consistency with observed glitches \\
+    \tabhead{Turning-layer\\width $\Delta R$} & \tabhead{Typical\\$\eta$} & \tabhead{$N$ giving\\$P\sim 0.1\,\mathrm{s}$} & \tabhead{$|\Delta P/P|$} & Consistency with observed glitches \\
     \midrule
     Whole-star scale ($\sim 2\,\mathrm{km}$) & $1$ & $\sim 1.6 \times 10^2$ & $\sim 2.5 \times 10^{-2}$ & Too large ($10^4$ times larger than observed) \\
     Thin BEC / chiral shell ($\sim 2\,\mu\mathrm{m}$) & $10^{-9}$ & $\sim 1.0 \times 10^6$ & $\sim 4.0 \times 10^{-6}$ & \textbf{Matches Vela-class giant glitches} \\
@@ -279,10 +284,11 @@ Table~\ref{tab:unified_phases} summarizes the three-phase physical picture of th
   \caption{Unified picture of the secular phase, the glitch, and the recovery phase in a non-rotating multilayer torsion-star pulsar.}
   \label{tab:unified_phases}
   \renewcommand{\arraystretch}{1.28}
+  \setlength{\tabcolsep}{4.5pt}
   \small
-  \begin{tabularx}{\textwidth}{@{}l Y c Y@{}}
+  \begin{tabularx}{\textwidth}{@{}L{0.16\textwidth} >{\hsize=1.28\hsize\raggedright\arraybackslash}X L{0.15\textwidth} >{\hsize=0.72\hsize\raggedright\arraybackslash}X@{}}
     \toprule
-    Phase & Dominant physical process & Continuous / discontinuous & Effect on the period $P$ \\
+    Phase & Dominant physical process & \tabhead{Continuous /\\discontinuous} & Effect on the period $P$ \\
     \midrule
     \textbf{Secular phase} & Collective emission (superradiance) by the BEC-like condensate on the barrier gradually reduces the oscillation energy $\varepsilon$ and a tiny amount of mass $M$ (energy paid in advance) & Continuous & $\dot{P}/P \approx -\frac{1}{4}\dot{\varepsilon}/\varepsilon > 0$ (smooth period increase) \\
     \textbf{Glitch} & Topological strain accumulated by continuous mass loss exceeds the limit, and a jump of the discrete lattice $N$ or an interlayer avalanche of the multilayer shells occurs (structure paid in arrears) & \textbf{Discontinuous} & $\Delta P/P < 0$ (discontinuous period shortening; no brightening) \\
@@ -314,13 +320,14 @@ Evaluating the resulting hierarchy of microscopic localization scales for the re
 
 \begin{table}[htbp]
   \centering
-  \caption{First-principles hierarchy of barrier-bound shell thicknesses $\Delta R = \eta\,\ell_G$ for $M = 1.4\,M_\odot$.}
+  \caption{First-principles hierarchy of barrier-bound shell thicknesses $\Delta R = \eta\,\ell_G$ for $M = 1.4\,M_\odot$. The last column refers to the glitch classes of Table~\ref{tab:glitch_jump}.}
   \label{tab:shell_thickness}
   \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
   \small
-  \begin{tabularx}{\textwidth}{@{}l c c c Y@{}}
+  \begin{tabularx}{\textwidth}{@{}Y L{0.20\textwidth} c c L{0.20\textwidth}@{}}
     \toprule
-    Localization mechanism & Scaling law & $\Delta R$ ($1.4\,M_\odot$) & Dimensionless $\eta$ & Glitch class (Table~\ref{tab:glitch_jump}) \\
+    Localization mechanism & Scaling law & \tabhead{$\Delta R$\\$(1.4\,M_\odot)$} & \tabhead{Dimensionless\\$\eta$} & Glitch class \\
     \midrule
     Exact $H_\Omega$ zero mode (electron) & $\lambda_{C,e}\sin\delta_N$ & $\lesssim 10^{-13}\,\mathrm{m}$ & $\lesssim 10^{-16}$ & \textbf{Crab-class micro-glitches} ($10^{-9}$) \\
     Proper-time JR Gaussian (nucleon--electron) & $\sqrt{\lambda_C \ell_G / \alpha_0}$ & $0.66\,\mu\mathrm{m}$--$28\,\mu\mathrm{m}$ & $3\times 10^{-10}$--$10^{-8}$ & \textbf{Vela-class giant glitches} ($10^{-6}$) \\
