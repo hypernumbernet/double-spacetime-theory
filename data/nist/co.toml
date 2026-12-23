@@ -1,0 +1,251 @@
+[[quantity]]
+id = "Co_I1"
+ion = "Co I"
+quantity = "I1"
+value = "7.88101"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I2"
+ion = "Co II"
+quantity = "I2"
+value = "17.0844"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I3"
+ion = "Co III"
+quantity = "I3"
+value = "33.50"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I4"
+ion = "Co IV"
+quantity = "I4"
+value = "51.27"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I5"
+ion = "Co V"
+quantity = "I5"
+value = "79.50"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I6"
+ion = "Co VI"
+quantity = "I6"
+value = "102.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I7"
+ion = "Co VII"
+quantity = "I7"
+value = "128.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I8"
+ion = "Co VIII"
+quantity = "I8"
+value = "157.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I9"
+ion = "Co IX"
+quantity = "I9"
+value = "186.13"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I10"
+ion = "Co X"
+quantity = "I10"
+value = "275.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I11"
+ion = "Co XI"
+quantity = "I11"
+value = "305.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I12"
+ion = "Co XII"
+quantity = "I12"
+value = "336.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I13"
+ion = "Co XIII"
+quantity = "I13"
+value = "379.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I14"
+ion = "Co XIV"
+quantity = "I14"
+value = "411.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I15"
+ion = "Co XV"
+quantity = "I15"
+value = "444.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I16"
+ion = "Co XVI"
+quantity = "I16"
+value = "511.96"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I17"
+ion = "Co XVII"
+quantity = "I17"
+value = "546.58"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I18"
+ion = "Co XVIII"
+quantity = "I18"
+value = "1397.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I19"
+ion = "Co XIX"
+quantity = "I19"
+value = "1504.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I20"
+ion = "Co XX"
+quantity = "I20"
+value = "1606"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I21"
+ion = "Co XXI"
+quantity = "I21"
+value = "1724"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I22"
+ion = "Co XXII"
+quantity = "I22"
+value = "1844.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I23"
+ion = "Co XXIII"
+quantity = "I23"
+value = "1960.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I24"
+ion = "Co XXIV"
+quantity = "I24"
+value = "2119.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I25"
+ion = "Co XXV"
+quantity = "I25"
+value = "2218.876"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I26"
+ion = "Co XXVI"
+quantity = "I26"
+value = "9544.1817"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_I27"
+ion = "Co XXVII"
+quantity = "I27"
+value = "10012.1297"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Co_EA"
+ion = "Co-"
+quantity = "EA"
+value = "0.66226"
+unit = "eV"
+kind = "literature"
+cite = "chen2016"

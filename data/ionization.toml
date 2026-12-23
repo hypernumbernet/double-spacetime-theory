@@ -5288,3 +5288,383 @@ dst = "-2.082"
 method = "diffuse RHF ($3d^74s^2$, unbound)"
 ref = "Fe_EA"
 summary = true
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co I"
+quantity = "I1"
+dst = "6.637"
+method = "near-limit RHF ($12s+9p+6d$, vs $3d^74s$)"
+ref = "Co_I1"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co I"
+quantity = "I1"
+dst = "7.474"
+method = "$2\\times 2$ $\\{3d^74s^2,3d^74p^2\\}$ CI"
+ref = "Co_I1"
+summary = true
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co II"
+quantity = "I2"
+dst = "14.387"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Co_I2"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co II"
+quantity = "I2"
+dst = "15.526"
+method = "near-limit RHF ($12s+9p+6d$, $3d^74s$)"
+ref = "Co_I2"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co III"
+quantity = "I3"
+dst = "31.389"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Co_I3"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co IV"
+quantity = "I4"
+dst = "49.452"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Co_I4"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co V"
+quantity = "I5"
+dst = "79.044"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I5"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co VI"
+quantity = "I6"
+dst = "102.099"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I6"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co VII"
+quantity = "I7"
+dst = "128.748"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I7"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co VIII"
+quantity = "I8"
+dst = "157.246"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I8"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co IX"
+quantity = "I9"
+dst = "185.409"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I9"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co X"
+quantity = "I10"
+dst = "274.074"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I10"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co X"
+quantity = "I10"
+dst = "275.770"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Co_I10"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XI"
+quantity = "I11"
+dst = "303.115"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I11"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XI"
+quantity = "I11"
+dst = "304.630"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Co_I11"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XII"
+quantity = "I12"
+dst = "332.968"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I12"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XIII"
+quantity = "I13"
+dst = "374.897"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I13"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XIV"
+quantity = "I14"
+dst = "406.757"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I14"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XV"
+quantity = "I15"
+dst = "439.414"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I15"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XVI"
+quantity = "I16"
+dst = "504.188"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I16"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XVI"
+quantity = "I16"
+dst = "507.736"
+method = "$4\\times 4$ valence CI"
+ref = "Co_I16"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XVII"
+quantity = "I17"
+dst = "541.521"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Co_I17"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XVIII"
+quantity = "I18"
+dst = "1397.016"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Co_I18"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XVIII"
+quantity = "I18"
+dst = "1398.220"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Co_I18"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XIX"
+quantity = "I19"
+dst = "1494.006"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Co_I19"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XIX"
+quantity = "I19"
+dst = "1495.022"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Co_I19"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XX"
+quantity = "I20"
+dst = "1593.432"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Co_I20"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXI"
+quantity = "I21"
+dst = "1728.509"
+method = "common-core DZ"
+ref = "Co_I21"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXII"
+quantity = "I22"
+dst = "1834.341"
+method = "common-core DZ"
+ref = "Co_I22"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXIII"
+quantity = "I23"
+dst = "1942.627"
+method = "common-core DZ"
+ref = "Co_I23"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXIV"
+quantity = "I24"
+dst = "2088.307"
+method = "single determinant"
+ref = "Co_I24"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXIV"
+quantity = "I24"
+dst = "2097.270"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Co_I24"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXV"
+quantity = "I25"
+dst = "2193.661"
+method = "common-core"
+ref = "Co_I25"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXV"
+quantity = "I25"
+dst = "2194.040"
+method = "Wilson $2s$"
+ref = "Co_I25"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXVI"
+quantity = "I26"
+dst = "9463.504"
+method = "6-term Hylleraas + recoil"
+ref = "Co_I26"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co XXVII"
+quantity = "I27"
+dst = "10016.632"
+method = "Dirac $1s_{1/2}$"
+ref = "Co_I27"
+summary = false
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co-"
+quantity = "EA"
+dst = "-0.271"
+method = "diffuse RHF ($3d^74s^24p$, unbound)"
+ref = "Co_EA"
+summary = true
+
+[[row]]
+z = 27
+element = "Co"
+ion = "Co-"
+quantity = "EA"
+dst = "-1.707"
+method = "diffuse RHF ($3d^84s^2$, unbound)"
+ref = "Co_EA"
+summary = true

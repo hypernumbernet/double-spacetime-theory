@@ -244,6 +244,90 @@ noncomputable abbrev nist_Cl_I8 : ℝ := 348.306
 /-- Cl IX I9: 400.851 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Cl_I9 : ℝ := 400.851
 
+/-- Co- EA: 0.66226 eV (literature, chen2016). -/
+noncomputable abbrev nist_Co_EA : ℝ := 0.66226
+
+/-- Co I I1: 7.88101 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I1 : ℝ := 7.88101
+
+/-- Co X I10: 275.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I10 : ℝ := 275.4
+
+/-- Co XI I11: 305.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I11 : ℝ := 305.0
+
+/-- Co XII I12: 336.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I12 : ℝ := 336.0
+
+/-- Co XIII I13: 379.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I13 : ℝ := 379.0
+
+/-- Co XIV I14: 411.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I14 : ℝ := 411.0
+
+/-- Co XV I15: 444.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I15 : ℝ := 444.0
+
+/-- Co XVI I16: 511.96 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I16 : ℝ := 511.96
+
+/-- Co XVII I17: 546.58 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I17 : ℝ := 546.58
+
+/-- Co XVIII I18: 1397.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I18 : ℝ := 1397.2
+
+/-- Co XIX I19: 1504.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I19 : ℝ := 1504.6
+
+/-- Co II I2: 17.0844 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I2 : ℝ := 17.0844
+
+/-- Co XX I20: 1606 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I20 : ℝ := 1606
+
+/-- Co XXI I21: 1724 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I21 : ℝ := 1724
+
+/-- Co XXII I22: 1844.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I22 : ℝ := 1844.0
+
+/-- Co XXIII I23: 1960.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I23 : ℝ := 1960.8
+
+/-- Co XXIV I24: 2119.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I24 : ℝ := 2119.4
+
+/-- Co XXV I25: 2218.876 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I25 : ℝ := 2218.876
+
+/-- Co XXVI I26: 9544.1817 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I26 : ℝ := 9544.1817
+
+/-- Co XXVII I27: 10012.1297 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I27 : ℝ := 10012.1297
+
+/-- Co III I3: 33.50 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I3 : ℝ := 33.50
+
+/-- Co IV I4: 51.27 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I4 : ℝ := 51.27
+
+/-- Co V I5: 79.50 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I5 : ℝ := 79.50
+
+/-- Co VI I6: 102.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I6 : ℝ := 102.0
+
+/-- Co VII I7: 128.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I7 : ℝ := 128.9
+
+/-- Co VIII I8: 157.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I8 : ℝ := 157.8
+
+/-- Co IX I9: 186.13 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Co_I9 : ℝ := 186.13
+
 /-- Cr- EA: 0.67584 eV (literature, bilodeau1998). -/
 noncomputable abbrev nist_Cr_EA : ℝ := 0.67584
 
