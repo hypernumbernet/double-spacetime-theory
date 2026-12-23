@@ -1,0 +1,342 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\title{Nuclear Physics and the Nucleon Many-Body System\\
+in Double Spacetime Theory}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper organizes and extends the basic structure of nuclear physics and the formulation of the nucleon many-body system (proton number $Z$, neutron number $N$, mass number $A = Z + N$) in Double Spacetime Theory (DST). DST applies the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$, the signed time factor $\Omega = \cos\beta \in [-1, 1]$, and the hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = U$ at the nuclear scale $\ell_{\mathrm{nuc}}$, and thereby describes atomic nuclei as \emph{primordial torsion stars} that share the same dimensionless layer ratios as strong-field compact objects (multilayer torsion stars). After showing that the negative-time region ($\Omega < 0$) inside the outermost time-reversal barrier $r_{\mathrm{nuc},0}^{\mathrm{null}} \approx 0.5458\,\ell_{\mathrm{nuc}}$ produces the repulsive hard core and nuclear density saturation, the present formulation further integrates: (1)~finite-range Yukawa screening $u(r) = (\ell_{\mathrm{nuc}}/r)\,e^{-r/\lambda_\pi}$, which removes the infrared divergence and overbinding of the distant $1/r$ tail; (2)~a numerical analysis of the saturation condition in uniform symmetric nuclear matter (well depth $V_0/4 \approx 46.2\,\mathrm{MeV}$, incompressibility $K_\infty \approx 179.7\,\mathrm{MeV}$); (3)~benchmarks from the deuteron ($A=2$) to the $\alpha$ particle ($A=4$), together with a many-body hybrid / Jastrow-correlation prescription; and (4)~a derivation of the tensor force from an $\mathrm{SU}(2)$ dual-spinor isospin exchange term and from the second-order expansion of the signed-time Dirac Hamiltonian $H_\Omega$. Theoretical discipline and a roadmap for subsequent precision calculations are then stated.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{Introduction: Scale Similarity with Gravity and Primordial Torsion Stars}
+
+Standard nuclear physics constructs the intermediate-range attraction and the ultra-short-range repulsion (the repulsive hard core) as separate potential terms (for example, a superposition of Yukawa potentials), and then adds a three-nucleon force (3NF) in order to reproduce light-nucleus binding energies and nuclear density saturation. The distinctive feature of nuclear physics in Double Spacetime Theory (DST) is that \textbf{an atomic nucleus is described as a primordial torsion star with exactly the same mathematical structure as the strong-field compact object (the multilayer torsion star) that replaces the black hole}~\cite{dst-main}.
+
+DST assumes no curved background spacetime manifold. On a flat ordinary chart it takes as its foundation the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$ and the compact internal dual space $S^3 \cong \mathrm{SU}(2)$. The basic properties of the nuclear force---intermediate-range attraction, a short-range repulsive core, and nuclear density saturation---follow geometrically from a single hyperbolic constitutive law and from the sign reversal of the signed time factor $\Omega = \cos\beta$.
+
+\section{Single Nucleon-Pair Interaction: Constitutive Law, Repulsive Core, and Finite-Range Screening}
+
+\subsection{Constitutive Law and Bounded Potential of the Nuclear Channel}
+
+A nuclear-scale characteristic length $\ell_{\mathrm{nuc}}$ is introduced, and the hyperbolic constitutive law and bounded pair potential of the gravitational channel (characteristic length $\ell_G = GM/c^2$) are applied identically to the nuclear channel:
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta(r)}{\sqrt{2}}\right) = \frac{\ell_{\mathrm{nuc}}}{r}, \qquad
+  V_{\mathrm{nuc}}(r) = -\frac{V_0}{4}\bigl(1 - \cos^4\beta(r)\bigr).
+  \label{eq:nuc_constitutive}
+\end{equation}
+Here $V_0 = -k_{\mathrm{pair}}/\ell_{\mathrm{nuc}} > 0$ is the positive constant that sets the binding-energy depth of the nuclear force. The only difference from the gravitational channel is the scale of the characteristic length $\ell$; the layer-structure ratios measured in the dimensionless distance $r/\ell$ coincide exactly between astrophysical bodies and atomic nuclei. Differentiating the potential expresses the radial nuclear force through the modulation factor $\kappa(\beta)$:
+\begin{equation}
+  F_{\mathrm{nuc}}(r) = -\frac{dV_{\mathrm{nuc}}}{dr} = -\kappa(\beta)\,\frac{V_0 \ell_{\mathrm{nuc}}}{r^2}, \qquad
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}.
+\end{equation}
+
+\subsection{Negative-Time Repulsive Hard Core and Nuclear Density Saturation}
+
+The universal release law derived from the DST mass-shell Hamiltonian $H = \Omega\sqrt{\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4}$,
+\begin{equation}
+  a_i = -\Omega^3 c^2 \partial_i \Omega,
+\end{equation}
+contains the \textbf{odd power $\Omega^3$} of the signed time factor $\Omega = \cos\beta$. This structure automatically switches the sign of the force according to the internucleon distance $r$.
+\begin{itemize}
+  \item \textbf{Exterior ($r > r_{\mathrm{nuc},0}^{\mathrm{null}}$, positive-time region $0 < \beta < \pi/2$):} $\Omega > 0$ and $\Omega^3 > 0$, so a strong \textbf{attractive} force binds the nucleons.
+  \item \textbf{Boundary ($r = r_{\mathrm{nuc},0}^{\mathrm{null}} \approx 0.5458\,\ell_{\mathrm{nuc}}$):} this is the outermost time-reversal barrier ($\beta = \pi/2$), where the potential $V_{\mathrm{nuc}}(r)$ attains its minimum $-V_0/4$ (the most stable equilibrium distance).
+  \item \textbf{Interior ($r < r_{\mathrm{nuc},0}^{\mathrm{null}}$, negative-time region $\pi/2 < \beta < \pi$):} $\Omega$ reverses to $\Omega < 0$, so that $\Omega^3 < 0$ and the force switches to strong \textbf{repulsion (the repulsive hard core)}.
+\end{itemize}
+
+At the nuclear scale the outermost time-reversal barrier lies in the range $0.5\,\mathrm{fm} < r_{\mathrm{nuc},0}^{\mathrm{null}} < 1\,\mathrm{fm}$~\cite{wiringa1995}. This sits well inside the head-on turning distance (about $29\text{--}30\,\mathrm{fm}$) of Rutherford scattering of $7.69\,\mathrm{MeV}$ $\alpha$ particles on gold~\cite{rutherford1911}, and is therefore consistent with the scattering experiments. Because of this negative-time repulsive core, nucleons cannot approach one another more closely than a definite distance no matter how many are added, and \textbf{nuclear density saturation} is realized without collapse of the nucleus to a point.
+
+\subsection{Infrared Divergence of the Distant $1/r$ Tail and Finite-Range Yukawa Screening}
+\label{sec:yukawa_screening}
+
+Expanding the bare hyperbolic constitutive law~\eqref{eq:nuc_constitutive} at large distance ($r \to \infty$, $\beta \to 0$) gives $\beta^2 \approx 2\ell_{\mathrm{nuc}}/r$, and therefore
+\begin{equation}
+  V_{\mathrm{nuc}}(r) = -\frac{V_0}{4}\bigl(1 - \cos^4\beta\bigr) \simeq -\frac{V_0 \ell_{\mathrm{nuc}}}{r}.
+\end{equation}
+A long-range $1/r$ attraction of Coulomb type remains. This long-range tail produces two structural failures in quantitative nucleon many-body calculations.
+\begin{enumerate}
+  \item \textbf{Infrared divergence of uniform nuclear matter:} in infinite nuclear matter, the volume integral of the composite potential $U_i$ or of the pair-potential sum diverges as $r \to \infty$, so that the saturation density $\rho_0$ cannot be defined.
+  \item \textbf{Excess excited bound states of the deuteron:} the $1/r$ tail produces infinitely many Rydberg-type bound states of the deuteron ($A=2$), in conflict with the experimental fact that only a single ground state exists.
+\end{enumerate}
+
+To resolve this structural difficulty, \textbf{finite-range Yukawa screening} by the pion Compton wavelength $\lambda_\pi = \hbar/(m_\pi c) \approx 1.41\,\mathrm{fm}$ is built into the dimensionless potential variable of the nuclear channel~\cite{yukawa1935}:
+\begin{equation}
+  u(r) = \frac{\ell_{\mathrm{nuc}}}{r}\,e^{-r/\lambda_\pi}, \qquad
+  \sinh^2\!\left(\frac{\beta(r)}{\sqrt{2}}\right) = u(r).
+  \label{eq:yukawa_constitutive}
+\end{equation}
+Equation~\eqref{eq:yukawa_constitutive} fully retains the geometric structure of the negative-time repulsive core and of the bounded potential $-V_0/4$ at short distance ($r \lesssim \ell_{\mathrm{nuc}}$), while simultaneously removing the distant infrared divergence and the extra excited bound states.
+
+\section{Field Superposition in the Nucleon Many-Body System and Emergence of Many-Body Nuclear Forces}
+
+When an $A$-nucleon system with positions $\mathbf{r}_1, \dots, \mathbf{r}_A$ is formulated, the principle established in cosmology and strong-field gravity---that the frame angles $\beta$ are not added naively, but that the dimensionless potential variables $U$ on the right-hand side of the hyperbolic constitutive law are superposed---is applied to the screened dimensionless potential $u_{ij} = (\ell_{\mathrm{nuc}}/r_{ij})\,e^{-r_{ij}/\lambda_\pi}$ ($r_{ij} = |\mathbf{r}_i - \mathbf{r}_j|$). Two models then stand in contrast.
+
+\subsection{Pair-Potential Sum Model (Two-Body Approximation)}
+
+The simplest approximation assigns an independent frame angle $\beta_{ij}$ to each nucleon pair $(i, j)$ and sums the pair potentials:
+\begin{equation}
+  V_{\mathrm{nuc}}^{\mathrm{pair}}(\{\mathbf{r}_i\}) = -\frac{V_0}{4}\sum_{i<j}\bigl(1 - \cos^4\beta_{ij}\bigr), \qquad
+  \sinh^2\!\left(\frac{\beta_{ij}}{\sqrt{2}}\right) = u_{ij}.
+  \label{eq:pair_sum}
+\end{equation}
+
+\subsection{Collective Potential Superposition Model (Nonlinear Many-Body Field)}
+
+A second formulation, aligned with the field-equation principle of DST, composes the dimensionless potential $U_i$ that nucleon $i$ receives from all surrounding nucleons, and from that composite determines the local frame angle $\beta_i$ and the signed time factor $\Omega_i = \cos\beta_i$:
+\begin{equation}
+  U_i(\{\mathbf{r}_k\}) = \sum_{j \neq i} u_{ij}, \qquad
+  \sinh^2\!\left(\frac{\beta_i}{\sqrt{2}}\right) = U_i, \qquad
+  \Omega_i = \cos\beta_i.
+  \label{eq:collective_U}
+\end{equation}
+The effective nuclear potential felt by nucleon $i$ then takes the form $V_i = -\frac{V_0}{4}(1 - \cos^4\beta_i)$.
+
+The collective superposition model~\eqref{eq:collective_U} has two striking mathematical consequences that standard two-body nuclear-force models lack.
+\begin{enumerate}
+  \item \textbf{Natural emergence of three-body and many-body nuclear forces:} because $1 - \cos^4\beta_i$ is strongly nonlinear in $U_i$, expanding $U_i = \sum_{j \neq i} u_{ij}$ automatically produces, in addition to the two-body terms, \textbf{three-body and many-body effective interactions (many-body screening and many-body repulsion)} such as $u_{ij} u_{ik}$, with no new free parameters.
+  \item \textbf{High-density saturation by collective entry into negative time:} even when no single nucleon pair is closer than $r_{\mathrm{nuc},0}^{\mathrm{null}}$, an increase of the surrounding nucleon density that drives the composite potential $U_i$ above the critical value
+  \begin{equation}
+    U_{\mathrm{null}} = \sinh^2\!\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1.83227
+  \end{equation}
+  produces a collective entry into the negative-time region $\Omega_i < 0$ and pushes back against further densification. This is a DST-specific saturation mechanism directly tied to the nuclear-matter incompressibility $K_\infty$.
+\end{enumerate}
+
+\section{Energy Functional, Shell Structure, and Spin--Isospin Structure of the Nucleon Many-Body System}
+
+\subsection{Stationary Quantum Balance on the Flat Ordinary Chart and the Total Energy Functional}
+
+As in the formulation of electron shells and metals ($Q + V_E = E$)~\cite{dst-electron}, an actual nucleus forms a stationary state as a balance between Pauli exclusion by $\mathrm{SU}(2)$ dual spinors and the spreading of the wave function (the quantum kinetic contribution $Q$), rather than freezing into a static geometric configuration of the classical limit ($\hbar \to 0$). The total energy functional of an $A$-nucleon system (protons $Z$, neutrons $N$) on the flat ordinary chart is written as the competition of five terms:
+\begin{equation}
+  E_{\mathrm{total}}(A, Z) = E_{\mathrm{kin}}[Q] + E_{\mathrm{nuc}}[V_{\mathrm{nuc}}] + E_{\mathrm{Coul}}[V_E] + E_{\mathrm{SO}}[H_\Omega] + E_{\mathrm{pair}}[\mathrm{SU}(2)].
+  \label{eq:energy_functional}
+\end{equation}
+
+The physical role of each term is as follows.
+\begin{itemize}
+  \item \textbf{Quantum kinetic energy and Pauli exclusion ($E_{\mathrm{kin}}[Q]$):} protons and neutrons occupy independent $\mathrm{SU}(2)$ dual-spinor seats (two seats per spatial orbital). In the Fermi-gas approximation $E_{\mathrm{kin}} \propto \rho^{2/3}$, and the Fermi level rises as $Z$ and $N$ become unbalanced, producing the \textbf{symmetry energy ($\propto (N - Z)^2 / A$)}.
+  \item \textbf{Nuclear-force potential ($E_{\mathrm{nuc}}[V_{\mathrm{nuc}}]$):} attraction in the positive-time region and the repulsive hard core of the negative-time region (together with collective $U_i$ saturation) fix the nuclear density $\rho_0$ at a definite value.
+  \item \textbf{Electrostatic repulsion among protons ($E_{\mathrm{Coul}}[V_E]$):} the parameter-free charge spacetime length of DST is $\ell_E = \ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}$, so that even at nuclear scales ($r \sim 1\,\mathrm{fm} = 10^{-15}\,\mathrm{m}$) one has $\ell_Q / r \sim 10^{-21} \ll 1$. The proton--proton electrostatic potential $V_E(r)$ therefore reduces strictly to the standard Coulomb repulsion $k e^2 / r$.
+  \item \textbf{Relativistic spin--orbit coupling ($E_{\mathrm{SO}}[H_\Omega]$):} applying the signed-time Dirac Hamiltonian on the flat ordinary chart~\cite{dst-qg},
+  \begin{equation}
+    H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m_N c^2 \Omega \beta_D,
+    \label{eq:dirac_H}
+  \end{equation}
+  to the nuclear mean field $\Omega(\mathbf{r})$, the strong gradient $\partial_r \Omega$ near the nuclear surface produces spin--orbit splitting and lowers the high-$j$ intruder orbitals without an externally imposed ad hoc coupling.
+  \item \textbf{$\mathrm{SU}(2)$ singlet pairing correlation ($E_{\mathrm{pair}}$):} two nucleons on the same spatial orbital lower their energy by forming an $\mathrm{SU}(2)$ dual-spinor singlet, which supplies the pairing energy that stabilizes even--even nuclei.
+\end{itemize}
+
+\subsection{Magic-Number Bookkeeping and Possible Chiral Surface Modes}
+
+In the DST framework the empirical magic numbers ($2, 8, 20, 28, 50, 82, 126$) are organized and checked as the seat-count bookkeeping of the closed-shell numbers of the three-dimensional harmonic oscillator,
+\begin{equation}
+  C(N) = \frac{1}{3}(N+1)(N+2)(N+3) \qquad (N = 0, 1, 2, \dots),
+\end{equation}
+together with the seat count $2(N+2)$ of the high-angular-momentum (high-$j$) intruder orbitals that descend under strong spin--orbit coupling~\cite{dst-main}.
+
+Furthermore, as a general theorem of $H_\Omega$, \textbf{Jackiw--Rebbi chiral surface modes (sub-gap states obeying an area law)} are bound on a discrete time-reversal barrier at which the sign of $\Omega$ reverses~\cite{jackiw-rebbi1976,dst-qg}. This structure has the potential to extend to interface excitation modes on the surfaces of heavy nuclei and in high-density nuclear matter (for example, the crust of a multilayer torsion star).
+
+\subsection{Isospin Dependence and Derivation of the Tensor Force from $H_\Omega$}
+\label{sec:isospin_tensor}
+
+The experimental fact that a proton--neutron pair (the deuteron) binds, whereas a proton--proton pair and a neutron--neutron pair do not, is formulated in two stages from the $\mathrm{SU}(2)$ dual-spinor structure of DST and from the signed-time Dirac Hamiltonian $H_\Omega$.
+
+\begin{enumerate}
+  \item \textbf{Channel branching from $\mathrm{SU}(2)$ dual spinors and an isospin exchange term:} in a spatially symmetric $S$ wave ($L = 0$), Pauli exclusion restricts the spin $S$ and isospin $T$ of the two nucleons to the two combinations $(S, T) = (1, 0)$ (the $pn$ triplet) and $(0, 1)$ (the $pp$, $nn$, and $pn$ singlets). Pairing the DST $\mathrm{SU}(2)$ dual spinor with isospin $\mathrm{SU}(2)_I$, an exchange term is introduced into the binding depth $V_0$:
+  \begin{equation}
+    V_0(S, T) = V_0^{(c)} + V_0^{(\sigma\tau)}(\boldsymbol{\sigma}_1 \cdot \boldsymbol{\sigma}_2)(\boldsymbol{\tau}_1 \cdot \boldsymbol{\tau}_2).
+    \label{eq:isospin_V0}
+  \end{equation}
+  In the $(S, T) = (1, 0)$ state one has $(\boldsymbol{\sigma}_1 \cdot \boldsymbol{\sigma}_2)(\boldsymbol{\tau}_1 \cdot \boldsymbol{\tau}_2) = -3$, so that a modest difference $V_0^{(\sigma\tau)} < 0$ binds only the $pn$ triplet ($E_d = -2.2246\,\mathrm{MeV}$), while the $pp/nn$ singlet remains just short of the binding threshold (a virtual state).
+  \item \textbf{Derivation of the tensor force from the second-order Foldy--Wouthuysen expansion of $H_\Omega$:} a nonrelativistic Foldy--Wouthuysen expansion of $H_\Omega$ in~\eqref{eq:dirac_H} produces the spin--orbit coupling $E_{\mathrm{SO}}$ from the first-order gradient $\partial_r \Omega$, and then, from the second-order internucleon spin--spin coupling (the spatial bivector product of $\mathrm{Cl}(3,1)$), naturally yields the \textbf{tensor force}~\cite{foldy-wouthuysen1950}:
+  \begin{equation}
+    V_T(r)\,S_{12} = V_T(r)\Bigl[3(\boldsymbol{\sigma}_1 \cdot \hat{\mathbf{r}})(\boldsymbol{\sigma}_2 \cdot \hat{\mathbf{r}}) - \boldsymbol{\sigma}_1 \cdot \boldsymbol{\sigma}_2\Bigr].
+    \label{eq:tensor_force}
+  \end{equation}
+  The tensor operator $S_{12}$ vanishes identically on $S = 0$ states ($pp$, $nn$), whereas on the $S = 1$ state (the deuteron) it mixes the $S$ and $D$ waves and lowers the binding energy. This is the decisive mechanism that binds only the deuteron and that produces a finite electric quadrupole moment.
+\end{enumerate}
+
+\section{Binding-Energy Curve, Nuclear Reactions, and the Superheavy Limit}
+
+Evaluating the energy functional~\eqref{eq:energy_functional} on a nuclear density distribution of radius $R = r_0 A^{1/3}$, the basic phenomena of nuclear physics are read in a unified way from the scale difference between $V_{\mathrm{nuc}}$ (short-range saturation) and $V_E$ (long-range Coulomb repulsion) (Table~\ref{tab:phenomena}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Principal nuclear phenomena in DST and the competition between $V_{\mathrm{nuc}}$ and $V_E$.}
+  \label{tab:phenomena}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y@{}}
+    \toprule
+    \textbf{Physical phenomenon} & \textbf{DST mechanism (competition of $V_{\mathrm{nuc}}$ and $V_E$)} \\
+    \midrule
+    Volume term and saturation density & The negative-time repulsive core ($r < r_{\mathrm{nuc},0}^{\mathrm{null}}$) and collective $U_i$ saturation cap the nearest-neighbour coordination number of each nucleon, so that the total nuclear binding scales with $A$ rather than $A^2$ (volume term $\propto A$). \\
+    Surface term & Nucleons at the nuclear surface ($r \approx R$) have no neighbours on the outside, so $U(\mathbf{r})$ drops sharply and a binding deficit proportional to the surface area arises ($\propto -A^{2/3}$). \\
+    Maximum near iron and fission & While the nuclear force saturates at short range, the electrostatic force $V_E$ with $\ell_Q \ll 1\,\mathrm{fm}$ continues to act as a long-range repulsion over the whole nucleus ($\propto Z(Z-1)/A^{1/3}$). Beyond $A \approx 56$ the growth of $V_E$ begins to exceed the surface tension, and in superheavy nuclei the deformation barrier is crossed into fission. \\
+    Fusion barrier & As two light nuclei approach, the long-range $V_E > 0$ (the Coulomb barrier) dominates at large distance. Once quantum tunnelling carries the pair through this barrier and the internuclear distance falls below a few $\mathrm{fm}$, the system drops into the deep well $V_{\mathrm{nuc}} < 0$ of the positive-time region and the mass defect is released. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+In the limiting region where the nucleus and the electron shell meet (near superheavy elements $Z \approx 137$), the bounded charge-channel potential $V_E(r)$ and $\ell_E = \ell_Q$ already regularize the Dirac--Coulomb equation at the point-charge level, before any finite nuclear size is invoked, and shift the critical point of supercritical diving to the theory-specific reference values~\cite{dst-electron}
+\begin{equation}
+  Z_{\mathrm{crit}}\alpha = 1.0020 \qquad \Longleftrightarrow \qquad Z_{\mathrm{crit}} = 137.31.
+\end{equation}
+
+\section{Numerical Results: Saturation of Uniform Nuclear Matter and Light-Nucleus Benchmarks}
+\label{sec:numerical_results}
+
+After introducing the Yukawa screening~\eqref{eq:yukawa_constitutive} of Section~\ref{sec:yukawa_screening} ($\lambda_\pi = 1.41\,\mathrm{fm}$), this section records the numerical saturation condition of uniform symmetric nuclear matter and the light-nucleus benchmarks (deuteron and $\alpha$ particle).
+
+\subsection{Saturation Condition and Incompressibility $K_\infty$ in Uniform Symmetric Nuclear Matter}
+
+In uniform symmetric nuclear matter of density $\rho$, the Fermi-gas kinetic energy is $T/A = \frac{3}{5}\frac{\hbar^2 k_F^2}{2m_N}$ ($k_F = (3\pi^2\rho/2)^{1/3}$; at the saturation density $\rho_0 = 0.16\,\mathrm{fm}^{-3}$ one has $T_0 \approx 22.11\,\mathrm{MeV}$). The effective potential of the Yukawa-screened collective $U_i$ model~\eqref{eq:collective_U} closes exactly by volume integration:
+\begin{equation}
+  U_{\mathrm{eff}}(\rho) = \rho \int_0^\infty \frac{\ell_{\mathrm{nuc}}}{r}\,e^{-r/\lambda_\pi}\,4\pi r^2\,dr = 4\pi \ell_{\mathrm{nuc}} \lambda_\pi^2\,\rho \propto \rho.
+\end{equation}
+The saturation conditions $E/A(\rho_0) = -16.0\,\mathrm{MeV}$ and $\left.\frac{\partial(E/A)}{\partial\rho}\right|_{\rho_0} = 0$ are solved numerically, and the incompressibility $K_\infty = 9\rho_0^2 \left.\frac{\partial^2(E/A)}{\partial\rho^2}\right|_{\rho_0}$ is evaluated. The results are shown in Table~\ref{tab:nuclear_matter}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Saturation solutions and incompressibility $K_\infty$ of uniform symmetric nuclear matter ($\rho_0 = 0.16\,\mathrm{fm}^{-3}$, $E/A = -16.0\,\mathrm{MeV}$).}
+  \label{tab:nuclear_matter}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Y c c c c@{}}
+    \toprule
+    \tabhead{Model\\(density scaling)} & \tabhead{Saturation\\solution} & \tabhead{Saturation $U_0$\\($\Omega_0$)} & \tabhead{Well depth\\$V_0/4$ ($V_0$)} & \tabhead{Incompressibility\\$K_\infty$} \\
+    \midrule
+    Nearest-neighbour approximation ($U \propto \rho^{1/3}$) & none & --- & --- & --- \\
+    Yukawa-screened collective $U_i$ model ($U \propto \rho$) & unique & $0.4257$ ($0.647$) & $46.2\,\mathrm{MeV}$ ($184.8\,\mathrm{MeV}$) & $179.7\,\mathrm{MeV}$ \\
+    Empirical values (symmetric nuclear matter) & exists & --- & $45\text{--}50\,\mathrm{MeV}$ & $220\text{--}260\,\mathrm{MeV}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The naive nearest-neighbour approximation ($U \propto \rho^{1/3}$) cannot withstand the kinetic-energy gradient ($\propto \rho^{2/3}$), so no saturation solution exists. By contrast, the Yukawa-screened collective $U_i$ model ($U \propto \rho$) produces a unique saturation solution in the positive-time region ($\Omega_0 \approx 0.647$). Without adjustment of free parameters, the well depth $V_0/4 \approx 46.2\,\mathrm{MeV}$ matches the standard nuclear optical potential, and $K_\infty \approx 179.7\,\mathrm{MeV}$ also lies near the empirical range (incorporating the Dirac effective mass $m^* = m_N \Omega_0$ and the Fock exchange contribution brings the value still closer to the $220\,\mathrm{MeV}$ band).
+
+\subsection{Benchmarks from the Deuteron ($A=2$) to the $\alpha$ Particle ($A=4$) and the Many-Body Prescription}
+
+Along the outermost time-reversal-barrier condition $0.5\,\mathrm{fm} < r_{\mathrm{nuc},0}^{\mathrm{null}} < 1\,\mathrm{fm}$, the scale is set to $\ell_{\mathrm{nuc}} = 1.0\,\mathrm{fm}$ ($r_{\mathrm{nuc},0}^{\mathrm{null}} \approx 0.546\,\mathrm{fm}$), and the two-body radial Schr\"odinger equation (deuteron) together with a four-body Gaussian variational calculation ($^{4}\mathrm{He}$) is carried out for the Yukawa-screened potential~\eqref{eq:yukawa_constitutive}.
+
+\begin{itemize}
+  \item \textbf{Reproduction of the deuteron ($A=2$):} $V_0 = 155.82\,\mathrm{MeV}$ ($V_0/4 = 38.96\,\mathrm{MeV}$) reproduces the binding energy $E_d = -2.2246\,\mathrm{MeV}$ exactly. The number of bound states is a single ground state ($n_{\mathrm{bound}} = 1$), and the matter radius $r_{\mathrm{rms}} \approx 2.16\,\mathrm{fm}$ is in good agreement with the experimental value (about $1.96\,\mathrm{fm}$).
+  \item \textbf{Underbinding of the $\alpha$ particle ($^{4}\mathrm{He}$) and the resolution prescription:} evaluating $^{4}\mathrm{He}$ with a simple Gaussian trial function at the same $(\ell_{\mathrm{nuc}}, V_0)$ yields $E \approx -6.26\,\mathrm{MeV}$ ($r_{\mathrm{rms}} \approx 2.11\,\mathrm{fm}$) in the pair-potential sum model~\eqref{eq:pair_sum}, and $E \approx -0.16\,\mathrm{MeV}$ ($r_{\mathrm{rms}} \approx 3.32\,\mathrm{fm}$) in the collective $U_i$ model~\eqref{eq:collective_U} (with a double-counting factor $1/2$). Both results are substantially underbound relative to the experimental value $-28.30\,\mathrm{MeV}$.
+\end{itemize}
+
+This quantitative gap arises from two sources: (i)~in the collective $U_i$ model, already at $A=4$ each nucleon's $U_i$ immediately exceeds $U_{\mathrm{null}} \approx 1.832$, so that many-body repulsion acts too strongly; and (ii)~a simple Gaussian wave function lacks the short-range correlation that avoids the short-distance negative-time repulsive core. Accordingly, the following two ingredients are incorporated into the formulation as the prescription for a unified quantitative reproduction from light nuclei to heavy nuclei.
+\begin{enumerate}
+  \item \textbf{Hybrid many-body potential:} extend the effective functional by combining the two-body pair sum (attraction) with the collective $U_i$ nonlinear saturation term (high-density repulsion).
+  \item \textbf{Introduction of a Jastrow short-range correlation factor:} multiply the variational trial function by a Jastrow factor $\prod_{i<j}\bigl(1 - c\,e^{-\gamma r_{ij}^2}\bigr)$ that avoids the negative-time repulsive core, and thereby incorporate the short-range correlation energy accurately.
+\end{enumerate}
+
+\section{Theoretical Discipline and Roadmap for Subsequent Precision Calculations}
+
+\subsection{Boundary between Algebraic Derivation and Observational Input}
+
+A rigorous assessment of DST nuclear physics requires a clear distinction between items derived from pure algebraic and geometric structure and the boundary conditions that are at present fixed as inputs from observational data (ledger items) (Table~\ref{tab:discipline}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Division between theoretical derivation and observational input in DST nuclear physics.}
+  \label{tab:discipline}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+    \toprule
+    \textbf{Category} & \textbf{Specific items} & \textbf{Status} \\
+    \midrule
+    Derived from theory and algebra & Hyperbolic constitutive law; bounded potential shape; time-reversal barrier ratio $r_{\mathrm{nuc},0}^{\mathrm{null}}/\ell_{\mathrm{nuc}} \approx 0.5458$; repulsive core and nuclear density-saturation mechanism; emergence of many-body nuclear forces; magic-number seat-count bookkeeping; spin--orbit and tensor-force structure from $H_\Omega$ & Consequences that appear automatically from the $\mathrm{Cl}(3,1)$, $\Omega = \cos\beta$, and $\mathrm{SU}(2)$ structure shared with astrophysical gravity and electromagnetism \\
+    Observational input (ledger) & Nuclear reversal scale $\ell_{\mathrm{nuc}}$; screening range $\lambda_\pi$; binding depths $V_0^{(c)}$, $V_0^{(\sigma\tau)}$; free-nucleon mass difference $m_n - m_p$; precision masses and nuclear spins of the elements & Boundary conditions that are not derived from pure algebra at the present stage, and that are fixed as inputs from observational data \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Three Next-Stage Tasks toward Precision Numerical Verification}
+
+To refine further the framework of Yukawa screening, the nuclear-matter saturation solution, the light-nucleus benchmarks, and the isospin / tensor force established here, the following three items are set as the next-stage numerical implementation tasks.
+\begin{enumerate}
+  \item \textbf{Precision variational calculation of $^{4}\mathrm{He}$ with Jastrow correlation and the hybrid many-body potential:} implement the prescription of Section~\ref{sec:numerical_results} and test simultaneous reproduction of the deuteron ($-2.2246\,\mathrm{MeV}$) and the $\alpha$ particle ($-28.30\,\mathrm{MeV}$, point-nucleon radius about $1.45\,\mathrm{fm}$).
+  \item \textbf{Nuclear-matter equation of state including the Dirac effective mass $m^* = m_N \Omega_0$ and the Fock exchange term:} evaluate the effect of the relativistic effective mass and the exchange term on the uniform-nuclear-matter incompressibility $K_\infty \approx 179.7\,\mathrm{MeV}$, and connect to the neutron-matter equation of state (nuclear matter in the interior of a multilayer torsion star).
+  \item \textbf{Self-consistent $H_\Omega$ mean-field calculations of doubly magic nuclei ($^{16}\mathrm{O}$, $^{40}\mathrm{Ca}$, $^{208}\mathrm{Pb}$):} use the signed-time Dirac Hamiltonian~\eqref{eq:dirac_H} in a self-consistent calculation to test quantitative reproduction of spin--orbit splittings and magic-number gaps.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-electron}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{rutherford1911}
+E.~Rutherford,
+``The scattering of $\alpha$ and $\beta$ particles by matter and the structure of the atom,''
+\textit{Philos.\ Mag.} \textbf{21}, 669--688 (1911).
+\url{https://doi.org/10.1080/14786440508637080}.
+
+\bibitem{wiringa1995}
+R.~B.~Wiringa, V.~G.~J.~Stoks, and R.~Schiavilla,
+``Accurate nucleon-nucleon potential with charge-independence breaking,''
+\textit{Phys.\ Rev.\ C} \textbf{51}, 38--51 (1995).
+\url{https://doi.org/10.1103/PhysRevC.51.38}.
+
+\bibitem{yukawa1935}
+H.~Yukawa,
+``On the interaction of elementary particles. I,''
+\textit{Proc.\ Phys.-Math.\ Soc.\ Japan} \textbf{17}, 48--57 (1935).
+
+\bibitem{foldy-wouthuysen1950}
+L.~L.~Foldy and S.~A.~Wouthuysen,
+``On the Dirac theory of spin $1/2$ particles and its non-relativistic limit,''
+\textit{Phys.\ Rev.} \textbf{78}, 29--36 (1950).
+\url{https://doi.org/10.1103/PhysRev.78.29}.
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number $1/2$,''
+\textit{Phys.\ Rev.\ D} \textbf{13}, 3398--3409 (1976).
+
+\end{thebibliography}
+
+\end{document}

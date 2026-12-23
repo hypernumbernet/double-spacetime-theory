@@ -55,6 +55,7 @@
 | `papers/dst-arithmetic-tensor-geometry.tex` | 数論的テンソル幾何学とDSTの関係的距離・非加法的射影・局所大域構造 |
 | `papers/dst-rotating-torsion-stars.tex` | 回転多層ねじれ星、赤道影、エルゴ領域 |
 | `papers/dst-mhd-pulser.tex` | 強場MHD、無回転・多層ねじれ星パルサー、BEC的一斉放射と非連続グリッチ |
+| `papers/dst-nuclear-many-body.tex` | 核力の有限レンジ遮蔽、核子多体系、原始ねじれ星としての原子核 |
 
 ### 元素別（符号付き時間の電子殻）
 
