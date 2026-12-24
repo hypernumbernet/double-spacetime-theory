@@ -56,6 +56,7 @@
 | `papers/dst-rotating-torsion-stars.tex` | 回転多層ねじれ星、赤道影、エルゴ領域 |
 | `papers/dst-mhd-pulser.tex` | 強場MHD、無回転・多層ねじれ星パルサー、BEC的一斉放射と非連続グリッチ |
 | `papers/dst-nuclear-many-body.tex` | 核力の有限レンジ遮蔽、核子多体系、原始ねじれ星としての原子核 |
+| `papers/dst-supernova.tex` | 超新星爆発の二段階斥力反転、外殻斥力層、カオスねじれ星連星 |
 
 ### 元素別（符号付き時間の電子殻）
 

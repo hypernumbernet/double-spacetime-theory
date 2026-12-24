@@ -1,0 +1,366 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\hypersetup{
+  pdftitle={A Unified Physical Picture of Supernova Explosions in Double Spacetime Theory: Two-Stage Repulsive Reversal, Dynamical Emergence of an Outer-Shell Repulsive Layer, and Evolution of Chaotic Torsion-Star Binaries}
+}
+
+\title{A Unified Physical Picture of Supernova Explosions\\
+in Double Spacetime Theory:\\
+Two-Stage Repulsive Reversal, Dynamical Emergence\\
+of an Outer-Shell Repulsive Layer,\\
+and Evolution of Chaotic Torsion-Star Binaries}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper unifies and formulates, within Double Spacetime Theory (DST) based on the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$ and the signed time factor $\Omega = \cos\beta \in [-1, 1]$, the overall picture of core-collapse supernova explosions and massive core collapse (hypernovae) as a single physical story running from the demarcation of scale boundaries through many-body dynamics, binary evolution of the remnant, and observational discriminants. In DST, gravity and the nuclear force obey the same hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = U$ and the universal release law $a_i = -\Omega^3 c^2 \partial_i \Omega$, and once the critical potential $U_{\mathrm{crit}} \approx 1.832$ is crossed into the negative-time region ($\Omega < 0$) attraction automatically reverses into repulsion. After first separating the pulsations of red giants and variable stars ($U_G \sim 10^{-8}\text{--}10^{-4}$) as belonging to the standard-physics regime, we exhibit the first-stage bounce of an ordinary supernova ($M_c \approx 1.4\,M_\odot$) driven by the nuclear-force channel, and the second-stage antigravity bounce of massive collapse beyond the TOV limit ($M_c \gtrsim 2.2\text{--}3\,M_\odot$) driven by the gravitational channel (at most $\Delta E \lesssim \frac{1}{4} M_c c^2$). Next we show that, in the many-body dynamical process in which a particle population concentrates under self-gravity, the modulation factor $\kappa(\beta)$ has a cubic flattening immediately after the barrier, so that at the instant the first repulsive peak ($U_{\mathrm{peak}} \approx 7.29$) is reached a strong repulsive layer suddenly appears as a shell surrounding the \emph{outside} of the concentrated core. This outer-shell repulsive layer drives the collisional explosion of the envelope, while the inner high-density matter is cut off from the exterior and, because gravity decays to zero in the central limit, does not crush to a singularity but passes into a multilayer torsion star with an internally chaotic regime. If collapse asymmetry forms a pair of twin chaotic spheres, they maintain a static equilibrium in the quartic spherical groove of the first repulsive layer without orbital motion; equal masses then undergo a molasses-like delayed merger (a second peak of a multiple explosion) produced by the effective viscosity arising from the coordinate-speed ceiling $c\Omega^2$, whereas unequal masses drive a cannibalizing tornado that produces a unidirectional jet independent of magnetic fields and a supernova kick. Finally we evaluate the exact integral of the barrier-crossing time set by the minimum angular offset $\delta_N$ of the discrete dual lattice ($4 \nmid N$), and derive a sharp falsifiable prediction of delayed neutrino bursts and gravitational-wave echo trains at intervals of $36\,\mathrm{ms}\text{--}36\,\mathrm{s}$ for $M_c = 3\,M_\odot$.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{Introduction}
+
+A supernova explosion is among the largest energy-release events in the Universe. In standard general relativity (GR) and astrophysics, an ordinary supernova is explained by core bounce and shock heating when the iron core of a massive star undergoes gravitational collapse and reaches nuclear density saturation. If the core mass exceeds the maximum mass of a neutron star (the TOV limit)~\cite{oppenheimer1939}, however, GR provides no mechanism that can halt the collapse: the star is predicted to fall into an event horizon and a curvature singularity (a black hole), and neutrino emission is predicted to cease within milliseconds (the ``failed supernova'' scenario)~\cite{oconnor2011}.
+
+By contrast, Double Spacetime Theory (DST) does not assume a curved background spacetime manifold. On a flat ordinary chart it describes gravity and the nuclear force in a unified way using the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$ and the signed time factor $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$~\cite{dst-main}. The core of DST is that every interaction channel obeys a common hyperbolic constitutive law and a bounded effective potential
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U = \frac{\ell}{r}, \qquad
+  \Phi_{\mathrm{eff}} = -\frac{c^2}{4}\left(1 - \cos^4\beta\right) \in \left[-\frac{c^2}{4},\, 0\right]
+  \label{eq:dst_base}
+\end{equation}
+together with the universal release law
+\begin{equation}
+  a_i = -\Omega^3 c^2 \partial_i \Omega.
+  \label{eq:release_law}
+\end{equation}
+Because of the odd-powered factor $\Omega^3$ in~\eqref{eq:release_law}, once the field strengthens and the frame angle crosses $\beta = \pi/2$ into the negative-time region ($\Omega < 0$), the force automatically reverses from attraction to repulsion. In addition, the local coordinate light speed (and the coordinate-speed ceiling of a particle) is bounded by $v_{\mathrm{coord}} \le c\,\Omega^2$, and the null-site exclusion rule of the discrete dual lattice ($4 \nmid N$) maintains $|\Omega| \ge \sin\delta_N > 0$, so that neither an event horizon nor a singularity forms.
+
+This paper constructs the overall picture of supernova explosions that follows from these DST foundation equations as the following four-stage coherent story.
+\begin{enumerate}
+  \item \textbf{Scale boundaries and the two-stage bounce:} after clearly separating weak-field phenomena such as red giants, we establish the energy structure of the nuclear-force bounce of an ordinary supernova (first stage) and of the gravitational repulsive bounce of massive collapse (second stage).
+  \item \textbf{Many-body dynamical collapse and the birth of a chaotic torsion star:} going beyond the static point-mass approximation, we elucidate the dynamical mechanism by which a repulsive layer suddenly appears \emph{outside} a core that concentrates under self-gravity, simultaneously driving the envelope explosion and cutting off the inner matter (internal chaotization into a torsion star).
+  \item \textbf{Evolution of twin chaotic spheres and asymmetric ejection:} we derive the non-rotating repulsive equilibrium of twin chaotic spheres arising from collapse asymmetry, the molasses-like delayed merger of equal masses (the second peak of a multiple explosion), and the unidirectional jet and supernova kick driven by a cannibalizing tornado when the masses are unequal.
+  \item \textbf{Quantitative evaluation of delayed echoes and observational tests:} from the integral calculation of the barrier-crossing time on the discrete dual lattice, we present multi-messenger observational fingerprints that sharply distinguish GR from DST.
+\end{enumerate}
+
+\section{Scale Boundaries of Stellar Evolution and the Two-Stage Bounce Mechanism}
+
+\subsection{Critical Conditions of the Nuclear-Force and Gravitational Channels}
+
+The DST repulsive-reversal layer encountered by matter during stellar collapse (the outermost time-reversal barrier $\beta = \pi/2$) is fixed by the critical dimensionless potential
+\begin{equation}
+  U_{\mathrm{crit}} = \sinh^2\!\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1.83227, \qquad
+  \frac{r_0^{\mathrm{null}}}{\ell} = \frac{1}{U_{\mathrm{crit}}} \approx 0.54577.
+\end{equation}
+Two channels of different scale exist.
+
+\begin{itemize}
+  \item \textbf{Repulsive-reversal layer of the nuclear-force channel (repulsive hard core):} for the nuclear-scale characteristic length $\ell_{\mathrm{nuc}}$, the outermost time-reversal barrier lies at $r_{\mathrm{nuc},0}^{\mathrm{null}} \approx 0.5458\,\ell_{\mathrm{nuc}}$ ($0.5\text{--}1\,\mathrm{fm}$). When the internucleon distance falls below this barrier, the strong repulsion of the negative-time region ($\Omega_{\mathrm{nuc}} < 0$) acts, preventing collapse of the nucleus and producing nuclear density saturation ($\rho_0 \approx 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$)~\cite{dst-nuclear}.
+  \item \textbf{Repulsive-reversal layer of the gravitational channel (outer wall of a multilayer torsion star):} for the gravitational characteristic length $\ell_G = GM/c^2$, the barrier appears at the radius $r_{G,0}^{\mathrm{null}} \approx 0.5458\,\ell_G$ (about $0.273$ times the Schwarzschild radius) at which the dimensionless gravitational potential $U_G = \ell_G / r$ reaches $U_{\mathrm{crit}} \approx 1.832$. Inside this radius $\Omega_G < 0$, gravity itself turns into antigravity (repulsion) and forcibly halts collapse toward a singularity.
+\end{itemize}
+
+\subsection{Scale Check and Boundary Map for Red Giants and Variable Stars}
+
+We check, from the scales of the dimensionless potential $U_G$ and of density, whether DST repulsive reversal participates in the stages preceding a supernova or in the pulsations of red giants (Mira variables, Cepheids, and the like).
+\begin{itemize}
+  \item \textbf{Envelope of a red giant (pulsation region):} taking mass $M \sim 1\text{--}5\,M_\odot$ ($\ell_G \sim 1.5\text{--}7.5\,\mathrm{km}$) and radius $R \sim 100\,R_\odot \approx 7 \times 10^7\,\mathrm{km}$, the dimensionless gravitational potential is only $U_{\mathrm{env}} = \ell_G / R \sim 2 \times 10^{-8}\text{--}10^{-7}$.
+  \item \textbf{Central nucleus of a red giant (degenerate core):} taking mass $M_c \sim 0.5\text{--}1.0\,M_\odot$ and radius $R_c \sim 5000\text{--}10000\,\mathrm{km}$, one has $U_{\mathrm{core}} = \ell_G / R_c \sim 10^{-4}$, and the central density $\rho_c \sim 10^8\text{--}10^9\,\mathrm{kg\,m^{-3}}$ is $8\text{--}9$ orders of magnitude below the nuclear saturation density $\rho_0$.
+\end{itemize}
+Thus in every region of a red giant the gravitational repulsive reversal ($U_{\mathrm{crit}} = 1.832$) is still $4\text{--}8$ orders of magnitude away, the nuclear-force repulsive core is $8\text{--}9$ orders of magnitude away, and cosmological repulsion (characteristic scale $L_U \approx 5.12\,\mathrm{Gpc}$) is completely negligible at $(R/L_U)^2 \sim 10^{-30}$. The pulsations of red giants and variable stars are therefore clearly demarcated as weak-field phenomena governed, as in standard astrophysics, by opacity variation (the $\kappa$-mechanism) and electron degeneracy pressure. These scale boundaries are summarized in Table~\ref{tab:dst_boundary}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Boundary map of the dimensionless potential $U_G$, central density $\rho$, and the dominant repulsive mechanism in DST for each stellar phenomenon.}
+  \label{tab:dst_boundary}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{3.15cm} c c Y@{}}
+    \toprule
+    \textbf{Object / phenomenon} & \textbf{Dimensionless potential $U_G$} & \textbf{Central density $\rho$ [$\mathrm{kg\,m^{-3}}$]} & \textbf{Dominant repulsion / oscillation mechanism (DST reading)} \\
+    \midrule
+    Red giants and variable stars (envelope / core) & $10^{-8}$ / $10^{-4}$ & $10^{-5}$ / $10^{9}$ & Weak field, agreeing with standard physics: the $\kappa$-mechanism (thermal and radiation pressure) and electron degeneracy pressure. DST repulsion is not yet activated \\
+    Ordinary supernova ($M_c \approx 1.4\,M_\odot$) & $0.16 \text{--} 0.21$ & $\sim 3 \times 10^{17}$ & First-stage bounce: core bounce by DST repulsive reversal of the nuclear-force channel ($\Omega_{\mathrm{nuc}} < 0$) \\
+    Massive collapse / hypernova ($M_c \gtrsim M_{\mathrm{TOV}}$) & $\ge 1.832$ & $> 10^{18}$ & Second-stage bounce: antigravity bounce by DST repulsive reversal of the gravitational channel ($\Omega_G < 0$) (at most $\Delta E \lesssim 0.25 M_c c^2$) \\
+    Multilayer torsion star (non-rotating pulsar)~\cite{dst-mhd} & $\approx 1.832$ (on the barrier) & Extremely high density & Periodic back-and-forth oscillation and echoes between the DST repulsive wall and attractive wall of the quartic spherical groove \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Two-Stage Bounce from Ordinary Supernovae to Massive Hypernovae}
+
+Let $M_c$ be the mass of the iron core that undergoes gravitational collapse. The radius $R_{\mathrm{nuc}} \propto M_c^{1/3}$ at which nuclear density saturation is reached and the gravitational-channel repulsive-reversal radius $r_{G,0}^{\mathrm{null}} = 0.5458\,GM_c/c^2 \propto M_c$ scale differently with mass. This crossing divides the modes of supernova explosion in two.
+
+\begin{itemize}
+  \item \textbf{Ordinary core-collapse supernova ($M_c \approx 1.4\,M_\odot$: first-stage bounce):} the gravitational characteristic length is $\ell_G \approx 2.07\,\mathrm{km}$, and the nuclear-density radius $R_{\mathrm{nuc}} \approx 10\text{--}13\,\mathrm{km}$ ($U_G \approx 0.16\text{--}0.21$) is far larger than the gravitational-reversal barrier radius $r_{G,0}^{\mathrm{null}} \approx 1.13\,\mathrm{km}$. Before reaching the gravitational reversal layer, the collapsing core strikes the repulsive-reversal layer of the nuclear-force channel ($\Omega_{\mathrm{nuc}} < 0$) and rebounds, releasing a gravitational binding energy $\Delta E \sim U_G M_c c^2 \sim 10^{46}\,\mathrm{J}$.
+  \item \textbf{Massive collapse / hypernova ($M_c \gtrsim M_{\mathrm{TOV}} \approx 2.2\text{--}3\,M_\odot$: second-stage bounce):} the repulsive core of the nuclear-force channel alone cannot support self-gravity, and collapse proceeds further, punching through $R_{\mathrm{nuc}}$. In this regime, where GR falls into a black hole, DST converts gravity itself into repulsion at the instant $U_G = 1.832$ is reached, and the second-stage antigravity bounce is forcibly activated. The effective potential of~\eqref{eq:dst_base} reaches its maximum depth $\Phi_{\min} = -c^2/4$ at the bottom of the barrier ($\beta = \pi/2$), so the theoretical maximum releasable energy corresponds to $25\%$ of the rest-mass energy,
+  \begin{equation}
+    \Delta E_{\max} \lesssim \frac{1}{4}\,M_c c^2,
+  \end{equation}
+  and what remains at the centre after the explosion is a multilayer torsion star.
+\end{itemize}
+
+\section{Emergence of the Outer-Shell Repulsive Layer in Many-Body Dynamical Collapse and Formation of an Internally Chaotic Torsion Star}
+
+The discussion of the preceding sections clarifies the energy boundaries of collapse, but actual gravitational collapse is not a monotonic process in which matter falls from outside onto a pre-existing static wall and rebounds. In the many-body dynamical process in which a particle population concentrates under self-gravity, the nonlinear DST modulation factor produces a highly distinctive emergent spatial structure.
+
+\subsection{Sudden Appearance of a Repulsive Layer Outside the Concentrated Core}
+
+For the dimensionless potential $U(r)$ produced by a particle population contracting under self-gravity, the DST radial acceleration is given by multiplying the Newtonian gravitational acceleration $g_N(r)$ by the modulation factor $\kappa(\beta)$:
+\begin{equation}
+  a_r(r) = -\kappa(\beta(r))\,g_N(r), \qquad
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}, \qquad
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U(r).
+  \label{eq:dst_kappa}
+\end{equation}
+As a representative centrally concentrated particle population, Table~\ref{tab:plummer_repulsion} reports the acceleration profile computed while a Plummer-sphere potential of core radius $a$, $U(r) = \ell_G / \sqrt{r^2 + a^2}$, contracts.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Appearance of the repulsive layer and migration of the peak location as a centrally concentrated core (Plummer sphere $U(r) = \ell_G/\sqrt{r^2+a^2}$) contracts.}
+  \label{tab:plummer_repulsion}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c c c c c Y@{}}
+    \toprule
+    \tabhead{Core radius\\$a / \ell_G$} & \tabhead{Centre\\$U(0)$} & \tabhead{Barrier\\$r_0 / \ell_G$} & \tabhead{Maximum\\repulsion $a_{r,\max}$} & \tabhead{Repulsive peak\\$r_{\mathrm{peak}} / \ell_G$} & Location relative to the core $r_{\mathrm{peak}}/a$ \\
+    \midrule
+    $0.50$ & $2.00$ & $0.219$ & $0.0000$ (effectively zero) & $0.078$ & $0.16$ (inside) \\
+    $0.30$ & $3.33$ & $0.456$ & $0.019$ & $0.117$ & $0.39$ (inside) \\
+    $0.15$ & $6.67$ & $0.525$ & $0.393$ & $0.089$ & $0.59$ (rim) \\
+    $0.05$ & $20.0$ & $0.544$ & $1.956$ (about $56$ times the attraction) & $0.074$ & $1.48$ (outside the core) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+From this result two mathematical reasons become clear why the repulsive layer does not ``gradually expand from a central point'' but ``suddenly appears outside sufficiently concentrated matter.''
+\begin{itemize}
+  \item \textbf{Cubic flattening immediately after the barrier:} immediately after the outermost time-reversal barrier $\beta = \pi/2$ ($U_{\mathrm{crit}} \approx 1.832$) is crossed, $\kappa(\beta) \propto (\beta - \pi/2)^3$ rises only extremely slowly. Thus at the early stage in which the central potential has just exceeded $U_{\mathrm{crit}}$ ($a = 0.50\,\ell_G$) the repulsion is effectively zero, and no force appears that can halt the collapse.
+  \item \textbf{Abrupt emergence of the first repulsive peak:} the repulsive modulation factor $|\kappa(\beta)|$ attains its maximum ($|\kappa_{\max}| \approx 0.0258$) at $\beta \approx 2.43\,\mathrm{rad}\ (139.3^\circ)$, that is, at the dimensionless potential
+  \begin{equation}
+    U_{\mathrm{peak}} \approx 7.29.
+  \end{equation}
+  At the instant the matter has concentrated sufficiently that $a \lesssim 0.1\,\ell_G$, this strong first repulsive band ($r \sim 0.07\text{--}0.54\,\ell_G$) rises at once as a spherical shell surrounding the outside of the concentrated matter core (radius $a$).
+\end{itemize}
+
+\subsection{Spatial Cut-off and the Internally Chaotic Regime Produced by Central Gravitational Decay}
+
+When a strong repulsive layer suddenly appears outside the concentrated core, the star is spatially split (cut off) into an inner region and an outer region.
+\begin{itemize}
+  \item \textbf{Collisional explosion of the envelope:} outside the repulsive layer (the positive-time region $\Omega > 0$) strong attraction still acts, and envelope matter continues to fall toward the centre. The suddenly risen outer-shell repulsive layer then stands in the way, so that the infalling stream and the repulsive rebound stream collide violently, releasing enormous energy and driving the supernova explosion that blows off the envelope.
+  \item \textbf{Cut-off of the inner matter and internal chaotization:} the high-density matter that already lies inside the repulsive layer at the instant it appears is completely cut off (isolated) from the external infall and from the explosion by the surrounding strong repulsive wall and by the barriers of the quartic spherical groove. In general relativity the attraction diverges as $r \to 0$ and matter sticks to a singularity, but in DST the denominator $\sinh(\sqrt{2}\beta)$ of~\eqref{eq:dst_kappa} causes the modulation factor $|\kappa(\beta)|$ to decay exponentially as one proceeds inward of the first repulsive layer (in the second repulsive layer it falls to about $1.17\%$ of the first layer, and in the central limit $\beta \to \infty$ both attraction and repulsion decay completely to zero). As a result, the inner particle population, having nowhere to escape, cannot stick to the centre, and forms a multilayer torsion star that exhibits a persistent ``chaotic regime'' in which the particles repeatedly slip past and scatter off one another in a weak, complicated multilayer potential that is nearly gravity-free.
+\end{itemize}
+
+\section{Non-Rotating Equilibrium of Twin Chaotic Spheres, Viscous Merger, and Unidirectional Tornado Jets}
+
+If a slight asymmetry is present in the gravitational collapse, the cut-off high-density region may form not as a single sphere but as two spheres with a chaotic regime (twin chaotic spheres). Depending on the mass ratio, these twin chaotic spheres follow two dramatic evolutionary paths that do not exist for binary black holes in general relativity.
+
+\subsection{Non-Rotating Repulsive Equilibrium without Orbital Motion (a Torsion-Star Molecule)}
+
+In standard gravitational theories in which only attraction acts, two bodies cannot maintain a separation without orbital motion (centrifugal force). In DST, however, the sign of the modulation factor $\kappa(\beta)$ alternates according to $\sin(2\beta)$, so that as the two chaotic spheres approach, the multilayer potential structure of Table~\ref{tab:binary_layers} appears.
+
+\begin{table}[htbp]
+  \centering
+  \caption{DST multilayer potential structure appearing between twin chaotic spheres, and the character of the force.}
+  \label{tab:binary_layers}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c c Y@{}}
+    \toprule
+    \textbf{Layer} & \textbf{Range of frame angle $\beta$} & \textbf{Dimensionless potential $U$} & \textbf{Character of the force between the two spheres} \\
+    \midrule
+    First attractive layer & $0 < \beta < \pi/2$ & $0 < U < 1.832$ & Attraction ($\kappa > 0$): draws distant spheres together \\
+    First repulsive layer & $\pi/2 < \beta < \pi$ & $1.832 < U < 20.76$ & Repulsion ($\kappa < 0$): pushes approaching spheres apart and maintains equilibrium \\
+    Second attractive layer & $\pi < \beta < 3\pi/2$ & $20.76 < U < 195.5$ & Attraction ($\kappa > 0$): once the wall is crossed, pulls the two spheres in at once and merges them \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+At large separation the two chaotic spheres attract in the first attractive layer, but once they approach and the intermediate region enters $U > 1.832$ the first repulsive layer pushes them back, so that they settle into the minimum of the quartic spherical groove formed at the boundary $U = 1.832$ ($\Phi_{\mathrm{eff}} = -c^2/4$). A metastable static equilibrium (a non-rotating binary) is thereby established with no orbital motion (rotation) at all, by the same principle as a diatomic molecule in a chemical bond.
+
+\subsection{Molasses-like Delayed Merger of Equal-Mass Twins and Multiple Explosions}
+
+Because the interiors of the spheres are in a chaotic regime, this static equilibrium is not permanent. Leakage of particles by internal chaos (bridging between the two spheres) or fluctuations of the centre of mass can bring the spheres temporarily closer; once the boundary potential exceeds the upper limit of the first repulsive layer,
+\begin{equation}
+  U_1 = \sinh^2\!\left(\frac{\pi}{\sqrt{2}}\right) \approx 20.76 \qquad (\beta = \pi),
+\end{equation}
+the sign of $\sin(2\beta)$ reverses again, the system falls into the second attractive layer, and merger proceeds at once.
+
+Two DST-specific mechanisms make this merger proceed smoothly, as when highly viscous molasses sticks together, rather than as a violent splash.
+\begin{enumerate}
+  \item \textbf{Spacetime braking at the contact surface (emergence of effective viscosity):} the interface (neck) at which the two spheres touch corresponds to the outermost time-reversal barrier ($\Omega \approx 0$) and to the first repulsive layer. Because the local coordinate speed of a particle is capped by $v_{\mathrm{coord}} \le c\Omega^2$, even without assuming fluid viscosity a sharp speed-ceiling brake acts on particles that reach the interface, producing a traffic jam like that of a highly viscous fluid.
+  \item \textbf{Disappearance of rebound by interior weightlessness:} particles that cross the boundary and enter the interior of the other sphere are not flung back, because of gravitational decay near the centre ($\kappa \to 0$), and quietly dissolve into the internal chaotic sea.
+\end{enumerate}
+This sequence---first explosion from the split core, then a non-rotating equilibrium plateau, then a second explosion from delayed head-on merger---is a powerful driver of multiple explosions (multi-peaked supernovae). The sharp observational difference is that the merger occurs as a sudden head-on event from static equilibrium, without the orbital chirp gravitational waves of general relativity.
+
+\subsection{Cannibalizing Tornado of Unequal Twins, Unidirectional Jets, and Supernova Kicks}
+
+If the twin chaotic spheres have a clear mass imbalance ($M_1 > M_2$), the radius of the repulsive layer is proportional to mass ($r_0 \approx 0.546\,\ell_G \propto M$), so the potential saddle between the two spheres is pushed toward the smaller sphere. The smaller sphere can then no longer maintain its own repulsive wall, and its internal chaotic particles are stripped unidirectionally toward the larger sphere (cannibalization).
+
+The stripped particle stream cannot fall straight into the centre, because it is blocked by the strong first repulsive layer (antigravity wall) surrounding the larger sphere. Seeded by a slight asymmetry and by chaotic fluctuations, it slides at high speed along the rim of the repulsive layer and winds up at once into a giant helical flow (a tornado).
+
+In a standard rotating black hole (the Blandford--Znajek mechanism)~\cite{blandford1977} the system is up--down symmetric, so a bipolar jet toward both poles is the basic outcome. In the cannibalization of unequal twin chaotic spheres, by contrast, the spatial asymmetry ``smaller sphere (source) $\to$ larger sphere (repulsive wall)'' is already present geometrically from the start. High-energy matter compressed into a tornado rebounds from the repulsive layer of the larger sphere and bursts out at once in the single direction of least resistance, forming a unidirectional (one-sided) jet of purely spacetime origin that does not rely on magnetic fields or an event horizon. By momentum conservation, the remnant torsion star itself receives a strong acceleration opposite to the jet, and this also functions as a direct driving mechanism of the observed ``pulsar kick (supernova kick)'' of several hundred to $1000\,\mathrm{km\,s^{-1}}$ or more.
+
+\section{Delayed Echoes from the Discrete Dual Lattice and Observational Discriminants}
+
+When the second-stage bounce of the gravitational channel and the collision at the outer-shell repulsive layer occur, the explosion timescale and the neutrino and gravitational-wave waveforms received by an external observer are dramatically stretched by the DST-specific local coordinate light speed $v_{\mathrm{coord}}(r) = c\,\Omega(r)^2$ and by the discrete dual lattice.
+
+\subsection{Exact Integral of the Barrier-Crossing Time and Numerical Evaluation for \texorpdfstring{$M_c = 3\,M_\odot$}{Mc = 3 Msun}}
+
+Introducing the distance $x \equiv r - r_0$ in the neighbourhood of the outermost time-reversal barrier $r_0 \approx 0.54577\,\ell_G$, the signed time factor $\Omega(r) = \cos\beta(r)$ admits the linear expansion
+\begin{equation}
+  \Omega(r) \approx \frac{\alpha_0}{\ell_G}\,x, \qquad
+  \alpha_0 = \ell_G \left|\frac{d\beta}{dr}\right|_{r_0} = \frac{\sqrt{2}\,U_{\mathrm{crit}}^2}{\sinh(\pi/\sqrt{2})} \approx 1.04208.
+\end{equation}
+The coordinate time $t_{\mathrm{cross}}$ required for light, neutrinos, or gravitational waves to escape from the immediate neighbourhood $x_{\min}$ of the barrier out to an exterior region $\Delta r$ is therefore given by the integral
+\begin{equation}
+  t_{\mathrm{cross}} = \int_{x_{\min}}^{\Delta r} \frac{dx}{c\,\Omega(r)^2}
+  \approx \frac{\ell_G^2}{c\,\alpha_0^2} \int_{x_{\min}}^{\Delta r} \frac{dx}{x^2}
+  = \frac{\ell_G^2}{c\,\alpha_0^2}\left(\frac{1}{x_{\min}} - \frac{1}{\Delta r}\right).
+\end{equation}
+The null-site exclusion rule of the discrete dual lattice ($4 \nmid N$) maintains $|\Omega| \ge \sin\delta_N$ (for odd $N$, $\delta_N = \frac{\pi}{2N}$), so the minimum distance is cut off at $x_{\min} = \frac{\ell_G}{\alpha_0}\sin\delta_N$. Substituting this (with $x_{\min} \ll \Delta r$), the one-way barrier-crossing time closes to a finite value:
+\begin{equation}
+  t_{\mathrm{cross}} \approx \frac{\ell_G}{c\,\alpha_0\,\sin\delta_N} \approx \frac{2N}{\pi\,\alpha_0}\,\frac{\ell_G}{c}.
+  \label{eq:t_cross}
+\end{equation}
+Whereas the worst-case return-time upper bound obtained by imposing the floor speed $c\sin^2\delta_N$ over the whole radius is $T_{\mathrm{upper}} = \frac{2r_0}{c\sin^2\delta_N} \propto N^2$, the effective barrier-crossing time from the spatial integral scales as $t_{\mathrm{cross}} \propto N$ (linearly).
+
+As a representative case we take a massive iron core $M_c = 3\,M_\odot$ ($\ell_G \approx 4.43\,\mathrm{km}$, $r_0 \approx 2.42\,\mathrm{km}$, $t_G = \ell_G / c \approx 14.78\,\mu\mathrm{s}$) and evaluate, for each discrete lattice resolution $N$, the round-trip echo time $\Delta t_{\mathrm{echo}} \approx 4\,t_{\mathrm{cross}}$ corresponding to four crossings of the two sides of the barrier. The results are shown in Table~\ref{tab:echo_calc}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Barrier-crossing times and round-trip echo intervals for massive core collapse ($M_c = 3\,M_\odot$, $\ell_G \approx 4.43\,\mathrm{km}$, $r_0 \approx 2.42\,\mathrm{km}$) at each discrete lattice resolution $N$.}
+  \label{tab:echo_calc}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c c c c c Y@{}}
+    \toprule
+    \tabhead{Lattice\\resolution $N$} & \tabhead{Minimum\\offset $\delta_N$} & \tabhead{One-way\\crossing $t_{\mathrm{cross}}$} & \tabhead{Round-trip\\echo $\Delta t_{\mathrm{echo}}$} & \tabhead{Echo\\frequency $f_{\mathrm{echo}}$} & Worst-case return bound $T_{\mathrm{upper}}$ \\
+    \midrule
+    $N \approx 10^3$ & $1.57 \times 10^{-3}$ & $9.0\,\mathrm{ms}$ & $36\,\mathrm{ms}$ & $27.7\,\mathrm{Hz}$ & $6.55\,\mathrm{s}$ \\
+    $N \approx 10^4$ & $1.57 \times 10^{-4}$ & $90\,\mathrm{ms}$ & $0.36\,\mathrm{s}$ & $2.77\,\mathrm{Hz}$ & $6.54 \times 10^2\,\mathrm{s}$ \\
+    $N \approx 10^5$ & $1.57 \times 10^{-5}$ & $0.90\,\mathrm{s}$ & $3.6\,\mathrm{s}$ & $0.28\,\mathrm{Hz}$ & $6.54 \times 10^4\,\mathrm{s}$ \\
+    $N \approx 10^6$ & $1.57 \times 10^{-6}$ & $9.0\,\mathrm{s}$ & $36\,\mathrm{s}$ & $0.03\,\mathrm{Hz}$ & $6.54 \times 10^6\,\mathrm{s}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Comparison with Known Multiple-Explosion Models and Observational Fingerprints that Separate GR}
+
+Table~\ref{tab:multi_explosion} organizes the physical comparison between multiple-explosion models known in observational astronomy~\cite{woosley2017,fink2010,sagert2009} and the DST double bounce together with twin-chaotic-sphere merger.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Physical comparison of observed multiple-explosion models with the DST supernova model.}
+  \label{tab:multi_explosion}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{2.85cm} c Y Y@{}}
+    \toprule
+    \textbf{Phenomenon / model} & \textbf{Explosion interval} & \textbf{Physical driver} & \textbf{Observed features / remnant} \\
+    \midrule
+    Pulsational pair-instability (PPISN) & Months to years & Thermal instability from electron--positron pair production (nuclear-fusion pulses) & Envelope ejection from a very massive star ($70\text{--}140\,M_\odot$). Luminosity rebrightens over a long interval \\
+    Double-detonation Type~Ia supernova & A few milliseconds & Helium-shell deflagration on a white-dwarf surface $\to$ detonation of the central carbon--oxygen core & Thermonuclear explosion. The entire star is dispersed and no central remnant remains \\
+    Phase-transition double bounce of a standard CCSN & Tens of ms to seconds & First stage: nuclear density saturation ($\rho_0$) / second stage: quark phase transition ($3\text{--}5\,\rho_0$) & Reactivation of the stalled shock and a second neutrino burst. Black-hole formation above the TOV limit \\
+    \textbf{DST double bounce and twin merger} & \textbf{Tens of ms to tens of seconds} & Nuclear-force repulsive core $\to$ gravitational outer-shell repulsive layer ($\Omega_G < 0$), and delayed head-on merger of twin chaotic spheres & Second giant burst and a decaying echo train from the discrete lattice; unidirectional jet. The remnant is a multilayer torsion star \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+From the theoretical structure above and the evaluations of Table~\ref{tab:echo_calc}, four observational signatures are obtained that can sharply distinguish GR (black-hole formation) from DST (multilayer torsion-star formation) when a massive collapse is captured by multi-messenger observation.
+\begin{enumerate}
+  \item \textbf{Absence of an abrupt cut-off of the neutrino signal, and delayed bursts:} in GR, neutrino emission ceases within milliseconds upon black-hole formation, whereas in DST the gravitational repulsive bounce is activated and, especially in the band $N \sim 10^5\text{--}10^6$, a secondary neutrino burst delayed by seconds to tens of seconds, or a delayed energy release resembling a long GRB, is observed.
+  \item \textbf{Gravitational-wave echo trains and head-on merger bursts without an orbital chirp:} gravitational waves travel back and forth between the exterior photon sphere ($r_{\mathrm{ph}} \approx 2.17\,\ell_G$) and the outermost time-reversal barrier ($r_0 \approx 0.546\,\ell_G$), and for $N \sim 10^3\text{--}10^4$ an echo train at intervals of $36\text{--}360\,\mathrm{ms}$ appears in the ground-based detector band~\cite{dst-main}. In the merger of twin chaotic spheres, a sudden head-on merger burst occurs without an orbital chirp.
+  \item \textbf{Spectral softening (redshift) accompanying time stretching:} the slower components that leak from the immediate neighbourhood of the barrier ($|\Omega_G| \sim \sin\delta_N$) are more strongly redshifted, so that after the first sharp high-energy, high-frequency burst the spectrum draws an asymmetric long tail that stretches toward lower energy and lower frequency and decays with time.
+  \item \textbf{Magnetically independent unidirectional jets and anticorrelation with the supernova kick:} the cannibalizing tornado of unequal twin chaotic spheres simultaneously produces an intrinsically one-sided jet and a high-velocity kick of the remnant compact star in the opposite direction.
+\end{enumerate}
+
+\section{Conclusion and Outlook}
+
+This paper has unified the overall picture of supernova explosions in Double Spacetime Theory (DST) as a single coherent physical story, from the demarcation of scale boundaries through many-body dynamical collapse, the evolution of twin chaotic spheres, and the evaluation of delayed echoes on the discrete dual lattice.
+
+The pulsations of red giants and variable stars ($U_G \sim 10^{-8}\text{--}10^{-4}$) are clearly separated from DST repulsion, whereas core-collapse supernovae naturally yield the nuclear-force-channel reversal at $M_c \approx 1.4\,M_\odot$ (first-stage bounce) and the gravitational-channel reversal at $M_c \gtrsim M_{\mathrm{TOV}}$ (second-stage bounce, at most $\Delta E \lesssim 0.25 M_c c^2$). In many-body dynamical collapse, the cubic flattening of the modulation factor $\kappa(\beta)$ and the first repulsive peak ($U_{\mathrm{peak}} \approx 7.29$) cause a strong repulsive layer to appear suddenly \emph{outside} the concentrated core, simultaneously driving the collisional explosion of the envelope and the cut-off of the inner matter (internal chaotization into a torsion star by central gravitational decay). If twin chaotic spheres form, equal masses proceed from a static equilibrium without orbital motion to a molasses-like delayed merger driven by effective viscosity (a multiple explosion), while unequal masses proceed to a unidirectional jet and a supernova kick driven by a cannibalizing tornado. The coordinate-light-speed cut-off of the discrete dual lattice ($4 \nmid N$) then closes a falsifiable prediction of delayed neutrino bursts and gravitational-wave echo trains at intervals of $36\,\mathrm{ms}\text{--}36\,\mathrm{s}$ for $M_c = 3\,M_\odot$.
+
+Important future tasks are the quantitative identification of the critical condition on the initial-asymmetry parameter that decides whether twin chaotic spheres split, the boundary value of the mass ratio $M_2/M_1$ that separates molasses-like merger from a unidirectional tornado jet, and the preparation of theoretical waveform templates for next-generation neutrino and gravitational-wave detectors.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-nuclear}
+Nuclear Physics and the Nucleon Many-Body System in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-nuclear-many-body.pdf}.
+
+\bibitem{dst-mhd}
+Strong-Field MHD and Non-Rotating Multilayer Torsion-Star Pulsars: BEC-like Collective Emission and Discontinuous Glitches in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-mhd-pulser.pdf}.
+
+\bibitem{oppenheimer1939}
+J.~R.~Oppenheimer and G.~M.~Volkoff,
+``On massive neutron cores,''
+\textit{Phys.\ Rev.} \textbf{55}, 374--381 (1939).
+
+\bibitem{oconnor2011}
+E.~O'Connor and C.~D.~Ott,
+``Black hole formation in failing core-collapse supernovae,''
+\textit{Astrophys.\ J.} \textbf{730}, 70 (2011).
+
+\bibitem{blandford1977}
+R.~D.~Blandford and R.~L.~Znajek,
+``Electromagnetic extraction of energy from Kerr black holes,''
+\textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{179}, 433--456 (1977).
+
+\bibitem{woosley2017}
+S.~E.~Woosley,
+``Pulsational pair-instability supernovae,''
+\textit{Astrophys.\ J.} \textbf{836}, 244 (2017).
+
+\bibitem{fink2010}
+M.~Fink, F.~K.~R\"opke, W.~Hillebrandt, I.~R.~Seitenzahl, S.~A.~Sim, and M.~Kromer,
+``Double-detonation sub-Chandrasekhar supernovae: can minimum helium shell masses detonate the core?''
+\textit{Astron.\ Astrophys.} \textbf{514}, A53 (2010).
+
+\bibitem{sagert2009}
+I.~Sagert, T.~Fischer, M.~Hempel, G.~Pagliara, J.~Schaffner-Bielich, A.~Mezzacappa, F.-K.~Thielemann, and M.~Liebend\"orfer,
+``Signals of the QCD phase transition in core-collapse supernovae,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{102}, 081101 (2009).
+
+\end{thebibliography}
+
+\end{document}
