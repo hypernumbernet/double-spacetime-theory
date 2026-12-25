@@ -868,6 +868,120 @@ theorem egCount_four_dvd_all_odd_primes (p : ℕ) [hp : Fact p.Prime] (hp2 : p �
     4 ∣ egCount p g :=
   dvd_trans (by decide : 4 ∣ 8) (egCount_eight_dvd_all_odd_primes p hp2 g hg0 hg1 hgm)
 
+/-- **Full rational 4-torsion and 16-divisibility for `p ≡ 1 (mod 4)` when `1 - g²` is a square**:
+when both `-1` and `1 - g²` are squares in `𝔽_p`, the full 4-torsion subgroup
+`E_g[4](𝔽_p) ≅ ℤ/4ℤ × ℤ/4ℤ` is `𝔽_p`-rational, forcing `16 ∣ #E_g(𝔽_p)`. -/
+theorem egCount_sixteen_dvd_of_squares (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2)
+    (g : ZMod p) (hg0 : g ≠ 0) (hg1 : g ≠ 1) (hgm : g ≠ -1)
+    (hneg1 : IsSquare (-1 : ZMod p)) (h1mg2 : IsSquare (1 - g ^ 2)) :
+    16 ∣ egCount p g := by
+  have h2 : (2 : ZMod p) ≠ 0 := by
+    intro h2
+    have hdiv : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp h2
+    exact hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp hdiv)
+  have hg1sq : g ^ 2 ≠ 1 := by
+    intro h
+    rcases sq_eq_one_iff.mp h with rfl | rfl
+    · exact hg1 rfl
+    · exact hgm rfl
+  have : (levelCurve g).IsElliptic := levelCurve_isElliptic g h2 hg0 hg1 hgm
+  rw [egCount_eq_card_point p hp2 g hg0 hg1 hgm]
+  have : Finite (Affine.Point (levelCurve g)) :=
+    Finite.of_equiv _ (levelCurvePointEquiv g hg0)
+  rcases hneg1 with ⟨i, hi⟩
+  have hi2 : i ^ 2 = -1 := by rw [pow_two]; exact hi.symm
+  rcases h1mg2 with ⟨u, hu⟩
+  have hu2 : u ^ 2 = 1 - g ^ 2 := by rw [pow_two]; exact hu.symm
+  obtain ⟨P, hP⟩ := four_torsion_above_origin hg0 hg1 h2 hi2
+  obtain ⟨Q, hQ⟩ := four_torsion_above_unit hg0 hg1sq h2 hu2
+  have h4P : (4 : ℕ) • P = 0 := by
+    rw [show (4 : ℕ) = 2 * 2 by rfl, mul_nsmul, hP, two_nsmul]
+    exact origin_order_two g
+  have h4Q : (4 : ℕ) • Q = 0 := by
+    rw [show (4 : ℕ) = 2 * 2 by rfl, mul_nsmul, hQ, two_nsmul]
+    exact unit_order_two g
+  have hdist := two_torsion_distinct g hg0 hg1sq
+  have hsum_ord : ∀ a b : ZMod 4, a.val • P + b.val • Q = 0 → a = 0 ∧ b = 0 := by
+    intro a b hab
+    have hmul2 : (2 : ℕ) • (a.val • P + b.val • Q) = 0 := by rw [hab, nsmul_zero]
+    rw [nsmul_add, ← mul_nsmul, mul_comm a.val 2, mul_nsmul, hP,
+      ← mul_nsmul, mul_comm b.val 2, mul_nsmul, hQ] at hmul2
+    have heven : a.val % 2 = 0 ∧ b.val % 2 = 0 := by
+      have ha4 := ZMod.val_lt a
+      have hb4 := ZMod.val_lt b
+      have h2O : (2 : ℕ) • Point.mk (W' := levelCurve g) (origin_equation g) = 0 := by
+        rw [two_nsmul]; exact origin_order_two g
+      have h2U : (2 : ℕ) • Point.mk (W' := levelCurve g) (unit_equation g) = 0 := by
+        rw [two_nsmul]; exact unit_order_two g
+      have h3O : (3 : ℕ) • Point.mk (W' := levelCurve g) (origin_equation g) =
+          Point.mk (W' := levelCurve g) (origin_equation g) := by
+        rw [show (3 : ℕ) = 2 + 1 by rfl, add_nsmul, h2O, zero_add, one_nsmul]
+      have h3U : (3 : ℕ) • Point.mk (W' := levelCurve g) (unit_equation g) =
+          Point.mk (W' := levelCurve g) (unit_equation g) := by
+        rw [show (3 : ℕ) = 2 + 1 by rfl, add_nsmul, h2U, zero_add, one_nsmul]
+      interval_cases a.val <;> interval_cases b.val
+      all_goals
+        simp only [zero_nsmul, one_nsmul, add_zero, zero_add, h2O, h2U, h3O, h3U,
+          origin_add_unit g] at hmul2
+      · exact ⟨rfl, rfl⟩
+      · exact absurd hmul2 hdist.2.1
+      · exact ⟨rfl, rfl⟩
+      · exact absurd hmul2 hdist.2.1
+      · exact absurd hmul2 hdist.1
+      · exact absurd hmul2 hdist.2.2.1
+      · exact absurd hmul2 hdist.1
+      · exact absurd hmul2 hdist.2.2.1
+      · exact ⟨rfl, rfl⟩
+      · exact absurd hmul2 hdist.2.1
+      · exact ⟨rfl, rfl⟩
+      · exact absurd hmul2 hdist.2.1
+      · exact absurd hmul2 hdist.1
+      · exact absurd hmul2 hdist.2.2.1
+      · exact absurd hmul2 hdist.1
+      · exact absurd hmul2 hdist.2.2.1
+    have ha_even : a.val % 2 = 0 := heven.1
+    have hb_even : b.val % 2 = 0 := heven.2
+    have ha4 := ZMod.val_lt a
+    have hb4 := ZMod.val_lt b
+    have hval_a : a.val = 0 ∨ a.val = 2 := by omega
+    have hval_b : b.val = 0 ∨ b.val = 2 := by omega
+    rcases hval_a with ha0 | ha2 <;> rcases hval_b with hb0 | hb2
+    · exact ⟨ZMod.val_injective 4 (by simpa using ha0), ZMod.val_injective 4 (by simpa using hb0)⟩
+    · rw [ha0, hb2, zero_nsmul, zero_add, hQ] at hab
+      exact absurd hab hdist.2.1
+    · rw [ha2, hb0, zero_nsmul, add_zero, hP] at hab
+      exact absurd hab hdist.1
+    · rw [ha2, hb2, hP, hQ, origin_add_unit g] at hab
+      exact absurd hab hdist.2.2.1
+  let f : ZMod 4 × ZMod 4 →+ Affine.Point (levelCurve g) :=
+    { toFun := fun ab => ab.1.val • P + ab.2.val • Q
+      map_zero' := by simp
+      map_add' := fun x y => by
+        have hstep (X : Affine.Point (levelCurve g)) (h4X : (4 : ℕ) • X = 0) (u v : ZMod 4) :
+            (u + v).val • X = u.val • X + v.val • X := by
+          have hval : (u + v).val = (u.val + v.val) % 4 := ZMod.val_add u v
+          have hdiv := Nat.mod_add_div (u.val + v.val) 4
+          have hq : ((u.val + v.val) / 4) • ((4 : ℕ) • X) = 0 := by rw [h4X, nsmul_zero]
+          calc
+            (u + v).val • X = ((u.val + v.val) % 4) • X := by rw [hval]
+            _ = (u.val + v.val) • X := by
+              conv_rhs => rw [← hdiv]
+              rw [add_nsmul, mul_nsmul, hq, add_zero]
+            _ = u.val • X + v.val • X := by rw [add_nsmul]
+        simp only [Prod.fst_add, Prod.snd_add, hstep P h4P, hstep Q h4Q]
+        abel }
+  have hinj : Function.Injective f := by
+    rw [injective_iff_map_eq_zero]
+    intro ab hab
+    rcases hsum_ord ab.1 ab.2 hab with ⟨h1, h2⟩
+    exact Prod.ext h1 h2
+  have hcard : Nat.card f.range = 16 := by
+    have heq := Nat.card_congr (Equiv.ofInjective f hinj).symm
+    change Nat.card (Set.range f) = 16
+    rw [heq, Nat.card_prod, Nat.card_eq_fintype_card, ZMod.card 4]
+  rw [← hcard]
+  exact AddSubgroup.card_addSubgroup_dvd_card f.range
+
 end EllipticEightDivisibility
 
 /-! ### 6. Two-axis dual-spinor steps, commutator, strict timelike current, and `M_{-1}` -/

@@ -1330,4 +1330,385 @@ lemma circle_card_three_mod_four (p : ℕ) [Fact p.Prime] (hp : p % 4 = 3) :
     simp [Fintype.card_option, ZMod.card]
   exact (Fintype.card_congr e).symm.trans hcard
 
+/-! ## Additional verified structures: real ovals, offset quadrics, Klein-four symmetry,
+sharp conjugate-norm bound, quarter-period extrema, full 2-torsion action, and separatrix angles -/
+
+/-- Value of the bridge quartic right-hand side at `t = 1` (`α = 0`). -/
+lemma bridge_eval_at_one (k : ℝ) :
+    4 * (1 : ℝ) ^ 2 - (1 ^ 2 - 2 * k * 1 + 1) ^ 2 = 4 * k * (2 - k) := by
+  ring
+
+/-- For `0 < k < 2`, the bridge quartic is strictly positive at `t = 1` (`α = 0`), yielding a
+single connected real oval on the physical sheet `t > 0`. -/
+lemma bridge_pos_at_one_of_lt_two {k : ℝ} (hk0 : 0 < k) (hk2 : k < 2) :
+    0 < 4 * (1 : ℝ) ^ 2 - (1 ^ 2 - 2 * k * 1 + 1) ^ 2 := by
+  rw [bridge_eval_at_one]
+  nlinarith
+
+/-- For `k > 2`, the bridge quartic is strictly negative at `t = 1` (`α = 0`), separating the
+real locus on `t > 0` into two disjoint boost ovals. -/
+lemma bridge_neg_at_one_of_gt_two {k : ℝ} (hk2 : 2 < k) :
+    4 * (1 : ℝ) ^ 2 - (1 ^ 2 - 2 * k * 1 + 1) ^ 2 < 0 := by
+  rw [bridge_eval_at_one]
+  nlinarith
+
+/-- For `k < 0`, the bridge quartic is strictly negative for every `t > 0`, so no real solution
+lies on the physical `x = cosh α ≥ 1` sheet. -/
+lemma bridge_neg_no_pos_real {k t : ℝ} (hk : k < 0) (ht : 0 < t) :
+    4 * t ^ 2 - (t ^ 2 - 2 * k * t + 1) ^ 2 < 0 := by
+  have h1 : 2 * t < t ^ 2 - 2 * k * t + 1 := by
+    nlinarith [sq_nonneg (t - 1)]
+  have h2 : 0 < t ^ 2 - 2 * k * t + 1 + 2 * t := by nlinarith
+  nlinarith
+
+/-- At `k = 0`, the bridge quartic collapses to `-(t² - 1)² ≤ 0`, with real solutions only at
+`t = ±1`. -/
+lemma bridge_zero_real_pts (t : ℝ) :
+    4 * t ^ 2 - (t ^ 2 - 2 * 0 * t + 1) ^ 2 = -(t ^ 2 - 1) ^ 2 ∧
+      (0 ≤ 4 * t ^ 2 - (t ^ 2 - 2 * 0 * t + 1) ^ 2 ↔ t = 1 ∨ t = -1) := by
+  have heq : 4 * t ^ 2 - (t ^ 2 - 2 * 0 * t + 1) ^ 2 = -(t ^ 2 - 1) ^ 2 := by ring
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  constructor
+  · intro h
+    have h0 : (t ^ 2 - 1) ^ 2 = 0 := by nlinarith [sq_nonneg (t ^ 2 - 1)]
+    exact sq_eq_one_iff.mp (sub_eq_zero.mp (sq_eq_zero_iff.mp h0))
+  · rintro (rfl | rfl) <;> norm_num
+
+/-- Transverse offset `a ≠ 0` between a hyperboloid `t² - x² - y² = 1` and a sphere
+`t² + (x - a)² + y² = R²` eliminates `x` into a degree-4 curve in `t`. -/
+lemma offsetQuadrics_eliminate {t x y R a : ℝ} (ha : a ≠ 0)
+    (hH : t ^ 2 - x ^ 2 - y ^ 2 = 1) (hS : t ^ 2 + (x - a) ^ 2 + y ^ 2 = R ^ 2) :
+    x = (2 * t ^ 2 + a ^ 2 - R ^ 2 - 1) / (2 * a) ∧
+      (2 * a * y) ^ 2 = 4 * a ^ 2 * (t ^ 2 - 1) - (2 * t ^ 2 + a ^ 2 - R ^ 2 - 1) ^ 2 := by
+  have hxlin : 2 * a * x = 2 * t ^ 2 + a ^ 2 - R ^ 2 - 1 := by
+    linear_combination -(hH + hS)
+  have hx : x = (2 * t ^ 2 + a ^ 2 - R ^ 2 - 1) / (2 * a) := by
+    rw [eq_div_iff (mul_ne_zero two_ne_zero ha)]
+    linarith
+  refine ⟨hx, ?_⟩
+  have hy : y ^ 2 = t ^ 2 - 1 - x ^ 2 := by linear_combination -hH
+  calc
+    (2 * a * y) ^ 2 = 4 * a ^ 2 * y ^ 2 := by ring
+    _ = 4 * a ^ 2 * (t ^ 2 - 1) - (2 * a * x) ^ 2 := by rw [hy]; ring
+    _ = 4 * a ^ 2 * (t ^ 2 - 1) - (2 * t ^ 2 + a ^ 2 - R ^ 2 - 1) ^ 2 := by rw [hxlin]
+
+/-- The `c₄` invariant of `levelCurve g`. -/
+lemma levelCurve_c4 (g : R) : (levelCurve g).c₄ = 16 * (g ^ 4 - g ^ 2 + 1) := by
+  simp only [levelCurve, WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]
+  ring
+
+/-- Exact `j`-invariant of `levelCurve g`: `j(E_g) = 256 (g⁴ - g² + 1)³ / (g⁴ (g² - 1)²)`. -/
+lemma levelCurve_j {F : Type*} [Field F] (g : F) [hE : (levelCurve g).IsElliptic] :
+    (levelCurve g).j = 256 * (g ^ 4 - g ^ 2 + 1) ^ 3 / (g ^ 4 * (g ^ 2 - 1) ^ 2) := by
+  have hΔ : (levelCurve g).Δ ≠ 0 := by
+    have hu := (WeierstrassCurve.isElliptic_iff (W := levelCurve g)).mp hE
+    exact isUnit_iff_ne_zero.mp hu
+  rw [levelCurve_Δ] at hΔ
+  have h16 : (16 : F) ≠ 0 := left_ne_zero_of_mul (left_ne_zero_of_mul hΔ)
+  have hden : g ^ 4 * (g ^ 2 - 1) ^ 2 ≠ 0 := by
+    have hg4 : g ^ 4 ≠ 0 := right_ne_zero_of_mul (left_ne_zero_of_mul hΔ)
+    have hgsq : (g ^ 2 - 1) ^ 2 ≠ 0 := right_ne_zero_of_mul hΔ
+    exact mul_ne_zero hg4 hgsq
+  rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ',
+    levelCurve_Δ, levelCurve_c4]
+  field_simp [h16, hden]
+  ring
+
+/-- Field isomorphism `E_g ≅ E_{1/g}` via `(t, s) ↦ (t, s / g)`. -/
+lemma level_iso_inv {F : Type*} [Field F] {g t s : F} (hg : g ≠ 0) :
+    s ^ 2 = t * (t - g) * (g * t - 1) ↔ (s / g) ^ 2 = t * (t - g⁻¹) * (g⁻¹ * t - 1) := by
+  field_simp [hg]
+
+/-- Field isomorphism `E_g ≅ E_{-g}` via `(t, s) ↦ (-t, s)`. -/
+lemma level_iso_neg (g t s : R) :
+    s ^ 2 = t * (t - g) * (g * t - 1) ↔ s ^ 2 = (-t) * (-t - -g) * (-g * -t - 1) := by
+  have hr : (-t) * (-t - -g) * (-g * -t - 1) = t * (t - g) * (g * t - 1) := by ring
+  rw [hr]
+
+/-- Exact finite-field point-count invariance under `g ↦ g⁻¹`. -/
+lemma egCount_inv (p : ℕ) [Fact p.Prime] (g : ZMod p) (hg : g ≠ 0) :
+    egCount p g⁻¹ = egCount p g := by
+  unfold egCount egAffineCount
+  congr 1
+  let e : ZMod p × ZMod p ≃ ZMod p × ZMod p :=
+    { toFun := fun q => (q.1, q.2 * g)
+      invFun := fun q => (q.1, q.2 / g)
+      left_inv := fun q => by ext <;> simp [mul_div_cancel_right₀ _ hg]
+      right_inv := fun q => by ext <;> simp [div_mul_cancel₀ _ hg] }
+  refine Finset.card_bij (fun q _ => e q) ?_ ?_ ?_
+  · intro q hq
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hq ⊢
+    exact (level_iso_inv hg).mpr (by simpa [e, mul_div_cancel_right₀ _ hg] using hq)
+  · intro q₁ _ q₂ _ h
+    exact e.injective h
+  · intro q hq
+    refine ⟨e.symm q, ?_, e.apply_symm_apply q⟩
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hq ⊢
+    exact (level_iso_inv hg).mp hq
+
+/-- Exact finite-field point-count invariance under `g ↦ -g`. -/
+lemma egCount_neg (p : ℕ) [Fact p.Prime] (g : ZMod p) :
+    egCount p (-g) = egCount p g := by
+  unfold egCount egAffineCount
+  congr 1
+  let e : ZMod p × ZMod p ≃ ZMod p × ZMod p :=
+    { toFun := fun q => (-q.1, q.2)
+      invFun := fun q => (-q.1, q.2)
+      left_inv := fun q => by ext <;> simp
+      right_inv := fun q => by ext <;> simp }
+  refine Finset.card_bij (fun q _ => e q) ?_ ?_ ?_
+  · intro q hq
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hq ⊢
+    simpa [e] using (level_iso_neg g (-q.1) q.2).mpr (by simpa using hq)
+  · intro q₁ _ q₂ _ h
+    exact e.injective h
+  · intro q hq
+    refine ⟨e.symm q, ?_, e.apply_symm_apply q⟩
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hq ⊢
+    simpa [e] using (level_iso_neg g q.1 q.2).mp hq
+
+/-- At the singular boundary `g = 1`, the contour `γ_eff(α, θ) = 1` splits into the rest line
+`α = 0` and the separatrix branch `sin θ = tanh(α / 2)`. -/
+lemma gammaEff_eq_one_iff (α θ : ℝ) :
+    gammaEff α θ = 1 ↔ α = 0 ∨ Real.sin θ = Real.tanh (α / 2) := by
+  have hcosh : Real.cosh α - 1 = 2 * Real.sinh (α / 2) ^ 2 := by
+    have hc := Real.cosh_add (α / 2) (α / 2)
+    have hsq := Real.cosh_sq_sub_sinh_sq (α / 2)
+    rw [show α / 2 + α / 2 = α by ring] at hc
+    nlinarith
+  have hsinh : Real.sinh α = 2 * Real.sinh (α / 2) * Real.cosh (α / 2) := by
+    have hs := Real.sinh_add (α / 2) (α / 2)
+    rw [show α / 2 + α / 2 = α by ring] at hs
+    linarith
+  have hfac : gammaEff α θ - 1 =
+      2 * Real.sinh (α / 2) * (Real.sinh (α / 2) - Real.cosh (α / 2) * Real.sin θ) := by
+    unfold gammaEff
+    linear_combination hcosh - Real.sin θ * hsinh
+  have hch : Real.cosh (α / 2) ≠ 0 := (Real.cosh_pos (α / 2)).ne'
+  rw [← sub_eq_zero, hfac, mul_eq_zero, mul_eq_zero, or_iff_right (two_ne_zero)]
+  constructor
+  · rintro (hsh | hbr)
+    · left
+      have h0 : α / 2 = 0 := (sinh_eq_zero_iff (α / 2)).mp hsh
+      linarith
+    · right
+      rw [Real.tanh_eq_sinh_div_cosh, eq_div_iff hch]
+      linarith
+  · rintro (rfl | hth)
+    · left; simp
+    · right
+      rw [Real.tanh_eq_sinh_div_cosh, eq_div_iff hch] at hth
+      linarith
+
+/-- Exact algebraic sum-of-squares identity behind the sharp bound `|cos θ| ≤ g`. -/
+lemma cos_sq_sos_identity (t g : ℝ) :
+    g ^ 2 * (t ^ 2 - 1) ^ 2 - 4 * t * (t - g) * (g * t - 1) = (g * t ^ 2 - 2 * t + g) ^ 2 := by
+  ring
+
+/-- Universal sharp conjugate-norm bound `|cos θ| ≤ γ_eff(α, θ)` for every `(α, θ) ∈ ℝ²`,
+strictly nontrivial (`|cos θ| ≤ g < 1`) throughout the time-contraction regime `0 < g < 1`. -/
+lemma abs_cos_le_gammaEff (α θ : ℝ) : |Real.cos θ| ≤ gammaEff α θ := by
+  have hsq : gammaEff α θ ^ 2 - Real.cos θ ^ 2 = (2 * scalarPart α θ * bivectorCoeff α θ) ^ 2 := by
+    rw [gammaEff_eq_time, ← conjugate_norm α θ]
+    linear_combination image_square_factor (scalarPart α θ) (bivectorCoeff α θ)
+  have hge : Real.cos θ ^ 2 ≤ gammaEff α θ ^ 2 := by
+    nlinarith [sq_nonneg (2 * scalarPart α θ * bivectorCoeff α θ)]
+  have hpos : 0 ≤ gammaEff α θ := (gammaEff_pos α θ).le
+  rw [← sq_abs (Real.cos θ)] at hge
+  exact (sq_le_sq₀ (abs_nonneg _) hpos).mp hge
+
+/-- Exact quarter-period point `t = g / (1 + √(1 - g²))` (`u = K/2, 3K/2`) in the time-contraction
+regime `0 < g < 1`: `cosh α = 1/g`, `sin θ = -√(1 - g²)`, and `cos² θ = g²` (attaining the sharp
+bound `|cos θ| = g` with vanishing spatial component `g t² - 2 t + g = 0`). -/
+lemma quarter_point_lt (g : ℝ) (hg0 : 0 < g) (hg1 : g < 1) :
+    let kp := Real.sqrt (1 - g ^ 2)
+    let t := g / (1 + kp)
+    0 < t ∧ t < g ∧ t < 1 ∧
+      g * t ^ 2 - 2 * t + g = 0 ∧
+      (t + t⁻¹) / 2 = g⁻¹ ∧
+      (t ^ 2 - 2 * g * t + 1) / (t ^ 2 - 1) = -kp ∧
+      4 * t * (t - g) * (g * t - 1) / (t ^ 2 - 1) ^ 2 = g ^ 2 := by
+  intro kp t
+  have hnn : 0 < 1 - g ^ 2 := by nlinarith
+  have hkp_pos : 0 < kp := Real.sqrt_pos.mpr hnn
+  have hkp_sq : kp ^ 2 = 1 - g ^ 2 := Real.sq_sqrt hnn.le
+  have hden_pos : 0 < 1 + kp := by linarith
+  have hden_ne : 1 + kp ≠ 0 := hden_pos.ne'
+  have ht_pos : 0 < t := div_pos hg0 hden_pos
+  have ht_lt_g : t < g := by
+    rw [div_lt_iff₀ hden_pos]
+    nlinarith
+  have ht_lt_1 : t < 1 := lt_trans ht_lt_g hg1
+  have ht2_ne : t ^ 2 - 1 ≠ 0 := by nlinarith
+  have hquad : g * t ^ 2 - 2 * t + g = 0 := by
+    change g * (g / (1 + kp)) ^ 2 - 2 * (g / (1 + kp)) + g = 0
+    field_simp [hden_ne]
+    nlinarith [hkp_sq]
+  have htinv : t⁻¹ = (1 + kp) / g := by
+    change (g / (1 + kp))⁻¹ = (1 + kp) / g
+    rw [inv_div]
+  have hcosh : (t + t⁻¹) / 2 = g⁻¹ := by
+    rw [htinv]
+    change (g / (1 + kp) + (1 + kp) / g) / 2 = g⁻¹
+    field_simp [hg0.ne', hden_ne]
+    nlinarith [hkp_sq]
+  have hsin : (t ^ 2 - 2 * g * t + 1) / (t ^ 2 - 1) = -kp := by
+    rw [div_eq_iff ht2_ne]
+    have htsq : t ^ 2 = (1 - kp) / (1 + kp) := by
+      change (g / (1 + kp)) ^ 2 = (1 - kp) / (1 + kp)
+      field_simp [hden_ne]
+      nlinarith [hkp_sq]
+    change t ^ 2 - 2 * g * t + 1 = -kp * (t ^ 2 - 1)
+    rw [htsq]
+    change (1 - kp) / (1 + kp) - 2 * g * (g / (1 + kp)) + 1 = -kp * ((1 - kp) / (1 + kp) - 1)
+    field_simp [hden_ne]
+    nlinarith [hkp_sq]
+  have hcos : 4 * t * (t - g) * (g * t - 1) / (t ^ 2 - 1) ^ 2 = g ^ 2 := by
+    rw [div_eq_iff (pow_ne_zero 2 ht2_ne)]
+    have hsos := cos_sq_sos_identity t g
+    rw [hquad] at hsos
+    linarith
+  exact ⟨ht_pos, ht_lt_g, ht_lt_1, hquad, hcosh, hsin, hcos⟩
+
+/-- Exact dual-angle separatrix identities at the special-relativistic limit `g = 1`:
+for `t = tanh² u` and `s = tanh u / cosh² u` (for every `u ∈ ℝ`),
+`sin θ = -sech(2u)` and `cos θ = -tanh(2u)`. -/
+lemma separatrix_dual_angles (u : ℝ) :
+    let t := Real.tanh u ^ 2
+    let s := Real.tanh u / Real.cosh u ^ 2
+    t ^ 2 - 1 ≠ 0 ∧
+      (t ^ 2 - 2 * t + 1) / (t ^ 2 - 1) = -(1 / Real.cosh (2 * u)) ∧
+      2 * s / (t ^ 2 - 1) = -Real.tanh (2 * u) := by
+  intro t s
+  have hc : Real.cosh u ≠ 0 := (Real.cosh_pos u).ne'
+  have hc2 : Real.cosh (2 * u) ≠ 0 := (Real.cosh_pos (2 * u)).ne'
+  have hcs := Real.cosh_sq_sub_sinh_sq u
+  have hcosh2 : Real.cosh (2 * u) = Real.cosh u ^ 2 + Real.sinh u ^ 2 := by
+    have h := Real.cosh_add u u
+    rw [show u + u = 2 * u by ring] at h
+    nlinarith
+  have hsinh2 : Real.sinh (2 * u) = 2 * Real.sinh u * Real.cosh u := by
+    have h := Real.sinh_add u u
+    rw [show u + u = 2 * u by ring] at h
+    linarith
+  have ht_lt : t < 1 := by
+    have hsech := sech_sq_eq u
+    have hpos : 0 < (1 / Real.cosh u) ^ 2 := by positivity
+    linarith
+  have ht_nonneg : 0 ≤ t := sq_nonneg _
+  have ht2_ne : t ^ 2 - 1 ≠ 0 := by nlinarith
+  have ht_sub : t - 1 = -(1 / Real.cosh u ^ 2) := by
+    have hsech := sech_sq_eq u
+    change Real.tanh u ^ 2 - 1 = -(1 / Real.cosh u ^ 2)
+    field_simp [hc] at hsech ⊢
+    linarith
+  have ht_add : t + 1 = Real.cosh (2 * u) / Real.cosh u ^ 2 := by
+    change Real.tanh u ^ 2 + 1 = Real.cosh (2 * u) / Real.cosh u ^ 2
+    rw [Real.tanh_eq_sinh_div_cosh, hcosh2]
+    field_simp [hc]
+    ring
+  have hden : t ^ 2 - 1 = -(Real.cosh (2 * u) / Real.cosh u ^ 4) := by
+    calc
+      t ^ 2 - 1 = (t - 1) * (t + 1) := by ring
+      _ = -(1 / Real.cosh u ^ 2) * (Real.cosh (2 * u) / Real.cosh u ^ 2) := by
+        rw [ht_sub, ht_add]
+      _ = -(Real.cosh (2 * u) / Real.cosh u ^ 4) := by ring
+  refine ⟨ht2_ne, ?_, ?_⟩
+  · have hnum : t ^ 2 - 2 * t + 1 = 1 / Real.cosh u ^ 4 := by
+      calc
+        t ^ 2 - 2 * t + 1 = (t - 1) ^ 2 := by ring
+        _ = (-(1 / Real.cosh u ^ 2)) ^ 2 := by rw [ht_sub]
+        _ = 1 / Real.cosh u ^ 4 := by ring
+    rw [hnum, hden]
+    field_simp [hc, hc2]
+  · rw [hden, Real.tanh_eq_sinh_div_cosh, hsinh2]
+    change 2 * (Real.tanh u / Real.cosh u ^ 2) / -(Real.cosh (2 * u) / Real.cosh u ^ 4) =
+      -(2 * Real.sinh u * Real.cosh u / Real.cosh (2 * u))
+    rw [Real.tanh_eq_sinh_div_cosh]
+    field_simp [hc, hc2]
+
+section AdditionalTwoTorsion
+
+variable {F : Type*} [Field F] [DecidableEq F]
+
+/-- Group-law translation by `(1, 0)` (corresponding to `(g⁻¹, 0)` in `(t, s)` coordinates):
+`P + (1, 0) = ((x - g²) / (x - 1), -(1 - g²) y / (x - 1)²)`. -/
+lemma translate_unit_point {g x y : F} [hE : (levelCurve g).IsElliptic]
+    (hxy : Equation (levelCurve g) x y) (hx1 : x ≠ 1) :
+    Point.mk (W' := levelCurve g) hxy + Point.mk (W' := levelCurve g) (unit_equation g) =
+      Point.mk (W' := levelCurve g)
+        ((equation_iff (W := levelCurve g) ((x - g ^ 2) / (x - 1))
+            (-((1 - g ^ 2) * y) / (x - 1) ^ 2)).mpr (by
+          have heq := (equation_iff (W := levelCurve g) x y).mp hxy
+          simp only [levelCurve] at heq ⊢
+          have hxm1 : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
+          field_simp [hxm1]
+          linear_combination (1 - g ^ 2) ^ 2 * heq)) := by
+  have hxm1 : x - 1 ≠ 0 := sub_ne_zero.mpr hx1
+  have heq := (equation_iff (W := levelCurve g) x y).mp hxy
+  simp only [levelCurve] at heq
+  rw [Point.mk, Point.mk, Point.mk, Point.add_of_X_ne hx1]
+  simp only [Point.some.injEq]
+  constructor
+  · rw [addX, slope_of_X_ne hx1]
+    simp only [levelCurve]
+    field_simp [hxm1]
+    linear_combination heq
+  · rw [addY, negY, negAddY, addX, slope_of_X_ne hx1]
+    simp only [levelCurve]
+    field_simp [hxm1]
+    linear_combination -y * heq
+
+/-- Coordinate formula of `P + (g⁻¹, 0)` in `(t, s)` coordinates: `t ↦ (g - t) / (1 - g t)`. -/
+lemma translate_unit_branch {g t s : F} (hg : g ≠ 0) (hgt : g * t ≠ 1) :
+    (g * t - g ^ 2) / (g * t - 1) = g * ((g - t) / (1 - g * t)) ∧
+      -((1 - g ^ 2) * (g * s)) / (g * t - 1) ^ 2 =
+        g * (-(1 - g ^ 2) * s / (1 - g * t) ^ 2) := by
+  have h1 : g * t - 1 ≠ 0 := sub_ne_zero.mpr hgt
+  have h2 : 1 - g * t ≠ 0 := sub_ne_zero.mpr hgt.symm
+  constructor <;> field_simp [hg, h1, h2] <;> ring
+
+/-- Group-law translation by `(g², 0)` (corresponding to `(g, 0)` in `(t, s)` coordinates):
+`P + (g², 0) = (g² (x - 1) / (x - g²), -g² (g² - 1) y / (x - g²)²)`. -/
+lemma translate_square_point {g x y : F} [hE : (levelCurve g).IsElliptic]
+    (hxy : Equation (levelCurve g) x y) (hxg : x ≠ g ^ 2) :
+    Point.mk (W' := levelCurve g) hxy + Point.mk (W' := levelCurve g) (square_equation g) =
+      Point.mk (W' := levelCurve g)
+        ((equation_iff (W := levelCurve g) (g ^ 2 * (x - 1) / (x - g ^ 2))
+            (-(g ^ 2 * (g ^ 2 - 1) * y) / (x - g ^ 2) ^ 2)).mpr (by
+          have heq := (equation_iff (W := levelCurve g) x y).mp hxy
+          simp only [levelCurve] at heq ⊢
+          have hxmg : x - g ^ 2 ≠ 0 := sub_ne_zero.mpr hxg
+          field_simp [hxmg]
+          linear_combination g ^ 4 * (g ^ 2 - 1) ^ 2 * heq)) := by
+  have hxmg : x - g ^ 2 ≠ 0 := sub_ne_zero.mpr hxg
+  have heq := (equation_iff (W := levelCurve g) x y).mp hxy
+  simp only [levelCurve] at heq
+  rw [Point.mk, Point.mk, Point.mk, Point.add_of_X_ne hxg]
+  simp only [Point.some.injEq]
+  constructor
+  · rw [addX, slope_of_X_ne hxg]
+    simp only [levelCurve]
+    field_simp [hxmg]
+    linear_combination heq
+  · rw [addY, negY, negAddY, addX, slope_of_X_ne hxg]
+    simp only [levelCurve]
+    field_simp [hxmg]
+    linear_combination -y * heq
+
+/-- Coordinate formula of `P + (g, 0)` in `(t, s)` coordinates: `t ↦ (1 - g t) / (g - t)`. -/
+lemma translate_square_branch {g t s : F} (hg : g ≠ 0) (htg : t ≠ g) :
+    g ^ 2 * (g * t - 1) / (g * t - g ^ 2) = g * ((1 - g * t) / (g - t)) ∧
+      -(g ^ 2 * (g ^ 2 - 1) * (g * s)) / (g * t - g ^ 2) ^ 2 =
+        g * (-(g ^ 2 - 1) * s / (g - t) ^ 2) := by
+  have h1 : g * t - g ^ 2 ≠ 0 := by
+    intro h
+    have : g * (t - g) = 0 := by linear_combination h
+    exact sub_ne_zero.mpr htg ((mul_eq_zero.mp this).resolve_left hg)
+  have h2 : g - t ≠ 0 := sub_ne_zero.mpr htg.symm
+  constructor <;> field_simp [hg, h1, h2] <;> ring
+
+end AdditionalTwoTorsion
+
 end DoubleSpacetimeTheory
