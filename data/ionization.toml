@@ -6438,3 +6438,383 @@ dst = "0.227"
 method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
 ref = "Cu_EA"
 summary = true
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn I"
+quantity = "I1"
+dst = "7.634"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2$)"
+ref = "Zn_I1"
+summary = true
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn I"
+quantity = "I1"
+dst = "8.232"
+method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
+ref = "Zn_I1"
+summary = true
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn II"
+quantity = "I2"
+dst = "16.558"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s$)"
+ref = "Zn_I2"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn III"
+quantity = "I3"
+dst = "37.501"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}$)"
+ref = "Zn_I3"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn IV"
+quantity = "I4"
+dst = "57.546"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "Zn_I4"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn V"
+quantity = "I5"
+dst = "81.589"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Zn_I5"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn VI"
+quantity = "I6"
+dst = "107.803"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Zn_I6"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn VII"
+quantity = "I7"
+dst = "133.859"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Zn_I7"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn VIII"
+quantity = "I8"
+dst = "173.807"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I8"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn IX"
+quantity = "I9"
+dst = "204.084"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I9"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn X"
+quantity = "I10"
+dst = "238.287"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I10"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XI"
+quantity = "I11"
+dst = "274.208"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I11"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XII"
+quantity = "I12"
+dst = "309.222"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I12"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XIII"
+quantity = "I13"
+dst = "416.556"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I13"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XIII"
+quantity = "I13"
+dst = "419.166"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Zn_I13"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XIV"
+quantity = "I14"
+dst = "451.042"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I14"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XIV"
+quantity = "I14"
+dst = "453.421"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Zn_I14"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XV"
+quantity = "I15"
+dst = "486.318"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I15"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XVI"
+quantity = "I16"
+dst = "535.450"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I16"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XVII"
+quantity = "I17"
+dst = "572.690"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I17"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XVIII"
+quantity = "I18"
+dst = "610.718"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I18"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XIX"
+quantity = "I19"
+dst = "686.347"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I19"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XIX"
+quantity = "I19"
+dst = "689.295"
+method = "$4\\times 4$ valence CI"
+ref = "Zn_I19"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XX"
+quantity = "I20"
+dst = "729.171"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Zn_I20"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXI"
+quantity = "I21"
+dst = "1844.879"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zn_I21"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXI"
+quantity = "I21"
+dst = "1846.314"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Zn_I21"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXII"
+quantity = "I22"
+dst = "1955.305"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zn_I22"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXII"
+quantity = "I22"
+dst = "1956.516"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Zn_I22"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXIII"
+quantity = "I23"
+dst = "2068.154"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zn_I23"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXIV"
+quantity = "I24"
+dst = "2220.935"
+method = "common-core DZ"
+ref = "Zn_I24"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXV"
+quantity = "I25"
+dst = "2340.187"
+method = "common-core DZ"
+ref = "Zn_I25"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXVI"
+quantity = "I26"
+dst = "2461.888"
+method = "common-core DZ"
+ref = "Zn_I26"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXVII"
+quantity = "I27"
+dst = "2625.162"
+method = "single determinant"
+ref = "Zn_I27"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXVII"
+quantity = "I27"
+dst = "2635.111"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Zn_I27"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXVIII"
+quantity = "I28"
+dst = "2742.799"
+method = "common-core"
+ref = "Zn_I28"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXVIII"
+quantity = "I28"
+dst = "2743.181"
+method = "Wilson $2s$"
+ref = "Zn_I28"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXIX"
+quantity = "I29"
+dst = "11739.035"
+method = "6-term Hylleraas + recoil"
+ref = "Zn_I29"
+summary = false
+
+[[row]]
+z = 30
+element = "Zn"
+ion = "Zn XXX"
+quantity = "I30"
+dst = "12395.358"
+method = "Dirac $1s_{1/2}$"
+ref = "Zn_I30"
+summary = false

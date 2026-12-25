@@ -1,0 +1,269 @@
+[[quantity]]
+id = "Zn_I1"
+ion = "Zn I"
+quantity = "I1"
+value = "9.394197"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I2"
+ion = "Zn II"
+quantity = "I2"
+value = "17.96439"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I3"
+ion = "Zn III"
+quantity = "I3"
+value = "39.72330"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I4"
+ion = "Zn IV"
+quantity = "I4"
+value = "59.573"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I5"
+ion = "Zn V"
+quantity = "I5"
+value = "82.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I6"
+ion = "Zn VI"
+quantity = "I6"
+value = "108.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I7"
+ion = "Zn VII"
+quantity = "I7"
+value = "133.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I8"
+ion = "Zn VIII"
+quantity = "I8"
+value = "173.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I9"
+ion = "Zn IX"
+quantity = "I9"
+value = "203.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I10"
+ion = "Zn X"
+quantity = "I10"
+value = "238.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I11"
+ion = "Zn XI"
+quantity = "I11"
+value = "274.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I12"
+ion = "Zn XII"
+quantity = "I12"
+value = "310.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I13"
+ion = "Zn XIII"
+quantity = "I13"
+value = "417.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I14"
+ion = "Zn XIV"
+quantity = "I14"
+value = "453.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I15"
+ion = "Zn XV"
+quantity = "I15"
+value = "490.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I16"
+ion = "Zn XVI"
+quantity = "I16"
+value = "540.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I17"
+ion = "Zn XVII"
+quantity = "I17"
+value = "577.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I18"
+ion = "Zn XVIII"
+quantity = "I18"
+value = "613.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I19"
+ion = "Zn XIX"
+quantity = "I19"
+value = "697.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I20"
+ion = "Zn XX"
+quantity = "I20"
+value = "737.366"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I21"
+ion = "Zn XXI"
+quantity = "I21"
+value = "1846.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I22"
+ion = "Zn XXII"
+quantity = "I22"
+value = "1961"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I23"
+ion = "Zn XXIII"
+quantity = "I23"
+value = "2085"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I24"
+ion = "Zn XXIV"
+quantity = "I24"
+value = "2214"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I25"
+ion = "Zn XXV"
+quantity = "I25"
+value = "2358.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I26"
+ion = "Zn XXVI"
+quantity = "I26"
+value = "2491.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I27"
+ion = "Zn XXVII"
+quantity = "I27"
+value = "2669.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I28"
+ion = "Zn XXVIII"
+quantity = "I28"
+value = "2781.996"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I29"
+ion = "Zn XXIX"
+quantity = "I29"
+value = "11864.9401"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Zn_I30"
+ion = "Zn XXX"
+quantity = "I30"
+value = "12388.9427"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

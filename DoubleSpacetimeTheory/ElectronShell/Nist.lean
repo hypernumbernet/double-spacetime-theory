@@ -1294,4 +1294,94 @@ noncomputable abbrev nist_V_I8 : ℝ := 173.4
 /-- V IX I9: 205.8 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_V_I9 : ℝ := 205.8
 
+/-- Zn I I1: 9.394197 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I1 : ℝ := 9.394197
+
+/-- Zn X I10: 238.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I10 : ℝ := 238.0
+
+/-- Zn XI I11: 274.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I11 : ℝ := 274.4
+
+/-- Zn XII I12: 310.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I12 : ℝ := 310.8
+
+/-- Zn XIII I13: 417.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I13 : ℝ := 417.6
+
+/-- Zn XIV I14: 453.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I14 : ℝ := 453.4
+
+/-- Zn XV I15: 490.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I15 : ℝ := 490.6
+
+/-- Zn XVI I16: 540.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I16 : ℝ := 540.0
+
+/-- Zn XVII I17: 577.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I17 : ℝ := 577.8
+
+/-- Zn XVIII I18: 613.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I18 : ℝ := 613.3
+
+/-- Zn XIX I19: 697.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I19 : ℝ := 697.5
+
+/-- Zn II I2: 17.96439 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I2 : ℝ := 17.96439
+
+/-- Zn XX I20: 737.366 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I20 : ℝ := 737.366
+
+/-- Zn XXI I21: 1846.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I21 : ℝ := 1846.8
+
+/-- Zn XXII I22: 1961 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I22 : ℝ := 1961
+
+/-- Zn XXIII I23: 2085 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I23 : ℝ := 2085
+
+/-- Zn XXIV I24: 2214 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I24 : ℝ := 2214
+
+/-- Zn XXV I25: 2358.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I25 : ℝ := 2358.0
+
+/-- Zn XXVI I26: 2491.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I26 : ℝ := 2491.5
+
+/-- Zn XXVII I27: 2669.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I27 : ℝ := 2669.9
+
+/-- Zn XXVIII I28: 2781.996 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I28 : ℝ := 2781.996
+
+/-- Zn XXIX I29: 11864.9401 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I29 : ℝ := 11864.9401
+
+/-- Zn III I3: 39.72330 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I3 : ℝ := 39.72330
+
+/-- Zn XXX I30: 12388.9427 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I30 : ℝ := 12388.9427
+
+/-- Zn IV I4: 59.573 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I4 : ℝ := 59.573
+
+/-- Zn V I5: 82.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I5 : ℝ := 82.6
+
+/-- Zn VI I6: 108.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I6 : ℝ := 108.0
+
+/-- Zn VII I7: 133.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I7 : ℝ := 133.9
+
+/-- Zn VIII I8: 173.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I8 : ℝ := 173.9
+
+/-- Zn IX I9: 203.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zn_I9 : ℝ := 203.0
+
 end DoubleSpacetimeTheory
