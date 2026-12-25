@@ -30,6 +30,7 @@ import DoubleSpacetimeTheory.Gravity.Ledger
 import DoubleSpacetimeTheory.Gravity.TorsionStar
 import DoubleSpacetimeTheory.Gravity.RotatingTorsionStar
 import DoubleSpacetimeTheory.Gravity.MhdPulsar
+import DoubleSpacetimeTheory.Gravity.Supernova
 import DoubleSpacetimeTheory.Gravity.Channels
 import DoubleSpacetimeTheory.Gravity.Galactic
 import DoubleSpacetimeTheory.Gravity.GalacticInstability
