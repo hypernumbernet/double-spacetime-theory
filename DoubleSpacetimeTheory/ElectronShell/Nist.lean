@@ -583,6 +583,102 @@ noncomputable abbrev nist_Fe_I8 : ℝ := 151.060
 /-- Fe IX I9: 233.6 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Fe_I9 : ℝ := 233.6
 
+/-- Ga- EA: 0.30120 eV (literature, gibson2019). -/
+noncomputable abbrev nist_Ga_EA : ℝ := 0.30120
+
+/-- Ga I I1: 5.9993020 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I1 : ℝ := 5.9993020
+
+/-- Ga X I10: 244.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I10 : ℝ := 244.0
+
+/-- Ga XI I11: 280.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I11 : ℝ := 280.0
+
+/-- Ga XII I12: 319.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I12 : ℝ := 319.0
+
+/-- Ga XIII I13: 356 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I13 : ℝ := 356
+
+/-- Ga XIV I14: 471.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I14 : ℝ := 471.2
+
+/-- Ga XV I15: 508.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I15 : ℝ := 508.8
+
+/-- Ga XVI I16: 548.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I16 : ℝ := 548.3
+
+/-- Ga XVII I17: 599.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I17 : ℝ := 599.8
+
+/-- Ga XVIII I18: 640.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I18 : ℝ := 640.0
+
+/-- Ga XIX I19: 677 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I19 : ℝ := 677
+
+/-- Ga II I2: 20.51514 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I2 : ℝ := 20.51514
+
+/-- Ga XX I20: 765.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I20 : ℝ := 765.7
+
+/-- Ga XXI I21: 807.308 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I21 : ℝ := 807.308
+
+/-- Ga XXII I22: 2010.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I22 : ℝ := 2010.0
+
+/-- Ga XXIII I23: 2129 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I23 : ℝ := 2129
+
+/-- Ga XXIV I24: 2258 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I24 : ℝ := 2258
+
+/-- Ga XXV I25: 2391 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I25 : ℝ := 2391
+
+/-- Ga XXVI I26: 2543.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I26 : ℝ := 2543.9
+
+/-- Ga XXVII I27: 2683.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I27 : ℝ := 2683.0
+
+/-- Ga XXVIII I28: 2868 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I28 : ℝ := 2868
+
+/-- Ga XXIX I29: 2984.426 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I29 : ℝ := 2984.426
+
+/-- Ga III I3: 30.72576 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I3 : ℝ := 30.72576
+
+/-- Ga XXX I30: 12696.5581 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I30 : ℝ := 12696.5581
+
+/-- Ga XXXI I31: 13239.5029 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I31 : ℝ := 13239.5029
+
+/-- Ga IV I4: 63.241 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I4 : ℝ := 63.241
+
+/-- Ga V I5: 86.01 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I5 : ℝ := 86.01
+
+/-- Ga VI I6: 112.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I6 : ℝ := 112.7
+
+/-- Ga VII I7: 140.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I7 : ℝ := 140.8
+
+/-- Ga VIII I8: 169.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I8 : ℝ := 169.9
+
+/-- Ga IX I9: 211.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ga_I9 : ℝ := 211.0
+
 /-- H I I1: 13.598433 eV (NIST, nist-h). -/
 noncomputable abbrev nist_H_I1 : ℝ := 13.598433
 

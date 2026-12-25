@@ -1,0 +1,287 @@
+[[quantity]]
+id = "Ga_I1"
+ion = "Ga I"
+quantity = "I1"
+value = "5.9993020"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I2"
+ion = "Ga II"
+quantity = "I2"
+value = "20.51514"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I3"
+ion = "Ga III"
+quantity = "I3"
+value = "30.72576"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I4"
+ion = "Ga IV"
+quantity = "I4"
+value = "63.241"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I5"
+ion = "Ga V"
+quantity = "I5"
+value = "86.01"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I6"
+ion = "Ga VI"
+quantity = "I6"
+value = "112.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I7"
+ion = "Ga VII"
+quantity = "I7"
+value = "140.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I8"
+ion = "Ga VIII"
+quantity = "I8"
+value = "169.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I9"
+ion = "Ga IX"
+quantity = "I9"
+value = "211.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I10"
+ion = "Ga X"
+quantity = "I10"
+value = "244.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I11"
+ion = "Ga XI"
+quantity = "I11"
+value = "280.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I12"
+ion = "Ga XII"
+quantity = "I12"
+value = "319.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I13"
+ion = "Ga XIII"
+quantity = "I13"
+value = "356"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I14"
+ion = "Ga XIV"
+quantity = "I14"
+value = "471.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I15"
+ion = "Ga XV"
+quantity = "I15"
+value = "508.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I16"
+ion = "Ga XVI"
+quantity = "I16"
+value = "548.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I17"
+ion = "Ga XVII"
+quantity = "I17"
+value = "599.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I18"
+ion = "Ga XVIII"
+quantity = "I18"
+value = "640.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I19"
+ion = "Ga XIX"
+quantity = "I19"
+value = "677"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I20"
+ion = "Ga XX"
+quantity = "I20"
+value = "765.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I21"
+ion = "Ga XXI"
+quantity = "I21"
+value = "807.308"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I22"
+ion = "Ga XXII"
+quantity = "I22"
+value = "2010.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I23"
+ion = "Ga XXIII"
+quantity = "I23"
+value = "2129"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I24"
+ion = "Ga XXIV"
+quantity = "I24"
+value = "2258"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I25"
+ion = "Ga XXV"
+quantity = "I25"
+value = "2391"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I26"
+ion = "Ga XXVI"
+quantity = "I26"
+value = "2543.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I27"
+ion = "Ga XXVII"
+quantity = "I27"
+value = "2683.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I28"
+ion = "Ga XXVIII"
+quantity = "I28"
+value = "2868"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I29"
+ion = "Ga XXIX"
+quantity = "I29"
+value = "2984.426"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I30"
+ion = "Ga XXX"
+quantity = "I30"
+value = "12696.5581"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_I31"
+ion = "Ga XXXI"
+quantity = "I31"
+value = "13239.5029"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ga_EA"
+ion = "Ga-"
+quantity = "EA"
+value = "0.30120"
+unit = "eV"
+kind = "literature"
+cite = "gibson2019"

@@ -6818,3 +6818,423 @@ dst = "12395.358"
 method = "Dirac $1s_{1/2}$"
 ref = "Zn_I30"
 summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga I"
+quantity = "I1"
+dst = "5.472"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p$)"
+ref = "Ga_I1"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga I"
+quantity = "I1"
+dst = "5.477"
+method = "diffuse RHF ($14s+12p+7d$, $3d^{10}4s^2 4p$)"
+ref = "Ga_I1"
+summary = true
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga II"
+quantity = "I2"
+dst = "18.465"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2$)"
+ref = "Ga_I2"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga II"
+quantity = "I2"
+dst = "19.212"
+method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
+ref = "Ga_I2"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga III"
+quantity = "I3"
+dst = "29.188"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s$)"
+ref = "Ga_I3"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga IV"
+quantity = "I4"
+dst = "61.413"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}$)"
+ref = "Ga_I4"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga V"
+quantity = "I5"
+dst = "84.307"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "Ga_I5"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga VI"
+quantity = "I6"
+dst = "111.205"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Ga_I6"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga VII"
+quantity = "I7"
+dst = "140.124"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Ga_I7"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga VIII"
+quantity = "I8"
+dst = "168.614"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Ga_I8"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga IX"
+quantity = "I9"
+dst = "211.831"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I9"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga X"
+quantity = "I10"
+dst = "244.432"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I10"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XI"
+quantity = "I11"
+dst = "281.092"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I11"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XII"
+quantity = "I12"
+dst = "319.437"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I12"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XIII"
+quantity = "I13"
+dst = "356.688"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I13"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XIV"
+quantity = "I14"
+dst = "470.152"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I14"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XIV"
+quantity = "I14"
+dst = "472.119"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Ga_I14"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XV"
+quantity = "I15"
+dst = "506.441"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I15"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XV"
+quantity = "I15"
+dst = "508.178"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Ga_I15"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XVI"
+quantity = "I16"
+dst = "543.517"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I16"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XVII"
+quantity = "I17"
+dst = "595.050"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I17"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XVIII"
+quantity = "I18"
+dst = "634.071"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I18"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XIX"
+quantity = "I19"
+dst = "673.868"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I19"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XX"
+quantity = "I20"
+dst = "753.142"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I20"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XX"
+quantity = "I20"
+dst = "756.187"
+method = "$4\\times 4$ valence CI"
+ref = "Ga_I20"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXI"
+quantity = "I21"
+dst = "797.799"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ga_I21"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXII"
+quantity = "I22"
+dst = "2007.786"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ga_I22"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXII"
+quantity = "I22"
+dst = "2009.136"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Ga_I22"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXIII"
+quantity = "I23"
+dst = "2122.688"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ga_I23"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXIII"
+quantity = "I23"
+dst = "2123.820"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Ga_I23"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXIV"
+quantity = "I24"
+dst = "2240.015"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ga_I24"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXV"
+quantity = "I25"
+dst = "2398.691"
+method = "common-core DZ"
+ref = "Ga_I25"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXVI"
+quantity = "I26"
+dst = "2522.416"
+method = "common-core DZ"
+ref = "Ga_I26"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXVII"
+quantity = "I27"
+dst = "2648.589"
+method = "common-core DZ"
+ref = "Ga_I27"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXVIII"
+quantity = "I28"
+dst = "2817.728"
+method = "single determinant"
+ref = "Ga_I28"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXVIII"
+quantity = "I28"
+dst = "2827.969"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ga_I28"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXIX"
+quantity = "I29"
+dst = "2939.459"
+method = "common-core"
+ref = "Ga_I29"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXIX"
+quantity = "I29"
+dst = "2939.842"
+method = "Wilson $2s$"
+ref = "Ga_I29"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXX"
+quantity = "I30"
+dst = "12551.976"
+method = "6-term Hylleraas + recoil"
+ref = "Ga_I30"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga XXXI"
+quantity = "I31"
+dst = "13246.666"
+method = "Dirac $1s_{1/2}$"
+ref = "Ga_I31"
+summary = false
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga-"
+quantity = "EA"
+dst = "0.255"
+method = "$3\\times 3$ $\\{4s^2 4p^2,4p^4,4s^2 4d^2\\}$ CI vs RHF"
+ref = "Ga_EA"
+summary = true
+
+[[row]]
+z = 31
+element = "Ga"
+ion = "Ga-"
+quantity = "EA"
+dst = "0.248"
+method = "frozen-core split-shell $3\\times 3$ CI"
+ref = "Ga_EA"
+summary = false
