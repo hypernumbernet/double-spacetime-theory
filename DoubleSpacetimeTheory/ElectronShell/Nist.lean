@@ -679,6 +679,105 @@ noncomputable abbrev nist_Ga_I8 : ℝ := 169.9
 /-- Ga IX I9: 211.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Ga_I9 : ℝ := 211.0
 
+/-- Ge- EA: 1.232712 eV (literature, scheer1998ge). -/
+noncomputable abbrev nist_Ge_EA : ℝ := 1.232712
+
+/-- Ge I I1: 7.899435 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I1 : ℝ := 7.899435
+
+/-- Ge X I10: 252.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I10 : ℝ := 252.1
+
+/-- Ge XI I11: 285.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I11 : ℝ := 285.7
+
+/-- Ge XII I12: 326.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I12 : ℝ := 326.0
+
+/-- Ge XIII I13: 367 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I13 : ℝ := 367
+
+/-- Ge XIV I14: 407 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I14 : ℝ := 407
+
+/-- Ge XV I15: 527.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I15 : ℝ := 527.9
+
+/-- Ge XVI I16: 567.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I16 : ℝ := 567.3
+
+/-- Ge XVII I17: 609.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I17 : ℝ := 609.0
+
+/-- Ge XVIII I18: 662.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I18 : ℝ := 662.8
+
+/-- Ge XIX I19: 706.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I19 : ℝ := 706.7
+
+/-- Ge II I2: 15.934610 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I2 : ℝ := 15.934610
+
+/-- Ge XX I20: 743.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I20 : ℝ := 743.6
+
+/-- Ge XXI I21: 837.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I21 : ℝ := 837.1
+
+/-- Ge XXII I22: 880.444 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I22 : ℝ := 880.444
+
+/-- Ge XXIII I23: 2180.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I23 : ℝ := 2180.1
+
+/-- Ge XXIV I24: 2303.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I24 : ℝ := 2303.7
+
+/-- Ge XXV I25: 2438.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I25 : ℝ := 2438.7
+
+/-- Ge XXVI I26: 2575.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I26 : ℝ := 2575.4
+
+/-- Ge XXVII I27: 2737.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I27 : ℝ := 2737.1
+
+/-- Ge XXVIII I28: 2881.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I28 : ℝ := 2881.9
+
+/-- Ge XXIX I29: 3073.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I29 : ℝ := 3073.6
+
+/-- Ge III I3: 34.0576 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I3 : ℝ := 34.0576
+
+/-- Ge XXX I30: 3194.293 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I30 : ℝ := 3194.293
+
+/-- Ge XXXI I31: 13557.422 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I31 : ℝ := 13557.422
+
+/-- Ge XXXII I32: 14119.446 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I32 : ℝ := 14119.446
+
+/-- Ge IV I4: 45.7155 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I4 : ℝ := 45.7155
+
+/-- Ge V I5: 90.50 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I5 : ℝ := 90.50
+
+/-- Ge VI I6: 115.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I6 : ℝ := 115.9
+
+/-- Ge VII I7: 144.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I7 : ℝ := 144.9
+
+/-- Ge VIII I8: 176.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I8 : ℝ := 176.4
+
+/-- Ge IX I9: 212.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ge_I9 : ℝ := 212.5
+
 /-- H I I1: 13.598433 eV (NIST, nist-h). -/
 noncomputable abbrev nist_H_I1 : ℝ := 13.598433
 

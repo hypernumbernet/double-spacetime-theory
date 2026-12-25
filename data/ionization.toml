@@ -7238,3 +7238,433 @@ dst = "0.248"
 method = "frozen-core split-shell $3\\times 3$ CI"
 ref = "Ga_EA"
 summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge I"
+quantity = "I1"
+dst = "7.435"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^2$)"
+ref = "Ge_I1"
+summary = true
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge I"
+quantity = "I1"
+dst = "7.435"
+method = "diffuse RHF ($14s+12p+7d$, $3d^{10}4s^2 4p^2$)"
+ref = "Ge_I1"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge II"
+quantity = "I2"
+dst = "15.150"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p$)"
+ref = "Ge_I2"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge III"
+quantity = "I3"
+dst = "31.729"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2$)"
+ref = "Ge_I3"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge III"
+quantity = "I3"
+dst = "32.598"
+method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
+ref = "Ge_I3"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge IV"
+quantity = "I4"
+dst = "43.980"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s$)"
+ref = "Ge_I4"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge V"
+quantity = "I5"
+dst = "89.007"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}$)"
+ref = "Ge_I5"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge VI"
+quantity = "I6"
+dst = "114.568"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "Ge_I6"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge VII"
+quantity = "I7"
+dst = "144.164"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Ge_I7"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge VIII"
+quantity = "I8"
+dst = "175.695"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Ge_I8"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge IX"
+quantity = "I9"
+dst = "206.581"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Ge_I9"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge X"
+quantity = "I10"
+dst = "253.032"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I10"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XI"
+quantity = "I11"
+dst = "287.938"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I11"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XII"
+quantity = "I12"
+dst = "327.043"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I12"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XIII"
+quantity = "I13"
+dst = "367.830"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I13"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XIV"
+quantity = "I14"
+dst = "407.382"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I14"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XV"
+quantity = "I15"
+dst = "526.918"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I15"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XV"
+quantity = "I15"
+dst = "528.849"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Ge_I15"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XVI"
+quantity = "I16"
+dst = "565.004"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I16"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XVI"
+quantity = "I16"
+dst = "566.833"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Ge_I16"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XVII"
+quantity = "I17"
+dst = "603.854"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I17"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XVIII"
+quantity = "I18"
+dst = "657.634"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I18"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XIX"
+quantity = "I19"
+dst = "698.312"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I19"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XX"
+quantity = "I20"
+dst = "739.721"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I20"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXI"
+quantity = "I21"
+dst = "822.961"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I21"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXI"
+quantity = "I21"
+dst = "826.062"
+method = "$4\\times 4$ valence CI"
+ref = "Ge_I21"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXII"
+quantity = "I22"
+dst = "869.441"
+method = "near-limit RHF ($12s+9p+6d$)"
+ref = "Ge_I22"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXIII"
+quantity = "I23"
+dst = "2177.362"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ge_I23"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXIII"
+quantity = "I23"
+dst = "2178.673"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Ge_I23"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXIV"
+quantity = "I24"
+dst = "2296.710"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ge_I24"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXIV"
+quantity = "I24"
+dst = "2297.811"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Ge_I24"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXV"
+quantity = "I25"
+dst = "2418.495"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Ge_I25"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXVI"
+quantity = "I26"
+dst = "2583.258"
+method = "common-core DZ"
+ref = "Ge_I26"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXVII"
+quantity = "I27"
+dst = "2711.451"
+method = "common-core DZ"
+ref = "Ge_I27"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXVIII"
+quantity = "I28"
+dst = "2842.086"
+method = "common-core DZ"
+ref = "Ge_I28"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXIX"
+quantity = "I29"
+dst = "3017.097"
+method = "single determinant"
+ref = "Ge_I29"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXIX"
+quantity = "I29"
+dst = "3027.657"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ge_I29"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXX"
+quantity = "I30"
+dst = "3142.923"
+method = "common-core"
+ref = "Ge_I30"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXX"
+quantity = "I30"
+dst = "3143.304"
+method = "Wilson $2s$"
+ref = "Ge_I30"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXXI"
+quantity = "I31"
+dst = "13392.129"
+method = "6-term Hylleraas + recoil"
+ref = "Ge_I31"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge XXXII"
+quantity = "I32"
+dst = "14127.416"
+method = "Dirac $1s_{1/2}$"
+ref = "Ge_I32"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge-"
+quantity = "EA"
+dst = "0.952"
+method = "diffuse RHF ($14s+12p+7d$, $4p^3\\;{}^4S^\\circ$)"
+ref = "Ge_EA"
+summary = false
+
+[[row]]
+z = 32
+element = "Ge"
+ion = "Ge-"
+quantity = "EA"
+dst = "1.324"
+method = "$2\\times 2$ $\\{4p^3,4p4d^2\\}\\;{}^4S^\\circ$ angular CI"
+ref = "Ge_EA"
+summary = true

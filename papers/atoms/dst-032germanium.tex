@@ -1,0 +1,2562 @@
+\input{common/preamble}
+
+\title{The Germanium Atom in the Signed-Time Electron Shell:\\
+Exact Icosahedral \(I_h\) Packing, First \(>20\%\) \(D_{30h}\) Curvature Drop, Complete Period-4 \(3:2:1:0\) Pauli Blocking, \(^{73}\mathrm{Ge}\) Hyperfine Core-Polarization Revival, Zero-Parameter Metal Unbinding, and Tetrahedral Semiconductor Cohesion}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Germanium (even power-of-two \(Z=32=2^5\), realized in nature by four spin-\(0^+\)
+even-\(A\) isotopes---dominant \(^{74}\mathrm{Ge}\) [\(36.52\%\)],
+\(^{72}\mathrm{Ge}\) [\(27.45\%\)], \(^{70}\mathrm{Ge}\) [\(20.52\%\)], and
+double-beta-decay benchmark \(^{76}\mathrm{Ge}\) [\(7.75\%\)]---together with
+quadrupolar NMR-active \(^{73}\mathrm{Ge}\) [\(7.76\%\), \(I^\pi=9/2^+\),
+\(\mu_I<0\), \(Q<0\)]) places two electrons into the fourth-period \(\ell=1\)
+dipole subshell outside gallium's newly sealed \(3d^{10}4s^2\) core, forming
+the Hund triplet ground state
+\(\mathrm{Ge}\;([\mathrm{Ar}]\,3d^{10}4s^2 4p^2\;{}^3P_0)\). Stepping from
+covalent-metallic gallium across the Period-4 metal-to-semiconductor boundary
+triggers an extraordinary sequence of DST-specific structural milestones across
+every physical scale: it hits the \emph{exact icosahedral magic number}
+\(N=32\) (the pentakis dodecahedron \(I_h\), dual of \(C_{60}\)), drives the
+triacontagonal bipyramid \(D_{30h}\) across the series' \emph{first \(>20\%\)
+global breathing-curvature drop} (\(\mathbf{-20.69\%}\)) and sixty-pair
+negative-time breach, pushes Dirac \(1s_{1/2}\) binding past
+\(\mathbf{14\,\mathrm{keV}}\) and Lyman-\(\alpha\) plus He-like \(w,i,f\) X-rays
+past \(\mathbf{10\,\mathrm{keV}}\) for the first time, compresses the
+\(M\to 3d\) cliff below \(\mathbf{1.30}\) (\(I_{15}/I_{14}=1.2971\)), exposes
+the \emph{\(3d^{10}\) scandide contraction} directly against Period-3 silicon
+(\(r_{\rm rms}(4s,\mathrm{Ge})=2.3937\,a_0<r_{\rm rms}(3s,\mathrm{Si})=2.4075\,a_0\),
+\(\varepsilon_{4s}=-15.074\,\mathrm{eV}\) vs.\ Si's \(-14.696\,\mathrm{eV}\),
+\(\langle r^{-3}\rangle_{4p}/\langle r^{-3}\rangle_{3p}=2.338\times\)),
+restores the \emph{complete neutral \(3:2:1:0\) Pauli-blocking ladder}
+(\(\mathrm{Ge}^{2+}\to\mathrm{Ge}^{+}\to\mathrm{Ge}\to\mathrm{Ge}^{-}\)),
+binds the half-filled quartet anion \(\mathrm{Ge}^{-}\;(4p^3\;{}^4S^\circ_{3/2})\)
+already at single-determinant RHF (\(\mathrm{EA}_{\rm RHF}=+0.952\,\mathrm{eV}\),
+\(\mathrm{EA}_{2\times 2}=+1.324\,\mathrm{eV}\) vs.\ observed
+\(+1.232712\,\mathrm{eV}\)), explains Childs and Goodman's positive
+\(A({}^3P_1)=+15.548\,\mathrm{MHz}\) in \(^{73}\mathrm{Ge}\) via negative
+\(4s^2\) UHF core polarization breaking DST's exact single-configuration
+\(A({}^3P_1)=0\) cancellation, flips neutral Pauli--Stark tensor polarizability
+off silicon's zero boundary into positive \(\alpha_2=+1.58\,a_0^3>0\), and
+delivers an \emph{exact zero-parameter positive sum-of-squares proof of global
+\(z=4\) metallic unbinding} (\(E_{\rm coh}^*(r_s)<-10.33\,\mathrm{eV/atom}\) for
+all \(r_s>0\) at \(r_c^{(28)}=1.2249\,a_0\)), deriving the Period-4
+\(\mathrm{Ga}\to\mathrm{Ge}\) metal-to-semiconductor transition, ambient
+tetrahedral diamond-cubic germanium (\(Fd\bar3 m\), \(a=5.6579\,\text{\AA}\),
+\(E_g=0.66\,\mathrm{eV}\)), and its \(10.6\,\mathrm{GPa}\)
+\(\beta\text{-Sn}\) metallization. We analyze all thirty-two positive charge
+states from hydrogen-like \(\mathrm{Ge}^{31+}\) through neutral \(\mathrm{Ge}\)
+together with the bound anion \(\mathrm{Ge}^{-}\) inside DST's signed
+electromagnetic channel.
+
+In the short-distance channel, \(Z=32=2^5\) lifts \(Z^2=1024\) and
+\(Z^3=32768=2^{15}\), contracting \(a_{\mathrm{Ge}^{31+}}\) to
+\(1.65369\,\mathrm{pm}\), pushing Dirac \(1s_{1/2}\) binding past
+\(\mathbf{14\,\mathrm{keV}}\) for the first time (\(14127.416\,\mathrm{eV}\)
+vs.\ NIST \(14119.446\,\mathrm{eV}\), \(+7.970\,\mathrm{eV}\) QED residual)
+and hard X-ray Lyman-\(\alpha\) past \(\mathbf{10\,\mathrm{keV}}\) for the
+first time (\(0.11661/0.11715\,\mathrm{nm}\), \(10.632/10.583\,\mathrm{keV}\)),
+driving first-order \(\delta E_{1s}^{(1)}(\ell_C)=\mathbf{26026.7\,\mathrm{eV}}\)
+(\(186.81\%\) of \(B_{1s}^{\rm nr}=13932.13\,\mathrm{eV}\)) and pushing its
+differential \(2s-2p\) shift past \(\mathbf{2\,\mathrm{keV}}\) for the first
+time (\(\mathbf{2168.9\,\mathrm{eV}}\); \(\delta E_{1s}^{(1)}(r_{\rm cl})=189.926\,\mathrm{eV}\)),
+and raising DST's nonperturbative Temple--Weinstein comparison floor
+(\(pw=0.15100<3/4\)) to \(\mathbf{993.84\,\mathrm{eV}}\) (\(\ell_C\)) and
+\(\mathbf{15.3046\,\mathrm{eV}}\) (\(r_{\rm cl}\)), exceeding the QED residual
+by \(124.70\times\) and \(1.92\times\) without perturbation theory. On the
+thirty-two-charge classical sphere (\(\binom{32}{2}=496\) pairs), the exact
+icosahedral pentakis dodecahedron \(I_h\) (\(12+20=32\), order \(120\), only
+\(11\) distinct chords, \(\sum d_{ij}^{-1}=412.26127465\)) anchors the global
+Coulomb Thomson minimum cleanly outside the negative-time barrier
+(\(d_{\min}x_*=0.70369\,\ell_E\)). Comparing six canonical thirty-two-vertex
+polyhedra (\(I_h\), four-octagon \(D_{4d}\) \([4\times 8]\), bicapped triple
+decagon \(D_{10h}\) \([2+3\times 10]\), bicapped pentadecagonal antiprism
+\(D_{15d}\) \([2+15+15]\), uncapped hexadecagonal antiprism \(D_{16d}\)
+\([16+16]\), and triacontagonal bipyramid \(D_{30h}\) \([1+30+1]\)) yields four
+new DST negative-time records: (i) double re-entrant signed-well crossings around
+\(D_{10h}\) (\(I_h\leftrightarrow D_{10h}\) at \(2.55989\) and \(1.11052\);
+\(D_{4d}\leftrightarrow D_{10h}\) at \(2.45233\) and \(2.02419\));
+(ii) \(D_{16d}\) breaks \(\mathbf{+30\%}\) non-bipyramid penetration and
+\(|\kappa|>2\times 10^{-3}\) for the first time (\(d_{\min}x_*=0.37830\,\ell_E\),
+\(\mathbf{+30.68\%}\), \(\Omega_E=-0.213146\), \(\kappa=-2.1557\times 10^{-3}\));
+(iii) \(D_{30h}\) drives a \emph{sixty-pair} double-shell negative-time breach
+crossing \(\mathbf{+60\%}\) first-neighbor penetration
+(\(d_1 x_*=0.212329\,\ell_E\), \(\mathbf{+61.10\%}\),
+\(\Omega_E=-0.543768\), \(\kappa_1=-1.8400\times 10^{-2}\)) and
+\(\mathbf{+20\%}\) second-neighbor penetration (\(d_2 x_*=0.422331\,\ell_E\),
+\(\mathbf{+22.62\%}\), \(\Omega_E=-0.148447\), \(\kappa_2=-8.1005\times 10^{-4}\));
+and (iv) the series' \emph{first \(>20\%\) global breathing-curvature drop}
+(\({\cal V}''(D_{30h})=26.567\), \(\mathbf{-6.931=-20.69\%}\) below \(I_h\)'s
+\(33.499\)), before the relativistic kinetic ceiling
+\(4/(32\alpha)=1/(8\alpha)=\mathbf{17.1295}\) and the \(\ell_E\)-independent
+Herbst--Salpeter floor (\(\mathbf{-1139.767\,\mathrm{keV}=-1.139767\,\mathrm{MeV}}\)
+for \(N=32\)) strictly exclude every classical \(\ell_E\)-scale polyhedron. At
+DST's charge length \(\ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P\), the predicted
+\(2s-2p\) shift in \(\mathrm{Ge}\,\mathrm{XXXII}\) is
+\(7.75\times 10^{-21}\,\mathrm{eV}\).
+
+At atomic radii, stationary quantum-curvature balance and \(\mathrm{SU}(2)\)
+dual-spinor antisymmetry account quantitatively for all thirty-two positive
+charge states and the bound negative ion \(\mathrm{Ge}^{-}\). A six-term
+rational Hylleraas witness crosses \(-1000\,\mathrm{Ha}\) for the first time at
+\(\mathbf{-1004.155357\,\mathrm{Ha}}\) for helium-like
+\(\mathrm{Ge}\,\mathrm{XXXI}\), extends the linear \(2^3P^\circ<2^1S_0\)
+crossing to \(+4.358\,\mathrm{eV}\), and predicts the series' \emph{first
+\(>10\,\mathrm{keV}\) X-ray \(w,i,f\) triplet}
+(\(0.1224,0.1227,0.1231\,\mathrm{nm}\); \(10.132,10.104,10.072\,\mathrm{keV}\)).
+Universal \(3:2\) five-channel pair CI closes the \(n=2\) neon core to
+\(-0.065\%\) (\(I_{23}=\mathbf{2178.673\,\mathrm{eV}}\) vs.\ NIST
+\(2180.1\,\mathrm{eV}\), \(W_d\) ratio \(1.4897\)) and closes the \(n=3\) argon
+core to sub-fifth-percent precision (\(I_{16}=\mathbf{566.833\,\mathrm{eV}}\),
+\(-0.082\%\); \(I_{15}=\mathbf{528.849\,\mathrm{eV}}\), \(+0.180\%\), \(W_d\)
+ratio \(1.4813\)). Unified \(12s+9p+6d\) RHF resolves all five shell cliffs
+(compressing \(I_{15}/I_{14}\) \emph{below \(1.30\) for the first time} at
+\(1.2971\), locking the \(3d^{10}\) wall at \(I_5/I_4=1.9796\), and holding the
+\(4s^2\to 4p\) subshell cliff at \(I_3/I_2=2.1373\)), drives \(3d\) collapse
+past \(+160\,\mathrm{eV}\) (\(+160.258\,\mathrm{eV}\)) and below
+\(30\,\mathrm{pm}\) (\(29.98\,\mathrm{pm}\)) in \(\mathrm{Ge}\,\mathrm{XIV}\),
+proves the \(3d^{10}\) scandide contraction directly against silicon
+(\(\varepsilon_{3d}=-44.500\), \(\varepsilon_{4s}=-15.074\),
+\(\varepsilon_{4p}=-7.822\,\mathrm{eV}\)), closes \emph{both} cationic and
+neutral \(3:2:1:0\) Pauli-blocking ladders, reproduces neutral selective
+\({}^1S_0\) CI (\(1.976\) vs.\ \(2.029\,\mathrm{eV}\)) and the six-term
+\(4s4p^3\) tetravalent promotion ladder, and---in diffuse \(14s+12p+7d\) RHF
+plus \(2\times 2\) \(\{4p^3,4p4d^2\}\,{}^4S^\circ\) angular CI---binds
+half-filled \(\mathrm{Ge}^{-}\;(4p^3\;{}^4S^\circ_{3/2})\) strongly at
+\(\mathrm{EA}_{\rm RHF}=+0.952\,\mathrm{eV}\) and
+\(\mathrm{EA}_{2\times 2}=\mathbf{+1.324\,\mathrm{eV}}\) (vs.\ observed
+\(+1.232712\,\mathrm{eV}\)) while explaining why \({}^2D^\circ\) remains bound
+(\(0.401/0.377\,\mathrm{eV}\)) whereas \({}^2P^\circ\) crosses into the
+continuum.
+
+Spectroscopically, zero-fitted-parameter Breit--Pauli screening pushes B-like
+\([\mathrm{Ge}\,\mathrm{XXVIII}]\) past \(300{,}000\,\mathrm{cm}^{-1}\)
+(\(301972.5\,\mathrm{cm}^{-1}\)), extends DST's Cl-like \(3p^5\) law to a
+\emph{seventeenth consecutive element} at \([\mathrm{Ge}\,\mathrm{XVI}]\)
+(\(\mathbf{46977.8\,\mathrm{cm}^{-1}}\), \(2128.7\,\text{\AA}\),
+\(\tau_{\rm M1}=\mathbf{0.54\,\mathrm{ms}}\)), cuts the
+\(\mathrm{Ge}\,\mathrm{III}\;4^1S_0\to 4^1P^\circ_1\) squared dipole amplitude
+by \(25.5\%\) via destructive \(\{4s^2,4p^2\}\) CI interference
+(\(f_{\rm CI}=1.829,\ \tau=0.316\,\mathrm{ns}\)), and reproduces neutral
+\(\mathrm{Ge}\,\mathrm{I}\;4p^2\;{}^3P_{0,1,2}\) fine structure
+(\(1236.6\) vs.\ obs.\ \(1409.96\,\mathrm{cm}^{-1}\), \(6.32\times\) Si).
+Spherical UHF extends neon-core stiffening to a \emph{twentieth consecutive
+element} and drops it \emph{below \(4\%\) for the first time}
+(\(\mathbf{+3.98\%}\) in \(\mathrm{Ge}^{21+}\)), crosses
+\(\mathbf{2700\,\mathrm{ppm}}\) Lamb shielding
+(\(\sigma_d(\mathrm{Ge})=2757.15\,\mathrm{ppm}\)), keeps all three
+open-\(3p^n\) ions in negative \(\Delta\rho_{2s}(0)\), and resolves seven
+hyperfine regimes of quadrupolar \(^{73}\mathrm{Ge}\)
+(\(I=9/2^+,\ \mu_I=-0.8794677\,\mu_N,\ Q=-0.196\,\mathrm{b}\))---showing how
+negative \(4s^2\) UHF core polarization
+(\(\Delta\rho_{4s}=-0.52824\,a_0^{-3},\ \rho_{\rm tot}=-0.52075\,a_0^{-3},\ B_c=-27.30\,\mathrm{T}\))
+multiplied by \(\mu_I<0\) lifts DST's exact RHF cancellation \(A({}^3P_1)=0\)
+to \(\mathbf{+20.34\,\mathrm{MHz}>0}\) (explaining Childs and Goodman's
+measured \(+15.5480\,\mathrm{MHz}\)) alongside exact opposite-sign quadrupole
+coupling \(B({}^3P_1)/B({}^3P_2)=-44.21/+88.42\,\mathrm{MHz}\) (ratio \(-1:+2\)
+vs.\ obs.\ \(-54.566/+111.825\,\mathrm{MHz}\)) and a giant \(+793.63\,\mathrm{T}\)
+pure contact field in \(\mathrm{Ge}^{3+}\). The thirty-two-stage Curie ladder
+returns to neutral \(J=0\); Langevin diamagnetism extends \(N=18\) contraction
+to a fifteenth element (\(\mathrm{Ge}^{14+}: -2.54\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\))
+alongside \(\mathrm{Ge}^{4+}\) (\(-8.32\times 10^{-6}\)) and
+\(\mathrm{Ge}^{2+}\) (\(-15.93\times 10^{-6}\)); Van Vleck magnetism operates in
+two regimes (\(\mathrm{Ge}^{15+}\) breaking \(14{,}000\,\mathrm{K}\) at
+\(14264.1\,\mathrm{K}\) and neutral \(\mathrm{Ge}\) across
+\(T_1=801.6\,\mathrm{K},\ T_2=2028.6\,\mathrm{K}\),
+\(\mu_{\rm eff}(300\,\mathrm{K})=1.432\,\mu_B\)); Pauli--Stark preserves the
+six-stage cationic sign law while flipping neutral \(\mathrm{Ge}\) cleanly
+positive (\(\alpha_2=+1.58\,a_0^3>0\)); and chemical hardness rebounds
+\(+17.0\%\) to \(\eta_{\rm chem}=3.333\,\mathrm{eV}\). Chemically and in
+condensed matter, inverted \(4p_\sigma>4p_\pi\) overlap
+(\(0.4073>0.2819\)) locks \(\mathrm{Ge}_2\) into triplet \(X\,{}^3\Sigma_g^-\),
+\(\mathrm{GeH}_4\) realizes DST's exact \(109.4712^\circ\) tetrahedron, and
+combining \(z=14\) argon-core breakdown (\(-1131.8\,\mathrm{eV}\)) with the
+exact zero-parameter sum-of-squares unbinding proof for \(z=4\)
+closed-\(3d^{10}\)-core Ge (\(E_{\rm coh}^*=-11.596\,\mathrm{eV/atom}\) at
+\(r_c^{(28)}=1.2249\,a_0\), \(r_s^*=2.027\,a_0\)) forces ambient germanium
+into the \(Fd\bar3 m\) diamond-cubic semiconductor, foreshadows the
+\(10.6\,\mathrm{GPa}\) \(\beta\text{-Sn}\) metallization and negative melting
+volume, links directly to DST's \(\mathrm{Si}/\mathrm{SiGe}\) \(N=6\) quantum-dot
+architecture, and preserves matched even-\(Z\) spin statistics (\(92.25\%\)
+bosonic even-\(A\) nuclei and atoms, \(7.76\%\) fermionic \(^{73}\mathrm{Ge}\)).
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Neutral germanium (even power-of-two \(Z=32=2^5\), realized in nature by four
+even-\(A\), spin-\(0^+\) isotopes---\(^{74}\mathrm{Ge}\) [\(36.52\%\)],
+\(^{72}\mathrm{Ge}\) [\(27.45\%\)], \(^{70}\mathrm{Ge}\) [\(20.52\%\)], and
+double-beta-decay benchmark \(^{76}\mathrm{Ge}\) [\(7.75\%\)]---together with
+quadrupolar spin-\(9/2^+\) \(^{73}\mathrm{Ge}\) [\(7.76\%\)]) is the
+fourteenth element of the fourth period, the Period-4 homologue of carbon and
+silicon~\cite{dst-carbon,dst-silicon}, and the pivotal \emph{Period-4
+metal-to-semiconductor boundary element} immediately following covalent-metallic
+gallium~\cite{dst-gallium}. Adding the thirty-second proton and placing a second
+\(4p\) electron onto an orthogonal dipole mode with parallel \(\mathrm{SU}(2)\)
+dual-spinor ray forms the Hund triplet ground state
+\([\mathrm{Ar}]\,3d^{10}4s^2 4p^2\;{}^3P_0\) with regular fine-structure
+ordering \(J=0<1<2\). Because that second \(4p\) electron experiences incomplete
+screening from its partner atop the poorly screening \(3d^{10}\) core, every
+Period-4 trend pivots sharply at germanium: the first ionization energy rebounds
+by \(31.7\%\) from gallium's \(5.9993\,\mathrm{eV}\) to
+\(7.899435\,\mathrm{eV}\)~\cite{nist-asd,sugar1993}, the electron affinity
+quadruples from \(0.30120\,\mathrm{eV}\) to
+\(1.232712\,\mathrm{eV}\)~\cite{scheer1998ge}, the evaluated static dipole
+polarizability contracts \(-21.8\%\) from \(50.4\) to
+\(39.4\,a_0^3\)~\cite{schwerdtfeger2019}, chemical hardness rebounds \(+17.0\%\)
+from \(2.849\) to \(3.333\,\mathrm{eV}\), and in the condensed phase gallium's
+covalent-metallic orthorhombic crystal \(\alpha\)-Ga gives way abruptly to the
+tetrahedral diamond-cubic indirect-gap semiconductor (\(Fd\bar3 m\),
+\(a=5.6579\,\text{\AA}\), \(E_g=0.66\,\mathrm{eV}\),
+\(E_{\rm coh}=3.85\,\mathrm{eV/atom}\)) that launched the solid-state
+transistor revolution and now underpins \(\mathrm{Si}/\mathrm{SiGe}\)
+spin-qubit heterostructures~\cite{dst-semiconductors}.
+
+At the same time, germanium supplies the cleanest Period-4 versus Period-3
+test of DST's \(3d^{10}\) scandide contraction against silicon~\cite{dst-silicon}.
+Both elements share an \(ns^2 np^2\;{}^3P_0\) ground state, a complete
+\(3:2:1:0\) neutral Pauli-blocking ladder, an exact single-configuration
+\(A({}^3P_1)=0\) hyperfine cancellation in their NMR-active isotope, a
+metastable \(nsnp^3\;{}^5S^\circ_2\) tetravalent promotion quintet, a triplet
+diatomic \(X\,{}^3\Sigma_g^-\), a tetrahedral hydride \(T_d\), a zero-parameter
+sum-of-squares proof of \(z=4\) metallic unbinding, and an ambient \(Fd\bar3 m\)
+diamond-cubic crystal collapsing into metallic \(\beta\text{-Sn}\) near
+\(11\,\mathrm{GPa}\). Yet inserting ten diffuse \(3d^{10}\) electrons between
+the argon core and the \(4s^2 4p^2\) valence shell transforms five observable
+signatures simultaneously: (i) the \(4s\) orbital \emph{contracts inside
+silicon's \(3s\) orbital} (\(2.3937<2.4075\,a_0\)) while widening the
+\(ns\text{--}np\) promotion gap by \(+0.665\,\mathrm{eV}\); (ii) the valence
+anion \(\mathrm{Ge}^{-}\) binds \({}^4S^\circ\) and \({}^2D^\circ\) strongly
+but pushes \({}^2P^\circ\) into the continuum (intermediate between
+\(\mathrm{C}^{-}\) and all-three-bound \(\mathrm{Si}^{-}\)); (iii) neutral
+\(4p^2\) spin--orbit splitting jumps \(6.32\)-fold above silicon
+(\(1409.96\) vs.\ \(223.16\,\mathrm{cm}^{-1}\)), driving bulk Ge's valence-band
+spin--orbit split-off gap \(\Delta_0=0.296\,\mathrm{eV}\) (\(6.7\times\) Si)
+directly through DST's signed-time Dirac operator \(H_\Omega\); (iv) negative
+\(4s^2\) UHF core polarization lifts \(A({}^3P_1)\) in quadrupolar
+\(I=9/2^+\) \(^{73}\mathrm{Ge}\) cleanly above zero (\(+20.34\,\mathrm{MHz}\)
+vs.\ obs.\ \(+15.548\,\mathrm{MHz}\)) alongside opposite-sign quadrupole
+coupling \(B({}^3P_1)/B({}^3P_2)=-1:+2\); and (v) neutral Pauli--Stark tensor
+polarizability flips off silicon's razor-sharp zero boundary (\(-0.0001\,a_0^3\))
+into strictly positive \(\alpha_2=+1.58\,a_0^3>0\).
+
+Four complementary charge routes anchor germanium to argon, gallium, zinc, and
+silicon~\cite{dst-silicon,dst-argon,dst-zinc,dst-gallium} and organize its
+thirty-two ionization stages plus bound negative ion:
+\begin{equation}
+\label{eq:routes}
+\begin{aligned}
+ \mathrm{Ar}\;(3p^6)&\xrightarrow{\ \Delta Z=+1\ }
+   \cdots\xrightarrow{\ \Delta Z=+1\ }
+   \mathrm{Ga}^{13+}\;(3p^6)\xrightarrow{\ \Delta Z=+1\ }
+   \mathrm{Ge}^{14+}\;(3p^6),\\
+ \mathrm{Ga}^{3+}\;(3d^{10})&\xrightarrow{\ \Delta Z=+1\ }
+   \mathrm{Ge}^{4+}\;(3d^{10}),\qquad
+ \mathrm{Ga}^{2+}\;(4s)\xrightarrow{\ \Delta Z=+1\ }
+   \mathrm{Ge}^{3+}\;(4s),\\
+ \mathrm{Ga}^{+}\;(4s^2)&\xrightarrow{\ \Delta Z=+1\ }
+   \mathrm{Ge}^{2+}\;(4s^2),\qquad
+ \mathrm{Ga}\;(4s^2 4p)\xrightarrow{\ \Delta Z=+1\ }
+   \mathrm{Ge}^{+}\;(4s^2 4p),\\
+ \mathrm{Ge}^{15+}\;(3p^5)&\xrightarrow{\ +e^-\ }
+   \mathrm{Ge}^{14+}\;(3p^6)\xrightarrow{\ M\to 3d\ }
+   \mathrm{Ge}^{13+}\;(3d)\xrightarrow{\ +3d\ }\cdots\xrightarrow{\ +3d\ }
+   \mathrm{Ge}^{9+}\;(3d^5\;{}^6S_{5/2})\\
+ &\quad\xrightarrow{\ +3d_\downarrow\ }\cdots
+   \xrightarrow{\ +3d_\downarrow\text{ closure}\ }
+   \mathrm{Ge}^{4+}\;(3d^{10}\;{}^1S_0)
+   \xrightarrow{\ +4s\ }\mathrm{Ge}^{3+}\;(3d^{10}4s\;{}^2S_{1/2})\\
+ &\quad\xrightarrow{\ +4s_\downarrow\ }
+   \mathrm{Ge}^{2+}\;(3d^{10}4s^2\;{}^1S_0)
+   \xrightarrow{\ +4p\ }\mathrm{Ge}^{+}\;(4s^2 4p\;{}^2P_{1/2}^\circ)\\
+ &\quad\xrightarrow{\ \text{Hund }4p^2\ }
+   \mathrm{Ge}\;(4s^2 4p^2\;{}^3P_0)
+   \xrightarrow{\ \text{half-filled}\ }
+   \mathrm{Ge}^{-}\;(4p^3\;{}^4S_{3/2}^\circ).
+\end{aligned}
+\end{equation}
+
+Germanium crystallizes six structural conclusions specific to double spacetime
+theory (DST):
+\begin{enumerate}
+  \item \textbf{\(Z=32=2^5\) short-distance milestones: first \(>14\,\mathrm{keV}\)
+  Dirac \(1s_{1/2}\) binding, first \(>10\,\mathrm{keV}\) Lyman-\(\alpha\),
+  first \(>2\,\mathrm{keV}\) \(2s-2p\) shift at \(\ell_C\), and
+  \(-1.14\,\mathrm{MeV}\) Herbst--Salpeter floor:} At \(32^3=32768=2^{15}\)
+  and bare \(^{74}\mathrm{Ge}\) mass ratio \(M/m_e=134718.18\),
+  \(a_{\mathrm{Ge}^{31+}}=1.65369\,\mathrm{pm}\), Dirac
+  \(B_{1,1/2}^{\rm D}=\mathbf{14127.416\,\mathrm{eV}}\) crosses
+  \(\mathbf{14\,\mathrm{keV}}\) for the first time (NIST
+  \(14119.446\,\mathrm{eV}\), \(+7.970\,\mathrm{eV}\) QED residual), and hard
+  X-ray Lyman-\(\alpha\) crosses \(\mathbf{10\,\mathrm{keV}}\) for the first
+  time (\(0.11661/0.11715\,\mathrm{nm}\), \(10.632/10.583\,\mathrm{keV}\)).
+  First-order \(\delta E_{1s}^{(1)}(\ell_C)=\mathbf{26026.7\,\mathrm{eV}}\)
+  reaches \(186.81\%\) of \(B_{1s}^{\rm nr}=13932.13\,\mathrm{eV}\) while its
+  differential \(2s-2p\) shift crosses \(\mathbf{2\,\mathrm{keV}}\) for the
+  first time (\(\mathbf{2168.9\,\mathrm{eV}}\);
+  \(\delta E_{1s}^{(1)}(r_{\rm cl})=189.926\,\mathrm{eV}\)), and DST's
+  nonperturbative Temple--Weinstein comparison floor (\(pw=0.15100<3/4\)) proves
+  upward shifts of at least \(\mathbf{993.84\,\mathrm{eV}}\) (\(\ell_C\)) and
+  \(\mathbf{15.3046\,\mathrm{eV}}\) (\(r_{\rm cl}\))---\(124.70\times\) and
+  \(1.92\times\) the QED residual without perturbation theory. The relativistic
+  kinetic ceiling drops to \(4/(32\alpha)=1/(8\alpha)=\mathbf{17.1295}\), and
+  the \(\ell_E\)-independent Herbst--Salpeter multi-electron floor deepens to
+  \(\mathbf{-1139.767\,\mathrm{keV}=-1.139767\,\mathrm{MeV}}\).
+  \item \textbf{Magic \(N=32\) classical polyhedra: exact icosahedral \(I_h\)
+  pentakis dodecahedron, double re-entrant \(D_{10h}\) crossings, first
+  \(>30\%\) non-bipyramid breach in \(D_{16d}\), and sixty-pair \(D_{30h}\)
+  first \(>20\%\) global curvature drop:} Stepping from prime \(N=31\) to the
+  icosahedral magic number \(N=32\) restores full \(I_h\) symmetry (order
+  \(120\)) in the exact pentakis dodecahedron (\(12+20=32\), dual of \(C_{60}\),
+  only \(11\) distinct chords across \(496\) pairs,
+  \(\sum d_{ij}^{-1}=\mathbf{412.26127465}\)). Comparing six canonical
+  thirty-two-vertex polyhedra (\(I_h\), \(D_{4d}\), \(D_{10h}\), \(D_{15d}\),
+  \(D_{16d}\), and \(D_{30h}\)) uncovers \emph{double re-entrant crossings}
+  around \(D_{10h}\) (\(I_h\leftrightarrow D_{10h}\) at \(2.55989\) and
+  \(1.11052\); \(D_{4d}\leftrightarrow D_{10h}\) at \(2.45233\) and
+  \(2.02419\)), pushes non-bipyramid \(D_{16d}\) past \(\mathbf{+30\%}\)
+  penetration and \(|\kappa|>2\times 10^{-3}\) for the first time
+  (\(+30.68\%\), \(\Omega_E=-0.213146\), \(\kappa=-2.1557\times 10^{-3}\)),
+  and drives sixty equatorial pairs of \(D_{30h}\) into negative time---breaking
+  \(\mathbf{+60\%}\) first-neighbor penetration (\(+61.10\%\),
+  \(\Omega_1=-0.543768\), \(\kappa_1=-1.8400\times 10^{-2}\)),
+  \(\mathbf{+20\%}\) second-neighbor penetration (\(+22.62\%\),
+  \(\kappa_2=-8.1005\times 10^{-4}\)), and the series' \emph{first \(>20\%\)
+  global breathing-curvature drop} (\({\cal V}''(D_{30h})=26.567\),
+  \(\mathbf{-6.931=-20.69\%}\) below \(I_h\)'s \(33.499\))---before the
+  \(-1.140\,\mathrm{MeV}\) Herbst--Salpeter floor strictly excludes every
+  classical \(\ell_E\)-scale polyhedron.
+  \item \textbf{First \(<-1000\,\mathrm{Ha}\) He-like core and \(>10\,\mathrm{keV}\)
+  \(w,i,f\) triplet, first sub-\(1.30\) \(M\to 3d\) cliff, direct RHF proof of
+  Group-14 scandide contraction, complete dual \(3:2:1:0\) Pauli ladders, and
+  bound half-filled \(\mathrm{Ge}^{-}\):} Six-term Hylleraas crosses
+  \(-1000\,\mathrm{Ha}\) (\(\mathbf{-1004.155357\,\mathrm{Ha}}\)), lifts
+  \(2^3P^\circ<2^1S_0\) to \(+4.358\,\mathrm{eV}\), and predicts the first
+  \(>10\,\mathrm{keV}\) \(w,i,f\) triplet; universal \(3:2\) five-channel pair
+  CI closes both \(2p^6\) (\(I_{23}=2178.673\,\mathrm{eV}\), \(-0.065\%\)) and
+  \(3p^6\) (\(I_{16}=566.833\,\mathrm{eV}\), \(-0.082\%\);
+  \(I_{15}=528.849\,\mathrm{eV}\), \(+0.180\%\)); unified \(12s+9p+6d\) RHF
+  compresses \(I_{15}/I_{14}\) \emph{below \(1.30\)} (\(1.2971\)), deepens
+  \(3d\) collapse to \(+160.258\,\mathrm{eV}\) and \(29.98\,\mathrm{pm}\),
+  proves the \(3d^{10}\) scandide contraction directly against silicon
+  (\(r_{\rm rms}(4s,\mathrm{Ge})=2.3937<r_{\rm rms}(3s,\mathrm{Si})=2.4075\,a_0\),
+  \(\varepsilon_{4s}=-15.074\) vs.\ \(-14.696\,\mathrm{eV}\),
+  \(\langle r^{-3}\rangle_{4p}/\langle r^{-3}\rangle_{3p}=2.338\times\)),
+  closes \emph{both} cationic and neutral \(3:2:1:0\) Pauli-blocking ladders,
+  and binds half-filled \(\mathrm{Ge}^{-}\;(4p^3\;{}^4S^\circ_{3/2})\) strongly
+  (\(\mathrm{EA}_{\rm RHF}=+0.952\,\mathrm{eV}\),
+  \(\mathrm{EA}_{2\times 2}=+1.324\,\mathrm{eV}\) vs.\ observed
+  \(+1.232712\,\mathrm{eV}\)) while showing why \({}^2D^\circ\) stays bound
+  whereas \({}^2P^\circ\) crosses into the continuum.
+  \item \textbf{Seventeenth-element \([\mathrm{Ge}\,\mathrm{XVI}]\)
+  (\(>46{,}900\,\mathrm{cm}^{-1}\), \(\tau_{\rm M1}=0.54\,\mathrm{ms}\)),
+  \(6.32\times\) Si neutral fine structure, \(>2700\,\mathrm{ppm}\) Lamb
+  shielding, twentieth-element sub-\(4\%\) neon-core stiffening, and UHF
+  revival of \(A({}^3P_1)>0\) in \(^{73}\mathrm{Ge}\):} Parameter-free
+  Breit--Pauli pushes \([\mathrm{Ge}\,\mathrm{XXVIII}]\) past
+  \(300{,}000\,\mathrm{cm}^{-1}\), extends Cl-like \(3p^5\) to a seventeenth
+  element at \([\mathrm{Ge}\,\mathrm{XVI}]\) (\(46977.8\,\mathrm{cm}^{-1}\),
+  \(2128.7\,\text{\AA}\), \(\tau_{\rm M1}=0.54\,\mathrm{ms}\)), cuts
+  \(\mathrm{Ge}\,\mathrm{III}\)'s VUV dipole by \(25.5\%\) via CI
+  interference, and reproduces neutral \(\mathrm{Ge}\,\mathrm{I}\;4p^2\)
+  splitting (\(1236.6\) vs.\ \(1409.96\,\mathrm{cm}^{-1}\), \(6.32\times\) Si).
+  Spherical UHF extends neon-core stiffening to a twentieth element below
+  \(4\%\) (\(\mathbf{+3.98\%}\) in \(\mathrm{Ge}^{21+}\)), crosses
+  \(2700\,\mathrm{ppm}\) Lamb shielding (\(2757.15\,\mathrm{ppm}\)), and
+  explains Childs and Goodman's positive \(A({}^3P_1)=+15.548\,\mathrm{MHz}\)
+  in \(I=9/2^+\) \(^{73}\mathrm{Ge}\) via negative \(4s^2\) core polarization
+  (\(-0.52075\,a_0^{-3},\ -27.30\,\mathrm{T}\)) acting on \(\mu_I<0\) to lift
+  DST's exact RHF zero \(A_{\rm RHF}({}^3P_1)=0\) to \(+20.34\,\mathrm{MHz}\),
+  paired with exact \(-1:+2\) quadrupole coupling
+  (\(B=-44.21/+88.42\,\mathrm{MHz}\)).
+  \item \textbf{Neutral \(J=0\) Curie return, fifteen-element \(N=18\) Langevin
+  diamagnetism, dual Van Vleck crossover, positive neutral Pauli--Stark
+  anisotropy, and \(+17.0\%\) hardness rebound:} Closing \(J=0\) at neutral
+  \(\mathrm{Ge}\;{}^3P_0\) returns ground-state Curie magnetism to zero while
+  driving a room-to-high-temperature Van Vleck crossover across
+  \(T_1=801.6\,\mathrm{K},\ T_2=2028.6\,\mathrm{K}\)
+  (\(\mu_{\rm eff}(300\,\mathrm{K})=1.432\,\mu_B\)) alongside
+  \(\mathrm{Ge}^{15+}\)'s first \(>14{,}000\,\mathrm{K}\) maximum
+  (\(14264.1\,\mathrm{K}\)); Langevin diamagnetism extends \(N=18\) contraction
+  to a fifteenth element (\(-2.54\times 10^{-6}\)); Pauli--Stark preserves the
+  six-stage cationic sign law and flips neutral \(\mathrm{Ge}\) cleanly
+  positive (\(\alpha_2=+1.58\,a_0^3>0\)); and chemical hardness rebounds
+  \(+17.0\%\) to \(\eta_{\rm chem}=3.333\,\mathrm{eV}\) alongside
+  \(C_6^{\rm L}=338.0\,\mathrm{Ha}\,a_0^6\).
+  \item \textbf{Triplet \(\mathrm{Ge}_2\), exact \(109.4712^\circ\)
+  \(\mathrm{GeH}_4\), zero-parameter Period-4 metal-to-semiconductor proof via
+  exact sum-of-squares unbinding, tetrahedral diamond-cubic Ge, and matched
+  even-\(Z\) statistics:} Inverted \(4p_\sigma>4p_\pi\) overlap
+  (\(0.4073>0.2819\)) locks \(\mathrm{Ge}_2\) into triplet \(X\,{}^3\Sigma_g^-\)
+  and collapses planar \(4p_\pi\) germanene/graphite; \(\mathrm{GeH}_4\)
+  realizes DST's exact \(109.4712^\circ\) tetrahedron; contrasting \(z=14\)
+  argon-core breakdown (\(-1131.8\,\mathrm{eV}\)) against \(z=4\)
+  closed-\(3d^{10}\)-core Ge yields an \emph{exact algebraic positive
+  sum-of-squares proof of global metallic unbinding} at
+  \(r_c^{(28)}=1.2249\,a_0\) (\(E_{\rm coh}^*(r_s)<-10.33\,\mathrm{eV/atom}\)
+  for all \(r_s>0\), minimum \(-11.596\,\mathrm{eV/atom}\) at
+  \(r_s^*=2.027\,a_0\)), deriving the Period-4 \(\mathrm{Ga}\to\mathrm{Ge}\)
+  metal-to-semiconductor boundary with zero fitted parameters, locking ambient
+  Ge into diamond-cubic \(Fd\bar3 m\), foreshadowing its \(10.6\,\mathrm{GPa}\)
+  \(\beta\text{-Sn}\) metallization and negative melting volume, and connecting
+  directly to DST's \(\mathrm{Si}/\mathrm{SiGe}\) \(N=6\) quantum-dot ring
+  platform~\cite{dst-semiconductors}, while even \(Z=32\) preserves matched
+  nuclear/atomic spin statistics (\(92.25\%\) composite bosons including
+  \(^{76}\mathrm{Ge}\), \(7.76\%\) composite fermion \(^{73}\mathrm{Ge}\)).
+\end{enumerate}
+
+The paper follows the series structure: Section~\ref{sec:channel} derives the
+\(Z=32\) short-distance scale bounds and nonperturbative exclusions;
+Section~\ref{sec:exclusion} analyzes the magic thirty-two-charge classical
+polyhedra, exact \(I_h\) packing, double re-entrant \(D_{10h}\) crossings,
+\(D_{16d}\) and sixty-pair \(D_{30h}\) negative-time records, and quantum
+exclusion; Section~\ref{sec:stationary} constructs the thirty-two-stage quantum
+ionization ladder, \(3d^{10}\) scandide contraction against silicon, complete
+dual \(3:2:1:0\) Pauli ladders, and bound \(\mathrm{Ge}^{-}\);
+Section~\ref{sec:seat} treats \(2p^n\), \(3p^n\), \(3d^n\), and \(4p^n\) fine
+structure, Lamb shielding, sub-\(4\%\) neon-core stiffening, and
+\(^{73}\mathrm{Ge}\) hyperfine structure; Section~\ref{sec:response} derives
+the Curie sequence, five-shell Langevin diamagnetism, dual Van Vleck crossovers,
+cationic and neutral Pauli--Stark polarizability, dispersion, and hardness;
+Section~\ref{sec:bonding} treats triplet \(\mathrm{Ge}_2\), tetrahedral
+\(\mathrm{GeH}_4\), the zero-parameter sum-of-squares metallic unbinding proof,
+diamond-cubic Ge and \(\beta\text{-Sn}\) metallization, \(\mathrm{Si}/\mathrm{SiGe}\)
+DST nanostructures, and even-\(Z\) nuclear statistics; and
+Sections~\ref{sec:scales} and~\ref{sec:conclusions} record the
+twenty-seven-decade scale hierarchy, conclusions, and series ledger.
+
+% ============================================================================
+\section{The signed electromagnetic channel and \texorpdfstring{\(\mathrm{Ge}\,\mathrm{XXXII}\)}{Ge XXXII} scale bounds}
+\label{sec:channel}
+% ============================================================================
+
+\subsection{Constitutive law and the germanium pair potential}
+
+For an unwrapped dual-frame angle \(\beta_E\) and signed time factor
+\(\Omega_E\), taken without an absolute value, DST's electromagnetic
+constitutive law is~\cite{dst-main,dst-shell,dst-hydrogen}
+\begin{equation}
+\label{eq:constitutive}
+ \sinh^2\!\left(\frac{\beta_E}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+ \qquad \Omega_E=\cos\beta_E,\qquad
+ V_1(r)=\frac{1-\Omega_E^4}{4\ell_E},\qquad
+ V_E(r)=kq_1q_2 V_1(r),
+\end{equation}
+where \(k=1/(4\pi\epsilon_0)\) and \(\ell_E>0\) is the electromagnetic
+characteristic length. Differentiating Eq.~\eqref{eq:constitutive} for \(r>0\)
+gives the sign-reversing radial pair force
+\begin{equation}
+\label{eq:force}
+ F_E(r)=\frac{kq_1q_2}{r^2}\kappa(\beta_E),\qquad
+ \kappa(\beta)=\frac{\cos^2\beta\,\sin(2\beta)}
+                         {\sqrt{2}\sinh(\sqrt{2}\beta)}.
+\end{equation}
+Every pair potential preserves the sign of \(q_1q_2\) with uniform kernel
+bounds \(0\le V_1(r)\le 1/(4\ell_E)\), while \(F_E(r)\) reverses sign across
+each zero of \(\Omega_E=\cos\beta_E\). For a point germanium nucleus of charge
+\(+32e\), the \(N\)-electron potential energy is
+\begin{equation}
+\label{eq:many}
+ V_E^{(N)}=ke^2\left[-32\sum_{i=1}^N V_1(r_i)
+                     +\sum_{i<j}V_1(r_{ij})\right],
+ \qquad r_{ij}=|\mathbf r_i-\mathbf r_j|.
+\end{equation}
+Each electron--nucleus attraction is bounded below by
+\(-32ke^2/(4\ell_E)=-8ke^2/\ell_E\), and every electron--electron pair term is
+nonnegative. The outermost time-reversal boundary sits at \(\beta_E=\pi/2\),
+\(r_{E,0}^{\rm null}=\ell_E/\sinh^2(\pi/(2\sqrt{2}))=0.545772\,\ell_E\).
+Throughout the first negative-time layer \(\pi/2<\beta_E<\pi\)
+(\(0.04818\,\ell_E<r<0.545772\,\ell_E\)), \(\Omega_E<0\) and
+\(\kappa(\beta_E)<0\), reversing the radial force between like charges from
+repulsive to strictly attractive; immediately inside \(\beta_E=\pi/2\),
+\(\kappa(\beta)\) vanishes cubically as \(-(\beta-\pi/2)^3\).
+
+In the weak-field regime \(U=\ell_E/r\ll 1\), expanding
+Eq.~\eqref{eq:constitutive} yields \(V_1(r)=r^{-1}(1-2U+O(U^2))\), generating
+the leading signed-potential correction to the Coulomb potential:
+\begin{equation}
+\label{eq:pairshift}
+ \delta V^{(N)}=2ke^2\ell_E\left(32\sum_{i=1}^N r_i^{-2}
+                                  -\sum_{i<j}r_{ij}^{-2}\right).
+\end{equation}
+Because higher powers of \(\ell_E/r\) diverge across \(s\)-wave coalescence,
+the hydrogenic ion \(\mathrm{Ge}^{31+}\) (\(\mathrm{Ge}\,\mathrm{XXXII}\))
+provides the sharpest \(Z=32\) scale test on \(\ell_E\).
+
+\subsection{First \texorpdfstring{\(>2\,\mathrm{keV}\)}{>2 keV} \texorpdfstring{\(2s-2p\)}{2s-2p} shift at \texorpdfstring{\(\ell_C\)}{lC} and \texorpdfstring{\(186.8\%\)}{186.8 percent} breakdown in \texorpdfstring{\(\mathrm{Ge}\,\mathrm{XXXII}\)}{Ge XXXII}}
+\label{sec:scale-lE}
+
+Let \(M\) denote the bare \(^{74}\mathrm{Ge}\) nuclear mass,
+\(\mu=m_e M/(m_e+M)\) the two-body reduced mass, \(\eta=\mu/m_e\),
+\(a_\mu=a_0/\eta\), and \(\mathrm{Ry}_\mu=\eta\,\mathrm{Ry}_\infty=ke^2/(2a_\mu)\).
+Evaluating Eq.~\eqref{eq:pairshift} on hydrogenic states of
+\(^{74}\mathrm{Ge}^{31+}\) via
+\(\langle r^{-2}\rangle_{nl}=Z^2/[a_\mu^2 n^3(l+1/2)]\) gives
+\begin{equation}
+\label{eq:shift}
+ \delta E_{nl}^{(1)}
+ =\frac{4 Z^3\mathrm{Ry}_\mu}{n^3(l+1/2)}
+      \frac{\ell_E}{a_\mu},\qquad
+ \delta E_{2s}^{(1)}-\delta E_{2p}^{(1)}
+ =\frac{2}{3}Z^3\mathrm{Ry}_\mu\frac{\ell_E}{a_\mu}.
+\end{equation}
+At common reduced mass, \(Z=32=2^5\) lifts the cubic scale factor to an exact
+power of two, \(32^3=\mathbf{32768=2^{15}}\) over hydrogen,
+\(32768/29791=1.0999\) over \(\mathrm{Ga}^{30+}\)~\cite{dst-gallium}, and
+\(32768/2744=11.9417\) over Period-3 homologue \(\mathrm{Si}^{13+}\)~\cite{dst-silicon}.
+The ratio of the first-order ground-state shift at \(\ell_E=\ell_C\) to the
+nonrelativistic binding energy
+\(B_{1s}^{\rm nr}=1024\,\mathrm{Ry}_\mu=13932.126\,\mathrm{eV}\) reaches
+\(\mathbf{186.81\%}\):
+\begin{equation}
+\label{eq:pert-break}
+ \frac{\delta E_{1s}^{(1)}(\ell_C)}{B_{1s}^{\rm nr}}
+ =8Z\alpha\eta
+ =256\alpha\eta
+ =\mathbf{1.8681} .
+\end{equation}
+At \(\mathbf{26026.7\,\mathrm{eV}}\), the first-order perturbative shift at the
+reduced Compton wavelength overshoots the entire unperturbed binding energy by
+\(+12094.6\,\mathrm{eV}\), while the differential \(2s-2p\) shift \emph{crosses
+\(2\,\mathrm{keV}\) for the first time in the periodic table} at
+\(\mathbf{2168.89\,\mathrm{eV}}\) and \(\delta E_{1s}^{(1)}(r_{\rm cl})\)
+reaches \(\mathbf{189.926\,\mathrm{eV}}\) (\(1.363\%\), with \(2s-2p\) at
+\(15.827\,\mathrm{eV}\)). Because the shifts stay locked in the rigid ratio
+\(\delta E_{1s}^{(1)}:\delta E_{2s}^{(1)}:\delta E_{2p}^{(1)}=24:3:1\), no
+redefinition of the Rydberg constant absorbs them across distinct
+\(n^3(l+1/2)\) levels (Table~\ref{tab:length}).
+
+\begin{table}[ht]
+\centering
+\caption{Leading first-order signed-potential corrections for
+\(^{74}\mathrm{Ge}^{31+}\) from Eq.~\eqref{eq:shift}. At \(Z=32\)
+(\(Z^3=32768=2^{15}\)), \(\delta E_{1s}^{(1)}(\ell_C)\) reaches \(186.81\%\) of
+the unperturbed binding energy (\(26.03\,\mathrm{keV}\)), the \(2s-2p\) shift
+crosses \(2\,\mathrm{keV}\) for the first time (\(2.17\,\mathrm{keV}\)), and
+\(\delta E_{1s}^{(1)}(r_{\rm cl})\) approaches \(190\,\mathrm{eV}\), requiring
+the nonperturbative comparison bound of Section~\ref{sec:comparison}.}
+\label{tab:length}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Length prescription & \(\ell_E/a_0\) & \(\delta E_{1s}^{(1)}\) (eV)
+ & \(\delta E_{2s}^{(1)}-\delta E_{2p}^{(1)}\) (eV)\\
+\midrule
+\(\ell_C=\hbar/(m_ec)\) & \(\alpha\) & \(\mathbf{26026.7}\) (\(186.81\%\)) & \(\mathbf{2168.9}\)\\
+\(r_{\rm cl}=ke^2/(m_ec^2)\) & \(\alpha^2\) & \(\mathbf{189.926}\) (\(1.363\%\)) & \(15.827\)\\
+\(\ell_Q=\sqrt{Gk}\,e/c^2\) & \(2.609\times 10^{-26}\)
+ & \(9.31\times 10^{-20}\) & \(7.75\times 10^{-21}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nonperturbative ground-state comparison bound}
+\label{sec:comparison}
+
+With first-order perturbation theory at \(\ell_E=\ell_C\) formally unbinding
+\(\mathrm{Ge}\,\mathrm{XXXII}\) by \(+12.09\,\mathrm{keV}\), DST's
+nonperturbative comparison bound~\cite{dst-zinc,dst-gallium} delivers the
+rigorous spectral exclusion. Setting \(a=a_\mu/32\) and
+\(B=1024\,\mathrm{Ry}_\mu=13932.126\,\mathrm{eV}\), the pointwise inequality
+\(r^{-1}-V_1(r)\ge \ell_E/a^2\) on \(0<r\le a\) (valid for \(2\ell_E\le a\),
+satisfied since \(2\ell_C/a=64\alpha\eta=0.4670<1\)) bounds the signed
+Hamiltonian \(H_E\) from below by \(H_b=H_{\rm C}+wB\,\mathbf{1}_{r\le a}\) with
+\(w=2\ell_E/a\). Using the exact Coulomb \(1s\) probability inside \(r\le a\),
+\(p=1-5e^{-2}\simeq 0.323324\), and the min--max second-level floor \(-B/4\)
+inside the Temple--Weinstein variance inequality yields
+\begin{equation}
+\label{eq:lower}
+ E_0(H_E)+B\ \ge\
+ B\left[pw-\frac{p(1-p)w^2}{3/4-pw}\right],
+ \qquad pw<3/4 .
+\end{equation}
+For \(^{74}\mathrm{Ge}^{31+}\), Eq.~\eqref{eq:lower} stays cleanly inside its
+validity window---giving \(pw=0.151001<3/4\) at \(\ell_E=\ell_C\) and
+\(pw=1.101907\times 10^{-3}\) at \(\ell_E=r_{\rm cl}\)---and proves
+nonperturbative upward ground-state shifts of at least
+\(\mathbf{993.84\,\mathrm{eV}}\) for \(\ell_E=\ell_C\) and
+\(\mathbf{15.3046\,\mathrm{eV}}\) for \(\ell_E=r_{\rm cl}\). Both exceed the
+\(+7.9697\,\mathrm{eV}\) difference between the reduced-mass Dirac binding
+energy and the evaluated NIST threshold in Section~\ref{sec:GeXXXII} by factors
+of \(124.70\times\) and \(1.92\times\), excluding both femtometer candidates
+without perturbation theory.
+
+Following the series prescription, we adopt DST's parameter-free
+Reissner--Nordstr\"om charge length
+\begin{equation}
+\label{eq:lQ}
+ \ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P
+       =\frac{\sqrt{Gk}\,e}{c^2}\simeq 1.381\times 10^{-36}\,\mathrm{m},
+\end{equation}
+with \(\ell_Q/a_0\simeq 2.609\times 10^{-26}\) and
+\(r_{E,0}^{\rm null}(\ell_Q)\simeq 7.54\times 10^{-37}\,\mathrm{m}\). As
+recorded in the series ledger, \(\ell_E=\ell_Q\) is an assumption under
+investigation rather than an experimental output of germanium spectroscopy.
+
+% ============================================================================
+\section{Thirty-two classical charges: exact icosahedral \texorpdfstring{\(I_h\)}{Ih} packing, \texorpdfstring{\(D_{16d}\)}{D16d} \texorpdfstring{\(>30\%\)}{>30 percent} breach, first \texorpdfstring{\(>20\%\)}{>20 percent} \texorpdfstring{\(D_{30h}\)}{D30h} curvature drop, and \texorpdfstring{\(-1.14\,\mathrm{MeV}\)}{-1.14 MeV} exclusion}
+\label{sec:exclusion}
+
+\GrooveExclusion{32}{32}
+% ============================================================================
+
+For thirty-two classical point electrons constrained to a common sphere of
+radius \(R\) around the \(Z=32\) nucleus, setting \(x=R/\ell_E\) and
+\(v(x)=\ell_E V_1(\ell_E x)\) defines the dimensionless potential energy and
+far-field Coulomb repulsion coefficient per electron:
+\begin{equation}
+\label{eq:poly}
+ {\cal V}(x)=\frac{\ell_E V_E^{(32)}}{ke^2}
+   =-1024\,v(x)+\sum_d m_d v(dx),\qquad
+ C_{\rm far}=\frac{1}{32}\sum_d\frac{m_d}{d},
+\end{equation}
+where \(\sum_d m_d=\binom{32}{2}=496\) counts all electron pairs and
+\({\cal V}(x)\sim 32(C_{\rm far}-32)/x\) as \(x\to\infty\).
+
+Stepping from prime \(N=31\) to \(N=32=2^5\) hits one of the most celebrated
+magic numbers of the classical spherical Thomson problem: the \emph{exact
+icosahedral pentakis dodecahedron} (\(I_h\), order \(120\)), formed by combining
+the \(12\) unit-sphere vertices of a regular icosahedron with the \(20\)
+vertices of its dual regular dodecahedron (equivalently, the dual of the
+\(C_{60}\) truncated icosahedron). Because \(32\) simultaneously admits
+centrosymmetric dihedral stacks of \(8\)-, \(10\)-, \(15\)-, \(16\)-, and
+\(30\)-fold rings, we compare six canonical thirty-two-vertex spherical
+polyhedra:
+\begin{enumerate}
+  \item the \emph{exact icosahedral pentakis dodecahedron} (\(I_h\), order
+  \(120\), \(12+20=32\): the \(12\) cyclic permutations of
+  \((0,\pm 1,\pm\varphi)/\sqrt{1+\varphi^2}\) combined with the \(20\) dual
+  dodecahedron vertices \((\pm 1,\pm 1,\pm 1)/\sqrt{3}\) and cyclic
+  permutations of \((0,\pm\varphi,\pm\varphi^{-1})/\sqrt{3}\), where
+  \(\varphi=(1+\sqrt{5})/2\)). All \(\binom{32}{2}=496\) chords collapse into
+  just \emph{eleven exact closed-form algebraic lengths}---%
+  \((60,0.640852)\), \((30,0.713644)\), \((30,1.051462)\), \((60,1.154701)\),
+  \((60,1.274682)\), \((60,1.541164)\), \((60,1.632993)\), \((30,1.701302)\),
+  \((30,1.868345)\), \((60,1.894547)\), and \((16,2.000000)\)---achieving the
+  unconstrained global Coulomb Thomson minimum to exact algebraic precision at
+  \(\sum_{i<j}d_{ij}^{-1}=\mathbf{412.26127465}\) with shortest chord
+  \(d_{\min}=0.640852\);
+  \item the \emph{four-octagon staggered stack} (\(D_{4d}\), \(8+8+8+8\),
+  four alternating regular octagons at Coulomb-optimal heights
+  \(z=\pm 0.76373666,\ \pm 0.25341800\),
+  \(\sum_{i<j}d_{ij}^{-1}=415.30378995\), \(d_{\min}=0.494066\));
+  \item the \emph{bicapped triple decagon} (\(D_{10h}\), \(2+10+10+10\), two
+  poles \(z=\pm 1\) plus an equatorial staggered decagon at \(z=0\) and two
+  eclipsed decagons at \(z=\pm 0.63191044\),
+  \(\sum_{i<j}d_{ij}^{-1}=416.08315989\), \(d_{\min}=0.479002\));
+  \item the \emph{bicapped pentadecagonal antiprism} (\(D_{15d}\),
+  \(2+15+15\), placing both polar caps onto two staggered regular \(15\)-gons
+  at \(z=\pm 0.44615922\), \(\sum_{i<j}d_{ij}^{-1}=435.17869365\),
+  \(d_{\min}=0.372143\));
+  \item the \emph{uncapped hexadecagonal antiprism} (\(D_{16d}\), \(16+16\),
+  two staggered regular \(16\)-gons at \(z=\pm 0.46525820\),
+  \(\sum_{i<j}d_{ij}^{-1}=447.76618555\), \(32\) short ring edges of length
+  \(d_{\min}=0.345378\)); and
+  \item the \emph{triacontagonal bipyramid} (\(D_{30h}\), two poles \(z=\pm R\)
+  plus an even equatorial \(30\)-gon with exact closed-form chords \((1,2)\)
+  pole--pole, \((60,\sqrt2)\) pole--equator, \((15,2)\) equatorial diameters,
+  and \(\bigl(30,2\sin(j\pi/30)\bigr)\) for \(j=1,\ldots,14\), summing to
+  \(496\) pairs and \(\sum_{i<j}d_{ij}^{-1}=548.08582708\)).
+\end{enumerate}
+Holding the far-field angular coordinates fixed and solving the breathing
+equilibrium \(-1024v'(x)+\sum_d m_d d\,v'(dx)=0\) in DST's outermost signed
+well yields Table~\ref{tab:poly}.
+
+\begin{table}[ht]
+\centering
+\caption{Common-radius stationary configurations of thirty-two classical
+electrons around a \(Z=32\) nucleus. The exact icosahedral pentakis
+dodecahedron \(I_h\) (\(12+20\)) anchors the global Coulomb minimum outside
+\(r_{E,0}^{\rm null}\), \(D_{16d}\) crosses \(+30\%\) non-bipyramid
+negative-time penetration for the first time, and \(D_{30h}\) breaks \(+60\%\)
+first-neighbor penetration, \(+20\%\) second-neighbor penetration, and \(>20\%\)
+global breathing-curvature softening for the first time.}
+\label{tab:poly}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & \(C_{\rm far}\) & \(x_*\) & \(\min_d dx_*\)
+ & \({\cal V}(x_*)\) & \({\cal V}''(x_*)\)\\
+\midrule
+Pentakis dodecahedron (\(I_h\), \(12+20\)) & 12.88316 & 1.09806 & 0.70369 & \(-136.22841\) & 33.499\\
+Four-octagon stack (\(D_{4d}\), \(4\times 8\)) & 12.97824 & 1.09946 & \textbf{0.54321} & \(-136.23179\) & 33.390\\
+Bicapped triple decagon (\(D_{10h}\)) & 13.00260 & 1.09917 & \textbf{0.52651} & \(-136.22796\) & 33.289\\
+Bicapped 15-antiprism (\(D_{15d}\)) & 13.59933 & 1.09840 & \textbf{0.40876} & \(-136.24606\) & 32.331\\
+Hexadecagonal antiprism (\(D_{16d}\)) & 13.99269 & 1.09533 & \textbf{0.37830} & \(-136.29177\) & \textbf{32.132}\\
+Triacontagonal bipyramid (\(D_{30h}\)) & 17.12768 & 1.01565 & \textbf{0.21233} & \(-137.01692\) & \textbf{26.567}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:poly} establishes four sharp DST short-distance milestones at
+\(Z=32\):
+\begin{itemize}
+  \item \textbf{Icosahedral \(I_h\) resilience and double re-entrant crossings
+  around \(D_{10h}\):} Because \(I_h\)'s sixty shortest icosahedron--dodecahedron
+  edges sit well outside DST's time-reversal boundary
+  (\(d_{\min}x_*=0.70369\,\ell_E\), \(-28.94\%\) outside
+  \(r_{E,0}^{\rm null}=0.545772\,\ell_E\), \(\Omega_E=+0.140703\)), while
+  \(D_{4d}\) just grazes the boundary (\(0.54321\,\ell_E\), \(+0.47\%\),
+  \(\Omega_E=-0.002682\)) and \(D_{10h}\) penetrates by \(+3.53\%\)
+  (\(0.52651\,\ell_E\), \(\Omega_E=-0.020504\)), the mid-range chord shell of
+  \(D_{10h}\) triggers \emph{two simultaneous re-entrant double crossings}:
+  \(D_{10h}\) undercuts \(I_h\) at \(x=2.55989\) before \(I_h\) re-crosses back
+  below \(D_{10h}\) at \(x=\mathbf{1.11052}\) (leaving \(I_h\) lower at
+  equilibrium by \(-4.5\times 10^{-4}\)), and \(D_{10h}\) likewise undercuts
+  \(D_{4d}\) at \(x=2.45233\) before \(D_{4d}\) re-crosses at \(x=2.02419\)!
+  All remaining pairs invert monotonically (\(I_h-D_{4d}\) at \(2.56699\),
+  \(I_h-D_{15d}\) at \(2.14475\), \(I_h-D_{16d}\) at \(1.85470\),
+  \(I_h-D_{30h}\) at \(1.49743\), \(D_{15d}-D_{16d}\) at \(1.55683\), and
+  \(D_{16d}-D_{30h}\) at \(1.45785\)), fixing the outer-well ordering to
+  \(D_{30h}<D_{16d}<D_{15d}<D_{4d}<I_h<D_{10h}\).
+  \item \textbf{PERIODIC-TABLE FIRST---Non-bipyramid \(>30\%\) negative-time
+  breach and \(|\kappa|>2\times 10^{-3}\) in \(D_{16d}\):} Whereas bicapped
+  \(D_{15d}\) reaches \(+25.10\%\) penetration (\(0.40876\,\ell_E\),
+  \(\Omega_E=-0.167611\), \(\kappa=-1.1305\times 10^{-3}\)), removing the polar
+  caps into the uncapped hexadecagonal antiprism \(D_{16d}\) (\(16+16\)) drives
+  all \(32\) ring edges \emph{past \(30\%\) penetration and
+  \(|\kappa|>2\times 10^{-3}\) for the first time in any non-bipyramid
+  polyhedron}:
+  \begin{equation}
+  \label{eq:D16d-milestone}
+   d_{\min} x_*=\mathbf{0.37830}<0.545772\quad(\mathbf{+30.68\%}),\qquad
+   \Omega_E=\mathbf{-0.213146},\qquad
+   \kappa=\mathbf{-2.1557\times 10^{-3}},
+  \end{equation}
+  softening global breathing curvature by \(-1.367\) below \(I_h\) to
+  \({\cal V}''(D_{16d})=32.132\).
+  \item \textbf{PERIODIC-TABLE FIRST---Sixty-pair \(D_{30h}\) breach crossing
+  \(+60\%\) first-neighbor penetration, \(+20\%\) second-neighbor penetration,
+  and \(>20\%\) global breathing-curvature drop:} Inside the triacontagonal
+  bipyramid \(D_{30h}\) at \(x_*=1.01565\), two complete thirty-pair equatorial
+  shells (\emph{sixty pairs in total}) plunge into DST's negative-time layer
+  and break three periodic-table records simultaneously:
+  \begin{equation}
+  \label{eq:D30h-double}
+  \begin{aligned}
+   \text{First neighbor }(30\text{ pairs}):&\quad
+     d_1 x_*=\mathbf{0.212329}\;(\mathbf{+61.10\%}),\quad
+     \beta_E=2.145716,\\
+   &\quad \Omega_E=\mathbf{-0.543768},\quad
+     \kappa_1=\mathbf{-1.8400\times 10^{-2}},\\
+   \text{Second neighbor }(30\text{ pairs}):&\quad
+     d_2 x_*=\mathbf{0.422331}\;(\mathbf{+22.62\%}),\quad
+     \beta_E=1.719794,\\
+   &\quad \Omega_E=\mathbf{-0.148447},\quad
+     \kappa_2=\mathbf{-8.1005\times 10^{-4}}.
+  \end{aligned}
+  \end{equation}
+  Third-neighbor chords remain outside at \(d_3 x_*=0.627707\,\ell_E\)
+  (\(\Omega_E=+0.078466\)). Together, the sixty attractive equatorial pairs
+  pull \({\cal V}''(D_{30h})=\mathbf{26.567}\) down by \(\mathbf{-6.931}\)
+  (\(\mathbf{-20.69\%}\)) below \(I_h\)'s \(33.499\)---crossing \(\mathbf{20\%}\)
+  global breathing softening for the first time in the periodic table while
+  preserving local stability (\({\cal V}''>0\)).
+\end{itemize}
+
+Nevertheless, relativistic quantum kinematics and uniform operator bounds
+strictly exclude every thirty-two-charge \(\ell_E\)-scale polyhedron from the
+stationary quantum spectrum of germanium. Localizing one electron on scale
+\(\ell_E\ll\ell_C\) at momentum \(p=\hbar/\ell_E\) lowers the relativistic
+kinetic ceiling to
+\begin{equation}
+\label{eq:kinetic}
+ \frac{T_{\rm rel}(\hbar/\ell_E)}{32ke^2/(4\ell_E)}
+ <\frac{4}{32\alpha}=\frac{1}{8\alpha}\in(17.12,17.13),
+\end{equation}
+approaching the CODATA~2018 ceiling \(\mathbf{17.1295}\) from below as
+\(\ell_E/\ell_C\to 0\). Independently of momentum normalization or trial
+functions, the pointwise Coulomb bound
+\(0\le V_1(r)<\min(1/r,1/(4\ell_E))\) enforces the \(\ell_E\)-independent
+nonrelativistic floor \(E_N\ge -1024N\,\mathrm{Ry}_\infty\) and the
+relativistic Herbst--Salpeter lower bound of \(-35617.71\,\mathrm{eV}\) per
+electron---giving \(\mathbf{-1139.767\,\mathrm{keV}=-1.139767\,\mathrm{MeV}}\)
+for \(N=32\)---over twenty-three orders of magnitude shallower than the
+\(\ell_Q\) nuclear groove depth \(-8.3435\times 10^{27}\,\mathrm{eV}\) per
+electron (\(-2.6699\times 10^{29}\,\mathrm{eV}\) for thirty-two electrons).
+Combined with the Dirac min--max bound (\(Z\le 137\)) and zero bound states in
+the isolated groove \(r\le 4\ell_E\) (\(Z\le 302\) Salpeter, \(Z\le 528\)
+radial Dirac), quantum germanium is governed exclusively by stationary quantum
+curvature at atomic radii~\cite{dst-semiconductors}.
+
+% ============================================================================
+\section{Stationary quantum-curvature balance, Group-14 scandide contraction, complete \texorpdfstring{\(3:2:1:0\)}{3:2:1:0} Pauli blocking, and bound \texorpdfstring{\(\mathrm{Ge}^{-}\)}{Ge-}}
+\label{sec:stationary}
+% ============================================================================
+
+\subsection{Internal coordinates and \texorpdfstring{\(4p^2\)}{4p2} Hund triplet outside \texorpdfstring{\([\mathrm{Ar}]\,3d^{10}4s^2\)}{[Ar] 3d10 4s2}}
+
+Separating free center-of-mass motion of a \(^{74}\mathrm{Ge}\) nucleus of mass
+\(M\) and its \(N\) electrons on DST's flat Euclidean chart yields the internal
+Hamiltonian
+\begin{equation}
+\label{eq:internal}
+ H_N=\sum_{i=1}^N\frac{\mathbf p_i^2}{2\mu}
+     +\frac1M\sum_{i<j}\mathbf p_i\cdot\mathbf p_j+V_E^{(N)},
+ \qquad \mathbf p_i=-i\hbar\nabla_i .
+\end{equation}
+Neutral germanium (\(N=32\)) is a thirty-three-body bound state carrying
+\(\binom{32}{2}=496\) mass-polarization cross terms
+\(\mathbf p_i\cdot\mathbf p_j/M\). Away from nodal surfaces, each fixed-spin
+stationary amplitude \(A\) satisfies the Bohm--Schr\"odinger quantum-curvature
+balance~\cite{bohm1952} \(Q[A]+V_E^{(N)}=E\), while all variational calculations
+below minimize the globally finite Rayleigh quotient of Eq.~\eqref{eq:internal}.
+Antisymmetrizing DST's orthogonal \(\mathrm{SU}(2)\) dual spinors \(u,u_\perp\)
+closes \(1s^2\) at \(\mathrm{Ge}^{30+}\), the neon core \(2s^2 2p^6\) at
+\(\mathrm{Ge}^{22+}\), \(3s^2\) at \(\mathrm{Ge}^{20+}\), half-filled
+\(3p^3\) at \(\mathrm{Ge}^{17+}\), the argon core \(3s^2 3p^6\) at
+\(\mathrm{Ge}^{14+}\), the ten-electron quadrupole core \(3d^{10}\) at
+\(\mathrm{Ge}^{4+}\), and the zinc-like double closed shell \(3d^{10}4s^2\) at
+\(\mathrm{Ge}^{2+}\). Placing electrons thirty-one and thirty-two onto two
+orthogonal \(4p\) dipole modes with parallel spinor ray \(u\) forms neutral
+\(\mathrm{Ge}\;([\mathrm{Ar}]\,3d^{10}4s^2 4p^2\;{}^3P_0)\), leaving exactly
+one parallel \(4p\) seat vacant on ray \(u\) so that a thirty-third electron
+binds strongly into the spherical, half-filled spin quartet
+\(\mathrm{Ge}^{-}\;(4p^3\;{}^4S_{3/2}^\circ)\).
+
+\subsection{Hydrogen-like \texorpdfstring{\(\mathrm{Ge}^{31+}\)}{Ge31+}: bare \texorpdfstring{\(^{70\text{--}76}\mathrm{Ge}\)}{70-76Ge} nuclei, first \texorpdfstring{\(>14\,\mathrm{keV}\)}{>14 keV} Dirac binding, and first \texorpdfstring{\(>10\,\mathrm{keV}\)}{>10 keV} Lyman-\texorpdfstring{\(\alpha\)}{alpha}}
+\label{sec:GeXXXII}
+
+Natural germanium comprises five isotopes~\cite{ame2020}: four spin-\(0^+\)
+even-\(A\) isotopes---dominant \(^{74}\mathrm{Ge}\) (\(36.52\%\),
+\(73.921177761\,\mathrm{u}\)), \(^{72}\mathrm{Ge}\) (\(27.45\%\),
+\(71.922075824\,\mathrm{u}\)), \(^{70}\mathrm{Ge}\) (\(20.52\%\),
+\(69.924248542\,\mathrm{u}\)), and primordial double-beta-decay isotope
+\(^{76}\mathrm{Ge}\) (\(7.75\%\), \(75.921402725\,\mathrm{u}\))---plus
+spin-\(9/2^+\) \(^{73}\mathrm{Ge}\) (\(7.76\%\),
+\(72.923458954\,\mathrm{u}\)). Using the evaluated total electronic binding
+energy \(\sum_{j=1}^{32}I_j=57078.112145\,\mathrm{eV}\)~\cite{nist-asd,sugar1993},
+subtracting thirty-two electron masses and restoring the electronic mass defect
+yields the bare nuclear mass ratios and reduced-mass scales (with
+\(M/m_e=127432.22, 131074.04, 132899.45, 138364.36\) for
+\(^{70,72,73,76}\mathrm{Ge}\)):
+\begin{equation}
+ ^{74}\mathrm{Ge}:\quad M=\mathbf{134718.18\,m_e},\quad
+   \eta_{74}=0.9999925772,\quad
+   \mathrm{Ry}_{74}=13.605592\,\mathrm{eV},\quad
+   \mathrm{Ha}_{74}=27.211184\,\mathrm{eV}.
+\end{equation}
+Minimizing the nonrelativistic \(1s\) functional for \(^{74}\mathrm{Ge}^{31+}\)
+contracts the exponential Bohr radius to
+\begin{equation}
+ a_{\mathrm{Ge}^{31+}}=\frac{a_\mu}{32}=\mathbf{1.65369\,\mathrm{pm}},
+ \qquad E_{1s}^{\rm nr}(^{74}\mathrm{Ge}^{31+})=-1024\,\mathrm{Ry}_{74}=-13932.12634\,\mathrm{eV}.
+\end{equation}
+In DST's point-nucleus Clifford--Dirac sector~\cite{dst-qg}, the reduced-mass
+Dirac binding energy
+\begin{equation}
+\label{eq:dirac}
+ B_{nj}^{\rm D}=\mu c^2\left[1-
+  \left(1+\frac{(32\alpha)^2}
+  {(n-j-1/2+\sqrt{(j+1/2)^2-(32\alpha)^2})^2}\right)^{-1/2}\right]
+\end{equation}
+\emph{crosses \(14\,\mathrm{keV}\) for the first time} at
+\(B_{1,1/2}^{\rm D}=\mathbf{14127.415741\,\mathrm{eV}}\) for
+\(^{74}\mathrm{Ge}^{31+}\) versus the evaluated NIST threshold
+\(14119.446\,\mathrm{eV}\)~\cite{nist-asd,sugar1993}. The
+\(+7.9697\,\mathrm{eV}\) excess matches the omitted bound-state QED \(1s\) Lamb
+shift, relativistic recoil, and finite nuclear size~\cite{johnson1985}, scaling
+smoothly as \(Z^4\) from gallium
+(\(+7.1626\times(32/31)^4=+8.132\,\mathrm{eV}\)). At \(n=2\),
+Eq.~\eqref{eq:dirac} places degenerate \(2s_{1/2},2p_{1/2}\) at
+\(3544.14462\,\mathrm{eV}\) and \(2p_{3/2}\) at \(3494.98367\,\mathrm{eV}\),
+predicting a \(2p\) fine-structure splitting of \(49.16095\,\mathrm{eV}\)
+(\(396509.84\,\mathrm{cm}^{-1}\)) and the series' \emph{first \(>10\,\mathrm{keV}\)
+hard X-ray Lyman-\(\alpha\) doublet} at \(0.11661\,\mathrm{nm}\)
+(\(\mathbf{10.6324\,\mathrm{keV}}\), \(2p_{3/2}\to 1s_{1/2}\)) and
+\(0.11715\,\mathrm{nm}\) (\(\mathbf{10.5833\,\mathrm{keV}}\),
+\(2p_{1/2}\to 1s_{1/2}\)).
+
+\subsection{Helium-like \texorpdfstring{\(\mathrm{Ge}^{30+}\)}{Ge30+}: first sub-\texorpdfstring{\(-1000\,\mathrm{Ha}\)}{-1000 Ha} Hylleraas core, \texorpdfstring{\(+4.358\,\mathrm{eV}\)}{+4.358 eV} crossing, and first \texorpdfstring{\(>10\,\mathrm{keV}\)}{>10 keV} X-ray triplet}
+\label{sec:GeXXXI}
+
+Unless stated otherwise, trial wavefunctions below use infinite-mass atomic
+units (\(a_0,\mathrm{Ha}\)). For the \(1s^2\;{}^1S_0\) ground state of
+\(\mathrm{Ge}^{30+}\), the one-term screened monopole already crosses
+\(-1000\,\mathrm{Ha}\) for the first time in the series:
+\begin{equation}
+ E_1(\zeta)=\zeta^2-64\zeta+\tfrac58\zeta,\qquad
+ \zeta_*=32-\tfrac{5}{16}=\tfrac{507}{16}=31.6875,\qquad
+ E_1(\zeta_*)=-\frac{257049}{256}=\mathbf{-1004.097656\,\mathrm{Ha}}.
+\end{equation}
+Extending to the series six-term Hylleraas trial in coordinates
+\(s=q(r_1+r_2),\ t=q(r_1-r_2),\ u=qr_{12}\)~\cite{dst-helium,dst-gallium,pekeris1958},
+\begin{equation}
+\label{eq:hylleraas}
+ \Psi=\exp(-s)P,\qquad
+ P=1+c_1u+c_2t^2+c_3s+c_4s^2+c_5u^2,
+\end{equation}
+and evaluating the exact rational quadratic forms \(S\), \(T\), and \(V\) (with
+nuclear attraction \(-128su\)) yields the variational witnesses in
+Table~\ref{tab:core}.
+
+\begin{table}[ht]
+\centering
+\caption{Variational singlet ground-state energies of
+\(\mathrm{Ge}\,\mathrm{XXXI}\) from Eq.~\eqref{eq:hylleraas}, crossing
+\(-1000\,\mathrm{Ha}\) for the first time. The final column subtracts the
+infinite-mass nonrelativistic one-electron energy \(-1024/2=-512.0\,\mathrm{Ha}\).}
+\label{tab:core}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(10^3(c_1,c_2,c_3,c_4,c_5)\) & \(q_*\) & \(E_*\) (Ha)
+ & \(r_{\rm rms}\) (pm) & \(I_{31}^{\rm nr}\) (eV)\\
+\midrule
+\((0,0,0,0,0)\) & 31.68750 & \(-1004.097656\) & 2.893 & 13390.659\\
+\((8,1,0,0,0)\) & 31.84401 & \(-1004.153279\) & 2.900 & 13392.173\\
+\((12,1,17,1,-1)\) & 32.51340 & \(\mathbf{-1004.155357}\) & 2.900 & 13392.230\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the six-term witness of Table~\ref{tab:core}
+(\(S=939833/800000\), \(T=4463719/4000000\), \(V=-290261357/4000000\)), angular
+avoidance yields \(\langle\mathbf r_1\cdot\mathbf r_2\rangle=-1.038\times 10^{-5}\,a_0^2<0\),
+and specific mass polarization
+\(\langle\mathbf p_1\cdot\mathbf p_2\rangle=4.1512\,\mathrm{a.u.}\) shifts
+\(^{74}\mathrm{Ge}^{30+}\) upward by \(+0.8385\,\mathrm{meV}\). Combining
+reduced-mass scaling and mass polarization yields
+\(I_{31}^{\rm nr}(^{74}\mathrm{Ge})=13392.129\,\mathrm{eV}\). The
+\(-165.293\,\mathrm{eV}\) deficit relative to NIST
+(\(13557.422\,\mathrm{eV}\)~\cite{nist-asd,sugar1993}) tracks the omitted
+\(O((Z\alpha)^2)\) relativistic binding of the \(1s^2\) core, scaling smoothly
+as \(Z^4\) from \(\mathrm{Ga}\,\mathrm{XXX}\)
+(\(-144.582\times(32/31)^4=-164.14\,\mathrm{eV}\)).
+
+On the unscreened \(1s(32)\) core with \(R_{2s}\propto(r-3/(32+b))e^{-br}\),
+optimizing the singly excited \(1s\,2l\) manifold places \(2^3S_1\) at
+\(-634.02836\,\mathrm{Ha}\) (\(b=15.75671\)), the \(2\times 2\)
+\(\{1s^2,1s2s\}\,{}^1S_0\) upper root \(2^1S_0\) at
+\(-632.68182\,\mathrm{Ha}\) (\(b=15.55137\), \(H_{11}=-1004.00000\),
+\(H_{22}=-632.72219\), \(H_{12}^2=14.99152\,\mathrm{Ha}^2\)), \(2^3P^\circ\) at
+\(-632.84196\,\mathrm{Ha}\) (\(b=15.63635\)), and \(2^1P^\circ\) at
+\(-631.83060\,\mathrm{Ha}\) (\(b=15.45880\)). The inverted
+\(2^3P^\circ<2^1S_0\) crossing maintains its exact linear
+\(+0.166\,\mathrm{eV}/\Delta Z\) law at \(\mathbf{+4.358\,\mathrm{eV}}\) (up
+from \(+4.192\,\mathrm{eV}\) in \(\mathrm{Ga}\,\mathrm{XXX}\)). Relative to
+the six-term ground state (\(-1004.15536\,\mathrm{Ha}\)), DST predicts the
+series' \emph{first \(>10\,\mathrm{keV}\) diagnostic X-ray \(w,i,f\)
+triplet}~\cite{nist-asd}:
+\begin{equation}
+\begin{aligned}
+ \lambda_w(2^1P_1^\circ\to 1^1S_0)&=0.1224\,\mathrm{nm}\;(\mathbf{10.1315\,\mathrm{keV}}),\\
+ \lambda_i(2^3P_1^\circ\to 1^1S_0)&=0.1227\,\mathrm{nm}\;(\mathbf{10.1040\,\mathrm{keV}}),\qquad
+ \lambda_f(2^3S_1\to 1^1S_0)=0.1231\,\mathrm{nm}\;(\mathbf{10.0717\,\mathrm{keV}}),
+\end{aligned}
+\end{equation}
+together with the EUV \(2^3P^\circ\to 2^3S_1\) transition at \(38.40\,\mathrm{nm}\).
+
+\subsection{Common-core \texorpdfstring{\(n=2\)}{n=2} sequence and \texorpdfstring{\(-0.065\%\)}{-0.065 percent} \texorpdfstring{\(3:2\)}{3:2} pair-CI neon-core closure}
+\label{sec:orbital}
+
+Across the eight-step filling of the \(n=2\) shell on the common one-term
+\(1s^2\) core \(C\) with \(a=507/16=31.6875\) (\(E_C=-a^2=-1004.097656\,\mathrm{Ha}\)),
+minimizing the \(1s^2 2s^2 2p^n\) Hund ground-state energy~\cite{dst-gallium}
+over orthogonalized \(2s\) (\(R_{2s}\propto(r-3/(a+b))e^{-br}\)) and SZ
+(\(d=0\)) or DZ \(2p\) orbitals (\(R_{2p}\propto r(e^{-cr}+d\,e^{-fr})\), with
+normalized admixture \(d_{\rm norm}=d\,(c/f)^{5/2}\)) yields
+Table~\ref{tab:orbitals}.
+
+\begin{table}[ht]
+\centering
+\caption{Variational radial parameters and infinite-mass energies across the
+common-core \(n=2\) germanium sequence (\(a=507/16=31.6875\)).}
+\label{tab:orbitals}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{SZ} & \multicolumn{4}{c}{DZ} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Ion & \(b\) & \(c\) & \(b\) & \(c\) & \(d_{\rm norm}\) & \(f\) & \(E_{\rm DZ}\) (Ha)\\
+\midrule
+\(\mathrm{Ge}^{29+}\) & --- & --- & 15.43147 & --- & --- & --- & \(-1119.598788\)\\
+\(\mathrm{Ge}^{28+}\) & --- & --- & 15.32197 & --- & --- & --- & \(-1230.475866\)\\
+\(\mathrm{Ge}^{27+}\) & 15.19923 & 14.89754 & 15.19930 & 14.49881 & 0.06507 & 21.56465 & \(-1334.921377\)\\
+\(\mathrm{Ge}^{26+}\) & 15.07653 & 14.72962 & 15.07673 & 14.25672 & 0.07247 & 21.93418 & \(-1434.566088\)\\
+\(\mathrm{Ge}^{25+}\) & 14.95387 & 14.56165 & 14.95426 & 14.02002 & 0.07930 & 22.20166 & \(-1529.499767\)\\
+\(\mathrm{Ge}^{24+}\) & 14.83236 & 14.36610 & 14.83301 & 13.72925 & 0.08928 & 22.46858 & \(-1618.324082\)\\
+\(\mathrm{Ge}^{23+}\) & 14.71097 & 14.18150 & 14.71196 & 13.46595 & 0.09768 & 22.60438 & \(-1702.663970\)\\
+\(\mathrm{Ge}^{22+}\) & 14.58973 & 14.00235 & 14.59113 & 13.21640 & 0.10541 & 22.66562 & \(-1782.608084\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three \(n=2\) benchmarks close germanium's inner neon core to \(-0.065\%\)
+(\(\mathrm{Ge}\,\mathrm{XXIII}\)):
+\begin{enumerate}
+  \item \textbf{Lithium-like \(\mathrm{Ge}\,\mathrm{XXX}\):} A three-parameter
+  Wilson \(2s\) function (\(b_1=15.33139,\ w=+0.01812,\ b_2=29.98899\)) lowers
+  \(\mathrm{Ge}^{29+}\) to \(-1119.612818\,\mathrm{Ha}\), lifting \(I_{30}\)
+  from \(3142.923\) to \(3143.304\,\mathrm{eV}\) (\(-1.60\%\) vs.\ NIST
+  \(3194.293\,\mathrm{eV}\), tracking the \(O((Z\alpha)^2)\) relativistic
+  \(2s\) shift). Excited \(1s^2 2p\;{}^2P^\circ\) optimizes at \(c=15.17778\)
+  (\(-1117.45632\,\mathrm{Ha}\)), predicting the coronal EUV
+  \(2^2P^\circ\to 2^2S\) centroid at \(21.27\,\mathrm{nm}\)
+  (\(|\langle 2s|r|2p\rangle|=0.1711\,a_0,\ f=0.0418,\ \tau=0.486\,\mathrm{ns}\)).
+  \item \textbf{Beryllium-like \(\mathrm{Ge}\,\mathrm{XXIX}\):} Diagonalizing
+  \(2\times 2\) \(\{2s^2,2p^2\}\,{}^1S_0\) CI on the common core
+  (\(c=14.95653\), \(H_{22}=-1224.28196\,\mathrm{Ha}\),
+  \(H_{12}^2=(G^1_{sp})^2/3=2.55452\,\mathrm{Ha}^2\)) lowers
+  \(\mathrm{Ge}^{28+}\) to \(-1230.86397\,\mathrm{Ha}\) (\(+10.561\,\mathrm{eV}\)
+  static correlation gain, \(5.57\%\) \(2p^2\) weight), lifting \(I_{29}\) from
+  \(3017.097\) to \(3027.657\,\mathrm{eV}\) (NIST \(3073.6\,\mathrm{eV}\)).
+  Across the open \(2p^n\) cations, relativistic \(2p_{1/2}\) spin--orbit
+  lowering preserves its alternating sign signature on the nonrelativistic
+  residuals: \(-39.81\,\mathrm{eV}\) at \(\mathrm{Ge}\,\mathrm{XXVIII}\),
+  \(-25.65\,\mathrm{eV}\) at \(\mathrm{Ge}\,\mathrm{XXVII}\), positive
+  \(+7.86\,\mathrm{eV}\) at half-filled \(\mathrm{Ge}\,\mathrm{XXVI}\), and
+  \(-20.21\,\mathrm{eV}\) at \(\mathrm{Ge}\,\mathrm{XXV}\).
+  \item \textbf{Relaxed \(5s+4p\) RHF and \(-0.065\%\) \(3:2\) pair-CI
+  neon-core closure (\(\mathrm{Ge}^{24+}\to\mathrm{Ge}^{23+}\to\mathrm{Ge}^{22+}\)):}
+  Solving Roothaan's equations in a near-limit \(5s+4p\) Slater
+  basis~\cite{atomic-hf} yields \(-1618.558708\), \(-1702.961853\), and
+  \(-1782.979010\,\mathrm{Ha}\), giving \(I_{25}^{\rm RHF}=2418.495\,\mathrm{eV}\),
+  \(I_{24}^{\rm RHF}=2296.710\,\mathrm{eV}\), and
+  \(I_{23}^{\rm RHF}=2177.362\,\mathrm{eV}\). Activating DST's coupled
+  five-channel pair-correlation CI across \(2p^2\to(s')^2,(p')^2,d^2,f^2\)
+  (\(\zeta_{3d}=17.5,\ \zeta_{4f}=21.5\)) obeys the universal \(3:2\) coupling
+  law (\(W_d: 7.88322\to 13.48116\to 20.08353\,\mathrm{Ha}^2\), ratio
+  \(1.4897\)), lowering the three ions by \(-1.523\), \(-2.625\), and
+  \(-3.937\,\mathrm{eV}\) to \(-1618.61469\), \(-1703.05833\), and
+  \(-1783.12369\,\mathrm{Ha}\). This lifts \(I_{24}\) to \(2297.811\,\mathrm{eV}\)
+  (\(-0.256\%\) vs.\ NIST \(2303.7\,\mathrm{eV}\)) and closes Ne-like
+  \(\mathrm{Ge}\,\mathrm{XXIII}\) at \(I_{23}=\mathbf{2178.673\,\mathrm{eV}}\)---%
+  matching NIST \(2180.1\,\mathrm{eV}\) to \(-1.427\,\mathrm{eV}\)
+  (\(\mathbf{-0.065\%}\))! Promoting a \(2s\) electron into the \(2p\) hole of
+  \(\mathrm{Ge}^{23+}\) locates \(2s2p^6\;{}^2S_{1/2}\) at
+  \(-1697.38024\,\mathrm{Ha}\) (\(151.882\,\mathrm{eV}\), \(8.16\,\mathrm{nm}\)).
+\end{enumerate}
+
+\subsection{The \texorpdfstring{\(n=3\)}{n=3} shell: first sub-\texorpdfstring{\(1.30\)}{1.30} \texorpdfstring{\(M\to 3d\)}{M -> 3d} cliff, Pauli blocking, and argon-core closure}
+\label{sec:n3shell}
+
+Outside the tightly contracted neon core of \(\mathrm{Ge}^{22+}\)
+(\(Z_c=+22\), \(2p\) rms radius \(0.1997\,a_0=10.57\,\mathrm{pm}\)), we solve
+Roothaan's equations in a unified near-limit \(12s+9p+6d\) Slater basis across
+all twenty-three \(n=3\), \(3d\), \(4s\), and \(4p\) positive charge states
+from \(\mathrm{Ge}^{22+}\) through neutral
+\(\mathrm{Ge}\;(3d^{10}4s^2 4p^2\;{}^3P)\):
+\begin{enumerate}
+  \item \textbf{Sodium-like \(\mathrm{Ge}^{21+}\) and quintuple shell cliffs
+  with the first sub-\(1.30\) \(M\to 3d\) cliff:} Unified \(12s+9p+6d\) RHF
+  gives \(E_{\rm RHF}(\mathrm{Ge}^{22+})=-1782.999543\,\mathrm{Ha}\) and
+  \(E_{\rm RHF}(\mathrm{Ge}^{21+})=-1814.951140\,\mathrm{Ha}\), yielding
+  \(I_{22}^{\rm RHF}=869.441\,\mathrm{eV}\) (frozen-core Fock eigenvalue
+  \(T_{3s}=869.385\,\mathrm{eV}\) vs.\ NIST \(880.444\,\mathrm{eV}\),
+  \(\sqrt{\langle r^2\rangle_{3s}}=0.5545\,a_0=29.34\,\mathrm{pm}\)). All five
+  shell and subshell cliffs of germanium are reproduced directly by DST:
+  \begin{equation}
+  \label{eq:cliffs}
+  \begin{aligned}
+   \frac{I_{31}}{I_{30}}&=4.2443\;(\text{DST: }4.2605),\qquad
+   \frac{I_{23}}{I_{22}}=2.4761\;(\text{DST: }2.5058),\\
+   \frac{I_{15}}{I_{14}}&=\mathbf{1.2971<1.30}\;(\text{DST: }\mathbf{1.2934}\ \text{RHF},\ 1.2982\ \text{CI/RHF!}),\\
+   \frac{I_{5}}{I_{4}}&=\mathbf{1.9796}\;(\text{DST: }\mathbf{2.0238}\ \text{RHF}),\qquad
+   \frac{I_{3}}{I_{2}}=\mathbf{2.1373}\;(\text{DST: }\mathbf{2.0943}\ \text{RHF},\ 2.152\ \text{CI}).
+  \end{aligned}
+  \end{equation}
+  The \(M\to 3d\) cliff compresses \emph{below \(1.30\) for the first time in
+  the periodic table} (\(I_{15}/I_{14}=1.2971\), matched to within \(+0.08\%\)
+  by DST's \(528.849/407.382=1.2982\)), the \(3d^{10}\) core wall locks
+  germanium's maximum chemical oxidation state to \(\mathrm{Ge(IV)}\)
+  (\(I_5/I_4=1.9796\), \(90.50\) vs.\ \(45.7155\,\mathrm{eV}\)), and the
+  \(4s^2\to 4p\) subshell cliff stands cleanly at \(I_3/I_2=2.1373\).
+  \item \textbf{Magnesium-like \(\mathrm{Ge}^{20+}\) and four-configuration
+  valence CI:} Unified \(12s+9p+6d\) RHF places \(\mathrm{Ge}^{20+}\) at
+  \(-1845.194618\,\mathrm{Ha}\) (\(I_{21}^{\rm RHF}=822.961\,\mathrm{eV}\),
+  \(\sqrt{\langle r^2\rangle_{3s}}=0.5607\,a_0=29.67\,\mathrm{pm}\)). On the
+  frozen \(\mathrm{Ge}^{22+}\) core (\(H_{11}=-62.17839\,\mathrm{Ha}\)),
+  \(2\times 2\) \(\{3s^2,3p^2\}\,{}^1S_0\) static correlation adds
+  \(+2.9677\,\mathrm{eV}\) (\(2.69\%\) \(3p^2\) weight), and expanding to
+  \(\{3s^2,4s^2,3p^2,3d^2\}\,{}^1S_0\) four-configuration valence CI adds
+  \(+3.1008\,\mathrm{eV}\), lifting \(I_{21}\) to \(826.062\,\mathrm{eV}\)
+  (NIST \(837.1\,\mathrm{eV}\)).
+  \item \textbf{Complete \(3:2:1:0\) cationic Pauli ladder across
+  \(\mathrm{Ge}^{20+}\to\mathrm{Ge}^{17+}\) and \(0:0:1\) reopening in
+  \(\mathrm{Ge}^{16+}\):} Unified \(12s+9p+6d\) RHF gives
+  \(E_{\rm RHF}(\mathrm{Ge}^{19+}\;3p)=-1872.379050\,\mathrm{Ha}\)
+  (\(I_{20}^{\rm RHF}=739.721\) vs.\ \(743.6\,\mathrm{eV}\)),
+  \(E_{\rm RHF}(\mathrm{Ge}^{18+}\;3p^2)=-1898.041731\,\mathrm{Ha}\)
+  (\(I_{19}^{\rm RHF}=698.312\) vs.\ \(706.7\,\mathrm{eV}\)), and
+  half-filled \(E_{\rm RHF}(\mathrm{Ge}^{17+}\;3p^3\;{}^4S^\circ)=-1922.209510\,\mathrm{Ha}\)
+  (\(I_{18}^{\rm RHF}=657.634\) vs.\ \(662.8\,\mathrm{eV}\)). On the frozen
+  \(\mathrm{Ge}^{22+}\) core, the exact \(3:2:1:0\) Pauli-blocking ladder for
+  \(3s^2\to 3p^2\) static correlation closes cleanly across four ions:
+  \begin{equation}
+  \label{eq:pauli-3210}
+  \begin{aligned}
+   \mathrm{Ge}^{20+}\;(3/9):&\quad H_{12}^2=0.43007\,\mathrm{Ha}^2,
+     \quad\text{gain}=+2.9677\,\mathrm{eV}\;(2.69\%),\\
+   \mathrm{Ge}^{19+}\;(2/9):&\quad H_{12}^2=0.28671\,\mathrm{Ha}^2,
+     \quad\text{gain}=+1.9618\,\mathrm{eV}\;(1.78\%),\\
+   \mathrm{Ge}^{18+}\;(1/9):&\quad H_{12}^2=0.14336\,\mathrm{Ha}^2,
+     \quad\text{gain}=+0.9726\,\mathrm{eV}\;(0.88\%),\\
+   \mathrm{Ge}^{17+}\;{}^4S^\circ\;(0/9):&\quad H_{12}^2=0,
+     \quad\text{gain}=0\,\mathrm{eV}.
+  \end{aligned}
+  \end{equation}
+  Stepping past half-filling to antiparallel-paired \(\mathrm{Ge}^{16+}\)
+  (\(3p^4\;{}^3P\), \(E_{\rm RHF}=-1944.400889\,\mathrm{Ha}\),
+  \(I_{17}^{\rm RHF}=603.854\) vs.\ NIST \(609.0\,\mathrm{eV}\)) reopens
+  selective \(0:0:1\) \(\{3s^2 3p^4,3p^6\}\,{}^1S_0\) CI
+  (\(H_{12}^2=0.43007\,\mathrm{Ha}^2\), \(2.36\%\) \(3p^6\) weight,
+  \(+2.7743\,\mathrm{eV}\) stabilization).
+  \item \textbf{Second \(3:2\) five-channel pair-CI closure at
+  \(\mathrm{Ge}^{14+}\) (\(3p^6\;{}^1S_0\)):} Unified \(12s+9p+6d\) RHF places
+  \(\mathrm{Ge}^{15+}\;3p^5\;{}^2P^\circ\) at \(-1965.164567\,\mathrm{Ha}\)
+  (\(I_{16}^{\rm RHF}=565.004\,\mathrm{eV}\)) and closed-shell
+  \(\mathrm{Ge}^{14+}\;3p^6\;{}^1S_0\) at \(-1984.528578\,\mathrm{Ha}\)
+  (\(I_{15}^{\rm RHF}=526.918\,\mathrm{eV}\),
+  \(\sqrt{\langle r^2\rangle_{3s}}=0.5978\,a_0=31.63\,\mathrm{pm}\),
+  \(\sqrt{\langle r^2\rangle_{3p}}=0.5959\,a_0=31.53\,\mathrm{pm}\)). Activating
+  DST's coupled five-channel pair-CI space \(3p^2\to(s')^2,(p')^2,d^2,f^2\)
+  (\(\zeta_{3d}=6.50,\ \zeta_{4f}=7.65\)) obeys the universal \(3:2\) coupling
+  law (\(W_d: 0.78727\to 1.33816\to 1.98224\,\mathrm{Ha}^2\), relaxed ratio
+  \(1.4813\)), lowering \(\mathrm{Ge}^{16+}\), \(\mathrm{Ge}^{15+}\), and
+  \(\mathrm{Ge}^{14+}\) by \(-3.056\), \(-4.885\), and \(-6.816\,\mathrm{eV}\)
+  to \(-1944.51320\), \(-1965.34408\), and \(-1984.77907\,\mathrm{Ha}\):
+  \begin{equation}
+  \label{eq:Ge-5ch}
+  \begin{aligned}
+   I_{16}^{\rm CI}(^{74}\mathrm{Ge})&=\mathbf{566.833\,\mathrm{eV}}\quad(\text{NIST }567.3\,\mathrm{eV},\ \mathbf{-0.082\%}),\\
+   I_{15}^{\rm CI}(^{74}\mathrm{Ge})&=\mathbf{528.849\,\mathrm{eV}}\quad(\text{NIST }527.9\,\mathrm{eV},\ \mathbf{+0.180\%}).
+  \end{aligned}
+  \end{equation}
+  Both closed \(p^6\) shells inside germanium thus close to sub-fifth-percent
+  precision (\(-0.065\%\) at \(2p^6\) and \(-0.082\%/+0.180\%\) across
+  \(3p^5\to 3p^6\)) under the same five-channel \(3:2\) mechanism. Promoting a
+  \(3s\) electron into the \(3p^5\) hole of \(\mathrm{Ge}^{15+}\) places
+  \(\mathrm{Ge}\,\mathrm{XVI}\;3s3p^6\;{}^2S_{1/2}\) at
+  \(-1962.966059\,\mathrm{Ha}\) (\(59.824\,\mathrm{eV}\) above ground,
+  \(20.72\,\mathrm{nm}\)).
+\end{enumerate}
+
+\subsection{The \texorpdfstring{\(3d^{10}4s^2 4p^2\)}{3d10 4s2 4p2} gateway, Group-14 scandide contraction, complete neutral \texorpdfstring{\(3:2:1:0\)}{3:2:1:0} Pauli ladder, and bound \texorpdfstring{\(\mathrm{Ge}^{-}\)}{Ge-}}
+\label{sec:neutral}
+
+Adding electrons nineteen through thirty-three outside the closed
+\(\mathrm{Ge}^{14+}\) core resolves all fifteen gateway species from
+\(\mathrm{Ge}\,\mathrm{XIV}\) through the bound half-filled quartet anion
+\(\mathrm{Ge}^{-}\) directly from stationary quantum-curvature balance,
+\(\mathrm{SU}(2)\) dual-spinor antisymmetry, and static pair CI
+(Table~\ref{tab:d-gateway}):
+\begin{enumerate}
+  \item \textbf{First \(>160\,\mathrm{eV}\) and sub-\(30\,\mathrm{pm}\) \(3d\)
+  collapse in \(\mathrm{Ge}\,\mathrm{XIV}\) and ten locked pure-\(3d\) cations:}
+  Frozen-\(\mathrm{Ge}^{14+}\) Fock diagonalization pulls \(3d\) inside
+  \(0.569\,a_0\) (\(30.11\,\mathrm{pm}\), \(\delta_{3d}=0.437\)) and
+  \(158.914\,\mathrm{eV}\) below \(4s\)
+  (\(T_{3d}=405.985>T_{4s}=247.071>T_{4p}=228.003\,\mathrm{eV}\)), with \(4d\)
+  beating \(5s\) by \(54.45\,\mathrm{eV}\) (\(198.516>144.070\,\mathrm{eV}\)).
+  Relaxed \(12s+9p+6d\) RHF contracts \(3d\) \emph{below \(30\,\mathrm{pm}\)
+  for the first time} at \(r_{\rm rms}(3d)=0.5666\,a_0=\mathbf{29.98\,\mathrm{pm}}\)
+  (\(45.5\%\) of \(r_{\rm rms}(4s)=1.2442\,a_0=65.84\,\mathrm{pm}\)), placing
+  \(\mathrm{Ge}^{13+}\;3d\;{}^2D\) at \(-1999.499685\,\mathrm{Ha}\)
+  (\(I_{14}^{\rm RHF}=407.382\) vs.\ NIST \(407\,\mathrm{eV}\)) and driving the
+  \(4s-3d\) inversion past \(160\,\mathrm{eV}\) to
+  \(\mathbf{+160.258\,\mathrm{eV}}\). All ten pure-\(3d\) cations stay locked
+  deeply below \(4s\) promotion through half-filled
+  \(\mathrm{Ge}\,\mathrm{X}\;(3d^5\;{}^6S,\ I_{10}^{\rm RHF}=253.032\) vs.\ NIST
+  \(252.1\,\mathrm{eV}\)), the antiparallel-pairing dip at
+  \(\mathrm{Ge}\,\mathrm{IX}\;(3d^6\;{}^5D,\ I_9^{\rm RHF}=206.581\) vs.\ NIST
+  \(212.5\,\mathrm{eV}\)), and closed-shell
+  \(\mathrm{Ge}\,\mathrm{V}\;(\mathrm{Ge}^{4+},\ 3d^{10}\;{}^1S_0,\ I_5^{\rm RHF}=89.007\)
+  vs.\ NIST \(90.50\,\mathrm{eV}\)), where \(3d^9 4s\;{}^3D\) now sits
+  \(\mathbf{+29.419\,\mathrm{eV}}\) above \(3d^{10}\) (\(1.60\times\)
+  \(\mathrm{Ga}^{3+}\)'s \(+18.342\,\mathrm{eV}\)). The \(3d^{10}\) shell is
+  completely sealed chemically.
+  \item \textbf{Cu-like \(\mathrm{Ge}\,\mathrm{IV}\), Zn-like
+  \(\mathrm{Ge}\,\mathrm{III}\), Ga-like \(\mathrm{Ge}\,\mathrm{II}\), and
+  neutral \(\mathrm{Ge}\,\mathrm{I}\) (\(3d^{10}4s^2 4p^2\;{}^3P\)):} Adding
+  electrons twenty-nine through thirty-two forms
+  \(\mathrm{Ge}\,\mathrm{IV}\;(3d^{10}4s\;{}^2S_{1/2})\) at
+  \(-2073.360396\,\mathrm{Ha}\) (\(I_4^{\rm RHF}=43.980\) vs.\ NIST
+  \(45.7155\,\mathrm{eV}\), with core-excited \(3d^9 4s^2\;{}^2D\) pushed to
+  \(+27.474\,\mathrm{eV}\)), closed-subshell
+  \(\mathrm{Ge}\,\mathrm{III}\;(3d^{10}4s^2\;{}^1S_0)\) at
+  \(-2074.526434\,\mathrm{Ha}\) (\(I_3^{\rm RHF}=31.729\), lifted by \(2\times 2\)
+  \(\{4s^2,4p^2\}\,{}^1S_0\) CI by \(+0.8692\,\mathrm{eV}\) to
+  \(32.598\,\mathrm{eV}\) vs.\ NIST \(34.0576\,\mathrm{eV}\)),
+  \(\mathrm{Ge}\,\mathrm{II}\;(3d^{10}4s^2 4p\;{}^2P^\circ)\) at
+  \(-2075.083191\,\mathrm{Ha}\) (\(I_2^{\rm RHF}=15.150\) vs.\ NIST
+  \(15.93461\,\mathrm{eV}\)), and Hund-triplet neutral
+  \(\mathrm{Ge}\,\mathrm{I}\;(3d^{10}4s^2 4p^2\;{}^3P)\) at
+  \(-2075.356422\,\mathrm{Ha}\) (\(I_1^{\rm RHF}=7.435\,\mathrm{eV}\); diffuse
+  \(14s+12p+7d\) RHF \(-2075.357082\,\mathrm{Ha}\), \(I_1^{\rm RHF}=7.435\) vs.\
+  NIST \(7.899435\,\mathrm{eV}\)), separating all three outer shells sharply:
+  \begin{equation}
+  \label{eq:eps-ge}
+  \begin{aligned}
+   \varepsilon_{3d}&=\mathbf{-44.500\,\mathrm{eV}}
+     \ll\varepsilon_{4s}=\mathbf{-15.074\,\mathrm{eV}}
+     <\varepsilon_{4p}=\mathbf{-7.822\,\mathrm{eV}},\\
+   r_{\rm rms}(3d)&=\mathbf{0.8106\,a_0}\;(42.89\,\mathrm{pm})
+     \ll r_{\rm rms}(4s)=\mathbf{2.3937\,a_0}\;(126.67\,\mathrm{pm}),\\
+   r_{\rm rms}(4p)&=\mathbf{3.1273\,a_0}\;(165.49\,\mathrm{pm}).
+  \end{aligned}
+  \end{equation}
+  \item \textbf{FIRST-PRINCIPLES DST PROOF OF GROUP-14 \(3d^{10}\) SCANDIDE
+  CONTRACTION (\(\mathrm{Ge}\) vs.\ \(\mathrm{Si}\)):} Comparing neutral
+  \(\mathrm{Ge}\;(3d^{10}4s^2 4p^2)\) directly against Period-3
+  \(\mathrm{Si}\;(3s^2 3p^2)\) inside the identical analytical RHF solver
+  proves that even after stepping up an entire principal shell (\(n=3\to 4\)),
+  germanium's valence \(4s\) orbital \emph{still shrinks inside silicon's
+  \(3s\) orbital}:
+  \begin{equation}
+  \label{eq:scandide}
+  \begin{aligned}
+   \mathrm{Si}\;(Z=14,\ 3s^2 3p^2):&\quad
+     \varepsilon_{3s}=-14.696\,\mathrm{eV},\quad
+     \varepsilon_{3p}=-8.111\,\mathrm{eV},\quad
+     \Delta\varepsilon_{sp}=6.586\,\mathrm{eV},\\
+   &\quad r_{\rm rms}(3s)=2.4075\,a_0,\quad
+     r_{\rm rms}(3p)=2.9998\,a_0,\quad
+     \langle r^{-3}\rangle_{3p}=2.0525\,a_0^{-3},\\
+   \mathrm{Ge}\;(Z=32,\ 3d^{10}4s^2 4p^2):&\quad
+     \varepsilon_{4s}=\mathbf{-15.074\,\mathrm{eV}},\quad
+     \varepsilon_{4p}=-7.822\,\mathrm{eV},\quad
+     \Delta\varepsilon_{sp}=\mathbf{7.251\,\mathrm{eV}},\\
+   &\quad r_{\rm rms}(4s)=\mathbf{2.3937\,a_0}\;(\mathbf{-0.57\%!}),\quad
+     r_{\rm rms}(4p)=3.1273\,a_0\;(+4.25\%),\\
+   &\quad \langle r^{-3}\rangle_{4p}=\mathbf{4.7996\,a_0^{-3}}\;(\mathbf{2.338\times\text{ Si!}}).
+  \end{aligned}
+  \end{equation}
+  Poor nuclear screening by the diffuse \(3d^{10}\) quadrupole shell pulls
+  \(\varepsilon_{4s}\) \(-0.378\,\mathrm{eV}\) deeper than silicon's
+  \(\varepsilon_{3s}\), widens the \(ns\text{--}np\) promotion gap by
+  \(+0.665\,\mathrm{eV}\) (initiating the Group~14 inert-pair stability of
+  divalent \(\mathrm{Ge(II)}\) halides and oxides), lifts
+  \(I_3(\mathrm{Ge})=34.058>I_3(\mathrm{Si})=33.493\,\mathrm{eV}\) and
+  \(I_4(\mathrm{Ge})=45.716>I_4(\mathrm{Si})=45.142\,\mathrm{eV}\) so that the
+  tetravalent ionization sum \(I_1+I_2+I_3+I_4=103.607\,\mathrm{eV}\) actually
+  \emph{exceeds} silicon's \(103.132\,\mathrm{eV}\) (crucial for DST's
+  zero-parameter metal-unbinding proof in Section~\ref{sec:metal}!), holds the
+  \(4p\) radial expansion to just \(+4.25\%\), and amplifies
+  \(\langle r^{-3}\rangle_{4p}\) by \(\mathbf{2.338\times}\) over silicon.
+  \item \textbf{PERIOD-4 RETURN OF THE COMPLETE NEUTRAL \(3:2:1:0\)
+  PAULI-BLOCKING LADDER AND SELECTIVE \({}^1S_0\) CI:} Sequential occupation of
+  \((4p_x,4p_y,4p_z)\) across \(\mathrm{Ge}^{2+}\to\mathrm{Ge}^{+}\to\mathrm{Ge}\to\mathrm{Ge}^{-}\)
+  re-establishes the complete four-rung \(3:2:1:0\) Pauli-blocking law of
+  \(4s^2\to 4p^2\) static correlation first proved in Period-3
+  silicon~\cite{dst-silicon}:
+  \begin{equation}
+  \label{eq:pauli-neutral}
+  \begin{aligned}
+   \mathrm{Ge}^{2+}\;(3/9):&\quad H_{12}^2=0.02408\,\mathrm{Ha}^2,
+     \quad\text{gain}=+0.8692\,\mathrm{eV}\;(4.07\%),\\
+   \mathrm{Ge}^{+}\;(2/9):&\quad H_{12}^2=0.01398\,\mathrm{Ha}^2,
+     \quad\text{gain}=+0.5486\,\mathrm{eV}\;(2.83\%),\\
+   \mathrm{Ge}\;(1/9):&\quad H_{12}^2=0.00567\,\mathrm{Ha}^2,
+     \quad\text{gain}=+0.2439\,\mathrm{eV}\;(1.40\%),\\
+   \mathrm{Ge}^{-}\;{}^4S^\circ\;(0/9):&\quad H_{12}^2=0,
+     \quad\text{gain}=0\,\mathrm{eV}\;(\text{exact Pauli closure!}).
+  \end{aligned}
+  \end{equation}
+  Inside neutral \(\mathrm{Ge}\,\mathrm{I}\), pure RHF places \(4p^2\;{}^1D_2\)
+  at \(+1.045\,\mathrm{eV}\) (obs.\ \(0.883\,\mathrm{eV}=7125.30\,\mathrm{cm}^{-1}\))
+  and overestimates \({}^1S_0\) at \(+2.541\,\mathrm{eV}\) (obs.\
+  \(2.029\,\mathrm{eV}=16367.33\,\mathrm{cm}^{-1}\)). Activating selective
+  \(\{4s^2 4p^2,4p^4\}\,{}^1S_0\) CI (\(H_{12}^2=\frac49(G^1_{4s,4p})^2\))
+  immediately collapses the \({}^1S_0\) excitation energy to
+  \(\mathbf{1.976\,\mathrm{eV}}\) (relative to CI \({}^3P\); \(1.732\,\mathrm{eV}\)
+  relative to RHF \({}^3P\)), matching experiment within \(-2.6\%\)!
+  \item \textbf{Strong single-determinant binding of half-filled
+  \(\mathrm{Ge}^{-}\;(4p^3\;{}^4S^\circ_{3/2})\), \(2\times 2\) angular CI, and
+  why \({}^2D^\circ\) binds while \({}^2P^\circ\) crosses into the continuum:}
+  Unlike gallium (where single-determinant RHF sat \(17\,\mathrm{meV}\) below
+  binding), adding the thirty-third electron into the last vacant parallel
+  \(4p\) seat of neutral \(\mathrm{Ge}\) completes the spherical half-filled
+  quartet \(\mathrm{Ge}^{-}\;(4p^3\;{}^4S^\circ_{3/2})\) and binds it strongly
+  already in single-determinant diffuse \(14s+12p+7d\) RHF:
+  \begin{equation}
+  \label{eq:Ge-EA}
+  \begin{aligned}
+   \mathrm{EA}_{\rm RHF}(\mathrm{Ge}^{-}\;{}^4S^\circ)&=\mathbf{+0.9523\,\mathrm{eV}}
+     \qquad\bigl(\varepsilon_{4p}=-1.6144\,\mathrm{eV},\ r_{\rm rms}(4p)=3.7295\,a_0\bigr),\\
+   \mathrm{EA}_{2\times 2}\bigl(\{4p^3,4p4d^2\}\,{}^4S^\circ,\ \zeta_{4d}=1.40\bigr)
+     &=\mathbf{+1.324\,\mathrm{eV}}\quad(\text{gain }+0.3718\,\mathrm{eV}),\\
+   \mathrm{EA}_{\rm obs}(\mathrm{Ge}^{-}\;{}^4S^\circ_{3/2})
+     &=\mathbf{+1.232712(15)\,\mathrm{eV}}\quad\text{\cite{scheer1998ge}}.
+  \end{aligned}
+  \end{equation}
+  Notice two sharp DST structural contrasts against silicon~\cite{dst-silicon}:
+  (a) subtracting the \(+0.244\,\mathrm{eV}\) neutral \(\mathrm{Ge}\)
+  \(4s^2\to 4p^2\) Pauli-ladder stabilization (blocked in \(\mathrm{Ge}^{-}\))
+  and core--valence relaxation explains why \(\mathrm{EA}(\mathrm{Ge})=1.2327\,\mathrm{eV}\)
+  sits \(-0.157\,\mathrm{eV}\) below \(\mathrm{EA}(\mathrm{Si})=1.3895\,\mathrm{eV}\);
+  and (b) although \(F^2_{4p,4p}(\mathrm{Ge}^{-})=0.13480\,\mathrm{Ha}\) is
+  nearly identical to \(\mathrm{Si}^{-}\)'s \(0.1375\,\mathrm{Ha}\)---binding
+  both fine-structure levels of the first excited Hund term
+  \({}^2D^\circ_{3/2,5/2}\) deeply below neutral germanium at
+  \(0.40144(10)\) and \(0.37727(6)\,\mathrm{eV}\)~\cite{scheer1998ge}---that
+  \(-0.157\,\mathrm{eV}\) drop in the \({}^4S^\circ\) anchor pushes the upper
+  Hund term \({}^2P^\circ\) (whose correlated \(5/3\times 0.844\simeq 1.41\,\mathrm{eV}\)
+  separation above \({}^4S^\circ\) exceeds \(1.233\,\mathrm{eV}\)) just above
+  the detachment threshold, leaving \(\mathrm{Ge}^{-}\) with \emph{two} bound
+  terms (\({}^4S^\circ,{}^2D^\circ\))---halfway between \(\mathrm{C}^{-}\)
+  (barely two) and all-three-bound \(\mathrm{Si}^{-}\).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{First-principles term-specific \(12s+9p+6d\) RHF resolution of the
+\(3d^{10}\text{--}4s\text{--}4p\) gateway across all fifteen species
+\(\mathrm{Ge}\,\mathrm{XIV}\to\cdots\to\mathrm{Ge}\,\mathrm{V}\to\mathrm{Ge}\,\mathrm{IV}\to\mathrm{Ge}\,\mathrm{III}\to\mathrm{Ge}\,\mathrm{II}\to\mathrm{Ge}\,\mathrm{I}\to\mathrm{Ge}^{-}\)
+(relative energies \(\Delta E\) in eV vs.\ NIST/photodetachment
+benchmarks~\cite{nist-asd,sugar1993,scheer1998ge}; radii in \(a_0\)).}
+\label{tab:d-gateway}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Ion & State & \(E_{\rm RHF}\) (Ha) & \(\Delta E_{\rm DST}\) (eV) & \(\Delta E_{\rm obs}\) (eV) & \(r_{\rm rms}(3d)\) & \(r_{\rm rms}(4s/4p)\)\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XIV}\) & \(3d\;{}^2D\) & \(-1999.499685\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.567} & ---\\
+\(\mathrm{Ge}\,\mathrm{XIV}\) & \(4s\;{}^2S\) & \(-1993.610276\) & \(\mathbf{+160.258}\) & --- & --- & 1.244\\
+\(\mathrm{Ge}\,\mathrm{XIV}\) & \(4p\;{}^2P^\circ\) & \(-1992.909486\) & \(+179.327\) & --- & --- & ---\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XIII}\) & \(3d^2\;{}^3F\) & \(-2013.017297\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.582} & ---\\
+\(\mathrm{Ge}\,\mathrm{XIII}\) & \(3d^2\;{}^1D/{}^3P/{}^1G/{}^1S\) & \multicolumn{2}{r}{\(+3.875/+4.563/+5.998/+14.833\)} & --- & 0.584--0.590 & ---\\
+\(\mathrm{Ge}\,\mathrm{XIII}\) & \(3d4s\;{}^3D\) & \(-2007.681734\) & \(\mathbf{+145.187}\) & --- & 0.570 & 1.284\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XII}\) & \(3d^3\;{}^4F\) & \(-2025.035990\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.598} & (\(+128.009\))\\
+\(\mathrm{Ge}\,\mathrm{XI}\) & \(3d^4\;{}^5D\) & \(-2035.617579\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.616} & (\(+111.608\))\\
+\(\mathrm{Ge}\,\mathrm{X}\) & \(3d^5\;{}^6S\) & \(-2044.916395\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.636} & (\(+98.480\))\\
+\(\mathrm{Ge}\,\mathrm{IX}\) & \(3d^6\;{}^5D\) & \(-2052.508156\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.660} & (\(+72.872\))\\
+\(\mathrm{Ge}\,\mathrm{VIII}\) & \(3d^7\;{}^4F\) & \(-2058.964870\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.686} & (\(+62.143\))\\
+\(\mathrm{Ge}\,\mathrm{VII}\) & \(3d^8\;{}^3F\) & \(-2064.262857\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.716} & (\(+49.726\))\\
+\(\mathrm{Ge}\,\mathrm{VI}\) & \(3d^9\;{}^2D\) & \(-2068.473191\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.750} & (\(+38.137\))\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{V}\) & \(3d^{10}\;{}^1S_0\) & \(-2071.744148\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.791} & ---\\
+\(\mathrm{Ge}\,\mathrm{V}\) & \(3d^9 4s\;{}^3D\) / \({}^1D\) & \(-2070.662996\) & \(\mathbf{+29.419}\) / \(+30.040\) & --- & 0.758 & 1.876\\
+\(\mathrm{Ge}\,\mathrm{V}\) & \(3d^8 4s^2\;{}^3F\) & \(-2069.329636\) & \(+65.702\) & --- & --- & ---\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{IV}\) & \(3d^{10}4s\;{}^2S\) & \(-2073.360396\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.798} & \textbf{2.043}\\
+\(\mathrm{Ge}\,\mathrm{IV}\) & \(3d^{10}4p\;{}^2P^\circ\) & \(-2073.008467\) & \(+9.576\) & \(\mathbf{+10.32}\) & 0.795 & 2.377 (\(4p\))\\
+\(\mathrm{Ge}\,\mathrm{IV}\) & \(3d^9 4s^2\;{}^2D\) & \(-2072.350721\) & \(\mathbf{+27.474}\) & --- & 0.764 & ---\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{III}\) & \(3d^{10}4s^2\;{}^1S_0\) (RHF/CI) & \(-2074.526434\) & \(\mathbf{0.000}\) (\(-0.869\)) & \(\mathbf{0.000}\) & \textbf{0.805} & \textbf{2.163}\\
+\(\mathrm{Ge}\,\mathrm{III}\) & \(4s4p\;{}^3P^\circ\) / \({}^1P^\circ\) & \(-2074.301669\) & \(+6.116\) / \(+10.934\) & \(+7.88\) / \(+11.39\) & --- & ---\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{II}\) & \(3d^{10}4s^2 4p\;{}^2P^\circ\) & \(-2075.083191\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.809} & \textbf{2.271 / 2.786}\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{I}\) & \(3d^{10}4s^2 4p^2\;{}^3P\) & \(-2075.356422\) & \(\mathbf{0.000}\) & \(\mathbf{0.000}\) & \textbf{0.811} & \textbf{2.394 / 3.127}\\
+\(\mathrm{Ge}\,\mathrm{I}\) & \(4p^2\;{}^1D_2\) / \({}^1S_0\) (CI) & \(-2075.31868^{\rm a}\) & \(+1.045\) / \(\mathbf{+1.976}\) & \(\mathbf{+0.883}\) / \(\mathbf{+2.029}\) & --- & ---\\
+\(\mathrm{Ge}\,\mathrm{I}\) & \(4s^2 4p 5s\;{}^3P^\circ\) / \({}^1P^\circ\) & \(-2075.19328^{\rm a}\) & \(+4.457\) / \(+4.638\) & \(\mathbf{+4.64}\) / \(\mathbf{+4.96}\) & --- & ---\\
+\(\mathrm{Ge}\,\mathrm{I}\) & \(4s 4p^3\;{}^5S^\circ\) & \(-2075.24256^{\rm a}\) & \(+3.116\) & --- & --- & ---\\
+\midrule
+\(\mathrm{Ge}^{-}\) & \(4p^3\;{}^4S^\circ\) (diffuse RHF) & \(-2075.392080^{\rm a}\) & \(\mathbf{-0.952}\) & --- & \multicolumn{2}{c}{\(\varepsilon_{4p}=-1.614\,\mathrm{eV}<0\)}\\
+\(\mathrm{Ge}^{-}\) & \(4p^3\;{}^4S^\circ_{3/2}\) (\(2\times 2\) CI) & \(-2075.40574^{\rm a}\) & \(\mathbf{-1.324}\) & \(\mathbf{-1.2327}^{\rm b}\) & \multicolumn{2}{c}{\(r_{\rm rms}(4p)=3.730\,a_0\) (bound!)}\\
+\(\mathrm{Ge}^{-}\) & \(4p^3\;{}^2D^\circ\) / \({}^2P^\circ\) (RHF) & \(-2075.34500^{\rm a}\) & \(+0.329\) / \(+1.137\) & \(-0.401^{\rm b}\) / unb. & \multicolumn{2}{c}{\(\varepsilon_{4p}=-0.999/-0.656\,\mathrm{eV}\)}\\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\footnotesize \(^{\rm a}\)Diffuse \(14s+12p+7d\) basis (\(E_{\rm RHF}(\mathrm{Ge}\,\mathrm{I})=-2075.357082\,\mathrm{Ha}\)). \(^{\rm b}\)Photodetachment~\cite{scheer1998ge}.}\\
+\multicolumn{7}{@{}l@{}}{\footnotesize Parentheses for \(\mathrm{Ge}\,\mathrm{XII}\text{--}\mathrm{VI}\) list the \(3d^{q-1}4s\) promotion energy in eV.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:stages} compiles the complete thirty-two-stage ionization ladder
+and bound negative-ion threshold of \(^{74}\mathrm{Ge}\), and
+Table~\ref{tab:energies} presents the series-format residual ledger.
+
+\begin{table}[ht]
+\centering
+\caption{Full thirty-two-stage electron-removal sequence and bound negative-ion
+electron affinity of \(^{74}\mathrm{Ge}\) in eV, converting atomic-unit
+differences with \(\mathrm{Ha}_{74}=27.211184\,\mathrm{eV}\). Reference
+thresholds are evaluated NIST ASD values~\cite{nist-asd,sugar1993} and laser
+photodetachment~\cite{scheer1998ge}.}
+\label{tab:stages}
+\small
+\begin{tabular}{@{}llclrrr@{}}
+\toprule
+Stage & Configuration & Ground level & Step & SZ / 1-det & DZ / RHF / CI & Reference\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XXXII}\) & \(1s\) & \({}^{2}S_{1/2}\) & \(I_{32}\)
+ & \multicolumn{2}{r}{Dirac \(14127.416\)} & 14119.446\\
+\(\mathrm{Ge}\,\mathrm{XXXI}\) & \(1s^2\) & \({}^{1}S_0\) & \(I_{31}\)
+ & \multicolumn{2}{r}{Hylleraas \(13392.129\)} & 13557.422\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XXX}\) & \([{\rm He}]\,2s\) & \({}^{2}S_{1/2}\) & \(I_{30}\) & 3142.923 & 3143.304\(^{\rm a}\) & 3194.293\\
+\(\mathrm{Ge}\,\mathrm{XXIX}\) & \([{\rm He}]\,2s^2\) & \({}^{1}S_0\) & \(I_{29}\) & 3017.097 & 3027.657\(^{\rm b}\) & 3073.6\\
+\(\mathrm{Ge}\,\mathrm{XXVIII}\) & \([{\rm Be}]\,2p\) & \({}^{2}P^\circ_{1/2}\) & \(I_{28}\) & 2841.707 & 2842.086 & 2881.9\\
+\(\mathrm{Ge}\,\mathrm{XXVII}\) & \([{\rm Be}]\,2p^2\) & \({}^{3}P_0\) & \(I_{27}\) & 2710.551 & 2711.451 & 2737.1\\
+\(\mathrm{Ge}\,\mathrm{XXVI}\) & \([{\rm Be}]\,2p^3\) & \({}^{4}S^\circ_{3/2}\) & \(I_{26}\) & 2581.636 & 2583.258 & 2575.4\\
+\(\mathrm{Ge}\,\mathrm{XXV}\) & \([{\rm Be}]\,2p^4\) & \({}^{3}P_2\) & \(I_{25}\) & 2413.693 & 2418.495\(^{\rm c}\) & 2438.7\\
+\(\mathrm{Ge}\,\mathrm{XXIV}\) & \([{\rm Be}]\,2p^5\) & \({}^{2}P^\circ_{3/2}\) & \(I_{24}\) & 2290.274 & 2297.811\(^{\rm c}\) & 2303.7\\
+\(\mathrm{Ge}\,\mathrm{XXIII}\) & \([{\rm Be}]\,2p^6\) & \({}^{1}S_0\) & \(I_{23}\) & 2169.074 & 2178.673\(^{\rm c}\) & 2180.1\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XXII}\) & \([{\rm Ne}]\,3s\) & \({}^{2}S_{1/2}\) & \(I_{22}\) & 869.385\(^{\rm f}\) & 869.441\(^{\rm d}\) & 880.444\\
+\(\mathrm{Ge}\,\mathrm{XXI}\) & \([{\rm Ne}]\,3s^2\) & \({}^{1}S_0\) & \(I_{21}\) & 822.961\(^{\rm d}\) & 826.062\(^{\rm e}\) & 837.1\\
+\(\mathrm{Ge}\,\mathrm{XX}\) & \([{\rm Ne}]\,3s^2 3p\) & \({}^{2}P^\circ_{1/2}\) & \(I_{20}\) & --- & 739.721\(^{\rm d}\) & 743.6\\
+\(\mathrm{Ge}\,\mathrm{XIX}\) & \([{\rm Ne}]\,3s^2 3p^2\) & \({}^{3}P_0\) & \(I_{19}\) & --- & 698.312\(^{\rm d}\) & 706.7\\
+\(\mathrm{Ge}\,\mathrm{XVIII}\) & \([{\rm Ne}]\,3s^2 3p^3\) & \({}^{4}S^\circ_{3/2}\) & \(I_{18}\) & --- & 657.634\(^{\rm d}\) & 662.8\\
+\(\mathrm{Ge}\,\mathrm{XVII}\) & \([{\rm Ne}]\,3s^2 3p^4\) & \({}^{3}P_2\) & \(I_{17}\) & --- & 603.854\(^{\rm d}\) & 609.0\\
+\(\mathrm{Ge}\,\mathrm{XVI}\) & \([{\rm Ne}]\,3s^2 3p^5\) & \({}^{2}P^\circ_{3/2}\) & \(I_{16}\) & 565.004\(^{\rm d}\) & 566.833\(^{\rm g}\) & 567.3\\
+\(\mathrm{Ge}\,\mathrm{XV}\) & \([{\rm Ne}]\,3s^2 3p^6\) & \({}^{1}S_0\) & \(I_{15}\) & 526.918\(^{\rm d}\) & 528.849\(^{\rm g}\) & 527.9\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XIV}\) & \([{\rm Ar}]\,3d\) & \({}^{2}D_{3/2}\) & \(I_{14}\) & 405.985\(^{\rm f}\) & 407.382\(^{\rm d}\) & 407\\
+\(\mathrm{Ge}\,\mathrm{XIII}\) & \([{\rm Ar}]\,3d^2\) & \({}^{3}F_2\) & \(I_{13}\) & --- & 367.830\(^{\rm d}\) & 367\\
+\(\mathrm{Ge}\,\mathrm{XII}\) & \([{\rm Ar}]\,3d^3\) & \({}^{4}F_{3/2}\) & \(I_{12}\) & --- & 327.043\(^{\rm d}\) & 326.0\\
+\(\mathrm{Ge}\,\mathrm{XI}\) & \([{\rm Ar}]\,3d^4\) & \({}^{5}D_0\) & \(I_{11}\) & --- & 287.938\(^{\rm d}\) & 285.7\\
+\(\mathrm{Ge}\,\mathrm{X}\) & \([{\rm Ar}]\,3d^5\) & \({}^{6}S_{5/2}\) & \(I_{10}\) & --- & 253.032\(^{\rm d}\) & 252.1\\
+\(\mathrm{Ge}\,\mathrm{IX}\) & \([{\rm Ar}]\,3d^6\) & \({}^{5}D_4\) & \(I_{9}\) & --- & 206.581\(^{\rm d}\) & 212.5\\
+\(\mathrm{Ge}\,\mathrm{VIII}\) & \([{\rm Ar}]\,3d^7\) & \({}^{4}F_{9/2}\) & \(I_{8}\) & --- & 175.695\(^{\rm d}\) & 176.4\\
+\(\mathrm{Ge}\,\mathrm{VII}\) & \([{\rm Ar}]\,3d^8\) & \({}^{3}F_4\) & \(I_{7}\) & --- & 144.164\(^{\rm d}\) & 144.9\\
+\(\mathrm{Ge}\,\mathrm{VI}\) & \([{\rm Ar}]\,3d^9\) & \({}^{2}D_{5/2}\) & \(I_{6}\) & --- & 114.568\(^{\rm d}\) & 115.9\\
+\(\mathrm{Ge}\,\mathrm{V}\) & \([{\rm Ar}]\,3d^{10}\) & \({}^{1}S_0\) & \(I_{5}\) & --- & 89.007\(^{\rm d}\) & 90.50\\
+\(\mathrm{Ge}\,\mathrm{IV}\) & \([{\rm Ar}]\,3d^{10}4s\) & \({}^{2}S_{1/2}\) & \(I_{4}\) & --- & 43.980\(^{\rm d}\) & 45.716\\
+\(\mathrm{Ge}\,\mathrm{III}\) & \([{\rm Ar}]\,3d^{10}4s^2\) & \({}^{1}S_0\) & \(I_{3}\) & 31.729\(^{\rm d}\) & 32.598\(^{\rm h}\) & 34.058\\
+\(\mathrm{Ge}\,\mathrm{II}\) & \([{\rm Ar}]\,3d^{10}4s^2 4p\) & \({}^{2}P^\circ_{1/2}\) & \(I_{2}\) & --- & 15.150\(^{\rm d}\) & 15.935\\
+\(\mathrm{Ge}\,\mathrm{I}\) & \([{\rm Ar}]\,3d^{10}4s^2 4p^2\) & \({}^{3}P_0\) & \(I_{1}\) & 7.435\(^{\rm d}\) & 7.435\(^{\rm i}\) & 7.899\\
+\midrule
+\(\mathrm{Ge}^{-}\) & \([{\rm Ar}]\,3d^{10}4s^2 4p^3\) & \({}^{4}S^\circ_{3/2}\) & \(\mathrm{EA}\) & \(+0.952^{\rm i}\) & \(\mathbf{+1.324}^{\rm j}\) & 1.2327\\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\footnotesize \(^{\rm a}\)Wilson \(2s\). \(^{\rm b}\)\(\{2s^2,2p^2\}\,{}^1S_0\) CI. \(^{\rm c}\)\(5s+4p\) RHF + 5-channel pair CI (\(I_{24}^{\rm RHF}=2296.710,\ I_{23}^{\rm RHF}=2177.362\,\mathrm{eV}\)).}\\
+\multicolumn{7}{@{}l@{}}{\footnotesize \(^{\rm d}\)\(12s+9p+6d\) RHF. \(^{\rm e}\)\(4\times 4\) valence CI. \(^{\rm f}\)Frozen-core Fock. \(^{\rm g}\)5-channel pair CI. \(^{\rm h}\)\(\{4s^2,4p^2\}\) CI.}\\
+\multicolumn{7}{@{}l@{}}{\footnotesize \(^{\rm i}\)Diffuse \(14s+12p+7d\) RHF. \(^{\rm j}\)\(2\times 2\) \(\{4p^3,4p4d^2\}\,{}^4S^\circ\) angular CI.}
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Ionization energies across all thirty-two ionization stages and the
+bound electron affinity of \(^{74}\mathrm{Ge}\) on the series columns: nuclear
+charge, ion, DST value, reference with source, residual (DST minus reference),
+and method.}
+\label{tab:energies}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{common/ionization/ge.tex}
+\end{table}
+
+% ============================================================================
+\section{Seventeenth-element \texorpdfstring{\([\mathrm{Ge}\,\mathrm{XVI}]\)}{[Ge XVI]}, \texorpdfstring{\(6.32\times\mathrm{Si}\)}{6.32x Si} neutral fine structure, sub-\texorpdfstring{\(4\%\)}{4 percent} neon-core stiffening, and \texorpdfstring{\(^{73}\mathrm{Ge}\)}{73Ge} hyperfine structure}
+\label{sec:seat}
+% ============================================================================
+
+\subsection{Open \texorpdfstring{\(2p^n\)}{2pn} coronal cations (\texorpdfstring{\(\mathrm{Ge}\,\mathrm{XXVIII}\text{--}\mathrm{Ge}\,\mathrm{XXIV}\)}{Ge XXVIII-Ge XXIV})}
+
+Evaluating DST's parameter-free Breit--Pauli/Blume--Watson/Marvin screening
+integrals~\cite{blume1962,blume1963,dst-gallium},
+\begin{align}
+ D(p,i)&=\int_0^\infty\frac{R_p(r)^2}{r}
+                 \int_0^r R_i(t)^2t^2\,dt\,dr,
+ & A(p,i)&=\tfrac13{\cal R}^1\bigl(rR_p R_i',r^2R_i R_p\bigr),\nonumber\\
+ \zeta_c&=\frac{\alpha^2}{2}\left[32\langle r^{-3}\rangle_p
+      -\sum_{i=C,s}\bigl(2D(p,i)-6A(p,i)\bigr)\right]\mathrm{Ha},
+ & M^0&=\frac{\alpha^2}{4}D(p,p)\,\mathrm{Ha},
+ \label{eq:screen}
+\end{align}
+on our \(5s+4p\) RHF orbitals across all five open-\(2p^n\) cations of germanium
+yields Table~\ref{tab:so}. Boron-like \([\mathrm{Ge}\,\mathrm{XXVIII}]\)
+\emph{crosses \(300{,}000\,\mathrm{cm}^{-1}\) for the first time} at
+\(\mathbf{301972.5\,\mathrm{cm}^{-1}}\) directly
+(\(290355.3\,\mathrm{cm}^{-1}\) with \(s\)-core exchange,
+\(A_{\rm M1}=247581.4\,\mathrm{s}^{-1}\), \(\tau_{\rm M1}=0.0040\,\mathrm{ms}\)),
+complementary \(2p^2\) (\(\mathrm{Ge}\,\mathrm{XXVII}\), \(R=1.950<2\)) and
+\(2p^4\) (\(\mathrm{Ge}\,\mathrm{XXV}\), \(R=2.050>2\)) bracket the Land\'e
+ratio \(2\) symmetrically, and fluorine-like \([\mathrm{Ge}\,\mathrm{XXIV}]\)
+reaches \(264964.6\,\mathrm{cm}^{-1}\) directly
+(\(254647.3\,\mathrm{cm}^{-1}\) with \(s\)-core exchange,
+\(A_{\rm M1}=334510.3\,\mathrm{s}^{-1}\), \(\tau_{\rm M1}=0.0030\,\mathrm{ms}\)).
+
+\begin{table}[ht]
+\centering
+\caption{Parameter-free Breit--Pauli fine structure across the open \(2p^n\)
+coronal cations of germanium on \(5s+4p\) RHF orbitals~\cite{nist-asd,sugar1993}
+(intervals in \(\mathrm{cm}^{-1}\)).}
+\label{tab:so}
+\small
+\begin{tabular}{@{}llrrlrr@{}}
+\toprule
+Stage & Term & \(\zeta_c/(hc)\) & \(M^0/(hc)\) & Interval & \(5s+4p\) RHF (dir / ex) & \(\tau_{\rm M1}\)\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XXVIII}\) & \(p^1\,{}^2P^\circ\) & 201314.97 & 351.666
+ & \(3/2-1/2\) & \textbf{301972.5} / 290355.3 & \(0.0040\,\mathrm{ms}\)\\
+\(\mathrm{Ge}\,\mathrm{XXVII}\) & \(p^2\,{}^3P\) & 195609.87 & 339.883
+ & \(1-0,\ 2-1\) & \(97804.9,\ 190715.6\) & (ic)\\
+\(\mathrm{Ge}\,\mathrm{XXVI}\) & \(p^3\,{}^4S^\circ\) & --- & ---
+ & Single \(J=3/2\) & --- & ---\\
+\(\mathrm{Ge}\,\mathrm{XXV}\) & \(p^4\,{}^3P\) & 184052.63 & 315.112
+ & \(1-2,\ 0-1\) & \(186699.6,\ 91081.0\) & (ic)\\
+\(\mathrm{Ge}\,\mathrm{XXIV}\) & \(p^5\,{}^2P^\circ\) & 178460.79 & 302.957
+ & \(1/2-3/2\) & \textbf{264964.6} / 254647.3 & \(0.0030\,\mathrm{ms}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three-regime \texorpdfstring{\(n=3\)}{n=3} fine structure: \texorpdfstring{\([\mathrm{Ge}\,\mathrm{XX}]\)}{[Ge XX]} and seventeen-element \texorpdfstring{\([\mathrm{Ge}\,\mathrm{XVI}]\)}{[Ge XVI]}}
+\label{sec:GeXXII-GeXVI}
+
+Across germanium's outer \(3p^n\) cationic sequence, zero-fitted-parameter
+Breit--Pauli screening extends DST's Cl-like coronal law to a seventeenth
+consecutive element and pushes both Al-like and Cl-like M1 lifetimes well into
+the sub-millisecond deep-UV regime (Table~\ref{tab:ge3p-so}):
+\begin{enumerate}
+  \item \textbf{Sodium-like \(\mathrm{Ge}\,\mathrm{XXII}\) (\(\mathrm{Ge}^{21+}\),
+  \(Z_c=22\)):} Relaxed \(12s+9p+6d\) orbitals give radial dipole
+  \(|\langle R_{3s}|r|R_{3p}\rangle|=0.5111\,a_0\), predicting the EUV
+  \(3p\to 3s\) resonance centroid at \(26.57\,\mathrm{nm}\)
+  (\(f=0.2987,\ \tau=0.106\,\mathrm{ns}\)). Direct Breit--Pauli screening
+  (\(\langle r^{-3}\rangle_{3p}=213.717\,a_0^{-3}\)) amplifies the \(3p\)
+  doublet \(2.22\)-fold directly (\(56349.7\,\mathrm{cm}^{-1}\)) and
+  \(2.13\)-fold with \(s\)-core exchange (\(54021.9\,\mathrm{cm}^{-1}\)) above
+  the hydrogenic \(Z_c=22\) scale
+  \((22^4/54)\alpha^2\mathrm{Ry}_{74}=25350.0\,\mathrm{cm}^{-1}\).
+  \item \textbf{Al-like \([\mathrm{Ge}\,\mathrm{XX}]\) and seventeen-element
+  deep-UV Cl-like \([\mathrm{Ge}\,\mathrm{XVI}]\):} On \(12s+9p+6d\) RHF
+  orbitals with zero fitted parameters, aluminium-like
+  \([\mathrm{Ge}\,\mathrm{XX}]\) (\(3p^1\;{}^2P^\circ\),
+  \(\langle r^{-3}\rangle_{3p}=201.842\,a_0^{-3}\)) breaks
+  \(50{,}000\,\mathrm{cm}^{-1}\) and drops below \(1\,\mathrm{ms}\) at
+  \(\mathbf{53129.4\,\mathrm{cm}^{-1}}\) directly
+  (\(50995.9\,\mathrm{cm}^{-1}\) exchange, \(\lambda=1882\,\text{\AA}\),
+  \(\tau_{\rm M1}=0.74\,\mathrm{ms}\)). Next, \(\mathrm{Ge}\,\mathrm{XIX}\)
+  (\(3p^2\)) predicts \(17196.6\) and \(34183.9\,\mathrm{cm}^{-1}\)
+  (\(R=1.988<2\)), half-filled \(\mathrm{Ge}\,\mathrm{XVIII}\) (\(3p^3\))
+  vanishes identically at first order, \(\mathrm{Ge}\,\mathrm{XVII}\) (\(3p^4\))
+  inverts to \(32469.7\) and \(16139.1\,\mathrm{cm}^{-1}\) (\(R=2.012>2\)), and
+  single-hole chlorine-like \([\mathrm{Ge}\,\mathrm{XVI}]\)
+  (\(3p^5\;{}^2P^\circ_{3/2,1/2}\),
+  \(\langle r^{-3}\rangle_{3p}=178.937\,a_0^{-3}\),
+  \(\zeta_c^{\rm dir}/(hc)=31394.76\,\mathrm{cm}^{-1}\),
+  \(M^0/(hc)=12.709\,\mathrm{cm}^{-1}\)) reaches
+  \begin{equation}
+  \label{eq:GeXVI-fs}
+   \Delta E\!\left(\mathrm{Ge}\,\mathrm{XVI}\;{}^2P^\circ_{1/2}-{}^2P^\circ_{3/2}\right)
+   =\frac32(\zeta_c-6M^0)
+   =\mathbf{46977.76\,\mathrm{cm}^{-1}}\;\text{(dir)}\;/\;45092.04\,\mathrm{cm}^{-1}\;\text{(ex)},
+  \end{equation}
+  predicting the deep-UV M1 line at \(2128.7\,\text{\AA}\) with M1 lifetime
+  \(\tau_{\rm M1}=\mathbf{0.54\,\mathrm{ms}}\) (tracking the evaluated Cl-like
+  plasma benchmark near \(47800\,\mathrm{cm}^{-1}\)~\cite{kaufman1986,sugar1993}
+  to \(\sim -1.7\%\)) and extending DST's zero-parameter Cl-like \(3p^5\) law
+  across \emph{seventeen consecutive elements} from \(\mathrm{S}^{-}\)
+  (\(486.2\)) through \(\mathrm{Ga}^{14+}\) (\(40064.0\)) to
+  \(\mathbf{\mathrm{Ge}^{15+}\;(46977.8\,\mathrm{cm}^{-1})}\).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Three-regime parameter-free Breit--Pauli fine structure across
+germanium's complete six-stage open \(3p^n\) cationic sequence (\(12s+9p+6d\)
+RHF) and zero-parameter \(LS\) M1 lifetimes~\cite{nist-asd,sugar1993,kaufman1986}.}
+\label{tab:ge3p-so}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrlrrrl@{}}
+\toprule
+Stage & Term & \(\langle r^{-3}\rangle\) & \(M^0\) & Interval & DST (dir / ex) & \(\lambda_{\rm DST}\) (\(\mu\mathrm{m}\)) & \(\tau_{\rm M1}\)\\
+\midrule
+\(\mathrm{Ge}\,\mathrm{XXII}\) & \(3p^1\,{}^2P^\circ\) & 213.717 & 16.457 & \(3/2-1/2\) & 56349.7 / 54021.9 & --- & ---\\
+\(\mathrm{Ge}\,\mathrm{XX}\) & \(3p^1\,{}^2P^\circ\) & 201.842 & 15.168 & \(3/2-1/2\) & \textbf{53129.4} / 50995.9 & 0.1882 & \(\mathbf{0.74\,\mathrm{ms}}\)\\
+\(\mathrm{Ge}\,\mathrm{XIX}\) & \(3p^2\,{}^3P\) & 196.005 & 14.542 & \(1-0,\ 2-1\) & \(17196.6,\ 34183.9\) & --- & ---\\
+\(\mathrm{Ge}\,\mathrm{XVIII}\) & \(3p^3\,{}^4S^\circ,{}^2D^\circ\) & 190.013 & 13.918 & \(1^{\rm st}\)-order & 0 (exact) & (opt.) & (E2/M1)\\
+\(\mathrm{Ge}\,\mathrm{XVII}\) & \(3p^4\,{}^3P\) & 184.421 & 13.296 & \(1-2,\ 0-1\) & \(32469.7,\ 16139.1\) & --- & ---\\
+\(\mathrm{Ge}\,\mathrm{XVI}\) & \(3p^5\,{}^2P^\circ\) & 178.937 & 12.709 & \(1/2-3/2\) & \textbf{46977.8} / 45092.0 & 0.2129 & \(\mathbf{0.54\,\mathrm{ms}}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{\(\mathrm{Ge}\,\mathrm{IV}\text{--}\mathrm{I}\)}{Ge IV-I} optics, destructive \texorpdfstring{\(\mathrm{Ge}\,\mathrm{III}\)}{Ge III} CI dipole cut, \texorpdfstring{\(6.32\times\mathrm{Si}\)}{6.32x Si} fine structure, and the \texorpdfstring{\(4s4p^3\)}{4s4p3} promotion ladder}
+\label{sec:GeXIV-SO}
+
+Germanium retains all four \(L=0\) \(3d/4s\) spin--orbit extinction nodes
+(\(\mathrm{Ge}\,\mathrm{X}\;3d^5\;{}^6S\),
+\(\mathrm{Ge}\,\mathrm{V}\;3d^{10}\;{}^1S_0\),
+\(\mathrm{Ge}\,\mathrm{IV}\;3d^{10}4s\;{}^2S_{1/2}\), and
+\(\mathrm{Ge}\,\mathrm{III}\;3d^{10}4s^2\;{}^1S_0\)), and then delivers sharp
+VUV/UV spectroscopic signatures across \(\mathrm{Ge}\,\mathrm{XIV}\text{--}\mathrm{I}\)
+(Table~\ref{tab:excited}):
+\begin{itemize}
+  \item \textbf{\(\mathrm{Ge}\,\mathrm{XIV}\) (\(Z_c=14\)) \(33.6\times\)
+  \(4p\to 3d\) branching dominance:} Frozen-\(\mathrm{Ge}^{14+}\) dipoles
+  \(|\langle R_{3d}|r|R_{4p}\rangle|=0.1710\,a_0\)
+  (\(f_{3d\to 4p}=0.0510,\ A_{4p\to 3d}=1.168\times 10^{11}\,\mathrm{s}^{-1}\))
+  and \(|\langle R_{4s}|r|R_{4p}\rangle|=1.1895\,a_0\)
+  (\(f_{4s\to 4p}=0.6610,\ A_{4p\to 4s}=3.477\times 10^9\,\mathrm{s}^{-1}\))
+  predict an ultra-short \(4^2P^\circ\) lifetime \(\tau_{4p}=0.0083\,\mathrm{ns}\),
+  with \(4p\to 3d\) outpacing \(4p\to 4s\) by \(\mathbf{33.61\times}\). Core
+  penetration lifts \(\langle r^{-3}\rangle_{4p}=50.0255\,a_0^{-3}\),
+  amplifying the \(4p\) doublet \(7.49\)-fold over the hydrogenic \(Z_c=14\)
+  scale (\(1753.82\,\mathrm{cm}^{-1}\)) to \(13137.7\,\mathrm{cm}^{-1}\)
+  directly (\(12613.7\,\mathrm{cm}^{-1}\) exchange).
+  \item \textbf{VUV \(\mathrm{Ge}\,\mathrm{IV/III/II}\) resonances and
+  \(25.5\%\) destructive CI dipole interference in \(\mathrm{Ge}\,\mathrm{III}\):}
+  In copper-like \(\mathrm{Ge}\,\mathrm{IV}\), relaxed RHF predicts the stellar
+  VUV \(4s\to 4p\;{}^2P^\circ\) doublet (\(118.9/123.0\,\mathrm{nm}\)) with
+  \(|\langle 4s|r|4p\rangle|=2.0152\,a_0\), \(f=0.9528\),
+  \(\tau_{4p}=0.79\,\mathrm{ns}\), and \(4p\) splitting
+  \(2338.9\,\mathrm{cm}^{-1}\) directly (obs.\ \(2789.8\,\mathrm{cm}^{-1}\)).
+  In zinc-like \(\mathrm{Ge}\,\mathrm{III}\), the intense VUV
+  \(4s^2\;{}^1S_0\to 4s4p\;{}^1P_1^\circ\) resonance (\(108.85\,\mathrm{nm}\)
+  obs., \(113.44\,\mathrm{nm}\) RHF) exhibits the exact Period-4 counterpart of
+  \(\mathrm{Si}\,\mathrm{III}\)'s destructive CI interference~\cite{dst-silicon}:
+  the \(4.07\%\) \(4p^2\) admixture in \(\mathrm{Ge}^{2+}\) cuts the squared
+  dipole amplitude by \(\mathbf{25.5\%}\), lowering \(f_{\rm RHF}=2.456\)
+  directly to \(\mathbf{f_{\rm CI}=1.829}\) (\(\tau=0.316\,\mathrm{ns}\)),
+  while the \(4s4p\;{}^3P_{0,1,2}^\circ\) triplet spans
+  \(2051.9\,\mathrm{cm}^{-1}\) directly (\(684.0,\ 1367.9\,\mathrm{cm}^{-1}\)).
+  In gallium-like \(\mathrm{Ge}\,\mathrm{II}\), the interstellar
+  \([\mathrm{Ge}\,\mathrm{II}]\;5.658\,\mu\mathrm{m}\) fine-structure line is
+  predicted at \(1581.8\,\mathrm{cm}^{-1}\) directly (\(1517.5\) exchange vs.\
+  obs.\ \(1767.3\,\mathrm{cm}^{-1}\)).
+  \item \textbf{Neutral \(\mathrm{Ge}\,\mathrm{I}\) \(6.32\times\mathrm{Si}\)
+  fine structure, UV \(4p\to 5s\) optics, and six-term \(4s4p^3\) promotion
+  ladder:} Because the \(3d^{10}\) scandide contraction amplifies
+  \(\langle r^{-3}\rangle_{4p}=4.7996\,a_0^{-3}\) by \(2.338\times\) over
+  silicon atop a \(2.29\times\) larger nuclear charge, zero-fitted-parameter
+  Breit--Pauli drives neutral \(\mathrm{Ge}\,\mathrm{I}\;(4p^2\;{}^3P_{0,1,2})\)
+  directly to
+  \begin{equation}
+  \label{eq:GeI-fs}
+  \begin{aligned}
+   \Delta E_{\rm DST}\!\left({}^3P_1-{}^3P_0,\ {}^3P_2-{}^3P_1\right)
+    &=\mathbf{412.54,\ 824.06\,\mathrm{cm}^{-1}}\;(\text{span }\mathbf{1236.60\,\mathrm{cm}^{-1}})\\
+    &\bigl(\text{obs.\ }557.13,\ 852.83,\ \text{span }\mathbf{1409.96\,\mathrm{cm}^{-1}}\bigr),
+  \end{aligned}
+  \end{equation}
+  capturing \(87.7\%\) of the observed \(1409.96\,\mathrm{cm}^{-1}\) span---a
+  \(\mathbf{6.32\times}\) amplification over silicon's \(223.16\,\mathrm{cm}^{-1}\)
+  that directly seeds bulk crystalline germanium's \(6.7\times\) larger
+  valence-band spin--orbit split-off gap (\(\Delta_0=0.296\,\mathrm{eV}\) vs.\
+  Si's \(0.044\,\mathrm{eV}\)) in DST's signed-time Dirac operator
+  \(H_\Omega\)~\cite{dst-semiconductors}! Diffuse \(14s+12p+7d\) RHF locates
+  the UV \(4s^2 4p 5s\;{}^3P^\circ/{}^1P^\circ\) resonance manifold at
+  \(+4.457/+4.638\,\mathrm{eV}\) (\(278.2/267.3\,\mathrm{nm}\) vs.\ obs.\
+  \(+4.64/+4.96\,\mathrm{eV}\)) and resolves the complete six-term \(4s4p^3\)
+  tetravalent promotion ladder:
+  \({}^5S^\circ\,(+3.116) < {}^3D^\circ\,(+6.913) < {}^3P^\circ\,(+7.980)
+  < {}^1D^\circ\,(+10.932) < {}^3S^\circ\,(+11.329) < {}^1P^\circ\,(+11.928\,\mathrm{eV})\).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Frozen-\(\mathrm{Ge}^{14+}\) RHF valence binding energies \(T_{nl}\)
+(in Hartree), Ritz quantum defects \(\delta_{nl}=n-14/\sqrt{2T_{nl}}\), and rms
+radii of \(\mathrm{Ge}\,\mathrm{XIV}\) (\(Z_c=14\)), paired with Breit--Pauli
+\(3d/4p\) fine structure across \(\mathrm{Ge}\,\mathrm{XIV}\text{--}\mathrm{Ge}\,\mathrm{I}\)~\cite{nist-asd,sugar1993}.}
+\label{tab:excited}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{\quad}lrrr@{}}
+\toprule
+\(\mathrm{Ge}\,\mathrm{XIV}\) term & \(T_{\rm DST}\) (Ha) & \(\delta_{\rm DST}\) & \(r_{\rm rms}\) (\(a_0\))
+ & \(3d/4p\) multiplet & \(\langle r^{-3}\rangle\) & DST span & Obs.\ (\(\mathrm{cm}^{-1}\))\\
+\midrule
+\(3^{2}D\) & \(\mathbf{14.91977}\) & \(0.437\) & \(\mathbf{0.569}\) & \(\mathrm{Ge}\,\mathrm{XIV}\;3d\;{}^2D\) & \(24.4685\) & \(8492.78\) & ---\\
+\(4^{2}S\) & \(9.07977\) & \(0.715\) & \(1.245\) & \(\mathrm{Ge}\,\mathrm{X}\;3d^5\;{}^6S\) & --- & \(\mathbf{0}\) & \(\mathbf{0}\)\\
+\(4^{2}P^\circ\) & \(8.37901\) & \(0.580\) & \(1.290\) & \(\mathrm{Ge}\,\mathrm{VI}\;3d^9\;{}^2D\) & \(15.3151\) & \(5047.05^{\rm a}\) & ---\\
+\(4^{2}D\) & \(7.29537\) & \(0.335\) & \(1.331\) & \(\mathrm{Ge}\,\mathrm{V}\;3d^{10}\;{}^1S_0\) & --- & \(\mathbf{0}\) & \(\mathbf{0}\)\\
+\(5^{2}S\) & \(5.29452\) & \(0.698\) & \(2.116\) & \(\mathrm{Ge}\,\mathrm{IV}\;3d^{10}4p\;{}^2P^\circ\) & \(9.0416\) & \(2338.89\) & \(\mathbf{2789.8}\)\\
+\(5^{2}P^\circ\) & \(4.89162\) & \(0.524\) & \(2.272\) & \(\mathrm{Ge}\,\mathrm{II}\;4s^2 4p\;{}^2P^\circ\) & \(6.1262\) & \(1581.79\) & \(\mathbf{1767.3}\)\\
+\multicolumn{4}{@{}l@{}}{} & \(\mathrm{Ge}\,\mathrm{I}\;4p^2\;{}^3P_{0,1,2}\) & \(4.7996\) & \(\mathbf{1236.60}\) & \(\mathbf{1409.96}\)\\
+\bottomrule
+\multicolumn{8}{@{}l@{}}{\footnotesize \(^{\rm a}\)With \(d\text{--}d\) screening; core-only span is \(5251.93\,\mathrm{cm}^{-1}\) (\(\mathrm{Ge}\,\mathrm{IV}^*\) \(3d^9 4s^2\): \(4968.14\) / \(5168.26\,\mathrm{cm}^{-1}\)).}
+\end{tabular}
+\end{table}
+
+\subsection{First \texorpdfstring{\(>2700\,\mathrm{ppm}\)}{>2700 ppm} Lamb shielding, twentieth-element sub-\texorpdfstring{\(4\%\)}{4 percent} neon-core stiffening, and UHF revival of \texorpdfstring{\(A({}^3P_1)>0\)}{A(3P1)>0} in \texorpdfstring{\(^{73}\mathrm{Ge}\)}{73Ge}}
+\label{sec:hyperfine}
+
+Whereas \(92.25\%\) of natural germanium sits in spinless even-\(A\)
+\(I^\pi=0^+\) nuclei, the single odd-\(A\) isotope \(^{73}\mathrm{Ge}\)
+(\(7.76\%\), \(N=41\), unpaired neutron in the \(1g_{9/2}\) nuclear shell)
+carries high nuclear spin \(I^\pi=9/2^+\) with \emph{negative} magnetic dipole
+and \emph{negative} electric quadrupole moments~\cite{stone2016}:
+\begin{equation}
+\label{eq:ge-moments}
+ ^{73}\mathrm{Ge}\;(7.76\%,\ I=9/2^+):\;
+   \mu_I=-0.879467(7)\,\mu_N<0,\;
+   Q=-0.196(1)\,\mathrm{b}<0,\;
+   \frac{\gamma}{2\pi}=-1.4897\,\mathrm{MHz\,T}^{-1}.
+\end{equation}
+Evaluating Lamb's diamagnetic nuclear shielding
+\(\sigma_d=\frac{\alpha^2}{3}\sum_{i=1}^N\langle r_i^{-1}\rangle\) on our
+\(12s+9p+6d\) RHF orbitals \emph{crosses \(2700\,\mathrm{ppm}\) for the first
+time in the series} already at \(\mathrm{Ge}^{5+}\;(3d^9)\):
+\begin{equation}
+\label{eq:lamb-Ge}
+\begin{aligned}
+ \text{Fixed }Z=32:&\quad
+  \sigma_d(\mathrm{Ge}^{22+})=2116.31<\sigma_d(\mathrm{Ge}^{21+})=2164.03\\
+  &\quad<\cdots<\sigma_d(\mathrm{Ge}^{14+})=2456.70<\sigma_d(\mathrm{Ge}^{13+})=2490.76\\
+  &\quad<\cdots<\sigma_d(\mathrm{Ge}^{9+})=2611.66<\sigma_d(\mathrm{Ge}^{5+})=\mathbf{2705.13}\\
+  &\quad<\sigma_d(\mathrm{Ge}^{4+}\;3d^{10})=\mathbf{2724.27}
+  <\sigma_d(\mathrm{Ge}^{3+}\;4s)=\mathbf{2734.61}\\
+  &\quad<\sigma_d(\mathrm{Ge}^{2+}\;4s^2)=\mathbf{2743.99}
+  <\sigma_d(\mathrm{Ge}^{+}\;4p)=\mathbf{2751.17}\\
+  &\quad<\sigma_d(\mathrm{Ge}\;4p^2)=\mathbf{2757.15}\;\mathrm{ppm},\\
+ \text{Isoelectronic }N=18:&\quad
+  \sigma_d(\mathrm{Ar})=1237.64<\cdots<\sigma_d(\mathrm{Ga}^{13+})=2369.98\\
+  &\quad<\sigma_d(\mathrm{Ge}^{14+})=\mathbf{2456.70}\;\mathrm{ppm}.
+\end{aligned}
+\end{equation}
+
+Releasing spin restriction in exact spherical UHF uncovers four sharp
+core-polarization and hyperfine--quadrupole laws across germanium:
+\begin{enumerate}
+  \item \textbf{Twentieth-element extension and FIRST SUB-\(4\%\) neon-core
+  stiffening (\(+3.98\%\) in \(\mathrm{Ge}^{21+}\)):} In sodium-like
+  \(\mathrm{Ge}^{21+}\) (\(3s\;{}^2S_{1/2}\),
+  \(E_{\rm UHF}-E_{\rm RHF}=-5.437\,\mathrm{meV}\)),
+  \(\rho_s^{\rm RHF}(0)=228.1125\,a_0^{-3}\) splits into
+  \(\Delta\rho_{1s}=+5.0504,\ \Delta\rho_{2s}=+6.0042,\ \rho_{3s}=226.1332\,a_0^{-3}\)
+  (\(\rho_s^{\rm UHF}(0)=237.1878\,a_0^{-3}\)), extending the unbroken monotonic
+  neon-core stiffening sequence across \emph{twenty consecutive elements} and
+  crossing below \(4\%\) for the first time:
+  \(\mathrm{Al}^{2+}\,(16.8\%)\to\cdots\to\mathrm{Zn}^{19+}\,(4.41\%)\to\mathrm{Ga}^{20+}\,(4.26\%)\to\mathbf{\mathrm{Ge}^{21+}\,(+3.98\%)}\).
+  \item \textbf{All-negative \(\Delta\rho_{2s}(0)\) and \(\sim 90\%\)
+  three-shell cancellation across open \(3p^n\) cations:} All three
+  open-\(3p^n\) ions maintain negative \(\Delta\rho_{2s}(0)\) and strong
+  three-shell cancellation:
+  \(\mathrm{Ge}^{15+}: -2.10369-0.02193+2.61593=+0.49031\,a_0^{-3}\) (\(89.66\%\));
+  \(\mathrm{Ge}^{16+}: -4.32302-0.06468+5.33318=+0.94548\,a_0^{-3}\) (\(90.27\%\));
+  and \(\mathrm{Ge}^{17+}: -6.65934-0.13096+8.15381=+1.36350\,a_0^{-3}\) (\(90.88\%\)).
+  \item \textbf{DST UHF REVIVAL OF \(A({}^3P_1)>0\) AND EXACT \(-1:+2\)
+  QUADRUPOLE RATIO IN NEUTRAL \(^{73}\mathrm{Ge}\):} Just as in \(^{13}\mathrm{C}\)
+  and \(^{29}\mathrm{Si}\)~\cite{dst-carbon,dst-silicon}, exact single-configuration
+  \(4p^2\;{}^3P_J\) angular algebra enforces an \emph{exact orbital--dipolar
+  cancellation} \(A_{\rm RHF}({}^3P_1)=\mathbf{0}\) alongside negative
+  \(A_{\rm RHF}({}^3P_2)=\frac35\,\mathrm{pref}_o\langle r^{-3}\rangle_{4p}=\mathbf{-53.70\,\mathrm{MHz}}\).
+  Yet atomic-beam magnetic resonance~\cite{childs1966} measures a clean,
+  unmistakably \emph{positive} constant \(A^{\rm obs}({}^3P_1)=\mathbf{+15.5480(18)\,\mathrm{MHz}}\)
+  alongside \(A^{\rm obs}({}^3P_2)=-64.4270(7)\,\mathrm{MHz}\)! Exact spherical
+  UHF on neutral \(\mathrm{Ge}\,\mathrm{I}\;(4s^2 4p^2\;{}^3P)\) immediately
+  exposes the microscopic origin: exchange between the two parallel \(4p\)
+  electrons and the scandide-contracted \(4s^2\) shell induces a strong
+  \emph{negative} net contact spin density at the nucleus,
+  \begin{equation}
+  \label{eq:GeI-corepol}
+  \begin{aligned}
+   \Delta\rho_{1s}&=-0.12811,\quad
+   \Delta\rho_{2s}=+0.02493,\quad
+   \Delta\rho_{3s}=+0.11068,\quad
+   \Delta\rho_{4s}=\mathbf{-0.52824},\\
+   \rho_s^{\rm UHF}(0)&=\mathbf{-0.52075\,a_0^{-3}}\qquad\bigl(B_c=\mathbf{-27.30\,\mathrm{T}}\bigr).
+  \end{aligned}
+  \end{equation}
+  Because \emph{both} \(\rho_s^{\rm UHF}(0)<0\) \emph{and}
+  \(\mu_I(^{73}\mathrm{Ge})=-0.879467\,\mu_N<0\) are negative, their product
+  yields a strictly \emph{positive} contact shift
+  \(A_c=\tfrac14\,\mathrm{pref}_c\,\rho_s^{\rm UHF}(0)=\mathbf{+20.34\,\mathrm{MHz}>0}\),
+  lifting \(A({}^3P_1)\) cleanly from \(0\) to \(\mathbf{+20.34\,\mathrm{MHz}}\)
+  and reproducing both the positive sign and magnitude of Childs and Goodman's
+  measurement! Simultaneously, because \(^{73}\mathrm{Ge}\) carries
+  \(Q=-0.196\,\mathrm{b}<0\) (unavailable in spin-\(1/2\) \(^{13}\mathrm{C}\)
+  and \(^{29}\mathrm{Si}\)), single-configuration DST predicts the exact
+  opposite-sign quadrupole pair
+  \(B_{\rm RHF}({}^3P_1)=\mathbf{-44.21\,\mathrm{MHz}<0}\) and
+  \(B_{\rm RHF}({}^3P_2)=\mathbf{+88.42\,\mathrm{MHz}>0}\)---exact ratio
+  \(-1:+2\) versus Childs and Goodman's \(-54.566/+111.825\,\mathrm{MHz}\)
+  (observed ratio \(-1:+2.049\)), fixing uniform positive Sternheimer
+  antishielding \(1-R_{4p}\simeq 1.23\text{--}1.27\)!
+  \item \textbf{Six ionic regimes: giant \(+793.63\,\mathrm{T}\) contact in
+  \(\mathrm{Ge}^{3+}\), Lurio-like \(B\) sign flip in \(\mathrm{Ge}^{2+*}\),
+  and positive \(B\) in \(3d^9\) \(\mathrm{Ge}^{5+}\):} Ionizing down to
+  \(\mathrm{Ge}^{3+}\;(3d^{10}4s\;{}^2S_{1/2})\) generates a massive pure
+  Fermi-contact field
+  (\(\rho_{4s}^{\rm RHF}=13.76509\to\rho_{\rm tot}^{\rm UHF}=15.13676\,a_0^{-3}\),
+  \(+9.96\%\) core enhancement, \(\mathbf{B_{\rm hf}=+793.63\,\mathrm{T}}\),
+  \(A_{\rm UHF}=\mathbf{-2364.59\,\mathrm{MHz}}\)), metastable
+  \(\mathrm{Ge}^{2+*}\;(4s4p\;{}^3P_{2,1}^\circ)\) exhibits the exact \(2:-1\)
+  quadrupole flip (\(B=-146.23/+73.11\,\mathrm{MHz}\)), single-\(4p\)
+  \(\mathrm{Ge}^{+}\) shows negative \(4s^2\) core polarization
+  (\(-0.19820\,a_0^{-3}\)), \(3d^9\) \(\mathrm{Ge}^{5+}\) flips quadrupole
+  coupling to \emph{positive} \(B=\mathbf{+403.03\,\mathrm{MHz}>0}\) despite
+  \(Q<0\), and half-filled \(3d^5\) \(\mathrm{Ge}^{9+}\) yields positive
+  \(A=+46.38\,\mathrm{MHz}\) via \(-77.83\,\mathrm{T}\) negative core
+  polarization (Table~\ref{tab:hfs}).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Zero-fitted-parameter spherical UHF/RHF magnetic-dipole (\(A\)) and
+electric-quadrupole (\(B\)) hyperfine structure across seven regimes of
+\(^{73}\mathrm{Ge}\) (\(I=9/2^+,\ \mu_I=-0.879467\,\mu_N<0,\ Q=-0.196\,\mathrm{b}<0\))~\cite{childs1966,stone2016}.}
+\label{tab:hfs}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+State & Term & \(\rho_s(0)\) (\(a_0^{-3}\)) & \(B_{\rm hf}\) (T) & \(A_{\rm RHF}\) (MHz) & \(A_{\rm UHF}\) (MHz) & \(B_{\rm RHF}\) (MHz)\\
+\midrule
+\(\mathrm{Ge}^{9+}\;(3d^5)\) & \({}^6S_{5/2}\) & \(-1.484\) & \(-77.83\) & \(0\) & \(+46.38\) & \(\mathbf{0}\)\\
+\(\mathrm{Ge}^{5+}\;(3d^9)\) & \({}^2D_{5/2}\) & \(-0.323\) & \(-16.93\) & \(-195.83\) & \(-185.73\) & \(\mathbf{+403.03}\)\\
+\(\mathrm{Ge}^{3+}\;(4s)\) & \({}^2S_{1/2}\) & \(\mathbf{+15.137}\) & \(\mathbf{+793.63}\) & \(-2150.31\) & \(\mathbf{-2364.59}\) & \(\mathbf{0}\)\\
+\(\mathrm{Ge}^{2+*}\;(4s4p)\) & \({}^3P_2^\circ/{}^3P_1^\circ\) & \(+13.577\) & \(+711.8\) & --- & \(-589.4/-678.3\) & \(\mathbf{-146.23/+73.11}\)\\
+\(\mathrm{Ge}^{+}\;(4p)\) & \({}^2P_{1/2,3/2}^\circ\) & \(-0.1982\) & \(-10.39\) & \(-304.6/-60.9\) & \(-315.0/-50.6\) & \(-112.85\) (\(3/2\))\\
+\(\mathrm{Ge}\;(4p^2)\) & \({}^3P_1\) & \(\mathbf{-0.5208}\) & \(\mathbf{-27.30}\) & \(\mathbf{0.00}\) & \(\mathbf{+20.34}^{\rm a}\) & \(\mathbf{-44.21}^{\rm a}\)\\
+\(\mathrm{Ge}\;(4p^2)\) & \({}^3P_2\) & \(\mathbf{-0.5208}\) & \(\mathbf{-27.30}\) & \(-53.70\) & \(-33.36^{\rm b}\) & \(\mathbf{+88.42}^{\rm b}\)\\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\footnotesize \(^{\rm a}\)Obs.\ \(A({}^3P_1)=+15.5480(18)\), \(B({}^3P_1)=-54.566(9)\,\mathrm{MHz}\)~\cite{childs1966}.}\\
+\multicolumn{7}{@{}l@{}}{\footnotesize \(^{\rm b}\)Obs.\ \(A({}^3P_2)=-64.4270(7)\), \(B({}^3P_2)=+111.825(13)\,\mathrm{MHz}\)~\cite{childs1966}.}
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Electromagnetic responses: neutral \texorpdfstring{\(J=0\)}{J=0} Curie extinction, dual Van Vleck crossover, and positive neutral Pauli--Stark anisotropy}
+\label{sec:response}
+% ============================================================================
+
+\subsection{Thirty-two-stage Curie sequence, five-shell Langevin diamagnetism, and dual Van Vleck crossover}
+
+Across all thirty-two positive charge stages of germanium, evaluating
+\(\mu_{\rm eff}^2/\mu_B^2=g_J^2 J(J+1)\) traces DST's dual-spinor shell
+architecture and---immediately past gallium's neutral \(\tfrac13\)---returns
+ground-state Curie magnetism to \emph{exact zero} at Hund's \(J=0\) singlet
+component \(\mathrm{Ge}\;(4p^2\;{}^3P_0)\):
+\begin{equation}
+\label{eq:curie-Ge}
+\begin{aligned}
+ &\mathrm{Ge}^{31+}(3)\to\mathrm{Ge}^{30+}(0)\to\cdots\to\mathrm{Ge}^{22+}(0)
+  \to\mathrm{Ge}^{21+}(3)\to\cdots\to\mathbf{\mathrm{Ge}^{14+}(0)}\\
+ &\quad\to\mathrm{Ge}^{13+}(\tfrac{12}{5})\to\cdots\to\mathrm{Ge}^{9+}(35)
+  \to\mathrm{Ge}^{8+}(45)\to\mathrm{Ge}^{7+}(44)\to\mathrm{Ge}^{6+}(\tfrac{125}{4})
+  \to\mathrm{Ge}^{5+}(\tfrac{63}{5})\\
+ &\quad\to\mathbf{\mathrm{Ge}^{4+}\;(3d^{10}:\ 0)}
+  \to\mathrm{Ge}^{3+}\;(4s:\ 3)
+  \to\mathbf{\mathrm{Ge}^{2+}\;(4s^2:\ 0)}
+  \to\mathrm{Ge}^{+}\;(4p:\ \tfrac13)
+  \to\mathbf{\mathrm{Ge}\;(4p^2\;{}^3P_0:\ 0!)}.
+\end{aligned}
+\end{equation}
+
+Evaluating Langevin's molar diamagnetic susceptibility across all five closed
+shells of germanium---\(\mathrm{Ge}^{22+}\) (\(N=10,\ 0.34782\,a_0^2\)),
+\(\mathrm{Ge}^{20+}\) (\(N=12,\ 0.97901\,a_0^2\)), \(\mathrm{Ge}^{14+}\)
+(\(N=18,\ 3.20360\,a_0^2\)), closed-\(3d^{10}\) \(\mathrm{Ge}^{4+}\)
+(\(N=28,\ 10.50231\,a_0^2\)), and zinc-like \(\mathrm{Ge}^{2+}\)
+(\(N=30,\ 20.10694\,a_0^2\))---yields
+\begin{equation}
+\label{eq:diamag-Ge}
+\begin{aligned}
+ \chi_m(\mathrm{Ge}^{22+})&=-3.462\times 10^{-12}\,\mathrm{m}^3\,\mathrm{mol}^{-1}
+   \;\bigl(-0.28\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\bigr),\\
+ \chi_m(\mathrm{Ge}^{20+})&=-9.744\times 10^{-12}\,\mathrm{m}^3\,\mathrm{mol}^{-1}
+   \;\bigl(-0.78\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\bigr),\\
+ \chi_m(\mathrm{Ge}^{14+})&=-3.188\times 10^{-11}\,\mathrm{m}^3\,\mathrm{mol}^{-1}
+   \;\bigl(\mathbf{-2.54}\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\bigr),\\
+ \chi_m(\mathrm{Ge}^{4+}\;3d^{10})&=-1.045\times 10^{-10}\,\mathrm{m}^3\,\mathrm{mol}^{-1}
+   \;\bigl(\mathbf{-8.32}\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\bigr),\\
+ \chi_m(\mathrm{Ge}^{2+}\;3d^{10}4s^2)&=-2.001\times 10^{-10}\,\mathrm{m}^3\,\mathrm{mol}^{-1}
+   \;\bigl(\mathbf{-15.93}\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\bigr),
+\end{aligned}
+\end{equation}
+extending the eighteen-electron isoelectronic contraction to a \emph{fifteenth
+consecutive element}
+(\(\mathrm{Ar}\,[-20.63]\to\cdots\to\mathrm{Ga}^{13+}\,[-2.77]\to\mathbf{\mathrm{Ge}^{14+}\,[-2.54\times 10^{-6}]}\))
+and contracting \(\mathrm{Ga}^{+}\)'s \(N=30\) cloud by another \(-20.3\%\) to
+\(-15.93\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\) in
+\(\mathrm{Ge}^{2+}\).
+
+Germanium hosts \emph{two active Van Vleck regimes} separated by an order of
+magnitude in temperature:
+\begin{itemize}
+  \item \textbf{Ultra-high-temperature \(\mathrm{Ge}^{15+}\;(3p^5\;{}^2P^\circ_{3/2,1/2})\):}
+  At DST's \(46977.8\,\mathrm{cm}^{-1}\) inverted splitting, the universal
+  \({}^2P^\circ_{3/2,1/2}\) Van Vleck maximum \(\mu_{\rm eff}^{\max}=2.6034\,\mu_B\)
+  breaks \(\mathbf{14{,}000\,\mathrm{K}}\) for the first time at
+  \(T_{\max}=\mathbf{14264.1\,\mathrm{K}}\).
+  \item \textbf{Neutral \(\mathrm{Ge}\;(4p^2\;{}^3P_{0,1,2})\) room-to-high-temperature
+  Van Vleck crossover:} Because the scandide-amplified ground-state multiplet
+  (\(557.1341\) and \(1409.9609\,\mathrm{cm}^{-1}\)) corresponds to
+  \(T_1=\mathbf{801.59\,\mathrm{K}}\) and \(T_2=\mathbf{2028.62\,\mathrm{K}}\)
+  (\(7.2\times\) silicon's \(110.95/321.07\,\mathrm{K}\)~\cite{dst-silicon}),
+  the exact normal-\({}^3P_{0,1,2}\) Van Vleck formula
+  (\(x_1=T_1/T,\ x_2=T_2/T\)),
+  \begin{equation}
+  \label{eq:van-vleck-Ge}
+   \mu_{\rm eff}^2(T)
+   =\frac{\frac{27}{2}e^{-x_1}+\frac{135}{2}e^{-x_2}
+          +4\frac{1-e^{-x_1}}{x_1}+5\frac{e^{-x_1}-e^{-x_2}}{x_2-x_1}}
+         {1+3e^{-x_1}+5e^{-x_2}}\,\mu_B^2,
+   \qquad 0<\mu_{\rm eff}^2(T)<10\,\mu_B^2,
+  \end{equation}
+  holds neutral germanium atoms squarely in the intermediate Van Vleck crossover
+  at room temperature: \(\mu_{\rm eff}(T)\) rises from \(0\) (\(T\to 0\))
+  through \(0.7092\,\mu_B\) (\(100\,\mathrm{K}\)) to
+  \(\mathbf{1.4320\,\mu_B}\) at \(300\,\mathrm{K}\) (half of silicon's
+  \(2.829\,\mu_B\)!), passing \(2.0968\,\mu_B\) (\(600\,\mathrm{K}\)),
+  \(2.3495\,\mu_B\) at \(T_1=801.6\,\mathrm{K}\), \(2.8601\,\mu_B\) at
+  \(T_2=2028.6\,\mathrm{K}\), and \(3.0473\,\mu_B\) at \(5000\,\mathrm{K}\)
+  toward \(\sqrt{10}=3.1623\,\mu_B\).
+\end{itemize}
+
+\subsection{Cationic and positive neutral Pauli--Stark sign laws, dispersion, and hardness rebound}
+
+Static electric dipole polarizability spans more than seven orders of magnitude
+from hydrogen-like \(\mathrm{Ge}^{31+}\) to neutral \(\mathrm{Ge}\):
+\begin{enumerate}
+  \item \textbf{Inner cores and six-stage cationic Pauli--Stark sign law
+  (\(\mathrm{Ge}^{19+}\text{--}\mathrm{Ge}^{14+}\)):} Exact hydrogenic
+  scaling gives \(\alpha_0(\mathrm{Ge}^{31+})=9/(2\cdot 32^4)=4.2915\times 10^{-6}\,a_0^3\)
+  and screened \(\alpha_0(\mathrm{Ge}^{30+})\simeq 9/(507/16)^4=8.9267\times 10^{-6}\,a_0^3\).
+  Across all six \(3p^1\text{--}3p^6\) cations, DST's full-core two-parameter
+  Pauli-projected Hylleraas--Stark functional preserves the \emph{entire
+  six-stage alternating tensor sign law} (Table~\ref{tab:stark}):
+  \begin{equation}
+  \label{eq:pol-Ge-stark}
+  \begin{aligned}
+   \mathrm{Ge}^{19+}(+0.0119)&\to\mathrm{Ge}^{18+}(-0.0124)\to\mathrm{Ge}^{17+}(0)\\
+   &\to\mathrm{Ge}^{16+}(+0.0137)\to\mathrm{Ge}^{15+}(-0.0144)\to\mathrm{Ge}^{14+}(0),
+  \end{aligned}
+  \end{equation}
+  while closed-shell \(\mathrm{Ge}^{14+}\) stiffens another \(-19.2\%\) below
+  \(\mathrm{Ga}^{13+}\) to \(\mathbf{0.1400\,a_0^3}\).
+  \item \textbf{Positive neutral tensor polarizability
+  \(\alpha_2(\mathrm{Ge}\;4p^2\;{}^3P_2)>0\), dispersion, and \(+17.0\%\)
+  hardness rebound:} Applying the identical full-core Pauli-projected
+  Hylleraas--Stark functional to neutral \(\mathrm{Ge}\;(4s^2 4p^2\;{}^3P)\) on
+  our diffuse \(14s+12p+7d\) orbitals directly predicts
+  \begin{equation}
+  \label{eq:pol-Ge0-stark}
+  \begin{aligned}
+   \alpha(M_L=0)&=56.33\,a_0^3,&\qquad \alpha(|M_L|=1)&=61.07\,a_0^3,\\
+   \alpha_0^{\rm Stark}(\mathrm{Ge})&=59.49\,a_0^3,&\qquad
+   \alpha_2^{\rm Stark}\!\left(\mathrm{Ge}\;{}^3P_2\right)&=\mathbf{+1.58\,a_0^3>0} .
+  \end{aligned}
+  \end{equation}
+  Whereas Period-3 silicon sat razor-sharp on the zero tensor-anisotropy
+  boundary (\(\alpha_2^{\rm Stark}(\mathrm{Si})=-0.0001\,a_0^3\)~\cite{dst-silicon}),
+  in germanium the \(3d^{10}\) scandide contraction pulls \(4s^2\) inward while
+  allowing \(4p\) to expand (\(\alpha_{p_z}=32.88 > \alpha_{p_{x,y}}=15.00\,a_0^3\));
+  because \(4p^2\;{}^3P\) places \(n(4p_z)=1\) in \(|M_L|=1\) and \(n(4p_z)=0\)
+  in \(M_L=0\), the extended \(4p_z\) response overwhelms axial \(4s\to 4p_z\)
+  blocking (\(\alpha_s^{\rm free}=13.17 \to \alpha_s^{\rm blk}=0.02\)) and flips
+  \(\alpha_2\) cleanly \emph{positive}---opposite to neutral \(\mathrm{Ga}\;4p^1\)
+  (\(\alpha_2=-8.03\,a_0^3<0\))! In evaluated correlated scalar polarizability,
+  \(\alpha_0(\mathrm{Ge})=\mathbf{39.4\,a_0^3}\)~\cite{schwerdtfeger2019}
+  contracts \(-21.8\%\) below gallium (\(50.4\,a_0^3\)) and stays within
+  \(+5.6\%\) of silicon (\(37.3\,a_0^3\)) despite adding eighteen electrons.
+  Substituting \(\alpha_0(\mathrm{Ge})=39.4\,a_0^3\) and
+  \(I_1(\mathrm{Ge})=0.29030\,\mathrm{Ha}\) into London's
+  formula~\cite{london1930} gives
+  \begin{equation}
+  \label{eq:C6-Ge}
+   C_6^{\rm L}(\mathrm{Ge\text{--}Ge})
+   =\frac34\,I_1(\mathrm{Ge})\,\alpha_0^2\simeq\mathbf{338.0\,\mathrm{Ha}\,a_0^6}
+  \end{equation}
+  (closely tracking silicon's \(312.6\,\mathrm{Ha}\,a_0^6\)). Simultaneously,
+  rebounding \(I_1\) (\(7.8994\,\mathrm{eV}\)) and strong half-filled
+  \(\mathrm{EA}\) (\(1.2327\,\mathrm{eV}\)) lift chemical hardness by
+  \(\mathbf{+17.0\%}\) above gallium (\(2.849\,\mathrm{eV}\)) back to
+  silicon's scale (\(3.381\,\mathrm{eV}\)):
+  \begin{equation}
+   \eta_{\rm chem}(\mathrm{Ge})=\frac{I_1-\mathrm{EA}}{2}
+   =\mathbf{3.333\,\mathrm{eV}}.
+  \end{equation}
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Complete six-stage Period-3 Pauli--Stark polarizability sequence inside
+germanium's cationic ladder \(\mathrm{Ge}^{19+}\text{--}\mathrm{Ge}^{14+}\)
+(\(12s+9p+6d\) RHF) plus neutral \(\mathrm{Ge}\;(4s^2 4p^2\;{}^3P)\)
+(diffuse \(14s+12p+7d\) RHF, all values in \(a_0^3\)).}
+\label{tab:stark}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Species & Config. & \(n(p_z)\,[M_L=0\mid\pm 1]\) & \(\alpha(0)\) & \(\alpha(\pm 1)\) & \(\alpha_0\) & \(\alpha_2\)\\
+\midrule
+\(\mathrm{Ge}^{19+}\) & \(3p^1\;{}^2P^\circ\) & \(1\mid 0\) & 0.0672 & 0.1028 & 0.0910 & \textbf{\(+0.0119\)}\\
+\(\mathrm{Ge}^{18+}\) & \(3p^2\;{}^3P\) & \(0\mid 1\) & 0.1238 & 0.0866 & 0.0990 & \textbf{\(-0.0124\)}\\
+\(\mathrm{Ge}^{17+}\) & \(3p^3\;{}^4S^\circ\) & \(1\mid 1\) & 0.1077 & 0.1077 & 0.1077 & \textbf{\(0\)}\\
+\(\mathrm{Ge}^{16+}\) & \(3p^4\;{}^3P\) & \(2\mid 1\) & 0.0898 & 0.1309 & 0.1172 & \textbf{\(+0.0137\)}\\
+\(\mathrm{Ge}^{15+}\) & \(3p^5\;{}^2P^\circ\) & \(1\mid 2\) & 0.1566 & 0.1134 & 0.1278 & \textbf{\(-0.0144\)}\\
+\(\mathrm{Ge}^{14+}\) & \(3p^6\;{}^1S_0\) & \(2\mid 2\) & 0.1400 & 0.1400 & 0.1400 & \textbf{\(0\)}\\
+\midrule
+\(\mathrm{Ge}\) & \(4s^2 4p^2\;{}^3P\) & \(0\mid 1\) & 56.33 & 61.07 & 59.49 & \textbf{\(+1.58\)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Chemical bonding, zero-parameter metal unbinding proof, tetrahedral diamond-cubic Ge, \texorpdfstring{\(\mathrm{Si}/\mathrm{SiGe}\)}{Si/SiGe} quantum dots, and matched even-\texorpdfstring{\(Z\)}{Z} statistics}
+\label{sec:bonding}
+% ============================================================================
+
+\subsection{Triplet \texorpdfstring{\(\mathrm{Ge}_2\;(X\,{}^3\Sigma_g^-)\)}{Ge2 (X 3Sigma-g)}, exact \texorpdfstring{\(109.4712^\circ\)}{109.4712 deg} \texorpdfstring{\(\mathrm{GeH}_4\)}{GeH4}, and \texorpdfstring{\(4p_\pi\)}{4ppi} breakdown}
+
+In the two-center signed potential of Eq.~\eqref{eq:many}, two germanium nuclei
+repel through \(+1024ke^2 V_1(R)\), indistinguishable from \(+1024ke^2/R\) at
+all molecular and crystalline distances for \(\ell_E=\ell_Q\)
+(\(U=\ell_Q/d_{\rm nn}=5.64\times 10^{-27}\), fulfilling DST's ambient bulk null
+baseline~\cite{dst-semiconductors}). Two-center bonding reproduces the full
+silicon-type covalent architecture while exposing the \(3d^{10}\) core decoupling:
+\begin{enumerate}
+  \item \textbf{Triplet \(\mathrm{Ge}_2\;(X\,{}^3\Sigma_g^-)\) and \(4p_\pi\)
+  collapse:} Just as in \(\mathrm{Si}_2\)---and opposite to carbon's diamagnetic
+  singlet \(X\,{}^1\Sigma_g^+\)---evaluating exact two-center Slater overlaps
+  on our neutral Ge effective exponents
+  (\(\zeta_{4p}=\sqrt{22.5}/3.1085=1.5260\),
+  \(\zeta_{4s}=\sqrt{22.5}/2.3938=1.9815\),
+  \(\zeta_{3d}=\sqrt{14}/0.8106=4.6160\)) at the equilibrium dimer length
+  \(R_e=2.368\,\text{\AA}=4.4749\,a_0\) (\(D_0\simeq 2.7\,\mathrm{eV}\)) and
+  the crystalline nearest-neighbor bond \(d_{\rm nn}=2.4499\,\text{\AA}=4.6297\,a_0\)
+  proves inverted \(4p_\sigma\gg 4p_\pi\) overlap alongside total \(3d^{10}\)
+  decoupling:
+  \begin{equation}
+  \label{eq:Ge2-overlaps}
+  \begin{aligned}
+   \mathrm{Ge}_2\;(2.368\,\text{\AA}):&\quad
+     \mathbf{S_{4p\sigma}=0.4073}>\mathbf{S_{4p\pi}=0.2819},\quad
+     S_{4s}=0.2456,\quad
+     \mathbf{S_{3d\sigma}=0.000239},\\
+   &\quad B_e(^{74}\mathrm{Ge}_2)=\mathbf{0.08134\,\mathrm{cm}^{-1}},\\
+   \text{Diamond Ge }(2.450\,\text{\AA}):&\quad
+     \mathbf{S_{4p\sigma}=0.4148}\gg\mathbf{S_{4p\pi}=0.2587},\quad
+     S_{4s}=0.2220,\quad
+     \mathbf{S_{3d\sigma}=0.000144}.
+  \end{aligned}
+  \end{equation}
+  Stronger head-on \(4p_\sigma\) bonding drops \(\sigma_g(4p)\) below
+  \(\pi_u(4p)\), placing two parallel spins into the degenerate \(\pi_u^2\)
+  manifold to yield the paramagnetic triplet ground state
+  \(\mathrm{Ge}_2\;(X\,{}^3\Sigma_g^-)\), while the \(38\%\) drop of
+  \(S_{4p\pi}\) below \(S_{4p\sigma}\) at \(2.45\,\text{\AA}\) rules out any
+  planar graphite-like allotrope of germanium and enforces buckled
+  three-dimensional \(sp^3\) networks.
+  \item \textbf{Exact \(109.4712^\circ\) tetrahedral germane \(\mathrm{GeH}_4\)
+  (\(T_d\)) and \(\mathrm{GeH}\):} Pairing one \(4p\) electron with hydrogen
+  gives doublet \(\mathrm{GeH}\) (\(X\,{}^2\Pi\), \(R_e=1.588\,\text{\AA}\),
+  \(B_e(^{74}\mathrm{Ge}^{1}\mathrm{H})=\mathbf{6.72344\,\mathrm{cm}^{-1}}\)),
+  while tetravalent \(sp^3\) hybridization locks germane \(\mathrm{GeH}_4\)
+  (\(R_e=1.525\,\text{\AA}\), spherical-top rotor
+  \(B_0(^{74}\mathrm{Ge}^{1}\mathrm{H}_4)=\mathbf{2.69714\,\mathrm{cm}^{-1}}\))
+  onto DST's exact zero-tangent-force tetrahedral equilibrium
+  \(\theta_{\rm tet}=\arccos(-1/3)=109.4712^\circ\)~\cite{dst-shell}.
+\end{enumerate}
+
+\subsection{Zero-parameter Period-4 metal-to-semiconductor boundary: exact positive sum-of-squares proof of \texorpdfstring{\(z=4\)}{z=4} metallic unbinding, diamond-cubic Ge, and \texorpdfstring{\(10.6\,\mathrm{GPa}\)}{10.6 GPa} \texorpdfstring{\(\beta\text{-Sn}\)}{beta-Sn} metallization}
+\label{sec:metal}
+
+In DST's zero-parameter Ashcroft empty-core metal~\cite{ashcroft1966,wigner1938,dst-metals,dst-silicon,dst-gallium},
+the energy per conduction electron for valence \(z\) in the close-packed FCC
+reference lattice (\(\alpha_M^{\rm FCC}=1.79174723\)) is
+\begin{equation}
+\label{eq:metal-energy}
+ e(r_s;r_c)
+ =\frac{1.10495}{r_s^2}-\frac{0.45817}{r_s}
+  -\frac{\alpha_M^{\rm FCC}z^{2/3}}{2r_s}
+  +\frac{3r_c^2}{2r_s^3}-\frac{0.44}{r_s+7.8}\quad(\mathrm{Ha}),
+\end{equation}
+with zero-parameter cohesive energy
+\(E_{\rm coh}^*=-(I_1+\cdots+I_z)-z\,e(r_s^*;r_c)\,\mathrm{Ha}_{74}\). Evaluating
+Eq.~\eqref{eq:metal-energy} on germanium's zero-parameter RHF core radii
+delivers the Period-4 counterpart of silicon's metal-to-semiconductor
+proof~\cite{dst-silicon,dst-semiconductors} (Table~\ref{tab:metal}):
+\begin{enumerate}
+  \item \textbf{Catastrophic \(z=14\) argon-core breakdown
+  (\(E_{\rm coh}^*=-1131.8\,\mathrm{eV}\)):} Delocalizing all fourteen
+  \(3d^{10}4s^2 4p^2\) electrons above the \(\mathrm{Ge}^{14+}\) argon core
+  confronts \(I_1+\cdots+I_{14}=\mathbf{2481.607145\,\mathrm{eV}}\), plunging
+  to \(E_{\rm coh}^*=\mathbf{-1131.825\,\mathrm{eV}}\) even at
+  \(r_c^{(18)}=0.8437\,a_0\) (\(-1421.899\,\mathrm{eV}\) at
+  \(r_c^{(3p)}=1.1918\,a_0\)). Together with \(S_{3d\sigma}=0.000144\),
+  \(3d^{10}\) stays strictly sealed inside the \(\mathrm{Ge}^{4+}\) core.
+  \item \textbf{ZERO-PARAMETER POSITIVE SUM-OF-SQUARES PROOF OF GLOBAL \(z=4\)
+  METALLIC UNBINDING:} Transferring \(3d^{10}\) into the \(\mathrm{Ge}^{4+}\)
+  core leaves \(z=4\) valence electrons (\(4s^2 4p^2\)) facing the scandide-lifted
+  tetravalent ionization sum
+  \(I_1+I_2+I_3+I_4=\mathbf{103.607145\,\mathrm{eV}}\) (even higher than
+  silicon's \(103.132\,\mathrm{eV}\)!). The zero-cohesion boundary of
+  Eq.~\eqref{eq:metal-energy} sits at \(r_{c,\rm crit}=1.0095\,a_0\), strictly
+  below the zero-parameter \(28\)-electron \(\mathrm{Ge}^{4+}\) core diameter
+  \(r_c^{(28)}=\mathbf{1.2249\,a_0}\) (and far below the \(n=3\) shell diameter
+  \(r_c^{(M18)}=1.5009\,a_0\) and \(3d^{10}\) diameter \(1.5812\,a_0\)).
+  Bounding the Wigner correlation term uniformly by \(-0.44/(r_s+7.8)>-0.44/7.8\)
+  and multiplying \(e(r_s;r_c^{(28)})+(I_1+\cdots+I_4)/(4\,\mathrm{Ha}_{74})\)
+  by \(r_s^3\) produces an \emph{exact algebraic positive sum-of-squares
+  identity}:
+  \begin{equation}
+  \label{eq:sos-ge}
+  \begin{aligned}
+   P(r_s)&=0.895470\,r_s^3-2.715625\,r_s^2+1.104951\,r_s+2.250495\\
+         &=0.895470\,r_s(r_s-1.80)^2+0.508067\,(r_s-1.80)^2
+          +0.032669\,r_s+0.604358\\
+         &>\ 0.604\quad(\forall\,r_s>0),
+  \end{aligned}
+  \end{equation}
+  proving rigorously with \emph{zero fitted parameters} that free-electron
+  metallic germanium is globally unbound at every conduction density
+  (\(E_{\rm coh}^*(r_s)<\mathbf{-10.33\,\mathrm{eV/atom}}\) for all \(r_s>0\),
+  peaking at \(E_{\rm coh}^*=\mathbf{-11.596\,\mathrm{eV/atom}}\) at
+  \(r_s^*=2.027\,a_0\)). Just as silicon broke aluminium's metallic binding in
+  Period~3, closing the neutral \(3:2:1:0\) Pauli-blocking ladder and crossing
+  \(r_c^{(28)}>r_{c,\rm crit}\) at \(Z=32\) halts isotropic delocalization and
+  forces ambient germanium into DST's exact tetrahedral \(Fd\bar3 m\)
+  diamond-cubic covalent network (\(a=5.6579\,\text{\AA}\),
+  \(d_{\rm nn}=2.4499\,\text{\AA}\), \(E_{\rm coh}=+3.85\,\mathrm{eV/atom}\),
+  indirect gap \(E_g=0.66\,\mathrm{eV}\)~\cite{kittel2005}).
+  \item \textbf{Foreshadowing \(10.6\,\mathrm{GPa}\) \(\beta\text{-Sn}\)
+  metallization, negative melting volume, and \(\mathrm{Si}/\mathrm{SiGe}\)
+  DST nanostructures:} Crucially, the metallic reference equilibrium at
+  \(r_s^*=2.027\,a_0\) occupies a strictly smaller atomic volume
+  (\(V_{\rm met}=20.67\,\text{\AA}^3\)) than ambient diamond-cubic germanium
+  (\(V_{\rm dia}=a^3/8=22.640\,\text{\AA}^3\), \(-8.7\%\) denser even before
+  core compression), directly foreshadowing both the observed
+  \(\mathbf{10.6\,\mathrm{GPa}}\) first-order diamond-to-\(\beta\text{-Sn}\)
+  metallization (with \(\sim 20\%\) volume collapse) and the negative melting
+  volume of liquid metallic germanium
+  (\(\rho_{\rm liq}=5.60>\rho_{\rm sol}=5.323\,\mathrm{g\,cm}^{-3}\) at
+  \(T_m=1211.40\,\mathrm{K}\)) as volume- and entropy-driven releases from
+  directional \(4s^2 4p^2\) Pauli blockade~\cite{dst-semiconductors}. Moreover,
+  in engineered \(\mathrm{Si}/\mathrm{SiGe}\) quantum-dot heterostructures,
+  strain-tuned germanium alloys host DST's discrete \(N=6=2\times 3\)
+  null-point-free (\(4\nmid N\)) hybrid-dimensional cyclic register
+  (\(M_6=2(1+\sqrt2)/\sqrt3\approx 2.787694>2\)) and strong \(H_\Omega\)-driven
+  hole spin--orbit coupling~\cite{dst-semiconductors}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Dual zero-parameter Ashcroft empty-core FCC reference equilibria of
+germanium from Eq.~\eqref{eq:metal-energy}: (top) \(z=14\) argon-core breakdown
+against \(I_1+\cdots+I_{14}=2481.607145\,\mathrm{eV}\); (middle) \(z=4\)
+closed-\(3d^{10}\)-core global unbinding against
+\(I_1+\cdots+I_4=103.607145\,\mathrm{eV}\) (with exact sum-of-squares proof at
+\(r_c^{(28)}=1.2249\,a_0\)); and (bottom) ambient tetrahedral diamond-cubic Ge
+(\(Fd\bar3 m\), \(300\,\mathrm{K}\)~\cite{kittel2005}).}
+\label{tab:metal}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Valence & Core prescription & \(r_s^*\) (\(a_0\)) & \(a_{\rm FCC}^*\) (\AA) & \(E_{\rm coh}^*\) (eV) & \(B_0^*\) (GPa) & \(E_F^*\) (eV)\\
+\midrule
+\(z=14\) & \(r_c^{(18)}=0.8437\,a_0\) (\(\mathrm{Ge}^{14+}\)) & 0.972 & 3.171 & \(-1131.825\) & 7942.33 & 53.08\\
+\(z=14\) & \(r_c^{(3p)}=1.1918\,a_0\) (\(3p^6\) rim) & 1.274 & 4.159 & \(-1421.899\) & 2848.28 & 30.86\\
+\midrule
+\(z=4\) & \(r_{\rm rms}(3d)=0.7906\,a_0\) (\(\mathrm{Ge}^{4+}\)) & 1.499 & 3.221 & \(+14.908\) & 618.71 & 22.31\\
+\(\mathbf{z=4}\) & \(\mathbf{r_c^{(28)}=1.2249\,a_0}\) (28-e SoS proof) & \textbf{2.027} & \textbf{4.356} & \(\mathbf{-11.596}\) & \textbf{203.93} & \textbf{12.20}\\
+\(z=4\) & \(r_c^{(M18)}=1.5009\,a_0\) (\(n=3\) shell) & 2.369 & 5.092 & \(-23.220\) & 113.59 & 8.93\\
+\(z=4\) & \(r_c^{(3d)}=1.5812\,a_0\) (\(3d^{10}\) diam.) & 2.469 & 5.307 & \(-26.077\) & 97.17 & 8.22\\
+\midrule
+Obs.\ & Diamond Ge (\(Fd\bar3 m,\ 300\,\mathrm{K},\ z=4\)) & \textbf{2.089} & \(5.658^{\rm a}\) & \(\mathbf{+3.85}\) & \textbf{75} & \textbf{11.48}\(^{\rm b}\)\\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\footnotesize \(^{\rm a}\)Cubic diamond cell \(a=5.6579\,\text{\AA}\) (\(8\) atoms/cell), tetrahedral bond \(d_{\rm nn}=2.4499\,\text{\AA}\), \(V_{\rm dia}=22.640\,\text{\AA}^3/\mathrm{atom}\).}\\
+\multicolumn{7}{@{}l@{}}{\footnotesize \(^{\rm b}\)Tetravalent valence-electron reference \(E_F\) at \(r_s=2.089\,a_0\) (\(\rho=5327.1\,\mathrm{kg\,m}^{-3}\)).}
+\end{tabular}
+\end{table}
+
+Combining molecular, thermal (\(T_m=1211.40\,\mathrm{K}\),
+\(T_b=3106\,\mathrm{K}\)), fine-structure, semiconductor, optical, and atomic
+energies orders every scale of germanium into one nine-decade hierarchy:
+\begin{equation}
+\label{eq:energy-hierarchy}
+\begin{aligned}
+ &2B_e(\mathrm{Ge}_2)\,(0.0202\,\mathrm{meV})
+ <k_B T_m\,(104.39\,\mathrm{meV})
+ <\Delta E_{\rm so}(4p^2\;{}^3P)\,(174.81\,\mathrm{meV})\\
+ &\quad<k_B T_b\,(267.7\,\mathrm{meV})
+ <\Delta_0(\text{bulk Ge})\,(0.296\,\mathrm{eV})
+ <E_g(\text{bulk Ge})\,(0.66\,\mathrm{eV})\\
+ &\quad<\mathrm{EA}(\mathrm{Ge})\,(1.2327\,\mathrm{eV})
+ <D_0(\mathrm{Ge}_2)\,(2.7\,\mathrm{eV})
+ <E_{\rm coh}(\text{Ge})\,(3.85\,\mathrm{eV})\\
+ &\quad<I_1\,(7.899\,\mathrm{eV})
+ <I_2\,(15.935\,\mathrm{eV})
+ <I_3\,(34.058\,\mathrm{eV})
+ <I_4\,(45.716\,\mathrm{eV})\\
+ &\quad<I_5\,(90.50\,\mathrm{eV})
+ <\cdots<I_{14}\,(407\,\mathrm{eV})
+ <I_{15}\,(527.9\,\mathrm{eV})
+ \ll I_{23}\,(2180.1\,\mathrm{eV})
+ \ll I_{32}\,(14119.4\,\mathrm{eV}).
+\end{aligned}
+\end{equation}
+
+\subsection{Five natural isotopes, matched even-\texorpdfstring{\(Z\)}{Z} spin statistics, \texorpdfstring{\(^{73}\mathrm{Ge}\)}{73Ge} NMR, and \texorpdfstring{\(^{76}\mathrm{Ge}\)}{76Ge} double-beta decay}
+
+Sitting four protons above DST's spin--orbit magic shell \(Z=28\)~\cite{dst-main,dst-nickel},
+even \(Z=32=2^5\) restores matched nuclear and atomic exchange parity across
+all five natural isotopes (reversing gallium's odd-\(Z\) split statistics):
+\begin{equation}
+\begin{aligned}
+ ^{70,72,74,76}\mathrm{Ge}\;(92.25\%,\ I^\pi=0^+):&\;
+   \text{both nuclei and neutral atoms }(A+32\text{ even})\text{ are composite bosons},\\
+ ^{73}\mathrm{Ge}\;(7.76\%,\ I^\pi=9/2^+):&\;
+   \text{both nuclei and neutral atoms }(A+32\text{ odd})\text{ are composite fermions}.
+\end{aligned}
+\end{equation}
+Consequently, isotopically enriched spin-zero \(^{70/72/74}\mathrm{Ge}\)
+crystals eliminate nuclear-spin bath decoherence in \(\mathrm{Si}/\mathrm{SiGe}\)
+hole-spin qubits, homonuclear \(^{74}\mathrm{Ge}_2\) suppresses alternating
+rotational lines completely (retaining only symmetric states of the
+\(X\,{}^3\Sigma_g^-\) manifold), \(^{73}\mathrm{Ge}\) (\(I=9/2^+\)) serves as
+a high-spin quadrupolar solid-state NMR probe, and primordial
+\(^{76}\mathrm{Ge}\) (\(T_{1/2}^{2\nu\beta\beta}\simeq 2\times 10^{21}\,\mathrm{yr}\))
+anchors the world's most sensitive high-purity germanium-crystal searches for
+neutrinoless double-beta decay.
+
+% ============================================================================
+\section{Scale hierarchy}
+\label{sec:scales}
+% ============================================================================
+
+At \(\ell_E=\ell_Q\), germanium spans twenty-seven orders of magnitude from
+DST's electromagnetic time-reversal barrier (\(7.54\times 10^{-37}\,\mathrm{m}\))
+to the room-temperature diamond-cubic lattice constant
+(\(5.6579\times 10^{-10}\,\mathrm{m}\), Table~\ref{tab:scales}). Every ionic,
+atomic, molecular, and semiconductor length sits deep inside DST's outer
+positive-time Coulomb regime \(r\gg r_{E,0}^{\rm null}(\ell_Q)\), while placing
+two \(4p\) electrons outside the scandide-contracted \(3d^{10}4s^2\) core
+(\(r_{\rm rms}(3d)=42.89\,\mathrm{pm}\ll r_{\rm rms}(4s)=126.67\,\mathrm{pm}<r_{\rm rms}(4p)=165.49\,\mathrm{pm}\))
+governs the exact \(I_h\) magic packing and first \(>20\%\) \(D_{30h}\)
+curvature drop, first \(>14\,\mathrm{keV}\) Dirac binding and \(>10\,\mathrm{keV}\)
+X-rays, first sub-\(1.30\) \(M\to 3d\) cliff, complete Period-4 \(3:2:1:0\)
+Pauli blocking, bound \(\mathrm{Ge}^{-}\), seventeen-element
+\([\mathrm{Ge}\,\mathrm{XVI}]\), twentieth-element sub-\(4\%\) neon-core
+stiffening, UHF revival of \(A({}^3P_1)>0\) in \(^{73}\mathrm{Ge}\), positive
+neutral Pauli--Stark anisotropy, and the zero-parameter sum-of-squares proof of
+metallic unbinding forcing diamond-cubic semiconductor cohesion.
+
+\begin{table}[ht]
+\centering
+\caption{Length hierarchy for \(^{74}\mathrm{Ge}\) at
+\(\ell_E=\ell_Q\simeq 1.381\times 10^{-36}\,\mathrm{m}\).}
+\label{tab:scales}
+\small
+\begin{tabular}{@{}L{0.44\textwidth}rL{0.29\textwidth}@{}}
+\toprule
+Quantity & Length (m) & Origin\\
+\midrule
+Outermost time zero \(r_{E,0}^{\rm null}(\ell_Q)\) & \(7.54\times 10^{-37}\) & Eq.~\eqref{eq:constitutive}\\
+Charge length \(\ell_Q\) & \(1.38\times 10^{-36}\) & DST prescription\\
+Classical electron radius \(r_{\rm cl}\) & \(2.82\times 10^{-15}\) & Large-length test\\
+Reduced Compton wavelength \(\ell_C\) & \(3.86\times 10^{-13}\) & Large-length test\\
+\(\mathrm{Ge}^{31+}\) exponential radius & \(1.65\times 10^{-12}\) & Reduced mass\\
+\(\mathrm{Ge}^{30+}\) core rms radius & \(2.90\times 10^{-12}\) & Six-term singlet\\
+\(\mathrm{Ge}^{22+}\) \(2p\) rms radius & \(1.057\times 10^{-11}\) & \(2p^6\,{}^1S_0\) (RHF)\\
+\(\mathrm{Ge}^{21+}\) \(3s\) rms radius & \(2.934\times 10^{-11}\) & \([\mathrm{Ne}]3s\) (RHF)\\
+\(\mathrm{Ge}^{13+}\) \(3d\) rms radius (collapsed) & \(2.998\times 10^{-11}\) & First sub-\(30\,\mathrm{pm}\) \(3d\)\\
+\(\mathrm{Ge}^{14+}\) \(3p\) rms radius & \(3.153\times 10^{-11}\) & \(3p^6\,{}^1S_0\) (RHF)\\
+\(\mathrm{Ge}^{4+}\) \(3d^{10}\) core rms radius & \(4.184\times 10^{-11}\) & \([\mathrm{Ar}]3d^{10}\) (RHF)\\
+Neutral \(\mathrm{Ge}\) \(3d\) rms radius & \(4.289\times 10^{-11}\) & \([\mathrm{Ar}]3d^{10}4s^2 4p^2\) (RHF)\\
+Diamond Ge valence Wigner--Seitz \(r_s\) & \(1.105\times 10^{-10}\) & Solid density (\(z=4\))\\
+Neutral \(\mathrm{Ge}\) \(4s\) rms radius & \(1.267\times 10^{-10}\) & Scandide-contracted (\(<\) Si \(3s\))\\
+\(\mathrm{GeH}_4\) equilibrium bond length \(R_e\) & \(1.525\times 10^{-10}\) & Exact \(T_d\) tetrahedron\\
+Neutral \(\mathrm{Ge}\) \(4p\) rms radius & \(1.655\times 10^{-10}\) & \([\mathrm{Ar}]3d^{10}4s^2 4p^2\) (RHF)\\
+\(\mathrm{Ge}^{-}\) \(4p^3\) halo rms radius & \(1.974\times 10^{-10}\) & Bound \(4p^3\;{}^4S_{3/2}^\circ\) (RHF)\\
+\(\mathrm{Ge}_2\) gas-phase bond length \(R_e\) & \(2.368\times 10^{-10}\) & Triplet \(X\,{}^3\Sigma_g^-\)\\
+Diamond Ge nearest-neighbor bond \(d_{\rm nn}\) & \(2.450\times 10^{-10}\) & Tetrahedral \(Fd\bar3 m\)\\
+Diamond Ge cubic lattice constant \(a\) & \(5.658\times 10^{-10}\) & X-ray diffraction (\(Fd\bar3 m\))\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+% ============================================================================
+\section{Conclusions and the ledger}
+\label{sec:conclusions}
+% ============================================================================
+
+Germanium (even power-of-two \(Z=32=2^5\)) anchors the Period-4
+metal-to-semiconductor boundary inside DST's signed-time electromagnetic
+channel, uniting a string of periodic-table short-distance and classical-packing
+firsts with a zero-parameter derivation of the Group-14 scandide contraction,
+complete Period-4 \(3:2:1:0\) Pauli blocking, \(^{73}\mathrm{Ge}\) hyperfine
+core-polarization revival, and tetrahedral diamond-cubic semiconductor cohesion.
+In the short-distance channel, \(\mathrm{Ge}\,\mathrm{XXXII}\)
+(\(Z^3=32768=2^{15}\), bare \(^{74}\mathrm{Ge}\) \(M/m_e=134718.18\)) delivers
+\(a_{\mathrm{Ge}^{31+}}=1.65369\,\mathrm{pm}\), the series' \emph{first
+\(>14\,\mathrm{keV}\) Dirac \(1s_{1/2}\) binding} (\(14127.416\,\mathrm{eV}\)
+vs.\ NIST \(14119.446\,\mathrm{eV}\)), the \emph{first \(>10\,\mathrm{keV}\)
+hard X-ray Lyman-\(\alpha\) doublet} (\(10.632/10.583\,\mathrm{keV}\)), the
+\emph{first \(>2\,\mathrm{keV}\) \(2s-2p\) shift at \(\ell_C\)}
+(\(2168.9\,\mathrm{eV}\); \(\delta E_{1s}^{(1)}=26026.7\,\mathrm{eV}\),
+\(186.81\%\)), \(\delta E_{1s}^{(1)}(r_{\rm cl})=189.926\,\mathrm{eV}\), and
+nonperturbative Temple--Weinstein exclusions of \(993.84\,\mathrm{eV}\)
+(\(\ell_C\)) and \(15.3046\,\mathrm{eV}\) (\(r_{\rm cl}\))
+(\(pw=0.15100<3/4\)). On the magic thirty-two-charge classical sphere, the
+exact icosahedral pentakis dodecahedron \(I_h\) (\(12+20\), order \(120\), only
+\(11\) distinct chords, \(\sum d_{ij}^{-1}=412.26127465\)) anchors the global
+Thomson minimum outside \(r_{E,0}^{\rm null}\), \(D_{10h}\) executes double
+re-entrant crossings against both \(I_h\) and \(D_{4d}\), uncapped \(D_{16d}\)
+pushes non-bipyramid penetration past \(+30\%\) for the first time
+(\(+30.68\%\), \(\kappa=-2.1557\times 10^{-3}\)), and sixty-pair \(D_{30h}\)
+breaks \(+60\%\) first-neighbor penetration, \(+20\%\) second-neighbor
+penetration, and the series' \emph{first \(>20\%\) global breathing-curvature
+drop} (\(-6.931=-20.69\%\)). At \(\ell_E=\ell_Q\), however, the
+\(\mathrm{Ge}\,\mathrm{XXXII}\) \(2s-2p\) shift is
+\(7.75\times 10^{-21}\,\mathrm{eV}\), and the relativistic kinetic ceiling
+(\(1/(8\alpha)=17.1295\)) together with the \(-1.139767\,\mathrm{MeV}\)
+Herbst--Salpeter floor strictly exclude every classical \(\ell_Q\)-scale
+polyhedron from the stationary quantum spectrum.
+
+At atomic, spectroscopic, electromagnetic, and condensed-matter scales,
+\([\mathrm{Ar}]\,3d^{10}4s^2 4p^2\;{}^3P_0\) establishes four unified DST
+conclusions:
+\begin{enumerate}
+  \item \textbf{First \(<-1000\,\mathrm{Ha}\) He-like core and
+  \(>10\,\mathrm{keV}\) \(w,i,f\) triplet, first sub-\(1.30\) \(M\to 3d\) cliff,
+  direct RHF proof of Group-14 scandide contraction, complete dual \(3:2:1:0\)
+  Pauli ladders, and bound \(\mathrm{Ge}^{-}\):} Six-term Hylleraas crosses
+  \(-1000\,\mathrm{Ha}\) (\(-1004.155357\,\mathrm{Ha}\)), extends
+  \(2^3P^\circ<2^1S_0\) to \(+4.358\,\mathrm{eV}\), and predicts the first
+  \(>10\,\mathrm{keV}\) \(w,i,f\) triplet; universal \(3:2\) five-channel pair
+  CI closes both \(p^6\) shells to sub-fifth-percent precision
+  (\(I_{23}=2178.673\,\mathrm{eV}\), \(-0.065\%\);
+  \(I_{16}=566.833\,\mathrm{eV}\), \(-0.082\%\);
+  \(I_{15}=528.849\,\mathrm{eV}\), \(+0.180\%\)); unified \(12s+9p+6d\) RHF
+  compresses \(I_{15}/I_{14}\) below \(1.30\) (\(1.2971\)), deepens \(3d\)
+  collapse past \(+160\,\mathrm{eV}\) and below \(30\,\mathrm{pm}\), proves
+  that \(r_{\rm rms}(4s,\mathrm{Ge})=2.3937<r_{\rm rms}(3s,\mathrm{Si})=2.4075\,a_0\)
+  and \(\varepsilon_{4s}=-15.074<-14.696\,\mathrm{eV}\), closes both cationic
+  and neutral \(3:2:1:0\) Pauli ladders, reproduces selective \({}^1S_0\) CI
+  (\(1.976\) vs.\ \(2.029\,\mathrm{eV}\)), and binds half-filled
+  \(\mathrm{Ge}^{-}\;(4p^3\;{}^4S^\circ_{3/2})\) at
+  \(\mathrm{EA}_{\rm RHF}=+0.952\,\mathrm{eV}\) and
+  \(\mathrm{EA}_{2\times 2}=+1.324\,\mathrm{eV}\) (obs.\ \(1.232712\,\mathrm{eV}\))
+  while explaining why \({}^2D^\circ\) binds and \({}^2P^\circ\) unbinds.
+  \item \textbf{Seventeenth-element \([\mathrm{Ge}\,\mathrm{XVI}]\), first
+  \(>300{,}000\,\mathrm{cm}^{-1}\) \([\mathrm{Ge}\,\mathrm{XXVIII}]\),
+  \(6.32\times\) Si neutral fine structure, \(>2700\,\mathrm{ppm}\) Lamb
+  shielding, twentieth-element sub-\(4\%\) neon-core stiffening, and UHF
+  revival of \(A({}^3P_1)>0\) in \(^{73}\mathrm{Ge}\):} Parameter-free
+  Breit--Pauli pushes \([\mathrm{Ge}\,\mathrm{XXVIII}]\) past
+  \(300{,}000\,\mathrm{cm}^{-1}\), extends Cl-like \(3p^5\) to a seventeenth
+  element (\([\mathrm{Ge}\,\mathrm{XVI}]\): \(46977.8\,\mathrm{cm}^{-1}\),
+  \(\tau_{\rm M1}=0.54\,\mathrm{ms}\)), cuts \(\mathrm{Ge}\,\mathrm{III}\)'s
+  VUV dipole by \(25.5\%\) via CI interference, and reproduces neutral
+  \(\mathrm{Ge}\,\mathrm{I}\;4p^2\) splitting (\(1236.6\) vs.\
+  \(1409.96\,\mathrm{cm}^{-1}\)). Spherical UHF drops neon-core stiffening
+  below \(4\%\) for the first time (\(+3.98\%\) in \(\mathrm{Ge}^{21+}\)),
+  crosses \(2700\,\mathrm{ppm}\) Lamb shielding (\(2757.15\,\mathrm{ppm}\)),
+  and shows how negative \(4s^2\) UHF core polarization
+  (\(-0.52075\,a_0^{-3},\ -27.30\,\mathrm{T}\)) acting on
+  \(\mu_I(^{73}\mathrm{Ge})<0\) lifts DST's exact RHF zero \(A({}^3P_1)=0\)
+  to \(+20.34\,\mathrm{MHz}\) (explaining Childs and Goodman's
+  \(+15.5480\,\mathrm{MHz}\)) alongside exact \(-1:+2\) quadrupole coupling
+  (\(-44.21/+88.42\,\mathrm{MHz}\)) and \(+793.63\,\mathrm{T}\) pure contact
+  in \(\mathrm{Ge}^{3+}\).
+  \item \textbf{Neutral \(J=0\) Curie return, fifteen-element \(N=18\)
+  diamagnetism, dual Van Vleck crossover, positive neutral Pauli--Stark
+  anisotropy, and \(+17.0\%\) hardness rebound:} Closing \(J=0\) at neutral
+  \(\mathrm{Ge}\;{}^3P_0\) returns ground-state Curie magnetism to zero;
+  Langevin diamagnetism extends \(N=18\) contraction to a fifteenth element
+  (\(-2.54\times 10^{-6}\)); Van Vleck magnetism operates at both
+  \(T_{\max}=14264.1\,\mathrm{K}\) (\(\mathrm{Ge}^{15+}\)) and
+  \(T_1=801.6,\ T_2=2028.6\,\mathrm{K}\) (neutral \(\mathrm{Ge}\));
+  Pauli--Stark preserves the six-stage cationic sign law and flips neutral
+  \(\mathrm{Ge}\) cleanly positive (\(\alpha_2=+1.58\,a_0^3>0\)); and hardness
+  rebounds \(+17.0\%\) to \(\eta_{\rm chem}=3.333\,\mathrm{eV}\) alongside
+  \(C_6^{\rm L}=338.0\,\mathrm{Ha}\,a_0^6\).
+  \item \textbf{Triplet \(\mathrm{Ge}_2\), tetrahedral \(\mathrm{GeH}_4\),
+  zero-parameter sum-of-squares proof of \(z=4\) metallic unbinding,
+  diamond-cubic Ge, \(\mathrm{Si}/\mathrm{SiGe}\) quantum dots, and matched
+  even-\(Z\) statistics:} Inverted \(4p_\sigma>4p_\pi\) overlap locks
+  \(\mathrm{Ge}_2\) into triplet \(X\,{}^3\Sigma_g^-\) and eliminates planar
+  germanene/graphite; \(\mathrm{GeH}_4\) realizes DST's exact
+  \(109.4712^\circ\) tetrahedron; combining \(z=14\) argon-core breakdown
+  (\(-1131.8\,\mathrm{eV}\)) with the exact algebraic positive sum-of-squares
+  proof of global \(z=4\) metallic unbinding at \(r_c^{(28)}=1.2249\,a_0\)
+  (\(E_{\rm coh}^*(r_s)<-10.33\,\mathrm{eV/atom}\) for all \(r_s>0\)) derives
+  the Period-4 \(\mathrm{Ga}\to\mathrm{Ge}\) metal-to-semiconductor boundary
+  with zero fitted parameters, locks ambient Ge into \(Fd\bar3 m\)
+  diamond-cubic cohesion, foreshadows the \(10.6\,\mathrm{GPa}\)
+  \(\beta\text{-Sn}\) metallization and negative melting volume, connects
+  directly to DST's \(\mathrm{Si}/\mathrm{SiGe}\) \(N=6\) quantum-dot
+  architecture, and preserves matched even-\(Z\) spin statistics (\(92.25\%\)
+  bosonic isotopes including \(^{76}\mathrm{Ge}\), \(7.76\%\) fermionic
+  \(^{73}\mathrm{Ge}\)).
+\end{enumerate}
+
+\input{common/assumptions}
+
+\paragraph{Element-specific boundaries.}
+Laser photodetachment of \(\mathrm{Ge}^{-}\)~\cite{scheer1998ge}, atomic-beam
+hyperfine determinations of \(^{73}\mathrm{Ge}\)~\cite{childs1966,stone2016},
+evaluated static dipole polarizability~\cite{schwerdtfeger2019}, spectroscopic
+constants of \(\mathrm{Ge}_2\), \(\mathrm{GeH}\), and \(\mathrm{GeH}_4\), and
+diamond-cubic / high-pressure \(\beta\text{-Sn}\) solid-state
+measurements~\cite{kittel2005} are observational and literature benchmarks.
+Explicit dynamic \(3d^{10}\text{--}4s^2/4p^2\) core--valence correlation and
+scalar-relativistic contraction beyond single-reference RHF/UHF and \(2\times 2\)
+valence CI (needed to close the remaining \(-0.46\,\mathrm{eV}\) in
+\(I_1(\mathrm{Ge})\), \(+0.091\,\mathrm{eV}\) in \(\mathrm{EA}(\mathrm{Ge})\),
+Sternheimer antishielding \(1-R_{4p}\simeq 1.25\) and orbital-correlation
+refinement in \(A,B(^{73}\mathrm{Ge})\), and core--valence screening in \(4p\)
+spin--orbit intervals), relativistic intermediate-coupling shifts across
+\(\mathrm{Ge}\,\mathrm{XXVIII}\text{--}\mathrm{Ge}\,\mathrm{XXIV}\), and ab
+initio band-structure derivations of bulk Ge's \(0.66\,\mathrm{eV}\) indirect
+bandgap and \(10.6\,\mathrm{GPa}\) diamond-to-\(\beta\text{-Sn}\) enthalpy
+crossing remain assumptions under investigation.
+
+\clearpage
+\begin{thebibliography}{45}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-metals}
+Metallic Matter in Double Spacetime Theory: Unifying Explanations, Rigorous Spectral Bounds, and Falsifiable Predictions Across Extreme Regimes (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-metals.pdf}.
+
+\bibitem{dst-semiconductors}
+Semiconductors in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-semiconductors.pdf}.
+
+\bibitem{dst-hydrogen}
+The Hydrogen Atom and Molecule in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-001hydrogen.pdf}.
+
+\bibitem{dst-helium}
+The Helium Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-002helium.pdf}.
+
+\bibitem{dst-carbon}
+The Carbon Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-006carbon.pdf}.
+
+\bibitem{dst-silicon}
+The Silicon Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-014silicon.pdf}.
+
+\bibitem{dst-argon}
+The Argon Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-018argon.pdf}.
+
+\bibitem{dst-nickel}
+The Nickel Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-028nickel.pdf}.
+
+\bibitem{dst-zinc}
+The Zinc Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-030zinc.pdf}.
+
+\bibitem{dst-gallium}
+The Gallium Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-031gallium.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{ame2020}
+M.~Wang, W.~J.~Huang, F.~G.~Kondev, G.~Audi, and S.~Naimi,
+``The AME 2020 atomic mass evaluation (II). Tables, graphs and references,''
+\textit{Chin.\ Phys.\ C} \textbf{45}, 030003 (2021).
+\url{https://doi.org/10.1088/1674-1137/abddaf}.
+
+\bibitem{bohm1952}
+D.~Bohm, ``A Suggested Interpretation of the Quantum Theory in Terms of
+`Hidden' Variables. I,'' \textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\bibitem{johnson1985}
+W.~R.~Johnson and G.~Soff,
+``The Lamb shift in hydrogen-like atoms, \(1\le Z\le 110\),''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{33}, 405--446 (1985).
+\url{https://doi.org/10.1016/0092-640X(85)90010-5}.
+
+\bibitem{pekeris1958}
+C.~L.~Pekeris, ``Ground state of two-electron atoms,''
+\textit{Phys.\ Rev.} \textbf{112}, 1649--1658 (1958).
+\url{https://doi.org/10.1103/PhysRev.112.1649}.
+
+\bibitem{nist-asd}
+A.~Kramida, Yu.~Ralchenko, J.~Reader, and NIST ASD Team,
+\textit{NIST Atomic Spectra Database}, version 5.12 (2024),
+ionization energies, levels, and transition lines for Ge I--XXXII.
+\url{https://doi.org/10.18434/T4W30F}.
+
+\bibitem{sugar1993}
+J.~Sugar and A.~Musgrove,
+``Energy Levels of Germanium, Ge~I through Ge~XXXII,''
+\textit{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{22}, 1213--1278 (1993).
+\url{https://doi.org/10.1063/1.555929}.
+
+\bibitem{kaufman1986}
+V.~Kaufman and J.~Sugar,
+``Forbidden Lines in \(ns^2np^k\) Ground Configurations and \(nsnp\) Excited Configurations of Beryllium through Molybdenum Atoms and Ions,''
+\textit{J.\ Phys.\ Chem.\ Ref.\ Data} \textbf{15}, 321--426 (1986).
+\url{https://doi.org/10.1063/1.555775}.
+
+\bibitem{atomic-hf}
+E.~Clementi and C.~Roetti, \textit{Roothaan--Hartree--Fock Atomic
+Wavefunctions: Basis Functions and Their Coefficients for Ground and
+Certain Excited States of Neutral and Ionized Atoms, \(Z\le 54\)},
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{14}, 177--478 (1974).
+\url{https://doi.org/10.1016/S0092-640X(74)80016-1}.
+
+\bibitem{scheer1998ge}
+M.~Scheer, R.~C.~Bilodeau, C.~A.~Brodie, and H.~K.~Haugen,
+``Systematic study of the stable states of \(\mathrm{C}^{-}\), \(\mathrm{Si}^{-}\), \(\mathrm{Ge}^{-}\), and \(\mathrm{Sn}^{-}\) via infrared laser spectroscopy,''
+\textit{Phys.\ Rev.\ A} \textbf{58}, 2844--2856 (1998).
+\url{https://doi.org/10.1103/PhysRevA.58.2844}.
+
+\bibitem{blume1962}
+M.~Blume and R.~E.~Watson, ``Theory of Spin-Orbit Coupling in Atoms.
+I. Derivation of the Spin-Orbit Coupling Constant,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{270}, 127--143 (1962).
+\url{https://doi.org/10.1098/rspa.1962.0207}.
+
+\bibitem{blume1963}
+M.~Blume and R.~E.~Watson, ``Theory of Spin-Orbit Coupling in Atoms.
+II. Comparison of Theory with Experiment,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{271}, 565--578 (1963).
+\url{https://doi.org/10.1098/rspa.1963.0036}.
+
+\bibitem{stone2016}
+N.~J.~Stone, ``Table of nuclear electric quadrupole moments,''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{111--112}, 1--28 (2016);
+``Table of recommended nuclear magnetic dipole moments,'' INDC(NDS)-0794 (2019).
+
+\bibitem{childs1966}
+W.~J.~Childs and L.~S.~Goodman,
+``Hyperfine Structure of \(\mathrm{Ge}^{73}\) in the \({}^3P_1\) and \({}^3P_2\) Atomic States and the Nuclear Magnetic Dipole Moment of \(\mathrm{Ge}^{71}\),''
+\textit{Phys.\ Rev.} \textbf{141}, 15--24 (1966).
+\url{https://doi.org/10.1103/PhysRev.141.15}.
+
+\bibitem{schwerdtfeger2019}
+P.~Schwerdtfeger and J.~K.~Nagle,
+``2018 Table of static dipole polarizabilities of the neutral elements in the periodic table,''
+\textit{Mol.\ Phys.} \textbf{117}, 1200--1225 (2019).
+\url{https://doi.org/10.1080/00268976.2018.1535143}.
+
+\bibitem{london1930}
+F.~London, ``Zur Theorie und Systematik der Molekularkr\"afte,''
+\textit{Z.\ Phys.} \textbf{63}, 245--279 (1930).
+\url{https://doi.org/10.1007/BF01421741}.
+
+\bibitem{ashcroft1966}
+N.~W.~Ashcroft, ``Electron--ion pseudopotentials in metals,''
+\textit{Phys.\ Lett.} \textbf{23}, 48--50 (1966).
+\url{https://doi.org/10.1016/0031-9163(66)90251-4}.
+
+\bibitem{wigner1938}
+E.~Wigner, ``Effects of the electron interaction on the energy levels of
+electrons in metals,'' \textit{Trans.\ Faraday Soc.} \textbf{34}, 678--685
+(1938). \url{https://doi.org/10.1039/TF9383400678}.
+
+\bibitem{kittel2005}
+C.~Kittel, \textit{Introduction to Solid State Physics}, 8th ed.\
+(Wiley, Hoboken, 2005).
+
+\end{thebibliography}
+
+\end{document}

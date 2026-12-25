@@ -1,0 +1,296 @@
+[[quantity]]
+id = "Ge_I1"
+ion = "Ge I"
+quantity = "I1"
+value = "7.899435"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I2"
+ion = "Ge II"
+quantity = "I2"
+value = "15.934610"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I3"
+ion = "Ge III"
+quantity = "I3"
+value = "34.0576"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I4"
+ion = "Ge IV"
+quantity = "I4"
+value = "45.7155"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I5"
+ion = "Ge V"
+quantity = "I5"
+value = "90.50"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I6"
+ion = "Ge VI"
+quantity = "I6"
+value = "115.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I7"
+ion = "Ge VII"
+quantity = "I7"
+value = "144.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I8"
+ion = "Ge VIII"
+quantity = "I8"
+value = "176.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I9"
+ion = "Ge IX"
+quantity = "I9"
+value = "212.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I10"
+ion = "Ge X"
+quantity = "I10"
+value = "252.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I11"
+ion = "Ge XI"
+quantity = "I11"
+value = "285.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I12"
+ion = "Ge XII"
+quantity = "I12"
+value = "326.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I13"
+ion = "Ge XIII"
+quantity = "I13"
+value = "367"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I14"
+ion = "Ge XIV"
+quantity = "I14"
+value = "407"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I15"
+ion = "Ge XV"
+quantity = "I15"
+value = "527.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I16"
+ion = "Ge XVI"
+quantity = "I16"
+value = "567.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I17"
+ion = "Ge XVII"
+quantity = "I17"
+value = "609.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I18"
+ion = "Ge XVIII"
+quantity = "I18"
+value = "662.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I19"
+ion = "Ge XIX"
+quantity = "I19"
+value = "706.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I20"
+ion = "Ge XX"
+quantity = "I20"
+value = "743.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I21"
+ion = "Ge XXI"
+quantity = "I21"
+value = "837.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I22"
+ion = "Ge XXII"
+quantity = "I22"
+value = "880.444"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I23"
+ion = "Ge XXIII"
+quantity = "I23"
+value = "2180.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I24"
+ion = "Ge XXIV"
+quantity = "I24"
+value = "2303.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I25"
+ion = "Ge XXV"
+quantity = "I25"
+value = "2438.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I26"
+ion = "Ge XXVI"
+quantity = "I26"
+value = "2575.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I27"
+ion = "Ge XXVII"
+quantity = "I27"
+value = "2737.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I28"
+ion = "Ge XXVIII"
+quantity = "I28"
+value = "2881.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I29"
+ion = "Ge XXIX"
+quantity = "I29"
+value = "3073.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I30"
+ion = "Ge XXX"
+quantity = "I30"
+value = "3194.293"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I31"
+ion = "Ge XXXI"
+quantity = "I31"
+value = "13557.422"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_I32"
+ion = "Ge XXXII"
+quantity = "I32"
+value = "14119.446"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ge_EA"
+ion = "Ge-"
+quantity = "EA"
+value = "1.232712"
+unit = "eV"
+kind = "literature"
+cite = "scheer1998ge"
