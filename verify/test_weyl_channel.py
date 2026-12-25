@@ -138,3 +138,56 @@ def test_invalid_controls_and_preparations():
         fringe(np.eye(2), np.eye(2))
     with pytest.raises(ValueError, match="matching"):
         fringe(np.eye(3), np.eye(2)/2)
+
+
+def test_sharpened_calibration_bound_with_reference_and_saturation():
+    """Verify the tightened bound (1/2)||A†B - W||_op <= sqrt(sum(delta)/2) and saturation."""
+    rng = np.random.default_rng(314)
+    for d_l, d_e, d_r in [(2, 3, 1), (3, 5, 2), (4, 6, 3)]:
+        g = rng.normal(size=(d_l, d_l)) + 1j * rng.normal(size=(d_l, d_l))
+        w, _ = np.linalg.qr(g)
+        eigvals, u = np.linalg.eig(w)
+        a, _ = np.linalg.qr(rng.normal(size=(d_e, d_l)) + 1j * rng.normal(size=(d_e, d_l)))
+        b0, _ = np.linalg.qr(rng.normal(size=(d_e, d_l)) + 1j * rng.normal(size=(d_e, d_l)))
+        b, _ = np.linalg.qr(0.7 * (a @ w) + 0.3 * b0)
+        deltas = [
+            1.0 - (eigvals[j].conjugate() * np.vdot(a @ u[:, j], b @ u[:, j])).real
+            for j in range(d_l)
+        ]
+        sum_delta = sum(deltas)
+        dim = 2 * d_l * d_r
+        z = rng.normal(size=(dim, 3)) + 1j * rng.normal(size=(dim, 3))
+        r = z @ z.conj().T / np.linalg.norm(z) ** 2
+        r_blk = r.reshape(2, d_l, d_r, 2, d_l, d_r)
+
+        def apply_arms(arm0, arm1):
+            out = np.zeros((2, d_r, 2, d_r), dtype=complex)
+            arms = (arm0, arm1)
+            for bi in range(2):
+                for ci in range(2):
+                    m = arms[ci].conj().T @ arms[bi]
+                    out[bi, :, ci, :] = np.einsum("ki,irks->rs", m, r_blk[bi, :, :, ci, :, :])
+            return out.reshape(2 * d_r, 2 * d_r)
+
+        diff = apply_arms(a, b) - apply_arms(np.eye(d_l), w)
+        td = 0.5 * np.linalg.norm(diff, ord="nuc")
+        mid = 0.5 * np.linalg.norm(a.conj().T @ b - w, ord=2)
+        tight = min(1.0, np.sqrt(0.5 * sum_delta))
+        assert td <= mid + ABS_TOL
+        assert mid <= tight + ABS_TOL
+
+    # Exact saturation across all phase mismatches theta in (0, pi].
+    for theta in (0.1, 0.7, np.pi / 2, 2.3, np.pi):
+        delta = 1.0 - np.cos(theta)
+        k_ideal = controlled_kraus(np.array([[1.0 + 0j]]))
+        k_phase = controlled_kraus(np.array([[np.exp(1j * theta)]]))
+        plus = np.full((2, 2), 0.5, dtype=complex)
+        td = 0.5 * np.linalg.norm(apply_channel(k_phase, plus) - apply_channel(k_ideal, plus), ord="nuc")
+        assert_abs_close(td, np.sqrt(0.5 * delta))
+
+    # Linear error (1 - v)/2 = delta/2 for pure visibility loss v.
+    for v in (1.0, 0.9, 0.5, 0.0):
+        a = np.array([[1.0], [0.0]], dtype=complex)
+        b = np.array([[v], [np.sqrt(1 - v**2)]], dtype=complex)
+        mid = 0.5 * np.linalg.norm(a.conj().T @ b - np.eye(1), ord=2)
+        assert_abs_close(mid, 0.5 * (1 - v))

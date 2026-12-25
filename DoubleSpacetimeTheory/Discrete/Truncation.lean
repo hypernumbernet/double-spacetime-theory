@@ -1,4 +1,6 @@
 import DoubleSpacetimeTheory.Discrete.Refinement
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-! Problem 4 of `dst-extended-quantum-logic.tex`. The integer target is
 observed by reduction, not by preserving the angle. The moment inequalities
@@ -105,5 +107,115 @@ theorem finite_markov_bound (N B : ℕ) (w : ℕ → ℝ) (hw : ∀ j < N, 0 ≤
     (fun j => j ≠ 0 ∧ available N B ∣ j) (available N B) (fun j => min j (N - j))
   rintro j hj ⟨h0, hd⟩
   exact nonzero_distance (Nat.pos_of_ne_zero h0) (Finset.mem_range.mp hj) hd
+
+/-! ### Theorem 6.11: Sharp two-point attainment and asymptotic trade-off limit -/
+
+/-- The worst-case error `W = min(1, L/M)` is attained by the two-point law placing mass
+`p = min(1, L/M)` at `M` and `1 - p` at `0`. -/
+theorem two_point_law_attains_bound {M : ℕ} (hM : 0 < M) {L : ℝ} (hL : 0 ≤ L) :
+    let p := min 1 (L / M)
+    0 ≤ p ∧ p ≤ 1 ∧ (1 - p) + p = 1 ∧
+    (0 : ℝ) * (1 - p) + (M : ℝ) * p ≤ L ∧
+    p = min 1 (L / M) := by
+  intro p
+  have hMpos : (0 : ℝ) < M := by exact_mod_cast hM
+  refine ⟨le_min zero_le_one (div_nonneg hL hMpos.le), min_le_left _ _, by ring, ?_, rfl⟩
+  have hle : p ≤ L / M := min_le_right _ _
+  have hmul : (M : ℝ) * p ≤ (M : ℝ) * (L / M) := mul_le_mul_of_nonneg_left hle hMpos.le
+  rw [mul_div_cancel₀ L hMpos.ne'] at hmul
+  linarith
+
+/-- `oddLCM B` grows unboundedly as `B → ∞`. -/
+theorem oddLCM_tendsto_atTop : Filter.Tendsto oddLCM Filter.atTop Filter.atTop := by
+  rw [Filter.tendsto_atTop_atTop]
+  intro n
+  refine ⟨2 * n + 1, fun B hB => ?_⟩
+  have hodd : Odd (2 * n + 1) := ⟨n, rfl⟩
+  have hdvd : 2 * n + 1 ∣ oddLCM B := odd_dvd_stage hodd hB
+  have hpos : 0 < oddLCM B := by
+    have := Nat.odd_iff.mp (oddLCM_odd B); omega
+  have hle := Nat.le_of_dvd hpos hdvd
+  omega
+
+/-- Asymptotic trade-off at matched stages `K = B` (Eq. `eq:matched-product`):
+`lim_{B → ∞} C_B · W_{B, s O_B}(L)^2 = 8 R L^2 / (c π^2 s^2)`. -/
+theorem matched_ceiling_error_product_tendsto {R c L : ℝ} (hs : s = 1 ∨ s = 2)
+    (hc : 0 < c) (hL : 0 < L) :
+    let C (B : ℕ) : ℝ := 2 * R / (c * Real.sin (Real.pi / (2 * (oddLCM B : ℝ))) ^ 2)
+    let W (B : ℕ) : ℝ := min 1 (L / ((s : ℝ) * (oddLCM B : ℝ)))
+    Filter.Tendsto (fun B => C B * W B ^ 2) Filter.atTop
+      (nhds (8 * R * L ^ 2 / (c * Real.pi ^ 2 * (s : ℝ) ^ 2))) := by
+  intro C W
+  have hs_pos : (0 : ℝ) < s := by rcases hs with rfl | rfl <;> norm_num
+  have hodd_R : Filter.Tendsto (fun B : ℕ => (oddLCM B : ℝ)) Filter.atTop Filter.atTop :=
+    tendsto_natCast_atTop_atTop.comp oddLCM_tendsto_atTop
+  -- `x_B = π / (2 O_B) → 0` and `x_B > 0` for all `B`.
+  have hx_tend : Filter.Tendsto (fun B : ℕ => Real.pi / (2 * (oddLCM B : ℝ)))
+      Filter.atTop (nhds 0) := by
+    have h2 : Filter.Tendsto (fun B : ℕ => 2 * (oddLCM B : ℝ)) Filter.atTop Filter.atTop :=
+      Filter.Tendsto.const_mul_atTop (by norm_num) hodd_R
+    exact tendsto_const_nhds.div_atTop h2
+  -- `sin(x) / x → 1` as `x → 0` (from derivative of `sin` at `0`).
+  have hsin_div : Filter.Tendsto (fun x : ℝ => Real.sin x / x) (nhdsWithin 0 {0}ᶜ) (nhds 1) := by
+    have hderiv := (Real.hasDerivAt_sin 0).tendsto_slope_zero
+    simpa [Real.sin_zero, Real.cos_zero, smul_eq_mul, div_eq_inv_mul] using hderiv
+  have hx_ne : ∀ B : ℕ, Real.pi / (2 * (oddLCM B : ℝ)) ≠ 0 := by
+    intro B
+    have hpos : 0 < oddLCM B := by have := Nat.odd_iff.mp (oddLCM_odd B); omega
+    have hposR : (0 : ℝ) < oddLCM B := by exact_mod_cast hpos
+    positivity
+  have hsin_tend : Filter.Tendsto
+      (fun B : ℕ => Real.sin (Real.pi / (2 * (oddLCM B : ℝ))) /
+        (Real.pi / (2 * (oddLCM B : ℝ))))
+      Filter.atTop (nhds 1) := by
+    refine hsin_div.comp ?_
+    rw [tendsto_nhdsWithin_iff]
+    exact ⟨hx_tend, Filter.Eventually.of_forall fun B => Set.mem_compl_singleton_iff.mpr (hx_ne B)⟩
+  -- For sufficiently large `B`, `W B = L / (s * oddLCM B)`.
+  have hev_W : ∀ᶠ B in Filter.atTop, W B = L / ((s : ℝ) * (oddLCM B : ℝ)) := by
+    have hgt : ∀ᶠ B in Filter.atTop, L / s ≤ (oddLCM B : ℝ) :=
+      hodd_R.eventually_ge_atTop (L / s)
+    refine hgt.mono fun B hB => ?_
+    have hpos : 0 < oddLCM B := by have := Nat.odd_iff.mp (oddLCM_odd B); omega
+    have hposR : (0 : ℝ) < oddLCM B := by exact_mod_cast hpos
+    have hle1 : L / ((s : ℝ) * (oddLCM B : ℝ)) ≤ 1 := by
+      rw [div_le_one (mul_pos hs_pos hposR)]
+      have := (div_le_iff₀ hs_pos).mp hB
+      linarith
+    exact min_eq_right hle1
+  have hrew : ∀ᶠ B in Filter.atTop,
+      C B * W B ^ 2 =
+      (8 * R * L ^ 2 / (c * Real.pi ^ 2 * (s : ℝ) ^ 2)) /
+        (Real.sin (Real.pi / (2 * (oddLCM B : ℝ))) /
+          (Real.pi / (2 * (oddLCM B : ℝ)))) ^ 2 := by
+    refine hev_W.mono fun B hW => ?_
+    have hpos : 0 < oddLCM B := by have := Nat.odd_iff.mp (oddLCM_odd B); omega
+    have hposR : (0 : ℝ) < oddLCM B := by exact_mod_cast hpos
+    have hx_pos : 0 < Real.pi / (2 * (oddLCM B : ℝ)) := by positivity
+    have hx_lt : Real.pi / (2 * (oddLCM B : ℝ)) < Real.pi := by
+      have hge1 : (1 : ℝ) ≤ oddLCM B := by exact_mod_cast hpos
+      have : Real.pi / (2 * (oddLCM B : ℝ)) ≤ Real.pi / 2 := by
+        rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+        nlinarith [Real.pi_pos]
+      linarith [Real.pi_pos]
+    have hsin_ne : Real.sin (Real.pi / (2 * (oddLCM B : ℝ))) ≠ 0 :=
+      (Real.sin_pos_of_pos_of_lt_pi hx_pos hx_lt).ne'
+    dsimp [C]
+    rw [hW]
+    field_simp [hc.ne', hs_pos.ne', hposR.ne', Real.pi_ne_zero, hsin_ne]
+    ring
+  have hlim : Filter.Tendsto
+      (fun B : ℕ => (8 * R * L ^ 2 / (c * Real.pi ^ 2 * (s : ℝ) ^ 2)) /
+        (Real.sin (Real.pi / (2 * (oddLCM B : ℝ))) /
+          (Real.pi / (2 * (oddLCM B : ℝ)))) ^ 2)
+      Filter.atTop (nhds (8 * R * L ^ 2 / (c * Real.pi ^ 2 * (s : ℝ) ^ 2))) := by
+    have hsq := hsin_tend.pow 2
+    rw [one_pow] at hsq
+    have hdiv := Filter.Tendsto.div
+      (tendsto_const_nhds (x := 8 * R * L ^ 2 / (c * Real.pi ^ 2 * (s : ℝ) ^ 2)))
+      hsq one_ne_zero
+    rw [div_one] at hdiv
+    exact hdiv
+  exact hlim.congr' (hrew.mono fun _ h => h.symm)
 
 end DoubleSpacetimeTheory.Resolution

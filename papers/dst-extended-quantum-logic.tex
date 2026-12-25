@@ -43,42 +43,11 @@ and Two-Layer Effect Algebras}
 \maketitle
 
 \begin{abstract}
-We study arithmetic propositions on a finite dual circle, causal polarity from
-\(\Omega=\cos\beta\), and a two-layer effect algebra in Double Spacetime Theory
-(DST). On one cyclic register of dimension \(N\), we classify the binary
-divisibility tests in the position and Fourier bases. All states admit
-a joint probability model for the commuting contexts exactly when \(N\)
-is a prime power. Otherwise, for the two smallest distinct prime factors
-\(p,q\), the largest absolute CHSH score is
-\(2\sqrt{1+4\sqrt{(p-1)(q-1)}/(pq)}\). We give an attaining state,
-transport all four correlations under refinement and, for odd \(N\),
-bound discrete Wigner negativity from below using those correlations.
-Under refinement \(N\to rN\), the ordinary grid retains every angle,
-whereas two half-shifted grids are nested exactly for odd \(r\). On the ordinary
-grid the same-angle inclusion preserves a fixed test \(d\mid m\), \(d\mid N\),
-exactly when \(\gcd(d,r)=1\). A different, unital inclusion preserves all such
-tests. We construct nested null-free resolutions admitting a polarity exchange.
-We identify the discrete angle groups and their compact duals for the odd
-and doubled-odd hierarchies. Under same-angle refinement a fixed odd
-divisibility test converges strongly to the identity, whereas its Fourier
-conjugate retains a nontrivial subgroup average for every odd divisor greater
-than one. On the doubled branch a noncommuting pair survives at modulus two.
-For a fixed geometric setting we characterize finite-dimensional probabilities
-that are independent of the ensemble decomposition. The light-cone filter is
-quadratic in a spinor but linear in its density matrix. For a chosen finite
-Weyl operator, preservation of spin populations and one phase-matched
-calibration per eigenbasis vector determine a unique CPTP readout, even
-on correlated inputs. We bound its error from imperfect calibration.
-With a fresh spin, its two transverse coordinates recover the lattice
-state and both families of divisibility probabilities across settings.
-For binary responses
-reweighted separately on each ensemble member, we compute the exact discrepancy
-between two preparations and exhibit its dependence on signed time.
-For an integer observed modulo the resolution, we separate finite
-false positives from nonzero labels observed as zero. At matched cutoffs
-the worst error under a fixed positive first-moment budget decays as
-the inverse square root of the return-time ceiling. Every fixed law
-with finite first absolute moment has faster decay.
+We investigate three interconnected structures in Double Spacetime Theory (DST): arithmetic propositions on a finite dual circle, causal polarity induced by the signed time factor \(\Omega=\cos\beta\), and a two-layer effect algebra connecting the finite-dimensional dual interior to observations on the flat usual chart. On a single cyclic register of dimension \(N\), we classify the binary divisibility tests in the position and Fourier bases. Two divisibility projections \(P_d\) and \(Q_e\) commute—and satisfy the distributive law in the projection lattice—if and only if \(de\mid N\); whenever \(de\nmid N\), an explicit coset-average vector witnesses the failure of distributivity. Every quantum state admits a noncontextual joint probability model for all commuting divisibility contexts if and only if \(N\) is a prime power. Otherwise, letting \(p<q\) denote the two smallest distinct prime factors of \(N\), the largest absolute Clauser--Horne--Shimony--Holt (CHSH) score over all compatible divisibility settings and states is \(2\sqrt{1+4\sqrt{(p-1)(q-1)}/(pq)}\). We construct an explicit attaining state, show how all four joint distributions transport under same-angle refinement, and, for odd \(N\), bound discrete Wigner negativity from below using those four correlations while proving that odd same-angle refinement copies the discrete Wigner function across frequency lifts and strictly preserves its negative mass.
+
+Under resolution refinement \(N\to rN\), the ordinary angle grid retains every coarse angle for every positive integer \(r\), whereas two half-shifted grids are nested if and only if \(r\) is odd. On the ordinary grid, the same-angle isometry preserves a fixed position divisibility test \(d\mid m\) (with \(d\mid N\)) if and only if \(\gcd(d,r)=1\), whereas a unital block amplification preserves every such test together with ambient orthocomplements. We construct two nested null-free resolution hierarchies, the odd branch \(O_B\) and the doubled-odd branch \(E_B=2O_B\), determine the exact dimensions of the positive-time and negative-time subspaces for every \(4\nmid N\), and show how the half-turn polarity involution on the doubled branch acts on divisibility projections and the optimal CHSH operator. We identify the discrete angle groups and compact Pontryagin duals of both hierarchies: under same-angle refinement every fixed odd position test converges strongly to the identity, whereas its Fourier conjugate retains a nontrivial subgroup average for every divisor greater than one, and a noncommuting projection pair survives at modulus two on the doubled branch.
+
+For a fixed geometric setting on the usual chart, we prove that finite-dimensional response probabilities are independent of the ensemble decomposition if and only if they arise from a unique linear effect, and we show that the DST light-cone filter is quadratic in a spinor amplitude yet linear in its density matrix. For any chosen finite Weyl operator, preservation of spin populations in the \(Z\) basis together with one phase-matched calibration per eigenbasis vector selects a unique completely positive trace-preserving (CPTP) readout channel, even on correlated spin--lattice inputs. Exploiting exact diagonal cancellation, we establish a sharp trace-distance stability bound \(\min\{1,\sqrt{\tfrac{1}{2}\sum_j \delta_j}\}\) (with an intermediate operator-norm bound \(\tfrac{1}{2}\|A^\dagger B-W\|_{\mathrm{op}}\)) that holds even in the presence of an untouched reference system and is saturated for every single-eigenvalue phase mismatch. Preparing a fresh spin recovers both families of divisibility probabilities and reconstructs the single-axis lattice state across Weyl settings. For binary responses reweighted separately on each ensemble member, we derive the exact preparation discrepancy and determine its dependence on signed time. Finally, for an integer target observed modulo \(N\), we separate finite false positives from nonzero integers observed as zero, prove that at matched cutoffs the worst-case integer error under a fixed first-moment budget decays as the inverse square root of the return-time ceiling, and show that every fixed probability law with finite first absolute moment decays strictly faster.
 \end{abstract}
 
 \tableofcontents
@@ -285,18 +254,36 @@ The projections commute on its orthogonal complement within the coset.
 Taking the commutator on the plane proves the norm and the converse.
 \end{proof}
 
-In particular, if \(p^a\) exactly divides \(N\), the two tests at
-the same power \(p^k\) fail to commute precisely for \(2k>a\).
-In that case the plane above witnesses failure of distributivity:
+In particular, if a prime power \(p^a\) is the exact power of \(p\) dividing \(N\), the position and Fourier divisibility tests at the same power \(p^k\) fail to commute precisely when \(2k>a\). More generally, noncommutativity is both necessary and sufficient for the failure of distributivity between \(P_d\) and \(Q_e\) in the full projection lattice \(\mathcal{L}(\mathcal{H}_N)\).
+
+\begin{proposition}[Failure of distributivity for noncommuting divisibility tests]
+\label{prop:distributivity-failure}
+Let \(d,e\mid N\). The projections \(P_d\) and \(Q_e\) satisfy the distributive identity
+\begin{equation}
+  P_d\wedge\bigl(Q_e\vee Q_e^{\perp}\bigr)
+  =
+  \bigl(P_d\wedge Q_e\bigr)
+  \vee
+  \bigl(P_d\wedge Q_e^{\perp}\bigr)
+  \label{eq:distributivity}
+\end{equation}
+in \(\mathcal{L}(\mathcal{H}_N)\) if and only if \(de\mid N\). Whenever \(de\nmid N\), the nonzero vector \(v_0:=P_d u_0\) supported on the selected sites of the zero coset of \(\langle N/e\rangle\) lies in \(\operatorname{ran}(P_d)\) yet is orthogonal to both \(\operatorname{ran}(P_d)\cap\operatorname{ran}(Q_e)\) and \(\operatorname{ran}(P_d)\cap\operatorname{ran}(Q_e^{\perp})\), so the left-hand side of Eq.~\eqref{eq:distributivity} strictly dominates the right-hand side.
+\end{proposition}
+\begin{proof}
+If \(de\mid N\), then Proposition~\ref{prop:arithmetic-pair} shows that \(P_d\) and \(Q_e\) commute; hence \(P_d\wedge Q_e=P_d Q_e\) and \(P_d\wedge Q_e^{\perp}=P_d(I-Q_e)\) are orthogonal projections summing to \(P_d=P_d\wedge I=P_d\wedge(Q_e\vee Q_e^{\perp})\), which establishes Eq.~\eqref{eq:distributivity}.
+
+Conversely, suppose that \(de\nmid N\), and write \(h=N/e\). Then \(d\nmid h\), so \(e>1\) and the site \(h\bmod N\) belongs to the zero coset of \(\langle h\rangle\) while failing the position test \(P_d\). Let \(v_0\) be the indicator vector of \(\{m\in\mathbb{Z}/N\mathbb{Z}: d\mid m\text{ and }h\mid m\}\) (proportional to \(P_d u_0\)). Because \(m=0\) satisfies both divisibility conditions, \(v_0\) is nonzero and satisfies \(P_d v_0=v_0\). Take any vector \(v\in\operatorname{ran}(P_d)\cap\operatorname{ran}(Q_e)\). Since \(P_d v=v\) and \(d\nmid h\), the component of \(v\) at site \(h\) vanishes. Since \(Q_e v=v\), the vector \(v\) is constant on each coset of \(\langle h\rangle\); consequently \(v\) vanishes at every site of the zero coset, so \(\langle v_0,v\rangle=0\). Next, take any vector \(w\in\operatorname{ran}(P_d)\cap\operatorname{ran}(Q_e^{\perp})\). Because \(Q_e w=0\), the zero-site entry of \(Q_e w\) gives \(e^{-1}\sum_{h\mid m} w_m=0\). Since \(P_d w=w\), the entries \(w_m\) vanish unless \(d\mid m\), whence \(\langle v_0,w\rangle=\sum_{d\mid m,\,h\mid m} w_m=0\). Thus \(v_0\) belongs to \(\operatorname{ran}(P_d)=\operatorname{ran}(P_d\wedge(Q_e\vee Q_e^{\perp}))\) while being orthogonal to the closed span \(\operatorname{ran}((P_d\wedge Q_e)\vee(P_d\wedge Q_e^{\perp}))\), proving that Eq.~\eqref{eq:distributivity} fails.
+\end{proof}
+
+In particular, for \(P_{p,k}^{(X)}\) and \(\widetilde{P}_{p,k}^{(Z)}\) with \(2k>a\), Proposition~\ref{prop:distributivity-failure} yields the strict inequality
 \begin{equation}
   P_{p,k}^{(X)}\wedge\bigl(\widetilde{P}_{p,k}^{(Z)}\vee(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
   \neq
   \bigl(P_{p,k}^{(X)}\wedge\widetilde{P}_{p,k}^{(Z)}\bigr)
   \vee
-  \bigl(P_{p,k}^{(X)}\wedge(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
+  \bigl(P_{p,k}^{(X)}\wedge(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr).
 \end{equation}
-On the plane the left side is a line and the right side is zero.
-This arithmetic complementarity by itself does not imply contextuality.
+On the two-dimensional active plane of Proposition~\ref{prop:arithmetic-pair}, the left-hand side is a one-dimensional line whereas the right-hand side is zero. Nevertheless, this arithmetic complementarity by itself does not imply measurement contextuality.
 
 \subsection{When the divisibility tests admit a joint model}
 \label{sec:arithmetic-contexts}
@@ -362,14 +349,51 @@ The operator \(H_{\Omega}\) remains Hermitian in the negative-time region \(\Ome
 
 \begin{definition}[Causal polarity and time-reversal involution]
 \label{def:polarity}
-For each lattice site \(m\) of a discrete dual circle satisfying \(4\nmid N\), define the causal-polarity map \(\sigma:\mathbb{Z}/N\mathbb{Z}\to\{+1,-1\}\) by \(\sigma(m):=\operatorname{sgn}(\cos\beta_{m})\). The frame-angle state space then decomposes as a direct sum of a positive-time subspace \(\mathcal{H}_{+}\) and a negative-time subspace \(\mathcal{H}_{-}\),
+For each lattice site \(m\) of a discrete dual circle satisfying \(4\nmid N\), define the causal-polarity map \(\sigma:\mathbb{Z}/N\mathbb{Z}\to\{+1,-1\}\) by \(\sigma(m):=\operatorname{sgn}(\cos\beta_{m})\), where \(\beta_{m}=2\pi m/N\). The frame-angle state space then decomposes as an orthogonal direct sum of a positive-time subspace \(\mathcal{H}_{+}\) and a negative-time subspace \(\mathcal{H}_{-}\),
 \begin{equation}
   \ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}.
 \end{equation}
-When \(N\equiv2\pmod4\), define \(A_N|m\rangle=|m+N/2\bmod N\rangle\). This unitary involution exchanges the summands because \(\cos(\beta_m+\pi)=-\cos\beta_m\). On a chosen axis, tensoring with identities on the other factors defines the polarity reversal \(\tau(P)=A_N P A_N^\dagger\).
+When \(N\equiv2\pmod4\), define the half-turn shift \(A_N|m\rangle=|m+N/2\bmod N\rangle\). This operator is both unitary and self-adjoint (\(A_N^\dagger=A_N\), \(A_N^2=I\)), and it exchanges \(\mathcal{H}_+\) with \(\mathcal{H}_-\) because \(\cos(\beta_m+\pi)=-\cos\beta_m\). On a chosen axis of \(\mathcal{H}_{\mathrm{dual}}(N)\), tensoring \(A_N\) with identity operators on the remaining factors defines the polarity-reversal involution \(\tau(P)=A_N P A_N^\dagger\).
 \end{definition}
 
-The decomposition alone does not imply exchange: for odd \(N\) the two dimensions sum to an odd number, so no unitary or antiunitary can exchange them. On the even branch \(\tau\) fixes the identity, unlike orthocomplementation. Identifying this finite half-turn with a representation of the algebraic dual map \(X\mapsto Xi\) requires a separate construction.
+The dimensions of the two polarity subspaces and the algebraic action of the half-turn involution on divisibility projections are completely determined by the residue of \(N\) modulo four.
+
+\begin{proposition}[Polarity dimensions and half-turn action on arithmetic tests]
+\label{prop:polarity-algebra}
+Let \(N>4\) satisfy \(4\nmid N\).
+\begin{enumerate}
+  \item Every site \(m\in\mathbb{Z}/N\mathbb{Z}\) satisfies \(|\cos\beta_m|\ge\sin\delta_N>0\), and the dimensions of \(\mathcal{H}_+\) and \(\mathcal{H}_-\) satisfy \(\dim\mathcal{H}_++\dim\mathcal{H}_-=N\) with exact values
+  \begin{equation}
+    (\dim\mathcal{H}_+,\dim\mathcal{H}_-)
+    =
+    \begin{cases}
+      (N/2,\ N/2) & \text{if } N\equiv 2\pmod 4,\\
+      ((N+1)/2,\ (N-1)/2) & \text{if } N\equiv 1\pmod 4,\\
+      ((N-1)/2,\ (N+1)/2) & \text{if } N\equiv 3\pmod 4.
+    \end{cases}
+    \label{eq:polarity-dims}
+  \end{equation}
+  Consequently, when \(N\) is odd, \(\dim\mathcal{H}_+\neq\dim\mathcal{H}_-\), so no unitary or antiunitary operator on \(\mathcal{H}_N\) can exchange \(\mathcal{H}_+\) and \(\mathcal{H}_-\).
+  \item When \(N\equiv 2\pmod 4\), the half-turn involution \(\tau(P)=A_N P A_N^\dagger\) fixes the identity operator, fixes every odd-divisor position projection \(P_u\) (\(u\mid N\) odd), and fixes every Fourier divisibility projection \(Q_e\) (\(e\mid N\)):
+  \begin{equation}
+    \tau(P_u)=P_u \quad (u\mid N\text{ odd}),\qquad
+    \tau(Q_e)=Q_e \quad (e\mid N).
+    \label{eq:half-turn-invariants}
+  \end{equation}
+  In contrast, for every even divisor \(d\mid N\), the image \(\tau(P_d)\) is orthogonal to \(P_d\), i.e., \(\tau(P_d)P_d=0\); in particular, at modulus two the half-turn exchanges \(P_2\) with its orthocomplement and flips the corresponding reflection:
+  \begin{equation}
+    \tau(P_2)=I-P_2,\qquad \tau(A_2)=-A_2.
+    \label{eq:half-turn-mod2}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For part~1, any site \(0\le m<N\) satisfies \(\cos(2\pi m/N)>0\) if and only if \(4m<N\) or \(3N<4m\), and \(\cos(2\pi m/N)<0\) if and only if \(N<4m<3N\). When \(4\nmid N\), neither \(4m=N\) nor \(4m=3N\) occurs; moreover, \(|4m-N|\) and \(|4m-3N|\) are at least \(1\) when \(N\) is odd and at least \(2\) when \(N\equiv2\pmod 4\). Therefore every angle \(\beta_m=2\pi m/N\) stays at distance at least \(\delta_N\) from the null angles \(\pi/2\) and \(3\pi/2\), giving \(|\cos\beta_m|\ge\sin\delta_N>0\). Counting integers \(m\) in the interval \(N<4m<3N\) yields \(\dim\mathcal{H}_-=\lfloor(3N+3)/4\rfloor-\lfloor N/4\rfloor-1\), which reduces modulo four to Eq.~\eqref{eq:polarity-dims}.
+
+For part~2, assume \(N\equiv 2\pmod 4\), so that \(N/2\) is odd. Since \(A_N=X_N^{N/2}\) is a shift operator, it commutes with every shift \(X_N^{jh}\) and hence, by the shift-average formula of Proposition~\ref{prop:arithmetic-pair}, fixes every Fourier projection \(Q_e\). For an odd divisor \(u\mid N\), coprimality of \(u\) and \(2\) implies \(u\mid N/2\), so \(u\mid(m+N/2)\) is equivalent to \(u\mid m\), which gives \(\tau(P_u)=P_u\). Conversely, because \(N/2\) is odd, adding \(N/2\bmod N\) reverses the parity of every residue class, so \(2\mid(m+N/2)\) holds if and only if \(2\nmid m\); this yields \(\tau(P_2)=I-P_2\) and \(\tau(A_2)=2\tau(P_2)-I=-A_2\). Finally, any even divisor \(d\mid N\) satisfies \(P_d=P_2 P_d=P_d P_2\), whence \(\tau(P_d)P_d=\tau(P_d)\tau(P_2)P_2 P_d=0\) because \(\tau(P_2)P_2=(I-P_2)P_2=0\).
+\end{proof}
+
+On the even null-free branch, \(\tau\) fixes the identity operator, in contrast to orthocomplementation \(P\mapsto P^\perp\). Identifying this finite half-turn on the dual circle with a representation of the algebraic dual map \(X\mapsto Xi\) in \(\mathrm{Cl}(3,1)\) requires a separate construction.
 
 \subsection{Bidirectional Temporal Modalities Guaranteed by the Horizonless Condition}
 \label{sec:temporal}
@@ -479,57 +503,80 @@ The last test measures the spin along
 It fixes a relative phase, not a joint input-output law.
 \end{definition}
 
-\begin{theorem}[Uniqueness from basis calibration]
+\begin{theorem}[Uniqueness and sharp stability from basis calibration]
 \label{thm:calibrated}
-These tests determine the channel on every joint input \(R\):
+The readout axioms of Definition~\ref{def:readout} uniquely determine the channel \(\mathcal C\) on every joint spin--lattice input \(R\):
 \begin{equation}
  \mathcal C_W(R)=\operatorname{Tr}_L(U_W R U_W^\dagger),\qquad
  U_W=|0\rangle\langle0|\otimes I_L+|1\rangle\langle1|\otimes W .
  \label{eq:controlled-weyl}
 \end{equation}
-If the first two axioms hold exactly but the last test has deficit
-\(\delta_j=1-\operatorname{Re}(\overline{\lambda_j}z(D_j))\), then
+Suppose instead that the first two axioms hold exactly (so \(\mathcal C\) is represented by two lattice-to-environment isometries \(A,B\)) while the third axiom has eigenbasis deficits \(\delta_j=1-\operatorname{Re}(\overline{\lambda_j}z(D_j))\ge 0\). Then for every joint state \(R\) on spin and lattice, and likewise for \((\mathcal C\otimes\mathrm{id}_{\mathrm{ref}})(R)\) with any untouched finite reference system,
 \begin{equation}
  \tfrac12\|\mathcal C(R)-\mathcal C_W(R)\|_1
- \le \min\left\{1,\sqrt{2\sum_j\delta_j}\right\}.
+ \le \tfrac12\|A^\dagger B-W\|_{\mathrm{op}}
+ \le \tfrac12\|B-AW\|_{\mathrm{op}}
+ \le \min\!\left\{1,\sqrt{\tfrac12\sum_j\delta_j}\right\}.
  \label{eq:calibration-bound}
 \end{equation}
-The bound also holds with an untouched finite reference system.
+Moreover, the square-root bound in Eq.~\eqref{eq:calibration-bound} is sharp: for a single-eigenvalue phase mismatch \(\theta\in[0,\pi]\) with \(\delta_0=1-\cos\theta\), the trace distance attains \(\tfrac12|e^{i\theta}-1|=\sqrt{\delta_0/2}\) identically.
 \end{theorem}
 \begin{proof}
-Stack any Kraus family \(K_a\) of \(\mathcal C\) into the isometry
-\(Vv=\sum_a K_a v\otimes|a\rangle\). The wrong-spin probability on
-each basis input is the squared norm of its wrong-spin component.
-It vanishes, so by linearity there are isometries \(A,B\) from \(L\)
-to the environment with
+Stack any Kraus family \(\{K_a\}\) of \(\mathcal C\) into the Stinespring isometry \(Vv=\sum_a K_a v\otimes|a\rangle\). For each spin value \(b\in\{0,1\}\) and lattice eigenbasis vector \(e_j\), the wrong-spin probability on input \(|b\rangle\otimes e_j\) is \(\sum_a \|\langle\bar b|K_a(|b\rangle\otimes e_j)\|^2\), where \(\bar b=1-b\). By Axiom~2 this sum vanishes, so every cross-spin Kraus block vanishes identically. By linearity there exist two isometries \(A,B:L\to\mathcal H_{\mathrm{env}}\) (satisfying \(A^\dagger A=I_L\) and \(B^\dagger B=I_L\)) such that
 \[
  V(|0\rangle\otimes v)=|0\rangle\otimes Av,\qquad
  V(|1\rangle\otimes v)=|1\rangle\otimes Bv .
 \]
-In particular \(z(D_j)=\langle Ae_j,Be_j\rangle\), with the inner
-product linear in the second argument. Hence
+For any joint input \(R\) written in spin blocks \(R_{bc}=(\langle b|\otimes I_L)R(|c\rangle\otimes I_L)\), tracing out the environment gives
+\[
+ \mathcal C(R)=
+ \begin{pmatrix}
+  \operatorname{Tr}(A^\dagger A R_{00}) & \operatorname{Tr}(B^\dagger A R_{01})\\
+  \operatorname{Tr}(A^\dagger B R_{10}) & \operatorname{Tr}(B^\dagger B R_{11})
+ \end{pmatrix}
+ =
+ \begin{pmatrix}
+  \operatorname{Tr} R_{00} & \operatorname{Tr}(B^\dagger A R_{01})\\
+  \operatorname{Tr}(A^\dagger B R_{10}) & \operatorname{Tr} R_{11}
+ \end{pmatrix}.
+\]
+On the calibration state \(|+\rangle\otimes e_j\) one has \(R_{10}=\tfrac12|e_j\rangle\langle e_j|\), so \(z(D_j)=\langle Ae_j,Be_j\rangle\) (with the inner product linear in the second argument). Because \(A,B\) are isometries and \(We_j=\lambda_j e_j\) with \(|\lambda_j|=1\),
 \begin{equation}
- \|(B-AW)e_j\|^2=2-2\operatorname{Re}
-       \langle AWe_j,Be_j\rangle=2\delta_j .
+ \|(B-AW)e_j\|^2
+ =\|Be_j\|^2+\|AWe_j\|^2-2\operatorname{Re}\langle AWe_j,Be_j\rangle
+ =2-2\operatorname{Re}(\overline{\lambda_j}z(D_j))=2\delta_j .
  \label{eq:arm-deficit}
 \end{equation}
-At zero deficit \(B=AW\), so \(V=(I_2\otimes A)U_W\). Discarding
-the environment removes the common isometry \(A\). Conversely,
-Eq.~\eqref{eq:controlled-weyl} meets the tests: its Kraus operators
-\(K_j=(I_2\otimes\langle e_j|)U_W\) satisfy
-\(\sum_j K_j^\dagger K_j=U_W^\dagger U_W=I\), and its calibrated spin
-is \((|0\rangle+\lambda_j|1\rangle)/\sqrt2\).
+At zero deficit (\(\delta_j=0\) for every \(j\)), Eq.~\eqref{eq:arm-deficit} forces \(B=AW\), whence \(A^\dagger B=A^\dagger A W=W\) and \(\mathcal C(R)=\mathcal C_W(R)\) for every joint input \(R\). Conversely, the canonical channel \(\mathcal C_W\) satisfies all three axioms: its Kraus operators \(K_j=(I_2\otimes\langle e_j|)U_W\) satisfy \(\sum_j K_j^\dagger K_j=U_W^\dagger U_W=I\), preserve the \(Z\) basis on each \(|b\rangle\otimes e_j\), and map \(|+\rangle\otimes e_j\) to the pure spin state \((|0\rangle+\lambda_j|1\rangle)/\sqrt2\), which has \(z(D_j)=\lambda_j\).
 
-For imperfect calibration compare \(V\) with \(V_0=(I_2\otimes A)U_W\).
-Their operator-norm distance is \(\|B-AW\|_{\rm op}\), bounded by the
-Hilbert--Schmidt norm in Eq.~\eqref{eq:arm-deficit} summed in quadrature.
-Expand \(VRV^\dagger-V_0RV_0^\dagger\) as
-\((V-V_0)RV^\dagger+V_0R(V-V_0)^\dagger\).
-Each term has trace norm at most \(\|V-V_0\|_{\rm op}\) since
-\(\|R\|_1=1\). Partial trace contracts trace distance, and tensoring
-the isometries with an identity preserves their operator-norm distance.
-This proves Eq.~\eqref{eq:calibration-bound}.
+Now consider imperfect calibration in the presence of an arbitrary untouched finite reference system \(\mathcal H_{\mathrm{ref}}\) (which may be one-dimensional). Decomposing a joint state \(R\) on \(\mathbb C^2\otimes L\otimes\mathcal H_{\mathrm{ref}}\) into spin blocks \(R_{bc}\) acting on \(L\otimes\mathcal H_{\mathrm{ref}}\), the diagonal blocks of \(\Delta:=(\mathcal C\otimes\mathrm{id}_{\mathrm{ref}})(R)-(\mathcal C_W\otimes\mathrm{id}_{\mathrm{ref}})(R)\) cancel identically because \(A^\dagger A=B^\dagger B=W^\dagger W=I_L\):
+\[
+ \Delta=
+ \begin{pmatrix}
+  0 & \Phi^\dagger\\
+  \Phi & 0
+ \end{pmatrix},
+ \qquad
+ \Phi=\operatorname{Tr}_L\!\bigl(((A^\dagger B-W)\otimes I_{\mathrm{ref}})R_{10}\bigr).
+\]
+Consequently \(\tfrac12\|\Delta\|_1=\|\Phi\|_1\). Partial trace contracts trace norm, so
+\[
+ \|\Phi\|_1
+ \le \|((A^\dagger B-W)\otimes I_{\mathrm{ref}})R_{10}\|_1
+ \le \|A^\dagger B-W\|_{\mathrm{op}}\|R_{10}\|_1 .
+\]
+Because \(R\ge0\) has unit trace, its off-diagonal block satisfies \(\|R_{10}\|_1\le\sqrt{\operatorname{Tr}(R_{00})\operatorname{Tr}(R_{11})}\le\tfrac12(\operatorname{Tr}R_{00}+\operatorname{Tr}R_{11})=\tfrac12\). (Indeed, for any unitary \(U\) in the polar decomposition of \(R_{10}\), positivity of \(\operatorname{Tr}[(I\oplus (-U^\dagger))R(I\oplus (-U))]\) and rescaling of the blocks yield \(|\operatorname{Tr}(U^\dagger R_{10})|\le\sqrt{\operatorname{Tr}R_{00}\operatorname{Tr}R_{11}}\).) Furthermore, \(A^\dagger A=I_L\) implies \(A^\dagger B-W=A^\dagger(B-AW)\), and since \(\|A^\dagger\|_{\mathrm{op}}=1\) we obtain
+\[
+ \|A^\dagger B-W\|_{\mathrm{op}}
+ \le \|B-AW\|_{\mathrm{op}}
+ \le \|B-AW\|_{\mathrm{HS}}
+ =\sqrt{\sum_j\|(B-AW)e_j\|^2}
+ =\sqrt{2\sum_j\delta_j}.
+\]
+Combining these inequalities with the universal trace-distance ceiling \(\tfrac12\|\Delta\|_1\le1\) proves Eq.~\eqref{eq:calibration-bound}. Finally, for a one-dimensional lattice with \(W=1\), \(A=1\), \(B=e^{i\theta}\) (\(\theta\in[0,\pi]\)), and input \(R=|+\rangle\langle+|\), the deficit is \(\delta_0=1-\cos\theta\) while \(\tfrac12\|\mathcal C(R)-\mathcal C_W(R)\|_1=\tfrac12|e^{i\theta}-1|=\sqrt{(1-\cos\theta)/2}=\sqrt{\delta_0/2}\), establishing sharpness across the entire range \(\delta_0\in[0,2]\).
 \end{proof}
+
+Notice also how the intermediate operator-norm bound in Eq.~\eqref{eq:calibration-bound} separates pure visibility loss from coherent phase error: for uniform spin dephasing \(B=vAW+\sqrt{1-v^2}\,A_\perp\) with \(A^\dagger A_\perp=0\) and \(v\in[0,1]\), every eigenbasis deficit equals \(\delta_j=1-v\), yet \(A^\dagger B-W=-(1-v)W\), so the intermediate bound yields the linear trace-distance estimate \(\tfrac12(1-v)=\tfrac12\delta_j\) rather than a square-root scaling.
 
 \paragraph{What the geometry does not fix.}
 The Weyl pair supplies the phase labels, not the apparatus calibration.
@@ -727,12 +774,18 @@ In the basis \(\Phi_-=(|00\rangle-|11\rangle)/\sqrt2\),
 \]
 Since \(x^2+y^2=M_N^2\) and \(y>0\), normalizing
 \((M_N+x)\Phi_-+y\Psi_+\) gives a state with score \(+M_N\).
-At \(N=6\) its correlations are
+At \(N=6\), the four cross correlations of this attaining state are
 \[
  (E_{ij})=\frac1{\sqrt3}
  \begin{pmatrix}1&1\\\sqrt2&-\sqrt2\end{pmatrix},
  \qquad S=2(1+\sqrt2)/\sqrt3\simeq2.787694 .
 \]
+On the even null-free branch \(N\equiv2\pmod 4\) (where the smallest prime factor is \(p=2\) with \(a=1\) and the second smallest prime factor \(q\) is odd), the half-turn polarity involution \(\tau(O)=A_N O A_N^\dagger\) of Proposition~\ref{prop:polarity-algebra} preserves \(B_2\), \(A_{q^b}\), and \(B_q\) while negating \(A_2\). Consequently, the optimal CHSH operator \(H=A_2(A_{q^b}+B_q)+B_2(A_{q^b}-B_q)\) transforms according to
+\begin{equation}
+  A_N H A_N^\dagger = -A_2(A_{q^b}+B_q)+B_2(A_{q^b}-B_q).
+  \label{eq:half-turn-chsh}
+\end{equation}
+Thus causal-polarity reversal flips the signs of the two position-based correlations \(E_{00}\) and \(E_{01}\) while preserving the full spectrum of \(H\) and the maximum attainable violation \(M_N\).
 
 \paragraph{Four measurement settings.}
 On repeated preparations use the same two binary tests for each label
@@ -782,12 +835,7 @@ ordinary divisibility signs on phase space. The pointwise CHSH score
 has magnitude two, so the triangle inequality proves the claim.
 \end{proof}
 
-At \(N=15\), the settings \((3,3,5,5)\) give \(M_{15}\simeq2.648960\),
-certifying negative mass of at least \(0.1622\) for the attaining state.
-The general signed-weight argument also appears in qudit Bell tests
-\cite{meyer}. Here the relevant step is the mixed-marginal identity
-for a composite cyclic register. This is a sufficient witness of
-negativity, not a converse or a claim of computational speedup.
+At \(N=15\), the optimal settings \((3,3,5,5)\) give \(M_{15}\simeq2.648960\), certifying a discrete Wigner negative mass of at least \((M_{15}-2)/4\simeq0.16224\), whereas direct evaluation of the attaining state yields \(\mathcal N(W_\rho)\simeq1.11968\). Similarly, at \(N=21\) the settings \((3,3,7,7)\) give \(M_{21}\simeq2.57669\) with lower bound \(0.14417\) and actual negative mass \(1.37650\), and at \(N=35\) the settings \((5,5,7,7)\) give \(M_{35}\simeq2.49791\) with lower bound \(0.12448\) and actual negative mass \(1.91121\). The general signed-weight argument also appears in qudit Bell tests \cite{meyer}; here the essential arithmetic step is the mixed-marginal identity for a composite cyclic register. Proposition~\ref{prop:arith-wigner} provides a sufficient witness of Wigner negativity, not a converse and not a claim of computational speedup.
 
 \section{Mathematical Problems and Boundary Conditions}
 \label{sec:problems}
@@ -853,13 +901,33 @@ as is \(t_{rN}(rd,e)=t_N(d,e)\), proving the norm assertion by
 Eq.~\eqref{eq:arith-fixed}.
 \end{proof}
 
-For \(6\to18\), keeping \((2,2,3,3)\) fixed makes the second pair
-commute since \(3\cdot3\mid18\). Even reoptimizing the state gives
-at most two. On the embedded maximizing state \(P_3\) now acts as
-identity, and the first logical qubit has zero \(Z\) and \(X\) means.
-Only \(E_{01}-E_{11}\) remains, giving \(M_6/2\).
-The transported settings \((6,2,9,3)\) retain \(M_6\); so does
-\((2,2,9,3)\) on the embedded state since \(2\) is coprime to \(3\).
+For the refinement \(6\to18\), keeping the four settings \((2,2,3,3)\) fixed makes the second pair commute because \(3\cdot3\mid18\), so even reoptimizing the state yields a CHSH score of at most two. On the embedded maximizing state \(J\rho J^\dagger\), the fixed projection \(P_3\) acts as the identity, and the first logical qubit has zero \(Z\) and \(X\) expectations; only \(E_{01}-E_{11}\) survives, giving \(M_6/2\). In contrast, the rescaled settings \((6,2,9,3)\) retain the full score \(M_6\), and so does \((2,2,9,3)\) on the embedded state because \(2\) is coprime to \(3\).
+
+On the odd null-free hierarchy, every refinement ratio \(r\) is odd, and the same-angle isometry \(J\) also transports the discrete Wigner function of Section~\ref{sec:arithmetic-chsh} in closed form.
+
+\begin{proposition}[Odd-refinement transport of the discrete Wigner function]
+\label{prop:wigner-transport}
+Let \(N\) and \(r\) be odd positive integers, and let \(J=J_{N,rN}:\mathcal H_N\to\mathcal H_{rN}\) be the same-angle isometry \(J|m\rangle=|rm\rangle\). For every density matrix \(\rho\) on \(\mathcal H_N\) and every phase-space point \((x,k)\in(\mathbb Z/rN\mathbb Z)^2\),
+\begin{equation}
+  W_{J\rho J^\dagger}(x,k)
+  =
+  \begin{cases}
+    \dfrac{1}{r}\,W_\rho(x/r,\ k\bmod N) & \text{if } r\mid x,\\[6pt]
+    0 & \text{if } r\nmid x.
+  \end{cases}
+  \label{eq:wigner-transport}
+\end{equation}
+Consequently, the discrete Wigner negative mass is strictly invariant under every odd same-angle refinement:
+\begin{equation}
+  \mathcal N(W_{J\rho J^\dagger})=\mathcal N(W_\rho).
+  \label{eq:wigner-invariance}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For any \(a,b\in\mathbb Z/rN\mathbb Z\), the embedded state satisfies \(\langle a|J\rho J^\dagger|b\rangle=\langle a/r|\rho|b/r\rangle\) if both \(r\mid a\) and \(r\mid b\), and vanishes otherwise. Because \(r\) is odd, \(2\) is invertible modulo \(r\), so the simultaneous conditions \(r\mid(x+y/2)\) and \(r\mid(x-y/2)\) in \(\mathbb Z/rN\mathbb Z\) hold if and only if \(r\mid x\) and \(r\mid y\). Thus \(W_{J\rho J^\dagger}(x,k)=0\) whenever \(r\nmid x\). When \(r\mid x\), write \(x=rx_0\) and restrict the defining sum to \(y=ry_0\) with \(y_0\in\mathbb Z/N\mathbb Z\). Since \(e^{-2\pi i k(ry_0)/(rN)}=e^{-2\pi i (k\bmod N)y_0/N}\) and \((rx_0\pm(ry_0)/2)/r=x_0\pm y_0/2\bmod N\), the prefactor \(1/(rN)\) splits as \(r^{-1}\cdot N^{-1}\), yielding Eq.~\eqref{eq:wigner-transport}. Summing \(|W_{J\rho J^\dagger}(x,k)|\) over all \(x,k\in\mathbb Z/rN\mathbb Z\) groups the \(r\) frequency lifts \(k\equiv k_0\pmod N\) of each coarse frequency \(k_0\in\mathbb Z/N\mathbb Z\), each contributing weight \(1/r\); hence \(\sum_{x,k}|W_{J\rho J^\dagger}(x,k)|=\sum_{x_0,k_0}|W_\rho(x_0,k_0)|\), which proves Eq.~\eqref{eq:wigner-invariance}.
+\end{proof}
+
+For example, the attaining state at \(N=15\) and its embedded image at \(N=45=3\times 15\) share both the optimal CHSH score \(M_{15}=M_{45}\simeq2.648960\) and the exact discrete Wigner negative mass \(\mathcal N(W_\rho)\simeq1.11968\). Because every stage step along the odd branch \(O_B\) has an odd ratio, Wigner negativity is preserved across the entire odd null-free hierarchy.
 
 \paragraph{Which projection lattice is embedded?}
 The angle map embeds subspaces into \(\operatorname{ran}J\), preserving intersections and spans. Its top is \(JJ^\dagger=P_r^{rN}\), so \(J(I-P)J^\dagger=JJ^\dagger-JPJ^\dagger\) is a relative orthocomplement, not the ambient one when \(r>1\). For a unital embedding, order the fine labels as \(j=bN+m\), \(0\le b<r\), and use
@@ -1146,14 +1214,11 @@ outside its image; its unit vector is fixed by the limit but killed by the
 zero extension. This rules out norm convergence in both cases.
 \end{proof}
 
-For example, at \(210\to630\) the tests \(d=3,6\) on the old angles
-reduce to the identity and the even-label test, respectively.
-In the doubled limit \(R_2=(I+T_{1/2})/2\) and
+For example, under the refinement \(210\to630\) on the doubled branch, the position tests \(d=3\) and \(d=6\) restricted to the \(210\) old angles reduce to the identity and to the even-label test, respectively. In the doubled limit, the Fourier modulus-two projection is \(R_2=(I+T_{1/2})/2\), and its commutator with the odd-order projection \(S\) satisfies
 \[
  [S,R_2]|0\rangle=-\tfrac12|1/2\rangle .
 \]
-Thus a noncommuting pair remains even though every fixed odd
-angle-diagonal test has become trivial.
+More precisely, \(\ell^2(A_e)\) decomposes into an orthogonal direct sum of two-dimensional invariant planes \(\operatorname{span}(|a\rangle,|a+1/2\rangle)\) indexed by \(a\in A_o\), on each of which \(T_{1/2}\) acts as the Pauli flip \(X\), \(S\) projects onto \(|a\rangle\), and \(R_2\) projects onto \((|a\rangle+|a+1/2\rangle)/\sqrt2\). Hence the limiting half-turn satisfies \(T_{1/2}R_2 T_{1/2}^\dagger=R_2\) and \(T_{1/2}S T_{1/2}^\dagger=I-S\), while \(\|[S,R_2]\|_{\mathrm{op}}=1/2\). Thus a noncommuting projection pair remains in the doubled limit even though every fixed odd angle-diagonal test has converged strongly to the identity.
 
 \begin{proposition}[Polarity without a uniform gap]
 On either branch let \(\Omega|a\rangle=\cos(2\pi a)|a\rangle\).
@@ -1278,150 +1343,46 @@ with the actual error of that law in place of \(W\) tends to zero.
 Neither the error of a particular preparation nor the actual return
 time has a positive lower bound from the trade-off.
 
-\section{Research Plan for Formalization and Numerical Verification}
-\label{sec:plan}
+\section{Finite-Resolution Benchmarks and Structural Summary}
+\label{sec:benchmarks}
 
-The finite arithmetic of Problem~1 is formalized in \texttt{Discrete/Resolution.lean}: quarter-turn equations, half-shift parity, LCM divisibility, availability on the matched branches, the nonzero distance bound and the two predicate pullbacks. The operator identities in Theorem~\ref{thm:transport} follow here by basis evaluation; their matrix checks are numerical, not Lean operator proofs.
+To make the finite-resolution behavior of the single-register classification, polarity structure, and Wigner negativity concrete, Table~\ref{tab:benchmarks} collects representative values across prime-power, even null-free, and odd composite dimensions.
 
-For Problem~2, \path{Quantum/ExtendedLogic.lean} proves fixed-observable
-trace affineness, rectangular Kraus trace duality, Eq.~\eqref{eq:filter-trace},
-and Eq.~\eqref{eq:bias-gap} with its equality criterion for proper mixtures.
-The two-spinor case of Eq.~\eqref{eq:remote-marginal} for pure inputs is
-covered by \path{cptp_channel_exact_no_signalling} in
-\path{Quantum/CollapseGravity.lean}. The general representation and steering
-arguments are proofs in this paper, not Lean formalizations.
-
-In \path{Quantum/ArithmeticContextuality.lean}, \path{deterministic_score}
-and \path{signed_score_bound} give the sign identity and its weighted
-bound. Theorems \path{reflection_square} and \path{chsh_square} prove
-the ring identities, \path{disjoint_excess} the prime-exponent step,
-and \path{refine_compatible} the scaled cross condition. The coset
-analysis, gluing of probability laws, spectral optimization and Wigner
-marginals are proved here, not formalized in Lean.
-
-In \path{Quantum/WeylChannel.lean}, \path{weyl_isometry} and
-\path{complete} establish the finite Weyl isometry and two-arm Kraus
-completeness. Theorems \path{output_entry} and \path{fringe} compute
-the spin entries. In the two-isometry representation,
-\path{calibration_deficit} proves Eq.~\eqref{eq:arm-deficit} and
-\path{unique_output} proves equality on arbitrary joint matrices at
-zero deficit. The reduction from the operational axioms to two isometries,
-the trace-distance bound and the tomography argument are proofs here.
-
-For Problem~3, \path{Discrete/Refinement.lean} proves the two denominator
-criteria, stabilization on old labels in Eq.~\eqref{eq:angle-strong-limit},
-compatibility of finite characters under refinement, and the half-turn
-label and character identities. The topological duality, Hilbert space
-completion, strong convergence and spectral assertions are proved here,
-not in Lean.
-
-For Problem~4, \path{Discrete/Truncation.lean} proves the pointwise
-weight partition underlying Eq.~\eqref{eq:two-errors}, the two-stage
-divisor in Eq.~\eqref{eq:two-cutoffs}, the finite weighted bounds for
-cyclic distance and integer magnitude, and equality of the two angular
-gaps. The optimization over laws and the asymptotic statements are
-proved in this paper, not in Lean.
-
-\subsection{Minimal Axiom System and Four Basic Theorems in Lean~4}
-\label{sec:lean}
-
-The broader formalization has four targets:
-\begin{enumerate}
-  \item \textbf{Null-site exclusion and polarity decomposition.} Under \(4\nmid N\), \(|\cos\beta_{m}|\ge\sin\delta_{N}>0\) holds, no degenerate proposition (\(\Omega=0\)) exists, and \(\ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}\) is a direct-sum decomposition.
-  \item \textbf{CRT factorization of the discrete Weyl pair.} For coprime \(m_{1},m_{2}\), the tensor-product decomposition of \((X_{m_{1}m_{2}},Z_{m_{1}m_{2}})\) and preservation of the commutation relation, including the axiswise lift to \(\mathcal{H}_{N}^{\otimes 3}\).
-  \item \textbf{Divisibility-projection lattice and failure of distributivity.} The projections \(P_{p,k}^{(X)}\) form a Boolean sublattice, and an explicit counter-example is constructed in which distributivity fails once \(\widetilde{P}_{p,k}^{(Z)}\) is adjoined.
-  \item \textbf{Finite-lattice Markov bound.} Bound the finite false-positive mass for \(Q_{B,N}\) by cyclic distance and the integer error by the first absolute moment. The return-time ceiling uses the angular gap separately.
-\end{enumerate}
-
-\subsection{Numerical Verification in Python}
-\label{sec:python}
-
-The module \path{calc/quantum_lattice.py} computes refinements using exact arithmetic. The tests in \path{verify/test_quantum_lattice.py} enumerate rational turns on small grids, compare signed cosines and check the two projection maps on \(6\to18\).
-
-The function \path{optimal_witness} in
-\path{calc/arithmetic_contextuality.py} returns the four divisors and
-the normalized site amplitudes. For \(5\le N\le60,\ 4\nmid N\),
-\path{verify/test_arithmetic_contextuality.py} compares the masks and
-translation averages with direct Fourier conjugation, selects commuting
-cross pairs by matrix multiplication, and checks the spectral norms
-against Eq.~\eqref{eq:arith-fixed}. It reconstructs the global laws
-at \(N=9,25,27\), verifies the four joint distributions and their shared
-marginals on the attaining states, and tests witness transport including
-\(6\to18\). Separate checks use complex mixed states for the Wigner
-marginals and the explicit states at \(N=15,21,45\) for the negativity
-bound. These are finite matrix checks, not experimental observations.
-
-The finite-matrix routines in \path{calc/quantum_effects.py} implement
-mixtures, spin coordinates, effect pullbacks and remote marginals.
-The tests in \path{verify/test_quantum_effects.py} compare coherent and
-incoherent inputs, cross a signed-time barrier, check channels with unequal
-input and output dimensions, and compute both ensembles directly from the
-singlet. The comparison with Eq.~\eqref{eq:signed-gap} includes equal weights,
-both signs of \(\Omega\) and the scalar boundary.
-
-The tests in \path{verify/test_weyl_channel.py} compare the rectangular
-Kraus matrices of \path{calc/weyl_channel.py} with a direct partial
-trace and an effect pullback. They vary the discarded isometry and
-visibility, distinguish the two clock orientations, and reconstruct
-one-axis states at \(N=5,6,9\). For \(N=5,6,9,15,18\) they compare
-both subgroup averages with direct masks, Fourier conjugation and
-controlled reflections. Separate checks cover the CRT inverse factors
-and the signed clock at \(6\to18\).
-
-For Problem~3, \path{verify/test_quantum_lattice.py} checks
-Eq.~\eqref{eq:fourier-limit} at finite stages on every old basis vector
-for \(B=5\to6,5\to7,8\to9\) on both branches. It compares the FFT with
-direct character evaluation, the conjugated masks with translation
-averages, and the doubled half-turn with the parity character. Exact
-integer tests check stabilization without allocating the fine grid.
-
-For Problem~4, the same tests group signed integers by residue and
-check all available divisors directly against the error split. They
-vary both cutoffs, verify the extremizing two-point laws, and compare
-\(cC_K/(2R)\) with the reciprocal of the smallest squared signed cosine
-on small grids. Larger stages check the normalized limit in
-Eq.~\eqref{eq:matched-product} without enumerating sites.
+\begin{table}[htbp]
+  \centering
+  \caption{Representative single-register arithmetic contextuality benchmarks on null-free grids (\(4\nmid N\)). Here \((\dim\mathcal H_+,\dim\mathcal H_-)\) are the causal-polarity subspace dimensions, \((d,e,f,g)\) is an optimal compatible setting quartet, \(M_N\) is the sharp CHSH bound, \((M_N-2)/4\) is the four-correlation lower bound on discrete Wigner negativity (defined for odd \(N\)), and \(\mathcal N(W_\rho)\) is the exact discrete Wigner negative mass of the attaining state.}
+  \label{tab:benchmarks}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}r c c c c c >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \(N\) & \((\dim\mathcal H_+,\dim\mathcal H_-)\) & Optimal \((d,e,f,g)\) & \(M_N\) & \((M_N-2)/4\) & \(\mathcal N(W_\rho)\) & Structural regime \\
+    \midrule
+    \(6\) & \((3,3)\) & \((2,2,3,3)\) & \(2.78769\) & --- & --- & Minimal doubled-odd contextual grid; half-turn \(\tau\) flips \(A_2\) \\
+    \(9\) & \((5,4)\) & noncontextual & \(2.00000\) & \(0\) & --- & Odd prime power; global joint model exists for every state \\
+    \(15\) & \((7,8)\) & \((3,3,5,5)\) & \(2.64896\) & \(0.16224\) & \(1.11968\) & Minimal odd contextual grid; \(O_5=O_6=15\) \\
+    \(18\) & \((9,9)\) & \((2,2,9,3)\) & \(2.78769\) & --- & --- & Refinement \(6\to 18\); scaled witness preserves \(M_6\) \\
+    \(21\) & \((11,10)\) & \((3,3,7,7)\) & \(2.57669\) & \(0.14417\) & \(1.37650\) & Odd composite with prime factors \(3\) and \(7\) \\
+    \(35\) & \((17,18)\) & \((5,5,7,7)\) & \(2.49791\) & \(0.12448\) & \(1.91121\) & Odd composite with smallest primes \(5\) and \(7\) \\
+    \(45\) & \((23,22)\) & \((9,3,5,5)\) & \(2.64896\) & \(0.16224\) & \(1.11968\) & Odd refinement \(15\to 45\); \(M_N\) and \(\mathcal N(W_\rho)\) both invariant \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-On a single cyclic register, divisibility tests in two Fourier-related
-bases separate incompatibility from contextuality. Prime powers allow
-incompatible tests but admit a joint model for every state. Two
-distinct prime factors suffice for a violation, and the two smallest
-determine its optimum. Scaling the position divisors transports the
-four distributions even when keeping the labels fixed destroys the
-violation. In odd dimension the same data bound Wigner negativity.
+On a single cyclic register \(\mathcal H_N=\ell^2(\mathbb Z/N\mathbb Z)\), binary divisibility tests in the position and Fourier bases sharply separate noncommutativity from measurement contextuality. Two divisibility projections \(P_d\) and \(Q_e\) commute—and satisfy the distributive law in \(\mathcal L(\mathcal H_N)\)—if and only if \(de\mid N\), while any noncommuting pair admits an explicit zero-coset witness to the failure of distributivity. When \(N\) is a prime power, incompatible divisibility pairs exist whenever the exponent exceeds one, yet all commuting divisibility contexts admit a noncontextual joint probability model for every quantum state. Whenever \(N\) has at least two distinct prime factors, the scenario becomes contextual, and the two smallest prime factors \(p<q\) completely determine the sharp CHSH bound \(M_N=2\sqrt{1+s(p)s(q)}\). Rescaling the position divisors by the refinement ratio transports all four joint distributions under same-angle inclusion even when holding the divisors fixed destroys the violation. For odd \(N\), the four cross correlations bound the discrete Wigner negative mass from below, and odd same-angle refinement copies the discrete Wigner function across frequency lifts while strictly preserving its negative mass across the entire odd hierarchy.
 
-Null-site exclusion is compatible with nested finite angle grids. The choice \(N=2D_B^{\mathrm{odd}}>4\) also supports an exact exchange of positive and negative time sites. Refining an existing prime power, however, separates two meanings of inclusion: preserving the angle rescales the divisor of the image projection, while repeating the projection in residue blocks preserves its divisor and the ambient orthocomplement.
+Null-site exclusion (\(4\nmid N\)) guarantees the uniform angular floor \(|\cos\beta_m|\ge\sin\delta_N>0\) at every lattice site and is compatible with nested finite angle grids along both the odd branch \(O_B=D_B^{\mathrm{odd}}\) and the doubled-odd branch \(E_B=2O_B\). On an odd grid the positive-time and negative-time subspaces have dimensions differing by one, ruling out any unitary or antiunitary polarity exchange, whereas the doubled branch satisfies \(\dim\mathcal H_+=\dim\mathcal H_-=N/2\) and supports the half-turn involution \(\tau(P)=A_N P A_N^\dagger\). This involution fixes every odd-divisor position test and every Fourier test, exchanges \(P_2\) with \(I-P_2\), and maps the optimal doubled-branch CHSH operator to a spectrally identical operator with negated \(A_2\) correlations. Refining an existing prime power separates two distinct notions of proposition inclusion: same-angle inclusion rescales the divisor of an embedded position projection and preserves relative orthocomplements inside \(\operatorname{ran}J\), whereas unital block amplification preserves fixed divisors and ambient orthocomplements.
 
-At fixed geometry, independence of the ensemble decomposition is equivalent
-to a unique effect for each binary test. Spinor interference is compatible
-with this criterion. Unequal componentwise reweighting fails it for every
-nonscalar effect. In the signed example the polarity reversal exchanges
-the two responses but leaves their preparation gap unchanged.
+For a fixed geometric setting on the usual chart, independence of outcome probabilities from the ensemble decomposition is equivalent to representation by a unique linear effect \(F_g\in[0,I]\). Coherent spinor interference in the DST light-cone filter is fully compatible with this linearity criterion because the filter is linear in the spin density matrix. In contrast, unequal componentwise reweighting of binary responses violates affineness for every nonscalar effect and enables signalling under remote steering, whereas ordinary postselection reweights the ensemble members and remains decomposition-independent. In the signed-time spin-flip example, polarity reversal exchanges the two conditional probabilities while leaving the preparation discrepancy unchanged and strictly nonzero at every site of a null-free grid.
 
-For finite Weyl geometry, spin population tests and phase-matched
-calibration select a unique CPTP readout even for correlated inputs.
-A fresh spin reads out signed time, the two divisibility families and,
-across all Weyl settings, the selected axis's density matrix. Geometry
-alone does not impose this calibration. Deriving it dynamically or
-connecting spectral distances and mean widths to masses or scattering
-observables remains open.
+For finite Weyl geometry on one dual axis, preservation of \(Z\)-basis spin populations together with one phase-matched calibration per eigenbasis vector selects a unique CPTP readout channel \(\mathcal C_W\) even on correlated spin--lattice inputs. Because the diagonal spin blocks cancel identically under imperfect calibration, the trace distance between the actual readout and \(\mathcal C_W\) obeys the sharpened bound \(\tfrac12\|\mathcal C(R)-\mathcal C_W(R)\|_1\le\tfrac12\|A^\dagger B-W\|_{\mathrm{op}}\le\min\{1,\sqrt{\tfrac12\sum_j\delta_j}\}\) (including with an untouched reference system), which is saturated for every single-eigenvalue phase mismatch and yields linear error scaling under pure visibility loss. Preparing a fresh \(|+\rangle\) spin recovers the signed time factor, both families of divisibility probabilities, and, across all Weyl settings, full single-axis state tomography. Geometry alone does not impose this calibration; deriving the calibration dynamically or linking spectral distances and mean widths directly to masses or scattering observables remains open.
 
-The null-free limits retain all odd prime powers and at most one factor
-of two. Fourier transport preserves residue tests as subgroup averages,
-while fixed odd angle tests converge strongly to the identity. The extra
-factor of two supports both a noncommuting pair of projections and the
-half-turn exchanging time polarities. Neither branch has a uniform
-positive lower bound on the magnitude of the signed time factor.
+The direct and inverse limits of the two null-free hierarchies retain all odd prime powers and at most one factor of two. Fourier transport preserves residue divisibility tests as subgroup averages \(R_d\), whereas fixed odd angle-diagonal tests converge strongly (but not in operator norm) to the identity. On the doubled branch, the retained modulus-two factor supports both the noncommuting limiting pair \((S,R_2)\) with \(\|[S,R_2]\|_{\mathrm{op}}=1/2\) and the half-turn translation \(T_{1/2}\) exchanging the positive and negative spectral subspaces of \(\Omega\). Neither branch retains a uniform positive lower bound on \(|\Omega|\), because \(0\) belongs to the continuous spectrum of \(\Omega\) despite \(\ker\Omega=0\).
 
-For a fixed integer target, refining beyond the test cutoff can turn
-an integer observed as zero into a visible false positive without
-reducing the total error. At matched stages all remaining errors are
-nonzero integers observed as zero. The inverse-square-root law relates
-the worst such error under a moment budget to a travel-time ceiling,
-not a measured error to a measured delay.
+Finally, for a fixed integer target \(X\) observed only through its residue modulo \(N\), refining the resolution \(N\) beyond the test cutoff \(B\) can convert an integer observed as zero into a visible finite false positive without reducing the total integer error. At matched stages \(K=B\), every remaining integer error is a nonzero multiple of \(N\) observed as zero, and the product of the return-time ceiling \(C_B\) with the squared worst-case error \(W_{B,sO_B}(L)^2\) under a fixed first-moment budget \(L>0\) converges to \(8RL^2/(c\pi^2 s^2)\). For any single fixed law with finite first absolute moment, the actual error decays strictly faster, so the inverse-square-root law governs the worst-case trade-off across distributions rather than imposing a positive lower bound on a particular preparation or an actual travel time.
 
 \begin{thebibliography}{9}
 \bibitem{vourdas}

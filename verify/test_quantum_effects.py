@@ -123,3 +123,37 @@ def test_invalid_state_effect_and_weights_are_not_renormalized():
     for weights in ([.2, .5], [-1, 2], [1]):
         with pytest.raises(ValueError):
             mixture(weights, [UP, UP])
+
+
+def test_steering_povm_and_ordinary_postselection_independence():
+    """Verify the canonical steering POVM on support and ensemble-independent postselection."""
+    rng = np.random.default_rng(2026)
+    d = 3
+    states = []
+    for _ in range(3):
+        z = rng.normal(size=(d, 2)) + 1j * rng.normal(size=(d, 2))
+        states.append(z @ z.conj().T / np.linalg.norm(z) ** 2)
+    weights = [0.25, 0.35, 0.40]
+    rho = mixture(weights, states)
+    evals, evecs = np.linalg.eigh(rho)
+    sqrt_rho = evecs @ np.diag(np.sqrt(evals)) @ evecs.conj().T
+    inv_sqrt_rho = evecs @ np.diag(1 / np.sqrt(evals)) @ evecs.conj().T
+    povm = [(inv_sqrt_rho @ (w * r) @ inv_sqrt_rho).T for w, r in zip(weights, states)]
+    assert_abs_close(np.abs(sum(povm) - np.eye(d)), 0)
+    for m, w, r in zip(povm, weights, states):
+        assert np.linalg.eigvalsh(m).min() >= -1e-12
+        cond_unnorm = sqrt_rho @ m.T @ sqrt_rho
+        assert_abs_close(np.abs(cond_unnorm - w * r), 0)
+
+    # Ordinary postselection gives the same conditional yes rate for any ensemble of rho.
+    e = rng.normal(size=(d, d)) + 1j * rng.normal(size=(d, d))
+    eff = e @ e.conj().T
+    eff /= (np.linalg.eigvalsh(eff).max() + 0.5)
+    a, b = 2.3, 0.7
+    ps = [probability(r, eff) for r in states]
+    p_avg = probability(rho, eff)
+    post_rate = sum(w * a * p for w, p in zip(weights, ps)) / sum(
+        w * (a * p + b * (1 - p)) for w, p in zip(weights, ps)
+    )
+    direct_rate = a * p_avg / (a * p_avg + b * (1 - p_avg))
+    assert_abs_close(post_rate, direct_rate)

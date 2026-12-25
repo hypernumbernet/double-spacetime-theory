@@ -275,3 +275,40 @@ def test_invalid_resolutions_and_divisors() -> None:
     for n in (3, 4, 8):
         with pytest.raises(ValueError):
             normalized_return_ceiling(n)
+
+
+def test_polarity_subspace_dimensions_and_floor() -> None:
+    """Exact site counts for H_+ and H_- across N mod 4 in {1, 2, 3}."""
+    for n in range(5, 65):
+        if has_null_site(n):
+            continue
+        vals = omega(tau * np.arange(n) / n)
+        n_pos = int(np.sum(vals > 0))
+        n_neg = int(np.sum(vals < 0))
+        assert n_pos + n_neg == n
+        if n % 4 == 2:
+            assert (n_pos, n_neg) == (n // 2, n // 2)
+        elif n % 4 == 1:
+            assert (n_pos, n_neg) == ((n + 1) // 2, (n - 1) // 2)
+        else:
+            assert (n_pos, n_neg) == ((n - 1) // 2, (n + 1) // 2)
+
+
+def test_fixed_law_decays_faster_than_worst_case_tradeoff() -> None:
+    """For a fixed law with finite E|X|, C_B * A(s O_B)^2 decays strictly below the limit."""
+    # Geometric-like symmetric law P(|X| = k) proportional to 2^{-k} on k = 1..40, plus mass at 0.
+    weights = {0: Fraction(1, 2)}
+    total_tail = sum(Fraction(1, 2**k) for k in range(1, 41))
+    for k in range(1, 41):
+        w = Fraction(1, 4) * Fraction(1, 2**k) / total_tail
+        weights[k] = w
+        weights[-k] = w
+    moment = sum(abs(x) * w for x, w in weights.items())
+    asymptotic_cap = 4 * float(moment) ** 2 / pi**2
+    vals = []
+    for b in (5, 7, 9, 11):
+        n = resolutions(b).odd
+        err = float(truncation_errors(n, b, weights).total)
+        vals.append(normalized_return_ceiling(n) * err**2)
+    assert vals[-1] < vals[0]
+    assert vals[-1] < 1e-6 * asymptotic_cap

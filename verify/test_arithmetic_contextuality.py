@@ -172,3 +172,68 @@ def test_inadmissible_settings():
         reflections(6, 4, 2)
     with pytest.raises(ValueError):
         cyclic_wigner(np.eye(6)/6)
+
+
+def test_distributivity_fails_iff_noncommuting():
+    """P_d ^ (Q_e v Q_e^perp) = (P_d ^ Q_e) v (P_d ^ Q_e^perp) iff de | N."""
+    def meet_proj(p, q):
+        vals, vecs = np.linalg.eigh(2 * np.eye(len(p)) - p - q)
+        basis = vecs[:, np.abs(vals) < 1e-10]
+        return basis @ basis.conj().T
+
+    for n in range(5, 25):
+        for d, e in product(divisors(n), repeat=2):
+            a, b = reflections(n, d, e)
+            p, q = (a + np.eye(n)) / 2, (b + np.eye(n)) / 2
+            m1 = meet_proj(p, q)
+            m2 = meet_proj(p, np.eye(n) - q)
+            assert_abs_close(m1 @ m2, 0)
+            distributive = np.allclose(p, m1 + m2, rtol=0, atol=1e-10)
+            assert distributive == (n % (d * e) == 0)
+            if not distributive:
+                u0 = np.zeros(n)
+                u0[:: n // e] = 1 / np.sqrt(e)
+                v0 = p @ u0
+                assert np.linalg.norm(v0) > 1e-10
+                assert_abs_close(m1 @ v0, 0)
+                assert_abs_close(m2 @ v0, 0)
+
+
+@pytest.mark.parametrize("n", [6, 10, 14, 18, 22, 30])
+def test_half_turn_action_on_projections_and_optimal_chsh(n):
+    """On N == 2 (mod 4), A_N fixes odd P_u and all Q_e, complements P_2, and flips A_2."""
+    half = np.roll(np.eye(n), n // 2, axis=0)
+    assert_abs_close(half @ half, np.eye(n))
+    for d in divisors(n):
+        ad, bd = reflections(n, d, d)
+        pd, qd = (ad + np.eye(n)) / 2, (bd + np.eye(n)) / 2
+        assert_abs_close(half @ qd @ half.T, qd)
+        if d % 2 == 1:
+            assert_abs_close(half @ pd @ half.T, pd)
+        else:
+            assert_abs_close((half @ pd @ half.T) @ pd, 0)
+            if d == 2:
+                assert_abs_close(half @ pd @ half.T, np.eye(n) - pd)
+                assert_abs_close(half @ ad @ half.T, -ad)
+    labels, _ = optimal_witness(n)
+    a2, b2, af, bg = settings(n, *labels)
+    h = bell(a2, b2, af, bg)
+    assert_abs_close(half @ h @ half.T, (-a2) @ (af + bg) + b2 @ (af - bg))
+    assert_abs_close(np.linalg.eigvalsh(half @ h @ half.T), np.linalg.eigvalsh(h))
+
+
+@pytest.mark.parametrize("n,r", [(5, 3), (7, 3), (9, 5), (15, 3), (15, 5)])
+def test_wigner_odd_refinement_transport_and_negativity_invariance(n, r):
+    """Odd same-angle refinement copies W_rho across r frequency lifts and preserves N(W)."""
+    rho = mixed(n)
+    j = np.eye(r * n)[:, [angle_image(n, r * n, m) for m in range(n)]]
+    w_coarse = cyclic_wigner(rho)
+    w_fine = cyclic_wigner(j @ rho @ j.T)
+    expected = np.zeros((r * n, r * n))
+    for x0 in range(n):
+        for k in range(r * n):
+            expected[r * x0, k] = w_coarse[x0, k % n] / r
+    assert_abs_close(w_fine, expected)
+    neg_coarse = (np.abs(w_coarse).sum() - 1) / 2
+    neg_fine = (np.abs(w_fine).sum() - 1) / 2
+    assert_abs_close(neg_fine, neg_coarse)
