@@ -8128,3 +8128,483 @@ dst = "0.003"
 method = "$4p^2\\to 4d^2$ pair CI ($\\zeta_{4d}=1.55$)"
 ref = "As_EA"
 summary = true
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se I"
+quantity = "I1"
+dst = "8.400"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^4$)"
+ref = "Se_I1"
+summary = true
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se I"
+quantity = "I1"
+dst = "8.409"
+method = "diffuse RHF ($14s+12p+7d$, $3d^{10}4s^2 4p^4$)"
+ref = "Se_I1"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se I"
+quantity = "I1"
+dst = "9.003"
+method = "$4p^2\\to 4d^2$ pair CI ($\\zeta_{4d}=1.85$)"
+ref = "Se_I1"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se II"
+quantity = "I2"
+dst = "20.935"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^3$)"
+ref = "Se_I2"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se III"
+quantity = "I3"
+dst = "30.948"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^2$)"
+ref = "Se_I3"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se IV"
+quantity = "I4"
+dst = "41.716"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p$)"
+ref = "Se_I4"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se V"
+quantity = "I5"
+dst = "64.640"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2$)"
+ref = "Se_I5"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se V"
+quantity = "I5"
+dst = "65.676"
+method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
+ref = "Se_I5"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se VI"
+quantity = "I6"
+dst = "79.597"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s$)"
+ref = "Se_I6"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se VII"
+quantity = "I7"
+dst = "154.485"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}$)"
+ref = "Se_I7"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se VIII"
+quantity = "I8"
+dst = "185.105"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "Se_I8"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se IX"
+quantity = "I9"
+dst = "219.926"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Se_I9"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se X"
+quantity = "I10"
+dst = "256.530"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Se_I10"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XI"
+quantity = "I11"
+dst = "292.063"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Se_I11"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XII"
+quantity = "I12"
+dst = "344.832"
+method = "near-limit RHF ($12s+9p+6d$, $3d^5$)"
+ref = "Se_I12"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XIII"
+quantity = "I13"
+dst = "384.256"
+method = "near-limit RHF ($12s+9p+6d$, $3d^4$)"
+ref = "Se_I13"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XIV"
+quantity = "I14"
+dst = "428.151"
+method = "near-limit RHF ($12s+9p+6d$, $3d^3$)"
+ref = "Se_I14"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XV"
+quantity = "I15"
+dst = "473.672"
+method = "near-limit RHF ($12s+9p+6d$, $3d^2$)"
+ref = "Se_I15"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XVI"
+quantity = "I16"
+dst = "516.103"
+method = "frozen-core Fock ($3d$)"
+ref = "Se_I16"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XVI"
+quantity = "I16"
+dst = "517.580"
+method = "near-limit RHF ($12s+9p+6d$, $3d$)"
+ref = "Se_I16"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XVII"
+quantity = "I17"
+dst = "649.246"
+method = "near-limit RHF ($12s+9p+6d$, $3p^6$)"
+ref = "Se_I17"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XVII"
+quantity = "I17"
+dst = "651.351"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Se_I17"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XVIII"
+quantity = "I18"
+dst = "690.898"
+method = "near-limit RHF ($12s+9p+6d$, $3p^5$)"
+ref = "Se_I18"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XVIII"
+quantity = "I18"
+dst = "692.772"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Se_I18"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XIX"
+quantity = "I19"
+dst = "733.331"
+method = "near-limit RHF ($12s+9p+6d$, $3p^4$)"
+ref = "Se_I19"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XX"
+quantity = "I20"
+dst = "791.967"
+method = "near-limit RHF ($12s+9p+6d$, $3p^3$)"
+ref = "Se_I20"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXI"
+quantity = "I21"
+dst = "836.355"
+method = "near-limit RHF ($12s+9p+6d$, $3p^2$)"
+ref = "Se_I21"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXII"
+quantity = "I22"
+dst = "881.531"
+method = "near-limit RHF ($12s+9p+6d$, $3p$)"
+ref = "Se_I22"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXIII"
+quantity = "I23"
+dst = "971.660"
+method = "near-limit RHF ($12s+9p+6d$, $3s^2$)"
+ref = "Se_I23"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXIII"
+quantity = "I23"
+dst = "974.998"
+method = "$4\\times 4$ valence CI ($12s+9p+6d$)"
+ref = "Se_I23"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXIV"
+quantity = "I24"
+dst = "1021.728"
+method = "frozen-core Fock ($3s$)"
+ref = "Se_I24"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXIV"
+quantity = "I24"
+dst = "1021.785"
+method = "near-limit RHF ($12s+9p+6d$, $3s$)"
+ref = "Se_I24"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXV"
+quantity = "I25"
+dst = "2537.314"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Se_I25"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXV"
+quantity = "I25"
+dst = "2538.516"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Se_I25"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXVI"
+quantity = "I26"
+dst = "2665.654"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Se_I26"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXVI"
+quantity = "I26"
+dst = "2666.665"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Se_I26"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXVII"
+quantity = "I27"
+dst = "2796.406"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Se_I27"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXVIII"
+quantity = "I28"
+dst = "2972.788"
+method = "common-core DZ"
+ref = "Se_I28"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXIX"
+quantity = "I29"
+dst = "3109.930"
+method = "common-core DZ"
+ref = "Se_I29"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXX"
+quantity = "I30"
+dst = "3249.513"
+method = "common-core DZ"
+ref = "Se_I30"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXXI"
+quantity = "I31"
+dst = "3436.242"
+method = "single determinant"
+ref = "Se_I31"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXXI"
+quantity = "I31"
+dst = "3447.442"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Se_I31"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXXII"
+quantity = "I32"
+dst = "3570.256"
+method = "common-core"
+ref = "Se_I32"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXXII"
+quantity = "I32"
+dst = "3570.641"
+method = "Wilson $2s$"
+ref = "Se_I32"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXXIII"
+quantity = "I33"
+dst = "15154.070"
+method = "6-term Hylleraas + recoil"
+ref = "Se_I33"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se XXXIV"
+quantity = "I34"
+dst = "15977.872"
+method = "Dirac $1s_{1/2}$"
+ref = "Se_I34"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se-"
+quantity = "EA"
+dst = "1.010"
+method = "diffuse RHF ($14s+12p+7d$, $4p^5\\;{}^2P^\\circ$)"
+ref = "Se_EA"
+summary = false
+
+[[row]]
+z = 34
+element = "Se"
+ion = "Se-"
+quantity = "EA"
+dst = "1.585"
+method = "$4p^2\\to 4d^2$ pair CI ($\\zeta_{4d}=1.85$)"
+ref = "Se_EA"
+summary = true

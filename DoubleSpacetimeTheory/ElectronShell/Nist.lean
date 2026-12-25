@@ -1405,6 +1405,111 @@ noncomputable abbrev nist_Sc_I8 : ℝ := 158.08
 /-- Sc IX I9: 180.03 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Sc_I9 : ℝ := 180.03
 
+/-- Se- EA: 2.0206046 eV (literature, ning2022). -/
+noncomputable abbrev nist_Se_EA : ℝ := 2.0206046
+
+/-- Se I I1: 9.75238 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I1 : ℝ := 9.75238
+
+/-- Se X I10: 255.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I10 : ℝ := 255.0
+
+/-- Se XI I11: 291.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I11 : ℝ := 291.0
+
+/-- Se XII I12: 342.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I12 : ℝ := 342.9
+
+/-- Se XIII I13: 383.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I13 : ℝ := 383.0
+
+/-- Se XIV I14: 426.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I14 : ℝ := 426.0
+
+/-- Se XV I15: 473.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I15 : ℝ := 473.0
+
+/-- Se XVI I16: 517.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I16 : ℝ := 517.0
+
+/-- Se XVII I17: 650.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I17 : ℝ := 650.5
+
+/-- Se XVIII I18: 693.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I18 : ℝ := 693.4
+
+/-- Se XIX I19: 739.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I19 : ℝ := 739.8
+
+/-- Se II I2: 21.196 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I2 : ℝ := 21.196
+
+/-- Se XX I20: 798.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I20 : ℝ := 798.0
+
+/-- Se XXI I21: 845.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I21 : ℝ := 845.8
+
+/-- Se XXII I22: 886.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I22 : ℝ := 886.6
+
+/-- Se XXIII I23: 989.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I23 : ℝ := 989.6
+
+/-- Se XXIV I24: 1036.36 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I24 : ℝ := 1036.36
+
+/-- Se XXV I25: 2540.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I25 : ℝ := 2540.7
+
+/-- Se XXVI I26: 2674.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I26 : ℝ := 2674.1
+
+/-- Se XXVII I27: 2819.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I27 : ℝ := 2819.8
+
+/-- Se XXVIII I28: 2964.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I28 : ℝ := 2964.3
+
+/-- Se XXIX I29: 3145.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I29 : ℝ := 3145.9
+
+/-- Se III I3: 31.696 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I3 : ℝ := 31.696
+
+/-- Se XXX I30: 3301.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I30 : ℝ := 3301.8
+
+/-- Se XXXI I31: 3507.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I31 : ℝ := 3507.1
+
+/-- Se XXXII I32: 3636.526 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I32 : ℝ := 3636.526
+
+/-- Se XXXIII I33: 15367.4914 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I33 : ℝ := 15367.4914
+
+/-- Se XXXIV I34: 15968.1075 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I34 : ℝ := 15968.1075
+
+/-- Se IV I4: 42.947 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I4 : ℝ := 42.947
+
+/-- Se V I5: 68.30 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I5 : ℝ := 68.30
+
+/-- Se VI I6: 81.83 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I6 : ℝ := 81.83
+
+/-- Se VII I7: 155.33 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I7 : ℝ := 155.33
+
+/-- Se VIII I8: 184.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I8 : ℝ := 184.0
+
+/-- Se IX I9: 219.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Se_I9 : ℝ := 219.0
+
 /-- Si- EA: 1.389521 eV (literature, blondel2005). -/
 noncomputable abbrev nist_Si_EA : ℝ := 1.389521
 

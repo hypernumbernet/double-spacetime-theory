@@ -1,0 +1,314 @@
+[[quantity]]
+id = "Se_I1"
+ion = "Se I"
+quantity = "I1"
+value = "9.75238"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I2"
+ion = "Se II"
+quantity = "I2"
+value = "21.196"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I3"
+ion = "Se III"
+quantity = "I3"
+value = "31.696"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I4"
+ion = "Se IV"
+quantity = "I4"
+value = "42.947"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I5"
+ion = "Se V"
+quantity = "I5"
+value = "68.30"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I6"
+ion = "Se VI"
+quantity = "I6"
+value = "81.83"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I7"
+ion = "Se VII"
+quantity = "I7"
+value = "155.33"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I8"
+ion = "Se VIII"
+quantity = "I8"
+value = "184.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I9"
+ion = "Se IX"
+quantity = "I9"
+value = "219.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I10"
+ion = "Se X"
+quantity = "I10"
+value = "255.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I11"
+ion = "Se XI"
+quantity = "I11"
+value = "291.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I12"
+ion = "Se XII"
+quantity = "I12"
+value = "342.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I13"
+ion = "Se XIII"
+quantity = "I13"
+value = "383.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I14"
+ion = "Se XIV"
+quantity = "I14"
+value = "426.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I15"
+ion = "Se XV"
+quantity = "I15"
+value = "473.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I16"
+ion = "Se XVI"
+quantity = "I16"
+value = "517.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I17"
+ion = "Se XVII"
+quantity = "I17"
+value = "650.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I18"
+ion = "Se XVIII"
+quantity = "I18"
+value = "693.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I19"
+ion = "Se XIX"
+quantity = "I19"
+value = "739.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I20"
+ion = "Se XX"
+quantity = "I20"
+value = "798.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I21"
+ion = "Se XXI"
+quantity = "I21"
+value = "845.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I22"
+ion = "Se XXII"
+quantity = "I22"
+value = "886.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I23"
+ion = "Se XXIII"
+quantity = "I23"
+value = "989.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I24"
+ion = "Se XXIV"
+quantity = "I24"
+value = "1036.36"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I25"
+ion = "Se XXV"
+quantity = "I25"
+value = "2540.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I26"
+ion = "Se XXVI"
+quantity = "I26"
+value = "2674.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I27"
+ion = "Se XXVII"
+quantity = "I27"
+value = "2819.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I28"
+ion = "Se XXVIII"
+quantity = "I28"
+value = "2964.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I29"
+ion = "Se XXIX"
+quantity = "I29"
+value = "3145.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I30"
+ion = "Se XXX"
+quantity = "I30"
+value = "3301.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I31"
+ion = "Se XXXI"
+quantity = "I31"
+value = "3507.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I32"
+ion = "Se XXXII"
+quantity = "I32"
+value = "3636.526"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I33"
+ion = "Se XXXIII"
+quantity = "I33"
+value = "15367.4914"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_I34"
+ion = "Se XXXIV"
+quantity = "I34"
+value = "15968.1075"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Se_EA"
+ion = "Se-"
+quantity = "EA"
+value = "2.0206046"
+unit = "eV"
+kind = "literature"
+cite = "ning2022"
