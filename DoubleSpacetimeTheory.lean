@@ -66,6 +66,7 @@ import DoubleSpacetimeTheory.Quantum.DiracGravity
 import DoubleSpacetimeTheory.Quantum.CollapseGravity
 import DoubleSpacetimeTheory.Quantum.QuantumGravity
 import DoubleSpacetimeTheory.Quantum.Bec
+import DoubleSpacetimeTheory.Quantum.NuclearManyBody
 import DoubleSpacetimeTheory.Quantum.PaperVerification
 
 -- ElectronShell structure (+ B-retained Codata/Nist deps of A)
