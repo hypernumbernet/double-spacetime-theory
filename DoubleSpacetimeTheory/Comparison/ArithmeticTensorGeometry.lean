@@ -1,3 +1,6 @@
+import DoubleSpacetimeTheory.Comparison.ChebotarevTao
+import DoubleSpacetimeTheory.Comparison.EllipticWeilTensors
+import DoubleSpacetimeTheory.Comparison.WinogradRank
 import DoubleSpacetimeTheory.Discrete.Factorization
 import DoubleSpacetimeTheory.Discrete.Weyl
 import DoubleSpacetimeTheory.Gravity.Constitutive
