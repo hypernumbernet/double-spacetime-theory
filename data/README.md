@@ -35,6 +35,7 @@
 | Zn | 追加済み | `nist/zn.toml`（`Zn_I1`–`Zn_I30`、EA は非束縛のため行なし） |
 | Ga | 追加済み | `nist/ga.toml`（`Ga_I1`–`Ga_I31`, `Ga_EA`） |
 | Ge | 追加済み | `nist/ge.toml`（`Ge_I1`–`Ge_I32`, `Ge_EA`） |
+| As | 追加済み | `nist/as.toml`（`As_I1`–`As_I33`, `As_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

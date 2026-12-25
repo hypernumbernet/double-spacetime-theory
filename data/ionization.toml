@@ -7668,3 +7668,463 @@ dst = "1.324"
 method = "$2\\times 2$ $\\{4p^3,4p4d^2\\}\\;{}^4S^\\circ$ angular CI"
 ref = "Ge_EA"
 summary = true
+
+[[row]]
+z = 33
+element = "As"
+ion = "As I"
+quantity = "I1"
+dst = "9.533"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^3$)"
+ref = "As_I1"
+summary = true
+
+[[row]]
+z = 33
+element = "As"
+ion = "As I"
+quantity = "I1"
+dst = "9.533"
+method = "diffuse RHF ($14s+12p+7d$, $3d^{10}4s^2 4p^3$)"
+ref = "As_I1"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As II"
+quantity = "I2"
+dst = "17.977"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^2$)"
+ref = "As_I2"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As III"
+quantity = "I3"
+dst = "27.333"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p$)"
+ref = "As_I3"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As IV"
+quantity = "I4"
+dst = "47.170"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2$)"
+ref = "As_I4"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As IV"
+quantity = "I4"
+dst = "48.132"
+method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
+ref = "As_I4"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As V"
+quantity = "I5"
+dst = "60.816"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s$)"
+ref = "As_I5"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As VI"
+quantity = "I6"
+dst = "120.058"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}$)"
+ref = "As_I6"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As VII"
+quantity = "I7"
+dst = "148.185"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "As_I7"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As VIII"
+quantity = "I8"
+dst = "180.415"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "As_I8"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As IX"
+quantity = "I9"
+dst = "214.496"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "As_I9"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As X"
+quantity = "I10"
+dst = "247.720"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "As_I10"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XI"
+quantity = "I11"
+dst = "297.355"
+method = "near-limit RHF ($12s+9p+6d$, $3d^5$)"
+ref = "As_I11"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XII"
+quantity = "I12"
+dst = "334.537"
+method = "near-limit RHF ($12s+9p+6d$, $3d^4$)"
+ref = "As_I12"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XIII"
+quantity = "I13"
+dst = "376.043"
+method = "near-limit RHF ($12s+9p+6d$, $3d^3$)"
+ref = "As_I13"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XIV"
+quantity = "I14"
+dst = "419.179"
+method = "near-limit RHF ($12s+9p+6d$, $3d^2$)"
+ref = "As_I14"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XV"
+quantity = "I15"
+dst = "459.422"
+method = "frozen-core Fock ($3d$)"
+ref = "As_I15"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XV"
+quantity = "I15"
+dst = "460.869"
+method = "near-limit RHF ($12s+9p+6d$, $3d$)"
+ref = "As_I15"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XVI"
+quantity = "I16"
+dst = "586.539"
+method = "near-limit RHF ($12s+9p+6d$, $3p^6$)"
+ref = "As_I16"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XVI"
+quantity = "I16"
+dst = "588.608"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "As_I16"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XVII"
+quantity = "I17"
+dst = "626.408"
+method = "near-limit RHF ($12s+9p+6d$, $3p^5$)"
+ref = "As_I17"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XVII"
+quantity = "I17"
+dst = "628.236"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "As_I17"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XVIII"
+quantity = "I18"
+dst = "667.055"
+method = "near-limit RHF ($12s+9p+6d$, $3p^4$)"
+ref = "As_I18"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XIX"
+quantity = "I19"
+dst = "723.308"
+method = "near-limit RHF ($12s+9p+6d$, $3p^3$)"
+ref = "As_I19"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XX"
+quantity = "I20"
+dst = "765.891"
+method = "near-limit RHF ($12s+9p+6d$, $3p^2$)"
+ref = "As_I20"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXI"
+quantity = "I21"
+dst = "809.259"
+method = "near-limit RHF ($12s+9p+6d$, $3p$)"
+ref = "As_I21"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXII"
+quantity = "I22"
+dst = "895.804"
+method = "near-limit RHF ($12s+9p+6d$, $3s^2$)"
+ref = "As_I22"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXII"
+quantity = "I22"
+dst = "899.040"
+method = "$4\\times 4$ valence CI ($12s+9p+6d$)"
+ref = "As_I22"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXIII"
+quantity = "I23"
+dst = "944.052"
+method = "frozen-core Fock ($3s$)"
+ref = "As_I23"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXIII"
+quantity = "I23"
+dst = "944.109"
+method = "near-limit RHF ($12s+9p+6d$, $3s$)"
+ref = "As_I23"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXIV"
+quantity = "I24"
+dst = "2353.934"
+method = "near-limit RHF ($5s+4p$)"
+ref = "As_I24"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXIV"
+quantity = "I24"
+dst = "2355.301"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "As_I24"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXV"
+quantity = "I25"
+dst = "2477.781"
+method = "near-limit RHF ($5s+4p$)"
+ref = "As_I25"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXV"
+quantity = "I25"
+dst = "2478.929"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "As_I25"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXVI"
+quantity = "I26"
+dst = "2604.468"
+method = "near-limit RHF ($5s+4p$)"
+ref = "As_I26"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXVII"
+quantity = "I27"
+dst = "2774.618"
+method = "common-core DZ"
+ref = "As_I27"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXVIII"
+quantity = "I28"
+dst = "2907.288"
+method = "common-core DZ"
+ref = "As_I28"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXIX"
+quantity = "I29"
+dst = "3042.401"
+method = "common-core DZ"
+ref = "As_I29"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXX"
+quantity = "I30"
+dst = "3223.267"
+method = "single determinant"
+ref = "As_I30"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXX"
+quantity = "I30"
+dst = "3234.147"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "As_I30"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXXI"
+quantity = "I31"
+dst = "3353.187"
+method = "common-core"
+ref = "As_I31"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXXI"
+quantity = "I31"
+dst = "3353.571"
+method = "Wilson $2s$"
+ref = "As_I31"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXXII"
+quantity = "I32"
+dst = "14259.493"
+method = "6-term Hylleraas + recoil"
+ref = "As_I32"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As XXXIII"
+quantity = "I33"
+dst = "15037.760"
+method = "Dirac $1s_{1/2}$"
+ref = "As_I33"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As-"
+quantity = "EA"
+dst = "-0.428"
+method = "diffuse RHF ($14s+12p+7d$, $4p^4\\;{}^3P$)"
+ref = "As_EA"
+summary = false
+
+[[row]]
+z = 33
+element = "As"
+ion = "As-"
+quantity = "EA"
+dst = "0.003"
+method = "$4p^2\\to 4d^2$ pair CI ($\\zeta_{4d}=1.55$)"
+ref = "As_EA"
+summary = true
