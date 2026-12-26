@@ -55,6 +55,7 @@ import DoubleSpacetimeTheory.Electromagnetism.Faraday
 import DoubleSpacetimeTheory.Electromagnetism.TwoBody
 import DoubleSpacetimeTheory.Electromagnetism.DirectAction
 import DoubleSpacetimeTheory.Electromagnetism.Breit
+import DoubleSpacetimeTheory.Electromagnetism.DiracHartreeFock
 
 -- Quantum (incl. PaperVerification → A)
 import DoubleSpacetimeTheory.Quantum.Spinor

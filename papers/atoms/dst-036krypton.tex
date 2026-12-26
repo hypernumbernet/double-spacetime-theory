@@ -1575,6 +1575,21 @@ manifold (Table~\ref{tab:excited}):
   \(A_{\rm M1}=2.785\,\mathrm{s}^{-1}\) gives a radiative lifetime of just
   \(\tau_{\rm M1}^{\rm obs}=\mathbf{0.3591\,\mathrm{s}}\) (DST \(0.4538\,\mathrm{s}\))
   versus \(\mathrm{Ar}\,\mathrm{II}\)'s \(18.96\,\mathrm{s}\).
+  Replacing the perturbative Breit--Pauli truncation by DST's common
+  four-component (and exact two-component, X2C) Dirac--Hartree--Fock solver
+  with the self-consistent Fokker direct-action Breit operator~\cite{dst-dhf}
+  closes that \(-7.5\%\) relativistic deficit with zero fitted parameters:
+  all-orders \(4p_{1/2}\) Dirac--Coulomb contraction raises the \(\mathrm{Kr}\,\mathrm{II}\)
+  \(\Delta\mathrm{SCF}\) doublet to \(5466.53\,\mathrm{cm}^{-1}\) (\(+1.80\%\)),
+  and Fokker Breit screening (\(-99.74\,\mathrm{cm}^{-1}\) Gaunt plus
+  \(-0.10\,\mathrm{cm}^{-1}\) retardation/gauge) lowers it directly to
+  \(\mathbf{5366.69\,\mathrm{cm}^{-1}}\) (\(\mathbf{-0.06\%}\) vs.\ NIST
+  \(5370.10\,\mathrm{cm}^{-1}\), with Gaussian finite nucleus \(5366.67\,\mathrm{cm}^{-1}\)).
+  On the same zero-parameter 4c DCB footing, Cl-like \([\mathrm{Kr}\,\mathrm{XX}]\)
+  moves from \(85472.78\) (\(-2.2\%\)) to \(\mathbf{88147.39\,\mathrm{cm}^{-1}}\)
+  (\(+0.90\%\) vs.\ \(87360\,\mathrm{cm}^{-1}\)), and Cu-like
+  \(\mathrm{Kr}\,\mathrm{VIII}\) moves from \(8771.98\) (\(-10.6\%\)) to
+  \(\mathbf{9498.80\,\mathrm{cm}^{-1}}\) (\(-3.21\%\) vs.\ \(9814\,\mathrm{cm}^{-1}\)).
   \item \textbf{Neutral \(\mathrm{Kr}\,\mathrm{I}\;(4p^6\;{}^1S_0)\) VUV
   \(4p^5 5s\) manifold, extreme \(jK\) coupling, the historic \(^{86}\mathrm{Kr}\)
   meter, and the \(248\,\mathrm{nm}\) \(\mathrm{KrF}^{*}\) excimer laser:}
@@ -2495,11 +2510,16 @@ potential-curve benchmarks~\cite{gould2016,patkowski2010}, spectroscopic
 constants of \(\mathrm{Kr}_2^{+}\), \(\mathrm{KrH}^{+}\), \(\mathrm{KrF}_2\),
 and \(\mathrm{HKrF}\)~\cite{ha2003,khriachtchev2000}, and fcc solid-krypton and
 ultrahigh-pressure metallization measurements/calculations~\cite{losee1968,kwon1995}
-are observational and literature benchmarks. Explicit four-component
-Dirac--Fock contraction and coupled-cluster correlation beyond nonrelativistic
-RHF/UHF and five-channel pair CI (needed to close the remaining \(-7.5\%\)
-relativistic deficit in \(\mathrm{Kr}\,\mathrm{II}\) fine structure and to
-reduce the uncoupled variational polarizability \(25.23\,a_0^3\) to the
+are observational and literature benchmarks. While DST's common
+four-component (and exact two-component, X2C) Dirac--Hartree--Fock solver
+with the self-consistent Fokker Breit operator~\cite{dst-dhf} now closes the
+\(-7.5\%\) nonrelativistic deficit in \(\mathrm{Kr}\,\mathrm{II}\) fine
+structure down to \(-0.06\%\) (\(5366.69\) vs.\ \(5370.10\,\mathrm{cm}^{-1}\))
+and sharpens \([\mathrm{Kr}\,\mathrm{XX}]\) to \(+0.90\%\), relativistic
+coupled-cluster / multiconfiguration correlation beyond single-determinant
+DHF and five-channel pair CI (needed to close the remaining \(-3.2\%\)
+\(3d^{10}\) core-polarization residual in \(\mathrm{Kr}\,\mathrm{VIII}\) and
+to reduce the uncoupled variational polarizability \(25.23\,a_0^3\) to the
 correlated \(16.78\,a_0^3\) value), together with ab initio multi-center
 electronic-structure calculations of \(\mathrm{KrF}_2\)'s formation enthalpy,
 \(\mathrm{KrF}^{*}\) excimer kinetics, and the \(\sim 310\,\mathrm{GPa}\)
@@ -2521,6 +2541,10 @@ Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Cov
 \bibitem{dst-qg}
 Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
 \url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-dhf}
+Four-Component and Exact Two-Component Dirac--Hartree--Fock Electronic Structure from the Fokker Direct Action in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-dirac-hartree-fock.pdf}.
 
 \bibitem{dst-metals}
 Metallic Matter in Double Spacetime Theory: Unifying Explanations, Rigorous Spectral Bounds, and Falsifiable Predictions Across Extreme Regimes (2026).
