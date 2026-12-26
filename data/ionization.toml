@@ -8608,3 +8608,493 @@ dst = "1.585"
 method = "$4p^2\\to 4d^2$ pair CI ($\\zeta_{4d}=1.85$)"
 ref = "Se_EA"
 summary = true
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br I"
+quantity = "I1"
+dst = "10.776"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^5$)"
+ref = "Br_I1"
+summary = true
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br I"
+quantity = "I1"
+dst = "10.780"
+method = "diffuse RHF ($14s+12p+7d$, $3d^{10}4s^2 4p^5$)"
+ref = "Br_I1"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br I"
+quantity = "I1"
+dst = "11.641"
+method = "5-channel pair CI ($14s+12p+7d$)"
+ref = "Br_I1"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br II"
+quantity = "I2"
+dst = "20.062"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^4$)"
+ref = "Br_I2"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br III"
+quantity = "I3"
+dst = "34.698"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^3$)"
+ref = "Br_I3"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br IV"
+quantity = "I4"
+dst = "46.090"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^2$)"
+ref = "Br_I4"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br V"
+quantity = "I5"
+dst = "58.164"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p$)"
+ref = "Br_I5"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br VI"
+quantity = "I6"
+dst = "84.065"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2$)"
+ref = "Br_I6"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br VI"
+quantity = "I6"
+dst = "85.114"
+method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
+ref = "Br_I6"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br VII"
+quantity = "I7"
+dst = "100.278"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s$)"
+ref = "Br_I7"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br VIII"
+quantity = "I8"
+dst = "192.189"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}$)"
+ref = "Br_I8"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br IX"
+quantity = "I9"
+dst = "225.184"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "Br_I9"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br X"
+quantity = "I10"
+dst = "262.506"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Br_I10"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XI"
+quantity = "I11"
+dst = "301.594"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Br_I11"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XII"
+quantity = "I12"
+dst = "339.441"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Br_I12"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XIII"
+quantity = "I13"
+dst = "395.339"
+method = "near-limit RHF ($12s+9p+6d$, $3d^5$)"
+ref = "Br_I13"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XIV"
+quantity = "I14"
+dst = "437.002"
+method = "near-limit RHF ($12s+9p+6d$, $3d^4$)"
+ref = "Br_I14"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XV"
+quantity = "I15"
+dst = "483.259"
+method = "near-limit RHF ($12s+9p+6d$, $3d^3$)"
+ref = "Br_I15"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XVI"
+quantity = "I16"
+dst = "531.124"
+method = "near-limit RHF ($12s+9p+6d$, $3d^2$)"
+ref = "Br_I16"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XVII"
+quantity = "I17"
+dst = "575.745"
+method = "frozen-core Fock ($3d$)"
+ref = "Br_I17"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XVII"
+quantity = "I17"
+dst = "577.230"
+method = "near-limit RHF ($12s+9p+6d$, $3d$)"
+ref = "Br_I17"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XVIII"
+quantity = "I18"
+dst = "715.046"
+method = "near-limit RHF ($12s+9p+6d$, $3p^6$)"
+ref = "Br_I18"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XVIII"
+quantity = "I18"
+dst = "717.196"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Br_I18"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XIX"
+quantity = "I19"
+dst = "758.507"
+method = "near-limit RHF ($12s+9p+6d$, $3p^5$)"
+ref = "Br_I19"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XIX"
+quantity = "I19"
+dst = "760.421"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Br_I19"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XX"
+quantity = "I20"
+dst = "802.741"
+method = "near-limit RHF ($12s+9p+6d$, $3p^4$)"
+ref = "Br_I20"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXI"
+quantity = "I21"
+dst = "863.807"
+method = "near-limit RHF ($12s+9p+6d$, $3p^3$)"
+ref = "Br_I21"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXII"
+quantity = "I22"
+dst = "909.963"
+method = "near-limit RHF ($12s+9p+6d$, $3p^2$)"
+ref = "Br_I22"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXIII"
+quantity = "I23"
+dst = "956.894"
+method = "near-limit RHF ($12s+9p+6d$, $3p$)"
+ref = "Br_I23"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXIV"
+quantity = "I24"
+dst = "1050.566"
+method = "near-limit RHF ($12s+9p+6d$, $3s^2$)"
+ref = "Br_I24"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXIV"
+quantity = "I24"
+dst = "1054.500"
+method = "$4\\times 4$ valence CI ($12s+9p+6d$)"
+ref = "Br_I24"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXV"
+quantity = "I25"
+dst = "1102.447"
+method = "frozen-core Fock ($3s$)"
+ref = "Br_I25"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXV"
+quantity = "I25"
+dst = "1102.504"
+method = "near-limit RHF ($12s+9p+6d$, $3s$)"
+ref = "Br_I25"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXVI"
+quantity = "I26"
+dst = "2727.400"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Br_I26"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXVI"
+quantity = "I26"
+dst = "2728.583"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Br_I26"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXVII"
+quantity = "I27"
+dst = "2860.208"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Br_I27"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXVII"
+quantity = "I27"
+dst = "2861.208"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Br_I27"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXVIII"
+quantity = "I28"
+dst = "2995.432"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Br_I28"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXIX"
+quantity = "I29"
+dst = "3177.761"
+method = "common-core DZ"
+ref = "Br_I29"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXX"
+quantity = "I30"
+dst = "3319.374"
+method = "common-core DZ"
+ref = "Br_I30"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXXI"
+quantity = "I31"
+dst = "3463.427"
+method = "common-core DZ"
+ref = "Br_I31"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXXII"
+quantity = "I32"
+dst = "3656.018"
+method = "single determinant"
+ref = "Br_I32"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXXII"
+quantity = "I32"
+dst = "3667.537"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Br_I32"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXXIII"
+quantity = "I33"
+dst = "3794.126"
+method = "common-core"
+ref = "Br_I33"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXXIII"
+quantity = "I33"
+dst = "3794.511"
+method = "Wilson $2s$"
+ref = "Br_I33"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXXIV"
+quantity = "I34"
+dst = "16075.848"
+method = "6-term Hylleraas + recoil"
+ref = "Br_I34"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br XXXV"
+quantity = "I35"
+dst = "16947.909"
+method = "Dirac $1s_{1/2}$"
+ref = "Br_I35"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br-"
+quantity = "EA"
+dst = "2.584"
+method = "diffuse RHF ($14s+12p+7d$, $4p^6\\;{}^1S_0$)"
+ref = "Br_EA"
+summary = false
+
+[[row]]
+z = 35
+element = "Br"
+ion = "Br-"
+quantity = "EA"
+dst = "3.335"
+method = "5-channel $3:2$ pair CI ($14s+12p+7d$)"
+ref = "Br_EA"
+summary = true

@@ -220,6 +220,114 @@ noncomputable abbrev nist_Be_I1 : ℝ := 9.323
 /-- Be IV I4: 217.719 eV (NIST, nist-be). -/
 noncomputable abbrev nist_Be_I4 : ℝ := 217.719
 
+/-- Br- EA: 3.363588 eV (literature, blondel1989). -/
+noncomputable abbrev nist_Br_EA : ℝ := 3.363588
+
+/-- Br I I1: 11.81381 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I1 : ℝ := 11.81381
+
+/-- Br X I10: 261.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I10 : ℝ := 261.0
+
+/-- Br XI I11: 301.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I11 : ℝ := 301.0
+
+/-- Br XII I12: 338.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I12 : ℝ := 338.0
+
+/-- Br XIII I13: 393.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I13 : ℝ := 393.0
+
+/-- Br XIV I14: 436.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I14 : ℝ := 436.0
+
+/-- Br XV I15: 481.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I15 : ℝ := 481.0
+
+/-- Br XVI I16: 530.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I16 : ℝ := 530.0
+
+/-- Br XVII I17: 577.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I17 : ℝ := 577.0
+
+/-- Br XVIII I18: 716.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I18 : ℝ := 716.3
+
+/-- Br XIX I19: 761.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I19 : ℝ := 761.0
+
+/-- Br II I2: 21.591 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I2 : ℝ := 21.591
+
+/-- Br XX I20: 809.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I20 : ℝ := 809.8
+
+/-- Br XXI I21: 870.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I21 : ℝ := 870.0
+
+/-- Br XXII I22: 920.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I22 : ℝ := 920.8
+
+/-- Br XXIII I23: 963.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I23 : ℝ := 963.0
+
+/-- Br XXIV I24: 1070.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I24 : ℝ := 1070.6
+
+/-- Br XXV I25: 1119.17 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I25 : ℝ := 1119.17
+
+/-- Br XXVI I26: 2731.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I26 : ℝ := 2731.4
+
+/-- Br XXVII I27: 2869.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I27 : ℝ := 2869.0
+
+/-- Br XXVIII I28: 3021.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I28 : ℝ := 3021.0
+
+/-- Br XXIX I29: 3169.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I29 : ℝ := 3169.0
+
+/-- Br III I3: 34.871 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I3 : ℝ := 34.871
+
+/-- Br XXX I30: 3361.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I30 : ℝ := 3361.0
+
+/-- Br XXXI I31: 3523.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I31 : ℝ := 3523.1
+
+/-- Br XXXII I32: 3735.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I32 : ℝ := 3735.0
+
+/-- Br XXXIII I33: 3868.986 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I33 : ℝ := 3868.986
+
+/-- Br XXXIV I34: 16317.014 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I34 : ℝ := 16317.014
+
+/-- Br XXXV I35: 16937.1497 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I35 : ℝ := 16937.1497
+
+/-- Br IV I4: 47.782 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I4 : ℝ := 47.782
+
+/-- Br V I5: 59.595 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I5 : ℝ := 59.595
+
+/-- Br VI I6: 87.390 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I6 : ℝ := 87.390
+
+/-- Br VII I7: 103.03 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I7 : ℝ := 103.03
+
+/-- Br VIII I8: 192.61 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I8 : ℝ := 192.61
+
+/-- Br IX I9: 224.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Br_I9 : ℝ := 224.0
+
 /-- C- EA: 1.262 eV (literature, bresteau2016). -/
 noncomputable abbrev nist_C_EA : ℝ := 1.262
 
