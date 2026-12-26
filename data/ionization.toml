@@ -9098,3 +9098,493 @@ dst = "3.335"
 method = "5-channel $3:2$ pair CI ($14s+12p+7d$)"
 ref = "Br_EA"
 summary = true
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr I"
+quantity = "I1"
+dst = "13.272"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^6$)"
+ref = "Kr_I1"
+summary = true
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr I"
+quantity = "I1"
+dst = "13.268"
+method = "diffuse RHF ($14s+12p+7d$, $3d^{10}4s^2 4p^6$)"
+ref = "Kr_I1"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr I"
+quantity = "I1"
+dst = "14.005"
+method = "5-channel $3:2$ pair CI ($14s+12p+7d$)"
+ref = "Kr_I1"
+summary = true
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr II"
+quantity = "I2"
+dst = "23.249"
+method = "diffuse RHF ($14s+12p+7d$, $3d^{10}4s^2 4p^5$)"
+ref = "Kr_I2"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr II"
+quantity = "I2"
+dst = "23.988"
+method = "5-channel $3:2$ pair CI ($14s+12p+7d$)"
+ref = "Kr_I2"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr III"
+quantity = "I3"
+dst = "34.090"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^4$)"
+ref = "Kr_I3"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr IV"
+quantity = "I4"
+dst = "50.607"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^3$)"
+ref = "Kr_I4"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr V"
+quantity = "I5"
+dst = "63.280"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p^2$)"
+ref = "Kr_I5"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr VI"
+quantity = "I6"
+dst = "76.576"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2 4p$)"
+ref = "Kr_I6"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr VII"
+quantity = "I7"
+dst = "105.378"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s^2$)"
+ref = "Kr_I7"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr VII"
+quantity = "I7"
+dst = "106.494"
+method = "$2\\times 2$ $\\{3d^{10}4s^2,3d^{10}4p^2\\}$ CI"
+ref = "Kr_I7"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr VIII"
+quantity = "I8"
+dst = "122.809"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}4s$)"
+ref = "Kr_I8"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr IX"
+quantity = "I9"
+dst = "233.143"
+method = "near-limit RHF ($12s+9p+6d$, $3d^{10}$)"
+ref = "Kr_I9"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr X"
+quantity = "I10"
+dst = "268.506"
+method = "near-limit RHF ($12s+9p+6d$, $3d^9$)"
+ref = "Kr_I10"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XI"
+quantity = "I11"
+dst = "308.316"
+method = "near-limit RHF ($12s+9p+6d$, $3d^8$)"
+ref = "Kr_I11"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XII"
+quantity = "I12"
+dst = "349.859"
+method = "near-limit RHF ($12s+9p+6d$, $3d^7$)"
+ref = "Kr_I12"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XIII"
+quantity = "I13"
+dst = "389.980"
+method = "near-limit RHF ($12s+9p+6d$, $3d^6$)"
+ref = "Kr_I13"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XIV"
+quantity = "I14"
+dst = "448.980"
+method = "near-limit RHF ($12s+9p+6d$, $3d^5$)"
+ref = "Kr_I14"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XV"
+quantity = "I15"
+dst = "492.872"
+method = "near-limit RHF ($12s+9p+6d$, $3d^4$)"
+ref = "Kr_I15"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XVI"
+quantity = "I16"
+dst = "541.498"
+method = "near-limit RHF ($12s+9p+6d$, $3d^3$)"
+ref = "Kr_I16"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XVII"
+quantity = "I17"
+dst = "591.721"
+method = "near-limit RHF ($12s+9p+6d$, $3d^2$)"
+ref = "Kr_I17"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XVIII"
+quantity = "I18"
+dst = "638.543"
+method = "frozen-core Fock ($3d$)"
+ref = "Kr_I18"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XVIII"
+quantity = "I18"
+dst = "640.023"
+method = "near-limit RHF ($12s+9p+6d$, $3d$)"
+ref = "Kr_I18"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XIX"
+quantity = "I19"
+dst = "783.874"
+method = "near-limit RHF ($12s+9p+6d$, $3p^6$)"
+ref = "Kr_I19"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XIX"
+quantity = "I19"
+dst = "786.089"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Kr_I19"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XX"
+quantity = "I20"
+dst = "829.119"
+method = "near-limit RHF ($12s+9p+6d$, $3p^5$)"
+ref = "Kr_I20"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XX"
+quantity = "I20"
+dst = "831.090"
+method = "5-channel pair CI ($12s+9p+6d$)"
+ref = "Kr_I20"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXI"
+quantity = "I21"
+dst = "875.135"
+method = "near-limit RHF ($12s+9p+6d$, $3p^4$)"
+ref = "Kr_I21"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXII"
+quantity = "I22"
+dst = "938.570"
+method = "near-limit RHF ($12s+9p+6d$, $3p^3$)"
+ref = "Kr_I22"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXIII"
+quantity = "I23"
+dst = "986.502"
+method = "near-limit RHF ($12s+9p+6d$, $3p^2$)"
+ref = "Kr_I23"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXIV"
+quantity = "I24"
+dst = "1035.209"
+method = "near-limit RHF ($12s+9p+6d$, $3p$)"
+ref = "Kr_I24"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXV"
+quantity = "I25"
+dst = "1132.500"
+method = "near-limit RHF ($12s+9p+6d$, $3s^2$)"
+ref = "Kr_I25"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXV"
+quantity = "I25"
+dst = "1136.542"
+method = "$4\\times 4$ valence CI ($12s+9p+6d$)"
+ref = "Kr_I25"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXVI"
+quantity = "I26"
+dst = "1186.210"
+method = "frozen-core Fock ($3s$)"
+ref = "Kr_I26"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXVI"
+quantity = "I26"
+dst = "1186.268"
+method = "near-limit RHF ($12s+9p+6d$, $3s$)"
+ref = "Kr_I26"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXVII"
+quantity = "I27"
+dst = "2924.324"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Kr_I27"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXVII"
+quantity = "I27"
+dst = "2925.709"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Kr_I27"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXVIII"
+quantity = "I28"
+dst = "3061.621"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Kr_I28"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXVIII"
+quantity = "I28"
+dst = "3062.791"
+method = "5-channel pair CI ($5s+4p$)"
+ref = "Kr_I28"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXIX"
+quantity = "I29"
+dst = "3201.330"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Kr_I29"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXX"
+quantity = "I30"
+dst = "3389.539"
+method = "common-core DZ"
+ref = "Kr_I30"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXXI"
+quantity = "I31"
+dst = "3535.625"
+method = "common-core DZ"
+ref = "Kr_I31"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXXII"
+quantity = "I32"
+dst = "3684.143"
+method = "common-core DZ"
+ref = "Kr_I32"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXXIII"
+quantity = "I33"
+dst = "3882.599"
+method = "single determinant"
+ref = "Kr_I33"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXXIII"
+quantity = "I33"
+dst = "3894.437"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Kr_I33"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXXIV"
+quantity = "I34"
+dst = "4024.801"
+method = "common-core"
+ref = "Kr_I34"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXXIV"
+quantity = "I34"
+dst = "4025.185"
+method = "Wilson $2s$"
+ref = "Kr_I34"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXXV"
+quantity = "I35"
+dst = "17024.844"
+method = "6-term Hylleraas + recoil"
+ref = "Kr_I35"
+summary = false
+
+[[row]]
+z = 36
+element = "Kr"
+ion = "Kr XXXVI"
+quantity = "I36"
+dst = "17948.064"
+method = "Dirac $1s_{1/2}$"
+ref = "Kr_I36"
+summary = false

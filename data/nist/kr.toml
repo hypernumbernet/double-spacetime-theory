@@ -1,0 +1,323 @@
+[[quantity]]
+id = "Kr_I1"
+ion = "Kr I"
+quantity = "I1"
+value = "13.9996055"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I2"
+ion = "Kr II"
+quantity = "I2"
+value = "24.35984"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I3"
+ion = "Kr III"
+quantity = "I3"
+value = "35.838"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I4"
+ion = "Kr IV"
+quantity = "I4"
+value = "50.85"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I5"
+ion = "Kr V"
+quantity = "I5"
+value = "64.69"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I6"
+ion = "Kr VI"
+quantity = "I6"
+value = "78.49"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I7"
+ion = "Kr VII"
+quantity = "I7"
+value = "109.13"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I8"
+ion = "Kr VIII"
+quantity = "I8"
+value = "125.802"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I9"
+ion = "Kr IX"
+quantity = "I9"
+value = "233.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I10"
+ion = "Kr X"
+quantity = "I10"
+value = "268.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I11"
+ion = "Kr XI"
+quantity = "I11"
+value = "308.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I12"
+ion = "Kr XII"
+quantity = "I12"
+value = "350.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I13"
+ion = "Kr XIII"
+quantity = "I13"
+value = "391.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I14"
+ion = "Kr XIV"
+quantity = "I14"
+value = "446.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I15"
+ion = "Kr XV"
+quantity = "I15"
+value = "492.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I16"
+ion = "Kr XVI"
+quantity = "I16"
+value = "540.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I17"
+ion = "Kr XVII"
+quantity = "I17"
+value = "591.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I18"
+ion = "Kr XVIII"
+quantity = "I18"
+value = "640.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I19"
+ion = "Kr XIX"
+quantity = "I19"
+value = "785.316"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I20"
+ion = "Kr XX"
+quantity = "I20"
+value = "831.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I21"
+ion = "Kr XXI"
+quantity = "I21"
+value = "882.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I22"
+ion = "Kr XXII"
+quantity = "I22"
+value = "945.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I23"
+ion = "Kr XXIII"
+quantity = "I23"
+value = "999.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I24"
+ion = "Kr XXIV"
+quantity = "I24"
+value = "1042.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I25"
+ion = "Kr XXV"
+quantity = "I25"
+value = "1155.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I26"
+ion = "Kr XXVI"
+quantity = "I26"
+value = "1205.23"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I27"
+ion = "Kr XXVII"
+quantity = "I27"
+value = "2928.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I28"
+ion = "Kr XXVIII"
+quantity = "I28"
+value = "3072.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I29"
+ion = "Kr XXIX"
+quantity = "I29"
+value = "3228.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I30"
+ion = "Kr XXX"
+quantity = "I30"
+value = "3380.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I31"
+ion = "Kr XXXI"
+quantity = "I31"
+value = "3584.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I32"
+ion = "Kr XXXII"
+quantity = "I32"
+value = "3752.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I33"
+ion = "Kr XXXIII"
+quantity = "I33"
+value = "3966.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I34"
+ion = "Kr XXXIV"
+quantity = "I34"
+value = "4108.54"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I35"
+ion = "Kr XXXV"
+quantity = "I35"
+value = "17296.424"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Kr_I36"
+ion = "Kr XXXVI"
+quantity = "I36"
+value = "17936.2405"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

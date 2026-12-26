@@ -1057,6 +1057,114 @@ noncomputable abbrev nist_K_I8 : ℝ := 154.87
 /-- K IX I9: 175.8174 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_K_I9 : ℝ := 175.8174
 
+/-- Kr I I1: 13.9996055 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I1 : ℝ := 13.9996055
+
+/-- Kr X I10: 268.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I10 : ℝ := 268.0
+
+/-- Kr XI I11: 308.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I11 : ℝ := 308.0
+
+/-- Kr XII I12: 350.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I12 : ℝ := 350.0
+
+/-- Kr XIII I13: 391.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I13 : ℝ := 391.0
+
+/-- Kr XIV I14: 446.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I14 : ℝ := 446.0
+
+/-- Kr XV I15: 492.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I15 : ℝ := 492.0
+
+/-- Kr XVI I16: 540.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I16 : ℝ := 540.0
+
+/-- Kr XVII I17: 591.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I17 : ℝ := 591.0
+
+/-- Kr XVIII I18: 640.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I18 : ℝ := 640.0
+
+/-- Kr XIX I19: 785.316 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I19 : ℝ := 785.316
+
+/-- Kr II I2: 24.35984 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I2 : ℝ := 24.35984
+
+/-- Kr XX I20: 831.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I20 : ℝ := 831.6
+
+/-- Kr XXI I21: 882.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I21 : ℝ := 882.8
+
+/-- Kr XXII I22: 945.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I22 : ℝ := 945.0
+
+/-- Kr XXIII I23: 999.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I23 : ℝ := 999.0
+
+/-- Kr XXIV I24: 1042.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I24 : ℝ := 1042.0
+
+/-- Kr XXV I25: 1155.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I25 : ℝ := 1155.0
+
+/-- Kr XXVI I26: 1205.23 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I26 : ℝ := 1205.23
+
+/-- Kr XXVII I27: 2928.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I27 : ℝ := 2928.9
+
+/-- Kr XXVIII I28: 3072.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I28 : ℝ := 3072.0
+
+/-- Kr XXIX I29: 3228.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I29 : ℝ := 3228.0
+
+/-- Kr III I3: 35.838 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I3 : ℝ := 35.838
+
+/-- Kr XXX I30: 3380.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I30 : ℝ := 3380.0
+
+/-- Kr XXXI I31: 3584.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I31 : ℝ := 3584.0
+
+/-- Kr XXXII I32: 3752.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I32 : ℝ := 3752.0
+
+/-- Kr XXXIII I33: 3966.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I33 : ℝ := 3966.0
+
+/-- Kr XXXIV I34: 4108.54 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I34 : ℝ := 4108.54
+
+/-- Kr XXXV I35: 17296.424 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I35 : ℝ := 17296.424
+
+/-- Kr XXXVI I36: 17936.2405 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I36 : ℝ := 17936.2405
+
+/-- Kr IV I4: 50.85 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I4 : ℝ := 50.85
+
+/-- Kr V I5: 64.69 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I5 : ℝ := 64.69
+
+/-- Kr VI I6: 78.49 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I6 : ℝ := 78.49
+
+/-- Kr VII I7: 109.13 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I7 : ℝ := 109.13
+
+/-- Kr VIII I8: 125.802 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I8 : ℝ := 125.802
+
+/-- Kr IX I9: 233.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Kr_I9 : ℝ := 233.0
+
 /-- Li- EA: 0.6180 eV (literature, haeffler1996). -/
 noncomputable abbrev nist_Li_EA : ℝ := 0.6180
 
