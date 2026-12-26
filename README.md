@@ -57,6 +57,7 @@
 | `papers/dst-cosmological-repulsion.tex` | 正時間の枠角勾配、宇宙論的時間反転溝、コンパクト $`S^3`$ 中和 |
 | `papers/dst-electron-shell.tex` | 符号付き静電力による球面溝、共有結合、金属結合、結晶 |
 | `papers/dst-dirac-hartree-fock.tex` | Fokker 直接作用に基づく 4 成分および厳密 2 成分（X2C）Dirac–Hartree–Fock 共通基盤 |
+| `papers/dst-radiative-self-energy.tex` | 符号付き時間グリーン関数（進み波＋遅れ波）と完全吸収体 FDT に基づく輻射反作用・Bethe 対数 Lamb シフト・4c 放射 QED 共通基盤 |
 | `papers/dst-arithmetic-tensor-geometry.tex` | 数論的テンソル幾何学とDSTの関係的距離・非加法的射影・局所大域構造 |
 | `papers/dst-rotating-torsion-stars.tex` | 回転多層ねじれ星、赤道影、エルゴ領域 |
 | `papers/dst-mhd-pulser.tex` | 強場MHD、無回転・多層ねじれ星パルサー、BEC的一斉放射と非連続グリッチ |

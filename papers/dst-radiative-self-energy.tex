@@ -1,0 +1,479 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\hypersetup{
+  pdftitle={Signed-Time Green Functions, Radiation Reaction, and Radiative Self-Energy from the Fokker Direct Action in Double Spacetime Theory}
+}
+
+\title{Signed-Time Green Functions, Radiation Reaction,\\
+and Radiative Self-Energy from the Fokker Direct Action\\
+in Double Spacetime Theory}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In the atomic series of Double Spacetime Theory (DST), the quasistatic four-component and exact two-component (X2C) Dirac--Hartree--Fock (DHF) foundation evaluates the time-symmetric Fokker Breit operator without constructing distributional \(\delta^{3}\) contacts, leaving the radiative \(O(m\alpha^{5})\) QED channel---radiation reaction, spontaneous emission, the Lamb shift, and the \(g-2\) anomaly---explicitly outside the direct-action ledger. Here we establish a formally verified and numerically tested radiative self-energy foundation directly from DST's signed-time Green function structure (retarded \(+\) advanced). All core algebraic and analytic theorems are machine-checked in Lean~4 (\texttt{DoubleSpacetimeTheory.Electromagnetism.RadiativeSelfEnergy}): (i) an isolated time-symmetric Fokker kernel \(G_{\mathrm{sym}}=\frac12(G_{\mathrm{ret}}+G_{\mathrm{adv}})\) is strictly even under dual time reversal and carries identically zero odd radiation reaction (isolated No-Go), whereas coupling to a complete absorber (\(\eta=+1\)) recovers pure retarded propagation \(G_{\mathrm{ret}}=G_{\mathrm{sym}}+G_{\mathrm{rad}}\) (and flips to \(G_{\mathrm{adv}}\) under negative-time dual reversal \(\eta=-1\), matching \(\Omega=\cos\beta<0\) damping inversion); (ii) the antisymmetric radiative mode \(\sin(\omega r/c)/r\) cancels the \(1/r\) singularity identically (\(|\sin(\omega r/c)/r|\le|\omega|/c\)) and combines with the 3D transverse projector average \(1-\frac13=\frac23\) to fix the UV-finite Abraham--Lorentz--Dirac (ALD) coefficient; (iii) integrating out a zero-temperature complete absorber via the quantum fluctuation--dissipation theorem (FDT, \(\coth(\hbar\omega/(2k_B T))\to\operatorname{sgn}(\omega)\)) turns the odd dissipation spectrum into the even on-shell Hadamard kernel \(G_H^{(T=0)}=\operatorname{sgn}(\omega)^{2}A=A\), yielding the exact Feynman propagator \(D_F=G_{\mathrm{sym}}+i G_H^{(T=0)}=\theta(\omega)G_{\mathrm{ret}}+\theta(-\omega)G_{\mathrm{adv}}\) without independent free-field vacuum zero-point sums; (iv) Dalibard--Dupont-Roc--Cohen-Tannoudji (DDC) decomposition splits transition rates into equal \(\frac12+\frac12\) radiation-reaction (RR) and absorber-fluctuation (AF) channels (yielding Einstein's \(A_{2p\to 1s}=6.2649\times 10^{8}\,\mathrm{s}^{-1}\) downward and exact zero upward for absolute ground-state stability) and proves after Kramers mass subtraction that AF carries \(100\%\) of the low-energy Bethe logarithm while RR is UV-finite and vanishes as \(\Lambda\to\infty\). Numerically (\texttt{calc/radiative\_qed.py}, verified in \texttt{verify/test\_radiative\_qed.py}), an exact non-negative Coulomb--Sturmian Schwartz-integral engine computes ab initio Bethe logarithms \(\ln(k_0(n,\ell)/(Z^{2}\mathrm{Ry}))\) for all \(n\le 3\) to \(<2\times 10^{-7}\) against Drake--Swainson, reproduces the hydrogen \(2s_{1/2}-2p_{1/2}\) (\(1057.958\) vs.\ \(1057.845\,\mathrm{MHz}\), \(+0.011\%\)), hydrogen \(1s_{1/2}\) (\(8173.959\) vs.\ \(8172.837\,\mathrm{MHz}\), \(+0.014\%\)), and \(\mathrm{He}^{+}\) \(2s_{1/2}-2p_{1/2}\) (\(14057.35\) vs.\ \(14041.13\,\mathrm{MHz}\), \(+0.12\%\)) Lamb shifts, replaces \(\delta^{3}(\mathbf{r})\) in the Bethe sum rule by DST's smooth effective nuclear density \(\rho_{\mathrm{eff}}(r)=\nabla^{2}V_E/(4\pi)\) satisfying exact Gauss conservation \(Q_{\mathrm{enc}}(R)=Z\kappa(\beta_E(R))\to Z\), and integrates exact 1-loop Uehling vacuum polarization and a smooth \(\delta^{3}\)-free four-component Schwinger anomalous magnetic moment (\(g-2\)) operator \(\langle\Delta H_{\mathrm{AMM}}\rangle=-(a_e/c)\int P Q V'_{\mathrm{eff}}\,dr\) directly onto DST's 4c DHF spinors---reproducing \(+\frac12\), \(-\frac16\), \(+\frac1{12}\), and \(-\frac{4}{15}+\frac{5\pi}{48}\alpha\) in hydrogen and delivering the universal \(+0.25\%\) (\(2a_e\)) QED fine-structure enhancement across Periods~2--4 (\(\mathrm{B}\,\mathrm{I}\) \(-0.35\%\), \(\mathrm{Ar}\,\mathrm{II}\) \(+0.11\%\), \(\mathrm{Br}\,\mathrm{I}\) \(-0.19\%\), \(\mathrm{Kr}\,\mathrm{II}\) \(+0.20\%\) vs.\ NIST).
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+% ============================================================================
+\section{Introduction and Scope}
+\label{sec:intro}
+% ============================================================================
+
+In Double Spacetime Theory (DST)~\cite{dst-main,dst-qg,dst-dhf}, every particle carries paired usual and dual frames inside \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\). Right-multiplication by the pseudoscalar \(X\mapsto Xi\) preserves the Minkowski square \(X^{2}=-(ct)^{2}+\|\mathbf{x}\|^{2}\) while reversing the time orientation, and the signed conjugate norm \(\Omega=\cos\beta\) under the hyperbolic constitutive law \(\sinh^{2}(\beta/\sqrt{2})=\ell/r\) governs bounded gravity, nuclear cores, and the signed electrostatic potential
+\begin{equation}
+\label{eq:ve}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\qquad
+V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\Omega_E(r)^{4}\bigr),
+\end{equation}
+with parameter-free charge spacetime length \(\ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\). Contracting the time-symmetric Fokker direct-action kernel \(\delta((x_a-x_b)^{2})=\frac12\frac{\delta(t-r/c)}{r}+\frac12\frac{\delta(t+r/c)}{r}\)~\cite{fokker1929,wheeler-feynman1945} with the conserved Dirac spatial current yields the quasistatic Breit operator \(H_{\mathrm{B}}=H_{\mathrm{Gaunt}}+H_{\mathrm{Gauge}}\), evaluated without distributional \(\delta^{3}\) contacts in the companion four-component (4c) and exact two-component (X2C) Dirac--Hartree--Fock (DHF) foundation~\cite{dst-dhf}.
+
+A central open problem recorded in the atomic series ledger remained: \emph{how do radiation reaction, spontaneous emission, and the \(O(m\alpha^{5})\) radiative self-energy (Lamb shift and \(g-2\)) arise from DST's signed-time (retarded \(+\) advanced) Green function without introducing independent quantized field oscillators or a continuum vacuum zero-point energy sum \(\sum\frac12\hbar\omega\)?}
+
+This paper resolves that structural boundary cleanly and honestly:
+\begin{enumerate}
+  \item We prove in Lean~4 (\texttt{DoubleSpacetimeTheory/Electromagnetism/RadiativeSelfEnergy.lean}) exactly why the isolated time-symmetric Fokker kernel cannot generate odd radiation reaction, and how adjoining the Wheeler--Feynman complete-absorber boundary condition (\(\eta=+1\)) and the zero-temperature quantum fluctuation--dissipation theorem (FDT)~\cite{wheeler-feynman1945,feynman-vernon1963,hoyle-narlikar1969,davies1970,ddc1982} reconstructs \(G_{\mathrm{rad}}\), the Abraham--Lorentz--Dirac coefficient \(2/3\), the exact Feynman propagator \(D_F=\theta(\omega)G_{\mathrm{ret}}+\theta(-\omega)G_{\mathrm{adv}}\), spontaneous emission with absolute ground-state stability, and the exact Bethe mass-renormalization and DDC shift decomposition.
+  \item We implement a reusable pure-NumPy radiative QED foundation (\texttt{calc/radiative\_qed.py}, verified in \texttt{verify/test\_radiative\_qed.py}) providing ab initio Coulomb--Sturmian Bethe logarithms, DST's smooth \(\delta^{3}\)-free effective nuclear density \(\rho_{\mathrm{eff}}(r)=\nabla^{2}V_E/(4\pi)\), hydrogenic 1-loop Lamb shifts, and exact 4c Uehling vacuum polarization plus smooth 4c Schwinger \(g-2\) operators evaluated directly on 4c DHF spinors.
+  \item We maintain a strict epistemic ledger separating formally proved deductions from the explicit cosmological/dynamical boundary conditions (the Fokker kernel and complete-absorber/FDT condition) and higher-order bound-state QED terms.
+\end{enumerate}
+
+% ============================================================================
+\section{Signed-Time Green Function Split, Isolated No-Go, and Light-Cone UV Finiteness}
+\label{sec:green}
+% ============================================================================
+
+Let \(G_{\mathrm{ret}}\) and \(G_{\mathrm{adv}}\) denote the retarded (forward-in-time) and advanced (dual time-reversed) Green functions associated with the light-cone invariant \((x-x')^{2}=0\). Define their symmetric average, antisymmetric half-difference~\cite{dirac1938}, and absorber-weighted effective kernel:
+\begin{equation}
+\label{eq:green-split}
+G_{\mathrm{sym}}=\frac{G_{\mathrm{ret}}+G_{\mathrm{adv}}}{2},
+\qquad
+G_{\mathrm{rad}}=\frac{G_{\mathrm{ret}}-G_{\mathrm{adv}}}{2},
+\qquad
+G_{\mathrm{eff}}(\eta)=G_{\mathrm{sym}}+\eta\,G_{\mathrm{rad}}.
+\end{equation}
+
+\begin{theorem}[Signed-time Green split, isolated No-Go, and dual reversal; Lean~4]
+\label{thm:green-split}
+For all real \(G_{\mathrm{ret}}, G_{\mathrm{adv}}, \eta\):
+\begin{enumerate}
+  \item \(G_{\mathrm{ret}}=G_{\mathrm{sym}}+G_{\mathrm{rad}}\) and \(G_{\mathrm{adv}}=G_{\mathrm{sym}}-G_{\mathrm{rad}}\).
+  \item Under dual time reversal \(G_{\mathrm{ret}}\leftrightarrow G_{\mathrm{adv}}\), \(G_{\mathrm{sym}}\) is strictly even while \(G_{\mathrm{rad}}\) is strictly odd.
+  \item \textbf{Isolated No-Go:} at zero absorber response (\(\eta=0\)), \(G_{\mathrm{eff}}(0)=G_{\mathrm{sym}}\) carries identically zero odd radiative channel.
+  \item \textbf{Complete absorber and dual sign flip:} at \(\eta=+1\) (positive-time complete absorber), \(G_{\mathrm{eff}}(+1)=G_{\mathrm{ret}}\); at \(\eta=-1\) (negative-time dual reversal), \(G_{\mathrm{eff}}(-1)=G_{\mathrm{adv}}\). Flipping \(\eta\mapsto -\eta\) is algebraically identical to reversing \(G_{\mathrm{ret}}\leftrightarrow G_{\mathrm{adv}}\), and simultaneous reversal leaves \(G_{\mathrm{eff}}\) invariant.
+\end{enumerate}
+\end{theorem}
+
+In frequency space, the 3D spherical Helmholtz propagators are \(\widetilde{G}_{\mathrm{ret}}(\omega,r)=\frac{\mathrm{e}^{+i\omega r/c}}{4\pi r}\) and \(\widetilde{G}_{\mathrm{adv}}(\omega,r)=\frac{\mathrm{e}^{-i\omega r/c}}{4\pi r}\), so
+\begin{align}
+\widetilde{G}_{\mathrm{sym}}(\omega,r)&=\frac{\cos(\omega r/c)}{4\pi r}
+=\frac{1}{4\pi r}-\frac{\omega^{2}r}{8\pi c^{2}}+\frac{\omega^{4}r^{3}}{96\pi c^{4}}-\cdots,
+\label{eq:gsym-series}\\
+\widetilde{G}_{\mathrm{rad}}(\omega,r)&=\frac{i\sin(\omega r/c)}{4\pi r}
+=i\left(\frac{\omega}{4\pi c}-\frac{\omega^{3}r^{2}}{24\pi c^{3}}+\frac{\omega^{5}r^{4}}{480\pi c^{5}}-\cdots\right).
+\label{eq:grad-series}
+\end{align}
+Equation~\eqref{eq:gsym-series} organizes the entire conservative hierarchy of DST electromagnetism: \(O(\omega^{0})\) is the static Coulomb channel (regularized at \(\ell_E\) by \(V_E(r)\)), \(O(\omega^{2})\) is the quasistatic Fokker Breit retardation operator \(H_{\mathrm{Gauge}}=-\frac12(\boldsymbol{\alpha}_1\cdot\nabla_1)(\boldsymbol{\alpha}_2\cdot\nabla_2)r_{12}\)~\cite{dst-dhf}, and \(O(\omega^{4})\) is the beyond-Breit retardation expansion. By contrast,~\eqref{eq:grad-series} is odd in \(\omega\) and completely free of the \(1/r\) Coulomb singularity.
+
+\begin{theorem}[Dirac light-cone UV finiteness, ALD coefficient \(2/3\), and signed-time damping reversal; Lean~4]
+\label{thm:ald}
+Define \(\operatorname{symMode}(\omega,r,c)=\cos(\omega r/c)/r\) and \(\operatorname{radMode}(\omega,r,c)=\sin(\omega r/c)/r\). Then:
+\begin{enumerate}
+  \item \(\operatorname{symMode}\) is even in \(\omega\); \(\operatorname{radMode}\) is odd in \(\omega\), vanishes at \(\omega=0\), and satisfies the uniform UV-finite bound
+  \begin{equation}
+  \label{eq:uv-finite}
+  \bigl|\operatorname{radMode}(\omega,r,c)\bigr|\le\frac{|\omega|}{c}
+  \qquad\forall\,r>0,\;c>0.
+  \end{equation}
+  \item The \(O(\omega^{1})\) monopole term \(\omega/(4\pi c)\) has zero spatial gradient (charge conservation), while combining the \(O(\omega^{3})\) dipole kernel with the 3D transverse angular projector average \(1-\langle n_i n_j\rangle_{ii}=1-\frac13=\frac23\) (proved in \texttt{Breit.lean}) fixes the UV-finite Abraham--Lorentz--Dirac (ALD) radiation-reaction force \(\mathbf{F}_{\mathrm{ALD}}=\frac{2e^{2}}{3c^{3}}\dddot{\mathbf{x}}\) and Larmor power \(P=\frac{2e^{2}}{3c^{3}}|\mathbf{a}|^{2}\).
+  \item Under DST's signed proper clock \(d\tau=\Omega\,dt\) with \(\Omega=\cos\beta\), the coordinate radiative damping rate \(\Gamma_{\mathrm{coord}}(\Omega)=\Omega\,\Gamma_0\) (\(\Gamma_0>0\)) is strictly positive in positive-time layers (\(\Omega>0\)), vanishes at continuum null barriers (\(\Omega=0\)), and reverses sign (\(\Gamma_{\mathrm{coord}}<0\), time-reversed return) in negative-time layers (\(\Omega<0\)), matching the dual flip \(\eta\mapsto -\eta\).
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{Zero-Temperature Quantum FDT, Emergence of \texorpdfstring{\(D_F\)}{D\_F}, and DDC Decomposition}
+\label{sec:fdt}
+% ============================================================================
+
+In momentum--frequency space, causal retarded and advanced propagation obey the Sokhotski--Plemelj identity
+\begin{equation}
+\label{eq:sp}
+\widetilde{G}_{\mathrm{ret}}(\omega,\mathbf{k})=S(\omega,\mathbf{k})+i\operatorname{sgn}(\omega)\,A(\omega,\mathbf{k}),
+\qquad
+\widetilde{G}_{\mathrm{adv}}(\omega,\mathbf{k})=S(\omega,\mathbf{k})-i\operatorname{sgn}(\omega)\,A(\omega,\mathbf{k}),
+\end{equation}
+where \(S=\mathcal{P}(\mathbf{k}^{2}-\omega^{2}/c^{2})^{-1}\) is the real time-symmetric Fokker kernel and \(A=\pi\,\delta(\mathbf{k}^{2}-\omega^{2}/c^{2})\ge 0\) is the on-shell light-cone spectral weight.
+
+In a closed-time-path (Feynman--Vernon) influence functional~\cite{feynman-vernon1963,hoyle-narlikar1969,davies1970}, integrating out a thermal complete absorber of temperature \(T\) couples the source to both the retarded dissipation kernel \(\operatorname{Im}\widetilde{G}_{\mathrm{ret}}=\operatorname{sgn}(\omega)A\) and a real symmetric fluctuation (noise) kernel \(\widetilde{G}_H^{(T)}\) locked by the quantum fluctuation--dissipation theorem:
+\begin{equation}
+\label{eq:fdt}
+\widetilde{G}_H^{(T)}(\omega,\mathbf{k})
+=\coth\!\left(\frac{\hbar\omega}{2k_B T}\right)\operatorname{Im}\widetilde{G}_{\mathrm{ret}}(\omega,\mathbf{k})
+\xrightarrow{T\to 0^{+}}
+\operatorname{sgn}(\omega)\cdot\bigl(\operatorname{sgn}(\omega)A\bigr)
+=A(\omega,\mathbf{k})
+\qquad(\omega\neq 0).
+\end{equation}
+
+\begin{theorem}[Emergence of \(D_F\) without vacuum zero-point sums; Lean~4]
+\label{thm:feynman}
+Let \(\theta(\omega)=\frac12(1+\operatorname{sgn}(\omega))\) and \(\widetilde{D}_F=S+i A\). For every \(\omega\neq 0\):
+\begin{enumerate}
+  \item The zero-temperature absorber noise kernel equals the on-shell Hadamard weight: \(\widetilde{G}_H^{(T=0)}(\omega)=A\).
+  \item Combining the real Fokker kernel \(S\) with \(i\widetilde{G}_H^{(T=0)}\) reproduces \(\widetilde{D}_F=S+i A\) identically, introducing no independent quantized field oscillators and no continuum vacuum zero-point energy sum \(\sum\frac12\hbar\omega\).
+  \item \(\widetilde{D}_F=\theta(\omega)\widetilde{G}_{\mathrm{ret}}(\omega)+\theta(-\omega)\widetilde{G}_{\mathrm{adv}}(\omega)\): positive-frequency modes (\(\omega>0\)) propagate retardedly while negative-frequency (dual time-reversed) modes (\(\omega<0\)) propagate advancedly.
+\end{enumerate}
+\end{theorem}
+
+Decomposing the atomic self-energy and transition rate into radiation reaction (RR, proportional to \(\operatorname{Im}\widetilde{G}_{\mathrm{ret}}\)) and zero-temperature absorber fluctuations (AF, proportional to \(\widetilde{G}_H^{(T=0)}\)) following Dalibard, Dupont-Roc, and Cohen-Tannoudji~\cite{ddc1982} yields two exact structural theorems.
+
+\begin{theorem}[DDC \(1/2+1/2\) spontaneous emission and ground-state stability; Lean~4]
+\label{thm:ddc-rate}
+For a transition \(a\to b\) of frequency \(\omega_{ab}=(E_a-E_b)/\hbar\) and dipole Einstein rate \(A_{ab}>0\), set \(\Gamma_{\mathrm{RR}}=\frac12 A_{ab}\operatorname{sgn}(\omega_{ab})\) and \(\Gamma_{\mathrm{AF}}=\frac12 A_{ab}\). Then:
+\begin{enumerate}
+  \item For downward transitions (\(\omega_{ab}>0\)), \(\Gamma_{\mathrm{RR}}+\Gamma_{\mathrm{AF}}=A_{ab}\) (exact spontaneous emission; for hydrogen \(2p\to 1s\), \(A_{2p\to 1s}=(2/3)^{8}\alpha^{3}\eta(\mathrm{Ha}/\hbar)=6.26490\times 10^{8}\,\mathrm{s}^{-1}\) vs.\ NIST \(6.2649\times 10^{8}\,\mathrm{s}^{-1}\)).
+  \item For upward transitions (\(\omega_{ab}<0\)), \(\Gamma_{\mathrm{RR}}+\Gamma_{\mathrm{AF}}=0\) identically (absolute stability of the atomic ground state).
+  \item Neither channel is physically viable alone: for \(\omega_{ab}<0\), \(\Gamma_{\mathrm{RR}}<0\) while \(\Gamma_{\mathrm{AF}}>0\).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Kramers--Bethe mass renormalization and exact RR/AF shift split; Lean~4]
+\label{thm:ddc-shift}
+For every \(\omega\neq\pm\omega_{ba}\) (with \(\omega_{ba}=(E_b-E_a)/\hbar\)), subtracting the free-electron self-energy (\(\omega_{ba}=0\)) cancels the linear UV divergence identically and splits the Bethe integrand into an \(\omega_{ba}\)-even RR kernel and an \(\omega_{ba}\)-odd AF kernel:
+\begin{equation}
+\label{eq:ddc-split}
+\frac{\omega}{\omega+\omega_{ba}}-1
+=-\frac{\omega_{ba}}{\omega+\omega_{ba}}
+=\underbrace{\frac{\omega_{ba}^{2}}{\omega^{2}-\omega_{ba}^{2}}}_{\text{RR (\(\omega_{ba}\)-even)}}
+\underbrace{-\frac{\omega\,\omega_{ba}}{\omega^{2}-\omega_{ba}^{2}}}_{\text{AF (\(\omega_{ba}\)-odd)}}.
+\end{equation}
+Integrating over \(\omega\in(0,\Lambda)\) in principal value gives
+\begin{align}
+\mathcal{P}\!\int_{0}^{\Lambda}\frac{\omega_{ba}^{2}}{\omega^{2}-\omega_{ba}^{2}}\,d\omega
+&=\frac{|\omega_{ba}|}{2}\ln\!\left|\frac{\Lambda-|\omega_{ba}|}{\Lambda+|\omega_{ba}|}\right|
+\xrightarrow{\Lambda\to\infty}0,
+\\
+\mathcal{P}\!\int_{0}^{\Lambda}\frac{\omega\,\omega_{ba}}{\omega^{2}-\omega_{ba}^{2}}\,d\omega
+&=\frac{\omega_{ba}}{2}\ln\!\left|\frac{\Lambda^{2}-\omega_{ba}^{2}}{\omega_{ba}^{2}}\right|
+=\omega_{ba}\ln\frac{\Lambda}{|\omega_{ba}|}+O(\Lambda^{-2}).
+\end{align}
+Thus radiation reaction contributes zero to the low-energy logarithmic Lamb shift as \(\Lambda\to\infty\), while zero-temperature absorber fluctuations carry \(100\%\) of Bethe's logarithm.
+\end{theorem}
+
+% ============================================================================
+\section{Ab Initio Coulomb--Sturmian Bethe Logarithms and Smooth DST Nuclear Density}
+\label{sec:bethe}
+% ============================================================================
+
+From~\eqref{eq:ddc-split}, the low-energy nonrelativistic dipole self-energy shift of a hydrogenic level \((n,\ell)\) is~\cite{bethe1947}
+\begin{equation}
+\label{eq:bethe-shift}
+\Delta E_{n\ell}^{\mathrm{Bethe}}
+=\frac{2\alpha}{3\pi m^{2}c^{2}}\sum_{b}|\langle b|\mathbf{p}|a\rangle|^{2}(E_b-E_a)\ln\frac{\Lambda}{|E_b-E_a|}
+=\frac{4\alpha(Z\alpha)^{4}mc^{2}}{3\pi n^{3}}\left[\delta_{\ell,0}\ln\frac{\Lambda}{Z^{2}\mathrm{Ry}}-\ln\frac{k_0(n,\ell)}{Z^{2}\mathrm{Ry}}\right].
+\end{equation}
+To evaluate \(\ln(k_0(n,\ell)/(Z^{2}\mathrm{Ry}))\) from first principles without lookup tables, we combine the Schwartz resolvent integral~\cite{schwartz1961} with an exact non-negative Coulomb--Sturmian expansion. Letting \(J_{n\ell}(k)=\langle n\ell|\mathbf{p}(H-E_n+k)^{-1}\mathbf{p}|n\ell\rangle\) and \(\kappa=\mathrm{Ry}=\frac12\,\mathrm{Ha}\), Lean~4 verifies the exact algebraic identity
+\begin{equation}
+\label{eq:schwartz}
+\frac{k}{k+\Delta}-1+\frac{\Delta}{k+\kappa}=\frac{\Delta(\Delta-\kappa)}{(k+\Delta)(k+\kappa)},
+\qquad
+\int_{0}^{\infty}\!\left[\frac{k}{k+\Delta}-1+\frac{\Delta}{k+\kappa}\right]dk=\Delta\ln\frac{\Delta}{\kappa},
+\end{equation}
+showing \(O(k^{-2})\) decay for every excited component. Choosing the exact diagonal Sturmian scale \(\lambda=\sqrt{2(k-E_n)}>1/n\) for every \(k>0\) diagonalizes \((H-E_n+k)\) in the Coulomb--Sturmian basis with strictly positive eigenvalues \(\lambda(j+\ell'+1)-Z\) (with finite lower-pole bound states separated analytically in principal value) and closed-form Laplace-transform overlaps proportional to \(q^{j}\) where \(q=(\lambda n-1)/(\lambda n+1)\in(0,1)\). Summing strictly positive terms eliminates catastrophic cancellation completely. Table~\ref{tab:bethe} confirms \(7\text{--}8\)-digit ab initio agreement with Drake--Swainson~\cite{drake1990} across all \(n\le 3\) orbitals.
+
+\begin{table}[ht]
+\centering
+\caption{Ab initio Coulomb--Sturmian Schwartz-integral Bethe logarithms \(\ln(k_0(n,\ell)/(Z^{2}\mathrm{Ry}))\) (\texttt{calc/radiative\_qed.py}) compared with Drake \& Swainson~\cite{drake1990}.}
+\label{tab:bethe}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+State \((n,\ell)\) & DST ab initio & Drake--Swainson~\cite{drake1990} & Error \\
+\midrule
+\(1s\;(1,0)\) & \(+2.984128424\) & \(+2.984128556\) & \(-1.32\times 10^{-7}\) \\
+\(2s\;(2,0)\) & \(+2.811769778\) & \(+2.811769893\) & \(-1.15\times 10^{-7}\) \\
+\(2p\;(2,1)\) & \(-0.030016738\) & \(-0.030016709\) & \(-2.98\times 10^{-8}\) \\
+\(3s\;(3,0)\) & \(+2.767663429\) & \(+2.767663612\) & \(-1.83\times 10^{-7}\) \\
+\(3p\;(3,1)\) & \(-0.038190344\) & \(-0.038190229\) & \(-1.14\times 10^{-7}\) \\
+\(3d\;(3,2)\) & \(-0.005232281\) & \(-0.005232148\) & \(-1.33\times 10^{-7}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Smooth DST effective nuclear density \texorpdfstring{\(\rho_{\mathrm{eff}}(r)\)}{rho\_eff(r)} without \texorpdfstring{\(\delta^{3}\)}{delta\^{}3}}
+
+In the point-Coulomb Bethe sum rule \(\sum_b|\mathbf{p}_{ba}|^{2}(E_b-E_a)=\frac12\langle a|\nabla^{2}V|a\rangle\), \(\nabla^{2}(-Z/r)=4\pi Z\delta^{3}(\mathbf{r})\) again invokes a distributional \(\delta^{3}\). Under DST's bounded signed-Coulomb potential~\eqref{eq:ve}, the radial force satisfies \(r^{2}V_E'(r)=Z\kappa(\beta_E(r))\) with \(\kappa(\beta)=\cos^{2}\beta\sin(2\beta)/(\sqrt{2}\sinh(\sqrt{2}\beta))\), giving an everywhere smooth, bounded effective nuclear charge density:
+\begin{equation}
+\label{eq:rho-eff}
+\rho_{\mathrm{eff}}(r)=\frac{1}{4\pi}\nabla^{2}V_E(r)
+=\frac{Z}{4\pi r^{2}}\frac{d\kappa}{d\beta}\frac{d\beta}{dr},
+\qquad
+Q_{\mathrm{enc}}(R)=\int_{0}^{R}4\pi r^{2}\rho_{\mathrm{eff}}(r)\,dr=Z\kappa(\beta_E(R))\xrightarrow{R\to\infty}Z.
+\end{equation}
+Because \(\kappa(0)=1\) and \(\kappa(\infty)=0\), Gauss total charge conservation \(Q_{\mathrm{enc}}(\infty)=Z\) holds identically for every \(\ell_E>0\), even as \(\rho_{\mathrm{eff}}(r)\) alternates in sign across negative-time layers (\(\beta_E\in(\pi/2,\pi)\)). As \(\ell_E\to 0\) (in particular at \(\ell_E=\ell_Q\)), \(\frac12\langle 1s|\nabla^{2}V_E|1s\rangle\) converges smoothly to the exact Bethe denominator \(2Z^{4}\) without constructing \(\delta^{3}\) (verified to \(10^{-4}\) at \(\ell_E=10^{-6}\,a_0\)), whereas at the excluded Compton scale \(\ell_E=\ell_C\) on \(Z=10\) it collapses by \(-59.1\%\) (\(8181.3\) vs.\ \(20000\)), confirming spectroscopic exclusion directly in the radiative sum rule.
+
+% ============================================================================
+\section{One-Loop Lamb Shift, Smooth 4c Schwinger \texorpdfstring{\(g-2\)}{g-2}, and Multi-Electron DHF Benchmarks}
+\label{sec:benchmarks}
+% ============================================================================
+
+Matching the low-energy Bethe dipole shift~\eqref{eq:bethe-shift} (with cutoff \(\Lambda\)) to the relativistic one-loop Dirac electric form-factor slope \(F_1'(0)\), Schwinger's anomalous magnetic moment \(a_e=\alpha/(2\pi)\)~\cite{schwinger1948}, and Uehling's electron--positron vacuum polarization~\cite{uehling1935} cancels \(\Lambda\) identically and yields the leading \(O(\alpha(Z\alpha)^{4}mc^{2}/(\pi n^{3}))\) radiative weights formalized in Lean~4.
+
+\begin{theorem}[Exact 1-loop \(O(\alpha(Z\alpha)^{4}mc^{2})\) rational weights and \(g-2\) ratio; Lean~4]
+\label{thm:one-loop}
+In units of \(\alpha(Z\alpha)^{4}mc^{2}/(\pi n^{3})\):
+\begin{enumerate}
+  \item For \(s\)-states (\(\ell=0\)), Dirac electric slope \(\frac{11}{18}\) plus Schwinger AMM \(\frac12\) equals \(\frac{10}{9}\); subtracting Uehling vacuum polarization \(\frac{4}{15}\) yields \(\frac{38}{45}=\frac43\cdot\frac{19}{30}\).
+  \item For \(\ell\ge 1\) relativistic orbitals, the Schwinger AMM spin--orbit weight \(c_{\mathrm{AMM}}(\kappa,\ell)=-\frac{1}{2\kappa(2\ell+1)}\) gives \(-\frac16\) for \(2p_{1/2}\) (\(\kappa=+1\)) and \(+\frac{1}{12}\) for \(2p_{3/2}\) (\(\kappa=-2\)), has identically zero capacity-weighted doublet centroid \(2\ell\,c_{\mathrm{AMM}}(\ell,\ell)+2(\ell+1)\,c_{\mathrm{AMM}}(-(\ell+1),\ell)=0\), fixes the classical \(2s_{1/2}-2p_{1/2}\) non-logarithmic constant at \(\frac{38}{45}-(-\frac16)=\frac{91}{90}\), and enhances the \(2p_{3/2}-2p_{1/2}\) Dirac fine-structure splitting by the exact factor \(2a_e=\alpha/\pi\).
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:lamb} lists the resulting ab initio 1-loop Lamb shifts (including the \(O(\alpha(Z\alpha)^{5})\) binding term \(A_{50}=\pi(\frac{427}{96}-2\ln 2)+\frac{5\pi}{48}\) for \(s\)-states, with CODATA~2018 constants~\cite{codata2018}) against precision spectroscopy. Hydrogen \(2s_{1/2}-2p_{1/2}\) lands at \(\mathbf{1057.958\,\mathrm{MHz}}\) versus \(1057.845\,\mathrm{MHz}\) (\(+0.011\%\)), hydrogen \(1s_{1/2}\) at \(\mathbf{8173.959\,\mathrm{MHz}}\) versus \(8172.837\,\mathrm{MHz}\) (\(+0.014\%\)), and \(\mathrm{He}^{+}\) \(2s_{1/2}-2p_{1/2}\) at \(\mathbf{14057.35\,\mathrm{MHz}}\) versus \(14041.13\,\mathrm{MHz}\) (\(+0.12\%\)), with the tiny positive residuals matching the omitted \(O(\alpha(Z\alpha)^{6}\ln^{2}(Z\alpha))\) and two-loop QED terms.
+
+\begin{table}[ht]
+\centering
+\caption{Hydrogenic 1-loop radiative Lamb shifts (MHz) using ab initio Bethe logarithms (Table~\ref{tab:bethe}) and CODATA~2018 constants, compared with precision measurements~\cite{codata2018,vanwijngaarden2000}.}
+\label{tab:lamb}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Transition / Level & \(\mathrm{SE}_{\mathrm{low}}\) (AF) & \(\mathrm{SE}_{\mathrm{hi}}\) & AMM & Uehling & \(A_{50}\) & 1-loop Total & Exp. & Rel.\ diff. \\
+\midrule
+\(\mathrm{H}\;1s_{1/2}\) & \(+7428.627\) & \(+496.549\) & \(+406.488\) & \(-216.676\) & \(+58.971\) & \(+8173.959\) & \(8172.837\) & \(+0.014\%\) \\
+\(\mathrm{H}\;2s_{1/2}\) & \(+951.920\) & \(+62.069\) & \(+50.811\) & \(-27.084\) & \(+7.371\) & \(+1045.086\) & --- & --- \\
+\(\mathrm{H}\;2p_{1/2}\) & \(+4.065\) & \(0.000\) & \(-16.937\) & \(0.000\) & \(0.000\) & \(-12.872\) & --- & --- \\
+\(\mathrm{H}\;2p_{3/2}\) & \(+4.065\) & \(0.000\) & \(+8.469\) & \(0.000\) & \(0.000\) & \(+12.533\) & --- & --- \\
+\(\mathrm{H}\;2s_{1/2}-2p_{1/2}\) & \(+947.855\) & \(+62.069\) & \(+67.748\) & \(-27.084\) & \(+7.371\) & \(\mathbf{+1057.958}\) & \(1057.845\) & \(+0.011\%\) \\
+\(\mathrm{He}^{+}\;2s_{1/2}-2p_{1/2}\) & \(+12175.90\) & \(+994.31\) & \(+1084.85\) & \(-433.88\) & \(+236.17\) & \(\mathbf{+14057.35}\) & \(14041.13\) & \(+0.116\%\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Smooth \texorpdfstring{\(\delta^{3}\)}{delta\^{}3}-free 4c Uehling and Schwinger AMM operators on DHF spinors}
+
+To extend radiative QED cleanly onto arbitrary multi-electron atoms inside DST's 4c DHF solver~\cite{dst-dhf}, we evaluate two exact one-loop relativistic operators directly on the smooth four-component radial spinors \((P_a(r),Q_a(r))\):
+\begin{enumerate}
+  \item \textbf{Exact 1-loop Uehling vacuum-polarization potential:}
+  \begin{equation}
+  \label{eq:uehling}
+  V_{\mathrm{Ueh}}(r)=-\frac{2\alpha}{3\pi}\frac{Z}{r}\int_{1}^{\infty}\!\frac{\sqrt{t^{2}-1}}{t^{2}}\!\left(1+\frac{1}{2t^{2}}\right)\mathrm{e}^{-2crt}\,dt,
+  \end{equation}
+  evaluated to 14-digit accuracy via the smooth substitution \(2cr(t-1)=x^{2}\) and half-range Gauss--Hermite quadrature.
+  \item \textbf{Smooth \(\delta^{3}\)-free 4c Schwinger anomalous magnetic moment operator:} in a central effective potential \(V_{\mathrm{eff}}(r)\) (with Gauss-screened self-interaction-free derivative \(V'_{\mathrm{eff}}(r)=(Z-Q_{\mathrm{enc}}^{\mathrm{other}}(r))/r^{2}\)), the Pauli anomalous magnetic moment interaction \(\Delta H_{\mathrm{AMM}}=-i\frac{a_e}{2c}\beta\boldsymbol{\alpha}\cdot\hat{\mathbf{r}}\,V'_{\mathrm{eff}}(r)\) reduces on spherical Dirac spinors to the single smooth radial integral
+  \begin{equation}
+  \label{eq:amm-4c}
+  \langle\psi_a|\Delta H_{\mathrm{AMM}}|\psi_a\rangle
+  =-\frac{a_e}{c}\int_{0}^{\infty}P_a(r)\,Q_a(r)\,V'_{\mathrm{eff}}(r)\,dr.
+  \end{equation}
+\end{enumerate}
+Integrating by parts in the nonrelativistic limit \(Q\simeq\frac{1}{2c}(P'+\frac{\kappa}{r}P)\) gives \(\frac{a_e}{4c^{2}}\langle\nabla^{2}V_{\mathrm{eff}}\rangle-\frac{a_e(\kappa+1)}{2c^{2}}\langle V'_{\mathrm{eff}}/r\rangle\), simultaneously generating the \(s\)-state contact shift (\(+\frac12\)) and the \(\ell\ge 1\) spin--orbit shift (\(-\frac{1}{2\kappa(2\ell+1)}\)) without ever introducing \(\delta^{3}(\mathbf{r})\).
+
+Table~\ref{tab:4c-hyd} verifies~\eqref{eq:uehling}--\eqref{eq:amm-4c} on 4c DHF hydrogenic ions across \(Z=1,10,36\): at \(Z=1\),~\eqref{eq:amm-4c} hits \(+0.500001\) (\(1s_{1/2}\)), \(+0.500017\) (\(2s_{1/2}\)), \(-0.166684\) (\(2p_{1/2}\)), and \(+0.083335\) (\(2p_{3/2}\)), while~\eqref{eq:uehling} recovers \(-\frac{4}{15}+\frac{5\pi}{48}\alpha=-0.26428\) plus \(O(\alpha^{2}\ln\alpha)\); at \(Z=36\) (\(\mathrm{Kr}^{35+}\)), all-orders relativistic spinor contraction enhances \(1s_{1/2}\) AMM by \(+11.4\%\) and \(2p_{1/2}\) AMM by \(+15.1\%\) and produces a finite negative \(2p_{1/2}\) Uehling shift (\(-0.00493\)) through its \(s\)-wave small component.
+
+\begin{table}[ht]
+\centering
+\caption{Smooth 4c DHF expectations of exact Uehling VP~\eqref{eq:uehling} and 4c Schwinger AMM~\eqref{eq:amm-4c} on hydrogenic ions, in units of \(\alpha(Z\alpha)^{4}mc^{2}/(\pi n^{3})\).}
+\label{tab:4c-hyd}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\(Z=1\) (\(\mathrm{H}\))} & \multicolumn{2}{c}{\(Z=10\) (\(\mathrm{Ne}^{9+}\))} & \multicolumn{2}{c}{\(Z=36\) (\(\mathrm{Kr}^{35+}\))} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Orbital & Uehling & 4c AMM & Uehling & 4c AMM & Uehling & 4c AMM \\
+\midrule
+\(1s_{1/2}\) & \(-0.264649\) & \(+0.500001\) & \(-0.249725\) & \(+0.503816\) & \(-0.240441\) & \(+0.556938\) \\
+\(2s_{1/2}\) & \(-0.264659\) & \(+0.500017\) & \(-0.250676\) & \(+0.505499\) & \(-0.252516\) & \(+0.582201\) \\
+\(2p_{1/2}\) & \(-0.000003\) & \(-0.166684\) & \(-0.000336\) & \(-0.168419\) & \(-0.004931\) & \(-0.191911\) \\
+\(2p_{3/2}\) & \(-0.000001\) & \(+0.083335\) & \(-0.000069\) & \(+0.083463\) & \(-0.000746\) & \(+0.085044\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:multi-qed} applies the same \(\delta^{3}\)-free 4c Uehling and Schwinger AMM operators directly onto the converged Period~2--4 multi-electron 4c DCB fine-structure doublets of~\cite{dst-dhf}. Across every ion from \(\mathrm{B}\,\mathrm{I}\) to \(\mathrm{Kr}\,\mathrm{XX}\), the Schwinger \(g-2\) operator delivers a universal \(+0.25\%\)--\(0.35\%\) enhancement (\(\approx 2a_e\), slightly lifted by Breit screening), tightening \(\mathrm{B}\,\mathrm{I}\) from \(-0.70\%\) to \(-0.35\%\), \(\mathrm{Cl}\,\mathrm{I}\) from \(-0.99\%\) to \(-0.74\%\), \(\mathrm{Br}\,\mathrm{I}\) from \(-0.45\%\) to \(-0.19\%\), and \(\mathrm{Kr}\,\mathrm{VIII}\) from \(-3.21\%\) to \(-2.96\%\) while keeping \(\mathrm{Ar}\,\mathrm{II}\) (\(+0.11\%\)) and \(\mathrm{Kr}\,\mathrm{II}\) (\(+0.20\%\)) at the \(0.1\text{--}0.2\%\) frontier against NIST~\cite{nist-asd}.
+
+\begin{table}[ht]
+\centering
+\caption{Multi-electron 4c DCB + 4c Uehling VP + 4c Schwinger AMM fine-structure doublets across Periods~2--4 versus NIST~\cite{nist-asd} (intervals in \(\mathrm{cm}^{-1}\)).}
+\label{tab:multi-qed}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Ion (shell) & 4c DCB & Uehling & 4c AMM & DCB\(+\)QED & NIST & DCB res. & QED res. \\
+\midrule
+\(\mathrm{B}\,\mathrm{I}\;(2p^{1})\) & \(15.18\) & \(-0.00\) & \(+0.05\) & \(15.24\) & \(15.29\) & \(-0.70\%\) & \(-0.35\%\) \\
+\(\mathrm{Al}\,\mathrm{I}\;(3p^{1})\) & \(112.41\) & \(-0.00\) & \(+0.29\) & \(112.70\) & \(112.06\) & \(+0.31\%\) & \(+0.57\%\) \\
+\(\mathrm{Cl}\,\mathrm{I}\;(3p^{5})\) & \(873.61\) & \(+0.00\) & \(+2.25\) & \(875.86\) & \(882.35\) & \(-0.99\%\) & \(-0.74\%\) \\
+\(\mathrm{Ar}\,\mathrm{II}\;(3p^{5})\) & \(1429.51\) & \(+0.00\) & \(+3.64\) & \(1433.15\) & \(1431.58\) & \(-0.14\%\) & \(+0.11\%\) \\
+\(\mathrm{Br}\,\mathrm{I}\;(4p^{5})\) & \(3668.49\) & \(+0.08\) & \(+9.51\) & \(3678.07\) & \(3685.24\) & \(-0.45\%\) & \(-0.19\%\) \\
+\(\mathrm{Kr}\,\mathrm{II}\;(4p^{5})\) & \(5366.69\) & \(+0.15\) & \(+13.87\) & \(5380.71\) & \(5370.10\) & \(-0.06\%\) & \(+0.20\%\) \\
+\(\mathrm{Kr}\,\mathrm{VIII}\;(4p^{1})\) & \(9498.80\) & \(+0.29\) & \(+24.31\) & \(9523.40\) & \(9814.00\) & \(-3.21\%\) & \(-2.96\%\) \\
+\(\mathrm{Kr}\,\mathrm{XX}\;(3p^{5})\) & \(88147.39\) & \(+2.80\) & \(+225.60\) & \(88375.79\) & \(87360.00\) & \(+0.90\%\) & \(+1.16\%\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Conclusions and Epistemic Ledger}
+\label{sec:ledger}
+% ============================================================================
+
+The signed-time Green function and radiative self-energy foundation established here closes the structural gap between DST's quasistatic Fokker direct action and the leading \(O(m\alpha^{5})\) radiative QED spectrum without introducing independent free-field vacuum zero-point sums. Table~\ref{tab:rad-ledger} records the exact boundary between formally proved theorems, observational inputs, and remaining cosmological/dynamical assumptions.
+
+\begin{table}[ht]
+\centering
+\caption{Epistemic ledger for the signed-time Green function and radiative QED self-energy foundation.}
+\label{tab:rad-ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.24\textwidth}L{0.70\textwidth}@{}}
+\toprule
+Grade & Content \\
+\midrule
+Derived / Verified (Lean~4 \& Python) &
+Signed-time Green split \(G_{\mathrm{sym}}/G_{\mathrm{rad}}\), isolated No-Go (\(\eta=0\)), complete-absorber retarded emergence (\(\eta=+1\)) and dual reversal (\(\eta=-1\)); Dirac 1938 UV finiteness \(|\sin(\omega r/c)/r|\le|\omega|/c\) and ALD \(2/3\); signed-time \(\Omega=\cos\beta\) damping reversal; zero-temperature FDT emergence of \(D_F=G_{\mathrm{sym}}+i G_H^{(T=0)}=\theta(\omega)G_{\mathrm{ret}}+\theta(-\omega)G_{\mathrm{adv}}\) without vacuum zero-point sums; DDC \(1/2+1/2\) spontaneous emission (\(A_{2p\to 1s}\)) and ground-state stability; Kramers mass cancellation and RR/AF shift split (AF carries \(100\%\) of the Bethe logarithm); Schwartz integrand \(O(k^{-2})\) decay and \(7\text{--}8\)-digit ab initio Coulomb--Sturmian Bethe logarithms (\(n\le 3\)); smooth \(\delta^{3}\)-free DST effective nuclear density \(\rho_{\mathrm{eff}}=\nabla^{2}V_E/(4\pi)\) with exact Gauss law and Bethe sum-rule limit; 1-loop rational weights (\(38/45\), \(91/90\), zero AMM doublet centroid, \(2a_e=\alpha/\pi\)); H and \(\mathrm{He}^{+}\) Lamb shifts to \(0.01\text{--}0.12\%\); smooth 4c Uehling and 4c Schwinger AMM benchmarks on hydrogenic and Period~2--4 multi-electron DHF ions (Tables~\ref{tab:bethe}--\ref{tab:multi-qed}). \\
+Observational inputs &
+CODATA~2018 constants (\(G,\alpha,m_e,m_p,c,\hbar,R_\infty,k_B\)), \({}^{4}\mathrm{He}\) nuclear mass, and NIST / spectroscopic reference values in Tables~\ref{tab:lamb} and~\ref{tab:multi-qed}. \\
+Assumptions \& open boundaries &
+The Fokker direct-action kernel and the cosmological complete-absorber / zero-temperature FDT boundary condition (\(\eta=+1\), \(T\to 0^{+}\)) are explicit dynamical/boundary inputs rather than consequences of the static scalar angle \(\beta_E\) alone. Relativistic one-loop high-energy form factors (\(F_1'(0)\), Schwinger \(a_e\), Uehling electron--positron loop) and \(O(\alpha(Z\alpha)^{5})\) binding terms follow from 1-loop perturbation theory on the emergent \(D_F\); full non-local multi-electron bound-state QED self-energy, \(O(\alpha(Z\alpha)^{6})\) and two-loop QED terms, beyond-Breit \(O(\omega^{4})\) exchange retardation, and dynamic electron correlation beyond single-configuration DHF remain open boundaries. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{20}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-dhf}
+Four-Component and Exact Two-Component Dirac--Hartree--Fock Electronic Structure from the Fokker Direct Action in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-dirac-hartree-fock.pdf}.
+
+\bibitem{fokker1929}
+A.~D.~Fokker,
+``Ein invarianter Variationssatz f\"ur die Bewegung mehrerer elektrischer Massenteilchen,''
+\textit{Z.\ Phys.} \textbf{58}, 386--393 (1929).
+
+\bibitem{dirac1938}
+P.~A.~M.~Dirac,
+``Classical theory of radiating electrons,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{167}, 148--169 (1938).
+
+\bibitem{wheeler-feynman1945}
+J.~A.~Wheeler and R.~P.~Feynman,
+``Interaction with the Absorber as the Mechanism of Radiation,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{17}, 157--181 (1945);
+``Classical Electrodynamics in Terms of Direct Interparticle Action,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{21}, 425--433 (1949).
+
+\bibitem{uehling1935}
+E.~A.~Uehling,
+``Polarization Effects in the Positron Theory,''
+\textit{Phys.\ Rev.} \textbf{48}, 55--63 (1935).
+
+\bibitem{bethe1947}
+H.~A.~Bethe,
+``The Electromagnetic Shift of Energy Levels,''
+\textit{Phys.\ Rev.} \textbf{72}, 339--341 (1947).
+
+\bibitem{schwinger1948}
+J.~Schwinger,
+``On Quantum-Electrodynamics and the Magnetic Moment of the Electron,''
+\textit{Phys.\ Rev.} \textbf{73}, 416--417 (1948).
+
+\bibitem{schwartz1961}
+C.~Schwartz,
+``Lamb Shift in the Helium Atom,''
+\textit{Phys.\ Rev.} \textbf{123}, 1700--1705 (1961).
+
+\bibitem{feynman-vernon1963}
+R.~P.~Feynman and F.~L.~Vernon, Jr.,
+``The theory of a general quantum system interacting with a linear dissipative system,''
+\textit{Ann.\ Phys.} \textbf{24}, 118--173 (1963).
+
+\bibitem{hoyle-narlikar1969}
+F.~Hoyle and J.~V.~Narlikar,
+``Electrodynamics of direct interparticle action. I. The quantum mechanical response of the universe,''
+\textit{Ann.\ Phys.} \textbf{54}, 207--239 (1969);
+``II. Relativistic treatment of radiative processes,''
+\textit{Ann.\ Phys.} \textbf{62}, 44--97 (1971).
+
+\bibitem{davies1970}
+P.~C.~W.~Davies,
+``A quantum theory of Wheeler--Feynman electrodynamics,''
+\textit{Proc.\ Camb.\ Phil.\ Soc.} \textbf{68}, 751--764 (1970);
+``Extension of Wheeler--Feynman quantum theory to the relativistic domain I--II,''
+\textit{J.\ Phys.\ A} \textbf{4}, 836--845 (1971); \textbf{5}, 1025--1036 (1972).
+
+\bibitem{ddc1982}
+J.~Dalibard, J.~Dupont-Roc, and C.~Cohen-Tannoudji,
+``Vacuum fluctuations and radiation reaction: identification of their respective contributions,''
+\textit{J.\ Physique} \textbf{43}, 1617--1638 (1982).
+
+\bibitem{drake1990}
+G.~W.~F.~Drake and R.~A.~Swainson,
+``Bethe logarithms for hydrogen up to \(n=20\), and approximations for two-electron atoms,''
+\textit{Phys.\ Rev.\ A} \textbf{41}, 1243--1246 (1990).
+
+\bibitem{vanwijngaarden2000}
+A.~van~Wijngaarden, F.~Holuj, and G.~W.~F.~Drake,
+``Lamb shift in \(\mathrm{He}^{+}\): Resolution of a discrepancy between theory and experiment,''
+\textit{Phys.\ Rev.\ A} \textbf{61}, 052509 (2000).
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+
+\bibitem{nist-asd}
+A.~Kramida, Yu.~Ralchenko, J.~Reader, and NIST ASD Team,
+\textit{NIST Atomic Spectra Database (ver.\ 5.11)},
+National Institute of Standards and Technology, Gaithersburg, MD (2024).
+
+\end{thebibliography}
+
+\end{document}

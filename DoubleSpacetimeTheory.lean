@@ -56,6 +56,7 @@ import DoubleSpacetimeTheory.Electromagnetism.TwoBody
 import DoubleSpacetimeTheory.Electromagnetism.DirectAction
 import DoubleSpacetimeTheory.Electromagnetism.Breit
 import DoubleSpacetimeTheory.Electromagnetism.DiracHartreeFock
+import DoubleSpacetimeTheory.Electromagnetism.RadiativeSelfEnergy
 
 -- Quantum (incl. PaperVerification → A)
 import DoubleSpacetimeTheory.Quantum.Spinor
