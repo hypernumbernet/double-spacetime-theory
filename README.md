@@ -61,6 +61,7 @@
 | `papers/dst-mhd-pulser.tex` | 強場MHD、無回転・多層ねじれ星パルサー、BEC的一斉放射と非連続グリッチ |
 | `papers/dst-nuclear-many-body.tex` | 核力の有限レンジ遮蔽、核子多体系、原始ねじれ星としての原子核 |
 | `papers/dst-supernova.tex` | 超新星爆発の二段階斥力反転、外殻斥力層、カオスねじれ星連星 |
+| `papers/dst-finite-layer-torsion-stars.tex` | たまねぎにはなりきれないねじれ星：有限層上限、動的自己遮断、核密度飽和、対向流プラズマ乱流 |
 
 ### 元素別（符号付き時間の電子殻）
 

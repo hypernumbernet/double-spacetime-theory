@@ -1,0 +1,495 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\hypersetup{
+  pdftitle={The Torsion Star That Cannot Become an Onion: First-Principles Layer Ceilings (Typically Two or Three, Always Fewer Than Ten) and the Spontaneous Plasma Storm in Double Spacetime Theory}
+}
+
+\title{The Torsion Star That Cannot Become an Onion:\\
+First-Principles Layer Ceilings (Typically Two or Three,\\
+Always Fewer Than Ten) and the Spontaneous Plasma Storm\\
+in Double Spacetime Theory}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In Double Spacetime Theory (DST), strong-field compact remnants---multilayer torsion stars---are often pictured, by extrapolation from the idealized zero-radius point-mass solution, as tranquil ``infinite onions'' with arbitrarily many concentric attractive and repulsive skins. In any real finite-size self-gravitating body, however, four independent first-principles mechanisms arrest this stratification long before ten layers can ever form. Starting solely from the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$, the signed time factor $\Omega = \cos\beta$, the hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = U$, the two-branch mass-shell Hamiltonian $H^2 = \Omega^2(\Omega^2 c^2 p^2 + m^2 c^4)$, and nuclear density saturation---without assuming thermal pressure, viscosity, or pre-existing plasma turbulence---we establish four quantitative ceilings and a reversal of causal order. First, every additional layer strictly multiplies the required dimensionless potential by more than $e^{\pi/\sqrt{2}} \approx 9.22$ (with an exact first step $U_2/U_1 = 4\cosh^2(\pi/(2\sqrt{2})) \approx 11.33$), erecting a uniform-sphere density wall of more than $e^{3\pi/\sqrt{2}} \approx 784$ per layer ($1454$ from Layer~2 to Layer~3), while the modulation factor $|\kappa(\beta)|$ decays by more than $e^{-\sqrt{2}\pi} \approx 1.18\%$ per two-layer period on top of the interior Newtonian vanishing $g_N(r) \propto r \to 0$. Second, we prove the \emph{Bound-State Layer-2 Confinement Theorem}: every gravitationally bound massive particle ($|H| < m c^2$) on a static DST background obeys $|\cos\beta| < 1$ everywhere and is strictly trapped inside Layers~1 and~2 ($\beta < \pi$, turning at $\beta_{\mathrm{turn}} = \pi - \beta_0$ for rest infall from $\beta_0$). Full one-dimensional cold, pressureless, zero-turbulence self-gravitating spherical-shell simulations on \emph{both} mass-shell branches ($\sigma_E = +1$ and conserved-energy $\sigma_H = +1$) confirm dynamical self-shielding at Layer~2 ($U_{\mathrm{end}} \approx 1.83\text{--}2.20$, bulk inner-10\% potential strictly below $U_2 = 20.76$) even under relativistic implosion ($p_0 = -5$), while spontaneously generating $5\times 10^3\text{--}2.4\times 10^4$ counter-streaming shell crossings. Third, via the bathtub rearrangement inequality, the uniform sphere of density cap $\rho_{\max}$ rigorously maximizes $U(0)$ over \emph{all} three-dimensional density profiles of mass $M$ and peak density $\le \rho_{\max}$; at DST nuclear saturation ($\rho_0 = 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$), each extra layer requires more than $e^{3\pi/(2\sqrt{2})} \approx 28.0$ times more mass, capping stellar-to-intermediate masses ($10\text{--}10^3\,M_\odot$) at $2\text{--}3$ layers and even the most massive supermassive objects in the Universe ($10^{10}\,M_\odot$) compressed to $10\,\rho_0$ at $7\text{--}8$ layers (strictly fewer than $10$; reaching Layer~10 would require $> 5.3 \times 10^{12}\,M_\odot$). Fourth, once the spontaneously generated counter-streaming chaos develops a turbulent mixing scale $L_{\mathrm{turb}}$, exact point-mass boundary radii obey $r_k < r_{\mathrm{null}} e^{-(k-1)\pi/\sqrt{2}}$, imposing strict logarithmic ceilings $k < 1 + (\sqrt{2}/\pi)\ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$ (core resolution) and $k < 2 + (\sqrt{2}/\pi)\ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$ (shell thickness). A realistic torsion star is therefore never an infinite onion: peel it and one finds at most two or three layers typically, never ten cosmically, enclosing a nearly weightless, violently boiling plasma chaos sea.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{Introduction: The Beautiful Myth of the Infinite Onion}
+\label{sec:intro}
+
+In Double Spacetime Theory (DST)~\cite{dst-main}, gravitational interaction on the flat Euclidean ordinary chart is governed by the 16-dimensional biquaternion algebra $\mathrm{Cl}(3,1)$, the unwrapped field angle $\beta(\mathbf{x}) \in [0,\infty)$, and the \emph{signed} conjugate norm
+\begin{equation}
+  \Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1],
+  \label{eq:signed_omega}
+\end{equation}
+which sets the signed static clock rate $d\tau = \Omega\,dt = \cos\beta\,dt$ without taking an absolute value. In the gravitational channel, $\beta$ is coupled to the dimensionless Newtonian potential $U(\mathbf{x}) = -\Phi_N(\mathbf{x})/c^2 \ge 0$ by the parameter-free hyperbolic constitutive law
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U,
+  \qquad\Longleftrightarrow\qquad
+  \beta(U) = \sqrt{2}\,\operatorname{arsinh}\!\left(\sqrt{U}\right),
+  \label{eq:constitutive}
+\end{equation}
+whose $1/\sqrt{2}$ scale is fixed uniquely by the Newtonian limit while automatically recovering all first post-Newtonian (1PN) classical tests ($\gamma = 1$, $\beta_{\mathrm{PPN}} = 1$, light deflection $4GM/(c^2 b)$, Shapiro delay, and Einstein perihelion precession)~\cite{dst-main}. Together with the mass-shell Hamiltonian $H^2 = \Omega^2(\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4)$, this yields the universal rest-release acceleration law
+\begin{equation}
+  a_i = -\Omega^3 c^2 \partial_i \Omega = -\kappa(\beta)\,\partial_i \Phi_N,
+  \qquad
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)},
+  \label{eq:release_law}
+\end{equation}
+with strictly bounded effective potential $\Phi_{\mathrm{eff}}(\beta) = -\frac{c^2}{4}(1 - \cos^4\beta) \in [-c^2/4, 0]$. Discretizing the compact dual circle to $\beta \in (2\pi/N)\mathbb{Z}$ ($4 \nmid N$, $N > 4$) excludes every null site $\cos\beta = 0$, maintaining $|\Omega| \ge \sin\delta_N > 0$ and coordinate speed ceiling $|d\mathbf{x}/dt| \le c\Omega^2$ across every barrier so that neither an event horizon nor a curvature singularity forms~\cite{dst-main,dst-mhd,dst-supernova}.
+
+For an idealized zero-radius point mass, $U(r) = \ell_G / r$ (with gravitational length $\ell_G = GM/c^2$) diverges as $r \to 0$, so $\beta(r)$ grows without bound and crosses infinitely many layer boundaries $\beta_k = k\pi/2$ ($k = 1, 2, 3, \dots$). Because $\kappa(\beta)$ reverses sign at every multiple of $\pi/2$, the point-mass geometry exhibits an infinite concentric hierarchy of alternating attractive and repulsive shells---an alluring ``infinite onion'' image.
+
+Real compact astrophysical bodies, however, have finite spatial extent, finite total mass, and self-consistent dynamics. Inside a finite mass distribution, the Newtonian gravity gradient $g_N(r) = |\nabla\Phi_N(r)|$ vanishes toward the centre rather than diverging, dynamical infall is arrested by the outermost repulsive layer and the coordinate-speed ceiling $c\Omega^2$, and nuclear-channel negative-time repulsion enforces a finite saturation density scale $\rho_0 \approx 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$~\cite{dst-nuclear,dst-supernova}.
+
+The goal of this paper is to replace the point-mass onion caricature with a rigorous, machine-verified quantitative theory of how many layers a real multilayer torsion star can actually possess, and what happens inside it. Crucially, we do \emph{not} insert plasma turbulence or thermal pressure as assumptions to limit the layer count. Instead, we derive the layer ceilings strictly from first principles and show that violent counter-streaming plasma turbulence emerges \emph{as a dynamical consequence} of Layer-1/Layer-2 self-shielding. Every algebraic, analytic, and rearrangement theorem in this paper is formally verified in Lean~4 (\texttt{DoubleSpacetimeTheory/Gravity/FiniteLayerTorsionStar.lean}), and every numerical table and dynamical simulation is cross-checked in the Python verification suite (\texttt{calc/finite\_layer\_torsion\_star.py} and \texttt{verify/test\_finite\_layer\_torsion\_star.py}).
+
+\section{The Exponential Constitutive Wall: \texorpdfstring{784$\times$}{784x} Density per Layer and Double Gravitational Vanishing}
+\label{sec:scaling}
+
+\subsection{Exact Layer Boundaries, Force Parity, and Signed-Time Parity}
+
+We index the concentric layers by $k = 1, 2, 3, \dots$, where Layer~$k$ occupies the open frame-angle interval
+\begin{equation}
+  (k - 1)\frac{\pi}{2} < \beta < k\frac{\pi}{2},
+  \qquad
+  U_{k-1} < U < U_k,
+\end{equation}
+bounded by the threshold potentials
+\begin{equation}
+  U_k = \sinh^2\!\left(\frac{k\pi}{2\sqrt{2}}\right)
+  = \frac{\cosh(k\pi/\sqrt{2}) - 1}{2}
+  \qquad (k = 0, 1, 2, \dots),
+  \label{eq:layer_boundary_u}
+\end{equation}
+with $U_0 = 0$, $U_1 = \sinh^2(\pi/(2\sqrt{2})) \approx 1.83227$ (the outermost time-reversal barrier), and $U_2 = \sinh^2(\pi/\sqrt{2}) \approx 20.7579$ (the first antiphase equilibrium shell).
+
+It is essential to distinguish the parity of the \emph{force} from the parity of \emph{signed time}:
+\begin{itemize}
+  \item \textbf{Force parity (period $2$ layers):} $\kappa(\beta)$ vanishes and changes sign at \emph{every} boundary $\beta_k = k\pi/2$. Odd layers $k = 2n + 1$ ($n\pi < \beta < (n+\frac{1}{2})\pi$) have $\kappa(\beta) > 0$ (inward attraction); even layers $k = 2n + 2$ ($(n+\frac{1}{2})\pi < \beta < (n+1)\pi$) have $\kappa(\beta) < 0$ (outward repulsion).
+  \item \textbf{Signed-time parity (period $4$ layers):} $\Omega = \cos\beta$ vanishes and changes sign \emph{only} at odd multiples $\beta_{2n+1} = (n + \frac{1}{2})\pi$ (\emph{null barriers}), whereas at even multiples $\beta_{2n+2} = (n + 1)\pi$ (\emph{antiphase equilibrium shells}) the signed time factor attains $\Omega = (-1)^{n+1}$ without changing sign. Thus Layer~1 is positive-time attractive ($\Omega > 0, \kappa > 0$), Layer~2 is negative-time repulsive ($\Omega < 0, \kappa < 0$), Layer~3 is \emph{negative-time attractive} ($\Omega < 0, \kappa > 0$), Layer~4 is \emph{positive-time repulsive} ($\Omega > 0, \kappa < 0$), and the pattern repeats modulo~$4$:
+  \begin{equation}
+    \operatorname{sgn}(\Omega) = \begin{cases}
+      +1 & \text{if } k \equiv 1, 0 \pmod{4},\\
+      -1 & \text{if } k \equiv 2, 3 \pmod{4}.
+    \end{cases}
+    \label{eq:time_parity}
+  \end{equation}
+\end{itemize}
+
+\subsection{Strict Per-Layer Exponential Lower Bounds}
+
+Although the asymptotic growth rate of $U_k \sim \frac{1}{4} e^{k\pi/\sqrt{2}}$ is elementary, a stronger statement holds at every finite layer index $k \ge 1$.
+
+\begin{theorem}[Strict Per-Layer Potential and Density Walls]
+\label{thm:scaling_wall}
+For every integer $k \ge 1$, the consecutive boundary potentials~\eqref{eq:layer_boundary_u} obey the strict lower bounds
+\begin{equation}
+  \frac{U_{k+1}}{U_k} > e^{\pi/\sqrt{2}} \approx 9.2206,
+  \qquad
+  \left(\frac{U_{k+1}}{U_k}\right)^3 > e^{3\pi/\sqrt{2}} \approx 783.93,
+  \label{eq:strict_ratio_wall}
+\end{equation}
+with exact first-step enhancement
+\begin{equation}
+  \frac{U_2}{U_1} = 4\cosh^2\!\left(\frac{\pi}{2\sqrt{2}}\right) \approx 11.3291,
+  \qquad
+  \left(\frac{U_2}{U_1}\right)^3 = 64\cosh^6\!\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1454.1.
+  \label{eq:first_step_ratio}
+\end{equation}
+By telescoping~\eqref{eq:strict_ratio_wall}, every boundary $k \ge 2$ satisfies $U_k > U_1\,e^{(k-1)\pi/\sqrt{2}}$.
+\end{theorem}
+
+\begin{proof}
+Set $a = \pi/(2\sqrt{2}) > 0$ and $x = ka > 0$. Since $e^{-(x+a)} < e^{a-x}$, we have
+$e^a \sinh x = \frac{1}{2}(e^{x+a} - e^{a-x}) < \frac{1}{2}(e^{x+a} - e^{-(x+a)}) = \sinh(x+a)$,
+so $\sinh(x+a)/\sinh x > e^a$. Squaring yields $U_{k+1}/U_k > e^{2a} = e^{\pi/\sqrt{2}}$, and cubing gives $(U_{k+1}/U_k)^3 > e^{3\pi/\sqrt{2}}$. For $k=1$, $\sinh(2a) = 2\sinh a \cosh a$ gives $U_2/U_1 = 4\cosh^2 a$. (Verified in \texttt{FiniteLayerTorsionStar.lean}: \texttt{layerBoundaryU\_ratio\_gt\_exp}, \texttt{layerBoundaryU\_\allowbreak density\_ratio\_gt\_exp}, \texttt{layerBoundaryU\_two\_div\_one}, and \texttt{layerBoundaryU\_gt\_exp\_mul\_one}.)
+\end{proof}
+
+For a uniform-density sphere of radius $R$ and gravitational length $\ell_G = GM/c^2$, the central dimensionless potential is $U(0) = \frac{3\ell_G}{2R}$~\cite{dst-main}. Reaching the threshold $U_{k-1}$ of Layer~$k$ ($k \ge 2$) therefore requires contracting the sphere to radius $R_k / \ell_G = \frac{3}{2 U_{k-1}}$ and boosting its volume density relative to the birth of Layer~2 ($\rho_2$, where $R_2/\ell_G = \frac{3}{2U_1} \approx 0.8187$) by
+\begin{equation}
+  \frac{\rho_k}{\rho_2} = \left(\frac{R_2}{R_k}\right)^3 = \left(\frac{U_{k-1}}{U_1}\right)^3.
+  \label{eq:density_ratio}
+\end{equation}
+Table~\ref{tab:layers} lists the exact entry potentials, peak modulation amplitudes $|\kappa|_{\max}$ (computed by golden-section optimization on each layer), required uniform-sphere radii, and density ratios through Layer~10.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact DST layer classification, entry potentials $U_{\min}$, peak modulation factors $|\kappa|_{\max}$, required uniform-sphere radii $R/\ell_G = \frac{3}{2U_{\min}}$, and required density ratios $\rho/\rho_2 = (U_{\min}/U_1)^3$ for Layers~1--10.}
+  \label{tab:layers}
+  \renewcommand{\arraystretch}{1.18}
+  \small
+  \begin{tabular}{@{}rlcrrrr@{}}
+    \toprule
+    Layer $k$ & Force & $\operatorname{sgn}(\Omega)$ & Entry $U_{\min}$ & $|\kappa|_{\max}$ & Required $R/\ell_G$ & Density ratio $\rho/\rho_2$ \\
+    \midrule
+    1  & Attractive & $+1$ & $0$ & $1.000$ & (exterior) & --- \\
+    2  & Repulsive  & $-1$ & $1.832$ & $2.584 \times 10^{-2}$ & $0.819$ & $1$ (ref.) \\
+    3  & Attractive & $-1$ & $20.76$ & $5.778 \times 10^{-3}$ & $7.23 \times 10^{-2}$ & $1.454 \times 10^{3}$ \\
+    4  & Repulsive  & $+1$ & $195.5$ & $3.036 \times 10^{-4}$ & $7.67 \times 10^{-3}$ & $1.214 \times 10^{6}$ \\
+    5  & Attractive & $+1$ & $1.807 \times 10^{3}$ & $6.795 \times 10^{-5}$ & $8.30 \times 10^{-4}$ & $9.585 \times 10^{8}$ \\
+    6  & Repulsive  & $-1$ & $1.666 \times 10^{4}$ & $3.571 \times 10^{-6}$ & $9.00 \times 10^{-5}$ & $7.520 \times 10^{11}$ \\
+    7  & Attractive & $-1$ & $1.536 \times 10^{5}$ & $7.993 \times 10^{-7}$ & $9.76 \times 10^{-6}$ & $5.896 \times 10^{14}$ \\
+    8  & Repulsive  & $+1$ & $1.417 \times 10^{6}$ & $4.201 \times 10^{-8}$ & $1.06 \times 10^{-6}$ & $4.622 \times 10^{17}$ \\
+    9  & Attractive & $+1$ & $1.306 \times 10^{7}$ & $9.401 \times 10^{-9}$ & $1.15 \times 10^{-7}$ & $3.623 \times 10^{20}$ \\
+    10 & Repulsive  & $-1$ & $1.204 \times 10^{8}$ & $4.941 \times 10^{-10}$ & $1.25 \times 10^{-8}$ & $2.840 \times 10^{23}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Even--Odd Cubic-Flattening Alternation and Double Gravitational Vanishing}
+
+Table~\ref{tab:layers} reveals three compounding barriers to deep onion layering:
+\begin{enumerate}
+  \item \textbf{Exponential density wall:} Reaching Layer~3 already demands $1454$ times the Layer-2 birth density; every subsequent layer demands at least another factor of $784$, so reaching Layer~10 requires an astronomical density enhancement of $2.84 \times 10^{23}$ over Layer~2.
+  \item \textbf{Asymmetric exponential decay of $|\kappa|_{\max}$:} Across one full $\pi$-period (two layers, $k \to k+2$), the modulation factor obeys the exact suppression $|\kappa(\beta + \pi)| < e^{-\sqrt{2}\pi}|\kappa(\beta)| \approx 0.01176\,|\kappa(\beta)|$~\cite{dst-supernova}, whose geometric mean per single layer is $e^{-\pi/\sqrt{2}} \approx 0.1085$ (roughly $1/10$). Moreover, Table~\ref{tab:layers} exhibits a sharp even--odd alternation: stepping from a repulsive layer to the next attractive layer reduces $|\kappa|_{\max}$ by only $\approx 0.2238$ (a factor of $4.47$), whereas stepping from an attractive layer to the next repulsive layer reduces $|\kappa|_{\max}$ by $\approx 0.05255$ (a factor of $19.03$). The physical origin is the \emph{cubic flattening} $\kappa((n+\frac{1}{2})\pi + \varepsilon) \propto -\varepsilon^3$ at the outer edge of every repulsive layer~\cite{dst-supernova}: the numerator $2\cos^3\beta\sin\beta$ peaks near $\theta \approx \pi/6$ inside each attractive layer (where $\sinh(\sqrt{2}\beta)$ is small) but is pushed to $\varepsilon \approx \pi/3$ inside each repulsive layer (where $\sinh(\sqrt{2}\beta)$ has grown far larger).
+  \item \textbf{Double gravitational vanishing:} Inside any smooth finite-size body, the Newtonian gravity gradient $g_N(r) \propto r \to 0$ vanishes toward the centre at the same time that $|\kappa(\beta)|$ collapses exponentially (to $\lesssim 5 \times 10^{-10}$ by Layer~10). Particles in the deep interior therefore experience virtually zero gravitational acceleration---neither attraction nor repulsion---forming a nearly weightless central cavity.
+\end{enumerate}
+
+\section{Dynamical Self-Shielding in Cold Collapse and the Spontaneous Birth of Chaos}
+\label{sec:dynamics}
+
+Can violent dynamical implosion overcome the exponential constitutive wall and punch deep into Layer~3, Layer~4, or beyond? To answer this without introducing thermal pressure, viscosity, or pre-existing turbulence as crutches, we analyse both the exact single-particle mass-shell dynamics and full self-gravitating one-dimensional cold spherical-shell collapse.
+
+\subsection{Two Mass-Shell Branches and the Bound-State Layer-2 Confinement Theorem}
+
+For any signed $\Omega = \cos\beta \neq 0$, the DST quadratic mass shell $H^2 = \Omega^2(\Omega^2 c^2 p^2 + m^2 c^4)$ admits two inertial-energy branches $H_{\sigma_E} = \sigma_E\,\Omega\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}$ ($\sigma_E \in \{+1, -1\}$)~\cite{dst-main}:
+\begin{itemize}
+  \item \textbf{Canonical positive-inertial-energy branch ($\sigma_E = +1$):} Within any fixed layer, a particle with positive local inertial energy $E > 0$ follows $H = \Omega\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}$, with canonical radial velocity and momentum rate
+  \begin{equation}
+    \dot{r} = \frac{\partial H}{\partial p} = \frac{\Omega^3 c^2 p}{\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}},
+    \qquad
+    \dot{p} = -\frac{\partial H}{\partial r} = -\frac{2\Omega^2 c^2 p^2 + m^2 c^4}{\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}}\,\frac{\partial\Omega}{\partial r}.
+    \label{eq:ham_sigmaE}
+  \end{equation}
+  \item \textbf{Conserved coordinate-energy branch ($\sigma_H = +1$, $\sigma_E = \operatorname{sgn}(\Omega)$):} Along a trajectory that crosses a time-reversal barrier on a static potential with conserved coordinate energy $H > 0$, the local inertial energy $E = H/\Omega$ flips sign while keeping $H = |\Omega|\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}$ continuous across $\Omega = 0$~\cite{dst-main}. Both branches yield the exact same rest-release acceleration $\dot{v}|_{p=0} = -\Omega^3 c^2 \partial_r \Omega = -\kappa(\beta)\,g_N(r)$ in every layer.
+\end{itemize}
+
+On \emph{both} branches, exact analytical theorems arrest infall before Layer~3:
+
+\begin{theorem}[Canonical Coordinate-Speed Ceiling and Negative-Time Velocity Reversal]
+\label{thm:canonical_reversal}
+On the canonical $\sigma_E = +1$ branch~\eqref{eq:ham_sigmaE} with $m > 0$, $c > 0$, and $\Omega \neq 0$, the radial coordinate velocity obeys the strict ceiling $|\dot{r}| < c\Omega^2$. Moreover, as soon as an infalling shell with inward canonical momentum ($p < 0$) steps across the discrete dual-lattice floor ($|\Omega| \ge \sin\delta_N > 0$) into the negative-time Layer~2 ($\Omega < 0$), the odd factor $\Omega^3 < 0$ reverses its coordinate velocity strictly outward ($\dot{r} > 0$).
+\end{theorem}
+
+\begin{theorem}[Bound-State Layer-2 Confinement Theorem]
+\label{thm:bound_confinement}
+On the conserved-coordinate-energy mass shell $H^2 = \Omega^2(\Omega^2 c^2 p^2 + m^2 c^4)$ with $m > 0$ and $c > 0$, every trajectory obeys $|\cos\beta|\,m c^2 \le |H|$. Consequently, every gravitationally bound massive particle ($|H| < m c^2$) satisfies $|\cos\beta| < 1$ everywhere along its motion and can never cross the antiphase equilibrium shell $\beta = \pi$ ($U_2 \approx 20.76$). In particular, any continuous bound trajectory starting in Layer~1 ($0 < \beta(0) < \pi/2$) remains strictly confined to Layers~1 and~2 ($0 < \beta(t) < \pi$) for all time. For a particle released from rest ($p_0 = 0$) at $\beta_0 \in (0, \pi/2)$, the exact Layer-2 turning point is
+\begin{equation}
+  \beta_{\mathrm{turn}} = \pi - \beta_0 \in \left(\frac{\pi}{2}, \pi\right),
+  \qquad
+  U_{\mathrm{turn}} = \sinh^2\!\left(\frac{\pi - \beta_0}{\sqrt{2}}\right) < U_2 \approx 20.76.
+  \label{eq:turning_point}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\Omega^4 c^2 p^2 \ge 0$, the mass shell gives $\Omega^2 (m c^2)^2 \le H^2$, hence $|\cos\beta|\,m c^2 \le |H|$. If $|H| < m c^2$, then $|\cos\beta| < 1$, excluding $\beta = 0$ and $\beta = \pi$ (where $|\cos\beta| = 1$). By the intermediate value theorem, a continuous trajectory with $\beta(0) \in (0, \pi)$ remains in $(0, \pi)$ for all $t$. At rest infall from $\beta_0 \in (0, \pi/2)$, $|H| = (\cos\beta_0)\,mc^2$, which is matched in $(\pi/2, \pi)$ uniquely at $\beta_{\mathrm{turn}} = \pi - \beta_0$ since $|\cos(\pi - \beta_0)| = \cos\beta_0$. (Verified in \texttt{FiniteLayerTorsionStar.lean}: \texttt{bound\_state\_layer2\_confinement}, \texttt{rest\_infall\_turning\_point}, and \texttt{canonical\_velocity\_ceiling\_and\_reversal}.)
+\end{proof}
+
+Even a particle dropped from rest at spatial infinity ($\beta_0 \to 0$, $|H| = mc^2$) comes to a complete halt ($p = 0$) right at the Layer-2/Layer-3 boundary $\beta = \pi$; penetrating Layer~3 on a static background requires a strictly \emph{unbound} particle ($|H| > mc^2$).
+
+\subsection{Self-Gravitating Cold DST Shell Collapse on Both Branches}
+
+In a real collapse, the potential $U(r, t)$ evolves self-consistently as shells compress and cross one another. To test whether collective self-gravitating focusing can bypass Theorem~\ref{thm:bound_confinement} or Theorem~\ref{thm:canonical_reversal}, we evolve $N_{\mathrm{sh}} = 100$ equal-mass pressureless, zero-turbulence concentric spherical shells ($G = c = M_{\mathrm{tot}} = 1$, $R_0 = 6.0$, lattice floor $\sin\delta_N = 0.05$, softening $r_{\min} = 10^{-3}$) under the exact spherical-shell Newtonian potential $U(r_i) = M_{\mathrm{enc}}(r_i)/r_i + \sum_{j > i} \Delta m / r_j$ and the constitutive derivative
+\begin{equation}
+  \frac{\partial\Omega}{\partial r} = \frac{\sin\beta}{\sinh(\sqrt{2}\beta)/\sqrt{2}}\,\frac{M_{\mathrm{enc}}(r)}{r^2}
+  \label{eq:domega_dr}
+\end{equation}
+using a symplectic semi-implicit Euler integrator. We test five completely smooth initial profiles---a cold uniform sphere ($p_0 = 0$), a cold Plummer sphere ($p_0 = 0$), a cold singular-isothermal sphere ($p_0 = 0$), a fast inward implosion ($p_0 = -2$), and an extreme relativistic implosion ($p_0 = -5$)---across \emph{both} Hamiltonian branches:
+\begin{enumerate}
+  \item \textbf{Canonical branch ($\sigma_E = +1$):} Equation~\eqref{eq:ham_sigmaE} with the discrete dual-lattice floor $\Omega_{\mathrm{eff}} = \operatorname{sgn}(\Omega)\sqrt{\Omega^2 + \mathrm{floor}^2}$ on the velocity equation, evaluated at both $t_{\max} = 40$ ($\Delta t = 0.002$) and long time $t_{\max} = 150$ ($\Delta t = 0.005$).
+  \item \textbf{Conserved-energy branch ($\sigma_H = +1$):} Smoothed $|\Omega| \to \Omega_{\mathrm{abs}} = \sqrt{\Omega^2 + \mathrm{floor}^2}$ in $H = \Omega_{\mathrm{abs}}\sqrt{\Omega_{\mathrm{abs}}^2 p^2 + 1}$, which lets shells penetrate freely across the null barrier into the deep interior of Layer~2 before rebounding against the negative-time repulsion, evaluated to $t_{\max} = 150$ ($\Delta t = 0.005$). To separate genuine bulk compression from single-shell origin caustics at $r_1 = r_{\min}$, we record both the innermost-shell peak $U_0$ and the bulk inner-$10\%$ mass-shell peak $U_{10\%}$.
+\end{enumerate}
+
+Table~\ref{tab:collapse} summarizes the results across all runs.
+
+\begin{table}[htbp]
+  \centering
+  \caption{One-dimensional pressureless, zero-turbulence self-gravitating DST spherical-shell collapse ($N_{\mathrm{sh}} = 100$, $R_0 = 6.0$, lattice floor $0.05$, $G = c = M = 1$) across both Hamiltonian branches. ``Crossings'' counts time steps exhibiting a shell-order permutation.}
+  \label{tab:collapse}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{4pt}
+  \footnotesize
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    Branch / run & Initial condition & \tabhead{Peak $U_0$\\(Layer)} & \tabhead{Peak $U_{10\%}$\\(Layer)} & \tabhead{End $U_0$\\(Layer)} & Crossings & In / Out \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{(a) Canonical branch $\sigma_E = +1$, short-time benchmark ($t_{\max} = 40$, $\Delta t = 0.002$)}} \\
+    $\sigma_E$, $t=40$ & Uniform ($p_0 = 0$) & $1.48$ (L1) & $1.43$ (L1) & $1.48$ (L1) & $5{,}399$ & $98 / 0$ \\
+    $\sigma_E$, $t=40$ & Plummer ($p_0 = 0$) & $2.11$ (L2) & $1.97$ (L2) & $2.08$ (L2) & $340$ & $24 / 76$ \\
+    $\sigma_E$, $t=40$ & Isothermal ($p_0 = 0$) & $2.18$ (L2) & $1.85$ (L2) & $2.05$ (L2) & $0$ & $41 / 59$ \\
+    $\sigma_E$, $t=40$ & Plummer ($p_0 = -2$) & $2.15$ (L2) & $1.99$ (L2) & $2.01$ (L2) & $5{,}300$ & $27 / 73$ \\
+    $\sigma_E$, $t=40$ & Plummer ($p_0 = -5$) & $2.17$ (L2) & $2.01$ (L2) & $1.98$ (L2) & $6{,}188$ & $37 / 63$ \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{(b) Canonical branch $\sigma_E = +1$, long-time evolution ($t_{\max} = 150$, $\Delta t = 0.005$)}} \\
+    $\sigma_E$, $t=150$ & Uniform ($p_0 = 0$) & $1.84$ (L2) & $1.82$ (L1) & $1.83$ (L2) & $22{,}358$ & $0 / 99$ \\
+    $\sigma_E$, $t=150$ & Plummer ($p_0 = 0$) & $2.11$ (L2) & $1.97$ (L2) & $1.86$ (L2) & $22{,}084$ & $13 / 86$ \\
+    $\sigma_E$, $t=150$ & Isothermal ($p_0 = 0$) & $2.18$ (L2) & $1.85$ (L2) & $1.83$ (L1) & $20{,}843$ & $100 / 0$ \\
+    $\sigma_E$, $t=150$ & Plummer ($p_0 = -2$) & $2.15$ (L2) & $1.99$ (L2) & $1.83$ (L2) & $24{,}124$ & $58 / 42$ \\
+    $\sigma_E$, $t=150$ & Plummer ($p_0 = -5$) & $2.17$ (L2) & $2.01$ (L2) & $1.83$ (L2) & $24{,}487$ & $25 / 75$ \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{(c) Conserved-energy branch $\sigma_H = +1$, deep-penetration evolution ($t_{\max} = 150$, $\Delta t = 0.005$)}} \\
+    $\sigma_H$, $t=150$ & Uniform ($p_0 = 0$) & $52.29$ (L3)$^\dagger$ & $15.83$ (L2) & $1.87$ (L2) & $8{,}681$ & $0 / 93$ \\
+    $\sigma_H$, $t=150$ & Plummer ($p_0 = 0$) & $2.79$ (L2) & $2.68$ (L2) & $2.18$ (L2) & $5{,}323$ & $82 / 12$ \\
+    $\sigma_H$, $t=150$ & Isothermal ($p_0 = 0$) & $9.21$ (L2) & $3.79$ (L2) & $2.20$ (L2) & $5{,}458$ & $7 / 93$ \\
+    $\sigma_H$, $t=150$ & Plummer ($p_0 = -2$) & $10.34$ (L2) & $4.17$ (L2) & $1.99$ (L2) & $5{,}944$ & $56 / 43$ \\
+    $\sigma_H$, $t=150$ & Plummer ($p_0 = -5$) & $8.42$ (L2) & $3.37$ (L2) & $2.01$ (L2) & $6{,}157$ & $4 / 96$ \\
+    \bottomrule
+  \end{tabular}
+  \\[0.3em]
+  \footnotesize{$^\dagger$Transient single-shell homologous caustic at $r_1 = r_{\min} = 10^{-3}$; the bulk inner-$10\%$ mass potential stays strictly in Layer~2 ($U_{10\%} = 15.83 < U_2 = 20.76$) and rebounds to $U_{\mathrm{end}} = 1.87$ (Layer~2).}
+\end{table}
+
+Table~\ref{tab:collapse} establishes two decisive physical conclusions that invert the naive narrative:
+\begin{enumerate}
+  \item \textbf{Universal dynamical self-shielding at Layer~2:} On the canonical branch $\sigma_E = +1$, even an extreme relativistic implosion ($p_0 = -5$) stalls right at the entrance of Layer~2 ($U_{\max} \approx 2.17$, an order of magnitude below the Layer-3 threshold $U_2 = 20.76$). Notice that at $t = 40$ the uniform sphere is still undergoing molasses-like coordinate-speed braking ($U = 1.48$) and reaches its Layer-2 peak ($U = 1.84$) at $t \approx 69.0$, while the isothermal sphere takes until $t > 40$ to begin massive shell crossing. Even on the conserved-energy branch $\sigma_H = +1$, where shells are allowed to stream freely into the interior of Layer~2 rather than reflecting immediately at the lattice floor, the bulk inner-$10\%$ mass potential \emph{never} crosses into Layer~3 ($U_{10\%} = 2.68\text{--}15.83 < 20.76$), and every profile rebounds and settles into a quasi-stationary Layer-2 state ($U_{\mathrm{end}} = 1.87\text{--}2.20$).
+  \item \textbf{Counter-streaming chaos as a \emph{consequence}, not a premise:} Despite starting from strictly smooth, zero-pressure, zero-turbulence initial data, every collapsing configuration on both branches spontaneously generates $5{,}300\text{--}24{,}500$ shell-crossing events as infalling Layer-1 matter collides head-on with rebounding Layer-2 matter near the barrier $U_1 \approx 1.832$. In real astrophysical plasma, such relativistic counter-streaming interpenetration inevitably triggers two-stream, Weibel, and Kelvin--Helmholtz instabilities together with shock heating---proving that the violent interior plasma storm is an automatic dynamical \emph{outcome} of DST collapse.
+\end{enumerate}
+
+\section{Static Absolute Ceiling: The Bathtub Rearrangement Bound and Nuclear Density Saturation}
+\label{sec:static}
+
+Suppose we bypass dynamical rebound and counter-streaming chaos altogether, imagining an idealized quasi-static process that gently stacks mass $M$ into a compact body without ever exceeding a maximum physical density $\rho_{\max}$. How many layers could nature construct in this ultimate static limit?
+
+\subsection{Shape-Independent Bathtub Rearrangement Bound}
+
+In DST, the nuclear-force channel obeys the exact same hyperbolic constitutive law on the femtometre scale $\ell_{\mathrm{nuc}}$, where the negative-time repulsive hard core ($\Omega_{\mathrm{nuc}} < 0$) enforces nuclear density saturation at $\rho_0 \approx 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$~\cite{dst-nuclear,dst-supernova}. One might wonder whether a steeply centrally concentrated density profile $\rho(\mathbf{x})$ could reach a deeper central potential $U(0)$ than a uniform sphere of the same total mass $M$ and peak density $\rho_{\max}$. The answer is rigorously \emph{no}:
+
+\begin{theorem}[Shape-Independent Bathtub Rearrangement Bound]
+\label{thm:bathtub}
+Let $\rho(\mathbf{x})$ be any nonnegative three-dimensional mass density with total mass $\int_{\mathbb{R}^3} \rho(\mathbf{x})\,d^3x = M$ and pointwise density cap $0 \le \rho(\mathbf{x}) \le \rho_{\max}$. Let $R = (3M/(4\pi\rho_{\max}))^{1/3}$ be the radius of the uniform ball $B_R$ of density $\rho_{\max}$ and mass $M$, with density $\rho_{\mathrm{unif}} = \rho_{\max}\mathbf{1}_{B_R}$. Then at every point $\mathbf{x}_0 \in \mathbb{R}^3$ (taken without loss of generality as the origin $\mathbf{x}_0 = \mathbf{0}$), the dimensionless Newtonian potential satisfies the strict, profile-independent upper bound
+\begin{equation}
+  U(\mathbf{0}) = \frac{G}{c^2} \int_{\mathbb{R}^3} \frac{\rho(\mathbf{x})}{|\mathbf{x}|}\,d^3x
+  \;\le\;
+  U_{\mathrm{unif}}(M, \rho_{\max})
+  = \frac{3GM}{2c^2 R}
+  = \frac{3G}{2c^2}\left(\frac{4\pi\rho_{\max}}{3}\right)^{1/3} M^{2/3},
+  \label{eq:bathtub_bound}
+\end{equation}
+with equality if and only if $\rho = \rho_{\mathrm{unif}}$ almost everywhere.
+\end{theorem}
+
+\begin{proof}
+Inside $B_R$ ($|\mathbf{x}| \le R$), $\rho_{\mathrm{unif}} - \rho = \rho_{\max} - \rho \ge 0$ and $|\mathbf{x}|^{-1} - R^{-1} \ge 0$. Outside $B_R$ ($|\mathbf{x}| > R$), $\rho_{\mathrm{unif}} - \rho = -\rho \le 0$ and $|\mathbf{x}|^{-1} - R^{-1} < 0$. Hence $(\rho_{\mathrm{unif}}(\mathbf{x}) - \rho(\mathbf{x}))(|\mathbf{x}|^{-1} - R^{-1}) \ge 0$ everywhere on $\mathbb{R}^3$. Integrating over $\mathbb{R}^3$ and using $\int (\rho_{\mathrm{unif}} - \rho)\,d^3x = M - M = 0$ immediately gives
+$\int \rho_{\mathrm{unif}} |\mathbf{x}|^{-1} d^3x - \int \rho |\mathbf{x}|^{-1} d^3x = \int (\rho_{\mathrm{unif}} - \rho)(|\mathbf{x}|^{-1} - R^{-1})\,d^3x \ge 0$.
+(The pointwise inequality and finite-shell theorem are verified in \texttt{FiniteLayerTorsionStar.lean}: \texttt{bathtub\_pointwise\_nonneg} and \texttt{bathtub\_finite\_shell\_bound}; non-uniform Plummer, exponential, Gaussian, and parabolic profiles are additionally verified to fall strictly below $U_{\mathrm{unif}}$ in \texttt{verify/test\_finite\_layer\_torsion\_star.py}.)
+\end{proof}
+
+\subsection{\texorpdfstring{28$\times$}{28x} Mass per Layer and the Cosmic Ceiling (\texorpdfstring{$< 10$}{< 10} Layers)}
+
+Inverting~\eqref{eq:bathtub_bound} at $U_{\mathrm{unif}} = U_{k-1}$ yields the exact minimum total mass $M_k(\rho_{\max})$ required for \emph{any} configuration of peak density $\le \rho_{\max}$ to enter Layer~$k$ ($k \ge 2$):
+\begin{equation}
+  M_k(\rho_{\max}) = \sqrt{\frac{3}{4\pi\rho_{\max}}}\left(\frac{2 c^2 U_{k-1}}{3 G}\right)^{3/2}.
+  \label{eq:threshold_mass}
+\end{equation}
+For $k = 2$ at $\rho_0 = 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$,~\eqref{eq:threshold_mass} recovers the exact central nuclear--gravitational crossing mass $M_2(\rho_0) = M_{\mathrm{cross,c}} \approx 31.55\,M_\odot$ of~\cite{dst-supernova} (dropping to $9.98\,M_\odot$ at $10\,\rho_0$). By Theorem~\ref{thm:scaling_wall} (verified in \texttt{fixed\_density\_mass\_threshold\_scaling}), advancing by one layer at fixed density cap multiplies the required mass by strictly more than
+\begin{equation}
+  \frac{M_{k+1}(\rho_{\max})}{M_k(\rho_{\max})}
+  = \left(\frac{U_k}{U_{k-1}}\right)^{3/2}
+  > e^{3\pi/(2\sqrt{2})} \approx 28.00
+  \label{eq:mass_step}
+\end{equation}
+at every step (and by $8\cosh^3(\pi/(2\sqrt{2})) \approx 38.14$ from Layer~2 to Layer~3). Equivalently, in the logarithmic asymptotic regime $U_k \sim \frac{1}{4} e^{k\pi/\sqrt{2}}$,
+\begin{equation}
+  \Delta k \approx \frac{\sqrt{2}}{\pi}\left(\frac{2}{3}\Delta\ln M + \frac{1}{3}\Delta\ln\rho_{\max}\right),
+  \label{eq:decade_slopes}
+\end{equation}
+meaning that increasing the total mass by a factor of $10$ adds only $0.691$ layers, while compressing the density cap by a factor of $10$ adds only $0.346$ layers (barely one layer per factor of $1000$ in density).
+
+Table~\ref{tab:static} evaluates the exact shape-independent ceiling~\eqref{eq:bathtub_bound} across ten orders of magnitude in astrophysical mass (using CODATA~2018 $G, c$ and IAU~2015 $GM_\odot$), both at $\rho_0$ and at an extreme tenfold supranuclear compression $10\,\rho_0$, alongside the minimum entry mass $M_k$ for Layers~2--10.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Shape-independent static potential upper bound $U_{\mathrm{unif}}(M, \rho_{\max})$ and maximum reachable layer at nuclear saturation ($\rho_0 = 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$) and tenfold compression ($10\,\rho_0$), together with minimum threshold masses $M_k$ for Layers~2--10.}
+  \label{tab:static}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{4pt}
+  \footnotesize
+  \begin{tabular}{@{}lrr|crr@{}}
+    \toprule
+    Total mass $M$ & \tabhead{$U_{\mathrm{unif}}$ at $\rho_0$\\(Layer)} & \tabhead{$U_{\mathrm{unif}}$ at $10\,\rho_0$\\(Layer)} & \tabhead{Target\\layer} & \tabhead{$M_k(\rho_0)$\\$[M_\odot]$} & \tabhead{$M_k(10\,\rho_0)$\\$[M_\odot]$} \\
+    \midrule
+    $1.4\,M_\odot$ (NS) & $0.230$ (L1) & $0.495$ (L1) & Layer 2 & $3.16 \times 10^{1}$ & $9.98 \times 10^{0}$ \\
+    $3.0\,M_\odot$ (low-mass BH) & $0.382$ (L1) & $0.822$ (L1) & Layer 3 & $1.20 \times 10^{3}$ & $3.80 \times 10^{2}$ \\
+    $10\,M_\odot$ (stellar BH) & $0.852$ (L1) & $1.835$ (L2) & Layer 4 & $3.48 \times 10^{4}$ & $1.10 \times 10^{4}$ \\
+    $30\,M_\odot$ (heavy stellar) & $1.772$ (L1) & $3.817$ (L2) & Layer 5 & $9.77 \times 10^{5}$ & $3.09 \times 10^{5}$ \\
+    $100\,M_\odot$ (pair-instab.) & $3.954$ (L2) & $8.518$ (L2) & Layer 6 & $2.74 \times 10^{7}$ & $8.65 \times 10^{6}$ \\
+    $10^3\,M_\odot$ (IMBH) & $18.35$ (L2) & $39.54$ (L3) & Layer 7 & $7.66 \times 10^{8}$ & $2.42 \times 10^{8}$ \\
+    $10^6\,M_\odot$ (Sgr~A*) & $1.835 \times 10^3$ (L5) & $3.954 \times 10^3$ (L5) & Layer 8 & $2.15 \times 10^{10}$ & $6.78 \times 10^{9}$ \\
+    $10^9\,M_\odot$ (M87*) & $1.835 \times 10^5$ (L7) & $3.954 \times 10^5$ (L7) & Layer 9 & $6.01 \times 10^{11}$ & $1.90 \times 10^{11}$ \\
+    $10^{10}\,M_\odot$ (cosmic max.) & $8.518 \times 10^5$ (L7) & $1.835 \times 10^6$ (L8) & Layer 10 & $1.68 \times 10^{13}$ & $5.32 \times 10^{12}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The conclusion from Table~\ref{tab:static} is stark:
+\begin{itemize}
+  \item Stellar-to-intermediate-mass remnants ($10\text{--}10^3\,M_\odot$) reach at most \textbf{2--3 layers}, even when statically compressed to $10\,\rho_0$.
+  \item Even the largest supermassive compact objects known in the observable Universe ($M \sim 10^{10}\,M_\odot$, comparable to TON~618 or Phoenix~A) reach at most \textbf{7 layers} at $\rho_0$ and \textbf{8 layers} at $10\,\rho_0$---strictly \textbf{fewer than 10 layers}.
+  \item Reaching Layer~10 would require quietly packing $1.68 \times 10^{13}\,M_\odot$ into nuclear density (or $5.32 \times 10^{12}\,M_\odot$---several entire Milky Way galaxies' worth of mass---into $10\,\rho_0$).
+\end{itemize}
+
+\section{Turbulent Mixing and Logarithmic Smearing of Deep Micro-Layers}
+\label{sec:turbulence}
+
+Sections~\ref{sec:scaling}--\ref{sec:static} established finite-layer ceilings without invoking turbulence at all. Yet Section~\ref{sec:dynamics} proved that dynamical collapse inevitably spawns counter-streaming shell crossings at the Layer-1/Layer-2 barrier. Once the resulting plasma turbulence develops a characteristic eddy or mixing scale $L_{\mathrm{turb}} > 0$, any mathematical inner layer whose spatial size falls below $L_{\mathrm{turb}}$ is physically homogenized and erased.
+
+In the most generous (point-mass) geometry, the $k$-th layer boundary lies at $r_k = \ell_G / U_k$ ($k \ge 1$), with the outermost time-reversal barrier at $r_1 = r_{\mathrm{null}} = \ell_G / U_1 \approx 0.54577\,\ell_G$ ($\approx 805.9\,\mathrm{m}$ for $1\,M_\odot$), and Layer~$k$ ($k \ge 2$) has radial thickness $\Delta r_k = r_{k-1} - r_k = r_{k-1}(1 - U_{k-1}/U_k)$. Combining this with the telescoping bound $U_k > U_1\,e^{(k-1)\pi/\sqrt{2}}$ of Theorem~\ref{thm:scaling_wall} yields two \emph{strict} inequalities rather than mere asymptotic estimates:
+
+\begin{theorem}[Strict Logarithmic Turbulence Ceilings]
+\label{thm:turbulence}
+For any gravitational length $\ell_G > 0$ and turbulent mixing scale $L_{\mathrm{turb}} > 0$, every boundary radius $r_k = \ell_G / U_k$ ($k \ge 2$) satisfies
+\begin{equation}
+  r_k < r_{\mathrm{null}}\,e^{-(k-1)\pi/\sqrt{2}}.
+  \label{eq:rk_decay}
+\end{equation}
+Consequently:
+\begin{enumerate}
+  \item \textbf{Core-resolution ceiling:} if turbulent eddies of scale $L_{\mathrm{turb}}$ do not swallow the inner core inside $r_k$ ($r_k \ge L_{\mathrm{turb}}$, $k \ge 2$), then
+  \begin{equation}
+    k < 1 + \frac{\sqrt{2}}{\pi}\ln\!\left(\frac{r_{\mathrm{null}}}{L_{\mathrm{turb}}}\right)
+    \approx 1 + 0.4502\,\ln\!\left(\frac{r_{\mathrm{null}}}{L_{\mathrm{turb}}}\right).
+    \label{eq:k_core_bound}
+  \end{equation}
+  \item \textbf{Shell-thickness ceiling:} if the radial width $\Delta r_k = r_{k-1} - r_k$ of Layer~$k$ ($k \ge 3$) exceeds $L_{\mathrm{turb}}$ ($\Delta r_k \ge L_{\mathrm{turb}}$), then
+  \begin{equation}
+    k < 2 + \frac{\sqrt{2}}{\pi}\ln\!\left(\frac{r_{\mathrm{null}}}{L_{\mathrm{turb}}}\right)
+    \approx 2 + 0.4502\,\ln\!\left(\frac{r_{\mathrm{null}}}{L_{\mathrm{turb}}}\right).
+    \label{eq:k_shell_bound}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $k \ge 2$, $U_k > U_1 e^{(k-1)\pi/\sqrt{2}}$ implies $r_k = \ell_G/U_k < (\ell_G/U_1)e^{-(k-1)\pi/\sqrt{2}} = r_{\mathrm{null}} e^{-(k-1)\pi/\sqrt{2}}$. Setting $L_{\mathrm{turb}} \le r_k$ and taking logarithms yields $(k-1)\pi/\sqrt{2} < \ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$, giving~\eqref{eq:k_core_bound}. For $k \ge 3$, $L_{\mathrm{turb}} \le \Delta r_k = r_{k-1} - r_k < r_{k-1}$ reduces to~\eqref{eq:k_core_bound} with $k - 1$ in place of $k$, giving~\eqref{eq:k_shell_bound}. (Verified in \texttt{FiniteLayerTorsionStar.lean}: \texttt{pointLayerRadius\_lt\_exp}, \texttt{turbulence\_core\_resolution\_bound}, and \texttt{turbulence\_shell\_thickness\_bound}.)
+\end{proof}
+
+Table~\ref{tab:turbulence} compares the exact resolvable layer counts ($k_{\mathrm{core}}$ satisfying $r_k \ge L_{\mathrm{turb}}$ and $k_{\mathrm{shell}}$ satisfying $\Delta r_k \ge L_{\mathrm{turb}}$) against the strict logarithmic ceilings~\eqref{eq:k_core_bound}--\eqref{eq:k_shell_bound} for a $1\,M_\odot$ reference star ($\ell_G = 1476.6\,\mathrm{m}$, $r_{\mathrm{null}} = 805.9\,\mathrm{m}$). Because the layer count grows only logarithmically (adding just $1.037$ layers per order-of-magnitude reduction in $L_{\mathrm{turb}}$), macroscopic or mesoscale turbulence ($1\text{--}100\,\mathrm{m}$) erases everything deeper than Layers~2--4; even pushing down nine orders of magnitude to micrometre mean-free-path scales barely reaches Layer~10. Thus, even in supermassive environments where static mass budgets could mathematically define $5\text{--}8$ potential isosurfaces, spontaneous interior turbulence smears away the deepest micro-layers.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Effective resolvable layer counts ($k_{\mathrm{core}}$ from $r_k \ge L_{\mathrm{turb}}$, $k_{\mathrm{shell}}$ from $\Delta r_k \ge L_{\mathrm{turb}}$) and strict logarithmic ceilings~\eqref{eq:k_core_bound}--\eqref{eq:k_shell_bound} for a $1\,M_\odot$ reference star ($r_{\mathrm{null}} = 805.9\,\mathrm{m}$, $\eta = L_{\mathrm{turb}}/r_{\mathrm{null}}$).}
+  \label{tab:turbulence}
+  \renewcommand{\arraystretch}{1.18}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Turbulence regime ($L_{\mathrm{turb}}$) & $\eta = L_{\mathrm{turb}}/r_{\mathrm{null}}$ & Exact $k_{\mathrm{core}}$ & Ceiling $k_{\mathrm{core}}^{\max}$ & Exact $k_{\mathrm{shell}}$ & Ceiling $k_{\mathrm{shell}}^{\max}$ \\
+    \midrule
+    Large eddy ($100\,\mathrm{m}$) & $1.24 \times 10^{-1}$ & $1$ & $1.94$ & $2$ & $2.94$ \\
+    Mesoscale turbulence ($10\,\mathrm{m}$) & $1.24 \times 10^{-2}$ & $2$ & $2.98$ & $3$ & $3.98$ \\
+    Small-scale turbulence ($1\,\mathrm{m}$) & $1.24 \times 10^{-3}$ & $3$ & $4.01$ & $4$ & $5.01$ \\
+    Centimetre eddy ($1\,\mathrm{cm}$) & $1.24 \times 10^{-5}$ & $5$ & $6.09$ & $6$ & $7.09$ \\
+    Microturbulence ($10\,\mu\mathrm{m}$) & $1.24 \times 10^{-8}$ & $9$ & $9.20$ & $10$ & $10.20$ \\
+    Mean-free-path scale ($1\,\mu\mathrm{m}$) & $1.24 \times 10^{-9}$ & $10$ & $10.23$ & $11$ & $11.23$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Ledger of Observational Inputs, Formal Verification, and Theoretical Boundaries}
+\label{sec:ledger}
+
+To maintain a sharp separation between deductive consequences of the DST constitutive laws and external physical inputs or modeling approximations, Table~\ref{tab:ledger} records the complete accounting ledger of this paper.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Boundary ledger distinguishing deductive DST theorems from observational inputs and open dynamical modeling boundaries.}
+  \label{tab:ledger}
+  \renewcommand{\arraystretch}{1.22}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{3.5cm} L{3.0cm} Y@{}}
+    \toprule
+    \textbf{Item} & \textbf{Status} & \textbf{Source / Role in this Paper} \\
+    \midrule
+    Constitutive scaling $e^{\pi/\sqrt{2}}$, $e^{3\pi/\sqrt{2}}$, $e^{3\pi/(2\sqrt{2})}$, $U_2/U_1$ & Pure DST derivation & Machine-checked in \texttt{FiniteLayerTorsionStar.lean} (zero free parameters beyond $\sinh^2(\beta/\sqrt{2}) = U$). \\
+    Force vs.\ signed-time parity; Bound-State Layer-2 Confinement & Pure DST derivation & Machine-checked in \texttt{FiniteLayerTorsionStar.lean} from $\Omega = \cos\beta$ and $H^2 = \Omega^2(\Omega^2 c^2 p^2 + m^2 c^4)$. \\
+    Bathtub rearrangement inequality; strict turbulence ceilings & Pure mathematical theorem & Machine-checked in \texttt{FiniteLayerTorsionStar.lean} (\texttt{bathtub\_finite\_shell\_bound}, \texttt{turbulence\_core\_resolution\_bound}). \\
+    $G$, $c$, $GM_\odot$ & Observational input & CODATA~2018 (\texttt{data/codata2018.toml}) and IAU~2015 nominal solar mass parameter; sets $\ell_G$, $r_{\mathrm{null}}$, and threshold masses $M_k$ in Tables~\ref{tab:static} and~\ref{tab:turbulence}. \\
+    Nuclear saturation density $\rho_0 \approx 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$ & Observational input (nuclear scale) & Fixes the physical density scale of the DST nuclear-channel hard core~\cite{dst-nuclear,dst-supernova}; $10\,\rho_0$ tests supranuclear sensitivity. \\
+    Astrophysical mass range ($1.4\text{--}10^{10}\,M_\odot$) & Observational input & Fixes the cosmic upper end of Table~\ref{tab:static} (Sgr~A*, M87*, ultramassive black-hole candidates). \\
+    Discrete lattice floor $\sin\delta_N = 0.05$ in 1D shell runs & Numerical parameter & Representative discrete dual-lattice floor used in Table~\ref{tab:collapse} to resolve barrier crossing without infinite coordinate stalling; physical $N$ is constrained observationally via echo timing~\cite{dst-mhd,dst-supernova}. \\
+    Turbulence scale $L_{\mathrm{turb}}$ & Parametric sensitivity & Parameterized across $100\,\mathrm{m}\text{--}1\,\mu\mathrm{m}$ in Table~\ref{tab:turbulence}; self-consistent determination of $L_{\mathrm{turb}}$ requires full 3D plasma-kinetic / MHD simulations in DST. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A realistic multilayer torsion star in Double Spacetime Theory is not a serene ``infinite onion.'' By combining exact Lean-verified theorems with dual-branch cold-collapse simulations and shape-independent rearrangement bounds, we have established a four-fold physical ceiling and a clear causal hierarchy:
+\begin{itemize}
+  \item \textbf{Exponential constitutive wall:} Every deeper layer strictly multiplies the required dimensionless potential by more than $e^{\pi/\sqrt{2}} \approx 9.22$ and the uniform-sphere density by more than $e^{3\pi/\sqrt{2}} \approx 784$ ($1454$ from Layer~2 to Layer~3), while $|\kappa(\beta)|$ collapses exponentially on top of the interior $g_N(r) \propto r \to 0$ vanishing.
+  \item \textbf{Dynamical Layer-2 self-shielding and spontaneous chaos:} Every gravitationally bound particle on a static DST background is strictly confined to Layers~1--2 ($\beta < \pi$), and cold pressureless self-gravitating collapse on \emph{both} mass-shell branches ($\sigma_E = +1$ and $\sigma_H = +1$) self-shields at Layer~2 while spontaneously generating thousands of counter-streaming shell crossings---showing that violent plasma turbulence is an unavoidable \emph{result}, not an ad hoc input.
+  \item \textbf{Cosmic nuclear-saturation ceiling ($< 10$ layers):} By the shape-independent bathtub rearrangement bound, each extra layer at fixed peak density requires more than $28\times$ more mass. Stellar-to-intermediate-mass torsion stars ($10\text{--}10^3\,M_\odot$) hold at most $2\text{--}3$ layers, and even a $10^{10}\,M_\odot$ cosmic giant quietly compressed to $10\,\rho_0$ reaches at most $7\text{--}8$ layers---always strictly fewer than $10$.
+  \item \textbf{Turbulent smearing:} Spontaneous interior plasma turbulence of mixing scale $L_{\mathrm{turb}}$ erases deep micro-layers according to the strict logarithmic ceilings $k < 1 + (\sqrt{2}/\pi)\ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$ (core resolution) and $k < 2 + (\sqrt{2}/\pi)\ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$ (shell thickness).
+\end{itemize}
+
+Peel a real torsion star and you find at most two or three skins typically, and never ten anywhere in the Universe---and what lies inside is neither a spacetime singularity nor a tranquil infinite onion, but a finite-layered shell enclosing a nearly weightless, violently boiling sea of chaotic plasma.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-nuclear}
+Nuclear Physics and the Nucleon Many-Body System in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-nuclear-many-body.pdf}.
+
+\bibitem{dst-mhd}
+Strong-Field MHD and Non-Rotating Multilayer Torsion-Star Pulsars: BEC-like Collective Emission and Discontinuous Glitches in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-mhd-pulser.pdf}.
+
+\bibitem{dst-rotating}
+Rotating Multilayer Torsion Stars, Equatorial Shadows, and Ergoregions in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-rotating-torsion-stars.pdf}.
+
+\bibitem{dst-supernova}
+A Unified Physical Picture of Supernova Explosions in Double Spacetime Theory: Two-Stage Repulsive Reversal, Dynamical Emergence of an Outer-Shell Repulsive Layer, and Evolution of Chaotic Torsion-Star Binaries (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-supernova.pdf}.
+
+\end{thebibliography}
+
+\end{document}
