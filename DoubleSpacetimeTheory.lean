@@ -86,6 +86,7 @@ import DoubleSpacetimeTheory.ElectronShell.VibrationsAndThermal
 import DoubleSpacetimeTheory.ElectronShell.HydrogenDipole
 import DoubleSpacetimeTheory.ElectronShell.Metals
 import DoubleSpacetimeTheory.ElectronShell.Semiconductors
+import DoubleSpacetimeTheory.ElectronShell.HighPressureMetallization
 
 -- Comparison
 import DoubleSpacetimeTheory.Comparison.ArithmeticTensorGeometry
