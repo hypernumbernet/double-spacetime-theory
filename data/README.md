@@ -39,6 +39,7 @@
 | Se | 追加済み | `nist/se.toml`（`Se_I1`–`Se_I34`, `Se_EA`） |
 | Br | 追加済み | `nist/br.toml`（`Br_I1`–`Br_I35`, `Br_EA`） |
 | Kr | 追加済み | `nist/kr.toml`（`Kr_I1`–`Kr_I36`、EA は非束縛のため行なし） |
+| Rb | 追加済み | `nist/rb.toml`（`Rb_I1`–`Rb_I37`, `Rb_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

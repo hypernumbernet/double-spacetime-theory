@@ -9588,3 +9588,493 @@ dst = "17948.064"
 method = "Dirac $1s_{1/2}$"
 ref = "Kr_I36"
 summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb-"
+quantity = "EA"
+dst = "0.4069"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Rb_EA"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb-"
+quantity = "EA"
+dst = "0.4590"
+method = "$4\\times 4$ $\\{5s^2,6s^2,5p^2,4d^2\\}$ CI"
+ref = "Rb_EA"
+summary = true
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb I"
+quantity = "I1"
+dst = "3.749"
+method = "diffuse RHF ($16s+13p+9d$, $[\\mathrm{Kr}]\\,5s$)"
+ref = "Rb_I1"
+summary = true
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb I"
+quantity = "I1"
+dst = "3.800"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Kr}]\\,5s_{1/2}$)"
+ref = "Rb_I1"
+summary = true
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb II"
+quantity = "I2"
+dst = "26.605"
+method = "diffuse RHF ($16s+13p+9d$, $4p^6$)"
+ref = "Rb_I2"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb II"
+quantity = "I2"
+dst = "27.337"
+method = "5-channel $3:2$ pair CI ($16s+13p+9d$)"
+ref = "Rb_I2"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb III"
+quantity = "I3"
+dst = "38.117"
+method = "diffuse RHF ($16s+13p+9d$, $4p^5$)"
+ref = "Rb_I3"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb III"
+quantity = "I3"
+dst = "38.908"
+method = "5-channel $3:2$ pair CI ($16s+13p+9d$)"
+ref = "Rb_I3"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb IV"
+quantity = "I4"
+dst = "50.374"
+method = "diffuse RHF ($16s+13p+9d$, $4p^4$)"
+ref = "Rb_I4"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb V"
+quantity = "I5"
+dst = "68.665"
+method = "near-limit RHF ($13s+9p+6d$, $4p^3$)"
+ref = "Rb_I5"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb VI"
+quantity = "I6"
+dst = "82.580"
+method = "near-limit RHF ($13s+9p+6d$, $4p^2$)"
+ref = "Rb_I6"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb VII"
+quantity = "I7"
+dst = "97.081"
+method = "near-limit RHF ($13s+9p+6d$, $4p$)"
+ref = "Rb_I7"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb VIII"
+quantity = "I8"
+dst = "128.800"
+method = "near-limit RHF ($13s+9p+6d$, $4s^2$)"
+ref = "Rb_I8"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb VIII"
+quantity = "I8"
+dst = "129.982"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Rb_I8"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb IX"
+quantity = "I9"
+dst = "147.447"
+method = "near-limit RHF ($13s+9p+6d$, $4s$)"
+ref = "Rb_I9"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb X"
+quantity = "I10"
+dst = "276.558"
+method = "near-limit RHF ($13s+9p+6d$, $3d^{10}$)"
+ref = "Rb_I10"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XI"
+quantity = "I11"
+dst = "313.953"
+method = "near-limit RHF ($13s+9p+6d$, $3d^9$)"
+ref = "Rb_I11"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XII"
+quantity = "I12"
+dst = "355.958"
+method = "near-limit RHF ($13s+9p+6d$, $3d^8$)"
+ref = "Rb_I12"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XIII"
+quantity = "I13"
+dst = "399.717"
+method = "near-limit RHF ($13s+9p+6d$, $3d^7$)"
+ref = "Rb_I13"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XIV"
+quantity = "I14"
+dst = "441.897"
+method = "near-limit RHF ($13s+9p+6d$, $3d^6$)"
+ref = "Rb_I14"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XV"
+quantity = "I15"
+dst = "504.146"
+method = "near-limit RHF ($13s+9p+6d$, $3d^5$)"
+ref = "Rb_I15"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XVI"
+quantity = "I16"
+dst = "550.206"
+method = "near-limit RHF ($13s+9p+6d$, $3d^4$)"
+ref = "Rb_I16"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XVII"
+quantity = "I17"
+dst = "601.215"
+method = "near-limit RHF ($13s+9p+6d$, $3d^3$)"
+ref = "Rb_I17"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XVIII"
+quantity = "I18"
+dst = "653.835"
+method = "near-limit RHF ($13s+9p+6d$, $3d^2$)"
+ref = "Rb_I18"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XIX"
+quantity = "I19"
+dst = "704.336"
+method = "near-limit RHF ($13s+9p+6d$, $3d$)"
+ref = "Rb_I19"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XX"
+quantity = "I20"
+dst = "855.827"
+method = "near-limit RHF ($13s+9p+6d$, $3p^6$)"
+ref = "Rb_I20"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XX"
+quantity = "I20"
+dst = "857.997"
+method = "5-channel $3:2$ pair CI ($13s+9p+6d$)"
+ref = "Rb_I20"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXI"
+quantity = "I21"
+dst = "902.850"
+method = "near-limit RHF ($13s+9p+6d$, $3p^5$)"
+ref = "Rb_I21"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXI"
+quantity = "I21"
+dst = "904.937"
+method = "5-channel $3:2$ pair CI ($13s+9p+6d$)"
+ref = "Rb_I21"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXII"
+quantity = "I22"
+dst = "950.627"
+method = "near-limit RHF ($13s+9p+6d$, $3p^4$)"
+ref = "Rb_I22"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXIII"
+quantity = "I23"
+dst = "1016.327"
+method = "near-limit RHF ($13s+9p+6d$, $3p^3$)"
+ref = "Rb_I23"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXIV"
+quantity = "I24"
+dst = "1065.941"
+method = "near-limit RHF ($13s+9p+6d$, $3p^2$)"
+ref = "Rb_I24"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXV"
+quantity = "I25"
+dst = "1116.300"
+method = "near-limit RHF ($13s+9p+6d$, $3p$)"
+ref = "Rb_I25"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXVI"
+quantity = "I26"
+dst = "1217.421"
+method = "near-limit RHF ($13s+9p+6d$, $3s^2$)"
+ref = "Rb_I26"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXVI"
+quantity = "I26"
+dst = "1220.827"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Rb_I26"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXVII"
+quantity = "I27"
+dst = "1272.947"
+method = "near-limit RHF ($13s+9p+6d$, $3s$)"
+ref = "Rb_I27"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXVIII"
+quantity = "I28"
+dst = "3128.077"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Rb_I28"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXVIII"
+quantity = "I28"
+dst = "3129.344"
+method = "5-channel $3:2$ pair CI ($5s+4p$)"
+ref = "Rb_I28"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXIX"
+quantity = "I29"
+dst = "3269.929"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Rb_I29"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXIX"
+quantity = "I29"
+dst = "3271.010"
+method = "5-channel $3:2$ pair CI ($5s+4p$)"
+ref = "Rb_I29"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXX"
+quantity = "I30"
+dst = "3414.197"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Rb_I30"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXXI"
+quantity = "I31"
+dst = "3609.827"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Rb_I31"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXXII"
+quantity = "I32"
+dst = "3760.183"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Rb_I32"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXXIII"
+quantity = "I33"
+dst = "3912.939"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Rb_I33"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXXIV"
+quantity = "I34"
+dst = "4116.471"
+method = "single determinant"
+ref = "Rb_I34"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXXIV"
+quantity = "I34"
+dst = "4128.412"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Rb_I34"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXXV"
+quantity = "I35"
+dst = "4261.782"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Rb_I35"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXXVI"
+quantity = "I36"
+dst = "18001.051"
+method = "6-term Hylleraas + recoil"
+ref = "Rb_I36"
+summary = false
+
+[[row]]
+z = 37
+element = "Rb"
+ion = "Rb XXXVII"
+quantity = "I37"
+dst = "18978.507"
+method = "Dirac $1s_{1/2}$"
+ref = "Rb_I37"
+summary = false
