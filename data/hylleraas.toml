@@ -443,6 +443,18 @@ z = 37
 basis = "6"
 terms = ["1", "11/1000", "1/1000", "21/1000", "1/1000", "-1/1000"]
 
+[[series]]
+name = "srHyllCoeffs3"
+z = 38
+basis = "3"
+terms = ["1", "7/1000", "1/1000"]
+
+[[series]]
+name = "srHyllCoeffs6"
+z = 38
+basis = "6"
+terms = ["1", "11/1000", "1/1000", "21/1000", "1/1000", "-1/1000"]
+
 [[alias]]
 name = "liHyllCoeffs6"
 target = "hyllCoeffsZ3"

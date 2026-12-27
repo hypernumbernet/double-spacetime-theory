@@ -83,6 +83,8 @@ def krHyllCoeffs3 : List ℚ := [1, 7 / 1000, 1 / 1000]
 def krHyllCoeffs6 : List ℚ := [1, 11 / 1000, 1 / 1000, 20 / 1000, 1 / 1000, -(1 / 1000)]
 def rbHyllCoeffs3 : List ℚ := [1, 7 / 1000, 1 / 1000]
 def rbHyllCoeffs6 : List ℚ := [1, 11 / 1000, 1 / 1000, 21 / 1000, 1 / 1000, -(1 / 1000)]
+def srHyllCoeffs3 : List ℚ := [1, 7 / 1000, 1 / 1000]
+def srHyllCoeffs6 : List ℚ := [1, 11 / 1000, 1 / 1000, 21 / 1000, 1 / 1000, -(1 / 1000)]
 
 abbrev liHyllCoeffs6 : List ℚ := hyllCoeffsZ3
 abbrev beHyllCoeffs6 : List ℚ := hyllCoeffsZ4

@@ -1885,6 +1885,123 @@ noncomputable abbrev nist_Si_I8 : ℝ := 303.59
 /-- Si IX I9: 351.28 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Si_I9 : ℝ := 351.28
 
+/-- Sr- EA: 0.05206 eV (literature, andersen1997). -/
+noncomputable abbrev nist_Sr_EA : ℝ := 0.05206
+
+/-- Sr I I1: 5.69486745 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I1 : ℝ := 5.69486745
+
+/-- Sr X I10: 177.30 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I10 : ℝ := 177.30
+
+/-- Sr XI I11: 324.07 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I11 : ℝ := 324.07
+
+/-- Sr XII I12: 362.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I12 : ℝ := 362.0
+
+/-- Sr XIII I13: 408.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I13 : ℝ := 408.0
+
+/-- Sr XIV I14: 454.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I14 : ℝ := 454.0
+
+/-- Sr XV I15: 499.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I15 : ℝ := 499.0
+
+/-- Sr XVI I16: 562.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I16 : ℝ := 562.0
+
+/-- Sr XVII I17: 612.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I17 : ℝ := 612.0
+
+/-- Sr XVIII I18: 665.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I18 : ℝ := 665.0
+
+/-- Sr XIX I19: 722.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I19 : ℝ := 722.0
+
+/-- Sr II I2: 11.0302765 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I2 : ℝ := 11.0302765
+
+/-- Sr XX I20: 774.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I20 : ℝ := 774.0
+
+/-- Sr XXI I21: 932.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I21 : ℝ := 932.0
+
+/-- Sr XXII I22: 982.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I22 : ℝ := 982.1
+
+/-- Sr XXIII I23: 1038.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I23 : ℝ := 1038.0
+
+/-- Sr XXIV I24: 1105.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I24 : ℝ := 1105.0
+
+/-- Sr XXV I25: 1165.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I25 : ℝ := 1165.0
+
+/-- Sr XXVI I26: 1211.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I26 : ℝ := 1211.0
+
+/-- Sr XXVII I27: 1333.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I27 : ℝ := 1333.4
+
+/-- Sr XXVIII I28: 1387.19 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I28 : ℝ := 1387.19
+
+/-- Sr XXIX I29: 3344.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I29 : ℝ := 3344.7
+
+/-- Sr III I3: 42.88353 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I3 : ℝ := 42.88353
+
+/-- Sr XXX I30: 3497.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I30 : ℝ := 3497.0
+
+/-- Sr XXXI I31: 3664.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I31 : ℝ := 3664.0
+
+/-- Sr XXXII I32: 3830.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I32 : ℝ := 3830.0
+
+/-- Sr XXXIII I33: 4053.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I33 : ℝ := 4053.0
+
+/-- Sr XXXIV I34: 4232.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I34 : ℝ := 4232.0
+
+/-- Sr XXXV I35: 4465.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I35 : ℝ := 4465.0
+
+/-- Sr XXXVI I36: 4612.397 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I36 : ℝ := 4612.397
+
+/-- Sr XXXVII I37: 19345.590 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I37 : ℝ := 19345.590
+
+/-- Sr XXXVIII I38: 20025.27 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I38 : ℝ := 20025.27
+
+/-- Sr IV I4: 56.280 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I4 : ℝ := 56.280
+
+/-- Sr V I5: 70.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I5 : ℝ := 70.7
+
+/-- Sr VI I6: 88.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I6 : ℝ := 88.0
+
+/-- Sr VII I7: 104.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I7 : ℝ := 104.0
+
+/-- Sr VIII I8: 121.21 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I8 : ℝ := 121.21
+
+/-- Sr IX I9: 158.33 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Sr_I9 : ℝ := 158.33
+
 /-- Ti- EA: 0.07554 eV (literature, tang2018). -/
 noncomputable abbrev nist_Ti_EA : ℝ := 0.07554
 
