@@ -2143,6 +2143,126 @@ noncomputable abbrev nist_V_I8 : ℝ := 173.4
 /-- V IX I9: 205.8 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_V_I9 : ℝ := 205.8
 
+/-- Y- EA: 0.31129 eV (literature, xu2023). -/
+noncomputable abbrev nist_Y_EA : ℝ := 0.31129
+
+/-- Y I I1: 6.21726 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I1 : ℝ := 6.21726
+
+/-- Y X I10: 185.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I10 : ℝ := 185.7
+
+/-- Y XI I11: 205.814 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I11 : ℝ := 205.814
+
+/-- Y XII I12: 374.04 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I12 : ℝ := 374.04
+
+/-- Y XIII I13: 414.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I13 : ℝ := 414.0
+
+/-- Y XIV I14: 463.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I14 : ℝ := 463.0
+
+/-- Y XV I15: 512.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I15 : ℝ := 512.0
+
+/-- Y XVI I16: 559.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I16 : ℝ := 559.0
+
+/-- Y XVII I17: 624.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I17 : ℝ := 624.0
+
+/-- Y XVIII I18: 677.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I18 : ℝ := 677.0
+
+/-- Y XIX I19: 733.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I19 : ℝ := 733.0
+
+/-- Y II I2: 12.2236 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I2 : ℝ := 12.2236
+
+/-- Y XX I20: 790.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I20 : ℝ := 790.0
+
+/-- Y XXI I21: 847.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I21 : ℝ := 847.0
+
+/-- Y XXII I22: 1010.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I22 : ℝ := 1010.0
+
+/-- Y XXIII I23: 1061.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I23 : ℝ := 1061.9
+
+/-- Y XXIV I24: 1120.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I24 : ℝ := 1120.2
+
+/-- Y XXV I25: 1190.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I25 : ℝ := 1190.0
+
+/-- Y XXVI I26: 1253.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I26 : ℝ := 1253.0
+
+/-- Y XXVII I27: 1300.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I27 : ℝ := 1300.0
+
+/-- Y XXVIII I28: 1427.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I28 : ℝ := 1427.6
+
+/-- Y XXIX I29: 1483.12 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I29 : ℝ := 1483.12
+
+/-- Y III I3: 20.52441 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I3 : ℝ := 20.52441
+
+/-- Y XXX I30: 3562.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I30 : ℝ := 3562.9
+
+/-- Y XXXI I31: 3720.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I31 : ℝ := 3720.0
+
+/-- Y XXXII I32: 3892.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I32 : ℝ := 3892.0
+
+/-- Y XXXIII I33: 4060.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I33 : ℝ := 4060.0
+
+/-- Y XXXIV I34: 4299.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I34 : ℝ := 4299.0
+
+/-- Y XXXV I35: 4484.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I35 : ℝ := 4484.0
+
+/-- Y XXXVI I36: 4724.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I36 : ℝ := 4724.0
+
+/-- Y XXXVII I37: 4875.731 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I37 : ℝ := 4875.731
+
+/-- Y XXXVIII I38: 20415.719 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I38 : ℝ := 20415.719
+
+/-- Y XXXIX I39: 21115.588 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I39 : ℝ := 21115.588
+
+/-- Y IV I4: 60.6072 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I4 : ℝ := 60.6072
+
+/-- Y V I5: 75.35 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I5 : ℝ := 75.35
+
+/-- Y VI I6: 91.390 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I6 : ℝ := 91.390
+
+/-- Y VII I7: 110.02 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I7 : ℝ := 110.02
+
+/-- Y VIII I8: 128.12 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I8 : ℝ := 128.12
+
+/-- Y IX I9: 145.64 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Y_I9 : ℝ := 145.64
+
 /-- Zn I I1: 9.394197 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Zn_I1 : ℝ := 9.394197
 
