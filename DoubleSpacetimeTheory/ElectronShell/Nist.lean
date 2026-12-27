@@ -1288,6 +1288,135 @@ noncomputable abbrev nist_Mn_I8 : ℝ := 195.5
 /-- Mn IX I9: 221.89 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Mn_I9 : ℝ := 221.89
 
+/-- Mo- EA: 0.7473 eV (literature, bilodeau1998). -/
+noncomputable abbrev nist_Mo_EA : ℝ := 0.7473
+
+/-- Mo I I1: 7.09243 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I1 : ℝ := 7.09243
+
+/-- Mo X I10: 186.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I10 : ℝ := 186.3
+
+/-- Mo XI I11: 209.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I11 : ℝ := 209.3
+
+/-- Mo XII I12: 230.28 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I12 : ℝ := 230.28
+
+/-- Mo XIII I13: 279.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I13 : ℝ := 279.1
+
+/-- Mo XIV I14: 302.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I14 : ℝ := 302.6
+
+/-- Mo XV I15: 544.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I15 : ℝ := 544.0
+
+/-- Mo XVI I16: 591.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I16 : ℝ := 591.0
+
+/-- Mo XVII I17: 645.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I17 : ℝ := 645.9
+
+/-- Mo XVIII I18: 702.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I18 : ℝ := 702.0
+
+/-- Mo XIX I19: 758.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I19 : ℝ := 758.0
+
+/-- Mo II I2: 16.16 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I2 : ℝ := 16.16
+
+/-- Mo XX I20: 829.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I20 : ℝ := 829.0
+
+/-- Mo XXI I21: 902.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I21 : ℝ := 902.0
+
+/-- Mo XXII I22: 968.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I22 : ℝ := 968.0
+
+/-- Mo XXIII I23: 1020.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I23 : ℝ := 1020.0
+
+/-- Mo XXIV I24: 1082.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I24 : ℝ := 1082.0
+
+/-- Mo XXV I25: 1263.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I25 : ℝ := 1263.0
+
+/-- Mo XXVI I26: 1323.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I26 : ℝ := 1323.0
+
+/-- Mo XXVII I27: 1387.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I27 : ℝ := 1387.0
+
+/-- Mo XXVIII I28: 1449.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I28 : ℝ := 1449.0
+
+/-- Mo XXIX I29: 1535.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I29 : ℝ := 1535.0
+
+/-- Mo III I3: 27.13 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I3 : ℝ := 27.13
+
+/-- Mo XXX I30: 1601.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I30 : ℝ := 1601.0
+
+/-- Mo XXXI I31: 1730.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I31 : ℝ := 1730.0
+
+/-- Mo XXXII I32: 1790.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I32 : ℝ := 1790.8
+
+/-- Mo XXXIII I33: 4258.98 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I33 : ℝ := 4258.98
+
+/-- Mo XXXIV I34: 4430.46 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I34 : ℝ := 4430.46
+
+/-- Mo XXXV I35: 4617.91 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I35 : ℝ := 4617.91
+
+/-- Mo XXXVI I36: 4797.58 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I36 : ℝ := 4797.58
+
+/-- Mo XXXVII I37: 5083.92 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I37 : ℝ := 5083.92
+
+/-- Mo XXXVIII I38: 5286.74 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I38 : ℝ := 5286.74
+
+/-- Mo XXXIX I39: 5547.78 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I39 : ℝ := 5547.78
+
+/-- Mo IV I4: 40.33 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I4 : ℝ := 40.33
+
+/-- Mo XL I40: 5713.20 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I40 : ℝ := 5713.20
+
+/-- Mo XLI I41: 23810.74 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I41 : ℝ := 23810.74
+
+/-- Mo XLII I42: 24572.26 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I42 : ℝ := 24572.26
+
+/-- Mo V I5: 54.417 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I5 : ℝ := 54.417
+
+/-- Mo VI I6: 68.82704 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I6 : ℝ := 68.82704
+
+/-- Mo VII I7: 125.638 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I7 : ℝ := 125.638
+
+/-- Mo VIII I8: 143.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I8 : ℝ := 143.6
+
+/-- Mo IX I9: 164.12 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Mo_I9 : ℝ := 164.12
+
 /-- N I I1: 14.534 eV (NIST, nist-n). -/
 noncomputable abbrev nist_N_I1 : ℝ := 14.534
 

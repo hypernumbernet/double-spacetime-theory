@@ -44,6 +44,7 @@
 | Y | 追加済み | `nist/y.toml`（`Y_I1`–`Y_I39`, `Y_EA`） |
 | Zr | 追加済み | `nist/zr.toml`（`Zr_I1`–`Zr_I40`, `Zr_EA`） |
 | Nb | 追加済み | `nist/nb.toml`（`Nb_I1`–`Nb_I41`, `Nb_EA`） |
+| Mo | 追加済み | `nist/mo.toml`（`Mo_I1`–`Mo_I42`, `Mo_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

@@ -12258,3 +12258,594 @@ dst = "23407.139"
 method = "Dirac $1s_{1/2}$"
 ref = "Nb_I41"
 summary = false
+
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo-"
+quantity = "EA"
+dst = "-0.6320"
+method = "near-limit RHF ($18s+14p+10d$, $4d^5 5s^2$, unbound)"
+ref = "Mo_EA"
+summary = true
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo-"
+quantity = "EA"
+dst = "0.0450"
+method = "4c DCB + $171$-CSF $\\{s^2,p^2\\}$ pair CI (bound)"
+ref = "Mo_EA"
+summary = true
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo I"
+quantity = "I1"
+dst = "5.873"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5 5s$)"
+ref = "Mo_I1"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo I"
+quantity = "I1"
+dst = "6.123"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^5 5s_{1/2}$)"
+ref = "Mo_I1"
+summary = true
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo II"
+quantity = "I2"
+dst = "15.449"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Mo_I2"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo II"
+quantity = "I2"
+dst = "15.162"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Mo_I2"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo III"
+quantity = "I3"
+dst = "26.518"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Mo_I3"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo III"
+quantity = "I3"
+dst = "26.088"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Mo_I3"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo IV"
+quantity = "I4"
+dst = "39.697"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Mo_I4"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo IV"
+quantity = "I4"
+dst = "39.176"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Mo_I4"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo V"
+quantity = "I5"
+dst = "53.980"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Mo_I5"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo V"
+quantity = "I5"
+dst = "53.381"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Mo_I5"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo VI"
+quantity = "I6"
+dst = "68.182"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d$)"
+ref = "Mo_I6"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo VI"
+quantity = "I6"
+dst = "67.514"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d$)"
+ref = "Mo_I6"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo VII"
+quantity = "I7"
+dst = "124.810"
+method = "near-limit RHF ($18s+14p+10d$, $4p^6$)"
+ref = "Mo_I7"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo VII"
+quantity = "I7"
+dst = "125.931"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Mo_I7"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo VIII"
+quantity = "I8"
+dst = "142.469"
+method = "near-limit RHF ($18s+14p+10d$, $4p^5$)"
+ref = "Mo_I8"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo VIII"
+quantity = "I8"
+dst = "143.443"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Mo_I8"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo IX"
+quantity = "I9"
+dst = "160.650"
+method = "near-limit RHF ($18s+14p+10d$, $4p^4$)"
+ref = "Mo_I9"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo X"
+quantity = "I10"
+dst = "186.660"
+method = "near-limit RHF ($18s+14p+10d$, $4p^3$)"
+ref = "Mo_I10"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XI"
+quantity = "I11"
+dst = "206.118"
+method = "near-limit RHF ($18s+14p+10d$, $4p^2$)"
+ref = "Mo_I11"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XII"
+quantity = "I12"
+dst = "226.060"
+method = "near-limit RHF ($18s+14p+10d$, $4p$)"
+ref = "Mo_I12"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XIII"
+quantity = "I13"
+dst = "271.500"
+method = "near-limit RHF ($18s+14p+10d$, $4s^2$)"
+ref = "Mo_I13"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XIII"
+quantity = "I13"
+dst = "272.957"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Mo_I13"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XIV"
+quantity = "I14"
+dst = "295.770"
+method = "near-limit RHF ($18s+14p+10d$, $4s$)"
+ref = "Mo_I14"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XV"
+quantity = "I15"
+dst = "545.271"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{10}$)"
+ref = "Mo_I15"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XVI"
+quantity = "I16"
+dst = "594.339"
+method = "near-limit RHF ($18s+14p+10d$, $3d^9$)"
+ref = "Mo_I16"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XVII"
+quantity = "I17"
+dst = "648.656"
+method = "near-limit RHF ($18s+14p+10d$, $3d^8$)"
+ref = "Mo_I17"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XVIII"
+quantity = "I18"
+dst = "704.585"
+method = "near-limit RHF ($18s+14p+10d$, $3d^7$)"
+ref = "Mo_I18"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XIX"
+quantity = "I19"
+dst = "758.078"
+method = "near-limit RHF ($18s+14p+10d$, $3d^6$)"
+ref = "Mo_I19"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XX"
+quantity = "I20"
+dst = "835.412"
+method = "near-limit RHF ($18s+14p+10d$, $3d^5$)"
+ref = "Mo_I20"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXI"
+quantity = "I21"
+dst = "892.510"
+method = "near-limit RHF ($18s+14p+10d$, $3d^4$)"
+ref = "Mo_I21"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXII"
+quantity = "I22"
+dst = "955.202"
+method = "near-limit RHF ($18s+14p+10d$, $3d^3$)"
+ref = "Mo_I22"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXIII"
+quantity = "I23"
+dst = "1019.445"
+method = "near-limit RHF ($18s+14p+10d$, $3d^2$)"
+ref = "Mo_I23"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXIV"
+quantity = "I24"
+dst = "1080.827"
+method = "near-limit RHF ($18s+14p+10d$, $3d$)"
+ref = "Mo_I24"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXV"
+quantity = "I25"
+dst = "1260.567"
+method = "near-limit RHF ($18s+14p+10d$, $3p^6$)"
+ref = "Mo_I25"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXV"
+quantity = "I25"
+dst = "1263.058"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Mo_I25"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXVI"
+quantity = "I26"
+dst = "1316.492"
+method = "near-limit RHF ($18s+14p+10d$, $3p^5$)"
+ref = "Mo_I26"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXVI"
+quantity = "I26"
+dst = "1318.674"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Mo_I26"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXVII"
+quantity = "I27"
+dst = "1373.176"
+method = "near-limit RHF ($18s+14p+10d$, $3p^4$)"
+ref = "Mo_I27"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXVIII"
+quantity = "I28"
+dst = "1450.831"
+method = "near-limit RHF ($18s+14p+10d$, $3p^3$)"
+ref = "Mo_I28"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXIX"
+quantity = "I29"
+dst = "1509.403"
+method = "near-limit RHF ($18s+14p+10d$, $3p^2$)"
+ref = "Mo_I29"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXX"
+quantity = "I30"
+dst = "1568.743"
+method = "near-limit RHF ($18s+14p+10d$, $3p$)"
+ref = "Mo_I30"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXI"
+quantity = "I31"
+dst = "1687.641"
+method = "near-limit RHF ($18s+14p+10d$, $3s^2$)"
+ref = "Mo_I31"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXI"
+quantity = "I31"
+dst = "1691.567"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Mo_I31"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXII"
+quantity = "I32"
+dst = "1752.320"
+method = "near-limit RHF ($18s+14p+10d$, $3s$)"
+ref = "Mo_I32"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXIII"
+quantity = "I33"
+dst = "4248.759"
+method = "near-limit RHF ($18s+14p+10d$, $2p^6$)"
+ref = "Mo_I33"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXIII"
+quantity = "I33"
+dst = "4249.818"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Mo_I33"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXIV"
+quantity = "I34"
+dst = "4412.882"
+method = "near-limit RHF ($18s+14p+10d$, $2p^5$)"
+ref = "Mo_I34"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXIV"
+quantity = "I34"
+dst = "4413.776"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Mo_I34"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXV"
+quantity = "I35"
+dst = "4579.406"
+method = "near-limit RHF ($18s+14p+10d$, $2p^4$)"
+ref = "Mo_I35"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXVI"
+quantity = "I36"
+dst = "4804.523"
+method = "near-limit RHF ($18s+14p+10d$, $2p^3$)"
+ref = "Mo_I36"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXVII"
+quantity = "I37"
+dst = "4977.186"
+method = "near-limit RHF ($18s+14p+10d$, $2p^2$)"
+ref = "Mo_I37"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXVIII"
+quantity = "I38"
+dst = "5152.276"
+method = "near-limit RHF ($18s+14p+10d$, $2p$)"
+ref = "Mo_I38"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXIX"
+quantity = "I39"
+dst = "5385.892"
+method = "single determinant"
+ref = "Mo_I39"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XXXIX"
+quantity = "I39"
+dst = "5399.416"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Mo_I39"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XL"
+quantity = "I40"
+dst = "5552.091"
+method = "near-limit RHF ($18s+14p+10d$, $2s$)"
+ref = "Mo_I40"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XLI"
+quantity = "I41"
+dst = "23290.248"
+method = "6-term Hylleraas + recoil"
+ref = "Mo_I41"
+summary = false
+
+[[row]]
+z = 42
+element = "Mo"
+ion = "Mo XLII"
+quantity = "I42"
+dst = "24592.064"
+method = "Dirac $1s_{1/2}$"
+ref = "Mo_I42"
+summary = false
