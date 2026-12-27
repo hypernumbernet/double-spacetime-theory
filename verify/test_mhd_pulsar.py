@@ -5,8 +5,8 @@ quartic spherical groove oscillation period (exact beta-function formula and
 full nonlinear potential quadrature), mass-shell barrier transit integral,
 discrete dual-lattice modulo-4 branch invariance of minimum glitches,
 first-principles Jackiw–Rebbi and BEC shell thicknesses, non-rotational
-``Cl(3,1)`` polarization sweep, and neutrino-cooling / lever-amplification
-waiting-time scaling against the Lean positive source
+``Cl(3,1)`` polarization sweep, finite-layer compactness-regime thresholds,
+and neutrino-cooling / lever-amplification waiting-time scaling against the Lean positive source
 ``DoubleSpacetimeTheory/Gravity/MhdPulsar.lean``.
 """
 
@@ -19,6 +19,14 @@ import sympy as sp
 
 from calc.constants import load_codata
 from calc.core import SQRT2, field_angle, field_potential, kappa
+from calc.finite_layer_torsion_star import (
+    DENSITY_LAYER_RATIO_ASYMP,
+    POTENTIAL_LAYER_RATIO_ASYMP,
+    U_BOUNDARY_1,
+    U_BOUNDARY_2,
+    layer_kappa_peak,
+    uniform_center_potential,
+)
 from calc.mhd_pulsar import (
     ALPHA0_BARRIER,
     BETA_QUARTIC_CONST,
@@ -41,6 +49,7 @@ from calc.mhd_pulsar import (
     shell_thickness_hierarchy,
     strong_field_comparison_row,
 )
+from calc.supernova import RHO_NUC_SAT
 from verify.tolerances import assert_abs_close, assert_rel_close
 
 
@@ -264,3 +273,27 @@ def test_neutrino_advance_payment_and_vela_waiting_time() -> None:
     # Cooled pulsar (L_nu = 0) waits orders of magnitude longer.
     dt_cool = glitch_waiting_time(1e-2, star.mc2_j, l_rad, 0.0, g_vela)
     assert dt_cool > 100.0 * dt_hi
+
+
+def test_finite_layer_compactness_regimes_cited_in_mhd_paper() -> None:
+    """Finite-layer thresholds and 1.4 M_sun saturation potentials cited in the MHD paper.
+
+    Units: dimensionless U; density rho_0 in kg m^-3.
+    """
+    assert_abs_close(POTENTIAL_LAYER_RATIO_ASYMP, 9.22, abs_tol=5e-3)
+    assert_abs_close(DENSITY_LAYER_RATIO_ASYMP, 784.0, abs_tol=0.1)
+    assert_abs_close(U_BOUNDARY_1, 1.832, abs_tol=5e-4)
+    assert_abs_close(U_BOUNDARY_2, 20.76, abs_tol=5e-3)
+    assert U_BOUNDARY_1 == U0_BARRIER
+
+    u_ns = uniform_center_potential(1.4, RHO_NUC_SAT)
+    u_ns_10 = uniform_center_potential(1.4, 10.0 * RHO_NUC_SAT)
+    assert_abs_close(u_ns, 0.230, abs_tol=5e-4)
+    assert_abs_close(u_ns_10, 0.495, abs_tol=5e-4)
+    assert u_ns < U_BOUNDARY_1
+    assert u_ns_10 < U_BOUNDARY_1
+
+    # Geometric-mean peak-|kappa| decay per layer is about one order of magnitude.
+    k2 = layer_kappa_peak(2)[2]
+    k4 = layer_kappa_peak(4)[2]
+    assert_rel_close(math.sqrt(k4 / k2), math.exp(-math.pi / SQRT2), rel_tol=5e-2)
