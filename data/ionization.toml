@@ -11688,3 +11688,573 @@ dst = "22253.540"
 method = "Dirac $1s_{1/2}$"
 ref = "Zr_I40"
 summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb-"
+quantity = "EA"
+dst = "-0.5311"
+method = "near-limit RHF ($18s+14p+10d$, $4d^4 5s^2$, unbound)"
+ref = "Nb_EA"
+summary = true
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb-"
+quantity = "EA"
+dst = "0.0016"
+method = "4c DCB + $2\\times 2$ $\\{4d^4 5s^2,4d^4 5p^2\\}$ CI (bound)"
+ref = "Nb_EA"
+summary = true
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb I"
+quantity = "I1"
+dst = "5.666"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^4 5s$)"
+ref = "Nb_I1"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb I"
+quantity = "I1"
+dst = "5.914"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^4 5s_{1/2}$)"
+ref = "Nb_I1"
+summary = true
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb II"
+quantity = "I2"
+dst = "13.348"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Nb_I2"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb II"
+quantity = "I2"
+dst = "13.115"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Nb_I2"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb III"
+quantity = "I3"
+dst = "24.596"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Nb_I3"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb III"
+quantity = "I3"
+dst = "24.231"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Nb_I3"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb IV"
+quantity = "I4"
+dst = "37.185"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Nb_I4"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb IV"
+quantity = "I4"
+dst = "36.698"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Nb_I4"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb V"
+quantity = "I5"
+dst = "49.925"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d$)"
+ref = "Nb_I5"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb V"
+quantity = "I5"
+dst = "49.395"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d$)"
+ref = "Nb_I5"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb VI"
+quantity = "I6"
+dst = "101.231"
+method = "near-limit RHF ($18s+14p+10d$, $4p^6$)"
+ref = "Nb_I6"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb VI"
+quantity = "I6"
+dst = "102.909"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Nb_I6"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb VII"
+quantity = "I7"
+dst = "117.754"
+method = "near-limit RHF ($18s+14p+10d$, $4p^5$)"
+ref = "Nb_I7"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb VII"
+quantity = "I7"
+dst = "119.241"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Nb_I7"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb VIII"
+quantity = "I8"
+dst = "134.823"
+method = "near-limit RHF ($18s+14p+10d$, $4p^4$)"
+ref = "Nb_I8"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb IX"
+quantity = "I9"
+dst = "159.357"
+method = "near-limit RHF ($18s+14p+10d$, $4p^3$)"
+ref = "Nb_I9"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb X"
+quantity = "I10"
+dst = "177.743"
+method = "near-limit RHF ($18s+14p+10d$, $4p^2$)"
+ref = "Nb_I10"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XI"
+quantity = "I11"
+dst = "196.624"
+method = "near-limit RHF ($18s+14p+10d$, $4p$)"
+ref = "Nb_I11"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XII"
+quantity = "I12"
+dst = "239.351"
+method = "near-limit RHF ($18s+14p+10d$, $4s^2$)"
+ref = "Nb_I12"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XII"
+quantity = "I12"
+dst = "240.732"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Nb_I12"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XIII"
+quantity = "I13"
+dst = "262.516"
+method = "near-limit RHF ($18s+14p+10d$, $4s$)"
+ref = "Nb_I13"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XIV"
+quantity = "I14"
+dst = "485.431"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{10}$)"
+ref = "Nb_I14"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XV"
+quantity = "I15"
+dst = "532.252"
+method = "near-limit RHF ($18s+14p+10d$, $3d^9$)"
+ref = "Nb_I15"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XVI"
+quantity = "I16"
+dst = "584.187"
+method = "near-limit RHF ($18s+14p+10d$, $3d^8$)"
+ref = "Nb_I16"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XVII"
+quantity = "I17"
+dst = "637.753"
+method = "near-limit RHF ($18s+14p+10d$, $3d^7$)"
+ref = "Nb_I17"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XVIII"
+quantity = "I18"
+dst = "689.047"
+method = "near-limit RHF ($18s+14p+10d$, $3d^6$)"
+ref = "Nb_I18"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XIX"
+quantity = "I19"
+dst = "763.357"
+method = "near-limit RHF ($18s+14p+10d$, $3d^5$)"
+ref = "Nb_I19"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XX"
+quantity = "I20"
+dst = "818.270"
+method = "near-limit RHF ($18s+14p+10d$, $3d^4$)"
+ref = "Nb_I20"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXI"
+quantity = "I21"
+dst = "878.628"
+method = "near-limit RHF ($18s+14p+10d$, $3d^3$)"
+ref = "Nb_I21"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXII"
+quantity = "I22"
+dst = "940.541"
+method = "near-limit RHF ($18s+14p+10d$, $3d^2$)"
+ref = "Nb_I22"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXIII"
+quantity = "I23"
+dst = "999.747"
+method = "near-limit RHF ($18s+14p+10d$, $3d$)"
+ref = "Nb_I23"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXIV"
+quantity = "I24"
+dst = "1173.532"
+method = "near-limit RHF ($18s+14p+10d$, $3p^6$)"
+ref = "Nb_I24"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXIV"
+quantity = "I24"
+dst = "1177.240"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Nb_I24"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXV"
+quantity = "I25"
+dst = "1227.683"
+method = "near-limit RHF ($18s+14p+10d$, $3p^5$)"
+ref = "Nb_I25"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXV"
+quantity = "I25"
+dst = "1231.061"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Nb_I25"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXVI"
+quantity = "I26"
+dst = "1282.595"
+method = "near-limit RHF ($18s+14p+10d$, $3p^4$)"
+ref = "Nb_I26"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXVII"
+quantity = "I27"
+dst = "1357.889"
+method = "near-limit RHF ($18s+14p+10d$, $3p^3$)"
+ref = "Nb_I27"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXVIII"
+quantity = "I28"
+dst = "1414.691"
+method = "near-limit RHF ($18s+14p+10d$, $3p^2$)"
+ref = "Nb_I28"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXIX"
+quantity = "I29"
+dst = "1472.258"
+method = "near-limit RHF ($18s+14p+10d$, $3p$)"
+ref = "Nb_I29"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXX"
+quantity = "I30"
+dst = "1587.553"
+method = "near-limit RHF ($18s+14p+10d$, $3s^2$)"
+ref = "Nb_I30"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXX"
+quantity = "I30"
+dst = "1591.345"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Nb_I30"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXI"
+quantity = "I31"
+dst = "1650.413"
+method = "near-limit RHF ($18s+14p+10d$, $3s$)"
+ref = "Nb_I31"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXII"
+quantity = "I32"
+dst = "4011.001"
+method = "near-limit RHF ($18s+14p+10d$, $2p^6$)"
+ref = "Nb_I32"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXII"
+quantity = "I32"
+dst = "4012.788"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Nb_I32"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXIII"
+quantity = "I33"
+dst = "4170.654"
+method = "near-limit RHF ($18s+14p+10d$, $2p^5$)"
+ref = "Nb_I33"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXIII"
+quantity = "I33"
+dst = "4172.166"
+method = "5-channel $3:2$ pair CI ($18s+14p+10d$)"
+ref = "Nb_I33"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXIV"
+quantity = "I34"
+dst = "4332.710"
+method = "near-limit RHF ($18s+14p+10d$, $2p^4$)"
+ref = "Nb_I34"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXV"
+quantity = "I35"
+dst = "4551.922"
+method = "near-limit RHF ($18s+14p+10d$, $2p^3$)"
+ref = "Nb_I35"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXVI"
+quantity = "I36"
+dst = "4720.117"
+method = "near-limit RHF ($18s+14p+10d$, $2p^2$)"
+ref = "Nb_I36"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXVII"
+quantity = "I37"
+dst = "4890.736"
+method = "near-limit RHF ($18s+14p+10d$, $2p$)"
+ref = "Nb_I37"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXVIII"
+quantity = "I38"
+dst = "5118.492"
+method = "single determinant"
+ref = "Nb_I38"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXVIII"
+quantity = "I38"
+dst = "5131.549"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Nb_I38"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XXXIX"
+quantity = "I39"
+dst = "5280.597"
+method = "near-limit RHF ($18s+14p+10d$, $2s$)"
+ref = "Nb_I39"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XL"
+quantity = "I40"
+dst = "22177.979"
+method = "6-term Hylleraas + recoil"
+ref = "Nb_I40"
+summary = false
+
+[[row]]
+z = 41
+element = "Nb"
+ion = "Nb XLI"
+quantity = "I41"
+dst = "23407.139"
+method = "Dirac $1s_{1/2}$"
+ref = "Nb_I41"
+summary = false
