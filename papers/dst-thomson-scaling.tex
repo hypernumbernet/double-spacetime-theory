@@ -1,0 +1,556 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\hypersetup{
+  pdftitle={Thomson Point-Symmetry Magic Sequence, Negative-Time Penetration, and Breathing-Mode Curvature Scaling Laws in Double Spacetime Theory}
+}
+
+\title{Thomson Point-Symmetry Magic Sequence,\\
+Negative-Time Penetration, and Breathing-Mode Curvature\\
+Scaling Laws Across All Elements in Double Spacetime Theory}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Across the element-by-element atomic series of Double Spacetime Theory (DST), classical \(N\)-charge spherical polyhedra in the signed electrostatic kernel \(v(r)=\frac14(1-\cos^{4}\beta(r))\), \(\sinh^{2}(\beta(r)/\sqrt{2})=1/r\), exhibit recurring short-range energy inversions, negative-time barrier breaches (\(\Omega_E=\cos\beta<0\)), and breathing-mode curvature drops. Rather than treating these features element by element, we establish a unified, cross-element mathematical law governing all \(N\ge 2\) and \(N\to\infty\) across the entire periodic table, machine-checked in Lean~4 (\texttt{DoubleSpacetimeTheory.ElectronShell.ThomsonScaling}) and verified numerically in Python (\texttt{calc/thomson\_scaling.py}, \texttt{verify/test\_thomson\_scaling.py}). Six universal theorems emerge:
+(i)~\textbf{Inverse-distance concavity and Jensen energy-inversion law:} viewed in \(u=1/r\), \(g(u)=v(1/u)\) satisfies \(g'(u)=\kappa(\beta(u))\), \(0\le g(u)\le\frac14\), \(g(u)<u\), and strict concavity on \([0,U_0^{\mathrm{null}}]\); Jensen's inequality proves that chord-length dispersion strictly lowers DST pair energy at fixed far-field Coulomb sum \(C_{\mathrm{far}}\), driving universal short-range ordering inversions across the periodic table.
+(ii)~\textbf{Exact zero-integral 2D continuum virial-curvature theorem:} for equidistributed 2D spherical configurations (the \(N\to\infty\) limit of global Thomson minimizers), the radial energy and breathing curvature obey exact \(N^{2}\)-extensive scaling whose continuum integrals cancel identically at equilibrium, fixing the neutral (\(\gamma=Z/N=1\)) constants \(x_\infty^{(2\mathrm{D})}=1.070825\), \(\mathcal{U}_\infty^{(2\mathrm{D})}=-0.129625\), \(\mathcal{K}_\infty^{(2\mathrm{D})}=0.030317\), and negative-time pair fraction \(f_{\mathrm{br}}^{(2\mathrm{D})}=(r_{E,0}^{\mathrm{null}}/(2x_\infty^{(2\mathrm{D})}))^{2}=6.494\%\).
+(iii)~\textbf{UV-finiteness and dimensional energy inversion of the 1D ring:} the exact factorization \(\kappa(\beta(r))/r=\cos^{3}\beta\sin\beta/(\sqrt{2}\sqrt{1+r})\) enforces the uniform UV bound \(|\kappa(\beta(r))/r|<3\sqrt{3}/(16\sqrt{2})=0.22964\), making DST's 1D equatorial-ring continuum force strictly integrable where Coulomb's \(1/r\) diverges logarithmically; the resulting 1D bipyramid limit (\(x_\infty^{(1\mathrm{D})}=0.948738\), \(\mathcal{U}_\infty^{(1\mathrm{D})}=-0.133504\), \(\mathcal{K}_\infty^{(1\mathrm{D})}=0.025881\), \(f_{\mathrm{br}}^{(1\mathrm{D})}=18.574\%\)) strictly undercuts the 2D sphere (\(\mathcal{U}_\infty^{(1\mathrm{D})}<\mathcal{U}_\infty^{(2\mathrm{D})}\)).
+(iv)~\textbf{Breakdown of the classical far-field dichotomy and metastable phase diagram:} once \(c_{\min}<1\), \(Z<C_{\mathrm{far}}\) no longer forbids outer-well binding; for \(D_{(N-2)h}\), \(C_{\mathrm{far}}/N\) diverges harmonically and crosses \(1\) at exact \(N=491\), yet DST preserves a stable metastable outer well separated from escape by an outer barrier (\(x_{\mathrm{esc}}^{(1\mathrm{D})}=946.21\)), while the 2D sphere supports metastable super-anion confinement down to \(\gamma_{\min}^{(2\mathrm{D})}=0.426480<\frac12\) (\(N/Z=2.3448\)) and an inner cation-collapse ceiling at \(\gamma_{\max}^{(2\mathrm{D})}=33.591\).
+(v)~\textbf{Thomson magic-number shielding and Euler triangulation lock-in:} high-symmetry Platonic (\(4\,T_d, 6\,O_h, 12\,I_h\)), chiral octahedral (\(24\,O, 48\,O\)), and Caspar--Klug icosahedral (\(N=10T+2\): \(12, 32, 42, 72, 92, 122\)) configurations generate \(d_{\min}\sqrt{N}\) shielding spikes; chiral \(O\) at \(Z=48\) (Cd) shields its shortest chords back outside \(r_{E,0}^{\mathrm{null}}\) (\(-3.26\%\)) immediately before \(Z=49\) (In) becomes the first element whose global Thomson minimizer breaches negative time (\(+1.17\%\), \(9\) pairs), and chiral \(I\) at \(Z=72\) (Hf, \(T=7\)) initiates exact Euler triangulation lock-in \(M_{\mathrm{br}}=3N-6\) (\(210\) pairs, persisting through \(N=132\)).
+(vi)~\textbf{Near-barrier cubic onset and universal curvature dip--rebound law:} at \(r_{E,0}^{\mathrm{null}}\), \(\Omega_E\sim -c_\Omega\eta\), \(\kappa\sim -c_\kappa\eta^{3}\), and \(\Delta v\sim -c_v\eta^{4}\), while \(v''(r)\) plunges to \(-22.780\) at \(r_{\mathrm{soft}}^{\min}=0.11512\) before flipping massively positive across \(r_{\mathrm{infl}}^{\mathrm{inner}}=0.08145\); this single kernel profile drives a universal breathing-curvature peak--trough--rebound cycle across all three geometric classes (troughs at \(N=57\) in \(D_{(N-2)h}\), \(N=84\) in \(D_{md}\), and \(N\sim 360\) in 2D Thomson), together with a linear bipyramid shell-breach ladder (\(m_0=1\text{--}12\) starting at \(N=15, 27, 36, 45, 54, \dots\) and first \(\beta>\pi\) breach at \(N=124\)). All \(\ell_E\)-scale classical configurations remain strictly excluded from stationary quantum atomic spectra by DST's relativistic kinetic and Herbst--Salpeter bounds.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+% ============================================================================
+\section{Introduction and Scope}
+\label{sec:intro}
+% ============================================================================
+
+In Double Spacetime Theory (DST)~\cite{dst-main,dst-qg,dst-shell}, every charged particle carries paired usual and dual frames inside \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\). The signed conjugate norm \(\Omega_E(r)=\cos\beta_E(r)\) (without absolute value) under the hyperbolic constitutive law
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\qquad
+V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\Omega_E(r)^{4}\bigr)
+\end{equation}
+replaces the singular Coulomb potential by a smooth, bounded interaction whose radial force \(F_E(r)=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) is modulated by
+\begin{equation}
+\label{eq:kappa}
+\kappa(\beta)=\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\beta)}
+=\frac{2\cos^{3}\beta\,\sin\beta}{\sqrt{2}\,\sinh(\sqrt{2}\beta)}.
+\end{equation}
+Passing to dimensionless charge-length coordinates \(x=R/\ell_E\) and \(v(r)=\ell_E V_1(\ell_E r)=\frac14(1-\cos^{4}\beta(r))\), the first time-reversal barrier and inner equilibrium shell sit at the exact scale-invariant radii
+\begin{align}
+\label{eq:landmarks-basic}
+r_{E,0}^{\mathrm{null}}&=\frac{1}{\sinh^{2}(\pi/(2\sqrt{2}))}=0.54577220,
+\qquad
+r_{E,0}^{\mathrm{eq}}=\frac{1}{\sinh^{2}(\pi/\sqrt{2})}=0.04817451,\\
+r_{E,1}^{\mathrm{null}}&=\frac{1}{\sinh^{2}(3\pi/(2\sqrt{2}))}=0.00511552.\nonumber
+\end{align}
+Outside \(r_{E,0}^{\mathrm{null}}\) (\(0<\beta<\pi/2\), \(\Omega_E>0\)), like charges repel (\(\kappa>0\)) and unlike charges attract. Inside the first negative-time layer \((r_{E,0}^{\mathrm{eq}},r_{E,0}^{\mathrm{null}})\) (\(\pi/2<\beta<\pi\), \(\Omega_E<0\)), proper time runs backward and the force reverses sign: like charges attract (\(\kappa<0\)) while unlike charges repel.
+
+For \(N\) classical unit-charge electrons constrained to a common sphere of radius \(x=R/\ell_E\) around a central nucleus of charge \(+Z=\gamma N\) with unit-sphere angular configuration \(\mathcal{C}=\{\hat{\mathbf{u}}_1,\ldots,\hat{\mathbf{u}}_N\}\subset S^{2}\) and pairwise chords \(d_{ij}=\|\hat{\mathbf{u}}_i-\hat{\mathbf{u}}_j\|\in(0,2]\), the dimensionless potential energy, far-field Coulomb repulsion coefficient per electron, and outer-well radial breathing balance are
+\begin{equation}
+\label{eq:poly-energy}
+\mathcal{V}_{N,\mathcal{C}}(x;\gamma)
+=-\gamma N^{2}v(x)+\sum_{1\le i<j\le N}v(d_{ij}x),
+\qquad
+C_{\mathrm{far}}=\frac{1}{N}\sum_{1\le i<j\le N}\frac{1}{d_{ij}},
+\end{equation}
+\begin{equation}
+\label{eq:poly-balance}
+\mathcal{V}'_{N,\mathcal{C}}(x_*;\gamma)=0
+\iff
+\gamma\,\kappa(\beta(x_*))=\frac{1}{N^{2}}\sum_{1\le i<j\le N}\frac{\kappa(\beta(d_{ij}x_*))}{d_{ij}}.
+\end{equation}
+In the neutral atomic series (\(Z=N\), \(\gamma=1\)), individual element studies from hydrogen through krypton (\(Z=1\text{--}36\)) uncovered a striking sequence of short-distance milestones: the first equatorial negative-time breach in \(D_{13h}\) at \(Z=15\) (P), the first non-bipyramid breach in \(D_{11d}\) at \(Z=22\) (Ti), the first second-neighbor breach at \(Z=27\) (Co), chiral point-symmetry inversions at \(Z=24,28,29\), the icosahedral \(I_h\) pentakis dodecahedron double re-entrant crossings and \(>20\%\) breathing-curvature softening at \(Z=32\) (Ge), and the first triple-shell (\(102\)-pair) breach with \(-27.44\%\) softening at \(Z=36\) (Kr).
+
+Left element by element, such milestones appear as a catalog of isolated coincidences. The purpose of this paper is to lift them into a single, predictive, cross-element theory valid for all \(N\ge 2\) across the entire periodic table (\(Z=1\text{--}118\)) and in the exact \(N\to\infty\) continuum limit. All structural theorems are formally proved in Lean~4 (\texttt{DoubleSpacetimeTheory/ElectronShell/ThomsonScaling.lean}), and all numerical benchmarks, continuum limits, phase boundaries, and periodic-table scans are verified in \texttt{calc/thomson\_scaling.py} and \texttt{verify/test\_thomson\_scaling.py}.
+
+Throughout, we preserve DST's strict separation between classical \(\hbar\to 0\) critical points of \(V_E\) and stationary quantum states~\cite{dst-shell}: with parameter-free charge length \(\ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\), relativistic kinetic bounds (\(4/(Z\alpha)\)), Herbst--Salpeter lower bounds (\(Z\le 87\)), Dirac min--max floors (\(Z\le 137\)), and zero-bound-state isolated-groove theorems strictly exclude every \(\ell_E\)-scale polyhedron from the stationary quantum spectrum of real atoms. The laws established here are exact structural invariants of DST's signed-time electrostatic kernel across all charge numbers \(N\).
+
+% ============================================================================
+\section{Inverse-Distance Concavity and the Jensen Energy-Inversion Law}
+\label{sec:concavity}
+% ============================================================================
+
+A foundational puzzle of the atomic series is why configurations with \emph{higher} classical Coulomb energy \(C_{\mathrm{far}}\) (such as equatorial bipyramids \(D_{(N-2)h}\) or antiprisms \(D_{md}\)) consistently undercut the global Coulomb Thomson minimizer in DST's outer well at \(x\approx 1\), often even \emph{before} any chord penetrates \(r_{E,0}^{\mathrm{null}}\) (already at \(N=8\), where \(D_{6h}\) undercuts the Thomson minimizer \(D_{4d}\) despite both sitting strictly outside \(r_{E,0}^{\mathrm{null}}\)). Rewriting the pair potential in terms of the inverse separation \(u=1/r\ge 0\),
+\begin{equation}
+\label{eq:inv-pot}
+g(u):=v(1/u)=\frac{1-\cos^{4}\beta(u)}{4},
+\qquad
+\beta(u)=\sqrt{2}\,\operatorname{arsinh}\sqrt{u},
+\end{equation}
+reveals that this phenomenon is a direct, parameter-free consequence of strict concavity.
+
+\begin{theorem}[Inverse-distance concavity and global Coulomb sublinearity; Lean~4]
+\label{thm:concavity}
+Let \(U_0^{\mathrm{null}}=\sinh^{2}(\pi/(2\sqrt{2}))=1/r_{E,0}^{\mathrm{null}}\approx 1.832266\). Then:
+\begin{enumerate}
+  \item \textbf{Exact derivative:} for every \(u>0\), \(g'(u)=\kappa(\beta(u))\) identically across all positive- and negative-time layers (\texttt{hasDerivAt\_invPotential}).
+  \item \textbf{Global boundedness and Coulomb sublinearity:} \(0\le g(u)\le\frac14\) for all \(u\in\mathbb{R}\), and \(g(u)<u\) for all \(u>0\) (\texttt{invPotential\_bounds}, \texttt{invPotential\_lt\_id}).
+  \item \textbf{Strict concavity on the outer well:} \(u\mapsto\kappa(\beta(u))\) is strictly decreasing on \((0,U_0^{\mathrm{null}}]\), so \(g\) is strictly concave on the closed interval \([0,U_0^{\mathrm{null}}]\) (\texttt{invKappa\_strictAntiOn\_outer}, \texttt{invPotential\_strictConcaveOn\_outer}).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Jensen chord-dispersion energy-inversion law; Lean~4]
+\label{cor:jensen}
+Let \(\mathcal{C}\) be any \(N\)-charge spherical configuration with \(M=\binom{N}{2}\) pairs (grouped with positive multiplicities \(w_i\), \(\sum_i w_i=M\)) such that every scaled inverse chord \(u_i=1/(d_i x)\) lies in the outer well \([0,U_0^{\mathrm{null}}]\). Writing the mean inverse chord as \(\bar{u}=\frac{1}{M}\sum_i w_i u_i=\frac{2 C_{\mathrm{far}}}{(N-1)x}\), the DST pair energy satisfies
+\begin{equation}
+\label{eq:jensen}
+\sum_i w_i\,v(d_i x)
+=\sum_i w_i\,g(u_i)
+\;\le\;
+M\,g(\bar{u}),
+\end{equation}
+with \textbf{strict inequality} whenever at least two chords differ (\texttt{jensen\_chord\_dispersion\_bound}, \texttt{jensen\_chord\_dispersion\_strict}).
+\end{corollary}
+
+In classical Coulomb electrostatics, \(g_{\mathrm{Coul}}(u)=u\) is strictly linear, so pair energy depends solely on the mean \(\bar{u}=2C_{\mathrm{far}}/((N-1)x)\) and is blind to chord dispersion. In DST, strict concavity \(g''(u)<0\) (and global saturation \(g(u)\le\frac14\) followed by negative-time turnover \(g'(u)<0\) for \(u>U_0^{\mathrm{null}}\)) penalizes uniform chord distributions and rewards dispersion. Global Thomson minimizers minimize \(C_{\mathrm{far}}\) precisely by making nearest-neighbor chords as uniform as possible (minimal variance of \(u_i\)), whereas anisotropic stacks and equatorial bipyramids concentrate large inverse chords into the concave/saturated and negative-time regimes. Consequently, at large \(x\) (where \(g(u)=u-2u^{2}+O(u^{3})\)) the Thomson minimizer wins by \(C_{\mathrm{far}}\), whereas at \(x\sim 1\) chord dispersion and negative-time saturation invert the energy hierarchy. Equality in~\eqref{eq:jensen} occurs only when all \(\binom{N}{2}\) chords are equal---i.e., solely for \(N=2\) (diameter), \(N=3\) (equilateral triangle), and \(N=4\) (regular tetrahedron).
+
+% ============================================================================
+\section{Exact Continuum Limits, Zero-Integral Virial-Curvature Laws, and UV-Finiteness}
+\label{sec:continuum}
+% ============================================================================
+
+Dividing~\eqref{eq:poly-energy}--\eqref{eq:poly-balance} by \(N^{2}\) shows that any family of \(N\)-charge spherical configurations whose empirical pairwise chord-length distribution converges weakly to a probability measure \(\mu\) on \((0,2]\) satisfies an \emph{exact \(N^{2}\)-extensive scaling law}:
+\begin{equation}
+\label{eq:extensive}
+\frac{\mathcal{V}_{N,\mathcal{C}}(x;\gamma)}{N^{2}}
+\;\longrightarrow\;
+\mathcal{U}_{\mu}(x;\gamma)
+=-\gamma v(x)+\frac{1}{2}\int_{0}^{2}v(dx)\,d\mu(d),
+\qquad
+\frac{\mathcal{V}''_{N,\mathcal{C}}(x_*;\gamma)}{N^{2}}
+\;\longrightarrow\;
+\mathcal{K}_{\mu}(\gamma)
+=\mathcal{U}''_{\mu}(x_\infty;\gamma).
+\end{equation}
+Two canonical continuum limits anchor the entire periodic table: the uniform 2D sphere (\(d\mu_{2\mathrm{D}}(d)=\frac{d}{2}\,dd\) on \([0,2]\), the \(N\to\infty\) limit of global Thomson minimizers) and the uniform 1D equatorial circle (\(d=2\sin(\theta/2)\) with \(\theta\sim\mathrm{Unif}[0,\pi]\), the \(N\to\infty\) limit of bipyramids \(D_{(N-2)h}\)).
+
+\subsection{Exact zero-integral 2D sphere virial-curvature theorem}
+\label{subsec:2d-continuum}
+
+For two independent uniform points on the unit sphere \(S^{2}\), the chord length \(d=\|\hat{\mathbf{u}}_1-\hat{\mathbf{u}}_2\|\) has exact density \(\frac{d}{2}\,dd\) on \([0,2]\), so the continuum energy per \(N^{2}\) is
+\begin{equation}
+\label{eq:u2d}
+\mathcal{U}_{2\mathrm{D}}(x;\gamma)
+=-\gamma v(x)+\frac{1}{4x^{2}}\int_{0}^{2x}r\,v(r)\,dr.
+\end{equation}
+Let \(G(r)=\int_{0}^{r}\kappa(\beta(t))\,dt\) denote the exact primitive of \(\kappa(\beta(t))\) vanishing at \(0\) (well defined because \(|\kappa(\beta(t))|\le 1\)). Remarkably, integration by parts eliminates \(G\) from \emph{both} the equilibrium energy and the breathing-mode curvature.
+
+\begin{theorem}[Exact zero-integral 2D sphere continuum energy and curvature; Lean~4]
+\label{thm:2d-continuum}
+Let \(G:\mathbb{R}\to\mathbb{R}\) satisfy \(G'(r)=\kappa(\beta(r))\) for \(r>0\) with \(G(0)=0\). Then:
+\begin{enumerate}
+  \item \textbf{Integration-by-parts primitive:} \(\frac{d}{dr}\!\left[\frac{r^{2}}{2}v(r)+\frac12 G(r)\right]=r\,v(r)\) identically for \(r>0\) (\texttt{sphere\_chord\_ibp\_deriv}), so \(\mathcal{U}_{2\mathrm{D}}(x;\gamma)=-\gamma v(x)+\frac12 v(2x)+\frac{G(2x)}{8x^{2}}\).
+  \item \textbf{Exact radial force:} for all \(x>0\) (\texttt{hasDerivAt\_sphereContinuumEnergy}),
+  \begin{equation}
+  \label{eq:f2d}
+  \mathcal{U}'_{2\mathrm{D}}(x;\gamma)
+  =\frac{1}{x^{2}}\!\left[\gamma\,\kappa(\beta(x))-\mathcal{I}_{2\mathrm{D}}(x)\right],
+  \qquad
+  \mathcal{I}_{2\mathrm{D}}(x)=\frac{G(2x)}{4x}=\frac{1}{4x}\int_{0}^{2x}\kappa(\beta(r))\,dr.
+  \end{equation}
+  \item \textbf{Zero-integral equilibrium energy:} at any stationary radius \(x_*>0\) where \(\gamma\,\kappa(\beta(x_*))=\mathcal{I}_{2\mathrm{D}}(x_*)\), the integral cancels identically (\texttt{sphere\_continuum\_zero\_integral\_energy}):
+  \begin{equation}
+  \label{eq:u2d-zero}
+  \mathcal{U}_{2\mathrm{D}}(x_*;\gamma)
+  =-\gamma\,v(x_*)+\frac{1}{2}v(2x_*)+\frac{\gamma\,\kappa(\beta(x_*))}{2x_*}.
+  \end{equation}
+  \item \textbf{Zero-integral breathing-mode curvature:} at the same stationary radius \(x_*\), the integral also cancels identically from the second derivative (\texttt{sphere\_continuum\_zero\_integral\_curvature}):
+  \begin{equation}
+  \label{eq:k2d-zero}
+  \mathcal{K}_{2\mathrm{D}}(\gamma)
+  =\mathcal{U}''_{2\mathrm{D}}(x_*;\gamma)
+  =\frac{1}{x_*^{2}}\!\left[\gamma\left.\frac{d}{dx}\kappa(\beta(x))\right|_{x_*}
+    +\frac{2\gamma\,\kappa(\beta(x_*))-\kappa(\beta(2x_*))}{2x_*}\right].
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+For neutral atoms (\(\gamma=1\)), numerical evaluation of~\eqref{eq:f2d}--\eqref{eq:k2d-zero} matches direct quadrature to \(10^{-11}\) in energy and \(10^{-8}\) in curvature, establishing the universal 2D DST constants:
+\begin{align}
+\label{eq:2d-constants}
+x_\infty^{(2\mathrm{D})}&=1.07082501,
+&
+\mathcal{U}_\infty^{(2\mathrm{D})}&=-0.12962530,\\
+\mathcal{K}_\infty^{(2\mathrm{D})}&=0.03031748,
+&
+f_{\mathrm{br}}^{(2\mathrm{D})}&=\left(\frac{r_{E,0}^{\mathrm{null}}}{2x_\infty^{(2\mathrm{D})}}\right)^{2}=6.4942\%.\nonumber
+\end{align}
+Thus, in the thermodynamic limit of equidistributed spherical shells, exactly \(6.494\%\) of all electron pairs reside inside DST's negative-time layer.
+
+\subsection{Exact UV-finiteness and dimensional energy inversion of the 1D equatorial ring}
+\label{subsec:1d-continuum}
+
+In classical Coulomb electrostatics, a uniform 1D circle of \(N\) charges is non-integrably singular: the equatorial pair sum diverges as \(\frac{1}{N^{2}}\sum_{i<j}\frac{1}{d_{ij}}\sim\frac{1}{2\pi}\ln N\to\infty\). In DST, the signed-time kernel eliminates this UV divergence completely.
+
+\begin{theorem}[Exact UV-finiteness of DST's 1D ring kernel; Lean~4]
+\label{thm:uv-ring}
+For every \(r>0\), the force-over-distance integrand admits the exact algebraic factorization (\texttt{kappa\_div\_r\_exact})
+\begin{equation}
+\label{eq:kappa-div-r}
+\frac{\kappa(\beta(r))}{r}
+=\frac{\cos^{3}\beta(r)\,\sin\beta(r)}{\sqrt{2}\,\sqrt{1+r}}.
+\end{equation}
+Since \(|\cos^{3}\beta\,\sin\beta|\le\frac{3\sqrt{3}}{16}\) for all \(\beta\in\mathbb{R}\) (attained at \(\cos^{2}\beta=\frac34\), \(\sin^{2}\beta=\frac14\); \texttt{abs\_cos\_cube\_sin\_le}), the 1D ring integrand is uniformly bounded across all \(r>0\) (\texttt{kappa\_div\_r\_uniform\_uv\_bound}):
+\begin{equation}
+\label{eq:uv-bound}
+\left|\frac{\kappa(\beta(r))}{r}\right|
+\;\le\;
+\frac{3\sqrt{3}}{16\sqrt{2}\,\sqrt{1+r}}
+\;<\;
+\frac{3\sqrt{3}}{16\sqrt{2}}
+=0.22963966.
+\end{equation}
+\end{theorem}
+
+Consequently, the 1D equatorial-ring continuum energy and force integral
+\begin{equation}
+\label{eq:u1d}
+\mathcal{U}_{1\mathrm{D}}(x;\gamma)
+=-\gamma v(x)+\frac{1}{2\pi}\int_{0}^{\pi}v\!\left(2x\sin\frac{\theta}{2}\right)d\theta,
+\qquad
+\mathcal{I}_{1\mathrm{D}}(x)
+=\frac{1}{2\pi}\int_{0}^{\pi}\frac{\kappa(\beta(2x\sin(\theta/2)))}{2\sin(\theta/2)}\,d\theta
+\end{equation}
+are finite and smooth for every \(x>0\). Evaluating~\eqref{eq:u1d} at \(\gamma=1\) yields the universal 1D ring constants listed in Table~\ref{tab:continuum}:
+\begin{align}
+\label{eq:1d-constants}
+x_\infty^{(1\mathrm{D})}&=0.948738,
+&
+\mathcal{U}_\infty^{(1\mathrm{D})}&=-0.133504,\\
+\mathcal{K}_\infty^{(1\mathrm{D})}&=0.025881,
+&
+f_{\mathrm{br}}^{(1\mathrm{D})}&=\frac{2}{\pi}\arcsin\!\left(\frac{r_{E,0}^{\mathrm{null}}}{2x_\infty^{(1\mathrm{D})}}\right)=18.574\%.\nonumber
+\end{align}
+Comparing~\eqref{eq:2d-constants} and~\eqref{eq:1d-constants} establishes DST's \textbf{Dimensional Energy Inversion Law}: even though the 2D uniform sphere strictly minimizes far-field Coulomb energy while the 1D ring is logarithmically UV-divergent, in DST's outer signed well the 1D ring strictly undercuts the 2D sphere by \(\mathcal{U}_\infty^{(1\mathrm{D})}-\mathcal{U}_\infty^{(2\mathrm{D})}=-0.003879\) (\(-2.99\%\) deeper per \(N^{2}\)), carries \(2.86\times\) as many negative-time pairs (\(18.574\%\) vs.\ \(6.494\%\), plus \(f_{\mathrm{eq}}^{(1\mathrm{D})}=1.616\%\) inside \(r_{E,0}^{\mathrm{eq}}\)), and softens the asymptotic breathing curvature by \(\mathcal{K}_\infty^{(1\mathrm{D})}/\mathcal{K}_\infty^{(2\mathrm{D})}=0.8537\) (\(-14.63\%\)).
+
+\begin{table}[ht]
+\centering
+\caption{Exact neutral (\(\gamma=1\)) continuum constants and \(\gamma=Z/N\) phase boundaries for DST's 2D uniform sphere (Thomson limit) and 1D equatorial ring (bipyramid limit), verified in \texttt{verify/test\_thomson\_scaling.py}.}
+\label{tab:continuum}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Quantity & 2D Sphere & 1D Ring & Ratio / Diff. & Coulomb \\
+\midrule
+Equilibrium radius \(x_\infty\) (\(\gamma=1\)) & 1.070825 & 0.948738 & \(-11.40\%\) & None \\
+Extensive energy \(\mathcal{U}_\infty=\mathcal{V}/N^{2}\) & \(-0.129625\) & \(-0.133504\) & \(-0.003879\) (\(-2.99\%\)) & \(-\infty\) / \(+\infty\) \\
+Curvature \(\mathcal{K}_\infty=\mathcal{V}''/N^{2}\) & 0.030317 & 0.025881 & \(0.8537\) (\(-14.63\%\)) & --- \\
+Breach fraction \(f_{\mathrm{br}}\) (\(r<r_{E,0}^{\mathrm{null}}\)) & \(6.494\%\) & \(18.574\%\) & \(2.860\times\) & \(0\%\) \\
+Inner fraction \(f_{\mathrm{eq}}\) (\(r<r_{E,0}^{\mathrm{eq}}\)) & \(0.0506\%\) & \(1.616\%\) & \(31.9\times\) & \(0\%\) \\
+Self-force zero \(x_0\) (\(\mathcal{I}(x_0)=0\)) & 0.563508 & 0.638072 & \(+0.07456\) & None \\
+Anion saddle-node \(\gamma_{\min}\) (\(x_c\)) & 0.426480 (\(7.436\)) & 0.383996 (\(4.772\)) & \(<0.500\) & \(0.500\) / \(+\infty\) \\
+Cation collapse \(\gamma_{\max}\) (\(x_m\)) & 33.591 (\(0.5728\)) & 1.88520 (\(0.6976\)) & \(17.82\times\) & \(+\infty\) \\
+Escape barrier \(x_{\mathrm{esc}}\) (\(\gamma=1\)) & \(\infty\) (global) & 946.21 (metastable) & Finite barrier & Unbound (\(N\ge 491\)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Breakdown of the Classical Far-Field Dichotomy and Metastable Confinement}
+\label{sec:phase}
+% ============================================================================
+
+In~\cite{dst-shell} (\texttt{MultiBodyAndCovalent.lean}, \texttt{polyhedron\_outer\_well\_dichotomy}), it was proved that for any symmetric figure whose chords all strictly exceed the shell radius (\(c_i>1\), holding for \(N=2,3,4,6,8,12\)), an outer-well equilibrium exists \emph{if and only if} \(C_{\mathrm{far}}<Z\); whenever \(Z\le C_{\mathrm{far}}\), the outward force \(F_{\mathrm{out}}(R)\) is strictly positive throughout \((r_{E,0}^{\mathrm{null}},\infty)\). For every \(N\ge 7\) polyhedron with \(c_{\min}<1\), however, this classical dichotomy breaks down fundamentally.
+
+\begin{theorem}[Metastable signed-time confinement and bipyramid harmonic divergence; Lean~4]
+\label{thm:metastable}
+The following two structural properties hold for general spherical chord configurations:
+\begin{enumerate}
+  \item \textbf{Outer escape barrier beyond \(C_{\mathrm{far}}>Z\):} Let \(\mathcal{C}\) have arbitrary positive chords (allowing \(c_i\le 1\)) with \(Z<C_{\mathrm{far}}\). Then \(F_{\mathrm{out}}(R)>0\) for all sufficiently large \(R\) (classically unbound at infinity). If signed-time screening produces any radius \(R_1>r_{E,0}^{\mathrm{null}}\) with \(F_{\mathrm{out}}(R_1)<0\), then there exists an outer escape barrier \(R_{\mathrm{esc}}>R_1\) where \(F_{\mathrm{out}}(R_{\mathrm{esc}})=0\) (\texttt{metastable\_escape\_barrier\_of\_Cfar\_gt\_Z}).
+  \item \textbf{Harmonic divergence of \(D_{mh}\):} The \(m\)-gonal bipyramid (\(N=m+2\)) has exact pair count \(1+2m+m(m-1)/2=(m+2)(m+1)/2\) (\texttt{bipyramid\_pair\_count}), and for every \(k\) with \(2k<m\) its equatorial Coulomb sum satisfies (\texttt{bipyramid\_harmonic\_lower\_bound})
+  \begin{equation}
+  \label{eq:bip-harmonic}
+  \sum_{j=1}^{k}\frac{1}{2\sin(j\pi/m)}
+  \;\ge\;
+  \frac{m}{2\pi}\sum_{j=1}^{k}\frac{1}{j}.
+  \end{equation}
+  Hence \(C_{\mathrm{far}}(D_{(N-2)h})/N\to\infty\) logarithmically as \(N\to\infty\), guaranteeing that classical far-field binding fails above a finite \(N\).
+\end{enumerate}
+\end{theorem}
+
+Numerically, \(C_{\mathrm{far}}(D_{(N-2)h})\) crosses \(N\) at the exact integer threshold
+\begin{equation}
+\label{eq:n491}
+N_{\mathrm{unbind}}^{\mathrm{Coul}}=491
+\qquad
+\bigl(C_{\mathrm{far}}(D_{488h})/490=0.999902<1,
+\quad
+C_{\mathrm{far}}(D_{489h})/491=1.000236>1\bigr).
+\end{equation}
+Yet in DST, \(D_{489h}\) (\(N=491\)), \(D_{598h}\) (\(N=600\), \(C_{\mathrm{far}}/N=1.0330\)), and \(D_{998h}\) (\(N=1000\), \(C_{\mathrm{far}}/N=1.1160\)) all remain deeply and stably confined at \(x_*\approx 0.953\), \(\mathcal{U}\approx -0.1336\), \(\mathcal{K}\approx 0.0262>0\), separated from escape at infinity by the finite outer barrier \(x_{\mathrm{esc}}\to 946.21\).
+
+More generally, plotting the stationary charge ratio \(\gamma(x)=\mathcal{I}(x)/\kappa(\beta(x))\) across \(x>r_{E,0}^{\mathrm{null}}\) maps the complete DST continuum phase diagram (Table~\ref{tab:continuum}):
+\begin{itemize}
+  \item \textbf{Zero-nucleus self-attraction zone (\(r_{E,0}^{\mathrm{null}}<x<x_0\)):} Because negative-time pairs pull inward, \(\mathcal{I}_{2\mathrm{D}}(x)<0\) for \(x<x_0^{(2\mathrm{D})}=0.563508\) and \(\mathcal{I}_{1\mathrm{D}}(x)<0\) for \(x<x_0^{(1\mathrm{D})}=0.638072\).
+  \item \textbf{Super-anion metastable window (\(\gamma_{\min}<\gamma\le\frac12\) in 2D):} Because \(\mathcal{I}_{2\mathrm{D}}(x)/\kappa(\beta(x))\to\frac12\) from \emph{below} as \(x\to\infty\) (\(\frac12-\frac{\ln x}{x}\) vs.\ \(\frac12-\frac{2}{x}\)), the 2D sphere retains a metastable bound outer well even past the classical Coulomb unbinding line \(\gamma=\frac12\) (\(N=2Z\)), all the way down to the saddle-node catastrophe \(\gamma_{\min}^{(2\mathrm{D})}=0.426480\) (\(N_{\max}/Z=2.3448\)) at \(x_c^{(2\mathrm{D})}=7.4361\).
+  \item \textbf{Upper cation inner-collapse boundary (\(\gamma>\gamma_{\max}\)):} Because \(\gamma(x)\) attains a finite maximum near \(x_0\), sufficiently strong central attraction (\(\gamma>\gamma_{\max}^{(1\mathrm{D})}=1.88520\) for the 1D ring, \(\gamma>\gamma_{\max}^{(2\mathrm{D})}=33.591\) for the 2D sphere) overwhelms the inner positive-time barrier and eliminates the outer well by inner saddle-node collapse into the negative-time layer.
+\end{itemize}
+
+% ============================================================================
+\section{Thomson Point-Symmetry Magic Sequence, Negative-Time Shielding, and Euler Lock-In}
+\label{sec:magic}
+% ============================================================================
+
+Moving from continuum limits to finite \(N\) across the entire periodic table (\(N=2\text{--}122\)) reveals how discrete spherical point-symmetry groups modulate DST's negative-time onset. For global Coulomb Thomson minimizers on \(S^{2}\), nearest-neighbor separation obeys the 2D triangular-lattice scaling \(d_{\min}(N)\propto N^{-1/2}\), bounded asymptotically by Fejes~T\'oth's packing constant \(\sqrt{8\pi/\sqrt{3}}=3.8092\)~\cite{wales2006}. High-symmetry magic-number polyhedra---Platonic solids (\(4\,T_d\), \(6\,O_h\), \(12\,I_h\)), chiral octahedral packings (\(24\,O\), \(44\,O\), \(48\,O\)), pyritohedral \(78\,T_h\), and the Caspar--Klug / Goldberg icosahedral family \(N=10T+2\)---stand out as sharp local maxima of the dimensionless packing product \(d_{\min}\sqrt{N}\).
+
+\begin{theorem}[Caspar--Klug / Goldberg magic topology and \(N=32\) pentakis dodecahedron; Lean~4]
+\label{thm:caspar-klug}
+For every pair of non-negative integers \((h,k)\) with triangulation number \(T=h^{2}+hk+k^{2}\), the icosahedral geodesic polyhedron with \(V=10T+2\) vertices, \(E=30T\) edges, and \(F=20T\) triangular faces satisfies Euler's invariant \(V+F=E+2\) and the exact triangulation edge law \(E=3V-6\) (\texttt{casparKlug\_euler\_and\_magic\_sequence}), generating the periodic-table icosahedral magic sequence
+\begin{equation}
+\label{eq:ck-seq}
+N = 10T+2 \in \{12\,(\mathrm{Mg}),\; 32\,(\mathrm{Ge}),\; 42\,(\mathrm{Mo}),\; 72\,(\mathrm{Hf}),\; 92\,(\mathrm{U}),\; 122,\; 132,\;\ldots\}.
+\end{equation}
+At \(N=32\) (\(T=3\), \(I_h\) pentakis dodecahedron \(12+20\)), all \(496=\binom{32}{2}\) pairs collapse into \(11\) algebraic chord shells with exact shortest chord \(c_{\min}=\sqrt{2-2\sqrt{(5+2\sqrt{5})/15}}\in(0.64,0.65)\subset(0,1)\) (\texttt{pentakis32\_pair\_count\_and\_min\_chord}).
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Global Thomson minimizers and point-symmetry magic numbers across the periodic table (\(N=4\text{--}122\)) in DST's outer signed well (\(\gamma=1\)). Magic-number \(d_{\min}\sqrt{N}\) spikes shield against negative-time penetration: chiral \(O\) at \(Z=48\) (Cd) pushes \(d_{\min}x_*\) back outside \(r_{E,0}^{\mathrm{null}}\) before \(Z=49\) (In) initiates the first global Thomson breach, and chiral \(I\) at \(Z=72\) (Hf) initiates exact Euler triangulation lock-in \(M_{\mathrm{br}}=3N-6\).}
+\label{tab:magic}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rllrrrrrrr@{}}
+\toprule
+\(N\) & El. & Group & \(E_{\mathrm{Coul}}\) & \(x_*\) & \(\mathcal{V}/N^{2}\) & \(\mathcal{K}\) & \(d_{\min}\sqrt{N}\) & \(d_{\min}x_*\) (\(\eta_1\)) & \(M_{\mathrm{br}}\) (\(3N{-}6\)) \\
+\midrule
+4   & Be & \(T_d\) (Platonic) & 3.67423 & 1.13479 & \(-0.161183\) & 0.035733 & \textbf{3.2660} & 1.85311 (\(-239.5\%\)) & 0 (6) \\
+6   & C  & \(O_h\) (Platonic) & 9.98528 & 1.13401 & \(-0.150280\) & 0.032538 & \textbf{3.4641} & 1.60373 (\(-193.8\%\)) & 0 (12) \\
+12  & Mg & \(I_h\) (\(T=1\)) & 49.16525 & 1.10661 & \(-0.139519\) & 0.031280 & \textbf{3.6424} & 1.16355 (\(-113.2\%\)) & 0 (30) \\
+20  & Ca & \(D_{3h}\) (global) & 150.88157 & 1.09794 & \(-0.135356\) & 0.032123 & 3.5015 & 0.85964 (\(-57.5\%\)) & 0 (54) \\
+24  & Cr & \(O\) (chiral) & 223.34707 & 1.09739 & \(-0.134324\) & 0.032405 & \textbf{3.5165} & 0.78771 (\(-44.3\%\)) & 0 (66) \\
+32  & Ge & \(I_h\) (\(T=3\)) & 412.26127 & 1.09806 & \(-0.133036\) & 0.032714 & \textbf{3.6252} & 0.70369 (\(-28.9\%\)) & 0 (90) \\
+40  & Zr & \(D_{2}\) (peak \(\mathcal{K}\)) & 660.67528 & 1.09915 & \(-0.132259\) & \textbf{0.032781} & 3.4777 & 0.60439 (\(-10.7\%\)) & 0 (114) \\
+47  & Ag & \(C_s\) (pre-shield) & 927.05927 & 1.09977 & \(-0.131794\) & 0.032739 & 3.4084 & 0.54677 (\(-0.18\%\)) & 0 (135) \\
+\textbf{48} & \textbf{Cd} & \textbf{\(O\) (shield!)} & \textbf{968.71346} & 1.09985 & \(-0.131738\) & 0.032738 & \textbf{3.5500} & \textbf{0.56357 (\(-3.26\%\))} & \textbf{0} (138) \\
+\textbf{49} & \textbf{In} & \textbf{\(C_3\) (1st breach!)} & \textbf{1011.55718} & 1.09989 & \(-0.131685\) & 0.032720 & 3.4327 & \textbf{0.53937 (\(+1.17\%\))} & \textbf{9} (141) \\
+50  & Sn & \(D_{6d}\) (bounce) & 1055.18231 & 1.09995 & \(-0.131634\) & 0.032712 & 3.5064 & 0.54545 (\(+0.06\%\)) & 12 (144) \\
+60  & Nd & \(D_{3}\) (peak \(x_*\)) & 1543.83040 & \textbf{1.10016} & \(-0.131216\) & 0.032562 & 3.4793 & 0.49417 (\(+9.45\%\)) & 123 (174) \\
+\textbf{72} & \textbf{Hf} & \textbf{\(I\) (\(T=7\), lock!)} & \textbf{2255.00119} & 1.09985 & \(-0.130867\) & 0.032351 & \textbf{3.5996} & 0.46657 (\(+14.51\%\)) & \textbf{210} (210) \\
+78  & Pt & \(T_h\) & 2662.04721 & 1.09950 & \(-0.130734\) & 0.032237 & \textbf{3.5487} & 0.44179 (\(+19.05\%\)) & \textbf{228} (228) \\
+92  & U  & \(D_{4d}/I_h\) & 3745.29164 & 1.09840 & \(-0.130492\) & 0.031984 & 3.5001 & 0.40082 (\(+26.56\%\)) & \textbf{270} (270) \\
+118 & Og & \(C_2\) & 6254.93469 & 1.09586 & \(-0.130203\) & 0.031570 & 3.4538 & 0.34843 (\(+36.16\%\)) & 350 (348) \\
+\textbf{122} & --- & \textbf{\(I_h\) (\(T=12\))} & \textbf{6698.37450} & 1.09549 & \(-0.130169\) & 0.031517 & \textbf{3.5722} & 0.35429 (\(+35.08\%\)) & \textbf{360} (360) \\
+\(\infty\) & --- & \(S^{2}\) continuum & \(\frac12 N^{2}\) & 1.07083 & \(-0.129625\) & 0.030317 & \(\le 3.809\) & \(0\) (\(+100\%\)) & \(6.494\%\binom{N}{2}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:magic} uncovers three striking cross-element phenomena unique to DST:
+\begin{enumerate}
+  \item \textbf{Magic-number negative-time shielding at \(Z=48\) (Cd) and first global Thomson breach at \(Z=49\) (In):} As \(N\) climbs across Period~5, \(d_{\min}x_*\) drops to \(0.54677\) at \(Z=47\) (Ag)---just \(0.18\%\) outside \(r_{E,0}^{\mathrm{null}}=0.545772\). At \(Z=48\) (Cd), the chiral octahedral magic group \(O\) (order~\(24\)) produces a sharp packing jump (\(d_{\min}\sqrt{N}: 3.408\to 3.550\)) that pushes \(d_{\min}x_*\) \emph{back outward} to \(0.56357\) (\(-3.26\%\)), completely shielding Cd from negative-time breach. One step later at \(Z=49\) (In, \(C_3\)), \(d_{\min}x_*=0.53937\) crosses below \(r_{E,0}^{\mathrm{null}}\) (\(+1.17\%\), \(9\) breached pairs), establishing indium as the exact first element in the periodic table whose unconstrained global Thomson minimizer breaches DST's negative-time layer (followed by a partial \(D_{6d}\) bounce at \(Z=50\) Sn, \(+0.06\%\), \(12\) pairs).
+  \item \textbf{Euler triangulation lock-in plateau \(M_{\mathrm{br}}=3N-6\):} Once chiral icosahedral \(Z=72\) (Hf, \(I\), \(T=7\)) is reached, its high uniformity both suppresses peak penetration (\(+14.51\%\) vs.\ \(+19.77\%\) at \(Z=74\)) and locks \emph{every single nearest-neighbor edge} of the spherical triangulation simultaneously inside \(r_{E,0}^{\mathrm{null}}\): \(M_{\mathrm{br}}=210=3(72)-6\). This exact topological plateau \(M_{\mathrm{br}}=3N-6\) persists across high-symmetry heavy packings (\(78\,T_h\): \(228\); \(92\): \(270\); \(100\): \(294\); \(110\): \(324\); \(122\,I_h\): \(360\); \(132\,I\): \(390\)) until the second-neighbor shell of the 2D triangular lattice (\(d_2\approx\sqrt{3}\,d_1\)) begins breaching around \(N=162\) (\(T=16\), \(M_{\mathrm{br}}=600>480\)).
+  \item \textbf{Finite-\(N\) \(O(N^{-1})\) convergence:} Because DST's kernel \(v(r)\le\frac14\) eliminates the \(1/r\) diagonal self-energy singularity, \(\mathcal{V}/N^{2}-\mathcal{U}_\infty^{(2\mathrm{D})}\) decays as \(O(N^{-1})\) (with correlation-hole prefactor near \(-\frac{1}{2}\langle v\rangle=-\frac{5}{64}=-0.0781\), matching \(N(\mathcal{V}/N^{2}-\mathcal{U}_\infty)=-0.0798\) at \(N=92\)) rather than Coulomb's \(O(N^{-1/2})\).
+\end{enumerate}
+
+% ============================================================================
+\section{Near-Barrier Penetration Scaling and the Universal Curvature Dip--Rebound Law}
+\label{sec:curvature}
+% ============================================================================
+
+To understand why breathing-mode curvature \(\mathcal{K}(N)=\mathcal{V}''(x_*)/N^{2}\) rises to a peak right before negative-time breach, plunges into a deep trough, and then \emph{rebounds} upward across every geometric class, we combine DST's exact near-barrier asymptotics with the sign-change anatomy of \(v''(r)\).
+
+\begin{theorem}[Near-barrier linear-\(\Omega\), cubic-\(\kappa\), quartic-\(v\) onset; Lean~4]
+\label{thm:near-barrier}
+At the first time-reversal barrier \(r_0=r_{E,0}^{\mathrm{null}}\) with \(\beta'_0=\beta'(r_0)=-\sqrt{2}/(r_0^{2}\sinh(\pi/\sqrt{2}))=-1.042079\), let \(\eta=(r_0-r)/r_0>0\) denote the fractional negative-time penetration. As \(r\to r_0\) (\(r\neq r_0\)):
+\begin{align}
+\frac{\Omega_E(r)}{r-r_0} &\longrightarrow -\beta'_0 > 0
+  \qquad\Longrightarrow\qquad
+  \Omega_E(r) \sim -c_\Omega\,\eta \quad (c_\Omega = -r_0\beta'_0 = 0.568738),
+  \label{eq:onset-omega}\\
+\frac{\kappa(\beta(r))}{(r-r_0)^{3}} &\longrightarrow \frac{2(-\beta'_0)^{3}}{\sqrt{2}\sinh(\pi/\sqrt{2})}
+  \qquad\Longrightarrow\qquad
+  \kappa(\beta(r)) \sim -c_\kappa\,\eta^{3} \quad (c_\kappa = 0.057103),
+  \label{eq:onset-kappa}\\
+\frac{v(r)-\frac14}{(r-r_0)^{4}} &\longrightarrow -\frac{(\beta'_0)^{4}}{4}
+  \qquad\Longrightarrow\qquad
+  v(r)-\frac14 \sim -c_v\,\eta^{4} \quad (c_v = 0.026157),
+  \label{eq:onset-v}
+\end{align}
+proved formally in Lean~4 (\texttt{near\_barrier\_linear\_omega},\\
+\texttt{near\_barrier\_cubic\_kappa}, and \texttt{quartic\_barrier\_groove\_limit}).
+\end{theorem}
+
+Differentiating~\eqref{eq:poly-energy} twice yields the exact normalized breathing-mode curvature decomposition
+\begin{equation}
+\label{eq:curv-decomp}
+\mathcal{K}_{N,\mathcal{C}}
+=\frac{\mathcal{V}''_{N,\mathcal{C}}(x_*)}{N^{2}}
+=-v''(x_*)+\frac{1}{N^{2}}\sum_{1\le i<j\le N}d_{ij}^{2}\,v''(d_{ij}x_*).
+\end{equation}
+Exact differentiation of \(v'(r)=-\kappa(\beta(r))/r^{2}\) divides the radial axis \((r_{E,0}^{\mathrm{eq}},\infty)\) into three universal curvature zones of \(v''(r)\):
+\begin{enumerate}
+  \item \textbf{Outer Coulomb convex tail (\(r>r_{\mathrm{infl}}^{\mathrm{outer}}=2.008537\)):} \(v''(r)>0\), stiffening \(\mathcal{K}\).
+  \item \textbf{Broad negative-curvature band (\(r_{\mathrm{infl}}^{\mathrm{inner}}=0.081451<r<r_{\mathrm{infl}}^{\mathrm{outer}}=2.008537\)):} \(v''(r)\le 0\) everywhere, vanishing \emph{only} at the quartic flat point \(r_{E,0}^{\mathrm{null}}=0.545772\). Outside \(r_{E,0}^{\mathrm{null}}\), \(v''(r)\) is mildly negative (minimum \(-0.048714\) at \(r=0.909355\)), which makes the nuclear term \(-v''(x_*)>0\) at \(x_*\approx 1.07\) the primary restoring stiffness of the outer well. Inside \(r_{E,0}^{\mathrm{null}}\), however, \(v''(r)\sim -12c_v r_0^{-2}\eta^{2}\) turns sharply negative and plunges to a \textbf{deep softening well} \(v''_{\min}=-22.7804\) at \(r_{\mathrm{soft}}^{\min}=0.115121\)---\(468\times\) deeper than the outer minimum (while \(\kappa\) reaches its global minimum \(\kappa_{\min}=-0.025841\) at \(r_{\kappa,\min}=0.137128\)).
+  \item \textbf{Inner stiffening wall (\(r_{E,0}^{\mathrm{eq}}=0.048175<r<r_{\mathrm{infl}}^{\mathrm{inner}}=0.081451\)):} Across \(r_{\mathrm{infl}}^{\mathrm{inner}}\) (\(\beta=2.781466\), \(\Omega_E=-0.935852\)), \(v''(r)\) flips sign to \emph{massively positive} (\(+204.24\) approaching \(r_{E,0}^{\mathrm{eq}}\)).
+\end{enumerate}
+
+This single universal profile of \(v''(r)\) governs a \textbf{Three-Class Curvature Dip--Rebound Law} across all elements:
+\begin{itemize}
+  \item \textbf{Pre-breach stiffening peak:} As a family's shortest chords approach \(r_{E,0}^{\mathrm{null}}\) from above, their negative outer-band contribution \(d_{\min}^{2}v''(d_{\min}x_*)<0\) vanishes at the quartic flat point \(r_{E,0}^{\mathrm{null}}\), driving \(\mathcal{K}(N)\) to a \emph{local maximum immediately before breach}: \(N=14\) (\(\mathcal{K}=0.034124\)) for \(D_{(N-2)h}\), \(N=20\) (\(\mathcal{K}=0.032808\)) for \(D_{md}\), and \(N=40\) (\(\mathcal{K}=0.032781\)) for 2D Thomson minimizers.
+  \item \textbf{Negative-time softening trough:} Once shortest chords cross \(r_{E,0}^{\mathrm{null}}\) and enter the \(-22.78\) softening well around \(r_{\mathrm{soft}}^{\min}=0.1151\), \(\mathcal{K}(N)\) plunges to a sharp global minimum:
+    \begin{itemize}
+      \item \emph{Class~III (\(D_{(N-2)h}\) bipyramids, \(d_1\sim 2\pi/N\)):} trough at \(N=57\) (La, \(\mathcal{K}_{\min}=0.017722\), a \(-48.07\%\) drop from its \(N=14\) peak; \(x_*\) troughs at \(N=66\) Dy, \(x_{\min}=0.898861\)).
+      \item \emph{Class~II (\(D_{md}\) antiprisms, \(N=2m\), \(d_1\sim 4\pi\rho/N\)):} first breach at \(N=22\) (Ti, \(+0.52\%\)), trough at \(N=84\) (Po, \(m=42\), \(\mathcal{K}_{\min}=0.026687\)).
+      \item \emph{Class~I (2D Thomson / Caspar--Klug, \(d_1\sim c_{2\mathrm{D}}N^{-1/2}\)):} first breach at \(N=49\) (In), smooth decline across \(N=49\text{--}122\), undershooting \(\mathcal{K}_\infty^{(2\mathrm{D})}=0.030317\) around \(N=362\) (\(\mathcal{K}=0.030164\)) when \(d_1x_*\approx 0.155\) enters the softening well.
+    \end{itemize}
+  \item \textbf{Inner-wall rebound to continuum asymptotics:} Once \(d_1x_*\) passes below \(r_{\mathrm{infl}}^{\mathrm{inner}}=0.081451\), \(v''(d_1x_*)\) flips strongly positive and drives \(\mathcal{K}(N)\) back upward (\(N=118\) \(D_{116h}\): \(0.025005\); \(N=200\): \(0.026893\); \(N\to\infty\): \(0.025881\)).
+\end{itemize}
+
+Finally, in the closed-form bipyramid family \(D_{(N-2)h}\), the \(j\)-th equatorial shell breaches \(r_{E,0}^{\mathrm{null}}\) whenever \(2\sin(j\pi/(N-2))x_*(N)<r_{E,0}^{\mathrm{null}}\), producing the exact linear \textbf{Breached-Shell Escalation Law}
+\begin{equation}
+\label{eq:shell-ladder}
+m_0(N)=\left\lfloor\frac{N-2}{\pi}\arcsin\!\left(\frac{r_{E,0}^{\mathrm{null}}}{2x_*(N)}\right)\right\rfloor
+\;\sim\;
+0.09287\,N
+\qquad
+(\Delta N\approx 10.77\text{ per shell}),
+\end{equation}
+summarized in Table~\ref{tab:bipyramid-ladder}. Remarkably, the \(m_0=1,2,3\) thresholds reproduce the exact milestones of P (\(15\)), Co (\(27\)), and Kr (\(36\), closing Period~4), \(m_0=5\) lands precisely on Xe (\(54\), closing Period~5), \(m_0=11\) occurs at \(N=119\) (immediately past Oganesson \(Z=118\)), and the \textbf{first second-layer reversal} (\(\beta_1>\pi\), \(d_1x_*<r_{E,0}^{\mathrm{eq}}=0.048175\), where \(\kappa\) crosses zero back to repulsion) occurs at \(N=124\) (\(d_1x_*=0.048096\), \(\beta_1=3.142719>\pi\)).
+
+\begin{table}[ht]
+\centering
+\caption{Exact negative-time shell-breach escalation ladder for \(D_{(N-2)h}\) across \(N=15\text{--}130\), plus the first \(\beta_1>\pi\) inner-equilibrium breach at \(N=124\) and the Coulomb far-field unbinding threshold at \(N=491\).}
+\label{tab:bipyramid-ladder}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Shell \(m_0\) & First \(N\) (Elem.) & Breached pairs & \(x_*\) & \(d_{m_0}x_*\) & \(d_1x_*\) & \(\eta_1\) & \(\mathcal{K}=\mathcal{V}''/N^{2}\) \\
+\midrule
+1  & 15 (P)   & 13   & 1.09995 & 0.526472 & 0.526472 & \(+3.54\%\)  & 0.034064 \\
+2  & 27 (Co)  & 50   & 1.04918 & 0.521843 & 0.262995 & \(+51.81\%\) & 0.028784 \\
+3  & 36 (Kr)  & 102  & 0.98898 & 0.541295 & 0.182503 & \(+66.56\%\) & 0.023771 \\
+4  & 45 (Rh)  & 172  & 0.93895 & 0.541021 & 0.137078 & \(+74.88\%\) & 0.019784 \\
+5  & 54 (Xe)  & 260  & 0.90977 & 0.541316 & 0.109861 & \(+79.87\%\) & 0.017862 \\
+6  & 64 (Gd)  & 372  & 0.89915 & 0.538345 & 0.091083 & \(+83.31\%\) & 0.018121 \\
+7  & 74 (W)   & 504  & 0.90105 & 0.541900 & 0.078606 & \(+85.60\%\) & 0.019603 \\
+8  & 85 (At)  & 664  & 0.90825 & 0.541678 & 0.068739 & \(+87.41\%\) & 0.021415 \\
+9  & 96 (Cm)  & 846  & 0.91647 & 0.543057 & 0.061248 & \(+88.78\%\) & 0.022948 \\
+10 & 107 (Bh) & 1050 & 0.92414 & 0.544790 & 0.055292 & \(+89.87\%\) & 0.024131 \\
+11 & 119 (---)& 1287 & 0.93135 & 0.542209 & 0.050010 & \(+90.84\%\) & 0.025071 \\
+12 & 130 (---)& 1536 & 0.93685 & 0.543908 & 0.045983 & \(+91.57\%\) & 0.025688 \\
+\midrule
+\(m_{\mathrm{eq}}=1\) & 124 (first \(\beta_1>\pi\)) & 1342 (122 eq.) & 0.93398 & --- & 0.048096 & \(+91.19\%\) & 0.025376 \\
+\(C_{\mathrm{far}}>N\) & 491 (Coul.\ unbind) & 21{,}960 & 0.95340 & --- & 0.012246 & \(+97.76\%\) & 0.026172 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Conclusions and Epistemic Ledger}
+\label{sec:ledger}
+% ============================================================================
+
+By combining inverse-distance strict concavity, exact zero-integral continuum virial calculus, UV-finiteness of \(\kappa(\beta(r))/r\), discrete spherical symmetry-group topology, and the sign-change anatomy of \(v''(r)\), the disparate classical polyhedra observations of DST's \(Z=1\text{--}36\) element series unify into a single predictive framework valid across all \(N\ge 2\) and \(N\to\infty\). Table~\ref{tab:ledger} records the exact boundary between machine-checked deductions, verified numerical results, reference inputs, and DST's quantum exclusion boundary.
+
+\begin{table}[ht]
+\centering
+\caption{Epistemic ledger for the cross-element Thomson symmetry-group, negative-time penetration, and breathing-mode curvature scaling laws.}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.24\textwidth}L{0.70\textwidth}@{}}
+\toprule
+Grade & Content \\
+\midrule
+Derived \& machine-checked (Lean~4) &
+\texttt{DoubleSpacetimeTheory.ElectronShell.ThomsonScaling}: exact inverse-distance derivative \(g'(u)=\kappa(\beta(u))\), global boundedness \(0\le g(u)\le\frac14\), strict sublinearity \(g(u)<u\), strict concavity on \([0,U_0^{\mathrm{null}}]\), and Jensen chord-dispersion energy-inversion inequality; exact UV ring-kernel factorization \(\kappa(\beta(r))/r=\cos^{3}\beta\sin\beta/(\sqrt{2}\sqrt{1+r})\) and sharp uniform bound \(<3\sqrt{3}/(16\sqrt{2})\); exact zero-integral 2D sphere continuum equilibrium energy and breathing-mode curvature identities; breakdown of the classical \(c_i>1\) dichotomy via outer escape barrier existence when \(Z<C_{\mathrm{far}}\) and bipyramid harmonic divergence; Caspar--Klug Euler invariant \(V+F=E+2\), \(E=3V-6\), and \(N=32\) pentakis dodecahedron exact shortest chord; near-barrier linear-\(\Omega\), cubic-\(\kappa\) (\(\propto -\eta^{3}\)), and quartic-\(v\) (\(\propto -\eta^{4}\)) scaling limits. \\
+Verified numerically (Python) &
+\texttt{calc/thomson\_scaling.py} \& \texttt{verify/test\_thomson\_scaling.py}: exact 2D and 1D neutral continuum constants and dimensional inversion \(\mathcal{U}_\infty^{(1\mathrm{D})}<\mathcal{U}_\infty^{(2\mathrm{D})}\); \(\gamma=Z/N\) phase diagram (\(\gamma_{\min}^{(2\mathrm{D})}=0.426480\), \(\gamma_{\max}^{(2\mathrm{D})}=33.591\), \(\gamma_{\min}^{(1\mathrm{D})}=0.383996\), \(\gamma_{\max}^{(1\mathrm{D})}=1.88520\), \(x_{\mathrm{esc}}^{(1\mathrm{D})}=946.21\)); exact \(v''(r)\) landmarks (\(r_{\mathrm{infl}}^{\mathrm{inner}}=0.081451\), \(r_{\mathrm{soft}}^{\min}=0.115121\), \(v''_{\min}=-22.7804\), \(r_{\mathrm{infl}}^{\mathrm{outer}}=2.008537\)); periodic-table Thomson scan establishing \(Z=48\) (Cd, \(O\)) shielding, \(Z=49\) (In) first global Thomson breach, and \(Z=72\) (Hf, \(I\)) Euler \(3N-6\) lock-in; universal curvature troughs (\(N=57\) in \(D_{(N-2)h}\), \(N=84\) in \(D_{md}\)), \(D_{(N-2)h}\) shell ladder \(m_0=1\text{--}12\), first \(\beta>\pi\) breach at \(N=124\), and Coulomb unbinding at \(N=491\). \\
+Reference / external inputs &
+Standard global Coulomb Thomson benchmarks on \(S^{2}\)~\cite{wales2006} (independently re-optimized via Barzilai--Borwein descent); CODATA~2018 constants (\(G,\alpha,\hbar,c,m_e\)) solely when converting \(\ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P\) to physical SI scales. \\
+Quantum exclusion \& open boundaries &
+Every \(\ell_E\)-scale classical spherical polyhedron is an \(\hbar\to 0\) critical point of \(V_E\) strictly excluded from the stationary quantum spectrum of real atoms by DST's relativistic kinetic ceiling \(4/(Z\alpha)\), Herbst--Salpeter lower bound, Dirac min--max floor, and isolated-groove zero-bound-state theorems~\cite{dst-shell}; real atomic shells are governed by stationary quantum curvature \(Q+V_E=E\). Full \(3N\)-dimensional tangential-plus-radial Hessian stability of multi-shell (non-common-radius) classical packings inside the negative-time layer remains an open classical-mechanics extension. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{10}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-shell}
+Signed Electrostatic Force, Spherical Grooves, Stationary Quantum Curvature, Covalent Bonds, and Crystals in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{thomson1904}
+J.~J.~Thomson,
+``On the Structure of the Atom: an Investigation of the Stability and Periods of Oscillation of a number of Corpuscles arranged at equal intervals around the Circumference of a Circle; with Application of the Results to the Theory of Atomic Structure,''
+\textit{Phil.\ Mag.\ Ser.\ 6} \textbf{7}, 237--265 (1904).
+
+\bibitem{caspar1962}
+D.~L.~D.~Caspar and A.~Klug,
+``Physical Principles in the Construction of Regular Viruses,''
+\textit{Cold Spring Harbor Symp.\ Quant.\ Biol.} \textbf{27}, 1--24 (1962).
+
+\bibitem{fejestoth1943}
+L.~Fejes~T\'oth,
+``\"Uber eine Absch\"atzung des k\"urzesten Abstandes zweier Punkte eines auf einer Kugelfl\"ache liegenden Punktsystems,''
+\textit{Jber.\ Deutsch.\ Math.-Verein.} \textbf{53}, 66--68 (1943).
+
+\bibitem{wales2006}
+D.~J.~Wales and S.~Ulker,
+``Structure and dynamics of spherical crystals characterized for the Thomson problem,''
+\textit{Phys.\ Rev.\ E} \textbf{74}, 026112 (2006);
+D.~J.~Wales, H.~McKay, and E.~L.~Altschuler,
+``Defect motifs for spherical topologies,''
+\textit{Phys.\ Rev.\ B} \textbf{79}, 224115 (2009).
+
+\bibitem{bowick2002}
+M.~Bowick, A.~Cacciuto, D.~R.~Nelson, and A.~Travesset,
+``Crystalline Order on a Sphere and the Generalized Thomson Problem,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{89}, 185502 (2002).
+
+\end{thebibliography}
+
+\end{document}

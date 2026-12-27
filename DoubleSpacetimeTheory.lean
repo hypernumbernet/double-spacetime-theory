@@ -80,6 +80,7 @@ import DoubleSpacetimeTheory.ElectronShell.ShellCalculus
 import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
 import DoubleSpacetimeTheory.ElectronShell.GrooveExclusion
 import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
+import DoubleSpacetimeTheory.ElectronShell.ThomsonScaling
 import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
 import DoubleSpacetimeTheory.ElectronShell.VibrationsAndThermal
 import DoubleSpacetimeTheory.ElectronShell.HydrogenDipole

@@ -56,6 +56,7 @@
 | `papers/dst-galactic-rotation.tex` | 暗黒物質なしの回転曲線、$`S^3`$ 対数図トルク、不規則銀河と逆転銀河 |
 | `papers/dst-cosmological-repulsion.tex` | 正時間の枠角勾配、宇宙論的時間反転溝、コンパクト $`S^3`$ 中和 |
 | `papers/dst-electron-shell.tex` | 符号付き静電力による球面溝、共有結合、金属結合、結晶 |
+| `papers/dst-thomson-scaling.tex` | 全元素横断の Thomson 点対称群魔法数系列、負時間浸透率・呼吸モード曲率スケーリング則、連続体極限と準安定相図 |
 | `papers/dst-dirac-hartree-fock.tex` | Fokker 直接作用に基づく 4 成分および厳密 2 成分（X2C）Dirac–Hartree–Fock 共通基盤 |
 | `papers/dst-radiative-self-energy.tex` | 符号付き時間グリーン関数（進み波＋遅れ波）と完全吸収体 FDT に基づく輻射反作用・Bethe 対数 Lamb シフト・4c 放射 QED 共通基盤 |
 | `papers/dst-arithmetic-tensor-geometry.tex` | 数論的テンソル幾何学とDSTの関係的距離・非加法的射影・局所大域構造 |
