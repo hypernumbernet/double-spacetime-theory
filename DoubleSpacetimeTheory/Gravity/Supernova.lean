@@ -52,6 +52,22 @@ This module formally verifies the mathematical structure underlying
    - Exact linearized barrier-crossing integral, linear-in-`N` scaling vs `N²` worst-case bound
      `T_upper / Δt_echo = α₀ / (2 U_crit sin δ_N)`, exact inverse-time spectral softening law
      `(ν_∞ / ν_em) · t_delay = ℓ_G / (c α₀)`, and relativistic recoil kick momentum balance.
+
+6. **Finite-layer integration: supranuclear compression law, post-merger Layer-4 barrier, and
+   single-fundamental-period echo cavity**:
+   - Minimum supranuclear compression law from the bathtub rearrangement bound:
+     reaching `U_crit` with core mass `M_c < M_cross,c(ρ₀)` requires
+     `ρ_max / ρ₀ ≥ (M_cross,c / M_c)²`.
+   - Exact mass-ratio-independent Layer-3 to Layer-4 breakthrough ratio
+     `d_merge / d_L4 = U_3 / U_2 = (4 cosh² a - 1)² / (4 cosh² a) = 4 cosh² a - 2 + 1 / (4 cosh² a)`
+     (`a = π / (2 √2)`), strictly exceeding `exp(π / √2)`, and exact Layer-2 to Layer-4 density
+     hurdle `(U_3 / U_1)³ = (4 cosh² a - 1)⁶`.
+   - Post-merger static potential ceiling: merging two spheres (`M₂ ≤ M₁`) at fixed peak density
+     raises the bathtub potential upper bound by at most `(1 + q)^(2/3) ≤ 2^(2/3) < exp(π / √2)`,
+     ruling out a static runaway cascade into deeper layers.
+   - Closed-form radial measure `g(β) = √2 cosh(β / √2) / sinh(β / √2)³` and strict exponential
+     decay `g(β + π) / g(β) < exp(-√2 π)` across successive null barriers, quantifying the
+     incommensurate deep-barrier sub-echoes erased by finite-layer truncation.
 -/
 
 set_option linter.unusedSimpArgs false
@@ -831,5 +847,266 @@ theorem recoil_kick_momentum_balance {M_rem M_jet v_kick v_jet γ_jet : ℝ}
     v_kick = γ_jet * (M_jet / M_rem) * v_jet := by
   field_simp [hM]
   linarith
+
+/-! ### 6. Finite-layer integration: supranuclear compression, post-merger Layer-4 barrier,
+and single-fundamental-period echo cavity -/
+
+/-- **Minimum Supranuclear Compression Law**:
+By the shape-independent bathtub rearrangement bound, a core of mass `M_c > 0` and peak density
+`ρ_max > 0` has central potential bounded above by `U_unif(M_c, ρ_max)` obeying
+`U_unif³ = K ρ_max M_c²` with `K = (3 G / (2 c²))³ (4 π / 3) > 0`. If `M_cross,c > 0` is the
+central nuclear-saturation crossing mass (`U_crit³ = K ρ₀ M_cross,c²`), then:
+1. `(U_crit / U_unif(M_c, ρ₀))³ = (M_cross,c / M_c)²`;
+2. Reaching the gravitational time-reversal barrier (`U_crit ≤ U_unif(M_c, ρ_max)`) strictly
+   requires peak density compression `ρ_max / ρ₀ ≥ (M_cross,c / M_c)²`.
+In particular, non-uniform density concentration alone cannot breach `U_crit` without exceeding
+the nuclear saturation density by at least `(M_cross,c / M_c)²` whenever `M_c < M_cross,c`. -/
+theorem supranuclear_compression_ratio_for_barrier
+    {K ρ₀ ρ_max M_c M_cross_c U_crit U₀ U_max : ℝ}
+    (hK : 0 < K) (hρ₀ : 0 < ρ₀) (hM : 0 < M_c)
+    (hUcrit : 0 < U_crit)
+    (hcross : U_crit ^ 3 = K * ρ₀ * M_cross_c ^ 2)
+    (hstat : U₀ ^ 3 = K * ρ₀ * M_c ^ 2)
+    (hcomp : U_max ^ 3 = K * ρ_max * M_c ^ 2) :
+    (U_crit / U₀) ^ 3 = (M_cross_c / M_c) ^ 2 ∧
+    (U_crit ≤ U_max → (M_cross_c / M_c) ^ 2 ≤ ρ_max / ρ₀) := by
+  have h1 : (U_crit / U₀) ^ 3 = (M_cross_c / M_c) ^ 2 := by
+    rw [div_pow, div_pow, hcross, hstat]
+    field_simp [hK.ne', hρ₀.ne', hM.ne']
+  refine ⟨h1, ?_⟩
+  intro hle
+  have hcube : U_crit ^ 3 ≤ U_max ^ 3 := by
+    have hsq : U_crit ^ 2 ≤ U_max ^ 2 := by nlinarith
+    nlinarith
+  rw [hcross, hcomp] at hcube
+  have hKM : 0 < K * M_c ^ 2 := by positivity
+  have hdiv : ρ₀ * M_cross_c ^ 2 ≤ ρ_max * M_c ^ 2 := by nlinarith
+  rw [div_pow, div_le_div_iff₀ (sq_pos_of_pos hM) hρ₀]
+  linarith
+
+/-- **Exact Mass-Ratio-Independent Layer-3 to Layer-4 Breakthrough Ratio**:
+When twin chaotic spheres of gravitational lengths `ℓ₁, ℓ₂ > 0` cross the Layer-2/Layer-3 merger
+threshold `U₂ = sinh²(π / √2)` at separation `d_merge = (√ℓ₁ + √ℓ₂)² / U₂`, penetrating into the
+next repulsive barrier `U₃ = sinh²(3 π / (2 √2))` (Layer 4) at `d_L4 = (√ℓ₁ + √ℓ₂)² / U₃`
+requires contracting the separation by the exact mass-ratio-independent factor
+`d_merge / d_L4 = U₃ / U₂ = (4 cosh² a - 1)² / (4 cosh² a) = 4 cosh² a - 2 + 1 / (4 cosh² a)`
+(with `a = π / (2 √2)`), which strictly exceeds `exp(π / √2) ≈ 9.2206`. Moreover, the cumulative
+Layer-2 to Layer-4 potential and uniform-sphere density hurdles satisfy
+`U₃ / U₁ = (4 cosh² a - 1)²` and `(U₃ / U₁)³ = (4 cosh² a - 1)⁶` (`≈ 1.214 × 10⁶`). -/
+theorem twoSphere_merger_to_layer4_ratio {ℓ₁ ℓ₂ : ℝ} (h₁ : 0 < ℓ₁) (h₂ : 0 < ℓ₂) :
+    let a := π / (2 * √2)
+    let U₁ := fieldPotential (π / 2)
+    let U₂ := fieldPotential π
+    let U₃ := fieldPotential (3 * π / 2)
+    let d_merge := (√ℓ₁ + √ℓ₂) ^ 2 / U₂
+    let d_L4 := (√ℓ₁ + √ℓ₂) ^ 2 / U₃
+    d_merge / d_L4 = U₃ / U₂ ∧
+    U₃ / U₂ = (4 * cosh a ^ 2 - 1) ^ 2 / (4 * cosh a ^ 2) ∧
+    U₃ / U₂ = 4 * cosh a ^ 2 - 2 + 1 / (4 * cosh a ^ 2) ∧
+    U₃ / U₁ = (4 * cosh a ^ 2 - 1) ^ 2 ∧
+    (U₃ / U₁) ^ 3 = (4 * cosh a ^ 2 - 1) ^ 6 ∧
+    exp (π / √2) < U₃ / U₂ := by
+  dsimp only
+  set a : ℝ := π / (2 * √2)
+  set U₁ : ℝ := fieldPotential (π / 2)
+  set U₂ : ℝ := fieldPotential π
+  set U₃ : ℝ := fieldPotential (3 * π / 2)
+  have ha : 0 < a := by positivity
+  have hsh : 0 < sinh a := sinh_pos_iff.mpr ha
+  have hch : 0 < cosh a := cosh_pos a
+  have hU₁ : 0 < U₁ := fieldPotential_pos (by positivity)
+  have hU₂ : 0 < U₂ := fieldPotential_pos (by positivity)
+  have hU₃ : 0 < U₃ := fieldPotential_pos (by positivity)
+  have hsum : 0 < (√ℓ₁ + √ℓ₂) ^ 2 := by positivity
+  have hd : ((√ℓ₁ + √ℓ₂) ^ 2 / U₂) / ((√ℓ₁ + √ℓ₂) ^ 2 / U₃) = U₃ / U₂ := by
+    field_simp [hU₂.ne', hU₃.ne', hsum.ne']
+  have hsh2 : sinh (2 * a) = 2 * sinh a * cosh a := sinh_two_mul a
+  have hsh3 : sinh (3 * a) = sinh a * (4 * cosh a ^ 2 - 1) := by
+    have h3 : 3 * a = 2 * a + a := by ring
+    have hcs : sinh a ^ 2 = cosh a ^ 2 - 1 := by linarith [cosh_sq_sub_sinh_sq a]
+    rw [h3, sinh_add, sinh_two_mul, cosh_two_mul]
+    calc 2 * sinh a * cosh a * cosh a + (cosh a ^ 2 + sinh a ^ 2) * sinh a
+        = 2 * sinh a * cosh a * cosh a + (cosh a ^ 2 + (cosh a ^ 2 - 1)) * sinh a := by rw [hcs]
+      _ = sinh a * (4 * cosh a ^ 2 - 1) := by ring
+  have hU₁_eq : U₁ = sinh a ^ 2 := by
+    unfold U₁ fieldPotential
+    dsimp only [a]; ring_nf
+  have hU₂_eq : U₂ = 4 * sinh a ^ 2 * cosh a ^ 2 := by
+    unfold U₂ fieldPotential
+    have harg : π / √2 = 2 * a := by dsimp only [a]; ring
+    rw [harg, hsh2]; ring
+  have hU₃_eq : U₃ = sinh a ^ 2 * (4 * cosh a ^ 2 - 1) ^ 2 := by
+    unfold U₃ fieldPotential
+    have harg : (3 * π / 2) / √2 = 3 * a := by dsimp only [a]; ring
+    rw [harg, hsh3]; ring
+  have h32_a : U₃ / U₂ = (4 * cosh a ^ 2 - 1) ^ 2 / (4 * cosh a ^ 2) := by
+    rw [hU₃_eq, hU₂_eq]
+    field_simp [hsh.ne', hch.ne']
+  have h32_b : U₃ / U₂ = 4 * cosh a ^ 2 - 2 + 1 / (4 * cosh a ^ 2) := by
+    rw [h32_a]
+    field_simp [hch.ne']
+    ring
+  have h31 : U₃ / U₁ = (4 * cosh a ^ 2 - 1) ^ 2 := by
+    rw [hU₃_eq, hU₁_eq]
+    field_simp [hsh.ne']
+  have h31_cube : (U₃ / U₁) ^ 3 = (4 * cosh a ^ 2 - 1) ^ 6 := by
+    rw [h31]; ring
+  have hexp_lt : exp (π / √2) < U₃ / U₂ := by
+    have hsh2_pos : 0 < sinh (2 * a) := sinh_pos_iff.mpr (by positivity)
+    have hstep : exp a < sinh (2 * a + a) / sinh (2 * a) := by
+      rw [lt_div_iff₀ hsh2_pos, sinh_eq, sinh_eq]
+      have h1 : exp a * exp (2 * a) = exp (2 * a + a) := by rw [← exp_add]; congr 1; ring
+      have h2 : exp a * exp (-(2 * a)) = exp (-a) := by rw [← exp_add]; congr 1; ring
+      have hlt : exp (-(2 * a + a)) < exp (-a) := exp_lt_exp.mpr (by linarith)
+      have hlhs : exp a * ((exp (2 * a) - exp (-(2 * a))) / 2) =
+          (exp (2 * a + a) - exp (-a)) / 2 := by
+        calc exp a * ((exp (2 * a) - exp (-(2 * a))) / 2)
+            = (exp a * exp (2 * a) - exp a * exp (-(2 * a))) / 2 := by ring
+          _ = (exp (2 * a + a) - exp (-a)) / 2 := by rw [h1, h2]
+      linarith
+    have hsq : exp a ^ 2 < (sinh (3 * a) / sinh (2 * a)) ^ 2 := by
+      have h3 : 2 * a + a = 3 * a := by ring
+      rw [h3] at hstep
+      have hnn : 0 ≤ exp a := (exp_pos a).le
+      nlinarith
+    have hexp2 : exp a ^ 2 = exp (π / √2) := by
+      rw [sq, ← exp_add]; congr 1; dsimp only [a]; ring
+    have hUrat : (sinh (3 * a) / sinh (2 * a)) ^ 2 = U₃ / U₂ := by
+      rw [div_pow, hsh3, hsh2, hU₃_eq, hU₂_eq]
+      ring
+    rwa [hexp2, hUrat] at hsq
+  exact ⟨hd, h32_a, h32_b, h31, h31_cube, hexp_lt⟩
+
+/-- **Post-Merger Static Potential Ceiling**:
+When two spheres of masses `M₁ ≥ M₂ > 0` (`q = M₂ / M₁ ∈ (0, 1]`) merge into a single remnant
+of mass `M₁ + M₂` at the same peak density cap `ρ_max`, the bathtub central-potential upper
+bound grows by `(U_tot / U₁)³ = (1 + M₂ / M₁)² ≤ 4 < exp(3 π / √2)` (i.e., `U_tot / U₁ ≤ 2^(2/3)
+≈ 1.5874 < exp(π / √2) ≈ 9.2206`). Thus merging two equal-mass torsion stars cannot even cross a
+single additional layer threshold at fixed peak density. -/
+theorem post_merger_static_potential_bound
+    {C M₁ M₂ U₁ U_tot : ℝ}
+    (hC : 0 < C) (hM₁ : 0 < M₁) (hM₂ : 0 < M₂) (hle : M₂ ≤ M₁)
+    (hU₁_pos : 0 < U₁) (hUtot_pos : 0 < U_tot)
+    (h1 : U₁ ^ 3 = C * M₁ ^ 2)
+    (htot : U_tot ^ 3 = C * (M₁ + M₂) ^ 2) :
+    (U_tot / U₁) ^ 3 = (1 + M₂ / M₁) ^ 2 ∧
+    (U_tot / U₁) ^ 3 ≤ 4 ∧
+    (U_tot / U₁) ^ 3 < exp (3 * π / √2) ∧
+    U_tot / U₁ < exp (π / √2) := by
+  have hrat : (U_tot / U₁) ^ 3 = (1 + M₂ / M₁) ^ 2 := by
+    rw [div_pow, htot, h1]
+    field_simp [hC.ne', hM₁.ne']
+  have hq_le : M₂ / M₁ ≤ 1 := (div_le_one hM₁).mpr hle
+  have hq_pos : 0 < M₂ / M₁ := div_pos hM₂ hM₁
+  have hle4 : (U_tot / U₁) ^ 3 ≤ 4 := by
+    rw [hrat]
+    nlinarith
+  have h3pi_gt : (4 : ℝ) < 3 * π / √2 := by
+    have hpi : (3 : ℝ) < π := pi_gt_three
+    have hsq2 : √2 < (2 : ℝ) := by rw [sqrt_lt' (by norm_num)]; norm_num
+    rw [lt_div_iff₀ sqrt_two_pos]
+    nlinarith
+  have h4lt : (4 : ℝ) < exp (3 * π / √2) := by
+    have h1 := add_one_le_exp (3 * π / √2)
+    linarith
+  have hcube_lt : (U_tot / U₁) ^ 3 < exp (3 * π / √2) := lt_of_le_of_lt hle4 h4lt
+  have hlin_lt : U_tot / U₁ < exp (π / √2) := by
+    have hexp3 : exp (π / √2) ^ 3 = exp (3 * π / √2) := by
+      rw [pow_three, ← exp_add, ← exp_add]; congr 1; ring
+    have hcube_lt' : (U_tot / U₁) ^ 3 < exp (π / √2) ^ 3 := by rwa [hexp3]
+    have hnn1 : 0 ≤ U_tot / U₁ := (div_pos hUtot_pos hU₁_pos).le
+    have hnn2 : 0 ≤ exp (π / √2) := (exp_pos _).le
+    by_contra hge
+    push Not at hge
+    have hsq : exp (π / √2) ^ 2 ≤ (U_tot / U₁) ^ 2 := by nlinarith
+    have h3 : exp (π / √2) ^ 3 ≤ (U_tot / U₁) ^ 3 := by nlinarith
+    linarith
+  exact ⟨hrat, hle4, hcube_lt, hlin_lt⟩
+
+/-- **Closed-Form Radial Measure and Exponential Null-Barrier Echo Decay**:
+For every `β > 0`, the dimensionless radial measure `g(β) = |dr / dβ| / ℓ_G` simplifies to
+`g(β) = √2 cosh(β / √2) / sinh(β / √2)³ > 0`. Across consecutive null barriers separated by
+`π` (two layers), the barrier-crossing time scale drops strictly faster than `exp(-√2 π)`:
+`g(β + π) / g(β) < exp(-√2 π) ≈ 0.01176`. Consequently, deep coherent null barriers (if they
+existed) would inject strongly incommensurate high-frequency sub-echoes (`≲ 1/132` of the
+fundamental echo period at Layer 3/4), which finite-layer truncation eliminates cleanly. -/
+theorem radialMeasure_closed_form_and_barrier_decay {β : ℝ} (hβ : 0 < β) :
+    radialMeasure β = √2 * cosh (β / √2) / sinh (β / √2) ^ 3 ∧
+    0 < radialMeasure β ∧
+    radialMeasure (β + π) / radialMeasure β < exp (-(√2 * π)) := by
+  set x : ℝ := β / √2
+  set b : ℝ := π / √2
+  have hx : 0 < x := by positivity
+  have hb : 0 < b := by positivity
+  have hshx : 0 < sinh x := sinh_pos_iff.mpr hx
+  have hchx : 0 < cosh x := cosh_pos x
+  have hclosed : ∀ t : ℝ, 0 < t →
+      radialMeasure t = √2 * cosh (t / √2) / sinh (t / √2) ^ 3 := by
+    intro t ht
+    have hsht : 0 < sinh (t / √2) := sinh_pos_iff.mpr (by positivity)
+    unfold radialMeasure fieldPotential
+    have harg : √2 * t = 2 * (t / √2) := by
+      field_simp [sqrt_two_ne_zero]; rw [sqrt_two_sq]
+    rw [harg, sinh_two_mul]
+    field_simp [sqrt_two_ne_zero, hsht.ne']
+    rw [show (√2 : ℝ) ^ 2 = 2 from sqrt_two_sq]
+  have hg_β : radialMeasure β = √2 * cosh x / sinh x ^ 3 := hclosed β hβ
+  have hg_pos : 0 < radialMeasure β := by rw [hg_β]; positivity
+  have hβpi : 0 < β + π := by linarith [pi_pos]
+  have hg_βpi : radialMeasure (β + π) = √2 * cosh (x + b) / sinh (x + b) ^ 3 := by
+    have h1 := hclosed (β + π) hβpi
+    have harg : (β + π) / √2 = x + b := by dsimp only [x, b]; ring
+    rwa [harg] at h1
+  have hsh_xb : 0 < sinh (x + b) := sinh_pos_iff.mpr (by linarith)
+  have hch_xb : 0 < cosh (x + b) := cosh_pos (x + b)
+  have hch_lt : cosh (x + b) / cosh x < exp b := by
+    rw [div_lt_iff₀ hchx, cosh_eq, cosh_eq]
+    have h1 : exp b * exp x = exp (x + b) := by rw [← exp_add, add_comm]
+    have h2 : exp b * exp (-x) = exp (b - x) := by rw [← exp_add, sub_eq_add_neg]
+    have hlt : exp (-(x + b)) < exp (b - x) := exp_lt_exp.mpr (by linarith)
+    have hrhs : exp b * ((exp x + exp (-x)) / 2) = (exp (x + b) + exp (b - x)) / 2 := by
+      calc exp b * ((exp x + exp (-x)) / 2)
+          = (exp b * exp x + exp b * exp (-x)) / 2 := by ring
+        _ = (exp (x + b) + exp (b - x)) / 2 := by rw [h1, h2]
+    linarith
+  have hsh_gt : exp b < sinh (x + b) / sinh x := by
+    rw [lt_div_iff₀ hshx, sinh_eq, sinh_eq]
+    have h1 : exp b * exp x = exp (x + b) := by rw [← exp_add, add_comm]
+    have h2 : exp b * exp (-x) = exp (b - x) := by rw [← exp_add, sub_eq_add_neg]
+    have hlt : exp (-(x + b)) < exp (b - x) := exp_lt_exp.mpr (by linarith)
+    have hlhs : exp b * ((exp x - exp (-x)) / 2) = (exp (x + b) - exp (b - x)) / 2 := by
+      calc exp b * ((exp x - exp (-x)) / 2)
+          = (exp b * exp x - exp b * exp (-x)) / 2 := by ring
+        _ = (exp (x + b) - exp (b - x)) / 2 := by rw [h1, h2]
+    linarith
+  have hsh_inv_lt : sinh x / sinh (x + b) < exp (-b) := by
+    have h1 : exp b * sinh x < sinh (x + b) := (lt_div_iff₀ hshx).mp hsh_gt
+    rw [div_lt_iff₀ hsh_xb, exp_neg]
+    have hmul := mul_lt_mul_of_pos_left h1 (inv_pos.mpr (exp_pos b))
+    rw [← mul_assoc, inv_mul_cancel₀ (exp_pos b).ne', one_mul] at hmul
+    linarith
+  have hsh3_lt : (sinh x / sinh (x + b)) ^ 3 < exp (-b) ^ 3 := by
+    have hnn : 0 ≤ sinh x / sinh (x + b) := (div_pos hshx hsh_xb).le
+    have h2 : (sinh x / sinh (x + b)) ^ 2 < exp (-b) ^ 2 := by nlinarith
+    nlinarith
+  have hprod : (cosh (x + b) / cosh x) * (sinh x / sinh (x + b)) ^ 3 <
+      exp b * exp (-b) ^ 3 := by
+    have hpos1 : 0 < cosh (x + b) / cosh x := div_pos hch_xb hchx
+    have hpos2 : 0 < (sinh x / sinh (x + b)) ^ 3 := by positivity
+    have hpos3 : 0 < exp b := exp_pos b
+    exact mul_lt_mul'' hch_lt hsh3_lt hpos1.le hpos2.le
+  have hexp_simp : exp b * exp (-b) ^ 3 = exp (-(√2 * π)) := by
+    rw [pow_three, ← exp_add, ← exp_add, ← exp_add]
+    congr 1
+    dsimp only [b]
+    field_simp [sqrt_two_ne_zero]
+    rw [sqrt_two_sq]
+    ring
+  have hrat_eq : radialMeasure (β + π) / radialMeasure β =
+      (cosh (x + b) / cosh x) * (sinh x / sinh (x + b)) ^ 3 := by
+    rw [hg_βpi, hg_β]
+    field_simp [sqrt_two_ne_zero, hshx.ne', hchx.ne', hsh_xb.ne']
+  rw [hrat_eq, ← hexp_simp]
+  exact ⟨hg_β, hg_pos, hprod⟩
 
 end DoubleSpacetimeTheory

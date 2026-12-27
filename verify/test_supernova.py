@@ -2,21 +2,28 @@
 
 Cross-checks every quantitative formula, table entry, asymptotic limit, and
 dynamical mechanism in ``papers/dst-supernova.tex`` against the Lean positive
-source ``DoubleSpacetimeTheory/Gravity/Supernova.lean``:
+sources ``DoubleSpacetimeTheory/Gravity/Supernova.lean`` and
+``DoubleSpacetimeTheory/Gravity/FiniteLayerTorsionStar.lean``:
 
 1. Section 2: Critical conditions, red-giant scale demarcation (Table 1),
-   cosmological-repulsion suppression, and two-stage bounce crossing masses.
+   cosmological-repulsion suppression, two-stage bounce crossing masses,
+   shape-independent bathtub nuclear-saturation upper bounds, and the minimum
+   supranuclear compression law.
 2. Section 3: Cubic flattening immediately past the barrier, first and second
    repulsive peaks of ``|kappa(beta)|``, exact exponential layer decay, Plummer
    many-body collapse profile (Table 2), outer-emergence critical radius
-   ``a_out / ell_G``, and bounded effective-potential energetics.
-3. Section 4: Multilayer thresholds (Table 3), exact two-sphere saddle point,
-   bridging enhancement factor, mass-ratio-independent barrier-to-merger ratio,
-   recoil kick momentum conservation, and 3D N-body dynamical bounce.
-4. Section 5: Exact radial measure derivative, two-sided logarithmic
+   ``a_out / ell_G``, bounded effective-potential energetics, and finite-layer
+   truncation (exponential density wall, cold-collapse self-shielding, and
+   counter-streaming turbulence ceilings for ``3 M_sun`` remnants).
+3. Section 4: Multilayer thresholds, exact two-sphere saddle point, bridging
+   enhancement factor, mass-ratio-independent barrier-to-merger and merger-to-
+   Layer-4 ratios, post-merger static bathtub potential ceiling, recoil kick
+   momentum conservation, and 3D/1D dynamical bounce.
+4. Section 5: Exact radial measure derivative and closed form, exponential
+   decay of deep null-barrier sub-echo periods, two-sided logarithmic
    cancellation in the nonlinear barrier-crossing integral, ``3 M_sun`` echo
-   table (Table 4) on both odd and even admissible lattice branches, and
-   inverse-time spectral softening law.
+   table on both odd and even admissible lattice branches, and inverse-time
+   spectral softening law.
 """
 
 from __future__ import annotations
@@ -28,24 +35,41 @@ import sympy as sp
 
 from calc.constants import gpc_m, load_codata, load_cosmology
 from calc.core import SQRT2, field_angle, field_potential, kappa
+from calc.finite_layer_torsion_star import (
+    DENSITY_LAYER_RATIO_ASYMP,
+    LOG_LAYER_SLOPE,
+    MASS_LAYER_RATIO_ASYMP,
+    POTENTIAL_LAYER_RATIO_ASYMP,
+    layer_boundary_u,
+    layer_scaling_table,
+    point_layer_radius,
+    run_cold_dst_collapse,
+    turbulence_mixing_table,
+    uniform_center_potential,
+)
 from calc.mhd_pulsar import ALPHA0_BARRIER, GM_SUN, R0_OVER_LG, R_SUN, reference_star
 from calc.supernova import (
     BARRIER_TO_MERGER_RATIO,
     CUBIC_FLATTENING_COEFF,
+    LAYER2_TO_LAYER4_DENSITY_RATIO,
     LAYER_DECAY_BOUND,
+    MERGER_TO_LAYER4_RATIO,
     RHO_NUC_SAT,
     U_1_EQ,
     U_2_NULL,
     U_CRIT,
     barrier_echo_row,
     cosmological_repulsion_ratio,
+    min_supranuclear_compression_ratio,
     nuclear_gravitational_crossing_masses,
+    null_barrier_echo_ratio,
     photon_sphere_radius_over_lg,
     plummer_mean_abs_effective_potential,
     plummer_outer_emergence_radius,
     plummer_radial_acceleration,
     plummer_repulsion_profile,
     point_mass_acceleration_peaks,
+    post_merger_potential_ratio,
     radial_measure,
     radial_measure_deriv,
     recoil_kick_velocity_kms,
@@ -260,3 +284,138 @@ def test_section5_radial_measure_log_cancellation_and_table4() -> None:
     for om_em in (0.1, 1e-2, 1e-4, 1e-6):
         t_delay = star3.tau_0 / (ALPHA0_BARRIER * om_em)
         assert_rel_close(om_em * t_delay, star3.tau_0 / ALPHA0_BARRIER, rel_tol=1e-14)
+
+
+def test_finite_layer_integration_static_saturation_and_compression() -> None:
+    """Verify Section 2.3 bathtub rearrangement upper bound and minimum supranuclear compression law."""
+    # Static nuclear-saturation upper bounds U_unif(M_c, rho_0) and U_unif(M_c, 10 rho_0)
+    assert_abs_close(uniform_center_potential(1.4, RHO_NUC_SAT), 0.2297, abs_tol=1e-3)
+    assert_abs_close(uniform_center_potential(1.4, 10.0 * RHO_NUC_SAT), 0.4948, abs_tol=1e-3)
+    assert_abs_close(uniform_center_potential(3.0, RHO_NUC_SAT), 0.3817, abs_tol=1e-3)
+    assert_abs_close(uniform_center_potential(3.0, 10.0 * RHO_NUC_SAT), 0.8224, abs_tol=1e-3)
+    assert_abs_close(uniform_center_potential(10.0, RHO_NUC_SAT), 0.8518, abs_tol=1e-3)
+    assert_abs_close(uniform_center_potential(10.0, 10.0 * RHO_NUC_SAT), 1.8352, abs_tol=1e-3)
+    assert_abs_close(uniform_center_potential(100.0, RHO_NUC_SAT), 3.9538, abs_tol=1e-3)
+
+    # Standard 1.4 M_sun and 3.0 M_sun cores remain strictly in Layer 1 even at 10 rho_0
+    assert uniform_center_potential(1.4, 10.0 * RHO_NUC_SAT) < U_CRIT
+    assert uniform_center_potential(3.0, 10.0 * RHO_NUC_SAT) < U_CRIT
+    # 10 M_sun crosses into Layer 2 at 10 rho_0; 100 M_sun is already in Layer 2 at rho_0
+    assert uniform_center_potential(10.0, 10.0 * RHO_NUC_SAT) > U_CRIT
+    assert uniform_center_potential(100.0, RHO_NUC_SAT) > U_CRIT
+
+    # Minimum supranuclear compression ratio rho_max / rho_0 = (M_cross,c / M_c)^2 = (U_crit / U_unif)^3
+    for m_sol, exp_ratio in [(1.4, 507.8), (2.2, 205.6), (3.0, 110.6), (10.0, 9.953)]:
+        ratio = min_supranuclear_compression_ratio(m_sol, RHO_NUC_SAT)
+        u_stat = uniform_center_potential(m_sol, RHO_NUC_SAT)
+        assert_rel_close(ratio, (U_CRIT / u_stat) ** 3, rel_tol=1e-12)
+        assert_rel_close(ratio, exp_ratio, rel_tol=2e-3)
+        # Evaluating U_unif at exactly rho_max = ratio * rho_0 recovers U_crit identically
+        assert_rel_close(uniform_center_potential(m_sol, ratio * RHO_NUC_SAT), U_CRIT, rel_tol=1e-12)
+
+
+def test_finite_layer_integration_scaling_self_shielding_and_turbulence() -> None:
+    """Verify Section 3.3 finite-layer table, cold collapse self-shielding, and 3 M_sun turbulence bounds."""
+    assert_abs_close(POTENTIAL_LAYER_RATIO_ASYMP, 9.2206, abs_tol=1e-3)
+    assert_abs_close(DENSITY_LAYER_RATIO_ASYMP, 783.93, abs_tol=0.1)
+    assert_abs_close(MASS_LAYER_RATIO_ASYMP, 27.999, abs_tol=1e-2)
+    assert_abs_close(LOG_LAYER_SLOPE, 0.45016, abs_tol=1e-4)
+
+    rows = layer_scaling_table(max_layer=5)
+    expected = [
+        (1, "attractive", +1, 0.0, 1.8323, 1.000, None),
+        (2, "repulsive", -1, 1.8323, 20.758, 2.5841e-2, 1.000),
+        (3, "attractive", -1, 20.758, 195.48, 5.7776e-3, 1.454e3),
+        (4, "repulsive", +1, 195.48, 1806.6, 3.0363e-4, 1.214e6),
+        (5, "attractive", +1, 1806.6, 16662.0, 6.7953e-5, 9.585e8),
+    ]
+    for row, (k, kind, tsgn, u_lo, u_hi, kmax, rho_r) in zip(rows, expected):
+        assert row.layer == k
+        assert row.force_kind == kind
+        assert row.time_sign == tsgn
+        if u_lo == 0.0:
+            assert row.u_min == 0.0
+        else:
+            assert_rel_close(row.u_min, u_lo, rel_tol=1e-3)
+        assert_rel_close(row.u_max, u_hi, rel_tol=1e-3)
+        assert_rel_close(row.abs_kappa_max, kmax, rel_tol=1e-3)
+        if rho_r is None:
+            assert row.rho_over_rho2 is None
+        else:
+            assert row.rho_over_rho2 is not None
+            assert_rel_close(row.rho_over_rho2, rho_r, rel_tol=1e-3)
+
+    # Cold relativistic implosion (p0 = -5) self-shields in Layer 2 on canonical sigma_E branch
+    res_e = run_cold_dst_collapse(profile="plummer", p0=-5.0, t_max=40.0, dt=0.002, branch="sigma_E")
+    assert res_e.peak_layer == 2
+    assert 2.0 < res_e.peak_u < 2.25
+    assert res_e.end_layer == 2
+    assert res_e.cross_steps > 5000
+
+    # 3 M_sun remnant point-mass layer radii and mesoscale turbulence truncation
+    star3 = reference_star(3.0)
+    r1 = point_layer_radius(star3.ell_g, 1)
+    r2 = point_layer_radius(star3.ell_g, 2)
+    r3 = point_layer_radius(star3.ell_g, 3)
+    r4 = point_layer_radius(star3.ell_g, 4)
+    assert_rel_close(r1, 2417.7, rel_tol=1e-3)
+    assert_rel_close(r2, 213.41, rel_tol=1e-3)
+    assert_rel_close(r3, 22.661, rel_tol=1e-3)
+    assert_rel_close(r4, 2.4521, rel_tol=1e-3)
+
+    turb_rows = turbulence_mixing_table(
+        mass_solar=3.0,
+        scales_m=[("100 m", 100.0), ("30 m", 30.0), ("10 m", 10.0)],
+    )
+    # At L_turb = 100 m or 30 m, r3 = 22.7 m is completely erased (k_core <= 2, k_shell <= 3)
+    assert turb_rows[0].k_core_exact == 2 and turb_rows[0].k_shell_exact == 3
+    assert turb_rows[1].k_core_exact == 2 and turb_rows[1].k_shell_exact == 3
+    assert turb_rows[2].k_core_exact == 3 and turb_rows[2].k_shell_exact == 4
+
+
+def test_finite_layer_integration_post_merger_and_single_period_echo() -> None:
+    """Verify Section 4.2 Layer-4 merger barrier & static post-merger bound, and Section 5.1 deep-barrier decay."""
+    # Exact algebraic identities for U_3 / U_2 and (U_3 / U_1)^3 (Lean: twoSphere_merger_to_layer4_ratio)
+    a = math.pi / (2.0 * SQRT2)
+    c4 = 4.0 * math.cosh(a) ** 2
+    assert_abs_close(MERGER_TO_LAYER4_RATIO, (c4 - 1.0) ** 2 / c4, abs_tol=1e-12)
+    assert_abs_close(MERGER_TO_LAYER4_RATIO, c4 - 2.0 + 1.0 / c4, abs_tol=1e-12)
+    assert_abs_close(MERGER_TO_LAYER4_RATIO, 9.417334, abs_tol=1e-5)
+    assert MERGER_TO_LAYER4_RATIO > POTENTIAL_LAYER_RATIO_ASYMP
+    assert_rel_close(MERGER_TO_LAYER4_RATIO**3, 835.19, rel_tol=1e-3)
+
+    assert_rel_close(LAYER2_TO_LAYER4_DENSITY_RATIO, (c4 - 1.0) ** 6, rel_tol=1e-12)
+    assert_rel_close(LAYER2_TO_LAYER4_DENSITY_RATIO, 1.2144e6, rel_tol=1e-3)
+
+    # Post-merger static bathtub potential growth: (1 + q)^(2/3) <= 2^(2/3) ≈ 1.5874 < exp(pi / sqrt(2))
+    assert_abs_close(post_merger_potential_ratio(1.0), 2.0 ** (2.0 / 3.0), abs_tol=1e-14)
+    assert_abs_close(post_merger_potential_ratio(1.0), 1.587401, abs_tol=1e-5)
+    for q in (0.1, 0.25, 0.5, 1.0):
+        growth = post_merger_potential_ratio(q)
+        assert growth <= 2.0 ** (2.0 / 3.0) + 1e-15
+        assert growth < POTENTIAL_LAYER_RATIO_ASYMP
+
+    # Closed-form radial measure g(beta) = sqrt(2) cosh(beta/sqrt(2)) / sinh(beta/sqrt(2))^3
+    # and strict exponential null-barrier crossing-time decay g(beta + pi) / g(beta) < exp(-sqrt(2) pi)
+    b_sym = sp.symbols("b", positive=True)
+    u_sym = sp.sinh(b_sym / sp.sqrt(2)) ** 2
+    g_def = sp.sinh(sp.sqrt(2) * b_sym) / (sp.sqrt(2) * u_sym**2)
+    g_closed = sp.sqrt(2) * sp.cosh(b_sym / sp.sqrt(2)) / sp.sinh(b_sym / sp.sqrt(2)) ** 3
+    assert sp.simplify(g_def - g_closed) == 0
+
+    for beta in (0.5 * math.pi, 1.5 * math.pi, 2.5 * math.pi):
+        g_val = radial_measure(beta)
+        g_cl = SQRT2 * math.cosh(beta / SQRT2) / (math.sinh(beta / SQRT2) ** 3)
+        assert_rel_close(g_val, g_cl, rel_tol=1e-13)
+        ratio_next = radial_measure(beta + math.pi) / g_val
+        assert ratio_next < LAYER_DECAY_BOUND
+
+    # Explicit Layer 3/4 (m = 1) and Layer 5/6 (m = 2) sub-echo period ratios relative to L1/L2 (m = 0)
+    r_m1 = null_barrier_echo_ratio(1)
+    r_m2 = null_barrier_echo_ratio(2)
+    assert_rel_close(r_m1, 7.5587e-3, rel_tol=1e-3)
+    assert_rel_close(1.0 / r_m1, 132.30, rel_tol=1e-3)
+    assert_rel_close(r_m2, 8.8451e-5, rel_tol=1e-3)
+    assert_rel_close(1.0 / r_m2, 11305.7, rel_tol=1e-3)
+    assert r_m1 < LAYER_DECAY_BOUND
+    assert r_m2 / r_m1 < LAYER_DECAY_BOUND

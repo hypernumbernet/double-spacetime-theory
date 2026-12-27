@@ -21,6 +21,8 @@ U_2_NULL: float = float(field_potential(1.5 * math.pi))
 CUBIC_FLATTENING_COEFF: float = SQRT2 / math.sinh(math.pi / SQRT2)
 LAYER_DECAY_BOUND: float = math.exp(-SQRT2 * math.pi)
 BARRIER_TO_MERGER_RATIO: float = U_1_EQ / U_CRIT  # = 4 cosh^2(pi / (2 sqrt(2)))
+MERGER_TO_LAYER4_RATIO: float = U_2_NULL / U_1_EQ  # = (4 cosh^2 a - 1)^2 / (4 cosh^2 a)
+LAYER2_TO_LAYER4_DENSITY_RATIO: float = (U_2_NULL / U_CRIT) ** 3  # = (4 cosh^2 a - 1)^6
 
 # Nuclear saturation density (kg m^-3)
 RHO_NUC_SAT: float = 2.7e17
@@ -93,6 +95,39 @@ def nuclear_gravitational_crossing_masses(rho_0: float = RHO_NUC_SAT) -> tuple[f
     m_surf_kg = math.sqrt(3.0 / (4.0 * math.pi * rho_0)) * (U_CRIT * c**2 / g_const) ** 1.5
     m_cent_kg = math.sqrt(3.0 / (4.0 * math.pi * rho_0)) * ((2.0 / 3.0) * U_CRIT * c**2 / g_const) ** 1.5
     return m_surf_kg / m_sun, m_cent_kg / m_sun
+
+
+def min_supranuclear_compression_ratio(mass_solar: float, rho_0: float = RHO_NUC_SAT) -> float:
+    """Minimum peak-density compression ratio ``rho_max / rho_0`` needed for a core of mass
+    ``mass_solar`` to reach ``U(0) = U_crit`` under the shape-independent bathtub rearrangement bound.
+
+    Lean: ``supranuclear_compression_ratio_for_barrier``.
+    """
+    if mass_solar <= 0.0 or rho_0 <= 0.0:
+        raise ValueError("mass_solar and rho_0 must be positive")
+    _, m_cross_center = nuclear_gravitational_crossing_masses(rho_0)
+    return (m_cross_center / mass_solar) ** 2
+
+
+def post_merger_potential_ratio(mass_ratio: float) -> float:
+    """Static bathtub central-potential growth factor ``U_unif(M1 + M2, rho) / U_unif(M1, rho) = (1 + q)^(2/3)``.
+
+    Lean: ``post_merger_static_potential_bound``.
+    """
+    if mass_ratio <= 0.0 or mass_ratio > 1.0:
+        raise ValueError("mass_ratio must lie in (0, 1]")
+    return (1.0 + mass_ratio) ** (2.0 / 3.0)
+
+
+def null_barrier_echo_ratio(barrier_index: int = 1) -> float:
+    """Crossing-time ratio ``g((m + 1/2) pi) / g(pi / 2)`` of the ``m``-th inner null barrier
+    relative to the outermost time-reversal barrier (``m = 0``).
+
+    Lean: ``radialMeasure_closed_form_and_barrier_decay``.
+    """
+    if barrier_index < 0:
+        raise ValueError("barrier_index must be >= 0")
+    return radial_measure((barrier_index + 0.5) * math.pi) / radial_measure(0.5 * math.pi)
 
 
 def cosmological_repulsion_ratio(radius_m: float) -> float:
