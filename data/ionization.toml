@@ -11138,3 +11138,553 @@ dst = "21131.044"
 method = "Dirac $1s_{1/2}$"
 ref = "Y_I39"
 summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr-"
+quantity = "EA"
+dst = "-0.0156"
+method = "diffuse RHF ($16s+13p+9d$, $4d^3 5s^2$, unbound)"
+ref = "Zr_EA"
+summary = true
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr I"
+quantity = "I1"
+dst = "5.056"
+method = "diffuse RHF ($16s+13p+9d$, $[\\mathrm{Kr}]\\,4d^2 5s^2$)"
+ref = "Zr_I1"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr I"
+quantity = "I1"
+dst = "5.590"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Kr}]\\,4d_{3/2}^2 5s_{1/2}^2$)"
+ref = "Zr_I1"
+summary = true
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr I"
+quantity = "I1"
+dst = "6.086"
+method = "4c DCB + $2\\times 2$ $\\{4d^2 5s^2,4d^2 5p^2\\}$ CI"
+ref = "Zr_I1"
+summary = true
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr II"
+quantity = "I2"
+dst = "11.967"
+method = "diffuse RHF ($16s+13p+9d$, $[\\mathrm{Kr}]\\,4d^2 5s$)"
+ref = "Zr_I2"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr II"
+quantity = "I2"
+dst = "11.907"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Kr}]\\,4d_{3/2}^2 5s_{1/2}$)"
+ref = "Zr_I2"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr III"
+quantity = "I3"
+dst = "22.641"
+method = "diffuse RHF ($16s+13p+9d$, $[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Zr_I3"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr III"
+quantity = "I3"
+dst = "21.665"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Kr}]\\,4d_{3/2}^2$)"
+ref = "Zr_I3"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr IV"
+quantity = "I4"
+dst = "33.775"
+method = "diffuse RHF ($16s+13p+9d$, $[\\mathrm{Kr}]\\,4d$)"
+ref = "Zr_I4"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr IV"
+quantity = "I4"
+dst = "33.419"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Kr}]\\,4d_{3/2}$)"
+ref = "Zr_I4"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr V"
+quantity = "I5"
+dst = "79.555"
+method = "diffuse RHF ($16s+13p+9d$, $4p^6$)"
+ref = "Zr_I5"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr V"
+quantity = "I5"
+dst = "80.435"
+method = "5-channel $3:2$ pair CI ($16s+13p+9d$)"
+ref = "Zr_I5"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr VI"
+quantity = "I6"
+dst = "92.405"
+method = "diffuse RHF ($16s+13p+9d$, $4p^5$)"
+ref = "Zr_I6"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr VI"
+quantity = "I6"
+dst = "93.326"
+method = "5-channel $3:2$ pair CI ($16s+13p+9d$)"
+ref = "Zr_I6"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr VII"
+quantity = "I7"
+dst = "113.330"
+method = "diffuse RHF ($16s+13p+9d$, $4p^4$)"
+ref = "Zr_I7"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr VIII"
+quantity = "I8"
+dst = "133.862"
+method = "near-limit RHF ($13s+9p+6d$, $4p^3$)"
+ref = "Zr_I8"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr IX"
+quantity = "I9"
+dst = "151.169"
+method = "near-limit RHF ($13s+9p+6d$, $4p^2$)"
+ref = "Zr_I9"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr X"
+quantity = "I10"
+dst = "168.983"
+method = "near-limit RHF ($13s+9p+6d$, $4p$)"
+ref = "Zr_I10"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XI"
+quantity = "I11"
+dst = "208.970"
+method = "near-limit RHF ($13s+9p+6d$, $4s^2$)"
+ref = "Zr_I11"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XI"
+quantity = "I11"
+dst = "210.391"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Zr_I11"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XII"
+quantity = "I12"
+dst = "231.019"
+method = "near-limit RHF ($13s+9p+6d$, $4s$)"
+ref = "Zr_I12"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XIII"
+quantity = "I13"
+dst = "428.714"
+method = "near-limit RHF ($13s+9p+6d$, $3d^{10}$)"
+ref = "Zr_I13"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XIV"
+quantity = "I14"
+dst = "473.274"
+method = "near-limit RHF ($13s+9p+6d$, $3d^9$)"
+ref = "Zr_I14"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XV"
+quantity = "I15"
+dst = "522.811"
+method = "near-limit RHF ($13s+9p+6d$, $3d^8$)"
+ref = "Zr_I15"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XVI"
+quantity = "I16"
+dst = "573.995"
+method = "near-limit RHF ($13s+9p+6d$, $3d^7$)"
+ref = "Zr_I16"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XVII"
+quantity = "I17"
+dst = "623.071"
+method = "near-limit RHF ($13s+9p+6d$, $3d^6$)"
+ref = "Zr_I17"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XVIII"
+quantity = "I18"
+dst = "694.347"
+method = "near-limit RHF ($13s+9p+6d$, $3d^5$)"
+ref = "Zr_I18"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XIX"
+quantity = "I19"
+dst = "747.071"
+method = "near-limit RHF ($13s+9p+6d$, $3d^4$)"
+ref = "Zr_I19"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XX"
+quantity = "I20"
+dst = "805.100"
+method = "near-limit RHF ($13s+9p+6d$, $3d^3$)"
+ref = "Zr_I20"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXI"
+quantity = "I21"
+dst = "864.692"
+method = "near-limit RHF ($13s+9p+6d$, $3d^2$)"
+ref = "Zr_I21"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXII"
+quantity = "I22"
+dst = "921.730"
+method = "near-limit RHF ($13s+9p+6d$, $3d$)"
+ref = "Zr_I22"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXIII"
+quantity = "I23"
+dst = "1089.530"
+method = "near-limit RHF ($13s+9p+6d$, $3p^6$)"
+ref = "Zr_I23"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXIII"
+quantity = "I23"
+dst = "1092.969"
+method = "5-channel $3:2$ pair CI ($13s+9p+6d$)"
+ref = "Zr_I23"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXIV"
+quantity = "I24"
+dst = "1134.440"
+method = "near-limit RHF ($13s+9p+6d$, $3p^5$)"
+ref = "Zr_I24"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXIV"
+quantity = "I24"
+dst = "1137.699"
+method = "5-channel $3:2$ pair CI ($13s+9p+6d$)"
+ref = "Zr_I24"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXV"
+quantity = "I25"
+dst = "1202.499"
+method = "near-limit RHF ($13s+9p+6d$, $3p^4$)"
+ref = "Zr_I25"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXVI"
+quantity = "I26"
+dst = "1267.964"
+method = "near-limit RHF ($13s+9p+6d$, $3p^3$)"
+ref = "Zr_I26"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXVII"
+quantity = "I27"
+dst = "1322.994"
+method = "near-limit RHF ($13s+9p+6d$, $3p^2$)"
+ref = "Zr_I27"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXVIII"
+quantity = "I28"
+dst = "1378.794"
+method = "near-limit RHF ($13s+9p+6d$, $3p$)"
+ref = "Zr_I28"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXIX"
+quantity = "I29"
+dst = "1490.490"
+method = "near-limit RHF ($13s+9p+6d$, $3s^2$)"
+ref = "Zr_I29"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXIX"
+quantity = "I29"
+dst = "1494.268"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Zr_I29"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXX"
+quantity = "I30"
+dst = "1551.535"
+method = "near-limit RHF ($13s+9p+6d$, $3s$)"
+ref = "Zr_I30"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXI"
+quantity = "I31"
+dst = "3780.056"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zr_I31"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXI"
+quantity = "I31"
+dst = "3781.210"
+method = "5-channel $3:2$ pair CI ($5s+4p$)"
+ref = "Zr_I31"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXII"
+quantity = "I32"
+dst = "3914.456"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zr_I32"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXII"
+quantity = "I32"
+dst = "3915.433"
+method = "5-channel $3:2$ pair CI ($5s+4p$)"
+ref = "Zr_I32"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXIII"
+quantity = "I33"
+dst = "4113.619"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zr_I33"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXIV"
+quantity = "I34"
+dst = "4306.137"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zr_I34"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXV"
+quantity = "I35"
+dst = "4469.869"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zr_I35"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXVI"
+quantity = "I36"
+dst = "4636.029"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zr_I36"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXVII"
+quantity = "I37"
+dst = "4857.855"
+method = "single determinant"
+ref = "Zr_I37"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXVII"
+quantity = "I37"
+dst = "4870.734"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Zr_I37"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXVIII"
+quantity = "I38"
+dst = "5015.827"
+method = "near-limit RHF ($5s+4p$)"
+ref = "Zr_I38"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XXXIX"
+quantity = "I39"
+dst = "21092.930"
+method = "6-term Hylleraas + recoil"
+ref = "Zr_I39"
+summary = false
+
+[[row]]
+z = 40
+element = "Zr"
+ion = "Zr XL"
+quantity = "I40"
+dst = "22253.540"
+method = "Dirac $1s_{1/2}$"
+ref = "Zr_I40"
+summary = false

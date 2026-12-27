@@ -2353,4 +2353,127 @@ noncomputable abbrev nist_Zn_I8 : ℝ := 173.9
 /-- Zn IX I9: 203.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Zn_I9 : ℝ := 203.0
 
+/-- Zr- EA: 0.43328 eV (literature, fu2017). -/
+noncomputable abbrev nist_Zr_EA : ℝ := 0.43328
+
+/-- Zr I I1: 6.634126 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I1 : ℝ := 6.634126
+
+/-- Zr X I10: 172.02 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I10 : ℝ := 172.02
+
+/-- Zr XI I11: 214.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I11 : ℝ := 214.9
+
+/-- Zr XII I12: 236.252 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I12 : ℝ := 236.252
+
+/-- Zr XIII I13: 426.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I13 : ℝ := 426.0
+
+/-- Zr XIV I14: 470.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I14 : ℝ := 470.0
+
+/-- Zr XV I15: 520.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I15 : ℝ := 520.0
+
+/-- Zr XVI I16: 573.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I16 : ℝ := 573.0
+
+/-- Zr XVII I17: 622.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I17 : ℝ := 622.0
+
+/-- Zr XVIII I18: 690.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I18 : ℝ := 690.0
+
+/-- Zr XIX I19: 745.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I19 : ℝ := 745.0
+
+/-- Zr II I2: 13.13 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I2 : ℝ := 13.13
+
+/-- Zr XX I20: 803.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I20 : ℝ := 803.0
+
+/-- Zr XXI I21: 863.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I21 : ℝ := 863.0
+
+/-- Zr XXII I22: 922.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I22 : ℝ := 922.0
+
+/-- Zr XXIII I23: 1092.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I23 : ℝ := 1092.0
+
+/-- Zr XXIV I24: 1144.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I24 : ℝ := 1144.7
+
+/-- Zr XXV I25: 1205.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I25 : ℝ := 1205.4
+
+/-- Zr XXVI I26: 1277.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I26 : ℝ := 1277.0
+
+/-- Zr XXVII I27: 1344.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I27 : ℝ := 1344.0
+
+/-- Zr XXVIII I28: 1392.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I28 : ℝ := 1392.0
+
+/-- Zr XXIX I29: 1525.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I29 : ℝ := 1525.1
+
+/-- Zr III I3: 23.170 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I3 : ℝ := 23.170
+
+/-- Zr XXX I30: 1582.37 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I30 : ℝ := 1582.37
+
+/-- Zr XXXI I31: 3788.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I31 : ℝ := 3788.0
+
+/-- Zr XXXII I32: 3950.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I32 : ℝ := 3950.0
+
+/-- Zr XXXIII I33: 4127.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I33 : ℝ := 4127.0
+
+/-- Zr XXXIV I34: 4300.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I34 : ℝ := 4300.0
+
+/-- Zr XXXV I35: 4553.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I35 : ℝ := 4553.0
+
+/-- Zr XXXVI I36: 4744.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I36 : ℝ := 4744.0
+
+/-- Zr XXXVII I37: 4991.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I37 : ℝ := 4991.0
+
+/-- Zr XXXVIII I38: 5146.935 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I38 : ℝ := 5146.935
+
+/-- Zr XXXIX I39: 21516.471 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I39 : ℝ := 21516.471
+
+/-- Zr IV I4: 34.41836 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I4 : ℝ := 34.41836
+
+/-- Zr XL I40: 22236.712 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I40 : ℝ := 22236.712
+
+/-- Zr V I5: 80.348 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I5 : ℝ := 80.348
+
+/-- Zr VI I6: 96.38 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I6 : ℝ := 96.38
+
+/-- Zr VII I7: 112.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I7 : ℝ := 112.0
+
+/-- Zr VIII I8: 133.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I8 : ℝ := 133.7
+
+/-- Zr IX I9: 153.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Zr_I9 : ℝ := 153.0
+
 end DoubleSpacetimeTheory
