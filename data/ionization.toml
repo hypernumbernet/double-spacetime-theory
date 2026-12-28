@@ -12849,3 +12849,623 @@ dst = "24592.064"
 method = "Dirac $1s_{1/2}$"
 ref = "Mo_I42"
 summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc-"
+quantity = "EA"
+dst = "-0.6629"
+method = "near-limit RHF ($18s+14p+10d$, $4d^6 5s^2$, pre-corr.)"
+ref = "Tc_EA"
+summary = true
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc-"
+quantity = "EA"
+dst = "-1.2640"
+method = "RHF + 4c DCB ($4d$-expansion, pre-intra-$4d^6$ CI)"
+ref = "Tc_EA"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc I"
+quantity = "I1"
+dst = "5.290"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5 5s^2$)"
+ref = "Tc_I1"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc I"
+quantity = "I1"
+dst = "5.803"
+method = "RHF + $2\\times 2$ $\\{5s^2,5p^{*2}\\}$ CI"
+ref = "Tc_I1"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc I"
+quantity = "I1"
+dst = "6.064"
+method = "RHF + $\\{5s^2,5p^{*2}\\}$ CI + 4c DCB shift"
+ref = "Tc_I1"
+summary = true
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc II"
+quantity = "I2"
+dst = "13.710"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5 5s$)"
+ref = "Tc_I2"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc II"
+quantity = "I2"
+dst = "14.149"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^5 5s_{1/2}$)"
+ref = "Tc_I2"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc III"
+quantity = "I3"
+dst = "29.349"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Tc_I3"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc III"
+quantity = "I3"
+dst = "28.933"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Tc_I3"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc IV"
+quantity = "I4"
+dst = "42.181"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Tc_I4"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc IV"
+quantity = "I4"
+dst = "41.653"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Tc_I4"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc V"
+quantity = "I5"
+dst = "57.036"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Tc_I5"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc V"
+quantity = "I5"
+dst = "56.407"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Tc_I5"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc VI"
+quantity = "I6"
+dst = "72.870"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Tc_I6"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc VI"
+quantity = "I6"
+dst = "72.139"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Tc_I6"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc VII"
+quantity = "I7"
+dst = "88.452"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d$)"
+ref = "Tc_I7"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc VII"
+quantity = "I7"
+dst = "87.686"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d$)"
+ref = "Tc_I7"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc VIII"
+quantity = "I8"
+dst = "150.260"
+method = "near-limit RHF ($18s+14p+10d$, $4p^6$)"
+ref = "Tc_I8"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc VIII"
+quantity = "I8"
+dst = "151.394"
+method = "five-channel $3:2$ pair CI ($4p^6$)"
+ref = "Tc_I8"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc IX"
+quantity = "I9"
+dst = "169.030"
+method = "near-limit RHF ($18s+14p+10d$, $4p^5$)"
+ref = "Tc_I9"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc IX"
+quantity = "I9"
+dst = "170.033"
+method = "five-channel $3:2$ pair CI ($4p^5$)"
+ref = "Tc_I9"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc X"
+quantity = "I10"
+dst = "188.305"
+method = "near-limit RHF ($18s+14p+10d$, $4p^4$)"
+ref = "Tc_I10"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XI"
+quantity = "I11"
+dst = "215.764"
+method = "near-limit RHF ($18s+14p+10d$, $4p^3$)"
+ref = "Tc_I11"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XII"
+quantity = "I12"
+dst = "236.277"
+method = "near-limit RHF ($18s+14p+10d$, $4p^2$)"
+ref = "Tc_I12"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XIII"
+quantity = "I13"
+dst = "257.265"
+method = "near-limit RHF ($18s+14p+10d$, $4p$)"
+ref = "Tc_I13"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XIV"
+quantity = "I14"
+dst = "305.412"
+method = "near-limit RHF ($18s+14p+10d$, $4s^2$)"
+ref = "Tc_I14"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XIV"
+quantity = "I14"
+dst = "306.914"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Tc_I14"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XV"
+quantity = "I15"
+dst = "330.779"
+method = "near-limit RHF ($18s+14p+10d$, $4s$)"
+ref = "Tc_I15"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XVI"
+quantity = "I16"
+dst = "608.207"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{10}$)"
+ref = "Tc_I16"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XVII"
+quantity = "I17"
+dst = "659.508"
+method = "near-limit RHF ($18s+14p+10d$, $3d^9$)"
+ref = "Tc_I17"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XVIII"
+quantity = "I18"
+dst = "716.196"
+method = "near-limit RHF ($18s+14p+10d$, $3d^8$)"
+ref = "Tc_I18"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XIX"
+quantity = "I19"
+dst = "774.484"
+method = "near-limit RHF ($18s+14p+10d$, $3d^7$)"
+ref = "Tc_I19"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XX"
+quantity = "I20"
+dst = "830.176"
+method = "near-limit RHF ($18s+14p+10d$, $3d^6$)"
+ref = "Tc_I20"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXI"
+quantity = "I21"
+dst = "910.531"
+method = "near-limit RHF ($18s+14p+10d$, $3d^5$)"
+ref = "Tc_I21"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXII"
+quantity = "I22"
+dst = "969.811"
+method = "near-limit RHF ($18s+14p+10d$, $3d^4$)"
+ref = "Tc_I22"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXIII"
+quantity = "I23"
+dst = "1034.829"
+method = "near-limit RHF ($18s+14p+10d$, $3d^3$)"
+ref = "Tc_I23"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXIV"
+quantity = "I24"
+dst = "1101.393"
+method = "near-limit RHF ($18s+14p+10d$, $3d^2$)"
+ref = "Tc_I24"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXV"
+quantity = "I25"
+dst = "1164.942"
+method = "near-limit RHF ($18s+14p+10d$, $3d$)"
+ref = "Tc_I25"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXVI"
+quantity = "I26"
+dst = "1350.637"
+method = "near-limit RHF ($18s+14p+10d$, $3p^6$)"
+ref = "Tc_I26"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXVI"
+quantity = "I26"
+dst = "1353.151"
+method = "five-channel $3:2$ pair CI ($3p^6$)"
+ref = "Tc_I26"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXVII"
+quantity = "I27"
+dst = "1408.338"
+method = "near-limit RHF ($18s+14p+10d$, $3p^5$)"
+ref = "Tc_I27"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXVII"
+quantity = "I27"
+dst = "1410.576"
+method = "five-channel $3:2$ pair CI ($3p^5$)"
+ref = "Tc_I27"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXVIII"
+quantity = "I28"
+dst = "1466.797"
+method = "near-limit RHF ($18s+14p+10d$, $3p^4$)"
+ref = "Tc_I28"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXIX"
+quantity = "I29"
+dst = "1546.815"
+method = "near-limit RHF ($18s+14p+10d$, $3p^3$)"
+ref = "Tc_I29"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXX"
+quantity = "I30"
+dst = "1607.158"
+method = "near-limit RHF ($18s+14p+10d$, $3p^2$)"
+ref = "Tc_I30"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXI"
+quantity = "I31"
+dst = "1668.268"
+method = "near-limit RHF ($18s+14p+10d$, $3p$)"
+ref = "Tc_I31"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXII"
+quantity = "I32"
+dst = "1790.764"
+method = "near-limit RHF ($18s+14p+10d$, $3s^2$)"
+ref = "Tc_I32"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXII"
+quantity = "I32"
+dst = "1794.785"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Tc_I32"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXIII"
+quantity = "I33"
+dst = "1857.259"
+method = "near-limit RHF ($18s+14p+10d$, $3s$)"
+ref = "Tc_I33"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXIV"
+quantity = "I34"
+dst = "4493.343"
+method = "near-limit RHF ($18s+14p+10d$, $2p^6$)"
+ref = "Tc_I34"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXIV"
+quantity = "I34"
+dst = "4494.408"
+method = "five-channel $3:2$ pair CI ($2p^6$)"
+ref = "Tc_I34"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXV"
+quantity = "I35"
+dst = "4661.938"
+method = "near-limit RHF ($18s+14p+10d$, $2p^5$)"
+ref = "Tc_I35"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXV"
+quantity = "I35"
+dst = "4662.839"
+method = "five-channel $3:2$ pair CI ($2p^5$)"
+ref = "Tc_I35"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXVI"
+quantity = "I36"
+dst = "4832.933"
+method = "near-limit RHF ($18s+14p+10d$, $2p^4$)"
+ref = "Tc_I36"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXVII"
+quantity = "I37"
+dst = "5063.957"
+method = "near-limit RHF ($18s+14p+10d$, $2p^3$)"
+ref = "Tc_I37"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXVIII"
+quantity = "I38"
+dst = "5241.089"
+method = "near-limit RHF ($18s+14p+10d$, $2p^2$)"
+ref = "Tc_I38"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XXXIX"
+quantity = "I39"
+dst = "5420.646"
+method = "near-limit RHF ($18s+14p+10d$, $2p$)"
+ref = "Tc_I39"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XL"
+quantity = "I40"
+dst = "5660.125"
+method = "single determinant"
+ref = "Tc_I40"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XL"
+quantity = "I40"
+dst = "5673.968"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Tc_I40"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XLI"
+quantity = "I41"
+dst = "5830.417"
+method = "near-limit RHF ($18s+14p+10d$, $2s$)"
+ref = "Tc_I41"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XLII"
+quantity = "I42"
+dst = "24429.720"
+method = "6-term Hylleraas + recoil"
+ref = "Tc_I42"
+summary = false
+
+[[row]]
+z = 43
+element = "Tc"
+ion = "Tc XLIII"
+quantity = "I43"
+dst = "25808.534"
+method = "Dirac $1s_{1/2}$"
+ref = "Tc_I43"
+summary = false

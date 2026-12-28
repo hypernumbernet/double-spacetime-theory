@@ -2257,6 +2257,138 @@ noncomputable abbrev nist_Sr_I8 : ℝ := 121.21
 /-- Sr IX I9: 158.33 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Sr_I9 : ℝ := 158.33
 
+/-- Tc- EA: 0.55 eV (literature, hotop1985). -/
+noncomputable abbrev nist_Tc_EA : ℝ := 0.55
+
+/-- Tc I I1: 7.11938 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I1 : ℝ := 7.11938
+
+/-- Tc X I10: 189.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I10 : ℝ := 189.9
+
+/-- Tc XI I11: 214.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I11 : ℝ := 214.0
+
+/-- Tc XII I12: 239.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I12 : ℝ := 239.0
+
+/-- Tc XIII I13: 262.08 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I13 : ℝ := 262.08
+
+/-- Tc XIV I14: 311.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I14 : ℝ := 311.0
+
+/-- Tc XV I15: 338.55 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I15 : ℝ := 338.55
+
+/-- Tc XVI I16: 604.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I16 : ℝ := 604.0
+
+/-- Tc XVII I17: 655.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I17 : ℝ := 655.0
+
+/-- Tc XVIII I18: 713.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I18 : ℝ := 713.0
+
+/-- Tc XIX I19: 773.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I19 : ℝ := 773.0
+
+/-- Tc II I2: 15.26 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I2 : ℝ := 15.26
+
+/-- Tc XX I20: 829.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I20 : ℝ := 829.0
+
+/-- Tc XXI I21: 904.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I21 : ℝ := 904.0
+
+/-- Tc XXII I22: 968.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I22 : ℝ := 968.0
+
+/-- Tc XXIII I23: 1032.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I23 : ℝ := 1032.0
+
+/-- Tc XXIV I24: 1102.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I24 : ℝ := 1102.0
+
+/-- Tc XXV I25: 1166.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I25 : ℝ := 1166.0
+
+/-- Tc XXVI I26: 1354.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I26 : ℝ := 1354.0
+
+/-- Tc XXVII I27: 1411.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I27 : ℝ := 1411.6
+
+/-- Tc XXVIII I28: 1479.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I28 : ℝ := 1479.5
+
+/-- Tc XXIX I29: 1559.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I29 : ℝ := 1559.0
+
+/-- Tc III I3: 29.55 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I3 : ℝ := 29.55
+
+/-- Tc XXX I30: 1638.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I30 : ℝ := 1638.0
+
+/-- Tc XXXI I31: 1689.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I31 : ℝ := 1689.0
+
+/-- Tc XXXII I32: 1838.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I32 : ℝ := 1838.0
+
+/-- Tc XXXIII I33: 1900.28 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I33 : ℝ := 1900.28
+
+/-- Tc XXXIV I34: 4505.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I34 : ℝ := 4505.0
+
+/-- Tc XXXV I35: 4681.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I35 : ℝ := 4681.0
+
+/-- Tc XXXVI I36: 4874.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I36 : ℝ := 4874.0
+
+/-- Tc XXXVII I37: 5060.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I37 : ℝ := 5060.0
+
+/-- Tc XXXVIII I38: 5361.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I38 : ℝ := 5361.0
+
+/-- Tc XXXIX I39: 5570.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I39 : ℝ := 5570.0
+
+/-- Tc IV I4: 41.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I4 : ℝ := 41.0
+
+/-- Tc XL I40: 5838.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I40 : ℝ := 5838.0
+
+/-- Tc XLI I41: 6008.391 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I41 : ℝ := 6008.391
+
+/-- Tc XLII I42: 25004.531 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I42 : ℝ := 25004.531
+
+/-- Tc XLIII I43: 25787.047 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I43 : ℝ := 25787.047
+
+/-- Tc V I5: 57.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I5 : ℝ := 57.0
+
+/-- Tc VI I6: 72.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I6 : ℝ := 72.0
+
+/-- Tc VII I7: 88.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I7 : ℝ := 88.0
+
+/-- Tc VIII I8: 150.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I8 : ℝ := 150.0
+
+/-- Tc IX I9: 169.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tc_I9 : ℝ := 169.0
+
 /-- Ti- EA: 0.07554 eV (literature, tang2018). -/
 noncomputable abbrev nist_Ti_EA : ℝ := 0.07554
 
