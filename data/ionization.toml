@@ -13469,3 +13469,643 @@ dst = "25808.534"
 method = "Dirac $1s_{1/2}$"
 ref = "Tc_I43"
 summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru-"
+quantity = "EA"
+dst = "-0.2995"
+method = "diffuse RHF ($20s+16p+12d$, $4d^7 5s^2$, pre-CI)"
+ref = "Ru_EA"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru-"
+quantity = "EA"
+dst = "0.1874"
+method = "RHF + $2\\times 2$ $\\{5s^2,5p^{*2}\\}$ CI ($4d^7 5s^2$)"
+ref = "Ru_EA"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru-"
+quantity = "EA"
+dst = "0.2655"
+method = "RHF + $\\{5s^2,5p^{*2}\\}$ CI + 4c DCB ($5s_{1/2}$ bound)"
+ref = "Ru_EA"
+summary = true
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru I"
+quantity = "I1"
+dst = "5.920"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^7 5s$)"
+ref = "Ru_I1"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru I"
+quantity = "I1"
+dst = "6.258"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^7 5s_{1/2}$)"
+ref = "Ru_I1"
+summary = true
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru II"
+quantity = "I2"
+dst = "15.172"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^7$)"
+ref = "Ru_I2"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru II"
+quantity = "I2"
+dst = "14.856"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^7$)"
+ref = "Ru_I2"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru III"
+quantity = "I3"
+dst = "26.778"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^6$)"
+ref = "Ru_I3"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru III"
+quantity = "I3"
+dst = "26.330"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^6$)"
+ref = "Ru_I3"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru IV"
+quantity = "I4"
+dst = "45.686"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Ru_I4"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru IV"
+quantity = "I4"
+dst = "45.123"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Ru_I4"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru V"
+quantity = "I5"
+dst = "60.070"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Ru_I5"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru V"
+quantity = "I5"
+dst = "59.407"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Ru_I5"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru VI"
+quantity = "I6"
+dst = "76.469"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Ru_I6"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru VI"
+quantity = "I6"
+dst = "75.714"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Ru_I6"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru VII"
+quantity = "I7"
+dst = "93.769"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Ru_I7"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru VII"
+quantity = "I7"
+dst = "92.917"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Ru_I7"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru VIII"
+quantity = "I8"
+dst = "110.669"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d$)"
+ref = "Ru_I8"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru VIII"
+quantity = "I8"
+dst = "109.785"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d$)"
+ref = "Ru_I8"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru IX"
+quantity = "I9"
+dst = "177.551"
+method = "near-limit RHF ($18s+14p+10d$, $4p^6$)"
+ref = "Ru_I9"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru IX"
+quantity = "I9"
+dst = "178.712"
+method = "five-channel $3:2$ pair CI ($4p^6$)"
+ref = "Ru_I9"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru X"
+quantity = "I10"
+dst = "197.413"
+method = "near-limit RHF ($18s+14p+10d$, $4p^5$)"
+ref = "Ru_I10"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru X"
+quantity = "I10"
+dst = "198.433"
+method = "five-channel $3:2$ pair CI ($4p^5$)"
+ref = "Ru_I10"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XI"
+quantity = "I11"
+dst = "217.764"
+method = "near-limit RHF ($18s+14p+10d$, $4p^4$)"
+ref = "Ru_I11"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XII"
+quantity = "I12"
+dst = "246.651"
+method = "near-limit RHF ($18s+14p+10d$, $4p^3$)"
+ref = "Ru_I12"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XIII"
+quantity = "I13"
+dst = "268.209"
+method = "near-limit RHF ($18s+14p+10d$, $4p^2$)"
+ref = "Ru_I13"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XIV"
+quantity = "I14"
+dst = "290.231"
+method = "near-limit RHF ($18s+14p+10d$, $4p$)"
+ref = "Ru_I14"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XV"
+quantity = "I15"
+dst = "341.075"
+method = "near-limit RHF ($18s+14p+10d$, $4s^2$)"
+ref = "Ru_I15"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XV"
+quantity = "I15"
+dst = "342.621"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Ru_I15"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XVI"
+quantity = "I16"
+dst = "367.533"
+method = "near-limit RHF ($18s+14p+10d$, $4s$)"
+ref = "Ru_I16"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XVII"
+quantity = "I17"
+dst = "674.229"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{10}$)"
+ref = "Ru_I17"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XVIII"
+quantity = "I18"
+dst = "727.752"
+method = "near-limit RHF ($18s+14p+10d$, $3d^9$)"
+ref = "Ru_I18"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XIX"
+quantity = "I19"
+dst = "786.802"
+method = "near-limit RHF ($18s+14p+10d$, $3d^8$)"
+ref = "Ru_I19"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XX"
+quantity = "I20"
+dst = "847.442"
+method = "near-limit RHF ($18s+14p+10d$, $3d^7$)"
+ref = "Ru_I20"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXI"
+quantity = "I21"
+dst = "905.327"
+method = "near-limit RHF ($18s+14p+10d$, $3d^6$)"
+ref = "Ru_I21"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXII"
+quantity = "I22"
+dst = "988.697"
+method = "near-limit RHF ($18s+14p+10d$, $3d^5$)"
+ref = "Ru_I22"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXIII"
+quantity = "I23"
+dst = "1050.156"
+method = "near-limit RHF ($18s+14p+10d$, $3d^4$)"
+ref = "Ru_I23"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXIV"
+quantity = "I24"
+dst = "1117.496"
+method = "near-limit RHF ($18s+14p+10d$, $3d^3$)"
+ref = "Ru_I24"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXV"
+quantity = "I25"
+dst = "1186.377"
+method = "near-limit RHF ($18s+14p+10d$, $3d^2$)"
+ref = "Ru_I25"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXVI"
+quantity = "I26"
+dst = "1252.089"
+method = "near-limit RHF ($18s+14p+10d$, $3d$)"
+ref = "Ru_I26"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXVII"
+quantity = "I27"
+dst = "1443.731"
+method = "near-limit RHF ($18s+14p+10d$, $3p^6$)"
+ref = "Ru_I27"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXVII"
+quantity = "I27"
+dst = "1446.247"
+method = "five-channel $3:2$ pair CI ($3p^6$)"
+ref = "Ru_I27"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXVIII"
+quantity = "I28"
+dst = "1503.206"
+method = "near-limit RHF ($18s+14p+10d$, $3p^5$)"
+ref = "Ru_I28"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXVIII"
+quantity = "I28"
+dst = "1505.434"
+method = "five-channel $3:2$ pair CI ($3p^5$)"
+ref = "Ru_I28"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXIX"
+quantity = "I29"
+dst = "1563.437"
+method = "near-limit RHF ($18s+14p+10d$, $3p^4$)"
+ref = "Ru_I29"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXX"
+quantity = "I30"
+dst = "1645.818"
+method = "near-limit RHF ($18s+14p+10d$, $3p^3$)"
+ref = "Ru_I30"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXI"
+quantity = "I31"
+dst = "1707.931"
+method = "near-limit RHF ($18s+14p+10d$, $3p^2$)"
+ref = "Ru_I31"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXII"
+quantity = "I32"
+dst = "1770.810"
+method = "near-limit RHF ($18s+14p+10d$, $3p$)"
+ref = "Ru_I32"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXIII"
+quantity = "I33"
+dst = "1896.903"
+method = "near-limit RHF ($18s+14p+10d$, $3s^2$)"
+ref = "Ru_I33"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXIII"
+quantity = "I33"
+dst = "1901.019"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Ru_I33"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXIV"
+quantity = "I34"
+dst = "1965.214"
+method = "near-limit RHF ($18s+14p+10d$, $3s$)"
+ref = "Ru_I34"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXV"
+quantity = "I35"
+dst = "4744.706"
+method = "near-limit RHF ($18s+14p+10d$, $2p^6$)"
+ref = "Ru_I35"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXV"
+quantity = "I35"
+dst = "4745.767"
+method = "five-channel $3:2$ pair CI ($2p^6$)"
+ref = "Ru_I35"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXVI"
+quantity = "I36"
+dst = "4917.773"
+method = "near-limit RHF ($18s+14p+10d$, $2p^5$)"
+ref = "Ru_I36"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXVI"
+quantity = "I36"
+dst = "4918.669"
+method = "five-channel $3:2$ pair CI ($2p^5$)"
+ref = "Ru_I36"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXVII"
+quantity = "I37"
+dst = "5093.238"
+method = "near-limit RHF ($18s+14p+10d$, $2p^4$)"
+ref = "Ru_I37"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXVIII"
+quantity = "I38"
+dst = "5330.166"
+method = "near-limit RHF ($18s+14p+10d$, $2p^3$)"
+ref = "Ru_I38"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XXXIX"
+quantity = "I39"
+dst = "5511.766"
+method = "near-limit RHF ($18s+14p+10d$, $2p^2$)"
+ref = "Ru_I39"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XL"
+quantity = "I40"
+dst = "5695.791"
+method = "near-limit RHF ($18s+14p+10d$, $2p$)"
+ref = "Ru_I40"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XLI"
+quantity = "I41"
+dst = "5941.130"
+method = "single determinant"
+ref = "Ru_I41"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XLI"
+quantity = "I41"
+dst = "5955.292"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ru_I41"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XLII"
+quantity = "I42"
+dst = "6115.516"
+method = "near-limit RHF ($18s+14p+10d$, $2s$)"
+ref = "Ru_I42"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XLIII"
+quantity = "I43"
+dst = "25596.404"
+method = "6-term Hylleraas + recoil"
+ref = "Ru_I43"
+summary = false
+
+[[row]]
+z = 44
+element = "Ru"
+ion = "Ru XLIV"
+quantity = "I44"
+dst = "27056.797"
+method = "Dirac $1s_{1/2}$"
+ref = "Ru_I44"
+summary = false
