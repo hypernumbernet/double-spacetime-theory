@@ -7,6 +7,150 @@ import Mathlib.Basic.Real.Basic
 
 namespace DoubleSpacetimeTheory
 
+/-- Ag- EA: 1.30447 eV (literature, bilodeau1998). -/
+noncomputable abbrev nist_Ag_EA : ℝ := 1.30447
+
+/-- Ag I I1: 7.576234 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I1 : ℝ := 7.576234
+
+/-- Ag X I10: 167.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I10 : ℝ := 167.0
+
+/-- Ag XI I11: 188.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I11 : ℝ := 188.0
+
+/-- Ag XII I12: 271.46 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I12 : ℝ := 271.46
+
+/-- Ag XIII I13: 294.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I13 : ℝ := 294.0
+
+/-- Ag XIV I14: 321.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I14 : ℝ := 321.0
+
+/-- Ag XV I15: 347.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I15 : ℝ := 347.0
+
+/-- Ag XVI I16: 381.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I16 : ℝ := 381.0
+
+/-- Ag XVII I17: 408.43 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I17 : ℝ := 408.43
+
+/-- Ag XVIII I18: 469.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I18 : ℝ := 469.0
+
+/-- Ag XIX I19: 500.87 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I19 : ℝ := 500.87
+
+/-- Ag II I2: 21.4844 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I2 : ℝ := 21.4844
+
+/-- Ag XX I20: 885.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I20 : ℝ := 885.0
+
+/-- Ag XXI I21: 946.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I21 : ℝ := 946.0
+
+/-- Ag XXII I22: 1013.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I22 : ℝ := 1013.0
+
+/-- Ag XXIII I23: 1082.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I23 : ℝ := 1082.0
+
+/-- Ag XXIV I24: 1149.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I24 : ℝ := 1149.0
+
+/-- Ag XXV I25: 1231.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I25 : ℝ := 1231.0
+
+/-- Ag XXVI I26: 1308.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I26 : ℝ := 1308.0
+
+/-- Ag XXVII I27: 1382.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I27 : ℝ := 1382.0
+
+/-- Ag XXVIII I28: 1460.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I28 : ℝ := 1460.0
+
+/-- Ag XXIX I29: 1535.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I29 : ℝ := 1535.0
+
+/-- Ag III I3: 34.83 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I3 : ℝ := 34.83
+
+/-- Ag XXX I30: 1746.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I30 : ℝ := 1746.6
+
+/-- Ag XXXI I31: 1810.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I31 : ℝ := 1810.5
+
+/-- Ag XXXII I32: 1888.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I32 : ℝ := 1888.0
+
+/-- Ag XXXIII I33: 1978.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I33 : ℝ := 1978.7
+
+/-- Ag XXXIV I34: 2077.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I34 : ℝ := 2077.1
+
+/-- Ag XXXV I35: 2131.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I35 : ℝ := 2131.3
+
+/-- Ag XXXVI I36: 2302.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I36 : ℝ := 2302.2
+
+/-- Ag XXXVII I37: 2371.99 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I37 : ℝ := 2371.99
+
+/-- Ag XXXVIII I38: 5558.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I38 : ℝ := 5558.1
+
+/-- Ag XXXIX I39: 5753.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I39 : ℝ := 5753.4
+
+/-- Ag IV I4: 49.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I4 : ℝ := 49.0
+
+/-- Ag XL I40: 5966.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I40 : ℝ := 5966.2
+
+/-- Ag XLI I41: 6169.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I41 : ℝ := 6169.6
+
+/-- Ag XLII I42: 6551.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I42 : ℝ := 6551.4
+
+/-- Ag XLIII I43: 6784.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I43 : ℝ := 6784.5
+
+/-- Ag XLIV I44: 7082.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I44 : ℝ := 7082.1
+
+/-- Ag XLV I45: 7271.298 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I45 : ℝ := 7271.298
+
+/-- Ag XLVI I46: 30097.318 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I46 : ℝ := 30097.318
+
+/-- Ag XLVII I47: 30965.780 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I47 : ℝ := 30965.780
+
+/-- Ag V I5: 65.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I5 : ℝ := 65.0
+
+/-- Ag VI I6: 82.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I6 : ℝ := 82.0
+
+/-- Ag VII I7: 106.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I7 : ℝ := 106.0
+
+/-- Ag VIII I8: 125.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I8 : ℝ := 125.0
+
+/-- Ag IX I9: 145.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ag_I9 : ℝ := 145.1
+
 /-- Al- EA: 0.432830 eV (literature, scheer1998). -/
 noncomputable abbrev nist_Al_EA : ℝ := 0.432830
 

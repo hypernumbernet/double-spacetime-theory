@@ -1,0 +1,431 @@
+[[quantity]]
+id = "Ag_I1"
+ion = "Ag I"
+quantity = "I1"
+value = "7.576234"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I2"
+ion = "Ag II"
+quantity = "I2"
+value = "21.4844"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I3"
+ion = "Ag III"
+quantity = "I3"
+value = "34.83"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I4"
+ion = "Ag IV"
+quantity = "I4"
+value = "49.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I5"
+ion = "Ag V"
+quantity = "I5"
+value = "65.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I6"
+ion = "Ag VI"
+quantity = "I6"
+value = "82.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I7"
+ion = "Ag VII"
+quantity = "I7"
+value = "106.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I8"
+ion = "Ag VIII"
+quantity = "I8"
+value = "125.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I9"
+ion = "Ag IX"
+quantity = "I9"
+value = "145.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I10"
+ion = "Ag X"
+quantity = "I10"
+value = "167.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I11"
+ion = "Ag XI"
+quantity = "I11"
+value = "188.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I12"
+ion = "Ag XII"
+quantity = "I12"
+value = "271.46"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I13"
+ion = "Ag XIII"
+quantity = "I13"
+value = "294.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I14"
+ion = "Ag XIV"
+quantity = "I14"
+value = "321.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I15"
+ion = "Ag XV"
+quantity = "I15"
+value = "347.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I16"
+ion = "Ag XVI"
+quantity = "I16"
+value = "381.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I17"
+ion = "Ag XVII"
+quantity = "I17"
+value = "408.43"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I18"
+ion = "Ag XVIII"
+quantity = "I18"
+value = "469.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I19"
+ion = "Ag XIX"
+quantity = "I19"
+value = "500.87"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I20"
+ion = "Ag XX"
+quantity = "I20"
+value = "885.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I21"
+ion = "Ag XXI"
+quantity = "I21"
+value = "946.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I22"
+ion = "Ag XXII"
+quantity = "I22"
+value = "1013.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I23"
+ion = "Ag XXIII"
+quantity = "I23"
+value = "1082.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I24"
+ion = "Ag XXIV"
+quantity = "I24"
+value = "1149.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I25"
+ion = "Ag XXV"
+quantity = "I25"
+value = "1231.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I26"
+ion = "Ag XXVI"
+quantity = "I26"
+value = "1308.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I27"
+ion = "Ag XXVII"
+quantity = "I27"
+value = "1382.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I28"
+ion = "Ag XXVIII"
+quantity = "I28"
+value = "1460.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I29"
+ion = "Ag XXIX"
+quantity = "I29"
+value = "1535.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I30"
+ion = "Ag XXX"
+quantity = "I30"
+value = "1746.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I31"
+ion = "Ag XXXI"
+quantity = "I31"
+value = "1810.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I32"
+ion = "Ag XXXII"
+quantity = "I32"
+value = "1888.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I33"
+ion = "Ag XXXIII"
+quantity = "I33"
+value = "1978.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I34"
+ion = "Ag XXXIV"
+quantity = "I34"
+value = "2077.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I35"
+ion = "Ag XXXV"
+quantity = "I35"
+value = "2131.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I36"
+ion = "Ag XXXVI"
+quantity = "I36"
+value = "2302.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I37"
+ion = "Ag XXXVII"
+quantity = "I37"
+value = "2371.99"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I38"
+ion = "Ag XXXVIII"
+quantity = "I38"
+value = "5558.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I39"
+ion = "Ag XXXIX"
+quantity = "I39"
+value = "5753.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I40"
+ion = "Ag XL"
+quantity = "I40"
+value = "5966.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I41"
+ion = "Ag XLI"
+quantity = "I41"
+value = "6169.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I42"
+ion = "Ag XLII"
+quantity = "I42"
+value = "6551.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I43"
+ion = "Ag XLIII"
+quantity = "I43"
+value = "6784.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I44"
+ion = "Ag XLIV"
+quantity = "I44"
+value = "7082.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I45"
+ion = "Ag XLV"
+quantity = "I45"
+value = "7271.298"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I46"
+ion = "Ag XLVI"
+quantity = "I46"
+value = "30097.318"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_I47"
+ion = "Ag XLVII"
+quantity = "I47"
+value = "30965.780"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ag_EA"
+ion = "Ag-"
+quantity = "EA"
+value = "1.30447"
+unit = "eV"
+kind = "literature"
+cite = "bilodeau1998"

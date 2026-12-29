@@ -15439,3 +15439,703 @@ dst = "29649.684"
 method = "Dirac $1s_{1/2}$"
 ref = "Pd_I46"
 summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag-"
+quantity = "EA"
+dst = "0.0431"
+method = "diffuse RHF ($20s+16p+12d$, $4d^{10} 5s^2$, bound)"
+ref = "Ag_EA"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag-"
+quantity = "EA"
+dst = "0.2434"
+method = "diffuse RHF + $\\{5s^2,5p^{*2}\\}$ CI ($4d^{10} 5s^2$)"
+ref = "Ag_EA"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag-"
+quantity = "EA"
+dst = "0.3252"
+method = "RHF + $\\{5s^2,5p^{*2}\\}$ CI + 4c DCB ($5s_{1/2}^2$ bound)"
+ref = "Ag_EA"
+summary = true
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag I"
+quantity = "I1"
+dst = "5.909"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s$)"
+ref = "Ag_I1"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag I"
+quantity = "I1"
+dst = "6.339"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^{10} 5s_{1/2}$)"
+ref = "Ag_I1"
+summary = true
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag II"
+quantity = "I2"
+dst = "20.308"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10}$)"
+ref = "Ag_I2"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag II"
+quantity = "I2"
+dst = "19.893"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^{10}$)"
+ref = "Ag_I2"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag III"
+quantity = "I3"
+dst = "33.598"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^9$)"
+ref = "Ag_I3"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag III"
+quantity = "I3"
+dst = "33.040"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^9$)"
+ref = "Ag_I3"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag IV"
+quantity = "I4"
+dst = "49.250"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^8$)"
+ref = "Ag_I4"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag IV"
+quantity = "I4"
+dst = "48.567"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^8$)"
+ref = "Ag_I4"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag V"
+quantity = "I5"
+dst = "66.024"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^7$)"
+ref = "Ag_I5"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag V"
+quantity = "I5"
+dst = "65.232"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^7$)"
+ref = "Ag_I5"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag VI"
+quantity = "I6"
+dst = "82.490"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^6$)"
+ref = "Ag_I6"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag VI"
+quantity = "I6"
+dst = "81.599"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^6$)"
+ref = "Ag_I6"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag VII"
+quantity = "I7"
+dst = "107.479"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Ag_I7"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag VII"
+quantity = "I7"
+dst = "106.500"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Ag_I7"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag VIII"
+quantity = "I8"
+dst = "125.976"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Ag_I8"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag VIII"
+quantity = "I8"
+dst = "124.918"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Ag_I8"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag IX"
+quantity = "I9"
+dst = "146.591"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Ag_I9"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag IX"
+quantity = "I9"
+dst = "145.462"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Ag_I9"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag X"
+quantity = "I10"
+dst = "167.971"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Ag_I10"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag X"
+quantity = "I10"
+dst = "166.759"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Ag_I10"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XI"
+quantity = "I11"
+dst = "188.617"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d$)"
+ref = "Ag_I11"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XI"
+quantity = "I11"
+dst = "187.380"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d$)"
+ref = "Ag_I11"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XII"
+quantity = "I12"
+dst = "270.289"
+method = "near-limit RHF ($18s+14p+10d$, $4p^6$)"
+ref = "Ag_I12"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XII"
+quantity = "I12"
+dst = "271.407"
+method = "five-channel $3:2$ pair CI ($4p^6$)"
+ref = "Ag_I12"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XIII"
+quantity = "I13"
+dst = "293.336"
+method = "near-limit RHF ($18s+14p+10d$, $4p^5$)"
+ref = "Ag_I13"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XIII"
+quantity = "I13"
+dst = "294.333"
+method = "five-channel $3:2$ pair CI ($4p^5$)"
+ref = "Ag_I13"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XIV"
+quantity = "I14"
+dst = "316.843"
+method = "near-limit RHF ($18s+14p+10d$, $4p^4$)"
+ref = "Ag_I14"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XV"
+quantity = "I15"
+dst = "349.923"
+method = "near-limit RHF ($18s+14p+10d$, $4p^3$)"
+ref = "Ag_I15"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XVI"
+quantity = "I16"
+dst = "374.559"
+method = "near-limit RHF ($18s+14p+10d$, $4p^2$)"
+ref = "Ag_I16"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XVII"
+quantity = "I17"
+dst = "399.639"
+method = "near-limit RHF ($18s+14p+10d$, $4p$)"
+ref = "Ag_I17"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XVIII"
+quantity = "I18"
+dst = "458.532"
+method = "near-limit RHF ($18s+14p+10d$, $4s^2$)"
+ref = "Ag_I18"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XVIII"
+quantity = "I18"
+dst = "460.193"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Ag_I18"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XIX"
+quantity = "I19"
+dst = "488.223"
+method = "near-limit RHF ($18s+14p+10d$, $4s$)"
+ref = "Ag_I19"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XX"
+quantity = "I20"
+dst = "890.757"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{10}$)"
+ref = "Ag_I20"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXI"
+quantity = "I21"
+dst = "950.900"
+method = "near-limit RHF ($18s+14p+10d$, $3d^9$)"
+ref = "Ag_I21"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXII"
+quantity = "I22"
+dst = "1016.994"
+method = "near-limit RHF ($18s+14p+10d$, $3d^8$)"
+ref = "Ag_I22"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXIII"
+quantity = "I23"
+dst = "1084.655"
+method = "near-limit RHF ($18s+14p+10d$, $3d^7$)"
+ref = "Ag_I23"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXIV"
+quantity = "I24"
+dst = "1149.093"
+method = "near-limit RHF ($18s+14p+10d$, $3d^6$)"
+ref = "Ag_I24"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXV"
+quantity = "I25"
+dst = "1241.476"
+method = "near-limit RHF ($18s+14p+10d$, $3d^5$)"
+ref = "Ag_I25"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXVI"
+quantity = "I26"
+dst = "1309.451"
+method = "near-limit RHF ($18s+14p+10d$, $3d^4$)"
+ref = "Ag_I26"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXVII"
+quantity = "I27"
+dst = "1383.741"
+method = "near-limit RHF ($18s+14p+10d$, $3d^3$)"
+ref = "Ag_I27"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXVIII"
+quantity = "I28"
+dst = "1459.557"
+method = "near-limit RHF ($18s+14p+10d$, $3d^2$)"
+ref = "Ag_I28"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXIX"
+quantity = "I29"
+dst = "1531.747"
+method = "near-limit RHF ($18s+14p+10d$, $3d$)"
+ref = "Ag_I29"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXX"
+quantity = "I30"
+dst = "1741.187"
+method = "near-limit RHF ($18s+14p+10d$, $3p^6$)"
+ref = "Ag_I30"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXX"
+quantity = "I30"
+dst = "1743.675"
+method = "five-channel $3:2$ pair CI ($3p^6$)"
+ref = "Ag_I30"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXI"
+quantity = "I31"
+dst = "1805.979"
+method = "near-limit RHF ($18s+14p+10d$, $3p^5$)"
+ref = "Ag_I31"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXI"
+quantity = "I31"
+dst = "1808.186"
+method = "five-channel $3:2$ pair CI ($3p^5$)"
+ref = "Ag_I31"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXII"
+quantity = "I32"
+dst = "1871.524"
+method = "near-limit RHF ($18s+14p+10d$, $3p^4$)"
+ref = "Ag_I32"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXIII"
+quantity = "I33"
+dst = "1960.987"
+method = "near-limit RHF ($18s+14p+10d$, $3p^3$)"
+ref = "Ag_I33"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXIV"
+quantity = "I34"
+dst = "2028.406"
+method = "near-limit RHF ($18s+14p+10d$, $3p^2$)"
+ref = "Ag_I34"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXV"
+quantity = "I35"
+dst = "2096.589"
+method = "near-limit RHF ($18s+14p+10d$, $3p$)"
+ref = "Ag_I35"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXVI"
+quantity = "I36"
+dst = "2233.472"
+method = "near-limit RHF ($18s+14p+10d$, $3s^2$)"
+ref = "Ag_I36"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXVI"
+quantity = "I36"
+dst = "2237.878"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Ag_I36"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXVII"
+quantity = "I37"
+dst = "2307.226"
+method = "near-limit RHF ($18s+14p+10d$, $3s$)"
+ref = "Ag_I37"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXVIII"
+quantity = "I38"
+dst = "5539.622"
+method = "near-limit RHF ($18s+14p+10d$, $2p^6$)"
+ref = "Ag_I38"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXVIII"
+quantity = "I38"
+dst = "5540.047"
+method = "five-channel $3:2$ pair CI ($2p^6$)"
+ref = "Ag_I38"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXIX"
+quantity = "I39"
+dst = "5726.101"
+method = "near-limit RHF ($18s+14p+10d$, $2p^5$)"
+ref = "Ag_I39"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XXXIX"
+quantity = "I39"
+dst = "5726.467"
+method = "five-channel $3:2$ pair CI ($2p^5$)"
+ref = "Ag_I39"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XL"
+quantity = "I40"
+dst = "5914.974"
+method = "near-limit RHF ($18s+14p+10d$, $2p^4$)"
+ref = "Ag_I40"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XLI"
+quantity = "I41"
+dst = "6169.615"
+method = "near-limit RHF ($18s+14p+10d$, $2p^3$)"
+ref = "Ag_I41"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XLII"
+quantity = "I42"
+dst = "6364.617"
+method = "near-limit RHF ($18s+14p+10d$, $2p^2$)"
+ref = "Ag_I42"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XLIII"
+quantity = "I43"
+dst = "6562.041"
+method = "near-limit RHF ($18s+14p+10d$, $2p$)"
+ref = "Ag_I43"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XLIV"
+quantity = "I44"
+dst = "6824.963"
+method = "single determinant"
+ref = "Ag_I44"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XLIV"
+quantity = "I44"
+dst = "6840.113"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ag_I44"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XLV"
+quantity = "I45"
+dst = "7011.628"
+method = "near-limit RHF ($18s+14p+10d$, $2s$)"
+ref = "Ag_I45"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XLVI"
+quantity = "I46"
+dst = "29259.709"
+method = "6-term Hylleraas + recoil"
+ref = "Ag_I46"
+summary = false
+
+[[row]]
+z = 47
+element = "Ag"
+ion = "Ag XLVII"
+quantity = "I47"
+dst = "30994.828"
+method = "Dirac $1s_{1/2}$"
+ref = "Ag_I47"
+summary = false
