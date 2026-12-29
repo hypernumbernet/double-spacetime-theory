@@ -50,6 +50,7 @@
 | Rh | 追加済み | `nist/rh.toml`（`Rh_I1`–`Rh_I45`, `Rh_EA`） |
 | Pd | 追加済み | `nist/pd.toml`（`Pd_I1`–`Pd_I46`, `Pd_EA`） |
 | Ag | 追加済み | `nist/ag.toml`（`Ag_I1`–`Ag_I47`, `Ag_EA`） |
+| Cd | 追加済み | `nist/cd.toml`（`Cd_I1`–`Cd_I48`、EA は非束縛のため行なし） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

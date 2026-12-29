@@ -1,0 +1,431 @@
+[[quantity]]
+id = "Cd_I1"
+ion = "Cd I"
+quantity = "I1"
+value = "8.993820"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I2"
+ion = "Cd II"
+quantity = "I2"
+value = "16.908313"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I3"
+ion = "Cd III"
+quantity = "I3"
+value = "37.468"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I4"
+ion = "Cd IV"
+quantity = "I4"
+value = "51.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I5"
+ion = "Cd V"
+quantity = "I5"
+value = "67.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I6"
+ion = "Cd VI"
+quantity = "I6"
+value = "87.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I7"
+ion = "Cd VII"
+quantity = "I7"
+value = "105.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I8"
+ion = "Cd VIII"
+quantity = "I8"
+value = "130.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I9"
+ion = "Cd IX"
+quantity = "I9"
+value = "150.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I10"
+ion = "Cd X"
+quantity = "I10"
+value = "173.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I11"
+ion = "Cd XI"
+quantity = "I11"
+value = "195.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I12"
+ion = "Cd XII"
+quantity = "I12"
+value = "218.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I13"
+ion = "Cd XIII"
+quantity = "I13"
+value = "305.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I14"
+ion = "Cd XIV"
+quantity = "I14"
+value = "329.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I15"
+ion = "Cd XV"
+quantity = "I15"
+value = "358.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I16"
+ion = "Cd XVI"
+quantity = "I16"
+value = "385.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I17"
+ion = "Cd XVII"
+quantity = "I17"
+value = "421.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I18"
+ion = "Cd XVIII"
+quantity = "I18"
+value = "452.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I19"
+ion = "Cd XIX"
+quantity = "I19"
+value = "513.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I20"
+ion = "Cd XX"
+quantity = "I20"
+value = "546.19"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I21"
+ion = "Cd XXI"
+quantity = "I21"
+value = "963.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I22"
+ion = "Cd XXII"
+quantity = "I22"
+value = "1026.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I23"
+ion = "Cd XXIII"
+quantity = "I23"
+value = "1095.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I24"
+ion = "Cd XXIV"
+quantity = "I24"
+value = "1167.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I25"
+ion = "Cd XXV"
+quantity = "I25"
+value = "1237.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I26"
+ion = "Cd XXVI"
+quantity = "I26"
+value = "1320.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I27"
+ion = "Cd XXVII"
+quantity = "I27"
+value = "1401.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I28"
+ion = "Cd XXVIII"
+quantity = "I28"
+value = "1477.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I29"
+ion = "Cd XXIX"
+quantity = "I29"
+value = "1558.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I30"
+ion = "Cd XXX"
+quantity = "I30"
+value = "1635.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I31"
+ion = "Cd XXXI"
+quantity = "I31"
+value = "1852.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I32"
+ion = "Cd XXXII"
+quantity = "I32"
+value = "1917.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I33"
+ion = "Cd XXXIII"
+quantity = "I33"
+value = "1998.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I34"
+ion = "Cd XXXIV"
+quantity = "I34"
+value = "2091.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I35"
+ion = "Cd XXXV"
+quantity = "I35"
+value = "2195.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I36"
+ion = "Cd XXXVI"
+quantity = "I36"
+value = "2250.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I37"
+ion = "Cd XXXVII"
+quantity = "I37"
+value = "2427.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I38"
+ion = "Cd XXXVIII"
+quantity = "I38"
+value = "2498.62"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I39"
+ion = "Cd XXXIX"
+quantity = "I39"
+value = "5839.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I40"
+ion = "Cd XL"
+quantity = "I40"
+value = "6039.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I41"
+ion = "Cd XLI"
+quantity = "I41"
+value = "6257.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I42"
+ion = "Cd XLII"
+quantity = "I42"
+value = "6460.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I43"
+ion = "Cd XLIII"
+quantity = "I43"
+value = "6869.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I44"
+ion = "Cd XLIV"
+quantity = "I44"
+value = "7109.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I45"
+ion = "Cd XLV"
+quantity = "I45"
+value = "7414.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I46"
+ion = "Cd XLVI"
+quantity = "I46"
+value = "7607.95"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I47"
+ion = "Cd XLVII"
+quantity = "I47"
+value = "31451.070"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Cd_I48"
+ion = "Cd XLVIII"
+quantity = "I48"
+value = "32341.587"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
