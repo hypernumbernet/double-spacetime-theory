@@ -18329,3 +18329,783 @@ dst = "35228.411"
 method = "Dirac $1s_{1/2}$"
 ref = "Sn_I50"
 summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb-"
+quantity = "EA"
+dst = "-0.103"
+method = "diffuse RHF ($20s+16p+12d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^4\\;{}^3P$)"
+ref = "Sb_EA"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb-"
+quantity = "EA"
+dst = "0.258"
+method = "diffuse RHF + $5p^2\\to (d')^2$ pair CI ($2.41\\times$ surge)"
+ref = "Sb_EA"
+summary = true
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb I"
+quantity = "I1"
+dst = "8.692"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^3$)"
+ref = "Sb_I1"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb I"
+quantity = "I1"
+dst = "8.303"
+method = "RHF + 4c DCB ($5p_{1/2}^2 5p_{3/2}$ spinor flip)"
+ref = "Sb_I1"
+summary = true
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb II"
+quantity = "I2"
+dst = "15.963"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^2$)"
+ref = "Sb_I2"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb II"
+quantity = "I2"
+dst = "16.353"
+method = "RHF + 4c DCB ($5p_{1/2}^2$ ground spinor)"
+ref = "Sb_I2"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb III"
+quantity = "I3"
+dst = "23.924"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p$)"
+ref = "Sb_I3"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb III"
+quantity = "I3"
+dst = "24.572"
+method = "RHF + 4c DCB ($5p_{1/2}$ ground spinor)"
+ref = "Sb_I3"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb IV"
+quantity = "I4"
+dst = "40.150"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2$)"
+ref = "Sb_I4"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb IV"
+quantity = "I4"
+dst = "41.006"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI ($[\\mathrm{Kr}]\\,4d^{10} 5s^2$)"
+ref = "Sb_I4"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb IV"
+quantity = "I4"
+dst = "42.506"
+method = "RHF + $\\{5s^2,5p^2\\}$ CI + 4c DCB ($5s_{1/2}^2$)"
+ref = "Sb_I4"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb V"
+quantity = "I5"
+dst = "51.580"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s$)"
+ref = "Sb_I5"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb V"
+quantity = "I5"
+dst = "53.428"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^{10} 5s_{1/2}$)"
+ref = "Sb_I5"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb VI"
+quantity = "I6"
+dst = "99.508"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10}$)"
+ref = "Sb_I6"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb VI"
+quantity = "I6"
+dst = "98.399"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^{10}$)"
+ref = "Sb_I6"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb VII"
+quantity = "I7"
+dst = "118.945"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^9$)"
+ref = "Sb_I7"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb VII"
+quantity = "I7"
+dst = "117.738"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^9$)"
+ref = "Sb_I7"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb VIII"
+quantity = "I8"
+dst = "140.716"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^8$)"
+ref = "Sb_I8"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb VIII"
+quantity = "I8"
+dst = "139.421"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^8$)"
+ref = "Sb_I8"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb IX"
+quantity = "I9"
+dst = "163.308"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^7$)"
+ref = "Sb_I9"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb IX"
+quantity = "I9"
+dst = "161.933"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^7$)"
+ref = "Sb_I9"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb X"
+quantity = "I10"
+dst = "185.034"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^6$)"
+ref = "Sb_I10"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb X"
+quantity = "I10"
+dst = "183.588"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^6$)"
+ref = "Sb_I10"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XI"
+quantity = "I11"
+dst = "217.010"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Sb_I11"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XI"
+quantity = "I11"
+dst = "215.500"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^5$)"
+ref = "Sb_I11"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XII"
+quantity = "I12"
+dst = "240.440"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Sb_I12"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XII"
+quantity = "I12"
+dst = "238.873"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^4$)"
+ref = "Sb_I12"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XIII"
+quantity = "I13"
+dst = "266.238"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Sb_I13"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XIII"
+quantity = "I13"
+dst = "264.625"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^3$)"
+ref = "Sb_I13"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XIV"
+quantity = "I14"
+dst = "292.745"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Sb_I14"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XIV"
+quantity = "I14"
+dst = "291.068"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^2$)"
+ref = "Sb_I14"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XV"
+quantity = "I15"
+dst = "318.160"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d$)"
+ref = "Sb_I15"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XV"
+quantity = "I15"
+dst = "316.469"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d$)"
+ref = "Sb_I15"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XVI"
+quantity = "I16"
+dst = "418.833"
+method = "near-limit RHF ($18s+14p+10d$, $4p^6$)"
+ref = "Sb_I16"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XVI"
+quantity = "I16"
+dst = "420.376"
+method = "five-channel $3:2$ pair CI ($4p^6$)"
+ref = "Sb_I16"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XVII"
+quantity = "I17"
+dst = "445.992"
+method = "near-limit RHF ($18s+14p+10d$, $4p^5$)"
+ref = "Sb_I17"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XVII"
+quantity = "I17"
+dst = "447.338"
+method = "five-channel $3:2$ pair CI ($4p^5$)"
+ref = "Sb_I17"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XVIII"
+quantity = "I18"
+dst = "473.582"
+method = "near-limit RHF ($18s+14p+10d$, $4p^4$)"
+ref = "Sb_I18"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XIX"
+quantity = "I19"
+dst = "512.106"
+method = "near-limit RHF ($18s+14p+10d$, $4p^3$)"
+ref = "Sb_I19"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XX"
+quantity = "I20"
+dst = "540.763"
+method = "near-limit RHF ($18s+14p+10d$, $4p^2$)"
+ref = "Sb_I20"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXI"
+quantity = "I21"
+dst = "569.847"
+method = "near-limit RHF ($18s+14p+10d$, $4p$)"
+ref = "Sb_I21"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXII"
+quantity = "I22"
+dst = "639.412"
+method = "near-limit RHF ($18s+14p+10d$, $4s^2$)"
+ref = "Sb_I22"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXII"
+quantity = "I22"
+dst = "641.251"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Sb_I22"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXIII"
+quantity = "I23"
+dst = "673.354"
+method = "near-limit RHF ($18s+14p+10d$, $4s$)"
+ref = "Sb_I23"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXIV"
+quantity = "I24"
+dst = "1222.351"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{10}$)"
+ref = "Sb_I24"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXV"
+quantity = "I25"
+dst = "1291.242"
+method = "near-limit RHF ($18s+14p+10d$, $3d^9$)"
+ref = "Sb_I25"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXVI"
+quantity = "I26"
+dst = "1366.661"
+method = "near-limit RHF ($18s+14p+10d$, $3d^8$)"
+ref = "Sb_I26"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXVII"
+quantity = "I27"
+dst = "1443.627"
+method = "near-limit RHF ($18s+14p+10d$, $3d^7$)"
+ref = "Sb_I27"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXVIII"
+quantity = "I28"
+dst = "1516.759"
+method = "near-limit RHF ($18s+14p+10d$, $3d^6$)"
+ref = "Sb_I28"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXIX"
+quantity = "I29"
+dst = "1621.109"
+method = "near-limit RHF ($18s+14p+10d$, $3d^5$)"
+ref = "Sb_I29"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXX"
+quantity = "I30"
+dst = "1697.739"
+method = "near-limit RHF ($18s+14p+10d$, $3d^4$)"
+ref = "Sb_I30"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXI"
+quantity = "I31"
+dst = "1781.263"
+method = "near-limit RHF ($18s+14p+10d$, $3d^3$)"
+ref = "Sb_I31"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXII"
+quantity = "I32"
+dst = "1866.295"
+method = "near-limit RHF ($18s+14p+10d$, $3d^2$)"
+ref = "Sb_I32"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXIII"
+quantity = "I33"
+dst = "1947.093"
+method = "near-limit RHF ($18s+14p+10d$, $3d$)"
+ref = "Sb_I33"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXIV"
+quantity = "I34"
+dst = "2180.188"
+method = "near-limit RHF ($18s+14p+10d$, $3p^6$)"
+ref = "Sb_I34"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXIV"
+quantity = "I34"
+dst = "2183.264"
+method = "five-channel $3:2$ pair CI ($3p^6$)"
+ref = "Sb_I34"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXV"
+quantity = "I35"
+dst = "2252.060"
+method = "near-limit RHF ($18s+14p+10d$, $3p^5$)"
+ref = "Sb_I35"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXV"
+quantity = "I35"
+dst = "2254.786"
+method = "five-channel $3:2$ pair CI ($3p^5$)"
+ref = "Sb_I35"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXVI"
+quantity = "I36"
+dst = "2324.681"
+method = "near-limit RHF ($18s+14p+10d$, $3p^4$)"
+ref = "Sb_I36"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXVII"
+quantity = "I37"
+dst = "2423.574"
+method = "near-limit RHF ($18s+14p+10d$, $3p^3$)"
+ref = "Sb_I37"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXVIII"
+quantity = "I38"
+dst = "2498.061"
+method = "near-limit RHF ($18s+14p+10d$, $3p^2$)"
+ref = "Sb_I38"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XXXIX"
+quantity = "I39"
+dst = "2573.310"
+method = "near-limit RHF ($18s+14p+10d$, $3p$)"
+ref = "Sb_I39"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XL"
+quantity = "I40"
+dst = "2724.579"
+method = "near-limit RHF ($18s+14p+10d$, $3s^2$)"
+ref = "Sb_I40"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XL"
+quantity = "I40"
+dst = "2729.360"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Sb_I40"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLI"
+quantity = "I41"
+dst = "2805.586"
+method = "near-limit RHF ($18s+14p+10d$, $3s$)"
+ref = "Sb_I41"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLII"
+quantity = "I42"
+dst = "6694.765"
+method = "near-limit RHF ($18s+14p+10d$, $2p^6$)"
+ref = "Sb_I42"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLII"
+quantity = "I42"
+dst = "6696.399"
+method = "five-channel $3:2$ pair CI ($2p^6$)"
+ref = "Sb_I42"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLIII"
+quantity = "I43"
+dst = "6899.122"
+method = "near-limit RHF ($18s+14p+10d$, $2p^5$)"
+ref = "Sb_I43"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLIII"
+quantity = "I43"
+dst = "6900.508"
+method = "five-channel $3:2$ pair CI ($2p^5$)"
+ref = "Sb_I43"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLIV"
+quantity = "I44"
+dst = "7105.870"
+method = "near-limit RHF ($18s+14p+10d$, $2p^4$)"
+ref = "Sb_I44"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLV"
+quantity = "I45"
+dst = "7384.124"
+method = "near-limit RHF ($18s+14p+10d$, $2p^3$)"
+ref = "Sb_I45"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLVI"
+quantity = "I46"
+dst = "7596.992"
+method = "near-limit RHF ($18s+14p+10d$, $2p^2$)"
+ref = "Sb_I46"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLVII"
+quantity = "I47"
+dst = "7812.281"
+method = "near-limit RHF ($18s+14p+10d$, $2p$)"
+ref = "Sb_I47"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLVIII"
+quantity = "I48"
+dst = "8098.648"
+method = "single determinant"
+ref = "Sb_I48"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLVIII"
+quantity = "I48"
+dst = "8115.044"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Sb_I48"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb XLIX"
+quantity = "I49"
+dst = "8301.685"
+method = "near-limit RHF ($18s+14p+10d$, $2s$)"
+ref = "Sb_I49"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb L"
+quantity = "I50"
+dst = "34525.097"
+method = "6-term Hylleraas + recoil"
+ref = "Sb_I50"
+summary = false
+
+[[row]]
+z = 51
+element = "Sb"
+ion = "Sb LI"
+quantity = "I51"
+dst = "36706.628"
+method = "Dirac $1s_{1/2}$"
+ref = "Sb_I51"
+summary = false
