@@ -1,0 +1,35 @@
+{
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "title": "Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity",
+    "creators": [
+      { "name": "hypernumbernet" }
+    ],
+    "description": "<p>Double spacetime theory (DST) replaces the shared smooth spacetime manifold of general relativity with an intrinsic pair of Minkowski frames carried by each massive particle inside the biquaternion algebra H⊗H ≅ Cl(3,1): a non-compact hyperbolic usual spacetime and a compact, time-reversed elliptic dual spacetime. Interactions are read from the signed conjugate norm Ω = cos β of the angle β between the two frames. When β crosses π/2, proper time runs backward and attraction turns into repulsion.</p><p>The hyperbolic constitutive law sinh²(β/√2) = U reproduces the first post-Newtonian tests (γ = 1, β_PPN = 1, light deflection, Shapiro delay, perihelion advance) with a single parameter fixed by the Newtonian limit. In strong fields, angular discreteness of the compact dual circle excludes the null points cos β = 0, so ultracompact bodies become horizonless, singularity-free torsion stars with a photon sphere about 7.6% larger than Schwarzschild's.</p><p>The same algebra addresses the nuclear force, the signed Coulomb force and atomic shells, dark-matter-free galactic rotation curves from the dual three-sphere, the electromagnetic bivector sector, and dual-spinor quantum states.</p><p>This archive contains the English papers (LaTeX sources and PDFs), the Lean 4 formalization of the algebraic core, and the Python verification code.</p>",
+    "keywords": [
+      "double spacetime theory",
+      "signed time",
+      "biquaternion",
+      "Clifford algebra Cl(3,1)",
+      "horizonless gravity",
+      "torsion star",
+      "post-Newtonian tests",
+      "galactic rotation curves",
+      "Lean 4 formalization"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/hypernumbernet/double-spacetime-theory",
+        "relation": "isSupplementTo",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://hypernumbernet.github.io/double-spacetime-doc/",
+        "relation": "isDocumentedBy",
+        "resource_type": "other"
+      }
+    ]
+  }
