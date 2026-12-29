@@ -208,3 +208,11 @@ latexmk -r latexmkrc dst-008oxygen.tex
 5. **元素別論文タイトル（`papers/atoms/`）**
    - 主題行は `The <Element> Atom in the Signed-Time Electron Shell:\ <Subtitle>`（水素のみ分子版）に統一する。副題は当該元素の物理テーマ 2〜3 個に絞り、英語では副題 15 語・全体 25 語以内とする。
    - 副題に数値閾値・単位・記録文言（`First ...`, `Sub-...` など）は載せず、定量のハイライトはアブストラクトに書く。詳細は [`papers/atoms/README.md`](papers/atoms/README.md)。
+
+---
+
+## ライセンス
+
+- **論文・文書（`papers/` 以下の `.tex` および PDF）**: Creative Commons Attribution 4.0 International（[CC BY 4.0](papers/LICENSE)）
+- **ソースコード（Lean 4 形式化・Python 計算／検証コード・スクリプト）**: [MIT License](LICENSE)
+- **参照データ（`data/`）**: CODATA 2018・NIST ASD 等の出典元条件に従います。

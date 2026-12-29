@@ -21,9 +21,10 @@
     "galactic rotation curves",
     "Lean 4 formalization"
   ],
-  "license": "mit",
+  "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",
+  "notes": "Papers (LaTeX sources and PDFs under papers/) are licensed under CC BY 4.0 (see papers/LICENSE). Lean 4 formalizations, Python verification code, and scripts are licensed under the MIT License (see LICENSE). Reference inputs under data/ follow their respective upstream sources (CODATA 2018 and NIST ASD).",
   "related_identifiers": [
     {
       "identifier": "https://hypernumbernet.github.io/double-spacetime-doc/",
