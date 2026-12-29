@@ -27,6 +27,12 @@
   "notes": "Source code (Lean 4 formalizations, Python verification suite, and scripts) is licensed under the MIT License (see LICENSE). Accompanying papers (LaTeX sources and PDFs under papers/) are licensed under CC BY 4.0 (see papers/LICENSE). Reference inputs under data/ follow their respective upstream sources (CODATA 2018 and NIST ASD).",
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25757868",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://hypernumbernet.github.io/double-spacetime-doc/",
       "relation": "isDocumentedBy",
       "scheme": "url",
