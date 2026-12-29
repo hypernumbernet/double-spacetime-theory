@@ -3550,6 +3550,165 @@ noncomputable abbrev nist_Tc_I8 : ℝ := 150.0
 /-- Tc IX I9: 169.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Tc_I9 : ℝ := 169.0
 
+/-- Te- EA: 1.970876 eV (literature, haeffler1996). -/
+noncomputable abbrev nist_Te_EA : ℝ := 1.970876
+
+/-- Te I I1: 9.009808 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I1 : ℝ := 9.009808
+
+/-- Te X I10: 191.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I10 : ℝ := 191.1
+
+/-- Te XI I11: 215.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I11 : ℝ := 215.0
+
+/-- Te XII I12: 245.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I12 : ℝ := 245.0
+
+/-- Te XIII I13: 272.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I13 : ℝ := 272.0
+
+/-- Te XIV I14: 299.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I14 : ℝ := 299.0
+
+/-- Te XV I15: 328.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I15 : ℝ := 328.0
+
+/-- Te XVI I16: 354.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I16 : ℝ := 354.0
+
+/-- Te XVII I17: 461.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I17 : ℝ := 461.0
+
+/-- Te XVIII I18: 491.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I18 : ℝ := 491.0
+
+/-- Te XIX I19: 522.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I19 : ℝ := 522.0
+
+/-- Te II I2: 18.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I2 : ℝ := 18.6
+
+/-- Te XX I20: 555.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I20 : ℝ := 555.0
+
+/-- Te XXI I21: 599.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I21 : ℝ := 599.0
+
+/-- Te XXII I22: 633.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I22 : ℝ := 633.0
+
+/-- Te XXIII I23: 709.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I23 : ℝ := 709.0
+
+/-- Te XXIV I24: 746.12 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I24 : ℝ := 746.12
+
+/-- Te XXV I25: 1304.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I25 : ℝ := 1304.0
+
+/-- Te XXVI I26: 1377.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I26 : ℝ := 1377.0
+
+/-- Te XXVII I27: 1455.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I27 : ℝ := 1455.0
+
+/-- Te XXVIII I28: 1538.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I28 : ℝ := 1538.0
+
+/-- Te XXIX I29: 1618.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I29 : ℝ := 1618.0
+
+/-- Te III I3: 27.84 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I3 : ℝ := 27.84
+
+/-- Te XXX I30: 1707.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I30 : ℝ := 1707.0
+
+/-- Te XXXI I31: 1803.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I31 : ℝ := 1803.0
+
+/-- Te XXXII I32: 1889.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I32 : ℝ := 1889.0
+
+/-- Te XXXIII I33: 1979.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I33 : ℝ := 1979.0
+
+/-- Te XXXIV I34: 2066.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I34 : ℝ := 2066.0
+
+/-- Te XXXV I35: 2309.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I35 : ℝ := 2309.0
+
+/-- Te XXXVI I36: 2386.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I36 : ℝ := 2386.0
+
+/-- Te XXXVII I37: 2472.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I37 : ℝ := 2472.0
+
+/-- Te XXXVIII I38: 2552.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I38 : ℝ := 2552.0
+
+/-- Te XXXIX I39: 2700.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I39 : ℝ := 2700.0
+
+/-- Te IV I4: 37.4155 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I4 : ℝ := 37.4155
+
+/-- Te XL I40: 2788.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I40 : ℝ := 2788.0
+
+/-- Te XLI I41: 2954.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I41 : ℝ := 2954.0
+
+/-- Te XLII I42: 3041.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I42 : ℝ := 3041.0
+
+/-- Te XLIII I43: 7022.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I43 : ℝ := 7022.0
+
+/-- Te XLIV I44: 7243.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I44 : ℝ := 7243.0
+
+/-- Te XLV I45: 7485.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I45 : ℝ := 7485.0
+
+/-- Te XLVI I46: 7714.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I46 : ℝ := 7714.0
+
+/-- Te XLVII I47: 8240.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I47 : ℝ := 8240.0
+
+/-- Te XLVIII I48: 8499.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I48 : ℝ := 8499.0
+
+/-- Te XLIX I49: 8821.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I49 : ℝ := 8821.0
+
+/-- Te V I5: 59.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I5 : ℝ := 59.3
+
+/-- Te L I50: 9040.83 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I50 : ℝ := 9040.83
+
+/-- Te LI I51: 37196.52 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I51 : ℝ := 37196.52
+
+/-- Te LII I52: 38177.740 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I52 : ℝ := 38177.740
+
+/-- Te VI I6: 69.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I6 : ℝ := 69.1
+
+/-- Te VII I7: 124.20 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I7 : ℝ := 124.20
+
+/-- Te VIII I8: 143.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I8 : ℝ := 143.0
+
+/-- Te IX I9: 167.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Te_I9 : ℝ := 167.0
+
 /-- Ti- EA: 0.07554 eV (literature, tang2018). -/
 noncomputable abbrev nist_Ti_EA : ℝ := 0.07554
 

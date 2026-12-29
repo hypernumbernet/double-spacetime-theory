@@ -1,0 +1,476 @@
+[[quantity]]
+id = "Te_I1"
+ion = "Te I"
+quantity = "I1"
+value = "9.009808"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I2"
+ion = "Te II"
+quantity = "I2"
+value = "18.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I3"
+ion = "Te III"
+quantity = "I3"
+value = "27.84"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I4"
+ion = "Te IV"
+quantity = "I4"
+value = "37.4155"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I5"
+ion = "Te V"
+quantity = "I5"
+value = "59.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I6"
+ion = "Te VI"
+quantity = "I6"
+value = "69.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I7"
+ion = "Te VII"
+quantity = "I7"
+value = "124.20"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I8"
+ion = "Te VIII"
+quantity = "I8"
+value = "143.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I9"
+ion = "Te IX"
+quantity = "I9"
+value = "167.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I10"
+ion = "Te X"
+quantity = "I10"
+value = "191.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I11"
+ion = "Te XI"
+quantity = "I11"
+value = "215.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I12"
+ion = "Te XII"
+quantity = "I12"
+value = "245.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I13"
+ion = "Te XIII"
+quantity = "I13"
+value = "272.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I14"
+ion = "Te XIV"
+quantity = "I14"
+value = "299.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I15"
+ion = "Te XV"
+quantity = "I15"
+value = "328.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I16"
+ion = "Te XVI"
+quantity = "I16"
+value = "354.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I17"
+ion = "Te XVII"
+quantity = "I17"
+value = "461.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I18"
+ion = "Te XVIII"
+quantity = "I18"
+value = "491.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I19"
+ion = "Te XIX"
+quantity = "I19"
+value = "522.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I20"
+ion = "Te XX"
+quantity = "I20"
+value = "555.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I21"
+ion = "Te XXI"
+quantity = "I21"
+value = "599.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I22"
+ion = "Te XXII"
+quantity = "I22"
+value = "633.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I23"
+ion = "Te XXIII"
+quantity = "I23"
+value = "709.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I24"
+ion = "Te XXIV"
+quantity = "I24"
+value = "746.12"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I25"
+ion = "Te XXV"
+quantity = "I25"
+value = "1304.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I26"
+ion = "Te XXVI"
+quantity = "I26"
+value = "1377.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I27"
+ion = "Te XXVII"
+quantity = "I27"
+value = "1455.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I28"
+ion = "Te XXVIII"
+quantity = "I28"
+value = "1538.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I29"
+ion = "Te XXIX"
+quantity = "I29"
+value = "1618.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I30"
+ion = "Te XXX"
+quantity = "I30"
+value = "1707.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I31"
+ion = "Te XXXI"
+quantity = "I31"
+value = "1803.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I32"
+ion = "Te XXXII"
+quantity = "I32"
+value = "1889.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I33"
+ion = "Te XXXIII"
+quantity = "I33"
+value = "1979.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I34"
+ion = "Te XXXIV"
+quantity = "I34"
+value = "2066.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I35"
+ion = "Te XXXV"
+quantity = "I35"
+value = "2309.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I36"
+ion = "Te XXXVI"
+quantity = "I36"
+value = "2386.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I37"
+ion = "Te XXXVII"
+quantity = "I37"
+value = "2472.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I38"
+ion = "Te XXXVIII"
+quantity = "I38"
+value = "2552.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I39"
+ion = "Te XXXIX"
+quantity = "I39"
+value = "2700.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I40"
+ion = "Te XL"
+quantity = "I40"
+value = "2788.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I41"
+ion = "Te XLI"
+quantity = "I41"
+value = "2954.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I42"
+ion = "Te XLII"
+quantity = "I42"
+value = "3041.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I43"
+ion = "Te XLIII"
+quantity = "I43"
+value = "7022.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I44"
+ion = "Te XLIV"
+quantity = "I44"
+value = "7243.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I45"
+ion = "Te XLV"
+quantity = "I45"
+value = "7485.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I46"
+ion = "Te XLVI"
+quantity = "I46"
+value = "7714.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I47"
+ion = "Te XLVII"
+quantity = "I47"
+value = "8240.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I48"
+ion = "Te XLVIII"
+quantity = "I48"
+value = "8499.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I49"
+ion = "Te XLIX"
+quantity = "I49"
+value = "8821.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I50"
+ion = "Te L"
+quantity = "I50"
+value = "9040.83"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I51"
+ion = "Te LI"
+quantity = "I51"
+value = "37196.52"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_I52"
+ion = "Te LII"
+quantity = "I52"
+value = "38177.740"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Te_EA"
+ion = "Te-"
+quantity = "EA"
+value = "1.970876"
+unit = "eV"
+kind = "literature"
+cite = "haeffler1996"
