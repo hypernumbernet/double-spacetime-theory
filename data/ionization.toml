@@ -16839,3 +16839,743 @@ dst = "32372.812"
 method = "Dirac $1s_{1/2}$"
 ref = "Cd_I48"
 summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In-"
+quantity = "EA"
+dst = "0.166"
+method = "diffuse RHF ($20s+16p+12d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^2\\;{}^3P$)"
+ref = "In_EA"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In-"
+quantity = "EA"
+dst = "0.215"
+method = "diffuse RHF + $5p^2$ pair CI ($[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^2\\;{}^3P$)"
+ref = "In_EA"
+summary = true
+
+[[row]]
+z = 49
+element = "In"
+ion = "In I"
+quantity = "I1"
+dst = "5.191"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p$)"
+ref = "In_I1"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In I"
+quantity = "I1"
+dst = "5.302"
+method = "RHF + 4c DCB ($5p_{1/2}$ ground spinor)"
+ref = "In_I1"
+summary = true
+
+[[row]]
+z = 49
+element = "In"
+ion = "In II"
+quantity = "I2"
+dst = "16.288"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2$)"
+ref = "In_I2"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In II"
+quantity = "I2"
+dst = "16.981"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI ($[\\mathrm{Kr}]\\,4d^{10} 5s^2$)"
+ref = "In_I2"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In II"
+quantity = "I2"
+dst = "17.727"
+method = "RHF + $\\{5s^2,5p^2\\}$ CI + 4c DCB ($5s_{1/2}^2$)"
+ref = "In_I2"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In III"
+quantity = "I3"
+dst = "25.559"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s$)"
+ref = "In_I3"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In III"
+quantity = "I3"
+dst = "26.616"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^{10} 5s_{1/2}$)"
+ref = "In_I3"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In IV"
+quantity = "I4"
+dst = "55.468"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10}$)"
+ref = "In_I4"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In IV"
+quantity = "I4"
+dst = "54.693"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^{10}$)"
+ref = "In_I4"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In V"
+quantity = "I5"
+dst = "72.056"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^9$)"
+ref = "In_I5"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In V"
+quantity = "I5"
+dst = "71.165"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^9$)"
+ref = "In_I5"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In VI"
+quantity = "I6"
+dst = "90.935"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^8$)"
+ref = "In_I6"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In VI"
+quantity = "I6"
+dst = "89.940"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^8$)"
+ref = "In_I6"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In VII"
+quantity = "I7"
+dst = "110.749"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^7$)"
+ref = "In_I7"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In VII"
+quantity = "I7"
+dst = "109.661"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^7$)"
+ref = "In_I7"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In VIII"
+quantity = "I8"
+dst = "129.941"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^6$)"
+ref = "In_I8"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In VIII"
+quantity = "I8"
+dst = "128.769"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^6$)"
+ref = "In_I8"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In IX"
+quantity = "I9"
+dst = "158.509"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^5$)"
+ref = "In_I9"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In IX"
+quantity = "I9"
+dst = "157.262"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^5$)"
+ref = "In_I9"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In X"
+quantity = "I10"
+dst = "179.513"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^4$)"
+ref = "In_I10"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In X"
+quantity = "I10"
+dst = "178.197"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^4$)"
+ref = "In_I10"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XI"
+quantity = "I11"
+dst = "202.751"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^3$)"
+ref = "In_I11"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XI"
+quantity = "I11"
+dst = "201.376"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^3$)"
+ref = "In_I11"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XII"
+quantity = "I12"
+dst = "226.723"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^2$)"
+ref = "In_I12"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XII"
+quantity = "I12"
+dst = "225.274"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d^2$)"
+ref = "In_I12"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XIII"
+quantity = "I13"
+dst = "249.778"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d$)"
+ref = "In_I13"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XIII"
+quantity = "I13"
+dst = "248.309"
+method = "RHF + 4c DCB shift ($[\\mathrm{Kr}]\\,4d$)"
+ref = "In_I13"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XIV"
+quantity = "I14"
+dst = "341.036"
+method = "near-limit RHF ($18s+14p+10d$, $4p^6$)"
+ref = "In_I14"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XIV"
+quantity = "I14"
+dst = "342.285"
+method = "five-channel $3:2$ pair CI ($4p^6$)"
+ref = "In_I14"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XV"
+quantity = "I15"
+dst = "366.154"
+method = "near-limit RHF ($18s+14p+10d$, $4p^5$)"
+ref = "In_I15"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XV"
+quantity = "I15"
+dst = "367.265"
+method = "five-channel $3:2$ pair CI ($4p^5$)"
+ref = "In_I15"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XVI"
+quantity = "I16"
+dst = "391.717"
+method = "near-limit RHF ($18s+14p+10d$, $4p^4$)"
+ref = "In_I16"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XVII"
+quantity = "I17"
+dst = "427.535"
+method = "near-limit RHF ($18s+14p+10d$, $4p^3$)"
+ref = "In_I17"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XVIII"
+quantity = "I18"
+dst = "454.190"
+method = "near-limit RHF ($18s+14p+10d$, $4p^2$)"
+ref = "In_I18"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XIX"
+quantity = "I19"
+dst = "481.279"
+method = "near-limit RHF ($18s+14p+10d$, $4p$)"
+ref = "In_I19"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XX"
+quantity = "I20"
+dst = "545.516"
+method = "near-limit RHF ($18s+14p+10d$, $4s^2$)"
+ref = "In_I20"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XX"
+quantity = "I20"
+dst = "547.273"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "In_I20"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXI"
+quantity = "I21"
+dst = "577.339"
+method = "near-limit RHF ($18s+14p+10d$, $4s$)"
+ref = "In_I21"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXII"
+quantity = "I22"
+dst = "1050.441"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{10}$)"
+ref = "In_I22"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXIII"
+quantity = "I23"
+dst = "1114.967"
+method = "near-limit RHF ($18s+14p+10d$, $3d^9$)"
+ref = "In_I23"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXIV"
+quantity = "I24"
+dst = "1185.730"
+method = "near-limit RHF ($18s+14p+10d$, $3d^8$)"
+ref = "In_I24"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXV"
+quantity = "I25"
+dst = "1258.050"
+method = "near-limit RHF ($18s+14p+10d$, $3d^7$)"
+ref = "In_I25"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXVI"
+quantity = "I26"
+dst = "1326.840"
+method = "near-limit RHF ($18s+14p+10d$, $3d^6$)"
+ref = "In_I26"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXVII"
+quantity = "I27"
+dst = "1425.212"
+method = "near-limit RHF ($18s+14p+10d$, $3d^5$)"
+ref = "In_I27"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXVIII"
+quantity = "I28"
+dst = "1497.519"
+method = "near-limit RHF ($18s+14p+10d$, $3d^4$)"
+ref = "In_I28"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXIX"
+quantity = "I29"
+dst = "1576.430"
+method = "near-limit RHF ($18s+14p+10d$, $3d^3$)"
+ref = "In_I29"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXX"
+quantity = "I30"
+dst = "1656.858"
+method = "near-limit RHF ($18s+14p+10d$, $3d^2$)"
+ref = "In_I30"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXI"
+quantity = "I31"
+dst = "1733.355"
+method = "near-limit RHF ($18s+14p+10d$, $3d$)"
+ref = "In_I31"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXII"
+quantity = "I32"
+dst = "1954.633"
+method = "near-limit RHF ($18s+14p+10d$, $3p^6$)"
+ref = "In_I32"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXII"
+quantity = "I32"
+dst = "1957.279"
+method = "five-channel $3:2$ pair CI ($3p^6$)"
+ref = "In_I32"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXIII"
+quantity = "I33"
+dst = "2022.966"
+method = "near-limit RHF ($18s+14p+10d$, $3p^5$)"
+ref = "In_I33"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXIII"
+quantity = "I33"
+dst = "2025.314"
+method = "five-channel $3:2$ pair CI ($3p^5$)"
+ref = "In_I33"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXIV"
+quantity = "I34"
+dst = "2092.050"
+method = "near-limit RHF ($18s+14p+10d$, $3p^4$)"
+ref = "In_I34"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXV"
+quantity = "I35"
+dst = "2186.230"
+method = "near-limit RHF ($18s+14p+10d$, $3p^3$)"
+ref = "In_I35"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXVI"
+quantity = "I36"
+dst = "2257.184"
+method = "near-limit RHF ($18s+14p+10d$, $3p^2$)"
+ref = "In_I36"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXVII"
+quantity = "I37"
+dst = "2328.900"
+method = "near-limit RHF ($18s+14p+10d$, $3p$)"
+ref = "In_I37"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXVIII"
+quantity = "I38"
+dst = "2472.976"
+method = "near-limit RHF ($18s+14p+10d$, $3s^2$)"
+ref = "In_I38"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXVIII"
+quantity = "I38"
+dst = "2477.568"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "In_I38"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XXXIX"
+quantity = "I39"
+dst = "2550.357"
+method = "near-limit RHF ($18s+14p+10d$, $3s$)"
+ref = "In_I39"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XL"
+quantity = "I40"
+dst = "6103.586"
+method = "near-limit RHF ($18s+14p+10d$, $2p^6$)"
+ref = "In_I40"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XL"
+quantity = "I40"
+dst = "6104.160"
+method = "five-channel $3:2$ pair CI ($2p^6$)"
+ref = "In_I40"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLI"
+quantity = "I41"
+dst = "6299.004"
+method = "near-limit RHF ($18s+14p+10d$, $2p^5$)"
+ref = "In_I41"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLI"
+quantity = "I41"
+dst = "6299.497"
+method = "five-channel $3:2$ pair CI ($2p^5$)"
+ref = "In_I41"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLII"
+quantity = "I42"
+dst = "6496.816"
+method = "near-limit RHF ($18s+14p+10d$, $2p^4$)"
+ref = "In_I42"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLIII"
+quantity = "I43"
+dst = "6763.264"
+method = "near-limit RHF ($18s+14p+10d$, $2p^3$)"
+ref = "In_I43"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLIV"
+quantity = "I44"
+dst = "6967.199"
+method = "near-limit RHF ($18s+14p+10d$, $2p^2$)"
+ref = "In_I44"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLV"
+quantity = "I45"
+dst = "7173.555"
+method = "near-limit RHF ($18s+14p+10d$, $2p$)"
+ref = "In_I45"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLVI"
+quantity = "I46"
+dst = "7448.199"
+method = "single determinant"
+ref = "In_I46"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLVI"
+quantity = "I46"
+dst = "7463.957"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "In_I46"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLVII"
+quantity = "I47"
+dst = "7643.051"
+method = "near-limit RHF ($18s+14p+10d$, $2s$)"
+ref = "In_I47"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLVIII"
+quantity = "I48"
+dst = "31837.984"
+method = "6-term Hylleraas + recoil"
+ref = "In_I48"
+summary = false
+
+[[row]]
+z = 49
+element = "In"
+ion = "In XLIX"
+quantity = "I49"
+dst = "33783.904"
+method = "Dirac $1s_{1/2}$"
+ref = "In_I49"
+summary = false
