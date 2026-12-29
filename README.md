@@ -66,7 +66,7 @@
 
 ### 元素別（符号付き時間の電子殻）
 
-`papers/atoms/` にあります。ファイル幹は 3 桁ゼロ埋めの `dst-NNN<element>` です。
+`papers/atoms/` にあります。ファイル幹は 3 桁ゼロ埋めの `dst-NNN<element>` です。元素別論文の**タイトル規則**は [`papers/atoms/README.md`](papers/atoms/README.md) に記載しています。
 
 | 番⁠号 | 元⁠素 | 主な検証対象 |
 | --- | --- | --- |
@@ -198,3 +198,7 @@ latexmk -r latexmkrc dst-008oxygen.tex
 
 4. **観測入力と理論的導出の境界を明確に保つこと**
    - 万有引力定数 $`G`$、微細構造定数 $`\alpha`$、核の反転尺度や MeV 束縛深さ、銀河加速度スケール $`a_0`$、宇宙加速が固定する $`L_U`$、自由核子質量差 $`m_n - m_p`$、元素質量・核スピン・分光基準など、代数から導出されない観測入力は、論文内の台帳（境界節）において入力として明示すること。
+
+5. **元素別論文タイトル（`papers/atoms/`）**
+   - 主題行は `The <Element> Atom in the Signed-Time Electron Shell:\ <Subtitle>`（水素のみ分子版）に統一する。副題は当該元素の物理テーマ 2〜3 個に絞り、英語では副題 15 語・全体 25 語以内とする。
+   - 副題に数値閾値・単位・記録文言（`First ...`, `Sub-...` など）は載せず、定量のハイライトはアブストラクトに書く。詳細は [`papers/atoms/README.md`](papers/atoms/README.md)。
