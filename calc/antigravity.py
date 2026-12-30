@@ -1446,6 +1446,547 @@ def ab_initio_dhf_chiral_ion_series(
     return rows, transfer
 
 
+# ==============================================================================
+# 10. Self-Consistent Variational Omega_eff Backreaction & Quartic Bifurcation
+# ==============================================================================
+
+# Standard IAU / astrophysical observational inputs (distinct from CODATA 2018 SSOT)
+GM_SUN_M3_S2: float = 1.3271244e20   # Nominal solar gravitational parameter [m^3 s^-2]
+AU_METERS: float = 1.495978707e11    # Astronomical unit [m]
+EARTH_ECCENTRICITY: float = 0.0167086  # J2000 Earth orbital eccentricity
+V_ESC_MW_M_S: float = 550.0e3        # Local Milky Way escape speed benchmark [m s^-1]
+
+
+def omega_from_potential(u_dimless: float) -> float:
+    """DST constitutive signed time factor ``Ω = cos(√2 arsinh(√U))`` for ``U ≥ 0``."""
+    beta = math.sqrt(2.0) * math.asinh(math.sqrt(max(0.0, u_dimless)))
+    return math.cos(beta)
+
+
+def quartic_backreaction_energy(
+    theta: float,
+    omega_g: float,
+    mass_kg: float,
+    g_p_j: float,
+) -> float:
+    """Flat-space-renormalized quartic DST backreaction energy ``E_ren^(4)(θ)`` [J].
+
+    ``E_ren^(4)(θ) = m [Φ_eff(Ω_G cos θ) - Φ_eff(cos θ)] - g_P sin θ``
+    ``             = -(1/4) m c^2 (1 - Ω_G^4) cos^4 θ - g_P sin θ``.
+    """
+    cd = load_codata()
+    return -0.25 * mass_kg * (cd.c_light ** 2) * (1.0 - omega_g ** 4) * (math.cos(theta) ** 4) - g_p_j * math.sin(theta)
+
+
+def quartic_equilibrium_angle(kappa: float) -> float | None:
+    """Solve ``cos^2 θ sin θ = κ`` on ``[0, θ_c]`` for the stable local minimum.
+
+    Returns ``None`` when ``|κ| > 2/(3√3)`` (above the saddle-node bifurcation,
+    where the equilibrium jumps discontinuously to full shielding ``θ = π/2``).
+    """
+    k_crit = 2.0 / (3.0 * math.sqrt(3.0))
+    if abs(kappa) > k_crit:
+        return None
+    sgn = 1.0 if kappa >= 0.0 else -1.0
+    k_abs = abs(kappa)
+    # Solve s - s^3 = k_abs on [0, 1/sqrt(3)] via bisection (exact & monotone)
+    lo, hi = 0.0, 1.0 / math.sqrt(3.0)
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if mid - mid ** 3 < k_abs:
+            lo = mid
+        else:
+            hi = mid
+    return sgn * math.asin(0.5 * (lo + hi))
+
+
+@dataclass(frozen=True)
+class QuarticBackreactionBenchmarks:
+    """Quantitative benchmarks for flat-space-renormalized quartic ``Ω_eff`` backreaction."""
+
+    theta_crit_rad: float
+    kappa_crit: float
+    cos4_crit: float
+    max_continuous_shielding: float
+    shield_energy_1kg_earth_j: float
+    newton_escape_1kg_earth_j: float
+    k4_electron_earth_ev: float
+    g_p_crit_electron_earth_ev: float
+    i_las_crit_electron_earth_w_m2: float
+
+
+def quartic_backreaction_benchmarks() -> QuarticBackreactionBenchmarks:
+    """Evaluate exact quartic backreaction saddle-node and Earth-surface energy budgets."""
+    cd = load_codata()
+    u_e = u_earth()
+    om_e = omega_from_potential(u_e)
+    theta_c = math.atan(1.0 / math.sqrt(2.0))
+    kappa_c = 2.0 / (3.0 * math.sqrt(3.0))
+    cos4_c = 4.0 / 9.0
+
+    e_shield_1kg = 0.25 * (cd.c_light ** 2) * (1.0 - om_e ** 4)
+    e_esc_1kg = cd.G * M_EARTH / R_EARTH
+
+    me_ev = cd.me * (cd.c_light ** 2) / cd.e_charge
+    k4_e_ev = me_ev * (1.0 - om_e ** 4)
+    gp_crit_e_ev = kappa_c * k4_e_ev
+    ip_crit_e = (gp_crit_e_ev * cd.e_charge) / (cd.ell_compton ** 3)
+    ilas_crit_e = 0.25 * cd.c_light * ip_crit_e
+
+    return QuarticBackreactionBenchmarks(
+        theta_crit_rad=theta_c,
+        kappa_crit=kappa_c,
+        cos4_crit=cos4_c,
+        max_continuous_shielding=1.0 - cos4_c,
+        shield_energy_1kg_earth_j=e_shield_1kg,
+        newton_escape_1kg_earth_j=e_esc_1kg,
+        k4_electron_earth_ev=k4_e_ev,
+        g_p_crit_electron_earth_ev=gp_crit_e_ev,
+        i_las_crit_electron_earth_w_m2=ilas_crit_e,
+    )
+
+
+# ==============================================================================
+# 11. Astrophysical Gravitational Potential Hierarchy & Annual Orbital Modulation
+# ==============================================================================
+
+@dataclass(frozen=True)
+class PotentialHierarchyRow:
+    """Resonant co-helicity frequency across the astrophysical gravitational potential hierarchy."""
+
+    label: str
+    u_dimless: float
+    delta_lin_ev: float
+    nu_lin_hz: float
+    lambda_lin_m: float
+    nu_quartic_hz: float
+    lambda_quartic_m: float
+
+
+def gravitational_potential_hierarchy() -> list[PotentialHierarchyRow]:
+    """Compute linear (``m_e c^2 U``) and quartic (``4 m_e c^2 U``) resonant bands."""
+    cd = load_codata()
+    me_ev = cd.me * (cd.c_light ** 2) / cd.e_charge
+    u_e = u_earth()
+    u_sun = GM_SUN_M3_S2 / (AU_METERS * (cd.c_light ** 2))
+    u_mw = 0.5 * ((V_ESC_MW_M_S / cd.c_light) ** 2)
+
+    specs = [
+        ("Earth surface (U_earth)", u_e),
+        ("Sun at 1 AU (U_sun)", u_sun),
+        ("Earth + Sun (U_earth + U_sun)", u_e + u_sun),
+        ("Milky Way halo (v_esc = 550 km/s)", u_mw),
+    ]
+    rows: list[PotentialHierarchyRow] = []
+    for label, u_val in specs:
+        d_lin = me_ev * u_val
+        nu_lin = (d_lin * cd.e_charge) / cd.h_planck
+        lam_lin = cd.c_light / nu_lin
+        nu_q = 4.0 * nu_lin
+        lam_q = cd.c_light / nu_q
+        rows.append(
+            PotentialHierarchyRow(
+                label=label,
+                u_dimless=u_val,
+                delta_lin_ev=d_lin,
+                nu_lin_hz=nu_lin,
+                lambda_lin_m=lam_lin,
+                nu_quartic_hz=nu_q,
+                lambda_quartic_m=lam_q,
+            )
+        )
+    return rows
+
+
+def annual_orbital_modulation() -> dict[str, float]:
+    """Compute peak-to-peak perihelion/aphelion modulation of ``U_sun`` and DC ``δΩ_II``."""
+    cd = load_codata()
+    me_ev = cd.me * (cd.c_light ** 2) / cd.e_charge
+    u_e = u_earth()
+    u_sun = GM_SUN_M3_S2 / (AU_METERS * (cd.c_light ** 2))
+    u_peri = u_sun / (1.0 - EARTH_ECCENTRICITY)
+    u_aph = u_sun / (1.0 + EARTH_ECCENTRICITY)
+
+    du_sun_frac = (u_peri - u_aph) / u_sun
+    dc_sun_frac = ((1.0 / (u_aph ** 2)) - (1.0 / (u_peri ** 2))) / (1.0 / (u_sun ** 2))
+    du_comb_frac = (u_peri - u_aph) / (u_e + u_sun)
+    dc_comb_frac = (
+        (1.0 / ((u_e + u_aph) ** 2)) - (1.0 / ((u_e + u_peri) ** 2))
+    ) / (1.0 / ((u_e + u_sun) ** 2))
+    delta_nu_sun_hz = (me_ev * (u_peri - u_aph) * cd.e_charge) / cd.h_planck
+
+    return {
+        "u_sun": u_sun,
+        "u_sun_peri": u_peri,
+        "u_sun_aph": u_aph,
+        "frac_mod_u_sun": du_sun_frac,
+        "frac_mod_dc_sun": dc_sun_frac,
+        "frac_mod_u_combined": du_comb_frac,
+        "frac_mod_dc_combined": dc_comb_frac,
+        "annual_freq_swing_hz": delta_nu_sun_hz,
+    }
+
+
+# ==============================================================================
+# 12. Two-Photon mod-2 Relaxation Rates, Astrophysical T^7 Bounds & 32D Floquet
+# ==============================================================================
+
+def two_photon_spontaneous_gamma1(
+    delta_vac_ev: float,
+    eta_ch: float = 1.0,
+) -> float:
+    """Exact Fermi's Golden Rule spontaneous two-photon decay rate ``Γ_1^(2γ)(T=0)`` [s^-1].
+
+    ``Γ_1^(2γ)(0) = (η_ch^2 / (840 π^3)) (m_e c^2 / ħ) (2 Δ_vac / (m_e c^2))^7``.
+    """
+    cd = load_codata()
+    me_ev = cd.me * (cd.c_light ** 2) / cd.e_charge
+    gamma_ce = cd.me * (cd.c_light ** 2) / cd.hbar
+    pref = 1.0 / (840.0 * (math.pi ** 3))
+    return pref * (eta_ch ** 2) * gamma_ce * ((2.0 * delta_vac_ev / me_ev) ** 7)
+
+
+def two_photon_thermal_gamma1(
+    temp_k: float,
+    delta_vac_ev: float,
+    eta_ch: float = 1.0,
+) -> float:
+    """Exact two-photon + thermal-Raman relaxation rate ``Γ_1(T) = Γ_↓ + Γ_↑`` [s^-1].
+
+    In the high-temperature limit ``k_B T ≫ 2 Δ_vac``, reduces analytically to
+    ``Γ_1^th(T) = (32 π^3 / 63) η_ch^2 (m_e c^2 / ħ) (k_B T / (m_e c^2))^7``.
+    """
+    cd = load_codata()
+    me_ev = cd.me * (cd.c_light ** 2) / cd.e_charge
+    gamma_ce = cd.me * (cd.c_light ** 2) / cd.hbar
+    kbt_ev = cd.k_b * temp_k / cd.e_charge
+
+    if temp_k <= 0.0:
+        return two_photon_spontaneous_gamma1(delta_vac_ev, eta_ch=eta_ch)
+
+    x0 = (2.0 * delta_vac_ev) / kbt_ev
+    if x0 < 1.0e-3:
+        # Asymptotic high-T Raman formula exact to O(x0^2)
+        pref_hi = 32.0 * (math.pi ** 3) / 63.0
+        return pref_hi * (eta_ch ** 2) * gamma_ce * ((kbt_ev / me_ev) ** 7)
+
+    nodes, weights = np.polynomial.legendre.leggauss(128)
+
+    def _gl(func, a: float, b: float) -> float:
+        mid = 0.5 * (a + b)
+        half = 0.5 * (b - a)
+        xs = mid + half * nodes
+        return float(half * np.sum(weights * np.array([func(float(x)) for x in xs], dtype=float)))
+
+    def _f2g(x: float) -> float:
+        y = x0 - x
+        if x <= 1.0e-12 or y <= 1.0e-12:
+            return 0.0
+        n1 = 1.0 / math.expm1(x) if x < 500.0 else 0.0
+        n2 = 1.0 / math.expm1(y) if y < 500.0 else 0.0
+        return (x ** 3) * (y ** 3) * ((1.0 + n1) * (1.0 + n2) + n1 * n2)
+
+    def _fram(x: float) -> float:
+        if x <= 1.0e-12 or x > 500.0:
+            return 0.0
+        y = x + x0
+        n1 = 1.0 / math.expm1(x)
+        n2 = 1.0 / math.expm1(y) if y < 500.0 else 0.0
+        return (x ** 3) * (y ** 3) * (n1 * (1.0 + n2) + n2 * (1.0 + n1))
+
+    i2g = _gl(_f2g, 0.0, x0)
+    iram = _gl(_fram, 0.0, 60.0)
+    pref_ram = 1.0 / (3.0 * (math.pi ** 3))
+    return pref_ram * (eta_ch ** 2) * gamma_ce * ((kbt_ev / me_ev) ** 7) * (0.5 * i2g + iram)
+
+
+@dataclass(frozen=True)
+class AstrophysicalThermalBound:
+    """Astrophysical ``T^7`` two-photon thermalization bound on ``η_ch`` and ``Λ_ch``."""
+
+    environment: str
+    temp_k: float
+    timescale_s: float
+    gamma1_unit_inv_s: float
+    eta_ch_max: float
+    lambda_ch_min_gev: float
+
+
+def astrophysical_two_photon_bounds() -> list[AstrophysicalThermalBound]:
+    """Compute ``η_ch`` and ``Λ_ch = m_e / η_ch^(1/3)`` bounds from Solar, RG, and BBN cores."""
+    cd = load_codata()
+    me_ev = cd.me * (cd.c_light ** 2) / cd.e_charge
+    m_pl_ev = math.sqrt(cd.hbar * cd.c_light / cd.G) * (cd.c_light ** 2) / cd.e_charge
+    dvac_e, _, _ = resonant_earth_electron_frequency()
+
+    sec_per_yr = 365.25 * 86400.0
+    t_sun = 4.6e9 * sec_per_yr
+    t_rg = 1.0e8 * sec_per_yr
+
+    # Radiation-dominated Hubble time t_H = 1 / H(T) at BBN (k_B T = 0.5 MeV, g_* = 10.75)
+    kbt_bbn_ev = 5.0e5
+    temp_bbn_k = (kbt_bbn_ev * cd.e_charge) / cd.k_b
+    h_bbn = math.sqrt(8.0 * (math.pi ** 3) * 10.75 / 90.0) * (
+        (kbt_bbn_ev / m_pl_ev) * (kbt_bbn_ev * cd.e_charge / cd.hbar)
+    )
+
+    specs = [
+        ("Solar core (1.57e7 K, 4.6 Gyr)", 1.57e7, t_sun),
+        ("Red giant core (1e8 K, 100 Myr)", 1.0e8, t_rg),
+        ("BBN (k_B T = 0.5 MeV, g* = 10.75)", temp_bbn_k, 1.0 / h_bbn),
+    ]
+    rows: list[AstrophysicalThermalBound] = []
+    for env, temp_k, t_scale in specs:
+        g1_unit = two_photon_thermal_gamma1(temp_k, dvac_e, eta_ch=1.0)
+        eta_max = 1.0 / math.sqrt(g1_unit * t_scale)
+        lam_min_gev = (me_ev / (eta_max ** (1.0 / 3.0))) / 1.0e9
+        rows.append(
+            AstrophysicalThermalBound(
+                environment=env,
+                temp_k=temp_k,
+                timescale_s=t_scale,
+                gamma1_unit_inv_s=g1_unit,
+                eta_ch_max=eta_max,
+                lambda_ch_min_gev=lam_min_gev,
+            )
+        )
+    return rows
+
+
+def floquet_32d_cohelicity_check(
+    c_om2: float = 0.85,
+    p_vec: np.ndarray | None = None,
+    delta0: float = 2.0,
+    delta_vac: float = 0.05,
+    g_p: float = 0.004,
+    g_s: float = 0.004,
+    n_steps: int = 2000,
+) -> dict[str, float]:
+    """Compare full 32D resonant evolution with and without co-present ``cos(2ωt)`` Channel I drive.
+
+    Verifies that ``P_{V_+} (β_D ⊗ X_2) P_{V_+} = 0`` identically and that the co-present
+    scalar oscillation in equal-frequency co-helicity waves does not spoil the chiral resonance.
+    """
+    p_arr = np.array([0.3, -0.2, 0.4]) if p_vec is None else np.asarray(p_vec, dtype=float)
+    ops = build_coupled_mod2_ops()
+    z2_32 = np.kron(np.eye(16), ops.z2)
+
+    hams = build_hamiltonians_32d(c_om2, p_arr, delta0, 1.0, delta_vac, 1.0)
+    h_static = hams["H0"] + hams["H_vac"]
+    h_drv_p = hams["H_int_II"]
+    h_drv_s = hams["H_int_I"]
+
+    h0_16 = c_om2 * sum(float(p_arr[k]) * ops.alpha[k] for k in range(3)) + delta0 * ops.beta_d
+    _, vec16 = np.linalg.eigh(h0_16)
+    u_plus = vec16[:, -1]
+    psi0 = np.kron(u_plus, np.array([1.0, 0.0])).astype(complex)
+    psi_e2 = np.kron(ops.gamma5 @ u_plus, np.array([0.0, 1.0])).astype(complex)
+
+    vplus_scalar_leak = abs(float(np.real(psi0.conj() @ h_drv_s @ psi_e2)))
+    vplus_chiral_elem = abs(float(np.real(psi0.conj() @ h_drv_p @ psi_e2)))
+
+    wd = 2.0 * delta_vac
+    t_pi = math.pi / g_p
+    dt = t_pi / n_steps
+
+    def _run(with_scalar: bool) -> float:
+        psi = psi0.copy()
+        t = 0.0
+        for _ in range(n_steps):
+            def rhs(tt: float, y: np.ndarray) -> np.ndarray:
+                h = h_static + (g_p * math.sin(wd * tt)) * h_drv_p
+                if with_scalar:
+                    h = h + (g_s * math.cos(wd * tt)) * h_drv_s
+                return -1j * (h @ y)
+            k1 = rhs(t, psi)
+            k2 = rhs(t + 0.5 * dt, psi + 0.5 * dt * k1)
+            k3 = rhs(t + 0.5 * dt, psi + 0.5 * dt * k2)
+            k4 = rhs(t + dt, psi + dt * k3)
+            psi = psi + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+            t += dt
+        return float(np.real(psi.conj() @ z2_32 @ psi))
+
+    z_p_only = _run(with_scalar=False)
+    z_both = _run(with_scalar=True)
+    return {
+        "vplus_scalar_matrix_elem": vplus_scalar_leak,
+        "vplus_chiral_matrix_elem": vplus_chiral_elem,
+        "z2_ch2_only": z_p_only,
+        "z2_cohelicity_both": z_both,
+        "scalar_perturbation_diff": abs(z_both - z_p_only),
+    }
+
+
+def floquet_bloch_siegert_resonance(
+    delta_vac: float,
+    g_p: float,
+    n_grid: int = 401,
+    n_steps: int = 240,
+) -> tuple[float, float]:
+    """Locate the exact Floquet quasienergy fundamental resonance ``ω_d,res`` vs Bloch--Siegert.
+
+    Returns ``(wd_numerical, wd_bloch_siegert)`` where ``wd_bloch_siegert = 2 Δ_vac (1 + g_P^2 / (16 Δ_vac^2))``.
+    """
+    wd_bs = 2.0 * delta_vac * (1.0 + (g_p ** 2) / (16.0 * (delta_vac ** 2)))
+    span = max(0.05 * delta_vac, 0.25 * (g_p ** 2) / delta_vac)
+    wds = np.linspace(2.0 * delta_vac, 2.0 * delta_vac + span, n_grid)
+    best_wd = 2.0 * delta_vac
+    best_gap = float("inf")
+    for w_val in wds:
+        wd = float(w_val)
+        period = 2.0 * math.pi / wd
+        dt = period / n_steps
+        u_mon = np.eye(2, dtype=complex)
+        for k in range(n_steps):
+            amp = g_p * math.sin(wd * (k + 0.5) * dt)
+            norm = math.hypot(delta_vac, amp)
+            c = math.cos(norm * dt)
+            s = math.sin(norm * dt) / norm
+            step_u = np.array(
+                [[c - 1j * s * delta_vac, -1j * s * amp],
+                 [-1j * s * amp, c + 1j * s * delta_vac]],
+                dtype=complex,
+            )
+            u_mon = step_u @ u_mon
+        th = math.acos(max(-1.0, min(1.0, float(u_mon[0, 0].real))))
+        gap = abs(math.pi - th) * 2.0 / period
+        if gap < best_gap:
+            best_gap = gap
+            best_wd = wd
+    return best_wd, wd_bs
+
+
+# ==============================================================================
+# 13. Exact 2^N Many-Body Wannier-Stark Localization vs Resonant AC Depinning
+# ==============================================================================
+
+@dataclass(frozen=True)
+class DomainWallDepinningResult:
+    """Comparison of static DC Wannier--Stark localization vs resonant AC ballistic depinning."""
+
+    n_sites: int
+    ws_level_spacing: float
+    dz_bulk_dc: float
+    dz_dw_dc: float
+    dz_dw_ac_full: float
+    dz_bulk_ac_full: float
+    dz_dw_ac_ballistic_tb: float
+    ac_over_dc_dw_gain: float
+    ac_dw_over_bulk_gain: float
+    unitarity_error: float
+
+
+def many_body_domain_wall_ac_depinning(
+    n_sites: int = 8,
+    delta_vac: float = 0.2,
+    g_p: float = 0.02,
+    j_lock: float = 10.0,
+    h_pin: float = 50.0,
+    dt: float = 0.05,
+) -> DomainWallDepinningResult:
+    """Exact unitary Strang-split ``2^N`` evolution of resonant AC domain-wall depinning.
+
+    At ``ω_d = 2 Δ_vac``, photon-assisted hopping cancels the Wannier--Stark tilt
+    ``2 Δ_vac k`` identically, converting the localized static kink into a ballistic
+    1D tight-binding mode (``t_eff = g_P / 2``) sweeping across all ``N - 2`` interior sites.
+    """
+    sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=float)
+    sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=float)
+    z_ops = [_spin_op_on_site(sz, j, n_sites) for j in range(n_sites)]
+    x_ops = [_spin_op_on_site(sx, j, n_sites) for j in range(n_sites)]
+
+    h_ising = -j_lock * sum(z_ops[j] @ z_ops[j + 1] for j in range(n_sites - 1))
+    h_vac = -delta_vac * sum(z_ops)
+    h_drv_op = sum(x_ops)
+    z_diag = np.diag(sum(z_ops)).copy()
+
+    d0_dw = np.diag(h_ising + (-h_pin * z_ops[0] + h_pin * z_ops[-1]) + h_vac).copy()
+    d0_bk = np.diag(h_ising + (-h_pin * z_ops[0] - h_pin * z_ops[-1]) + h_vac).copy()
+    ev_x, u_x = np.linalg.eigh(h_drv_op)
+
+    sorted_kinks = np.sort(d0_dw)[: n_sites - 1]
+    ws_spacing = float(np.mean(np.diff(sorted_kinks)))
+
+    idx0_dw = int(np.argmin(d0_dw))
+    idx0_bk = int(np.argmin(d0_bk))
+    z0_dw = float(z_diag[idx0_dw])
+    z0_bk = float(z_diag[idx0_bk])
+
+    # Static DC ground-state response (Wannier-Stark localized for DW)
+    _, v_dw_dc = np.linalg.eigh(np.diag(d0_dw) + g_p * h_drv_op)
+    _, v_bk_dc = np.linalg.eigh(np.diag(d0_bk) + g_p * h_drv_op)
+    dz_dw_dc = abs(float(np.sum((v_dw_dc[:, 0] ** 2) * z_diag)) - z0_dw)
+    dz_bk_dc = abs(float(np.sum((v_bk_dc[:, 0] ** 2) * z_diag)) - z0_bk)
+
+    # Full 2^N unitary Strang-split evolution under resonant AC drive g_P sin(2 Δ_vac t)
+    psi_dw = np.zeros(2 ** n_sites, dtype=complex)
+    psi_dw[idx0_dw] = 1.0
+    psi_bk = np.zeros(2 ** n_sites, dtype=complex)
+    psi_bk[idx0_bk] = 1.0
+
+    wd = 2.0 * delta_vac
+    t_max = 1.6 * (n_sites - 1) / g_p
+    n_steps = int(round(t_max / dt))
+    half_dw = np.exp(-0.5j * dt * d0_dw)
+    half_bk = np.exp(-0.5j * dt * d0_bk)
+
+    max_dz_dw = 0.0
+    max_dz_bk = 0.0
+    for step in range(n_steps):
+        t_mid = (step + 0.5) * dt
+        amp = g_p * math.sin(wd * t_mid)
+        phase_x = np.exp(-1j * dt * amp * ev_x)
+
+        psi_dw = half_dw * psi_dw
+        psi_dw = u_x @ (phase_x * (u_x.T @ psi_dw))
+        psi_dw = half_dw * psi_dw
+
+        psi_bk = half_bk * psi_bk
+        psi_bk = u_x @ (phase_x * (u_x.T @ psi_bk))
+        psi_bk = half_bk * psi_bk
+
+        if step % 20 == 0:
+            dz_d = abs(float(np.sum((np.abs(psi_dw) ** 2) * z_diag)) - z0_dw)
+            dz_b = abs(float(np.sum((np.abs(psi_bk) ** 2) * z_diag)) - z0_bk)
+            if dz_d > max_dz_dw:
+                max_dz_dw = dz_d
+            if dz_b > max_dz_bk:
+                max_dz_bk = dz_b
+
+    unitarity_err = abs(float(np.vdot(psi_dw, psi_dw).real) - 1.0)
+
+    # Exact analytic RWA ballistic (N-1)-site tight-binding comparison (t_eff = g_P / 2)
+    n_kink = n_sites - 1
+    h_tb = np.zeros((n_kink, n_kink), dtype=float)
+    for k in range(n_kink - 1):
+        h_tb[k, k + 1] = 0.5 * g_p
+        h_tb[k + 1, k] = 0.5 * g_p
+    ev_tb, u_tb = np.linalg.eigh(h_tb)
+    psi_tb0 = np.zeros(n_kink, dtype=complex)
+    psi_tb0[0] = 1.0
+    k_vals = np.arange(n_kink, dtype=float)
+    max_dz_tb = 0.0
+    for step in range(0, n_steps, 20):
+        tt = (step + 1) * dt
+        psi_tb = u_tb @ (np.exp(-1j * ev_tb * tt) * (u_tb.T @ psi_tb0))
+        dz_tb = 2.0 * float(np.sum((np.abs(psi_tb) ** 2) * k_vals))
+        if dz_tb > max_dz_tb:
+            max_dz_tb = dz_tb
+
+    return DomainWallDepinningResult(
+        n_sites=n_sites,
+        ws_level_spacing=ws_spacing,
+        dz_bulk_dc=dz_bk_dc,
+        dz_dw_dc=dz_dw_dc,
+        dz_dw_ac_full=max_dz_dw,
+        dz_bulk_ac_full=max_dz_bk,
+        dz_dw_ac_ballistic_tb=max_dz_tb,
+        ac_over_dc_dw_gain=max_dz_dw / max(1.0e-15, dz_dw_dc),
+        ac_dw_over_bulk_gain=max_dz_dw / max(1.0e-15, max_dz_bk),
+        unitarity_error=unitarity_err,
+    )
+
+
 def _print_summary() -> None:
     """Print complete numerical summary of all DST gravity-control benchmarks."""
     print("=== 1. Route A: 1g Cancellation Benchmarks (CODATA 2018) ===")

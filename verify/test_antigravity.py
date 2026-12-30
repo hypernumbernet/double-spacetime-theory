@@ -21,6 +21,8 @@ from calc.antigravity import (
     G_SURF,
     V_EW_EV,
     ab_initio_dhf_chiral_ion_series,
+    annual_orbital_modulation,
+    astrophysical_two_photon_bounds,
     bouchiat_relativistic_enhancement,
     build_coupled_mod2_ops,
     build_hamiltonians_32d,
@@ -36,18 +38,26 @@ from calc.antigravity import (
     evaluate_platform_reach,
     eV_from_energy_density,
     faraday_bivector,
+    floquet_32d_cohelicity_check,
+    floquet_bloch_siegert_resonance,
     flux_quantum_wb,
+    gravitational_potential_hierarchy,
     heavy_metal_chiral_table,
     hg199_edm_cell_benchmarks,
     hybrid_3d_eigenvalues_analytic,
     hybrid_ehrenfest_shielding_factor,
     many_body_bulk_stiffening,
+    many_body_domain_wall_ac_depinning,
     many_body_domain_wall_vs_bulk,
     many_body_tunnel_splitting,
     mercury_null_baseline,
     mod2_rotation_32d,
+    omega_from_potential,
     opposite_helicity_cp_fields,
     physical_scale_benchmarks,
+    quartic_backreaction_benchmarks,
+    quartic_backreaction_energy,
+    quartic_equilibrium_angle,
     resonant_channel_ii_benchmarks,
     resonant_earth_electron_frequency,
     route_a_benchmarks,
@@ -58,6 +68,8 @@ from calc.antigravity import (
     standing_wave_spatial_form_factor,
     superconducting_collective_scaling,
     total_systematic_floor,
+    two_photon_spontaneous_gamma1,
+    two_photon_thermal_gamma1,
     u_earth,
     vortex_lattice_density,
 )
@@ -638,5 +650,143 @@ def test_section11_ab_initio_4c_dhf_chiral_overlaps_and_hg199_transfer() -> None
     assert_rel_close(tr.eps_hf_closed_est, 3.04e-8, rel_tol=5e-2)
     assert tr.eps_hf_closed_est < 1.0e-7
     assert tr.delta_vac_closed_srf_ev < 1.0e-18
+
+
+def test_section12_variational_backreaction_quartic_bifurcation_and_energy_cycle() -> None:
+    """Verify variational Omega_eff backreaction, saddle-node bifurcation, and energy conservation."""
+    # Symbolic verification of flat-space-renormalized quartic DST potential & Hellmann-Feynman
+    th, omG, m_s, c_s, gP = sp.symbols("theta Omega_G m c g_P", real=True, positive=True)
+    phi_eff = lambda om: -(c_s ** 2 / 4) * (1 - om ** 4)
+    e_ren4 = sp.simplify(m_s * (phi_eff(omG * sp.cos(th)) - phi_eff(sp.cos(th))) - gP * sp.sin(th))
+    expected_e = -(m_s * c_s ** 2 / 4) * (1 - omG ** 4) * sp.cos(th) ** 4 - gP * sp.sin(th)
+    assert sp.simplify(e_ren4 - expected_e) == 0
+
+    # Curvature at theta = 0 is strictly K4 = m c^2 (1 - Omega_G^4) > 0 for |Omega_G| < 1
+    d2_at_0 = sp.simplify(sp.diff(e_ren4, th, 2).subs(th, 0))
+    assert sp.simplify(d2_at_0 - m_s * c_s ** 2 * (1 - omG ** 4)) == 0
+
+    # Exact Hellmann-Feynman shielding factor equals cos^4(theta)
+    f_grav_ratio = sp.simplify((-sp.diff(e_ren4, omG)) / (-sp.diff(m_s * phi_eff(omG), omG)))
+    assert sp.simplify(f_grav_ratio - sp.cos(th) ** 4) == 0
+
+    # Saddle-node critical point: theta_c = arctan(1/sqrt(2)), kappa_c = 2/(3 sqrt(3)), cos^4(theta_c) = 4/9
+    b = quartic_backreaction_benchmarks()
+    assert_rel_close(b.theta_crit_rad, math.atan(1.0 / math.sqrt(2.0)), rel_tol=1e-12)
+    assert_rel_close(b.kappa_crit, 2.0 / (3.0 * math.sqrt(3.0)), rel_tol=1e-12)
+    assert_rel_close(b.cos4_crit, 4.0 / 9.0, rel_tol=1e-12)
+    assert_rel_close(b.max_continuous_shielding, 5.0 / 9.0, rel_tol=1e-12)
+
+    # Below critical drive, equilibrium satisfies cos^2(theta) sin(theta) = kappa; above, None (jump to pi/2)
+    for kappa in (0.05, 0.20, 0.35):
+        th_eq = quartic_equilibrium_angle(kappa)
+        assert th_eq is not None
+        assert 0.0 < th_eq < b.theta_crit_rad
+        assert_abs_close((math.cos(th_eq) ** 2) * math.sin(th_eq), kappa, abs_tol=1e-12)
+    assert quartic_equilibrium_angle(b.kappa_crit + 1.0e-3) is None
+
+    # Closed shield-raise-unshield thermodynamic cycle: 1 kg shielding energy = M |Phi_eff| ~ 6.257e7 J/kg
+    assert_rel_close(b.shield_energy_1kg_earth_j, 6.2565e7, rel_tol=1e-3)
+    assert_rel_close(b.shield_energy_1kg_earth_j, b.newton_escape_1kg_earth_j, rel_tol=1e-6)
+    om1 = omega_from_potential(u_earth())
+    om2 = omega_from_potential(u_earth() * 0.999)
+    # Net cycle work = [E(pi/2, om1) - E(0, om1)] - [E(pi/2, om2) - E(0, om2)] = m (Phi_eff(om2) - Phi_eff(om1))
+    cd = load_codata()
+    e_cycle = (
+        (quartic_backreaction_energy(0.5 * math.pi, om1, 1.0, 0.0) - quartic_backreaction_energy(0.0, om1, 1.0, 0.0))
+        - (quartic_backreaction_energy(0.5 * math.pi, om2, 1.0, 0.0) - quartic_backreaction_energy(0.0, om2, 1.0, 0.0))
+    )
+    delta_phi = (-0.25 * (cd.c_light ** 2) * (1.0 - om2 ** 4)) - (-0.25 * (cd.c_light ** 2) * (1.0 - om1 ** 4))
+    assert_rel_close(e_cycle, delta_phi, rel_tol=1e-12)
+
+    # Electron Earth-surface critical drive benchmarks
+    assert_rel_close(b.k4_electron_earth_ev, 1.4229e-3, rel_tol=2e-3)
+    assert_rel_close(b.g_p_crit_electron_earth_ev, 5.4767e-4, rel_tol=2e-3)
+    assert_rel_close(b.i_las_crit_electron_earth_w_m2, 1.1421e23, rel_tol=2e-3)
+
+
+def test_section13_potential_hierarchy_and_annual_orbital_modulation() -> None:
+    """Verify Earth/Sun/Milky Way resonant frequency bands and annual eccentricity modulation."""
+    rows = gravitational_potential_hierarchy()
+    assert len(rows) == 4
+    earth_r, sun_r, comb_r, mw_r = rows
+
+    assert_rel_close(earth_r.nu_lin_hz, 86.013e9, rel_tol=2e-3)
+    assert_rel_close(earth_r.nu_quartic_hz, 344.05e9, rel_tol=2e-3)
+    assert_rel_close(sun_r.u_dimless, 9.8706e-9, rel_tol=2e-3)
+    assert_rel_close(sun_r.nu_lin_hz, 1.2196e12, rel_tol=2e-3)
+    assert_rel_close(comb_r.nu_lin_hz, 1.3056e12, rel_tol=2e-3)
+    assert_rel_close(mw_r.delta_lin_ev, 0.85995, rel_tol=2e-3)
+    assert_rel_close(mw_r.lambda_lin_m, 1.442e-6, rel_tol=2e-3)
+
+    mod = annual_orbital_modulation()
+    assert_rel_close(mod["frac_mod_u_sun"], 0.033427, rel_tol=2e-3)
+    assert_rel_close(mod["frac_mod_dc_sun"], 0.066834, rel_tol=2e-3)
+    assert_rel_close(mod["frac_mod_dc_combined"], 0.062430, rel_tol=2e-3)
+    assert_rel_close(mod["annual_freq_swing_hz"], 40.77e9, rel_tol=2e-3)
+
+
+def test_section14_two_photon_relaxation_astrophysical_bounds_and_32d_floquet() -> None:
+    """Verify two-photon Gamma_1(T), 300 K hyper-isolation, astrophysical T^7 bounds, and 32D Floquet."""
+    dvac_e, _, _ = resonant_earth_electron_frequency()
+
+    # Exact spontaneous decay at T = 0 and room-temperature hyper-isolation (T_1 >> t_Universe)
+    g1_0 = two_photon_spontaneous_gamma1(dvac_e, eta_ch=1.0)
+    assert_rel_close(g1_0, 3.0225e-46, rel_tol=2e-3)
+
+    g1_20mk = two_photon_thermal_gamma1(0.02, dvac_e, eta_ch=1.0)
+    assert_rel_close(g1_20mk, g1_0, rel_tol=1e-2)
+
+    g1_300k = two_photon_thermal_gamma1(300.0, dvac_e, eta_ch=1.0)
+    assert_rel_close(g1_300k, 1.037e-29, rel_tol=5e-3)
+    assert 1.0 / g1_300k > 1.0e28  # 10^11 x age of the universe
+
+    # Astrophysical T^7 thermalization bounds (Solar core, Red Giant core, BBN)
+    bounds = astrophysical_two_photon_bounds()
+    assert len(bounds) == 3
+    solar_b, rg_b, bbn_b = bounds
+    assert_rel_close(solar_b.gamma1_unit_inv_s, 1.115e4, rel_tol=5e-3)
+    assert_rel_close(solar_b.eta_ch_max, 2.486e-11, rel_tol=5e-3)
+    assert_rel_close(solar_b.lambda_ch_min_gev, 1.75, rel_tol=1e-2)
+
+    assert_rel_close(rg_b.eta_ch_max, 2.585e-13, rel_tol=5e-3)
+    assert_rel_close(rg_b.lambda_ch_min_gev, 8.02, rel_tol=1e-2)
+
+    assert_rel_close(bbn_b.eta_ch_max, 4.016e-12, rel_tol=5e-3)
+    assert_rel_close(bbn_b.lambda_ch_min_gev, 3.21, rel_tol=1e-2)
+
+    # Full 32D co-helicity Floquet stability: P_{V_+} (beta_D x X2) P_{V_+} = 0
+    fl32 = floquet_32d_cohelicity_check(n_steps=1600)
+    assert fl32["vplus_scalar_matrix_elem"] < 1.0e-12
+    assert_abs_close(fl32["vplus_chiral_matrix_elem"], 1.0, abs_tol=1.0e-12)
+    assert fl32["scalar_perturbation_diff"] < 1.0e-4
+
+    # Exact Bloch-Siegert fundamental quasienergy resonance shift: wd_res = 2 Delta_vac (1 + g_P^2/(16 Delta_vac^2))
+    wd_num, wd_bs = floquet_bloch_siegert_resonance(delta_vac=1.0, g_p=0.2)
+    assert_rel_close(wd_num, wd_bs, rel_tol=5e-4)
+    assert wd_num > 2.0
+
+
+def test_section15_many_body_wannier_stark_vs_resonant_ac_ballistic_depinning() -> None:
+    """Verify exact 2^N unitary Wannier-Stark depinning under resonant co-helicity driving."""
+    res6 = many_body_domain_wall_ac_depinning(n_sites=6, delta_vac=0.2, g_p=0.02, j_lock=10.0)
+    assert res6.unitarity_error < 1.0e-10
+    assert_abs_close(res6.ws_level_spacing, 0.4, abs_tol=1.0e-12)
+    # Static DC shift matches analytic Wannier-Stark perturbative value 2 * (g_P / (2 Delta_vac))^2 = 5e-3
+    assert_rel_close(res6.dz_dw_dc, 5.0e-3, rel_tol=1e-2)
+    # Full 2^6 resonant AC response matches analytic ballistic tight-binding chain to < 0.1%
+    assert_rel_close(res6.dz_dw_ac_full, res6.dz_dw_ac_ballistic_tb, rel_tol=1e-3)
+    assert res6.dz_dw_ac_full > 7.5
+    assert res6.ac_over_dc_dw_gain > 1500.0
+    assert res6.ac_dw_over_bulk_gain > 1.0e5
+
+    # Scaling with N: N = 8 grows linearly in O(N) while static DC stays N-independent!
+    res8 = many_body_domain_wall_ac_depinning(n_sites=8, delta_vac=0.2, g_p=0.02, j_lock=10.0)
+    assert res8.unitarity_error < 1.0e-10
+    assert_rel_close(res8.dz_dw_dc, res6.dz_dw_dc, rel_tol=1e-3)
+    assert_rel_close(res8.dz_dw_ac_full, res8.dz_dw_ac_ballistic_tb, rel_tol=1e-3)
+    assert res8.dz_dw_ac_full > 11.0
+    assert res8.ac_over_dc_dw_gain > 2200.0
+    assert res8.ac_dw_over_bulk_gain > 1.5e5
+
 
 
