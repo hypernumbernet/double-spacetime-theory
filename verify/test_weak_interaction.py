@@ -37,24 +37,34 @@ from calc.weak_interaction import (
     U_CRIT,
     acomm,
     admissible_delta_n,
+    anticentralizer_b_basis,
     barrier_crossing_metrics,
+    barrier_neutrino_oscillation_metrics,
     centralizer_dimension,
     cl31_basis,
     comm,
     conj_lr,
+    electric_charge_op,
+    electroweak_mass_matrix,
+    electroweak_ops,
+    generation_anomaly_summary,
+    hypercharge_op,
     lattice_half_turn_omega,
     layer2_spectral_split,
     left_op,
     mod2_noncommuting_pair,
+    neutral_current_op,
     p_weak_operator,
     pauli_matrices,
     phi_m2c,
     psi_cl31,
     right_op,
     sn1987a_chirality_benchmark,
+    two_pathway_cp_asymmetry,
     vela_cooling_zones,
     vela_glitch_budget,
     weak_bimodule_ops,
+    weak_kraus_ops,
 )
 from verify.tolerances import assert_abs_close, assert_rel_close
 
@@ -401,3 +411,235 @@ def test_section4_benchmark3_vela_cooling_and_branch_invariant_glitches() -> Non
     assert_rel_close(b_even_2e6.t_cross_s, 4.21, rel_tol=1e-2)
     assert_rel_close(b_even_2e6.dt_glitch_yr, 3.15, rel_tol=1e-2)
     assert_rel_close(b_even_2e6.t9_l2, 0.250, rel_tol=1e-2)
+
+
+def test_chiral_electroweak_algebra_sterile_nu_r_and_anomalies() -> None:
+    """Verify su(2)_L + u(1)_Y, neutral current Q_Z, sterile nu_R, and anomaly cancellation."""
+    ops = weak_bimodule_ops()
+    ew = electroweak_ops(ops)
+    z16 = np.zeros((16, 16))
+
+    # Left-handed su(2)_L algebra and decoupling from V_R
+    assert_abs_close(comm(ew.t_l1, ew.t_l2), ops.i_eff @ ew.t_l3)
+    assert_abs_close(comm(ew.t_l2, ew.t_l3), ops.i_eff @ ew.t_l1)
+    assert_abs_close(comm(ew.t_l3, ew.t_l1), ops.i_eff @ ew.t_l2)
+    for tl in (ew.t_l1, ew.t_l2, ew.t_l3):
+        assert_abs_close(tl @ ops.p_r, z16)
+        assert_abs_close(comm(tl, ew.y_r), z16)
+
+    # Gell-Mann-Nishijima Q = T_L^3 + Y and neutral current Q_Z decomposition
+    for y0 in (-0.5, 1.0 / 6.0):
+        y_op = hypercharge_op(y0, ops)
+        q_op = electric_charge_op(y0, ops)
+        assert_abs_close(ew.t_l3 + y_op, q_op)
+        assert_abs_close(comm(q_op, ops.gamma5), z16)
+        sw2 = 0.23122
+        qz_op = neutral_current_op(sw2, y0, ops)
+        q_vec = (0.5 - sw2) * ops.j3 - sw2 * y0 * np.eye(16)
+        q_ax = -0.5 * ops.gamma5 @ ops.j3
+        assert_abs_close(qz_op, q_vec + q_ax)
+        assert_abs_close(comm(q_vec, ops.gamma5), z16)
+
+    # Exact sterility of the right-handed neutrino V_{R,up} in the lepton sector (y_0 = -1/2)
+    y_lep = hypercharge_op(-0.5, ops)
+    q_lep = electric_charge_op(-0.5, ops)
+    qz_lep = neutral_current_op(0.23122, -0.5, ops)
+    for op in (ew.t_l1, ew.t_l2, ew.t_l3, y_lep, q_lep, qz_lep):
+        assert_abs_close(op @ ops.p_ru, z16)
+
+    # Generation anomaly cancellation & algebraic sin^2(theta_W) = 3/8 at N_c = 3, y_q = 1/6
+    anom3 = generation_anomaly_summary(n_colors=3, y_q=1.0 / 6.0)
+    assert_abs_close(anom3.su2_sq_u1, 0.0)
+    assert_abs_close(anom3.grav_sq_u1, 0.0)
+    assert_abs_close(anom3.color_sq_u1, 0.0)
+    assert_abs_close(anom3.u1_cubed, 0.0)
+    assert_abs_close(anom3.sin2_theta_w_alg, 3.0 / 8.0)
+
+    # Non-3 color count breaks [SU(2)_L]^2 U(1)_Y and [U(1)_Y]^3 when y_q = 1/6
+    anom2 = generation_anomaly_summary(n_colors=2, y_q=1.0 / 6.0)
+    assert abs(anom2.su2_sq_u1) > 0.1
+    assert abs(anom2.u1_cubed) > 0.1
+    assert_abs_close(anom2.grav_sq_u1, 0.0)
+    assert_abs_close(anom2.color_sq_u1, 0.0)
+
+
+def test_anticentralizer_higgs_breaking_and_exact_rho_one() -> None:
+    """Verify Cl(3,1) = Z(B) + A(B), Z(B) mixing No-Go, A_0(B) mass matrix, and exact rho = 1."""
+    b = cl31_basis()
+    ops = weak_bimodule_ops(b)
+    ew = electroweak_ops(ops)
+    neutral, charged = anticentralizer_b_basis(b)
+    z4 = np.zeros((4, 4))
+    z16 = np.zeros((16, 16))
+
+    # All 8 anticentralizer basis elements anticommute with B and yield Lorentz-scalar chiral flippers
+    for mat in neutral + charged:
+        assert_abs_close(acomm(mat, b.b_dual), z4)
+        rx = right_op(mat)
+        assert_abs_close(acomm(ops.gamma5, rx), z16)
+        for e_mu in b.vectors:
+            assert_abs_close(comm(left_op(e_mu), rx), z16)
+
+    # Neutral A_0(B) commutes with J_3 (preserving Q), charged A_pm(B) anticommutes with J_3
+    for mat in neutral:
+        assert_abs_close(comm(ops.j3, right_op(mat)), z16)
+    for mat in charged:
+        assert_abs_close(acomm(ops.j3, right_op(mat)), z16)
+
+    # Full 16D completeness: 8 basis matrices of Z(B) + 8 basis matrices of A(B) have rank 16
+    z_basis = (b.h0, b.h1, b.h2, b.h3, b.t0, b.t3, b.i_vol, b.t1)
+    all_vecs = np.column_stack([m.ravel() for m in (*z_basis, *neutral, *charged)])
+    assert np.linalg.matrix_rank(all_vecs) == 16
+
+    # Mixing No-Go inside Z(B): Tr([T_L^3, R_Z]^T [Y_R, R_Z]) = 0 for arbitrary Z in Z(B)
+    rng = np.random.default_rng(2026)
+    for _ in range(8):
+        z_rand = sum(float(c) * zm for c, zm in zip(rng.normal(size=8), z_basis))
+        c_tl3 = comm(ew.t_l3, right_op(z_rand))
+        c_yr = comm(ew.y_r, right_op(z_rand))
+        assert_abs_close(float(np.trace(c_tl3.T @ c_yr)), 0.0)
+
+    # Exact mass-squared matrix and tree-level rho = 1 for arbitrary neutral vacuum A_0 in A_0(B)
+    g_val, gp_val = 0.652, 0.357
+    for _ in range(8):
+        coeffs = rng.normal(size=4)
+        v0_sq = float(np.sum(coeffs**2))
+        a0 = sum(float(c) * nm for c, nm in zip(coeffs, neutral))
+        spec = electroweak_mass_matrix(a0, g_val, gp_val, ops)
+        assert_abs_close(spec.m_gamma_sq, 0.0)
+        assert_abs_close(spec.m_w_sq, 4.0 * (g_val**2) * v0_sq)
+        assert_abs_close(spec.m_z_sq, 4.0 * (g_val**2 + gp_val**2) * v0_sq)
+        assert_abs_close(spec.rho_param, 1.0)
+        # Photon eigenvector (0, 0, g', g) is in the exact kernel
+        photon_vec = np.array([0.0, 0.0, gp_val, g_val])
+        assert_abs_close(spec.mass_sq_matrix @ photon_vec, np.zeros(4))
+
+    # Generic mixed neutral + charged condensate breaks U(1)_em (photon becomes massive)
+    a_mix = 1.1 * neutral[0] - 0.6 * neutral[2] + 0.5 * charged[0] + 0.4 * charged[3]
+    spec_mix = electroweak_mass_matrix(a_mix, g_val, gp_val, ops)
+    assert spec_mix.m_gamma_sq > 0.1
+    assert np.linalg.det(spec_mix.mass_sq_matrix) > 0.0
+
+
+def test_extended_discrete_symmetries_on_weak_multiplet() -> None:
+    """Verify full action of P, T_arrow, C_dual, C_weak, C_weak P, and C_dual T_arrow."""
+    b = cl31_basis()
+    ops = weak_bimodule_ops(b)
+    ew = electroweak_ops(ops)
+    i4 = np.eye(4)
+
+    u_cw = b.e1 @ b.e3
+    u_cw_inv = -u_cw
+    assert_abs_close(u_cw @ u_cw_inv, i4)
+
+    # C_dual (e1): flips Gamma5 and i_eff, fixes J_3
+    assert_abs_close(conj_lr(ops.gamma5, i4, i4, b.u_c, b.u_c_inv), -ops.gamma5)
+    assert_abs_close(conj_lr(ops.i_eff, i4, i4, b.u_c, b.u_c_inv), -ops.i_eff)
+    assert_abs_close(conj_lr(ops.j3, i4, i4, b.u_c, b.u_c_inv), ops.j3)
+
+    # C_weak (e1 e3): flips Gamma5, i_eff, AND J_3, and swaps J_+ <-> -J_-
+    assert_abs_close(conj_lr(ops.gamma5, i4, i4, u_cw, u_cw_inv), -ops.gamma5)
+    assert_abs_close(conj_lr(ops.i_eff, i4, i4, u_cw, u_cw_inv), -ops.i_eff)
+    assert_abs_close(conj_lr(ops.j3, i4, i4, u_cw, u_cw_inv), -ops.j3)
+    assert_abs_close(conj_lr(ops.j_plus, i4, i4, u_cw, u_cw_inv), -ops.j_minus)
+    assert_abs_close(conj_lr(ew.t_l3, i4, i4, u_cw, u_cw_inv), -ew.y_r)
+
+    # C_weak P: preserves Gamma5 (P_L -> P_L), conjugates i_eff, flips J_3, swaps P_L J_+ <-> P_L J_-
+    u_cp_r = b.u_p @ u_cw
+    u_cp_r_inv = u_cw_inv @ b.u_p_inv
+    assert_abs_close(conj_lr(ops.gamma5, b.u_p, b.u_p_inv, u_cp_r, u_cp_r_inv), ops.gamma5)
+    assert_abs_close(conj_lr(ops.i_eff, b.u_p, b.u_p_inv, u_cp_r, u_cp_r_inv), -ops.i_eff)
+    assert_abs_close(conj_lr(ops.j3, b.u_p, b.u_p_inv, u_cp_r, u_cp_r_inv), -ops.j3)
+    assert_abs_close(
+        conj_lr(ops.p_l @ ops.j_plus, b.u_p, b.u_p_inv, u_cp_r, u_cp_r_inv),
+        ops.p_l @ ops.j_minus,
+    )
+
+    # C_dual T_arrow (Branch A2 algebraic realization): reverses L_e0, preserves Gamma5,
+    # conjugates i_eff, flips J_3 -> -J_3, and swaps J_+ <-> -J_-
+    u_ct_r = b.u_t @ b.u_c
+    u_ct_r_inv = b.u_c_inv @ b.u_t_inv
+    assert_abs_close(conj_lr(left_op(b.e0), b.u_t, b.u_t_inv, u_ct_r, u_ct_r_inv), -left_op(b.e0))
+    assert_abs_close(conj_lr(ops.gamma5, b.u_t, b.u_t_inv, u_ct_r, u_ct_r_inv), ops.gamma5)
+    assert_abs_close(conj_lr(ops.i_eff, b.u_t, b.u_t_inv, u_ct_r, u_ct_r_inv), -ops.i_eff)
+    assert_abs_close(conj_lr(ops.j3, b.u_t, b.u_t_inv, u_ct_r, u_ct_r_inv), -ops.j3)
+    assert_abs_close(conj_lr(ops.j_plus, b.u_t, b.u_t_inv, u_ct_r, u_ct_r_inv), -ops.j_minus)
+
+
+def test_exact_weak_kraus_channel_no_signaling_and_cp_asymmetry() -> None:
+    """Verify exact closed-form Kraus evolution, chiral invariance, no-signaling, and CP asymmetry."""
+    ops = weak_bimodule_ops()
+    i16 = np.eye(16)
+    rng = np.random.default_rng(99)
+    a_mat = rng.normal(size=(16, 16)) + 1.0j * rng.normal(size=(16, 16))
+    rho0 = a_mat @ a_mat.conj().T
+    rho0 /= np.trace(rho0)
+
+    for om_val in (0.794, -0.576):
+        gamma_eff = abs(om_val) * 1.8
+        t_val = 0.65
+        k0, k1 = weak_kraus_ops(gamma_eff, t_val, om_val, ops)
+        # Exact CPTP completeness K0^T K0 + K1^T K1 = I_16
+        assert_abs_close(k0.T @ k0 + k1.T @ k1, i16)
+
+        # Exact GKSL master-equation satisfaction
+        p_w = p_weak_operator(om_val, ops)
+        p_comp = p_weak_operator(-om_val, ops)
+        l_op = math.sqrt(gamma_eff) * (p_w @ ops.j_plus)
+        rho_t = k0 @ rho0 @ k0.T + k1 @ rho0 @ k1.T
+        dt = 1.0e-7
+        k0_p, k1_p = weak_kraus_ops(gamma_eff, t_val + dt, om_val, ops)
+        k0_m, k1_m = weak_kraus_ops(gamma_eff, t_val - dt, om_val, ops)
+        drho_dt = ((k0_p @ rho0 @ k0_p.T + k1_p @ rho0 @ k1_p.T) - (k0_m @ rho0 @ k0_m.T + k1_m @ rho0 @ k1_m.T)) / (2.0 * dt)
+        lindblad_rhs = l_op @ rho_t @ l_op.T - 0.5 * (l_op.T @ l_op @ rho_t + rho_t @ l_op.T @ l_op)
+        _assert_complex_close(drho_dt, lindblad_rhs, abs_tol=1e-7)
+
+        # Strict invariance of the complementary chiral sector
+        _assert_complex_close(p_comp @ rho_t @ p_comp, p_comp @ rho0 @ p_comp)
+
+        # Exact bipartite no-signaling on an entangled 16 x 2 state
+        psi_ab = rng.normal(size=(16, 2)) + 1.0j * rng.normal(size=(16, 2))
+        psi_ab /= np.linalg.norm(psi_ab)
+        rho_b_before = psi_ab.conj().T @ psi_ab
+        rho_b_after = (k0 @ psi_ab).conj().T @ (k0 @ psi_ab) + (k1 @ psi_ab).conj().T @ (k1 @ psi_ab)
+        _assert_complex_close(rho_b_after, rho_b_before)
+
+    # Two-pathway CP asymmetry formula vs direct amplitude evaluation
+    r_p, r_cp, diff = two_pathway_cp_asymmetry(
+        omega_val=0.8, gamma1=1.2, gamma2=0.7, a1=0.9, a2=0.4, phi1=0.3, phi2=1.1, delta1=0.2, delta2=0.85
+    )
+    expected_diff = -4.0 * 0.8 * math.sqrt(1.2 * 0.7) * 0.9 * 0.4 * math.sin(0.3 - 1.1) * math.sin(0.2 - 0.85)
+    assert_abs_close(diff, expected_diff)
+    assert r_p > 0.0 and r_cp > 0.0
+    # Single-pathway (a2 = 0) or real-mixing (phi1 = phi2) gives identically zero CP asymmetry
+    assert_abs_close(two_pathway_cp_asymmetry(0.8, 1.2, 0.7, 0.9, 0.0, 0.3, 1.1, 0.2, 0.85)[2], 0.0)
+    assert_abs_close(two_pathway_cp_asymmetry(0.8, 1.2, 0.7, 0.9, 0.4, 0.5, 0.5, 0.2, 0.85)[2], 0.0)
+
+
+def test_signed_time_neutrino_dispersion_and_barrier_oscillations() -> None:
+    """Verify exact Omega-cancellation in vacuum oscillations and 1/|Omega| MSW scaling."""
+    # Symbolic wave-packet derivation: (dH/dm^2) / v_g = c^3 / (2 E), (dH/dV_CC) / v_g = 1 / (c Omega)
+    e_s, p_s, m2_s, om_s, c_s, v_s = sp.symbols("E p m2 Omega c V_CC", positive=True)
+    h_s = om_s * sp.sqrt(om_s**2 * c_s**2 * p_s**2 + m2_s * c_s**4) + om_s * v_s
+    v_g = sp.diff(h_s, p_s)
+    vac_rate = sp.simplify((sp.diff(h_s, m2_s) / v_g).subs({m2_s: 0, v_s: 0, p_s: e_s / (c_s * om_s**2)}))
+    msw_rate = sp.simplify((sp.diff(h_s, v_s) / v_g).subs({m2_s: 0, v_s: 0, p_s: e_s / (c_s * om_s**2)}))
+    assert sp.simplify(vac_rate - c_s**3 / (2 * e_s)) == 0
+    assert sp.simplify(msw_rate - 1 / (c_s * om_s)) == 0
+
+    # Numerical quadrature across 3 M_sun barrier for N = 10^3+1 through 10^6+1:
+    # vacuum phase remains strictly O(1) and N-independent while naive c*t_cross grows linearly with N
+    m_1e3 = barrier_neutrino_oscillation_metrics(3.0, 1_001, energy_mev=15.0, delta_m2_ev2=2.5e-3)
+    m_1e6 = barrier_neutrino_oscillation_metrics(3.0, 1_000_001, energy_mev=15.0, delta_m2_ev2=2.5e-3)
+    assert_rel_close(m_1e3.dphi_vac_numeric_rad, m_1e3.dphi_vac_analytic_rad, rel_tol=1e-6)
+    assert_rel_close(m_1e6.dphi_vac_numeric_rad, m_1e6.dphi_vac_analytic_rad, rel_tol=1e-6)
+    assert_rel_close(m_1e6.dphi_vac_numeric_rad, 0.9354, rel_tol=1e-3)
+    assert_rel_close(m_1e3.dphi_vac_numeric_rad, m_1e6.dphi_vac_numeric_rad, rel_tol=5e-3)
+    assert m_1e6.dphi_vac_naive_time_rad > 1.0e6
+    assert_rel_close(m_1e6.rho_msw_flat_kgm3, 2.088e6, rel_tol=1e-2)
+    assert_rel_close(m_1e6.rho_msw_barrier_floor_kgm3 / m_1e6.rho_msw_flat_kgm3, math.sin(admissible_delta_n(1_000_001)), rel_tol=1e-12)
+
+    # Solar channel at 15 MeV across 3 M_sun barrier
+    m_sol = barrier_neutrino_oscillation_metrics(3.0, 1_000_001, energy_mev=15.0, delta_m2_ev2=7.5e-5, cos_2theta=0.39)
+    assert_rel_close(m_sol.dphi_vac_numeric_rad, 0.02806, rel_tol=1e-3)
+    assert_rel_close(m_sol.rho_msw_flat_kgm3, 2.555e4, rel_tol=1e-2)

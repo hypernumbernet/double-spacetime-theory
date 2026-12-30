@@ -67,7 +67,7 @@ and Compact-Object Neutrino Signatures}
 \maketitle
 
 \begin{abstract}
-In Double Spacetime Theory (DST), gravitation, electromagnetism, and the effective nuclear force share a common hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = U$ and signed time factor $\Omega = \cos\beta$, which generate bounded spatial potentials and attractive--repulsive inversions across time-reversal barriers. The weak interaction occupies a structurally distinct tier: rather than forming bound states through a fourth static potential channel, it mediates irreversible flavor transitions with maximal parity violation and $CP$/$T$ nonconservation. We establish an exact algebraic framework for the electroweak sector inside DST's 16-dimensional real Clifford algebra $\Cl(3,1) \cong M_4(\mathbb{R})$ without external complexification. First, we prove a left-action No-Go theorem showing that the centralizer of the Lorentz algebra $\so(3,1)$ in $\Cl(3,1)$ is strictly two-dimensional ($\mathrm{span}_{\mathbb{R}}\{1, I\} \cong \mathbb{C}$), precluding any left-acting internal $\su(2)$. Second, passing to the $\Cl(3,1)$ bimodule with left Lorentz action and right internal action, we construct a Lorentz-covariant real idempotent chirality operator $\Gamma_5 = L_I R_B$ ($B = e_1 e_2$, $\Gamma_5^2 = +1$) generating the $V-A$ projectors $P_{L,R} = \tfrac{1}{2}(1 \mp \Gamma_5)$, and prove an explicit $\mathbb{R}$-$*$-algebra isomorphism $\Phi : M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ under which Hermitian conjugation maps identically to real matrix transposition. The skew-symmetric subalgebra yields $\uu(2) = \su(2) \oplus \uu(1)$ commuting with spin, nilpotent charged-current ladder operators $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$, a parity-preserving vector charge structure $P_L J_3 + P_R J_3 = J_3$, and a four-sector orthogonal decomposition with exact $V-A$ selection rules. Third, on the null-excluding discrete dual lattice ($4 \nmid N$), we prove that the surviving $\bmod\,2$ half-turn involution $T_{1/2}$ flips $\Omega_k \mapsto -\Omega_k$, demonstrating that weak flavor transitions must reside in $J_\pm$ rather than $T_{1/2}$. Coupling these algebraic operators to DST's no-signaling linear CPTP quantum sector with a causal-polarity chiral switch $P_{\mathrm{weak}}(\Omega) = \tfrac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$, we evaluate three astrophysical benchmarks: (i)~SN~1987A ($1.4\,M_\odot$) excludes continuous gravitational-angle left--right mixing while validating the step-like switch; (ii)~massive core collapse ($3\text{--}10\,M_\odot$) on admissible odd-branch lattices ($N = 10^3+1$ to $10^6+1$) produces delayed secondary neutrino bursts and echoes ($0.036\text{--}120\,\mathrm{s}$) with sharp observational divergence between sterile mirror-right cooling and $CP$-mapped $\bar\nu_e$-dominated bursts; and (iii)~in Vela-class non-rotating torsion-star pulsars, weak cooling freezes on the micrometer Jackiw--Rebbi barrier shell ($\Omega^2 \approx 2.5\times 10^{-17}$), identifying the interior Layer~2 counter-streaming chaotic sea as the primary direct-URCA cooling engine supporting branch-invariant $\sim 3\,\mathrm{yr}$ glitch intervals and rapid ($\sim 2.4\,\mathrm{s}$) non-brightening thermal dissipation. Every finite-dimensional algebraic and discrete-lattice theorem is formally verified in Lean~4 (\texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean}), and all numerical benchmarks are cross-checked in Python (\texttt{calc/weak\_interaction.py} and \texttt{verify/test\_weak\_interaction.py}).
+In Double Spacetime Theory (DST), gravitation, electromagnetism, and the effective nuclear force share a common hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = U$ and signed time factor $\Omega = \cos\beta$, which generate bounded spatial potentials and attractive--repulsive inversions across time-reversal barriers. The weak interaction occupies a structurally distinct tier: rather than forming bound states through a fourth static potential channel, it mediates irreversible flavor transitions with maximal parity violation and $CP$/$T$ nonconservation. We establish an exact algebraic framework for the electroweak sector inside DST's 16-dimensional real Clifford algebra $\Cl(3,1) \cong M_4(\mathbb{R})$ without external complexification. First, a left-action No-Go theorem shows that the centralizer of the Lorentz algebra $\so(3,1)$ in $\Cl(3,1)$ is strictly two-dimensional ($\mathrm{span}_{\mathbb{R}}\{1, I\} \cong \mathbb{C}$), precluding any left-acting internal $\su(2)$. Second, passing to the $\Cl(3,1)$ bimodule with left Lorentz action and right internal action, we construct a Lorentz-covariant real idempotent chirality operator $\Gamma_5 = L_I R_B$ ($B = e_1 e_2$, $\Gamma_5^2 = +1$) generating the $V-A$ projectors $P_{L,R} = \tfrac{1}{2}(1 \mp \Gamma_5)$, and establish an explicit $\mathbb{R}$-$*$-algebra isomorphism $\Phi : M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ under which Hermitian conjugation maps identically to real matrix transposition. The 8-dimensional centralizer $Z_{\Cl(3,1)}(B)$ houses the chiral electroweak algebra $\su(2)_L \oplus \uu(1)_Y$, nilpotent charged-current ladder operators $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$, a parity-preserving vector charge $Q = T_L^3 + Y$, neutral-current couplings $Q_Z = T_L^3 - \sin^2\theta_W Q$, and a four-sector orthogonal decomposition in which the right-handed lepton singlet $V_{R,\uparrow}$ is strictly sterile ($T_L^a = Y = Q = Q_Z = 0$); generation gauge-anomaly cancellation then uniquely selects $N_c = 3$ colors from DST's rational quark charges and fixes the algebraic trace ratio $\sin^2\theta_W^{\mathrm{alg}} = 3/8$. Third, the complementary 8-dimensional anticentralizer $A_{\Cl(3,1)}(B) = A_0(B) \oplus A_\pm(B)$ consists of Lorentz-scalar chirality-flipping operators; whereas chirality-preserving elements in $Z_{\Cl(3,1)}(B)$ generate zero $W^3\text{--}B$ mixing, every nonzero neutral condensate in $A_0(B)$ breaks $\SU(2)_L \times \U(1)_Y \to \U(1)_{\mathrm{em}}$ with a strictly massless photon and exact tree-level custodial relation $\rho = M_W^2/(M_Z^2\cos^2\theta_W) = 1$ across arbitrary up--down mass splittings, while clarifying the full multiplet actions of $P$, $T_{\mathrm{arrow}}$, $C_{\mathrm{dual}}$, weak charge conjugation $C_{\mathrm{weak}}$, $C_{\mathrm{weak}} P$, and $C_{\mathrm{dual}} T_{\mathrm{arrow}}$. Fourth, on the null-excluding discrete dual lattice ($4 \nmid N$), the surviving $\bmod\,2$ half-turn involution $T_{1/2}$ flips $\Omega_k \mapsto -\Omega_k$, confining flavor transitions to $J_\pm$. Coupling these operators to DST's no-signaling linear CPTP quantum sector via the causal-polarity switch $P_{\mathrm{weak}}(\Omega) = \tfrac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$ yields an exact closed-form two-Kraus finite-time evolution with strict complementary-chirality invariance, exact bipartite no-signaling, and multi-pathway $CP$ rate asymmetry. Finally, signed-time neutrino dispersion produces a three-tier barrier scaling hierarchy---$O(N)$ crossing delay, $O(\ln N)$ optical depth and $1/|\Omega|$-enhanced MSW matter phase, and strictly $O(1)$ $\Omega$-independent vacuum oscillation phase---and yields sharp astrophysical benchmarks across SN~1987A ($1.4\,M_\odot$), massive core collapse ($3\text{--}10\,M_\odot$), and Vela-class non-rotating torsion-star pulsars.
 \end{abstract}
 
 \tableofcontents
@@ -120,9 +120,9 @@ Table~\ref{tab:four-forces} summarizes the resulting architecture of the four fu
       $0.5\,\mathrm{fm} < r_{\mathrm{nuc},0}^{\mathrm{null}} < 1\,\mathrm{fm}$ ($\ellnuc, V_0$ inputs) &
       Effective nuclear binding \& saturation. Underlying $\SU(3)_c$ confinement remains open. \\
     Weak &
-      \textbf{Present work:} $\Cl(3,1)$ bimodule $\Gamma_5 = L_I R_B$, $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$, $J_\pm$, linear CPTP channel &
-      $\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$, $v \approx 246\,\mathrm{GeV}$, $m_n - m_p$ (inputs) &
-      Irreversible flavor-transition \& symmetry-breaking tier. $\sin^2\theta_W$, gauge dynamics, and $\SU(3)_c$ anomaly cancellation remain open. \\
+      \textbf{Present work:} $\Cl(3,1) = Z(B) \oplus A(B)$ bimodule, $\Gamma_5 = L_I R_B$, $\su(2)_L \oplus \uu(1)_Y$, $\rho = 1$ breaking in $A_0(B)$, linear CPTP channel &
+      $\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$, $v \approx 246\,\mathrm{GeV}$, $m_n - m_p$ (inputs); $\sin^2\theta_W^{\mathrm{alg}} = 3/8$, $N_c = 3$ &
+      Irreversible flavor-transition \& electroweak-breaking tier. Running of $\sin^2\theta_W$, dynamical origin of $v$, local gauge dynamics, and $\SU(3)_c$ confinement remain open. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -147,7 +147,6 @@ The pseudoscalar volume element $I \equiv e_0 e_1 e_2 e_3$ and the spatial bivec
 \begin{equation}
   I^2 = -\mathbf{1}_4, \qquad B^2 = -\mathbf{1}_4, \qquad [I, B] = 0, \qquad \{I, e_\mu\} = 0, \qquad [I, e_\mu e_\nu] = 0.
 \end{equation}
-Every finite-dimensional theorem in this section is formally verified without gaps (zero \texttt{sorry}) in the companion Lean~4 module \texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean} and numerically cross-checked in \texttt{calc/weak\_interaction.py} and \texttt{verify/test\_weak\_interaction.py}.
 
 \subsection{Left-Action No-Go Theorem}
 
@@ -159,12 +158,12 @@ An element $X \in \Cl(3,1)$ commutes with the Lorentz bivector subalgebra $\so(3
 \begin{equation}
   X = a\,\mathbf{1}_4 + b\,I \qquad (a, b \in \mathbb{R}).
 \end{equation}
-Since $\{\mathbf{1}_4, I\}$ is $\mathbb{R}$-linearly independent, $\dim_{\mathbb{R}} Z_{\Cl(3,1)}(\so(3,1)) = 2$ (isomorphic to $\mathbb{C}$). Consequently, no non-Abelian three-dimensional internal algebra $\su(2)$ commuting with Lorentz transformations can be embedded solely via left multiplication in a single copy of $\Cl(3,1)$ (\texttt{lorentz\_centralizer\_eq\_span\_one\_I}, \texttt{one\_I\_vol\_linear\_indep}).
+Since $\{\mathbf{1}_4, I\}$ is $\mathbb{R}$-linearly independent, $\dim_{\mathbb{R}} Z_{\Cl(3,1)}(\so(3,1)) = 2$ (isomorphic to $\mathbb{C}$). Consequently, no non-Abelian three-dimensional internal algebra $\su(2)$ commuting with Lorentz transformations can be embedded solely via left multiplication in a single copy of $\Cl(3,1)$.
 \end{theorem}
 
 \subsection{Real Idempotent Chirality \texorpdfstring{$\Gamma_5 = L_I R_B$}{Gamma5 = L\_I R\_B} and \texorpdfstring{$V-A$}{V-A} Structure}
 
-To obtain both Lorentz-covariant chirality and a spin-commuting internal $\su(2) \oplus \uu(1)$ without introducing external complexification, we treat $\Cl(3,1)$ as a \emph{bimodule} under left multiplication $L_A(X) \equiv A X$ (spacetime and Lorentz sector) and right multiplication $R_B(X) \equiv X B$ (internal symmetry sector). By matrix associativity, $[L_A, R_B] = 0$ identically (\texttt{L\_R\_comm}) and $R_A \circ R_B = R_{BA}$ (\texttt{R\_comp}, anti-homomorphism).
+To obtain both Lorentz-covariant chirality and a spin-commuting internal $\su(2) \oplus \uu(1)$ without introducing external complexification, we treat $\Cl(3,1)$ as a \emph{bimodule} under left multiplication $L_A(X) \equiv A X$ (spacetime and Lorentz sector) and right multiplication $R_B(X) \equiv X B$ (internal symmetry sector). By matrix associativity, $[L_A, R_B] = 0$ identically and $R_A \circ R_B = R_{BA}$ (anti-homomorphism).
 
 \begin{proposition}[Real Idempotent Chirality and $V-A$ Coupling]
 \label{prop:chirality}
@@ -174,9 +173,9 @@ Define $\Gamma_5 \equiv L_I \circ R_B$, i.e., $\Gamma_5(X) = I X B$, and the chi
 \end{equation}
 Then over $\mathbb{R}$ alone:
 \begin{enumerate}
-  \item $\Gamma_5^2 = \mathrm{id}$ (\texttt{Gamma5\_invol}), so $P_L^2 = P_L$, $P_R^2 = P_R$, $P_L P_R = P_R P_L = 0$, and $P_L + P_R = \mathrm{id}$.
-  \item $\Gamma_5$ commutes with every left Lorentz generator: $[\Gamma_5, L_{e_\mu e_\nu}] = 0$ (\texttt{Gamma5\_comm\_L\_bivector}).
-  \item $\Gamma_5$ anticommutes with every left 1-vector: $\{\Gamma_5, L_{e_\mu}\} = 0$ (\texttt{Gamma5\_acomm\_L\_vec}), yielding the grade-1 (vector) plus grade-3 (axial-vector) $V-A$ decomposition (\texttt{L\_vec\_P\_L\_VA}):
+  \item $\Gamma_5^2 = \mathrm{id}$, so $P_L^2 = P_L$, $P_R^2 = P_R$, $P_L P_R = P_R P_L = 0$, and $P_L + P_R = \mathrm{id}$.
+  \item $\Gamma_5$ commutes with every left Lorentz generator: $[\Gamma_5, L_{e_\mu e_\nu}] = 0$.
+  \item $\Gamma_5$ anticommutes with every left 1-vector: $\{\Gamma_5, L_{e_\mu}\} = 0$, yielding the grade-1 (vector) plus grade-3 (axial-vector) $V-A$ decomposition:
   \begin{equation}
     L_{e_\mu} P_L(X) = \frac{1}{2}\Bigl(\underbrace{e_\mu}_{\text{grade }1} X + \underbrace{(I e_\mu)}_{\text{grade }3} X B\Bigr).
   \end{equation}
@@ -196,12 +195,12 @@ For $M = A + i Y \in M_2(\mathbb{C})$ ($A, Y \in M_2(\mathbb{R})$), define $\Phi
 \end{equation}
 Then:
 \begin{enumerate}
-  \item $\Phi$ is an injective $\mathbb{R}$-algebra homomorphism ($\Phi(\mathbf{1}_2) = \mathbf{1}_4$, $\Phi(MN) = \Phi(M)\Phi(N)$) whose image is identically $Z_{\Cl(3,1)}(B)$, with explicit inverse $\Psi(X)_{ab} = X_{ab} - i X_{a,3-b}$ ($a,b \in \{0,1\}$) (\texttt{phiM2C\_mul}, \texttt{phiM2C\_injective}, \texttt{comm\_B\_iff\_mem\_range\_phiM2C}).
-  \item $\Phi$ intertwines Hermitian conjugation with real matrix transposition (\texttt{phiM2C\_conjTranspose}):
+  \item $\Phi$ is an injective $\mathbb{R}$-algebra homomorphism ($\Phi(\mathbf{1}_2) = \mathbf{1}_4$, $\Phi(MN) = \Phi(M)\Phi(N)$) whose image is identically $Z_{\Cl(3,1)}(B)$, with explicit inverse $\Psi(X)_{ab} = X_{ab} - i X_{a,3-b}$ ($a,b \in \{0,1\}$).
+  \item $\Phi$ intertwines Hermitian conjugation with real matrix transposition:
   \begin{equation}
     \Phi(M^\dagger) = \bigl(\Phi(M)\bigr)^T.
   \end{equation}
-  \item Complex traces are recovered by real traces inside $\Cl(3,1)$ (\texttt{trace\_phiM2C\_re}, \texttt{trace\_B\_phiM2C\_im}):
+  \item Complex traces are recovered by real traces inside $\Cl(3,1)$:
   \begin{equation}
     \Tr\bigl(\Phi(M)\bigr) = 2\operatorname{Re}\Tr(M), \qquad \Tr\bigl(B\,\Phi(M)\bigr) = -2\operatorname{Im}\Tr(M).
   \end{equation}
@@ -210,13 +209,13 @@ Then:
     \{H_0, H_1, H_2, H_3\} &= \Phi(\{\sigma_0, \sigma_1, \sigma_2, \sigma_3\}) = \{1,\; -e_0 e_1 e_2,\; e_0 e_3,\; e_3\}, \\
     \{T_0, T_3, I, T_1\} &= \Phi(\{i\sigma_0, i\sigma_1, i\sigma_2, i\sigma_3\}) = \{e_1 e_2,\; e_0,\; e_0 e_1 e_2 e_3,\; e_1 e_2 e_3\},
   \end{align}
-  with $T_2 \equiv e_1 e_2 e_3 e_0 = -I$. These eight matrices form a complete $\mathbb{R}$-basis of $Z_{\Cl(3,1)}(B)$ (\texttt{centralizer\_B\_\allowbreak basis\_expansion}, \texttt{centralizer\_B\_\allowbreak basis\_linear\_indep}). In particular, $\{X \in Z_{\Cl(3,1)}(B) \mid X^T = -X\} = \mathrm{span}_{\mathbb{R}}\{T_0, T_3, I, T_1\} \cong \uu(2)$ (\texttt{centralizer\_B\_\allowbreak skew\_eq\_u2}), and imposing $\Tr(B X) = 0$ isolates the three-dimensional $\su(2) = \mathrm{span}_{\mathbb{R}}\{T_3, I, T_1\}$ (\texttt{centralizer\_B\_\allowbreak skew\_traceless\_eq\_su2}).
+  with $T_2 \equiv e_1 e_2 e_3 e_0 = -I$. These eight matrices form a complete $\mathbb{R}$-basis of $Z_{\Cl(3,1)}(B)$. In particular, $\{X \in Z_{\Cl(3,1)}(B) \mid X^T = -X\} = \mathrm{span}_{\mathbb{R}}\{T_0, T_3, I, T_1\} \cong \uu(2)$, and imposing $\Tr(B X) = 0$ isolates the three-dimensional $\su(2) = \mathrm{span}_{\mathbb{R}}\{T_3, I, T_1\}$.
 \end{enumerate}
 \end{theorem}
 
 \subsection{Spin-Commuting \texorpdfstring{$\su(2) \oplus \uu(1)$}{su(2) + u(1)}, Nilpotent Ladder Operators \texorpdfstring{$J_\pm$}{J\_+-}, and Four-Sector Decomposition}
 
-Defining the right-action compact generators $r_\alpha \equiv \tfrac{1}{2} R_{T_\alpha}$ ($\alpha = 0,1,2,3$), the anti-homomorphism $[R_A, R_B] = -R_{[A,B]}$ yields the exact Lie brackets (\texttt{r1\_r2\_comm}--\texttt{r\_comm\_L})
+Defining the right-action compact generators $r_\alpha \equiv \tfrac{1}{2} R_{T_\alpha}$ ($\alpha = 0,1,2,3$), the anti-homomorphism $[R_A, R_B] = -R_{[A,B]}$ yields the exact Lie brackets
 \begin{equation}
   [r_1, r_2] = r_3, \qquad [r_2, r_3] = r_1, \qquad [r_3, r_1] = r_2, \qquad [r_0, r_a] = 0, \qquad [r_\alpha, L_{\so(3,1)}] = 0.
 \end{equation}
@@ -228,35 +227,139 @@ Forming the charged-current raising and lowering operators $J_\pm \equiv J_1 \pm
 
 \begin{proposition}[Nilpotent Flavor Ladder Operators and Four-Sector Selection Rules]
 \label{prop:ladder}
-The operators $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$ (\texttt{J\_plus\_eq}, \texttt{J\_minus\_eq}) satisfy
+The operators $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$ satisfy
 \begin{equation}
   J_\pm^2 = 0, \qquad [J_3, J_\pm] = \pm J_\pm, \qquad [J_+, J_-] = 2 J_3, \qquad \{J_+, J_-\} = \mathrm{id}, \qquad [\Gamma_5, J_\pm] = 0.
 \end{equation}
-Setting $P_\uparrow \equiv J_+ J_- = \tfrac{1}{2} + J_3$ and $P_\downarrow \equiv J_- J_+ = \tfrac{1}{2} - J_3$, the four composite projectors $P_{L\uparrow} = P_L P_\uparrow$, $P_{L\downarrow} = P_L P_\downarrow$, $P_{R\uparrow} = P_R P_\uparrow$, and $P_{R\downarrow} = P_R P_\downarrow$ decompose $\Cl(3,1) \cong \mathbb{C}^4_{\mathrm{Dirac}} \otimes_{\mathbb{C}} \mathbb{C}^2_{\mathrm{doublet}}$ into four mutually orthogonal sectors (\texttt{four\_sector\_completeness}):
+Setting $P_\uparrow \equiv J_+ J_- = \tfrac{1}{2} + J_3$ and $P_\downarrow \equiv J_- J_+ = \tfrac{1}{2} - J_3$, the four composite projectors $P_{L\uparrow} = P_L P_\uparrow$, $P_{L\downarrow} = P_L P_\downarrow$, $P_{R\uparrow} = P_R P_\uparrow$, and $P_{R\downarrow} = P_R P_\downarrow$ decompose $\Cl(3,1) \cong \mathbb{C}^4_{\mathrm{Dirac}} \otimes_{\mathbb{C}} \mathbb{C}^2_{\mathrm{doublet}}$ into four mutually orthogonal sectors:
 \begin{equation}
   P_{L\uparrow} + P_{L\downarrow} + P_{R\uparrow} + P_{R\downarrow} = \mathrm{id}.
 \end{equation}
 Moreover:
 \begin{enumerate}
-  \item \textbf{Parity-preserving charge backbone:} Projecting $J_3$ onto left and right chiral sectors produces $T_{3L} + T_{3R} = P_L J_3 + P_R J_3 = J_3$, which commutes with $\Gamma_5$ (\texttt{charge\_parity\_preserving}). Adding the external hypercharge offset $\tfrac{1}{2}(B-L)$ yields $Q = J_3 + \tfrac{1}{2}(B-L)$, unifying DST's rational quark charges $(+\tfrac{2}{3}, -\tfrac{1}{3})$ ($B-L = +\tfrac{1}{3}$) and lepton charges $(0, -1)$ ($B-L = -1$) as a pure vector operator.
-  \item \textbf{Exact $V-A$ charged-current selection rules:} The left-handed transition operator $P_L J_+$ annihilates the entire right-handed sector ($P_L J_+ P_R = 0$, \texttt{W\_plus\_L\_annihilates\_right}) and the upper isospin component ($P_L J_+ P_\uparrow = 0$, \texttt{W\_plus\_L\_annihilates\_up}), while any vector-coupled current $L_{e_\mu} P_L J_+$ maps strictly into the target sector $V_{R,\uparrow}$ (\texttt{VA\_charged\_current\_target}):
+  \item \textbf{Parity-preserving charge backbone:} Projecting $J_3$ onto left and right chiral sectors produces $T_{3L} + T_{3R} = P_L J_3 + P_R J_3 = J_3$, which commutes with $\Gamma_5$. Adding the external hypercharge offset $y_0 = \tfrac{1}{2}(B-L)$ yields $Q = J_3 + \tfrac{1}{2}(B-L)$, unifying DST's rational quark charges $(+\tfrac{2}{3}, -\tfrac{1}{3})$ ($B-L = +\tfrac{1}{3}$) and lepton charges $(0, -1)$ ($B-L = -1$) as a pure vector operator.
+  \item \textbf{Exact $V-A$ charged-current selection rules:} The left-handed transition operator $P_L J_+$ annihilates the entire right-handed sector ($P_L J_+ P_R = 0$) and the upper isospin component ($P_L J_+ P_\uparrow = 0$), while any vector-coupled current $L_{e_\mu} P_L J_+$ maps strictly into the target sector $V_{R,\uparrow}$:
   \begin{equation}
     P_{R\uparrow} \circ L_{e_\mu} \circ P_L \circ J_+ = L_{e_\mu} \circ P_L \circ J_+.
   \end{equation}
 \end{enumerate}
 \end{proposition}
 
-\subsection{Discrete Symmetries (\texorpdfstring{$P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, CP$}{P, T\_arrow, C\_dual, CP})}
+\subsection{Chiral Electroweak Algebra \texorpdfstring{$\su(2)_L \oplus \uu(1)_Y$}{su(2)\_L + u(1)\_Y}, Sterile \texorpdfstring{$\nu_R$}{nu\_R}, and Anomaly Cancellation}
 
-For bilateral conjugation $\mathrm{conj}_{U_L, U_R}(M)(X) \equiv U_L M(U_L^{-1} X U_R^{-1}) U_R$, spatial inversion $P$ ($U_P = e_0$: $e_0 \mapsto +e_0$, $e_k \mapsto -e_k$), time-arrow reversal $T_{\mathrm{arrow}}$ ($U_T = e_1 e_2 e_3$: $e_0 \mapsto -e_0$, $e_k \mapsto +e_k$), and dual conjugation $C_{\mathrm{dual}}$ (acting on the right sector via $U_C = e_1$ so that $B \mapsto -B$ with $I$ fixed) transform $\Gamma_5$ according to (\texttt{Gamma5\_P}--\texttt{Gamma5\_CP})
+Restricting the weak-isospin generators to the left-handed subspace defines $T_L^a \equiv P_L J_a$ ($a = 1, 2, 3$), while combining the right-handed isospin projection $Y_R \equiv P_R J_3$ with the baryon-minus-lepton offset $y_0 = \tfrac{1}{2}(B-L)$ defines the weak hypercharge $Y \equiv P_R J_3 + y_0\,\mathrm{id}$.
+
+\begin{proposition}[Chiral $\su(2)_L \oplus \uu(1)_Y$, Neutral Current, and Sterile $\nu_R$]
+\label{prop:ew-chiral}
+Inside $\mathrm{End}(\Cl(3,1))$:
+\begin{enumerate}
+  \item The left-handed generators satisfy the closed $\su(2)_L$ algebra $[T_L^a, T_L^b] = i_{\mathrm{eff}}\,\epsilon_{abc} T_L^c$, annihilate the entire right-handed sector ($T_L^a P_R = 0$), and commute strictly with hypercharge ($[T_L^a, Y] = 0$).
+  \item Electric charge obeys the exact Gell-Mann--Nishijima relation $Q = T_L^3 + Y = J_3 + y_0\,\mathrm{id}$, and the neutral-current $Z^0$ operator $Q_Z(\theta_W) \equiv T_L^3 - \sin^2\theta_W Q$ splits cleanly into vector and axial-vector parts:
+  \begin{equation}
+    Q_Z(\theta_W) = \underbrace{\Bigl[\Bigl(\frac{1}{2} - \sin^2\theta_W\Bigr) J_3 - y_0 \sin^2\theta_W\,\mathrm{id}\Bigr]}_{\text{vector } ([\,\cdot\,, \Gamma_5]=0)} - \underbrace{\frac{1}{2}\Gamma_5 J_3}_{\text{axial-vector}}.
+  \end{equation}
+  \item In the lepton sector ($B-L = -1$, $y_0 = -\tfrac{1}{2}$), the right-handed up-isospin sector $V_{R,\uparrow}$ (corresponding to $\nu_R$) is strictly sterile under the entire electroweak algebra:
+  \begin{equation}
+    T_L^a P_{R\uparrow} = 0, \qquad Y P_{R\uparrow} = 0, \qquad Q P_{R\uparrow} = 0, \qquad Q_Z(\theta_W) P_{R\uparrow} = 0.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+Assigning $N_c$ color copies of the four-sector quark bimodule ($y_q = \tfrac{1}{2}(B-L)_q$) together with one lepton bimodule ($y_\ell = -\tfrac{1}{2}$) yields an immediate consistency constraint from chiral gauge-anomaly cancellation. Because each four-sector multiplet automatically contains both right-handed isospin components $(V_{R,\uparrow}, V_{R,\downarrow})$, the mixed gravitational anomaly $[\mathrm{grav}]^2\U(1)_Y$ and the mixed color anomaly $[\SU(N_c)]^2\U(1)_Y$ vanish identically for all $(N_c, y_q)$, whereas the remaining two anomalies evaluate to
 \begin{equation}
-  P : \Gamma_5 \mapsto -\Gamma_5, \qquad
-  T_{\mathrm{arrow}} : \Gamma_5 \mapsto -\Gamma_5, \qquad
-  C_{\mathrm{dual}} : \Gamma_5 \mapsto -\Gamma_5, \qquad
-  CP : \Gamma_5 \mapsto +\Gamma_5.
-  \label{eq:discrete-sym}
+  \mathcal{A}\bigl([\SU(2)_L]^2\U(1)_Y\bigr) = 2 N_c y_q - 1, \qquad
+  \mathcal{A}\bigl([\U(1)_Y]^3\bigr) = -\frac{3}{4}(2 N_c y_q - 1).
 \end{equation}
-Thus $P$, $T_{\mathrm{arrow}}$, and $C_{\mathrm{dual}}$ each interchange $P_L \leftrightarrow P_R$, whereas $CP$ leaves the chiral splitting strictly invariant.
+Both vanish simultaneously if and only if $y_q = 1/(2 N_c)$. Inserting DST's rational quark charges $(+\tfrac{2}{3}, -\tfrac{1}{3})$ ($y_q = +\tfrac{1}{6}$, i.e., $B-L = +\tfrac{1}{3}$) uniquely requires $N_c = 3$ colors. Over one anomaly-free generation, the algebraic trace ratio of weak isospin to electric charge then evaluates to
+\begin{equation}
+  \sin^2\theta_W^{\mathrm{alg}} \equiv \frac{\Tr_{\mathrm{gen}}(T_{3L}^2)}{\Tr_{\mathrm{gen}}(Q^2)} = \frac{N_c}{2(N_c + 1)}\Big|_{N_c = 3} = \frac{3}{8},
+  \label{eq:sw2-alg}
+\end{equation}
+recovering the canonical unification-scale normalization directly from the $\Cl(3,1)$ bimodule trace.
+
+\subsection{Full 16D Decomposition \texorpdfstring{$\Cl(3,1) = Z_{\Cl(3,1)}(B) \oplus A_{\Cl(3,1)}(B)$}{Cl(3,1) = Z(B) + A(B)} and Exact Tree-Level \texorpdfstring{$\rho = 1$}{rho = 1}}
+
+Every element $X \in \Cl(3,1)$ decomposes uniquely into a part commuting with $B = e_1 e_2$ and a part anticommuting with $B$:
+\begin{equation}
+  X = \underbrace{\frac{X - B X B}{2}}_{\in\, Z_{\Cl(3,1)}(B)} + \underbrace{\frac{X + B X B}{2}}_{\in\, A_{\Cl(3,1)}(B)},
+  \qquad
+  \Cl(3,1) = Z_{\Cl(3,1)}(B) \oplus A_{\Cl(3,1)}(B),
+\end{equation}
+where the complementary 8-dimensional anticentralizer $A_{\Cl(3,1)}(B) = \{A \in \Cl(3,1) \mid A B = -B A\} = Z_{\Cl(3,1)}(B)\,e_1$ is spanned by $\{e_1, e_2, e_0 e_1, e_0 e_2, e_1 e_3, e_2 e_3, e_0 e_1 e_3, e_0 e_2 e_3\}$. Under right multiplication, every $A \in A_{\Cl(3,1)}(B)$ commutes with all left 1-vectors and Lorentz generators ($[R_A, L_{e_\mu}] = 0$) while anticommuting strictly with chirality ($\{\Gamma_5, R_A\} = 0$), so $R_A$ acts as a Lorentz-scalar chirality-flipping mass operator connecting $V_L \leftrightarrow V_R$.
+
+Under commutation with $J_3 = \tfrac{1}{2} R_{e_0 e_1 e_2}$, $A_{\Cl(3,1)}(B)$ splits orthogonally into two 4-real-dimensional (2-complex-dimensional) subspaces:
+\begin{align}
+  A_0(B) &= \mathrm{span}_{\mathbb{R}}\{e_1, e_2, e_0 e_1, e_0 e_2\} && ([J_3, R_A] = 0), \\
+  A_\pm(B) &= \mathrm{span}_{\mathbb{R}}\{e_1 e_3, e_2 e_3, e_0 e_1 e_3, e_0 e_2 e_3\} && (\{J_3, R_A\} = 0).
+\end{align}
+Because $e_1(e_0 e_1 e_2) = -e_0 e_2$ and $e_2(e_0 e_1 e_2) = e_0 e_1$, the neutral subspace $A_0(B)$ preserves electric charge identically ($[Q, R_{A_0}] = 0$) and spans arbitrary independent complex Dirac mass terms on both the up-isospin ($P_\uparrow$) and down-isospin ($P_\downarrow$) sectors. Evaluating the Hilbert--Schmidt gauge-boson mass-squared matrix
+\begin{equation}
+  M_{AB}(\Phi) \equiv \Tr_{\mathrm{End}(\Cl(3,1))}\!\Bigl([G_A, \Phi]^T [G_B, \Phi]\Bigr),
+  \qquad (G_1, G_2, G_3, G_4) = (g T_L^1, g T_L^2, g T_L^3, g' Y),
+  \label{eq:ew-mass-matrix}
+\end{equation}
+establishes an exact algebraic electroweak-breaking theorem inside the 16-dimensional algebra:
+
+\begin{theorem}[Electroweak Mixing No-Go in $Z(B)$ and Exact $\rho = 1$ Breaking in $A_0(B)$]
+\label{thm:ew-breaking}
+Let $\Phi = R_A$ act on $\Cl(3,1)$ by right multiplication:
+\begin{enumerate}
+  \item \textbf{Chirality-preserving mixing No-Go:} For every $Z \in Z_{\Cl(3,1)}(B)$, $[T_L^3, R_Z]$ lies strictly in $V_L$ and $[Y, R_Z]$ lies strictly in $V_R$, so $M_{34}(R_Z) = 0$ identically. Separating a massless photon from a massive $Z^0$ is therefore algebraically impossible within $Z_{\Cl(3,1)}(B)$ and requires a condensate in $A_{\Cl(3,1)}(B)$.
+  \item \textbf{Exact photon masslessness and tree-level $\rho = 1$:} For every nonzero neutral condensate $A_0 = c_1 e_1 + c_2 e_2 + c_3 e_0 e_1 + c_4 e_0 e_2 \in A_0(B)$ with norm $v_0^2 \equiv c_1^2 + c_2^2 + c_3^2 + c_4^2 = \tfrac{1}{4}\Tr(A_0^T A_0) > 0$, the mass-squared matrix~\eqref{eq:ew-mass-matrix} evaluates identically to
+  \begin{equation}
+    M(R_{A_0}) = 4 v_0^2 \begin{pmatrix}
+      g^2 & 0 & 0 & 0 \\
+      0 & g^2 & 0 & 0 \\
+      0 & 0 & g^2 & -g g' \\
+      0 & 0 & -g g' & g'^2
+    \end{pmatrix}.
+  \end{equation}
+  Its exact eigenvalues are $M_W^2 = 4 g^2 v_0^2$ (multiplicity $2$), $M_Z^2 = 4(g^2 + g'^2) v_0^2$ (multiplicity $1$), and $M_\gamma^2 = 0$ (multiplicity $1$, along the photon combination $A_\mu = \sin\theta_W W_\mu^3 + \cos\theta_W B_\mu$ with $\tan\theta_W = g'/g$), yielding the exact tree-level custodial relation
+  \begin{equation}
+    \rho \equiv \frac{M_W^2}{M_Z^2 \cos^2\theta_W} = 1
+  \end{equation}
+  across the entire four-dimensional neutral vacuum manifold $A_0(B)$, including arbitrary up--down fermion mass splittings ($v_u \neq v_d$).
+  \item \textbf{Charge-breaking exclusion of mixed condensates:} For a general element $A = A_0 + A_\pm \in A_{\Cl(3,1)}(B)$ with $A_\pm = d_1 e_1 e_3 + d_2 e_2 e_3 + d_3 e_0 e_1 e_3 + d_4 e_0 e_2 e_3$ and $v_\pm^2 = \sum_{k=1}^4 d_k^2$, the full four-boson determinant is the non-negative sum of squares
+  \begin{equation}
+    \det M(R_A) = 1024\, g^6 g'^2 (v_0^2 + v_\pm^2)^2 \Bigl[v_0^2(d_1^2 + d_2^2) + (c_1 d_3 + c_2 d_4)^2 + (c_3 d_3 + c_4 d_4)^2\Bigr] \ge 0,
+  \end{equation}
+  so generic admixtures from the charged sector $A_\pm(B)$ break $\U(1)_{\mathrm{em}}$ and generate a nonzero photon mass.
+\end{enumerate}
+\end{theorem}
+
+Thus all 16 real dimensions of $\Cl(3,1)$ are accounted for without external complexification or auxiliary fields: the 8-dimensional centralizer $Z_{\Cl(3,1)}(B)$ houses the chiral gauge algebra $\su(2)_L \oplus \uu(1)_Y$ and electric charge $Q$, while the complementary 8-dimensional anticentralizer $A_{\Cl(3,1)}(B)$ houses the Lorentz-scalar chiral mass/Higgs bidoublet whose neutral 4-plane $A_0(B)$ enforces $M_\gamma = 0$ and $\rho = 1$.
+
+\subsection{Discrete Symmetries on the Full Weak Multiplet (\texorpdfstring{$P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, C_{\mathrm{weak}}, CP, C_{\mathrm{dual}}T_{\mathrm{arrow}}$}{P, T\_arrow, C\_dual, C\_weak, CP, C\_dual T\_arrow})}
+
+For bilateral conjugation $\mathrm{conj}_{U_L, U_R}(M)(X) \equiv U_L M(U_L^{-1} X U_R^{-1}) U_R$, spatial inversion $P$ ($U_L = U_R = e_0$: $L_{e_0} \mapsto +L_{e_0}$, $L_{e_k} \mapsto -L_{e_k}$) and time-arrow reversal $T_{\mathrm{arrow}}$ ($U_L = U_R = e_1 e_2 e_3$: $L_{e_0} \mapsto -L_{e_0}$, $L_{e_k} \mapsto +L_{e_k}$) act alongside two distinct right-sector dual conjugations belonging to the two halves of $A_{\Cl(3,1)}(B)$:
+\begin{itemize}
+  \item \textbf{Dual chiral conjugation $C_{\mathrm{dual}}$} ($U_L = 1$, $U_R = e_1 \in A_0(B)$): flips $B \mapsto -B$ (hence $i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$ and $\Gamma_5 \mapsto -\Gamma_5$), while leaving $J_3 \mapsto +J_3$ unchanged.
+  \item \textbf{Weak charge conjugation $C_{\mathrm{weak}}$} ($U_L = 1$, $U_R = e_1 e_3 \in A_\pm(B)$, composing $C_{\mathrm{dual}}$ with the internal isospin Weyl reflection $e_3 = -2 J_1$): flips $\Gamma_5 \mapsto -\Gamma_5$ and $i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$, while simultaneously inverting $J_3 \mapsto -J_3$ and swapping $J_+ \leftrightarrow -J_-$ (mapping $T_L^3 \leftrightarrow -Y_R$).
+\end{itemize}
+Table~\ref{tab:discrete-sym} summarizes the exact action of the generating and composite discrete symmetries on the entire electroweak operator multiplet.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exact action of discrete bilateral conjugations on the spacetime vectors and internal electroweak operators in $\Cl(3,1)$.}
+  \label{tab:discrete-sym}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    \textbf{Transformation} & $(U_L,\, U_R)$ & $L_{e_0},\, L_{e_k}$ & $\Gamma_5$ & $i_{\mathrm{eff}}$ & $J_3$ & $J_+$ & $P_L J_+$ \\
+    \midrule
+    $P$ & $(e_0,\, e_0)$ & $+,\;-$ & $-\Gamma_5$ & $+i_{\mathrm{eff}}$ & $+J_3$ & $-J_+$ & $-P_R J_+$ \\
+    $T_{\mathrm{arrow}}$ & $(e_1 e_2 e_3,\, e_1 e_2 e_3)$ & $-,\;+$ & $-\Gamma_5$ & $+i_{\mathrm{eff}}$ & $-J_3$ & $+J_-$ & $+P_R J_-$ \\
+    $C_{\mathrm{dual}}$ & $(1,\, e_1)$ & $+,\;+$ & $-\Gamma_5$ & $-i_{\mathrm{eff}}$ & $+J_3$ & $-J_+$ & $-P_R J_+$ \\
+    $C_{\mathrm{weak}}$ & $(1,\, e_1 e_3)$ & $+,\;+$ & $-\Gamma_5$ & $-i_{\mathrm{eff}}$ & $-J_3$ & $-J_-$ & $-P_R J_-$ \\
+    $C_{\mathrm{weak}} P$ & $(e_0,\, e_0 e_1 e_3)$ & $+,\;-$ & $+\Gamma_5$ & $-i_{\mathrm{eff}}$ & $-J_3$ & $+J_-$ & $+P_L J_-$ \\
+    $C_{\mathrm{dual}} T_{\mathrm{arrow}}$ & $(e_1 e_2 e_3,\, -e_2 e_3)$ & $-,\;+$ & $+\Gamma_5$ & $-i_{\mathrm{eff}}$ & $-J_3$ & $-J_-$ & $-P_L J_-$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Two composite laws play a central dynamical role: (i)~$C_{\mathrm{weak}} P$ preserves chirality ($\Gamma_5 \mapsto +\Gamma_5$, $P_L \mapsto P_L$), conjugates the effective imaginary unit ($i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$, mapping weak mixing phases $V_{ij} \mapsto V_{ij}^*$), inverts $J_3 \mapsto -J_3$, and maps the left-handed charged current strictly into its conjugate ($P_L J_+ \leftrightarrow P_L J_-$); and (ii)~dual-intertwined time-arrow reversal $C_{\mathrm{dual}} T_{\mathrm{arrow}}$ reverses $L_{e_0} \mapsto -L_{e_0}$ while keeping $\Gamma_5$ invariant, conjugating $i_{\mathrm{eff}}$, inverting $J_3 \mapsto -J_3$, and swapping $J_+ \leftrightarrow -J_-$. This cleanly distinguishes pure time-arrow inversion $T_{\mathrm{arrow}}$ (which flips $P_L \leftrightarrow P_R$ into the sterile right-handed sector) from dual-intertwined antiparticle mapping $C_{\mathrm{dual}} T_{\mathrm{arrow}}$ across a time-reversal barrier.
 
 % ============================================================================
 \section{Discrete Dual Lattice Separation and Linear CPTP Weak Channel}
@@ -265,13 +368,13 @@ Thus $P$, $T_{\mathrm{arrow}}$, and $C_{\mathrm{dual}}$ each interchange $P_L \l
 
 \subsection{Null Exclusion (\texorpdfstring{$4 \nmid N$}{4 not dividing N}) and Separation from the Half-Turn Involution \texorpdfstring{$T_{1/2}$}{T\_1/2}}
 
-On DST's discrete dual circle $\mathbb{Z}/N\mathbb{Z}$ ($N > 4$) with frame angles $\beta_k = 2\pi k/N$ and signed time factors $\Omega_k = \cos\beta_k$, avoiding time-reversal barriers $\cos\beta_k = 0$ requires $4k \neq N(2m+1)$ for all $k, m \in \mathbb{Z}$, which holds if and only if $4 \nmid N$ (\texttt{four\_not\_dvd\_null\_exclusion})~\cite{dst-qg}. The minimum angular margin is $\delta_N = \pi/(2N)$ for odd $N$ and $\delta_N = \pi/N$ for the even-odd branch $N = 2M$ ($M$ odd, i.e., $N \equiv 2 \pmod 4$).
+On DST's discrete dual circle $\mathbb{Z}/N\mathbb{Z}$ ($N > 4$) with frame angles $\beta_k = 2\pi k/N$ and signed time factors $\Omega_k = \cos\beta_k$, avoiding time-reversal barriers $\cos\beta_k = 0$ requires $4k \neq N(2m+1)$ for all $k, m \in \mathbb{Z}$, which holds if and only if $4 \nmid N$~\cite{dst-qg}. The minimum angular margin is $\delta_N = \pi/(2N)$ for odd $N$ and $\delta_N = \pi/N$ for the even-odd branch $N = 2M$ ($M$ odd, i.e., $N \equiv 2 \pmod 4$).
 
 In the continuum refinement limit $M \to \infty$ of the even-odd branch, all odd-modulus divisibility projections trivialize to the identity, leaving a unique surviving non-commuting $\bmod\,2$ pair $[P_2, \widetilde{P}_2] = \tfrac{i}{2}\sigma_y$ on $\ell^2(\mathbb{Z}/2\mathbb{Z})$ with maximal norm $s(2) = 2\|[P_2, \widetilde{P}_2]\|_2 = 1$. Although $\{P_2, \widetilde{P}_2\}$ generates $M_2(\mathbb{C})$ as an associative algebra, it \emph{cannot} be identified directly with weak-isospin flavor doublets:
 
 \begin{proposition}[Half-Turn Polarity Flip and Role Separation]
 \label{prop:halfturn}
-For every $M \ge 1$ and $k \in \mathbb{Z}$, the half-turn shift $T_{1/2} : k \mapsto k + M$ on $\mathbb{Z}/(2M\mathbb{Z})$ satisfies (\texttt{half\_turn\_flips\_omega})
+For every $M \ge 1$ and $k \in \mathbb{Z}$, the half-turn shift $T_{1/2} : k \mapsto k + M$ on $\mathbb{Z}/(2M\mathbb{Z})$ satisfies
 \begin{equation}
   \Omega_{k + M} = \cos\!\left(\frac{2\pi(k+M)}{2M}\right) = -\cos\!\left(\frac{2\pi k}{2M}\right) = -\Omega_k.
 \end{equation}
@@ -283,7 +386,7 @@ Because the $\bmod\,2$ shift $X_2$ (lifting to $A_N = X_N^{N/2}$, with $A_N^\dag
 
 DST's quantum sector excludes nonlinear Born-rule reweighting to preserve strict no-signaling, restricting causal state evolution to linear CPTP channels~\cite{dst-qg}. Furthermore, in dissipative DST analyses, pure Hermitian jump operators generate zero time-reversal-odd force, whereas complex phase-biased jump operators produce $F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}(g_k^* g_k')$.
 
-Combining these principles with Propositions~\ref{prop:chirality}--\ref{prop:ladder} and the discrete symmetry law~\eqref{eq:discrete-sym}, we formulate charged-current weak transitions via a Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation:
+Combining these principles with Propositions~\ref{prop:chirality}--\ref{prop:ew-chiral} and Table~\ref{tab:discrete-sym}, we formulate charged-current weak transitions via a Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation:
 \begin{equation}
   \dot{\rho} = -\frac{i}{\hbar}[H_\Omega, \rho] + \sum_{k} \left( L_k \rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k, \rho\} \right),
 \end{equation}
@@ -292,7 +395,7 @@ with local jump operators
   L_{ij}^{(\pm)}(\mathbf{x}) = \sqrt{|\Omega(\mathbf{x})|\,\Gamma_{ij}^{(0)}}\, V_{ij}\,\mathcal{O}_{\mathrm{lep}}^{(\pm)} \otimes \Bigl(P_{\mathrm{weak}}\bigl(\Omega(\mathbf{x})\bigr)\,J_\pm\Bigr).
   \label{eq:gksl-jump}
 \end{equation}
-Here $\Gamma_{ij}^{(0)}$ is the local proper-frame transition rate, $V_{ij}$ is the flavor mixing matrix (whose multi-pathway interference terms $\operatorname{Im}(V_\alpha^* V_\beta)$ directly mirror DST's complex phase bias for $CP$/$T$ violation), and $P_{\mathrm{weak}}(\Omega)$ is the step-like causal-polarity chiral switch (defined everywhere on the null-free $4 \nmid N$ lattice where $\Omega \neq 0$):
+Here $\Gamma_{ij}^{(0)}$ is the local proper-frame transition rate, $V_{ij}$ is the flavor mixing matrix (whose multi-pathway interference terms directly mirror DST's complex phase bias for $CP$/$T$ violation), and $P_{\mathrm{weak}}(\Omega)$ is the step-like causal-polarity chiral switch (defined everywhere on the null-free $4 \nmid N$ lattice where $\Omega \neq 0$):
 \begin{equation}
   P_{\mathrm{weak}}(\Omega) \equiv \frac{1 - \sgn(\Omega)\,\Gamma_5}{2} =
   \begin{cases}
@@ -301,10 +404,26 @@ Here $\Gamma_{ij}^{(0)}$ is the local proper-frame transition rate, $V_{ij}$ is 
   \end{cases}
   \label{eq:pweak-step}
 \end{equation}
-On $\Omega \neq 0$, $P_{\mathrm{weak}}$ is idempotent (\texttt{P\_weak\_idem}) and obeys the complementary polarity flip $P_{\mathrm{weak}}(-\Omega) + P_{\mathrm{weak}}(\Omega) = \mathrm{id}$ (\texttt{P\_weak\_flip}). Physically, maximal parity violation in our local universe ($\Omega > 0$) emerges from living on the positive-time side of the future light-cone filter $m(u)$, while the underlying $\Cl(3,1)$ bimodule remains left--right symmetric.
+On $\Omega \neq 0$, $P_{\mathrm{weak}}$ is idempotent and obeys the complementary polarity flip $P_{\mathrm{weak}}(-\Omega) + P_{\mathrm{weak}}(\Omega) = \mathrm{id}$. Physically, maximal parity violation in our local universe ($\Omega > 0$) emerges from living on the positive-time side of the future light-cone filter $m(u)$, while the underlying $\Cl(3,1)$ bimodule remains left--right symmetric.
+
+Because the charged-current jump operator $L_+(\Omega) = \sqrt{\gamma_{\mathrm{eff}}(\Omega)}\,P_{\mathrm{weak}}(\Omega) J_+$ (with effective coordinate rate $\gamma_{\mathrm{eff}}(\Omega) = |\Omega|\Gamma^{(0)}|V|^2$) is strictly nilpotent ($L_+^2 = 0$), the dissipative semigroup $\rho(t) = e^{t\mathcal{D}}(\rho_0)$ admits an exact closed-form two-Kraus representation on all 16 dimensions of $\Cl(3,1)$ for every $t \ge 0$:
+\begin{equation}
+  K_0(t) = \mathrm{id} - \bigl(1 - e^{-\gamma_{\mathrm{eff}} t / 2}\bigr)\,P_{\mathrm{weak}}(\Omega)\,P_\downarrow, \qquad
+  K_1(t) = \sqrt{1 - e^{-\gamma_{\mathrm{eff}} t}}\,P_{\mathrm{weak}}(\Omega)\,J_+,
+  \label{eq:weak-kraus}
+\end{equation}
+satisfying the completeness identity $K_0(t)^\dagger K_0(t) + K_1(t)^\dagger K_1(t) = \mathrm{id}$ identically (where $J_+^\dagger = J_-$). Three structural consequences follow directly: (i)~local weak decay preserves trace, complete positivity, and exact bipartite no-signaling on arbitrary entangled states; (ii)~the complementary chiral sector is strictly invariant for all $t \ge 0$, obeying $P_{\mathrm{weak}}(-\Omega)\,\rho(t)\,P_{\mathrm{weak}}(-\Omega) = P_{\mathrm{weak}}(-\Omega)\,\rho(0)\,P_{\mathrm{weak}}(-\Omega)$ (zero decay of $V_R$ in Layer~1 and zero decay of $V_L$ in Layer~2); and (iii)~populations in the active down-isospin sector relax exponentially as $e^{-\gamma_{\mathrm{eff}} t}$ while off-diagonal coherences damp at the half-rate $e^{-\gamma_{\mathrm{eff}} t / 2}$.
+
+Moreover, under $C_{\mathrm{weak}} P$ (Table~\ref{tab:discrete-sym}), the conjugation $i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$ reverses $CP$-odd weak mixing phases $\phi_a \mapsto -\phi_a$ while preserving $CP$-even strong or scattering phases $\delta_a$. Consequently, any single-pathway or real-mixing jump operator yields identically zero $CP$ asymmetry, whereas coherent multi-pathway interference $L_+(\Omega) = \sum_a \sqrt{|\Omega|\Gamma_a^{(0)}}\,a_a e^{i_{\mathrm{eff}}(\phi_a + \delta_a)} P_{\mathrm{weak}}(\Omega) J_+$ produces the exact direct $CP$ rate asymmetry
+\begin{equation}
+  \Delta\Gamma_{CP}(\Omega) \equiv \Gamma(\Omega) - \bar\Gamma(\Omega)
+  = -4|\Omega| \sum_{a < b} \sqrt{\Gamma_a^{(0)}\Gamma_b^{(0)}}\, a_a a_b \sin(\phi_a - \phi_b)\sin(\delta_a - \delta_b),
+  \label{eq:cp-asym}
+\end{equation}
+which scales linearly with $|\Omega|$ and vanishes at $\Omega = 0$.
 
 \begin{remark}[Selective Screening versus the Massless Photon]
-Because a single universal scalar $\Omega$ acts uniformly on all fields in $H_\Omega$, it cannot by itself keep the photon massless while giving $W^\pm$ and $Z^0$ masses obeying $M_W/M_Z = \cos\theta_W$. In the bimodule picture, the structural distinction is chiral versus vector: the electric charge $Q = J_3 + \tfrac{1}{2}(B-L)$ commutes with $\Gamma_5$ and preserves the vacuum dual alignment $B = e_1 e_2$, leaving the Faraday bivector massless (with bare scale $\ellQ$), whereas the chiral charged currents $P_L J_\pm$ and axial neutral current couple asymmetrically to the dual alignment and are exponentially Yukawa-screened at the Fermi length $\lambda_W \approx 2.5 \times 10^{-3}\,\mathrm{fm}$. Deriving the numerical values of $v \approx 246\,\mathrm{GeV}$ and $\sin^2\theta_W$ dynamically remains an open problem recorded in Table~\ref{tab:ledger}.
+Because a single universal scalar $\Omega$ acts uniformly on all fields in $H_\Omega$, it cannot by itself keep the photon massless while giving $W^\pm$ and $Z^0$ masses obeying $M_W/M_Z = \cos\theta_W$. Theorem~\ref{thm:ew-breaking} resolves this algebraically inside $\Cl(3,1)$: any neutral chirality-flipping condensate $A_0 \in A_0(B) \subset A_{\Cl(3,1)}(B)$ commutes with the vector electric charge $Q = T_L^3 + Y$, leaving the Faraday bivector photon strictly massless (with bare scale $\ellQ$), while breaking $\SU(2)_L \times \U(1)_Y \to \U(1)_{\mathrm{em}}$ with exact tree-level $\rho = 1$ and exponentially Yukawa-screened $W^\pm$ and $Z^0$ bosons at the Fermi length $\lambda_W \approx 2.5 \times 10^{-3}\,\mathrm{fm}$. Determining the dynamical origin of $v \approx 246\,\mathrm{GeV}$ and the renormalization-group evolution of $\sin^2\theta_W$ from its algebraic normalization $3/8$ down to $\approx 0.231$ remains open (Table~\ref{tab:ledger}).
 \end{remark}
 
 % ============================================================================
@@ -312,7 +431,7 @@ Because a single universal scalar $\Omega$ acts uniformly on all fields in $H_\O
 \label{sec:astrophysics}
 % ============================================================================
 
-\subsection{Signed-Time Neutrino Transport and Barrier Optical-Depth Scaling}
+\subsection{Signed-Time Neutrino Transport, Barrier Opacity, and Flavor Oscillations}
 
 From Eq.~\eqref{eq:gksl-jump}, the Hamiltonian $H_\Omega$, and DST's coordinate speed ceiling, four coupled transport relations govern neutrinos in strong gravitational fields:
 \begin{align}
@@ -334,7 +453,19 @@ and applying the discrete lattice cutoff $x_{\min} = (\ellG/\alpha_0)\sin\delta_
   \Delta\tau_{\mathrm{bar}} = \int_{x_{\min}}^{\Delta r} \frac{\dd x}{|\Omega|\,\lambda_{\mathrm{loc}}} \approx \frac{\ellG}{\alpha_0\,\lambda_{\mathrm{loc}}}\ln\!\left(\frac{\alpha_0 \Delta r}{\ellG \sin\delta_N}\right) \propto \ln N.
   \label{eq:tcross-tau}
 \end{equation}
-Whereas the crossing time scales linearly with $N$ (in contrast to the uniform-floor worst-case bound $T_{\mathrm{upper}} = 2r_0/(c\sin^2\delta_N) \propto N^2$), the barrier optical-depth enhancement grows only logarithmically with $N$. Full log-grid numerical quadrature of the exact constitutive law $\Omega(U(r))$ over $x \in [x_{\min}, 0.5\,\ellG]$ in \texttt{calc/weak\_interaction.py} confirms the analytic leading term $t_{\mathrm{cross}} \approx \ellG/(c\alpha_0\sin\delta_N)$ to within $\lesssim 2.5\%$ across $N = 10^3+1$ through $10^6+1$.
+Whereas the crossing time scales linearly with $N$ (in contrast to the uniform-floor worst-case bound $T_{\mathrm{upper}} = 2r_0/(c\sin^2\delta_N) \propto N^2$), the barrier optical-depth enhancement grows only logarithmically with $N$. Full radial quadrature of the exact constitutive law $\Omega(U(r))$ over $x \in [x_{\min}, 0.5\,\ellG]$ agrees with the analytic leading term $t_{\mathrm{cross}} \approx \ellG/(c\alpha_0\sin\delta_N)$ to within $\lesssim 2.5\%$ across $N = 10^3+1$ through $10^6+1$.
+
+Including the forward charged-current matter potential $H_{\mathrm{CC}} = |\Omega| V_{\mathrm{CC}}$ ($V_{\mathrm{CC}} = \sqrt{2}\,G_F n_e$ for $\nu_e$ in Layer~1) in the signed-time dispersion relation $E = |\Omega|\sqrt{\Omega^2 c^2 p^2 + m^2 c^4} + |\Omega| V_{\mathrm{CC}}$ yields the relativistic radial wavenumber expansion at conserved coordinate energy $E = E_{\nu,\infty}$:
+\begin{equation}
+  c\,p(r) = \frac{E}{\Omega(r)^2} - \frac{V_{\mathrm{CC}}(r)}{|\Omega(r)|} - \frac{m^2 c^4}{2 E} + O\!\left(\frac{\Omega(r)^2 m^4 c^8}{E^3}\right).
+  \label{eq:nu-dispersion}
+\end{equation}
+The same leading coefficients follow from the wave-packet group velocity $v_g = \partial H / \partial p$, which gives $(\partial H / \partial m^2)/v_g = c^3/(2E)$ and $(\partial H / \partial V_{\mathrm{CC}})/v_g = 1/(c|\Omega|)$. Crucially, $\Omega(r)$ cancels identically out of the leading vacuum mass-splitting term $p_2(r) - p_1(r) = -\Delta m^2 c^3/(2E)$, so the radial vacuum oscillation length $L_{\mathrm{osc}} = 4\pi\hbar E/(\Delta m^2 c^3)$ is strictly independent of $\Omega(r)$ even across the time-reversal barrier. By contrast, the MSW matter wavenumber is amplified by $1/|\Omega(r)|$, shifting the local MSW resonance electron density downward by $|\Omega(r)|$:
+\begin{equation}
+  n_{e,\mathrm{res}}^{\mathrm{DST}}(r) = |\Omega(r)|\,\frac{\Delta m^2 c^4 \cos 2\theta}{2\sqrt{2}\,G_F E_{\nu,\infty}}.
+  \label{eq:msw-res}
+\end{equation}
+Together, Eqs.~\eqref{eq:tcross-tau}--\eqref{eq:msw-res} establish a three-tier barrier scaling hierarchy on the discrete dual lattice: the coordinate crossing time scales as $O(N)$, the barrier optical depth and MSW matter phase scale as $O(\ln N)$, and the accumulated vacuum flavor-oscillation phase remains strictly $O(1)$ and $N$-independent.
 
 \subsection{Benchmark 1: SN~1987A (\texorpdfstring{$1.4\,M_\odot$}{1.4 M\_sun}) Selects Step-Like Chirality Switching}
 
@@ -386,12 +517,12 @@ Table~\ref{tab:massive-collapse} lists the barrier delay, echo period, peak seco
   \end{tabularx}
 \end{table}
 
-Inside Layer~2, the signed time factor recovers to $\Omega = -0.050$ ($U=2.0$), $-0.180$ ($U=2.5$), $-0.576$ ($U=5.0$), and $-0.758$ at the dynamical Plummer-collapse peak ($U = 7.29$). For local thermal energies $E_{\mathrm{loc}} \sim 30\text{--}50\,\mathrm{MeV}$, the delayed signal splits into two spectral components: (i)~direct deep-Layer~2 emission arriving after $t_{\mathrm{cross}}$ at $E_{\nu,\infty} = |\Omega_{\mathrm{emit}}|E_{\mathrm{loc}} \approx 17.3\text{--}37.9\,\mathrm{MeV}$, and (ii)~a barrier-rethermalized soft echo tail ($|\Omega| \lesssim 0.05$, $E_{\nu,\infty} \lesssim 1.5\text{--}2.5\,\mathrm{MeV}$).
+Inside Layer~2, the signed time factor recovers to $\Omega = -0.050$ ($U=2.0$), $-0.180$ ($U=2.5$), $-0.576$ ($U=5.0$), and $-0.758$ at the dynamical Plummer-collapse peak ($U = 7.29$). For local thermal energies $E_{\mathrm{loc}} \sim 30\text{--}50\,\mathrm{MeV}$, the delayed signal splits into two spectral components: (i)~direct deep-Layer~2 emission arriving after $t_{\mathrm{cross}}$ at $E_{\nu,\infty} = |\Omega_{\mathrm{emit}}|E_{\mathrm{loc}} \approx 17.3\text{--}37.9\,\mathrm{MeV}$, and (ii)~a barrier-rethermalized soft echo tail ($|\Omega| \lesssim 0.05$, $E_{\nu,\infty} \lesssim 1.5\text{--}2.5\,\mathrm{MeV}$). Moreover, by Eq.~\eqref{eq:nu-dispersion}, the long barrier transit does not trigger rapid vacuum flavor scrambling: across the $\Delta r = 0.5\,\ellG \approx 2.22\,\mathrm{km}$ barrier zone of a $3\,M_\odot$ core at $E_{\nu,\infty} = 15\,\mathrm{MeV}$, the exact accumulated vacuum oscillation phase remains strictly bounded at $\Delta\phi_{\mathrm{vac}} \approx 0.028\,\mathrm{rad}$ ($\Delta m_{21}^2 = 7.5\times 10^{-5}\,\mathrm{eV}^2$, $L_{\mathrm{osc}} \approx 496\,\mathrm{km}$) and $\Delta\phi_{\mathrm{vac}} \approx 0.935\,\mathrm{rad}$ ($\Delta m_{31}^2 = 2.5\times 10^{-3}\,\mathrm{eV}^2$, $L_{\mathrm{osc}} \approx 14.9\,\mathrm{km}$) across all $N = 10^3+1$ to $10^6+1$, even though the naive coordinate distance $c\,t_{\mathrm{cross}} \approx 2.7\times 10^6\,\mathrm{km}$ at $N = 10^6+1$ exceeds $L_{\mathrm{osc}}$ by five orders of magnitude.
 
-Crucially, because $\Omega \to -\Omega$ can act either as pure time-arrow inversion $T_{\mathrm{arrow}}$ ($I \to -I$, flipping $P_L \to P_R$) or as $CP$-intertwined dual conjugation ($I \to -I$ and $B \to -B$, leaving $\Gamma_5$ invariant while mapping particles to antiparticles), DST yields a sharp observational dichotomy for next-generation megaton detectors (e.g., Hyper-Kamiokande):
+Crucially, Table~\ref{tab:discrete-sym} and Proposition~\ref{prop:ew-chiral} sharpen the observational dichotomy between the two algebraic realizations of the $\Omega \to -\Omega$ transition across the barrier for next-generation megaton detectors (e.g., Hyper-Kamiokande):
 \begin{itemize}
-  \item \textbf{Branch A1 (Mirror-$P_R$ opening):} Layer~2 emits right-handed neutrinos $\nu_{e,R}$ that decouple from Layer~1 matter and terrestrial $P_L$ detectors. The secondary bounce appears in gravitational-wave echoes alongside an apparent ``dark-cooling'' neutrino energy deficit.
-  \item \textbf{Branch A2 ($CP$ antiparticle mapping):} Layer~2 emission exits as active right-handed \emph{antineutrinos} $\bar\nu_{e,R}$, directly triggering inverse beta decay ($\bar\nu_e + p \to n + e^+$) in water Cherenkov detectors as a strong, $\bar\nu_e$-dominated secondary burst synchronized with gravitational-wave echoes and flavor-inverted relative to the initial $\nu_e$ neutronization peak.
+  \item \textbf{Branch A1 (Mirror-$P_R$ opening via pure $T_{\mathrm{arrow}}$):} Layer~2 emits right-handed neutrinos $\nu_{e,R} \in V_{R,\uparrow}$, which are strictly sterile under the entire Layer~1 electroweak algebra ($T_L^a = Y = Q = Q_Z = 0$) and experience zero charged-current matter potential in Layer~1. The secondary bounce appears in gravitational-wave echoes alongside an apparent ``dark-cooling'' neutrino energy deficit.
+  \item \textbf{Branch A2 ($C_{\mathrm{dual}} T_{\mathrm{arrow}}$ antiparticle mapping):} Dual-intertwined time-arrow reversal preserves $\Gamma_5$ while inverting $J_3 \mapsto -J_3$, conjugating $i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$, and swapping $J_+ \leftrightarrow -J_-$. Layer~2 emission therefore exits as active right-handed \emph{antineutrinos} $\bar\nu_{e,R}$ with sign-reversed MSW matter potential, directly triggering inverse beta decay ($\bar\nu_e + p \to n + e^+$) in water Cherenkov detectors as a strong, $\bar\nu_e$-dominated secondary burst synchronized with gravitational-wave echoes and flavor-inverted relative to the initial $\nu_e$ neutronization peak.
 \end{itemize}
 
 \subsection{Benchmark 3: Vela-Class Non-Rotating Pulsar Cooling and Glitch Budget}
@@ -445,33 +576,33 @@ Two quantitative findings emerge immediately:
 \end{enumerate}
 
 % ============================================================================
-\section{Verification Boundary and Series Ledger}
+\section{Structural Scope and Open Problems}
 \label{sec:ledger}
 % ============================================================================
 
-Following DST's hybrid verification protocol, Table~\ref{tab:ledger} strictly separates machine-checked algebraic theorems, numerical consistency benchmarks, observational inputs, and open problems.
+Table~\ref{tab:ledger} summarizes the structural boundary of the present electroweak formulation, separating exact algebraic and dynamical results, exclusions, quantitative astrophysical predictions, phenomenological inputs, and remaining open problems.
 
 \begin{table}[htbp]
   \centering
-  \caption{Verification ledger for the DST weak-interaction framework.}
+  \caption{Structural summary of established results, exclusions, inputs, and open problems in the DST weak-interaction framework.}
   \label{tab:ledger}
   \small
   \renewcommand{\arraystretch}{1.25}
   \setlength{\tabcolsep}{4pt}
   \begin{tabularx}{\textwidth}{@{}L{3.2cm} Y@{}}
     \toprule
-    \textbf{Grade} & \textbf{Content and Verification Artifact} \\
+    \textbf{Category} & \textbf{Content} \\
     \midrule
-    \textbf{Machine-verified algebraic core} (Lean~4) &
-      \texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean} (zero \texttt{sorry}): left Lorentz centralizer No-Go ($\dim_{\mathbb{R}} Z(\so(3,1)) = 2$); real idempotent chirality $\Gamma_5 = L_I R_B$ and $V-A$ expansion; $\mathbb{R}$-$*$-isomorphism $\Phi: M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ with $\Phi(M^\dagger) = \Phi(M)^T$; complete 8D basis and $\uu(2)/\su(2)$ characterization; spin-commuting $r_\alpha$ and nilpotent ladder operators $J_\pm = -\tfrac{1}{2}R_{e_3 \mp I}$; four-sector orthogonal decomposition and $V-A$ selection rules; $P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, CP$ laws; step-like $P_{\mathrm{weak}}(\Omega)$ flip; $4 \nmid N$ null exclusion and half-turn $\Omega_{k+M} = -\Omega_k$. \\
-    \textbf{Exclusions} (Analytical \& Python) &
-      Left-only $\Cl(3,1)$ embedding of $\su(2)$ is excluded algebraically (Theorem~\ref{thm:nogo}). Direct identification of $W^\pm$ with the lattice half-turn $T_{1/2}$ is excluded by weak-field proper-time positivity (Proposition~\ref{prop:halfturn}). Continuous gravitational-angle mixing $g_R = \sin^2(\beta_G/2)$ is excluded by SN~1987A cooling. Weak cooling on the $\mu\mathrm{m}$ JR barrier shell is excluded by $\Omega_{\mathrm{shell}}^2 \approx 2.54\times 10^{-17}$. \\
-    \textbf{Consistency benchmarks} (Python) &
-      \texttt{calc/weak\_interaction.py} and \texttt{verify/test\_weak\_interaction.py} reproduce all matrix identities, $\Phi$ $*$-isomorphism and 4-sector selection rules, $\bmod\,2$ non-commutativity ($s(2)=1$), symbolic 1PN expansion and $\alpha_0$, SN~1987A Layer~1 bounds (Table~\ref{tab:sn1987a}), $3\text{--}10\,M_\odot$ crossing integrals (Table~\ref{tab:massive-collapse}, analytic vs.\ log-grid quadrature), Layer~2 $\Omega(U)$ spectral splits, and Vela cooling/branch-invariant glitch timescales (Table~\ref{tab:vela-cooling}, $\Delta t_{\mathrm{glitch}} \approx 3.13\,\mathrm{yr}$, burst cooling $\sim 2.43\,\mathrm{s}$). \\
+    \textbf{Exact algebraic \& CPTP core} &
+      Left Lorentz centralizer No-Go ($\dim_{\mathbb{R}} Z(\so(3,1)) = 2$); real idempotent chirality $\Gamma_5 = L_I R_B$ and $V-A$ expansion; $\mathbb{R}$-$*$-isomorphism $\Phi: M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ with $\Phi(M^\dagger) = \Phi(M)^T$; chiral electroweak algebra $\su(2)_L \oplus \uu(1)_Y$, nilpotent ladder operators $J_\pm = -\tfrac{1}{2}R_{e_3 \mp I}$, vector charge $Q = T_L^3 + Y$, neutral current $Q_Z$, four-sector orthogonal decomposition, and strict sterility of $V_{R,\uparrow}$ ($\nu_R$); generation anomaly cancellation fixing $N_c = 3$ and $\sin^2\theta_W^{\mathrm{alg}} = 3/8$; full 16D splitting $\Cl(3,1) = Z(B) \oplus A(B)$ with chirality-preserving $W^3\text{--}B$ mixing No-Go and exact neutral-vacuum breaking in $A_0(B)$ ($M_\gamma = 0$, tree-level $\rho = 1$); full multiplet $P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, C_{\mathrm{weak}}, C_{\mathrm{weak}} P, C_{\mathrm{dual}} T_{\mathrm{arrow}}$ laws; $4 \nmid N$ null exclusion and half-turn $\Omega_{k+M} = -\Omega_k$; exact two-Kraus finite-time weak CPTP channel with complementary-chirality invariance, bipartite no-signaling, and multi-pathway $CP$ rate asymmetry. \\
+    \textbf{Exclusions} &
+      Left-only $\Cl(3,1)$ embedding of $\su(2)$ is excluded algebraically (Theorem~\ref{thm:nogo}). Chirality-preserving $W^3\text{--}B$ mixing within $Z_{\Cl(3,1)}(B)$ and generic charged admixtures in $A_\pm(B)$ are excluded (Theorem~\ref{thm:ew-breaking}). Direct identification of $W^\pm$ with the lattice half-turn $T_{1/2}$ is excluded by weak-field proper-time positivity (Proposition~\ref{prop:halfturn}). Continuous gravitational-angle mixing $g_R = \sin^2(\beta_G/2)$ is excluded by SN~1987A cooling. Weak cooling on the $\mu\mathrm{m}$ JR barrier shell is excluded by $\Omega_{\mathrm{shell}}^2 \approx 2.54\times 10^{-17}$. \\
+    \textbf{Astrophysical predictions} &
+      1PN weak-field redshift $\Omega^2 = 1 - 2U + 2U^2 - \tfrac{8}{5}U^3 + O(U^4)$ and barrier slope $\alpha_0 \approx 1.042079$; three-tier barrier scaling ($t_{\mathrm{cross}} \propto N$, $\Delta\tau_{\mathrm{bar}}, \Delta\phi_{\mathrm{MSW}} \propto \ln N$, $\Delta\phi_{\mathrm{vac}} = O(1)$) and $|\Omega|$-shifted MSW resonance; SN~1987A Layer~1 cooling bounds (Table~\ref{tab:sn1987a}); $3\text{--}10\,M_\odot$ delayed secondary bursts and Branch~A1 vs.\ A2 divergence (Table~\ref{tab:massive-collapse}); Vela Layer~2 cooling, branch-invariant $\Delta t_{\mathrm{glitch}} \approx 3.13\,\mathrm{yr}$, and $\sim 2.43\,\mathrm{s}$ non-brightening residual-heat evacuation (Table~\ref{tab:vela-cooling}). \\
     \textbf{Observational inputs \& assumptions} &
-      CODATA~2018 constants ($G, c$, \texttt{data/codata2018.toml}), IAU~2015 nominal $GM_\odot$, $\rho_0 = 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$, Fermi scale $v \approx 246\,\mathrm{GeV}$ ($\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$), $\sin^2\theta_W$, CKM mixing phases $V_{ij}$, free nucleon mass difference $m_n - m_p$, and standard URCA emissivity coefficients $Q_{\mathrm{dURCA}}, Q_{\mathrm{mURCA}}$ are observational/phenomenological inputs. The step-like form of $P_{\mathrm{weak}}(\Omega)$ and Branch~A1 vs.\ A2 selection are hypotheses under investigation. \\
+      Fundamental constants ($G, c, G_F, \hbar$), solar mass parameter $GM_\odot$, nuclear saturation density $\rho_0 = 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$, Fermi scale $v \approx 246\,\mathrm{GeV}$ ($\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$), low-energy $\sin^2\theta_W$, CKM mixing phases $V_{ij}$, neutrino mass-squared splittings $\Delta m_{ij}^2$, free nucleon mass difference $m_n - m_p$, and standard URCA emissivity coefficients $Q_{\mathrm{dURCA}}, Q_{\mathrm{mURCA}}$ are observational or phenomenological inputs. The step-like form of $P_{\mathrm{weak}}(\Omega)$ and Branch~A1 vs.\ A2 selection remain hypotheses under test. \\
     \textbf{Open problems} &
-      Embedding of color $\SU(3)_c$ and quark/lepton $B-L$ branching beyond a single 16D $\Cl(3,1)$ copy; gauge anomaly cancellation $\operatorname{Tr}(Y) = 0$; first-principles derivation of $\sin^2\theta_W$, $v$, and local non-Abelian gauge connections $W_\mu^a(x)$; full dynamical hydrodynamic + neutrino-transport simulations across the Layer~1/Layer~2 barrier. \\
+      Dynamical embedding of color $\SU(3)_c$ confinement beyond the anomaly-required multiplicity $N_c = 3$; renormalization-group running of $\sin^2\theta_W$ from its algebraic normalization $3/8$ to the electroweak scale; first-principles derivation of $v \approx 246\,\mathrm{GeV}$ and local non-Abelian gauge connections $W_\mu^a(x)$; full coupled hydrodynamic and neutrino-transport simulations across the Layer~1/Layer~2 barrier. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -481,7 +612,7 @@ Following DST's hybrid verification protocol, Table~\ref{tab:ledger} strictly se
 \label{sec:conclusion}
 % ============================================================================
 
-Within Double Spacetime Theory, the weak interaction is naturally organized not as a fourth static hyperbolic potential, but as a chiral flavor-transition tier sitting atop the signed-time spatial channels. Inside a single 16-dimensional $\Cl(3,1)$ bimodule, real idempotent chirality $\Gamma_5 = L_I R_B$ and the $*$-isomorphic right centralizer $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$ recover spin-commuting $\su(2) \oplus \uu(1)$, nilpotent charged-current operators $J_\pm$, four-sector $V-A$ selection rules, and parity-preserving electric charge without external complexification, while neatly separating flavor flips from the $4 \nmid N$ lattice half-turn $T_{1/2}$. Coupled to DST's no-signaling linear CPTP evolution through the causal-polarity switch $P_{\mathrm{weak}}(\Omega)$, this framework passes the SN~1987A cooling constraint, generates sharp Branch~A1 versus Branch~A2 neutrino signatures for massive core collapse, and closes the non-brightening cooling and branch-invariant recurrence budget of Vela-class torsion-star pulsars through the Layer~2 chaotic sea.
+Within Double Spacetime Theory, the weak interaction is naturally organized not as a fourth static hyperbolic potential, but as a chiral flavor-transition and symmetry-breaking tier sitting atop the signed-time spatial channels. Inside a single 16-dimensional $\Cl(3,1)$ bimodule, the orthogonal decomposition $\Cl(3,1) = Z_{\Cl(3,1)}(B) \oplus A_{\Cl(3,1)}(B)$ accounts for every real degree of freedom without external complexification: the 8-dimensional centralizer $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$ houses real idempotent chirality $\Gamma_5 = L_I R_B$, spin-commuting $\su(2)_L \oplus \uu(1)_Y$, nilpotent charged-current operators $J_\pm$, four-sector $V-A$ selection rules, parity-preserving electric charge, and a strictly sterile right-handed neutrino $V_{R,\uparrow}$ (whose four-sector anomaly cancellation fixes $N_c = 3$ and $\sin^2\theta_W^{\mathrm{alg}} = 3/8$), while the complementary 8-dimensional anticentralizer $A_{\Cl(3,1)}(B) = A_0(B) \oplus A_\pm(B)$ houses the Lorentz-scalar chiral mass operators whose neutral subspace $A_0(B)$ breaks $\SU(2)_L \times \U(1)_Y \to \U(1)_{\mathrm{em}}$ with a strictly massless photon and exact tree-level $\rho = 1$. Separating flavor transitions into $J_\pm$ cleanly decouples them from the $4 \nmid N$ lattice half-turn $T_{1/2}$, and coupling them to DST's no-signaling linear CPTP sector via $P_{\mathrm{weak}}(\Omega)$ yields an exact closed-form two-Kraus evolution with complementary-chirality invariance and multi-pathway $CP$ asymmetry. In strong gravitational fields, signed-time neutrino dispersion establishes an exact $O(1)$ vacuum oscillation phase alongside $O(\ln N)$ barrier opacity and $O(N)$ crossing delay, passing the SN~1987A cooling bound, sharpening the Branch~A1 versus Branch~A2 neutrino signatures for massive core collapse, and closing the non-brightening cooling and branch-invariant glitch budget of Vela-class torsion-star pulsars through the Layer~2 chaotic sea.
 
 \clearpage
 \begin{thebibliography}{9}

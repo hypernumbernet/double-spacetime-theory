@@ -279,6 +279,182 @@ def p_weak_operator(omega_val: float, ops: WeakBimoduleOps | None = None) -> np.
 
 
 # ==============================================================================
+# Chiral electroweak algebra, 8D anticentralizer A(B) breaking, and CPTP Kraus
+# ==============================================================================
+
+
+@dataclass(frozen=True)
+class ElectroweakOps:
+    """Left-handed ``su(2)_L`` generators ``T_L^a = P_L J_a`` and right isospin ``Y_R = P_R J_3``."""
+
+    t_l1: np.ndarray
+    t_l2: np.ndarray
+    t_l3: np.ndarray
+    y_r: np.ndarray
+
+
+def electroweak_ops(ops: WeakBimoduleOps | None = None) -> ElectroweakOps:
+    """Construct chiral ``su(2)_L`` generators and right-handed hypercharge core ``P_R J_3``."""
+    w = weak_bimodule_ops() if ops is None else ops
+    return ElectroweakOps(
+        t_l1=w.p_l @ w.j1,
+        t_l2=w.p_l @ w.j2,
+        t_l3=w.p_l @ w.j3,
+        y_r=w.p_r @ w.j3,
+    )
+
+
+def hypercharge_op(y0: float, ops: WeakBimoduleOps | None = None) -> np.ndarray:
+    """Weak hypercharge operator ``Y = P_R J_3 + y_0 I`` with ``y_0 = (B - L) / 2``."""
+    w = weak_bimodule_ops() if ops is None else ops
+    return w.p_r @ w.j3 + y0 * np.eye(16)
+
+
+def electric_charge_op(y0: float, ops: WeakBimoduleOps | None = None) -> np.ndarray:
+    """Parity-preserving vector electric charge ``Q = T_L^3 + Y = J_3 + y_0 I``."""
+    w = weak_bimodule_ops() if ops is None else ops
+    return w.j3 + y0 * np.eye(16)
+
+
+def neutral_current_op(
+    sin2_theta_w: float,
+    y0: float,
+    ops: WeakBimoduleOps | None = None,
+) -> np.ndarray:
+    """Neutral-current ``Z^0`` coupling operator ``Q_Z = T_L^3 - sin^2(theta_W) Q``."""
+    w = weak_bimodule_ops() if ops is None else ops
+    return (w.p_l @ w.j3) - sin2_theta_w * electric_charge_op(y0, w)
+
+
+def anticentralizer_b_basis(
+    basis: Cl31Basis | None = None,
+) -> tuple[tuple[np.ndarray, ...], tuple[np.ndarray, ...]]:
+    """Return the neutral ``A_0(B)`` and charged ``A_pm(B)`` 4D bases of ``A_{Cl(3,1)}(B)``."""
+    b = cl31_basis() if basis is None else basis
+    neutral = (b.e1, b.e2, b.e0 @ b.e1, b.e0 @ b.e2)
+    charged = (b.e1 @ b.e3, b.e2 @ b.e3, b.e0 @ b.e1 @ b.e3, b.e0 @ b.e2 @ b.e3)
+    return (neutral, charged)
+
+
+@dataclass(frozen=True)
+class ElectroweakMassSpectrum:
+    """Gauge-boson mass-squared matrix ``M_{AB} = Tr([G_A, R_A]^T [G_B, R_A])`` and spectrum."""
+
+    mass_sq_matrix: np.ndarray
+    eigenvalues: np.ndarray
+    m_gamma_sq: float
+    m_w_sq: float
+    m_z_sq: float
+    cos2_theta_w: float
+    rho_param: float
+
+
+def electroweak_mass_matrix(
+    a_mat: np.ndarray,
+    g: float,
+    gp: float,
+    ops: WeakBimoduleOps | None = None,
+) -> ElectroweakMassSpectrum:
+    """Compute the 4x4 gauge-boson mass-squared matrix induced by ``Phi = R_A``."""
+    ew = electroweak_ops(ops)
+    phi = right_op(np.asarray(a_mat, dtype=float))
+    gens = (g * ew.t_l1, g * ew.t_l2, g * ew.t_l3, gp * ew.y_r)
+    comms = [comm(gen, phi) for gen in gens]
+    m_sq = np.array(
+        [[float(np.trace(ci.T @ cj)) for cj in comms] for ci in comms],
+        dtype=float,
+    )
+    eigs = np.sort(np.linalg.eigvalsh(m_sq))
+    cos2_tw = (g**2) / (g**2 + gp**2)
+    m_gamma_sq = float(eigs[0])
+    m_w_sq = float(0.5 * (eigs[1] + eigs[2]))
+    m_z_sq = float(eigs[3])
+    rho = m_w_sq / (m_z_sq * cos2_tw) if abs(m_z_sq) > 1e-15 else float("nan")
+    return ElectroweakMassSpectrum(
+        mass_sq_matrix=m_sq,
+        eigenvalues=eigs,
+        m_gamma_sq=m_gamma_sq,
+        m_w_sq=m_w_sq,
+        m_z_sq=m_z_sq,
+        cos2_theta_w=cos2_tw,
+        rho_param=rho,
+    )
+
+
+@dataclass(frozen=True)
+class GenerationAnomalySummary:
+    """Chiral gauge-anomaly coefficients and algebraic ``sin^2(theta_W)`` for one generation."""
+
+    n_colors: int
+    y_q: float
+    su2_sq_u1: float
+    grav_sq_u1: float
+    color_sq_u1: float
+    u1_cubed: float
+    sin2_theta_w_alg: float
+
+
+def generation_anomaly_summary(n_colors: int = 3, y_q: float = 1.0 / 6.0) -> GenerationAnomalySummary:
+    """Evaluate gauge anomalies and ``Tr(T_{3L}^2) / Tr(Q^2)`` for ``N_c`` quark colors + 1 lepton."""
+    su2_y = 2.0 * n_colors * y_q - 1.0
+    grav_y = n_colors * (2.0 * y_q - ((y_q + 0.5) + (y_q - 0.5))) + (2.0 * (-0.5) - (0.0 + (-1.0)))
+    color_y = 2.0 * y_q - ((y_q + 0.5) + (y_q - 0.5))
+    y3 = n_colors * (2.0 * y_q**3 - ((y_q + 0.5) ** 3 + (y_q - 0.5) ** 3)) + (
+        2.0 * (-0.5) ** 3 - (0.0**3 + (-1.0) ** 3)
+    )
+    tr_t3l_sq = 0.5 * (n_colors + 1.0)
+    tr_q_sq = 2.0 * (n_colors * ((y_q + 0.5) ** 2 + (y_q - 0.5) ** 2) + 1.0)
+    return GenerationAnomalySummary(
+        n_colors=n_colors,
+        y_q=y_q,
+        su2_sq_u1=su2_y,
+        grav_sq_u1=grav_y,
+        color_sq_u1=color_y,
+        u1_cubed=y3,
+        sin2_theta_w_alg=tr_t3l_sq / tr_q_sq,
+    )
+
+
+def weak_kraus_ops(
+    gamma_eff: float,
+    t: float,
+    omega_val: float,
+    ops: WeakBimoduleOps | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Exact closed-form finite-time Kraus operators ``(K_0(t), K_1(t))`` for nilpotent weak decay."""
+    if gamma_eff < 0.0 or t < 0.0:
+        raise ValueError("gamma_eff and t must be non-negative")
+    w = weak_bimodule_ops() if ops is None else ops
+    p_w = p_weak_operator(omega_val, w)
+    decay = math.exp(-gamma_eff * t)
+    k0 = np.eye(16) - (1.0 - math.sqrt(decay)) * (p_w @ w.p_dn)
+    k1 = math.sqrt(1.0 - decay) * (p_w @ w.j_plus)
+    return (k0, k1)
+
+
+def two_pathway_cp_asymmetry(
+    omega_val: float,
+    gamma1: float,
+    gamma2: float,
+    a1: float,
+    a2: float,
+    phi1: float,
+    phi2: float,
+    delta1: float,
+    delta2: float,
+) -> tuple[float, float, float]:
+    """Return ``(Gamma, Gamma_CP, Gamma - Gamma_CP)`` for coherent two-pathway weak decay."""
+    c1 = math.sqrt(gamma1) * a1
+    c2 = math.sqrt(gamma2) * a2
+    amp = c1 * np.exp(1.0j * (phi1 + delta1)) + c2 * np.exp(1.0j * (phi2 + delta2))
+    amp_cp = c1 * np.exp(1.0j * (-phi1 + delta1)) + c2 * np.exp(1.0j * (-phi2 + delta2))
+    scale = abs(omega_val)
+    rate = float(scale * (abs(amp) ** 2))
+    rate_cp = float(scale * (abs(amp_cp) ** 2))
+    return (rate, rate_cp, rate - rate_cp)
+
+
+# ==============================================================================
 # Discrete dual lattice (4 ∤ N) & half-turn T_{1/2}
 # ==============================================================================
 
@@ -505,6 +681,80 @@ def layer2_spectral_split(
     return tuple(rows)
 
 
+@dataclass(frozen=True)
+class BarrierOscillationMetrics:
+    """Signed-time vacuum oscillation phase and barrier MSW resonance scaling."""
+
+    mass_solar: float
+    n_lattice: int
+    energy_mev: float
+    delta_m2_ev2: float
+    l_osc_m: float
+    dphi_vac_analytic_rad: float
+    dphi_vac_numeric_rad: float
+    dphi_vac_naive_time_rad: float
+    rho_msw_flat_kgm3: float
+    rho_msw_barrier_floor_kgm3: float
+
+
+def barrier_neutrino_oscillation_metrics(
+    mass_solar: float,
+    n_lattice: int,
+    energy_mev: float = 15.0,
+    delta_m2_ev2: float = 2.5e-3,
+    cos_2theta: float = 0.956,
+    y_e: float = 0.5,
+    delta_r_hat: float = 0.5,
+    n_grid: int = 20_000,
+) -> BarrierOscillationMetrics:
+    """Compute exact DST vacuum oscillation phase across the barrier and MSW resonance shift."""
+    codata = load_codata()
+    star = reference_star(mass_solar)
+    d_n = admissible_delta_n(n_lattice)
+    sin_d = math.sin(d_n)
+    x_min_hat = sin_d / ALPHA_0
+
+    hbar_c_gev_m = 1.973269804e-16
+    g_f_gev_m2 = 1.1663788e-5
+    m_u_kg = 1.66053906660e-27
+
+    e_gev = energy_mev * 1.0e-3
+    dm2_gev2 = delta_m2_ev2 * 1.0e-18
+    m2_gev = math.sqrt(dm2_gev2)
+    l_osc_m = 4.0 * math.pi * hbar_c_gev_m * e_gev / dm2_gev2
+
+    x_grid = np.geomspace(x_min_hat, delta_r_hat, n_grid)
+    u_grid = 1.0 / (R0_OVER_LG + x_grid)
+    om_abs = np.maximum(np.abs(field_omega(u_grid)), sin_d)
+    # Exact relativistic momentum splitting:
+    # c(p_1 - p_2) = (sqrt(E^2) - sqrt(E^2 - Omega^2 m_2^2)) / Omega^2
+    #              = m_2^2 / (E + sqrt(E^2 - Omega^2 m_2^2))
+    dp_c = dm2_gev2 / (e_gev + np.sqrt(e_gev**2 - (om_abs * m2_gev) ** 2))
+    dphi_num = _trapz(dp_c, x_grid) * (star.ell_g / hbar_c_gev_m)
+    dphi_ana = (dm2_gev2 / (2.0 * e_gev)) * (delta_r_hat - x_min_hat) * (star.ell_g / hbar_c_gev_m)
+
+    t_cross = star.tau_0 / (ALPHA_0 * sin_d)
+    dphi_naive = 2.0 * math.pi * (codata.c_light * t_cross) / l_osc_m
+
+    v_res_gev = dm2_gev2 * cos_2theta / (2.0 * e_gev)
+    n_e_flat = v_res_gev / (math.sqrt(2.0) * g_f_gev_m2 * (hbar_c_gev_m**3))
+    rho_flat = (m_u_kg / y_e) * n_e_flat
+    rho_floor = sin_d * rho_flat
+
+    return BarrierOscillationMetrics(
+        mass_solar=mass_solar,
+        n_lattice=n_lattice,
+        energy_mev=energy_mev,
+        delta_m2_ev2=delta_m2_ev2,
+        l_osc_m=l_osc_m,
+        dphi_vac_analytic_rad=dphi_ana,
+        dphi_vac_numeric_rad=dphi_num,
+        dphi_vac_naive_time_rad=dphi_naive,
+        rho_msw_flat_kgm3=rho_flat,
+        rho_msw_barrier_floor_kgm3=rho_floor,
+    )
+
+
 # ==============================================================================
 # Benchmark 3: Vela-class non-rotating pulsar cooling and glitch budget
 # ==============================================================================
@@ -661,7 +911,11 @@ def vela_glitch_budget(
 __all__ = [
     "ALPHA_0",
     "BarrierCrossingMetrics",
+    "BarrierOscillationMetrics",
     "Cl31Basis",
+    "ElectroweakMassSpectrum",
+    "ElectroweakOps",
+    "GenerationAnomalySummary",
     "Layer2SpectralRow",
     "SEC_PER_YEAR",
     "SN1987ABenchmark",
@@ -672,15 +926,23 @@ __all__ = [
     "WeakBimoduleOps",
     "acomm",
     "admissible_delta_n",
+    "anticentralizer_b_basis",
     "barrier_crossing_metrics",
+    "barrier_neutrino_oscillation_metrics",
     "centralizer_dimension",
     "cl31_basis",
     "comm",
     "conj_lr",
+    "electric_charge_op",
+    "electroweak_mass_matrix",
+    "electroweak_ops",
+    "generation_anomaly_summary",
+    "hypercharge_op",
     "lattice_half_turn_omega",
     "layer2_spectral_split",
     "left_op",
     "mod2_noncommuting_pair",
+    "neutral_current_op",
     "p_weak_operator",
     "pauli_matrices",
     "phi_m2c",
@@ -689,7 +951,9 @@ __all__ = [
     "q_murca",
     "right_op",
     "sn1987a_chirality_benchmark",
+    "two_pathway_cp_asymmetry",
     "vela_cooling_zones",
     "vela_glitch_budget",
     "weak_bimodule_ops",
+    "weak_kraus_ops",
 ]

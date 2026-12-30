@@ -1372,6 +1372,900 @@ theorem VA_charged_current_target (v X : Cl31) (hv : I_vol * v = -(v * I_vol)) :
   unfold P_Ru
   rw [hPup_Lv, hPL_Lv]
 
+-- ============================================================================
+-- 10. Chiral electroweak algebra su(2)_L ⊕ u(1)_Y, sterile ν_R, and anomalies
+-- ============================================================================
+
+/-- Left-handed weak-isospin generators `T_L^a = P_L J_a` and right-handed isospin `Y_R = P_R J_3`. -/
+def T_L1 (X : Cl31) : Cl31 := P_L (J1 X)
+def T_L2 (X : Cl31) : Cl31 := P_L (J2 X)
+def T_L3 (X : Cl31) : Cl31 := P_L (J3 X)
+def Y_R (X : Cl31) : Cl31 := P_R (J3 X)
+
+/-- Weak hypercharge `Y(y₀) = P_R J₃ + y₀ id`, electric charge `Q(y₀) = J₃ + y₀ id`,
+and neutral-current operator `Q_Z(s_W², y₀) = T_L³ - s_W² Q(y₀)`. -/
+def Y_op (y0 : ℝ) (X : Cl31) : Cl31 := Y_R X + y0 • X
+def Q_op (y0 : ℝ) (X : Cl31) : Cl31 := J3 X + y0 • X
+def Q_Z (sw2 y0 : ℝ) (X : Cl31) : Cl31 := T_L3 X - sw2 • Q_op y0 X
+
+private theorem e3_comm_B : e3 * B_dual = B_dual * e3 := by cl31_decide
+private theorem e03_comm_B : (e0 * e3) * B_dual = B_dual * (e0 * e3) := by cl31_decide
+private theorem elem_J1_J2_comm :
+    (e0 * e3) * e3 - e3 * (e0 * e3) = (2 : ℝ) • e0 := by cl31_decide
+private theorem elem_J2_J3_comm :
+    (e0 * e1 * e2) * (e0 * e3) - (e0 * e3) * (e0 * e1 * e2) = -((2 : ℝ) • (e1 * e2 * e3)) := by
+  cl31_decide
+private theorem elem_J3_J1_comm :
+    e3 * (e0 * e1 * e2) - (e0 * e1 * e2) * e3 = -((2 : ℝ) • (e0 * e1 * e2 * e3)) := by
+  cl31_decide
+private theorem e0_mul_B : e0 * B_dual = e0 * e1 * e2 := by cl31_decide
+private theorem e123_mul_B : (e1 * e2 * e3) * B_dual = -e3 := by cl31_decide
+private theorem I_mul_B : I_vol * B_dual = -(e0 * e3) := by cl31_decide
+
+theorem Gamma5_comm_J1 (X : Cl31) : Gamma5 (J1 X) = J1 (Gamma5 X) := by
+  rw [J1_eq, J1_eq, Gamma5_eq, Gamma5_eq]; unfold R
+  rw [Matrix.mul_smul, Matrix.smul_mul]
+  refine congrArg ((-(1 / 2 : ℝ)) • ·) ?_
+  calc I_vol * (X * e3) * B_dual = I_vol * X * (e3 * B_dual) := by simp only [Matrix.mul_assoc]
+    _ = I_vol * X * (B_dual * e3) := by rw [e3_comm_B]
+    _ = (I_vol * X * B_dual) * e3 := by simp only [Matrix.mul_assoc]
+
+theorem Gamma5_comm_J2 (X : Cl31) : Gamma5 (J2 X) = J2 (Gamma5 X) := by
+  rw [J2_eq, J2_eq, Gamma5_eq, Gamma5_eq]; unfold R
+  rw [Matrix.mul_smul, Matrix.smul_mul]
+  refine congrArg ((1 / 2 : ℝ) • ·) ?_
+  calc I_vol * (X * (e0 * e3)) * B_dual
+      = I_vol * X * ((e0 * e3) * B_dual) := by simp only [Matrix.mul_assoc]
+    _ = I_vol * X * (B_dual * (e0 * e3)) := by rw [e03_comm_B]
+    _ = (I_vol * X * B_dual) * (e0 * e3) := by simp only [Matrix.mul_assoc]
+
+theorem P_L_comm_J1 (X : Cl31) : P_L (J1 X) = J1 (P_L X) := by
+  unfold P_L; rw [Gamma5_comm_J1, J1_eq, J1_eq, J1_eq]; unfold R
+  rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+
+theorem P_L_comm_J2 (X : Cl31) : P_L (J2 X) = J2 (P_L X) := by
+  unfold P_L; rw [Gamma5_comm_J2, J2_eq, J2_eq, J2_eq]; unfold R
+  rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+
+theorem P_L_comm_J3 (X : Cl31) : P_L (J3 X) = J3 (P_L X) := by
+  have hG := (charge_parity_preserving X).2
+  unfold P_L; rw [hG, J3_eq, J3_eq, J3_eq]; unfold R
+  rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+
+theorem P_R_comm_J1 (X : Cl31) : P_R (J1 X) = J1 (P_R X) := by
+  unfold P_R; rw [Gamma5_comm_J1, J1_eq, J1_eq, J1_eq]; unfold R
+  rw [Matrix.smul_mul, Matrix.add_mul]; ext i j; simp; ring
+
+theorem P_R_comm_J2 (X : Cl31) : P_R (J2 X) = J2 (P_R X) := by
+  unfold P_R; rw [Gamma5_comm_J2, J2_eq, J2_eq, J2_eq]; unfold R
+  rw [Matrix.smul_mul, Matrix.add_mul]; ext i j; simp
+
+theorem P_R_comm_J3 (X : Cl31) : P_R (J3 X) = J3 (P_R X) := by
+  have hG := (charge_parity_preserving X).2
+  unfold P_R; rw [hG, J3_eq, J3_eq, J3_eq]; unfold R
+  rw [Matrix.smul_mul, Matrix.add_mul]; ext i j; simp
+
+/-- Right-handed states are strict `SU(2)_L` singlets: `T_L^a P_R = 0`. -/
+theorem T_L_annihilates_R (X : Cl31) :
+    T_L1 (P_R X) = 0 ∧ T_L2 (P_R X) = 0 ∧ T_L3 (P_R X) = 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · unfold T_L1; rw [← P_R_comm_J1, P_L_P_R]
+  · unfold T_L2; rw [← P_R_comm_J2, P_L_P_R]
+  · unfold T_L3; rw [← P_R_comm_J3, P_L_P_R]
+
+/-- Exact commutation `[su(2)_L, u(1)_Y] = 0` inside `End(Cl(3,1))`. -/
+theorem T_L_comm_Y_R (X : Cl31) :
+    T_L1 (Y_R X) = Y_R (T_L1 X) ∧
+    T_L2 (Y_R X) = Y_R (T_L2 X) ∧
+    T_L3 (Y_R X) = Y_R (T_L3 X) := by
+  refine ⟨?_, ?_, ?_⟩
+  · unfold T_L1 Y_R; rw [← P_R_comm_J1, P_L_P_R, ← P_L_comm_J3, P_R_P_L]
+  · unfold T_L2 Y_R; rw [← P_R_comm_J2, P_L_P_R, ← P_L_comm_J3, P_R_P_L]
+  · unfold T_L3 Y_R; rw [← P_R_comm_J3, P_L_P_R, ← P_L_comm_J3, P_R_P_L]
+
+/-- Exact Gell-Mann--Nishijima relation `T_L³ + Y(y₀) = Q(y₀)` (pure vector charge). -/
+theorem gell_mann_nishijima (y0 : ℝ) (X : Cl31) :
+    T_L3 X + Y_op y0 X = Q_op y0 X := by
+  unfold T_L3 Y_op Y_R Q_op
+  rw [← add_assoc, P_L_add_P_R]
+
+/-- Exact `su(2)_L` Lie brackets `[T_L^a, T_L^b] = i_eff ε_{abc} T_L^c`. -/
+theorem J1_J2_comm (X : Cl31) : J1 (J2 X) - J2 (J1 X) = i_eff (J3 X) := by
+  rw [J1_eq, J2_eq, J2_eq, J1_eq, J3_eq]; unfold i_eff R
+  have h : -(1 / 2 : ℝ) • (((1 / 2 : ℝ) • (X * (e0 * e3))) * e3) -
+           (1 / 2 : ℝ) • ((-(1 / 2 : ℝ) • (X * e3)) * (e0 * e3)) =
+           -(1 / 4 : ℝ) • (X * ((e0 * e3) * e3 - e3 * (e0 * e3))) := by
+    generalize (e0 * e3) = A
+    rw [Matrix.mul_sub]; simp only [Matrix.smul_mul, smul_smul, Matrix.mul_assoc]
+    ext i j; simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]; ring
+  have h2 : (e0 * e1 * e2) * B_dual = -e0 := by cl31_decide
+  rw [h, elem_J1_J2_comm, Matrix.mul_smul, smul_smul, Matrix.smul_mul, Matrix.mul_assoc, h2,
+      Matrix.mul_neg, smul_neg]
+  ext i j; simp only [Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul]; ring
+
+theorem T_L1_T_L2_comm (X : Cl31) :
+    T_L1 (T_L2 X) - T_L2 (T_L1 X) = i_eff (T_L3 X) := by
+  have hi_G5 : ∀ Y : Cl31, i_eff (Gamma5 Y) = Gamma5 (i_eff Y) := by
+    intro Y; unfold i_eff R; rw [Gamma5_eq, Gamma5_eq]; simp only [Matrix.mul_assoc]
+  have hi_PL : ∀ Y : Cl31, i_eff (P_L Y) = P_L (i_eff Y) := by
+    intro Y; unfold P_L i_eff R
+    rw [Matrix.smul_mul, Matrix.sub_mul]
+    have h := hi_G5 Y; unfold i_eff R at h; rw [h]
+  unfold T_L1 T_L2 T_L3
+  rw [← P_L_comm_J1, ← P_L_comm_J2, P_L_idem, P_L_idem, hi_PL, ← J1_J2_comm]
+  unfold P_L; rw [Gamma5_sub]; ext i j; simp; ring
+
+/-- Exact sterility of the right-handed neutrino `V_{R,↑}` in the lepton sector (`y₀ = -1/2`):
+`T_L^a = Y = Q = Q_Z = 0` identically on `P_Ru X`. -/
+theorem nu_R_sterile (sw2 : ℝ) (X : Cl31) :
+    T_L1 (P_Ru X) = 0 ∧ T_L2 (P_Ru X) = 0 ∧ T_L3 (P_Ru X) = 0 ∧
+    Y_op (-(1 / 2 : ℝ)) (P_Ru X) = 0 ∧
+    Q_op (-(1 / 2 : ℝ)) (P_Ru X) = 0 ∧
+    Q_Z sw2 (-(1 / 2 : ℝ)) (P_Ru X) = 0 := by
+  have hJ3_up : J3 (P_up X) = (1 / 2 : ℝ) • P_up X := by
+    have hadd : J3 ((1 / 2 : ℝ) • X + J3 X) = (1 / 2 : ℝ) • J3 X + J3 (J3 X) := by
+      rw [J3_eq, J3_eq, J3_eq]; unfold R
+      rw [Matrix.add_mul, Matrix.smul_mul, smul_add]
+    unfold P_up
+    rw [hadd, J3_sq]
+    ext i j; simp; ring
+  have hJ3_Ru : J3 (P_Ru X) = (1 / 2 : ℝ) • P_Ru X := by
+    unfold P_Ru; rw [← P_R_comm_J3, hJ3_up]; unfold P_R
+    rw [Gamma5_smul, ← smul_add]
+  have hTL : T_L1 (P_Ru X) = 0 ∧ T_L2 (P_Ru X) = 0 ∧ T_L3 (P_Ru X) = 0 := by
+    unfold P_Ru; exact T_L_annihilates_R (P_up X)
+  have hQ : Q_op (-(1 / 2 : ℝ)) (P_Ru X) = 0 := by
+    unfold Q_op; rw [hJ3_Ru]; ext i j; simp
+  have hY : Y_op (-(1 / 2 : ℝ)) (P_Ru X) = 0 := by
+    have hgn := gell_mann_nishijima (-(1 / 2 : ℝ)) (P_Ru X)
+    rw [hTL.2.2, zero_add, hQ] at hgn; exact hgn
+  have hQZ : Q_Z sw2 (-(1 / 2 : ℝ)) (P_Ru X) = 0 := by
+    unfold Q_Z; rw [hTL.2.2, hQ, smul_zero, sub_zero]
+  exact ⟨hTL.1, hTL.2.1, hTL.2.2, hY, hQ, hQZ⟩
+
+/-- Generation gauge-anomaly cancellation for `N_c` quark doublets (`y_q = (B-L)_q / 2`) plus
+one lepton doublet (`y_l = -1/2`) in the 4-sector bimodule:
+- `[grav]² U(1)_Y` and `[SU(N_c)]² U(1)_Y` vanish identically for all `(N_c, y_q)`;
+- `[SU(2)_L]² U(1)_Y = 0` and `[U(1)_Y]³ = 0` both hold iff `2 N_c y_q = 1`;
+- Substituting DST's quark hypercharge `y_q = 1/6` forces `N_c = 3` and gives `sin²θ_W^alg = 3/8`. -/
+theorem anomaly_cancellation_and_weinberg_trace (Nc yq : ℝ) :
+    (Nc * (2 * yq - ((yq + 1 / 2) + (yq - 1 / 2))) + (2 * (-1 / 2) - (0 + (-1))) = 0) ∧
+    (2 * yq - ((yq + 1 / 2) + (yq - 1 / 2)) = 0) ∧
+    (Nc * (2 * yq ^ 3 - ((yq + 1 / 2) ^ 3 + (yq - 1 / 2) ^ 3)) +
+      (2 * (-1 / 2) ^ 3 - (0 ^ 3 + (-1) ^ 3)) = -(3 / 4 : ℝ) * (2 * Nc * yq - 1)) ∧
+    ((2 * Nc * (1 / 6 : ℝ) - 1 = 0 ↔ Nc = 3)) ∧
+    (((3 + 1 : ℝ) / 2) / (2 * (3 * ((1 / 6 + 1 / 2 : ℝ) ^ 2 + (1 / 6 - 1 / 2 : ℝ) ^ 2) + 1)) = 3 / 8) := by
+  refine ⟨by ring, by ring, by ring, ?_, by norm_num⟩
+  constructor <;> intro h <;> linarith
+
+-- ============================================================================
+-- 11. Full 16D decomposition Cl(3,1) = Z(B) ⊕ A(B), W³-B mixing No-Go,
+--     and exact tree-level ρ = 1 electroweak mass matrix
+-- ============================================================================
+
+/-- Every element `X ∈ Cl(3,1)` decomposes uniquely into `Z ∈ Z(B)` (`Z B = B Z`) and
+`A ∈ A(B)` (`A B = -B A`), explicitly `Z = (X - B X B)/2` and `A = (X + B X B)/2`. -/
+theorem cl31_decomp_Z_A (X : Cl31) :
+    let Z : Cl31 := (1 / 2 : ℝ) • (X - B_dual * X * B_dual)
+    let A : Cl31 := (1 / 2 : ℝ) • (X + B_dual * X * B_dual)
+    X = Z + A ∧ Z * B_dual = B_dual * Z ∧ A * B_dual = -(B_dual * A) := by
+  dsimp only
+  refine ⟨?_, ?_, ?_⟩
+  · ext i j; simp; ring
+  · rw [Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul, Matrix.mul_sub]
+    refine congrArg ((1 / 2 : ℝ) • ·) ?_
+    have h1 : B_dual * X * B_dual * B_dual = -B_dual * X := by
+      calc B_dual * X * B_dual * B_dual
+          = B_dual * X * (B_dual * B_dual) := by simp only [Matrix.mul_assoc]
+        _ = B_dual * X * (-(1 : Cl31)) := by rw [B_dual_sq]
+        _ = -B_dual * X := by simp
+    have h2 : B_dual * (B_dual * X * B_dual) = -X * B_dual := by
+      calc B_dual * (B_dual * X * B_dual)
+          = (B_dual * B_dual) * X * B_dual := by simp only [Matrix.mul_assoc]
+        _ = (-(1 : Cl31)) * X * B_dual := by rw [B_dual_sq]
+        _ = -X * B_dual := by simp
+    rw [h1, h2]; ext i j; simp; ring
+  · rw [Matrix.smul_mul, Matrix.mul_smul, Matrix.add_mul, Matrix.mul_add, ← smul_neg]
+    refine congrArg ((1 / 2 : ℝ) • ·) ?_
+    have h1 : B_dual * X * B_dual * B_dual = -B_dual * X := by
+      calc B_dual * X * B_dual * B_dual
+          = B_dual * X * (B_dual * B_dual) := by simp only [Matrix.mul_assoc]
+        _ = B_dual * X * (-(1 : Cl31)) := by rw [B_dual_sq]
+        _ = -B_dual * X := by simp
+    have h2 : B_dual * (B_dual * X * B_dual) = -X * B_dual := by
+      calc B_dual * (B_dual * X * B_dual)
+          = (B_dual * B_dual) * X * B_dual := by simp only [Matrix.mul_assoc]
+        _ = (-(1 : Cl31)) * X * B_dual := by rw [B_dual_sq]
+        _ = -X * B_dual := by simp
+    rw [h1, h2]; ext i j; simp
+
+/-- Every `A ∈ A_{Cl(3,1)}(B)` (`A B = -B A`) generates a chirality-flipping Lorentz scalar `R_A`. -/
+theorem anticentralizer_B_chirality_flip_and_scalar (A v X : Cl31)
+    (hA : A * B_dual = -(B_dual * A)) :
+    Gamma5 (R A X) = -R A (Gamma5 X) ∧ R A (L v X) = L v (R A X) := by
+  refine ⟨?_, (L_R_comm v A X).symm⟩
+  rw [Gamma5_eq, Gamma5_eq]; unfold R
+  calc I_vol * (X * A) * B_dual
+      = I_vol * X * (A * B_dual) := by simp only [Matrix.mul_assoc]
+    _ = I_vol * X * (-(B_dual * A)) := by rw [hA]
+    _ = -((I_vol * X * B_dual) * A) := by simp [Matrix.mul_assoc]
+
+/-- General neutral Higgs / Dirac-mass element in the 4D subspace `A₀(B) = span{e1, e2, e0e1, e0e2}`. -/
+def A0_elem (c1 c2 c3 c4 : ℝ) : Cl31 :=
+  c1 • e1 + c2 • e2 + c3 • (e0 * e1) + c4 • (e0 * e2)
+
+private theorem e1_acomm_B : e1 * B_dual = -(B_dual * e1) := by cl31_decide
+private theorem e2_acomm_B : e2 * B_dual = -(B_dual * e2) := by cl31_decide
+private theorem e01_acomm_B : (e0 * e1) * B_dual = -(B_dual * (e0 * e1)) := by cl31_decide
+private theorem e02_acomm_B : (e0 * e2) * B_dual = -(B_dual * (e0 * e2)) := by cl31_decide
+private theorem e1_comm_e012 : e1 * (e0 * e1 * e2) = (e0 * e1 * e2) * e1 := by cl31_decide
+private theorem e2_comm_e012 : e2 * (e0 * e1 * e2) = (e0 * e1 * e2) * e2 := by cl31_decide
+private theorem e01_comm_e012 : (e0 * e1) * (e0 * e1 * e2) = (e0 * e1 * e2) * (e0 * e1) := by cl31_decide
+private theorem e02_comm_e012 : (e0 * e2) * (e0 * e1 * e2) = (e0 * e1 * e2) * (e0 * e2) := by cl31_decide
+
+/-- Every `A₀ ∈ A₀(B)` anticommutes with `B` and commutes with `J₃` (and hence preserves `Q`). -/
+theorem A0_elem_properties (c1 c2 c3 c4 y0 : ℝ) (X : Cl31) :
+    A0_elem c1 c2 c3 c4 * B_dual = -(B_dual * A0_elem c1 c2 c3 c4) ∧
+    Q_op y0 (R (A0_elem c1 c2 c3 c4) X) = R (A0_elem c1 c2 c3 c4) (Q_op y0 X) := by
+  have hAB : A0_elem c1 c2 c3 c4 * B_dual = -(B_dual * A0_elem c1 c2 c3 c4) := by
+    unfold A0_elem
+    simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul,
+               e1_acomm_B, e2_acomm_B, e01_acomm_B, e02_acomm_B, smul_neg]
+    abel
+  have hAe : A0_elem c1 c2 c3 c4 * (e0 * e1 * e2) = (e0 * e1 * e2) * A0_elem c1 c2 c3 c4 := by
+    unfold A0_elem
+    simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul,
+               e1_comm_e012, e2_comm_e012, e01_comm_e012, e02_comm_e012]
+  refine ⟨hAB, ?_⟩
+  unfold Q_op; rw [J3_eq, J3_eq]; unfold R
+  have hmul : X * A0_elem c1 c2 c3 c4 * (e0 * e1 * e2) =
+      X * (e0 * e1 * e2) * A0_elem c1 c2 c3 c4 := by
+    calc X * A0_elem c1 c2 c3 c4 * (e0 * e1 * e2)
+        = X * (A0_elem c1 c2 c3 c4 * (e0 * e1 * e2)) := by simp only [Matrix.mul_assoc]
+      _ = X * ((e0 * e1 * e2) * A0_elem c1 c2 c3 c4) := by rw [hAe]
+      _ = X * (e0 * e1 * e2) * A0_elem c1 c2 c3 c4 := by simp only [Matrix.mul_assoc]
+  simp only [Matrix.add_mul, Matrix.smul_mul, hmul]
+
+/-- **Chirality-Preserving `W³`–`B` Mixing No-Go**:
+For every `Z ∈ Z_{Cl(3,1)}(B)`, `[T_L³, R_Z]` lands strictly in `V_L` and `[Y_R, R_Z]` lands
+strictly in `V_R`, so their orthogonal chiral projections vanish identically (`P_R[T_L³, R_Z] = 0`
+and `P_L[Y_R, R_Z] = 0`), forbidding electroweak `W³`–`B` mixing inside `Z(B)`. -/
+theorem centralizer_B_no_W3_B_mixing (Z X : Cl31) (hZ : Z * B_dual = B_dual * Z) :
+    P_R (T_L3 (R Z X) - R Z (T_L3 X)) = 0 ∧
+    P_L (Y_R (R Z X) - R Z (Y_R X)) = 0 := by
+  have hG5 : ∀ Y : Cl31, Gamma5 (R Z Y) = R Z (Gamma5 Y) := by
+    intro Y; rw [Gamma5_eq, Gamma5_eq]; unfold R
+    calc I_vol * (Y * Z) * B_dual = I_vol * Y * (Z * B_dual) := by simp only [Matrix.mul_assoc]
+      _ = I_vol * Y * (B_dual * Z) := by rw [hZ]
+      _ = (I_vol * Y * B_dual) * Z := by simp only [Matrix.mul_assoc]
+  have hPL : ∀ Y : Cl31, P_L (R Z Y) = R Z (P_L Y) := by
+    intro Y; unfold P_L; rw [hG5]; unfold R; rw [Matrix.smul_mul, Matrix.sub_mul]
+  have hPR : ∀ Y : Cl31, P_R (R Z Y) = R Z (P_R Y) := by
+    intro Y; unfold P_R; rw [hG5]; unfold R; rw [Matrix.smul_mul, Matrix.add_mul]
+  refine ⟨?_, ?_⟩
+  · unfold T_L3
+    have hPR_sub : ∀ A B : Cl31, P_R (A - B) = P_R A - P_R B := by
+      intro A B; unfold P_R; rw [Gamma5_sub]; ext i j; simp; ring
+    rw [hPR_sub, P_R_P_L, hPR, P_R_P_L]; unfold R; simp
+  · unfold Y_R
+    have hPL_sub : ∀ A B : Cl31, P_L (A - B) = P_L A - P_L B := by
+      intro A B; unfold P_L; rw [Gamma5_sub]; ext i j; simp; ring
+    rw [hPL_sub, P_L_P_R, hPL, P_L_P_R]; unfold R; simp
+
+/-- Hilbert--Schmidt inner product of two `Cl(3,1)` bimodule operators over the 16D Frobenius basis. -/
+def opInner (M N : Cl31 → Cl31) : ℝ :=
+  ∑ a : Fin 4, ∑ b : Fin 4,
+    let E : Cl31 := Matrix.of fun i j => if i = a ∧ j = b then (1 : ℝ) else 0
+    Matrix.trace ((M E)ᵀ * (N E))
+
+private lemma A0_explicit (c1 c2 c3 c4 : ℝ) :
+    A0_elem c1 c2 c3 c4 = Matrix.of fun i j =>
+      match i, j with
+      | 0, 0 => -c3 | 0, 1 =>  c2 | 0, 2 =>  c1 | 0, 3 =>  c4
+      | 1, 0 =>  c2 | 1, 1 => -c3 | 1, 2 =>  c4 | 1, 3 =>  c1
+      | 2, 0 =>  c1 | 2, 1 =>  c4 | 2, 2 =>  c3 | 2, 3 => -c2
+      | 3, 0 =>  c4 | 3, 1 =>  c1 | 3, 2 => -c2 | 3, 3 =>  c3 := by
+  have he02 : e0 * e2 = Matrix.of fun i j =>
+      match i, j with
+      | 0, 3 =>  1 | 1, 2 =>  1
+      | 2, 1 =>  1 | 3, 0 =>  1
+      | _, _ =>  0 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [e0, e2, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four]
+  unfold A0_elem
+  rw [e0_mul_e1_eq, he02]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [e1, e2, m_e01, Matrix.of_apply, Matrix.add_apply, Matrix.smul_apply]
+
+private lemma comm_G_A0_formulas (c1 c2 c3 c4 : ℝ) (X : Cl31) :
+    let A := A0_elem c1 c2 c3 c4
+    T_L1 (R A X) - R A (T_L1 X) = P_L (J1 (R A X)) - R A (P_L (J1 X)) ∧
+    T_L3 (R A X) - R A (T_L3 X) = -Gamma5 (J3 (R A X)) ∧
+    Y_R (R A X) - R A (Y_R X) = Gamma5 (J3 (R A X)) := by
+  dsimp only
+  have hAB := (A0_elem_properties c1 c2 c3 c4 0 X).1
+  have hQ := (A0_elem_properties c1 c2 c3 c4 0 X).2
+  have hJ3 : J3 (R (A0_elem c1 c2 c3 c4) X) = R (A0_elem c1 c2 c3 c4) (J3 X) := by
+    simpa [Q_op] using hQ
+  have hG5 : ∀ Y : Cl31, Gamma5 (R (A0_elem c1 c2 c3 c4) Y) = -R (A0_elem c1 c2 c3 c4) (Gamma5 Y) :=
+    fun Y => (anticentralizer_B_chirality_flip_and_scalar _ 1 Y hAB).1
+  have hPR_R : ∀ Y : Cl31, R (A0_elem c1 c2 c3 c4) (P_L Y) = P_R (R (A0_elem c1 c2 c3 c4) Y) := by
+    intro Y; unfold P_L P_R
+    rw [hG5 Y]; unfold R; rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+  have hPL_R : ∀ Y : Cl31, R (A0_elem c1 c2 c3 c4) (P_R Y) = P_L (R (A0_elem c1 c2 c3 c4) Y) := by
+    intro Y; unfold P_L P_R
+    rw [hG5 Y]; unfold R; rw [Matrix.smul_mul, Matrix.add_mul]; ext i j; simp
+  refine ⟨rfl, ?_, ?_⟩
+  · unfold T_L3; rw [hPR_R, ← hJ3]; unfold P_L P_R; ext i j; simp; ring
+  · unfold Y_R; rw [hPL_R, ← hJ3]; unfold P_L P_R; ext i j; simp; ring
+
+/-- Key Frobenius-basis factorization: `∑_{a,b} tr((E_{ab} M)ᵀ (L E_{ab} N)) = tr(L) · tr(Mᵀ N)`. -/
+private lemma trace_Eab_bilinear (Lmat M N : Cl31) :
+    (∑ a : Fin 4, ∑ b : Fin 4,
+      let E : Cl31 := Matrix.of fun i j => if i = a ∧ j = b then (1 : ℝ) else 0
+      Matrix.trace ((E * M)ᵀ * (Lmat * E * N))) =
+    Matrix.trace Lmat * Matrix.trace (Mᵀ * N) := by
+  have hsingle : ∀ (a b : Fin 4),
+      let E : Cl31 := Matrix.of fun i j => if i = a ∧ j = b then (1 : ℝ) else 0
+      Matrix.trace ((E * M)ᵀ * (Lmat * E * N)) =
+      Lmat a a * ∑ i : Fin 4, M b i * N b i := by
+    intro a b
+    dsimp only
+    set E : Cl31 := Matrix.of fun r s => if r = a ∧ s = b then (1 : ℝ) else 0
+    have hEM : ∀ (A : Cl31) (k i : Fin 4), (E * A) k i = if k = a then A b i else 0 := by
+      intro A k i
+      simp only [E, Matrix.mul_apply, Matrix.of_apply]
+      rw [Finset.sum_eq_single b]
+      · by_cases hk : k = a <;> simp [hk]
+      · intro j _ hjb; simp [hjb]
+      · intro hb; exact absurd (Finset.mem_univ b) hb
+    have hLEN : ∀ k i : Fin 4, (Lmat * E * N) k i = Lmat k a * N b i := by
+      intro k i
+      rw [Matrix.mul_assoc]
+      change (Lmat * (E * N)) k i = Lmat k a * N b i
+      rw [Matrix.mul_apply]
+      simp_rw [hEM N]
+      rw [Finset.sum_eq_single a]
+      · simp
+      · intro j _ hja; simp [hja]
+      · intro ha; exact absurd (Finset.mem_univ a) ha
+    simp only [Matrix.trace, Matrix.diag_apply]
+    have hprod : ∀ i : Fin 4,
+        ((E * M)ᵀ * (Lmat * E * N)) i i = Lmat a a * (M b i * N b i) := by
+      intro i
+      rw [Matrix.mul_apply]
+      simp_rw [Matrix.transpose_apply, hEM M, hLEN]
+      rw [Finset.sum_eq_single a]
+      · simp; ring
+      · intro k _ hka; simp [hka]
+      · intro ha; exact absurd (Finset.mem_univ a) ha
+    simp_rw [hprod, ← Finset.mul_sum]
+  simp_rw [hsingle, ← Finset.mul_sum, ← Finset.sum_mul]
+  congr 1
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply]
+  rw [Finset.sum_comm]
+
+private lemma I_vol_transpose : I_volᵀ = -I_vol := by
+  rw [I_vol_eq_m]; ext i j; fin_cases i <;> fin_cases j <;>
+    simp [m_I, Matrix.of_apply, Matrix.transpose_apply, Matrix.neg_apply]
+
+private lemma B_dual_transpose : B_dualᵀ = -B_dual := by
+  rw [B_dual_eq_m]; ext i j; fin_cases i <;> fin_cases j <;>
+    simp [m_B, Matrix.of_apply, Matrix.transpose_apply, Matrix.neg_apply]
+
+private lemma e012_transpose : (e0 * e1 * e2)ᵀ = e0 * e1 * e2 := by
+  rw [e012_eq_m]; ext i j; fin_cases i <;> fin_cases j <;>
+    simp [m_e012, Matrix.of_apply, Matrix.transpose_apply]
+
+private lemma e3_transpose : e3ᵀ = e3 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e3, Matrix.of_apply, Matrix.transpose_apply]
+
+private lemma e03_transpose : (e0 * e3)ᵀ = e0 * e3 := by
+  change H2ᵀ = H2; rw [H2_eq_m]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [m_H2, Matrix.of_apply, Matrix.transpose_apply]
+
+private lemma e03_sq : (e0 * e3) * (e0 * e3) = 1 := by cl31_decide
+
+private lemma trace_Gamma5_sym (Y Z : Cl31) :
+    Matrix.trace ((Gamma5 Y)ᵀ * Z) = Matrix.trace (Yᵀ * Gamma5 Z) := by
+  rw [Gamma5_eq, Gamma5_eq]
+  calc Matrix.trace ((I_vol * Y * B_dual)ᵀ * Z)
+      = Matrix.trace (B_dualᵀ * Yᵀ * I_volᵀ * Z) := by
+          simp only [Matrix.transpose_mul, Matrix.mul_assoc]
+    _ = Matrix.trace ((-B_dual) * Yᵀ * (-I_vol) * Z) := by rw [I_vol_transpose, B_dual_transpose]
+    _ = Matrix.trace (B_dual * (Yᵀ * I_vol * Z)) := by
+          simp only [Matrix.neg_mul, Matrix.mul_neg, neg_neg, Matrix.mul_assoc]
+    _ = Matrix.trace ((Yᵀ * I_vol * Z) * B_dual) := by rw [Matrix.trace_mul_comm]
+    _ = Matrix.trace (Yᵀ * (I_vol * Z * B_dual)) := by simp only [Matrix.mul_assoc]
+
+private lemma trace_Gamma5_norm (Y : Cl31) :
+    Matrix.trace ((Gamma5 Y)ᵀ * Gamma5 Y) = Matrix.trace (Yᵀ * Y) := by
+  rw [trace_Gamma5_sym, Gamma5_invol]
+
+private lemma trace_PL_PR_orth (Y Z : Cl31) :
+    Matrix.trace ((P_L Y)ᵀ * P_R Z) = 0 := by
+  have h1 : Matrix.trace ((P_L Y)ᵀ * P_R Z) = Matrix.trace (Yᵀ * P_L (P_R Z)) := by
+    unfold P_L
+    rw [Matrix.transpose_smul, Matrix.transpose_sub, Matrix.smul_mul, Matrix.sub_mul,
+        Matrix.trace_smul, Matrix.trace_sub, trace_Gamma5_sym,
+        Matrix.mul_smul, Matrix.mul_sub, Matrix.trace_smul, Matrix.trace_sub]
+  rw [h1, P_L_P_R, Matrix.mul_zero, Matrix.trace_zero]
+
+private lemma opInner_R_norm (M : Cl31) :
+    opInner (R M) (R M) = 4 * Matrix.trace (Mᵀ * M) := by
+  have h := trace_Eab_bilinear (1 : Cl31) M M
+  have htr1 : Matrix.trace (1 : Cl31) = 4 := by
+    simp [Matrix.trace, Matrix.diag_apply, Matrix.one_apply, Fin.sum_univ_four]
+  rw [htr1] at h
+  simpa [opInner, R] using h
+
+private lemma opInner_PL_R_half (M : Cl31) :
+    opInner (fun X => P_L (R M X)) (fun X => P_L (R M X)) = 2 * Matrix.trace (Mᵀ * M) := by
+  have hcross : (∑ a : Fin 4, ∑ b : Fin 4,
+      let E : Cl31 := Matrix.of fun i j => if i = a ∧ j = b then (1 : ℝ) else 0
+      Matrix.trace ((E * M)ᵀ * Gamma5 (E * M))) = 0 := by
+    have h := trace_Eab_bilinear I_vol M (M * B_dual)
+    have htrI : Matrix.trace I_vol = 0 := by
+      rw [I_vol_eq_m]
+      simp [Matrix.trace, Matrix.diag_apply, m_I, Matrix.of_apply, Fin.sum_univ_four]
+    rw [htrI, zero_mul] at h
+    simpa [Gamma5_eq, Matrix.mul_assoc] using h
+  have hstep : ∀ E : Cl31,
+      Matrix.trace ((P_L (E * M))ᵀ * P_L (E * M)) =
+      (1 / 2 : ℝ) * Matrix.trace ((E * M)ᵀ * (E * M)) -
+      (1 / 2 : ℝ) * Matrix.trace ((E * M)ᵀ * Gamma5 (E * M)) := by
+    intro E
+    have hPL_sym : ∀ Y Z : Cl31, Matrix.trace ((P_L Y)ᵀ * Z) = Matrix.trace (Yᵀ * P_L Z) := by
+      intro Y Z; unfold P_L
+      rw [Matrix.transpose_smul, Matrix.transpose_sub, Matrix.smul_mul, Matrix.sub_mul,
+          Matrix.trace_smul, Matrix.trace_sub, trace_Gamma5_sym,
+          Matrix.mul_smul, Matrix.mul_sub, Matrix.trace_smul, Matrix.trace_sub]
+    rw [hPL_sym (E * M) (P_L (E * M)), P_L_idem]
+    unfold P_L
+    rw [Matrix.mul_smul, Matrix.mul_sub, Matrix.trace_smul, Matrix.trace_sub, smul_eq_mul]; ring
+  unfold opInner R
+  simp_rw [hstep, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  have hRn := opInner_R_norm M
+  unfold opInner R at hRn
+  rw [hRn, hcross]; ring
+
+private lemma opInner_PR_R_half (M : Cl31) :
+    opInner (fun X => P_R (R M X)) (fun X => P_R (R M X)) = 2 * Matrix.trace (Mᵀ * M) := by
+  have hnorm : ∀ Y : Cl31,
+      Matrix.trace ((P_L Y)ᵀ * P_L Y) + Matrix.trace ((P_R Y)ᵀ * P_R Y) = Matrix.trace (Yᵀ * Y) := by
+    intro Y
+    have hsub : Y = P_L Y + P_R Y := (P_L_add_P_R Y).symm
+    conv_rhs => rw [hsub]
+    rw [Matrix.transpose_add, Matrix.add_mul, Matrix.mul_add, Matrix.mul_add,
+        Matrix.trace_add, Matrix.trace_add, Matrix.trace_add, trace_PL_PR_orth]
+    have hsym : Matrix.trace ((P_R Y)ᵀ * P_L Y) = 0 := by
+      rw [← Matrix.trace_transpose, Matrix.transpose_mul, Matrix.transpose_transpose]
+      exact trace_PL_PR_orth Y Y
+    rw [hsym]; ring
+  have hsum : opInner (fun X => P_L (R M X)) (fun X => P_L (R M X)) +
+              opInner (fun X => P_R (R M X)) (fun X => P_R (R M X)) =
+              opInner (R M) (R M) := by
+    unfold opInner
+    simp_rw [← Finset.sum_add_distrib, hnorm]
+  rw [opInner_PL_R_half M, opInner_R_norm M] at hsum; linarith
+
+/-- **Exact Neutral-Vacuum Electroweak Breaking and Tree-Level `ρ = 1`**:
+For every neutral condensate `A₀ = c₁ e₁ + c₂ e₂ + c₃ e₀e₁ + c₄ e₀e₂ ∈ A₀(B)` with
+`v₀² = c₁² + c₂² + c₃² + c₄²` and couplings `g, g' > 0`, the Hilbert--Schmidt mass-squared
+matrix `M_{AB} = ⟨[G_A, R_{A₀}], [G_B, R_{A₀}]⟩` of `(g T_L¹, g T_L², g T_L³, g' Y_R)` satisfies:
+- `M_{33} = 4 g² v₀²`, `M_{44} = 4 g'² v₀²`, `M_{34} = -4 g g' v₀²`,
+- `M_{11} = M_{22} = 4 g² v₀²` (hence exact tree-level `M_W² = 4 g² v₀²`, `M_Z² = 4(g²+g'²)v₀²`,
+  `M_γ² = 0`, and `ρ = M_W² / (M_Z² cos²θ_W) = 1`). -/
+theorem electroweak_neutral_A0_mass_matrix (c1 c2 c3 c4 g gp : ℝ) :
+    let A := A0_elem c1 c2 c3 c4
+    let v0sq := c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2
+    let C1 (X : Cl31) := g • (T_L1 (R A X) - R A (T_L1 X))
+    let C2 (X : Cl31) := g • (T_L2 (R A X) - R A (T_L2 X))
+    let C3 (X : Cl31) := g • (T_L3 (R A X) - R A (T_L3 X))
+    let C4 (X : Cl31) := gp • (Y_R (R A X) - R A (Y_R X))
+    opInner C3 C3 = 4 * g ^ 2 * v0sq ∧
+    opInner C4 C4 = 4 * gp ^ 2 * v0sq ∧
+    opInner C3 C4 = -(4 * g * gp * v0sq) ∧
+    opInner C1 C1 = 4 * g ^ 2 * v0sq ∧
+    opInner C2 C2 = 4 * g ^ 2 * v0sq ∧
+    (∀ X : Cl31, gp • C3 X + g • C4 X = 0) := by
+  dsimp only
+  have hC3 : ∀ X : Cl31, T_L3 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L3 X) =
+      -Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) X)) :=
+    fun X => (comm_G_A0_formulas c1 c2 c3 c4 X).2.1
+  have hC4 : ∀ X : Cl31, Y_R (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (Y_R X) =
+      Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) X)) :=
+    fun X => (comm_G_A0_formulas c1 c2 c3 c4 X).2.2
+  have hphot : ∀ X : Cl31,
+      gp • (g • (T_L3 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L3 X))) +
+      g • (gp • (Y_R (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (Y_R X))) = 0 := by
+    intro X; rw [hC3, hC4]; ext i j; simp; ring
+  have hA_tr : Matrix.trace ((A0_elem c1 c2 c3 c4)ᵀ * A0_elem c1 c2 c3 c4) =
+      4 * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) := by
+    rw [A0_explicit]
+    simp [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply,
+          Matrix.of_apply, Fin.sum_univ_four]
+    ring
+  have hM3_norm : opInner (fun X => Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) X)))
+                          (fun X => Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) X))) =
+                  4 * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) := by
+    have hgen : ∀ A : Cl31,
+        opInner (fun X => Gamma5 (J3 (R A X))) (fun X => Gamma5 (J3 (R A X))) =
+        Matrix.trace (Aᵀ * A) := by
+      intro A
+      have he012_orth : (e0 * e1 * e2) * (e0 * e1 * e2)ᵀ = 1 := by rw [e012_transpose, e012_sq]
+      have h1 : ∀ X : Cl31,
+          Matrix.trace ((Gamma5 (J3 (R A X)))ᵀ * Gamma5 (J3 (R A X))) =
+          (1 / 4 : ℝ) * Matrix.trace ((R A X)ᵀ * R A X) := by
+        intro X
+        rw [trace_Gamma5_norm, J3_eq]; unfold R
+        have hsc : ((1 / 2 : ℝ) • (X * A * (e0 * e1 * e2)))ᵀ *
+                   ((1 / 2 : ℝ) • (X * A * (e0 * e1 * e2))) =
+                   (1 / 4 : ℝ) • ((X * A * (e0 * e1 * e2))ᵀ * (X * A * (e0 * e1 * e2))) := by
+          rw [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul]; norm_num
+        rw [hsc, Matrix.trace_smul, smul_eq_mul]
+        refine congrArg ((1 / 4 : ℝ) * ·) ?_
+        calc Matrix.trace ((X * A * (e0 * e1 * e2))ᵀ * (X * A * (e0 * e1 * e2)))
+            = Matrix.trace ((e0 * e1 * e2)ᵀ * (((X * A)ᵀ * (X * A)) * (e0 * e1 * e2))) := by
+                simp only [Matrix.transpose_mul, Matrix.mul_assoc]
+          _ = Matrix.trace (((X * A)ᵀ * (X * A)) * ((e0 * e1 * e2) * (e0 * e1 * e2)ᵀ)) := by
+                have hc := Matrix.trace_mul_comm (e0 * e1 * e2)ᵀ (((X * A)ᵀ * (X * A)) * (e0 * e1 * e2))
+                simpa only [Matrix.mul_assoc] using hc
+          _ = Matrix.trace ((X * A)ᵀ * (X * A)) := by rw [he012_orth, Matrix.mul_one]
+      unfold opInner
+      simp_rw [h1, ← Finset.mul_sum]
+      have hRn := opInner_R_norm A
+      unfold opInner at hRn
+      rw [hRn]; ring
+    rw [hgen, hA_tr]
+  have h33 : opInner (fun X => g • (T_L3 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L3 X)))
+                     (fun X => g • (T_L3 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L3 X))) =
+             4 * g ^ 2 * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) := by
+    simp_rw [hC3]
+    unfold opInner
+    have hterm : ∀ E : Cl31,
+        Matrix.trace ((g • -Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))ᵀ *
+                      (g • -Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))) =
+        g ^ 2 * Matrix.trace ((Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))ᵀ *
+                              Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E))) := by
+      intro E
+      rw [Matrix.transpose_smul, Matrix.transpose_neg, Matrix.smul_mul, Matrix.mul_smul,
+          smul_smul, Matrix.neg_mul, Matrix.mul_neg, neg_neg, Matrix.trace_smul, smul_eq_mul, sq]
+    simp_rw [hterm, ← Finset.mul_sum]
+    unfold opInner at hM3_norm
+    rw [hM3_norm]; ring
+  have h44 : opInner (fun X => gp • (Y_R (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (Y_R X)))
+                     (fun X => gp • (Y_R (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (Y_R X))) =
+             4 * gp ^ 2 * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) := by
+    simp_rw [hC4]
+    unfold opInner
+    have hterm : ∀ E : Cl31,
+        Matrix.trace ((gp • Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))ᵀ *
+                      (gp • Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))) =
+        gp ^ 2 * Matrix.trace ((Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))ᵀ *
+                               Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E))) := by
+      intro E
+      rw [Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+          Matrix.trace_smul, smul_eq_mul, sq]
+    simp_rw [hterm, ← Finset.mul_sum]
+    unfold opInner at hM3_norm
+    rw [hM3_norm]; ring
+  have h34 : opInner (fun X => g • (T_L3 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L3 X)))
+                     (fun X => gp • (Y_R (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (Y_R X))) =
+             -(4 * g * gp * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2)) := by
+    simp_rw [hC3, hC4]
+    unfold opInner
+    have hterm : ∀ E : Cl31,
+        Matrix.trace ((g • -Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))ᵀ *
+                      (gp • Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))) =
+        -(g * gp) * Matrix.trace ((Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E)))ᵀ *
+                                  Gamma5 (J3 (R (A0_elem c1 c2 c3 c4) E))) := by
+      intro E
+      rw [Matrix.transpose_smul, Matrix.transpose_neg, Matrix.smul_mul, Matrix.mul_smul,
+          smul_smul, Matrix.neg_mul, Matrix.trace_smul, Matrix.trace_neg, smul_eq_mul]; ring
+    simp_rw [hterm, ← Finset.mul_sum]
+    unfold opInner at hM3_norm
+    rw [hM3_norm]; ring
+  have hPR_A0 : ∀ Y : Cl31, R (A0_elem c1 c2 c3 c4) (P_L Y) = P_R (R (A0_elem c1 c2 c3 c4) Y) := by
+    intro Y; unfold P_L P_R
+    have h1 := (anticentralizer_B_chirality_flip_and_scalar _ 1 Y
+      (A0_elem_properties c1 c2 c3 c4 0 Y).1).1
+    rw [h1]; unfold R; rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+  have hCa : ∀ (S : Cl31) (sgn : ℝ), sgn ^ 2 = 1 → Sᵀ = S → S * S = 1 →
+      opInner (fun X => g • (P_L (sgn • ((1 / 2 : ℝ) • R S (R (A0_elem c1 c2 c3 c4) X))) -
+                             R (A0_elem c1 c2 c3 c4) (P_L (sgn • ((1 / 2 : ℝ) • R S X)))))
+              (fun X => g • (P_L (sgn • ((1 / 2 : ℝ) • R S (R (A0_elem c1 c2 c3 c4) X))) -
+                             R (A0_elem c1 c2 c3 c4) (P_L (sgn • ((1 / 2 : ℝ) • R S X))))) =
+      4 * g ^ 2 * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) := by
+    intro S sgn hsgn hST hSsq
+    set A := A0_elem c1 c2 c3 c4
+    have hterm : ∀ E : Cl31,
+        Matrix.trace ((g • (P_L (sgn • ((1 / 2 : ℝ) • R S (R A E))) -
+                            R A (P_L (sgn • ((1 / 2 : ℝ) • R S E)))))ᵀ *
+                      (g • (P_L (sgn • ((1 / 2 : ℝ) • R S (R A E))) -
+                            R A (P_L (sgn • ((1 / 2 : ℝ) • R S E)))))) =
+        (g ^ 2 / 4) * (Matrix.trace ((P_L (R (A * S) E))ᵀ * P_L (R (A * S) E)) +
+                       Matrix.trace ((P_R (R (S * A) E))ᵀ * P_R (R (S * A) E))) := by
+      intro E
+      rw [hPR_A0]
+      have hL_eq : P_L (sgn • ((1 / 2 : ℝ) • R S (R A E))) = (sgn / 2) • P_L (R (A * S) E) := by
+        unfold P_L R; rw [Gamma5_smul, Gamma5_smul]; simp only [Matrix.mul_assoc]
+        ext i j; simp; ring
+      have hR_eq : P_R (R A (sgn • ((1 / 2 : ℝ) • R S E))) = (sgn / 2) • P_R (R (S * A) E) := by
+        unfold P_R R; simp only [Matrix.smul_mul, Matrix.mul_assoc, Gamma5_smul]
+        ext i j; simp; ring
+      rw [hL_eq, hR_eq]
+      set U := P_L (R (A * S) E)
+      set V := P_R (R (S * A) E)
+      have hUV : Matrix.trace (Uᵀ * V) = 0 := trace_PL_PR_orth (R (A * S) E) (R (S * A) E)
+      have hVU : Matrix.trace (Vᵀ * U) = 0 := by
+        rw [← Matrix.trace_transpose, Matrix.transpose_mul, Matrix.transpose_transpose]; exact hUV
+      have hfac : g • ((sgn / 2) • U - (sgn / 2) • V) = (g * sgn / 2) • (U - V) := by
+        ext i j; simp; ring
+      rw [hfac, Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+          Matrix.trace_smul, smul_eq_mul,
+          Matrix.transpose_sub, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub,
+          Matrix.trace_sub, Matrix.trace_sub, Matrix.trace_sub, hUV, hVU]
+      have hcoeff : (g * sgn / 2) * (g * sgn / 2) = g ^ 2 / 4 := by nlinarith [hsgn]
+      rw [hcoeff]; ring
+    unfold opInner
+    simp_rw [hterm, ← Finset.mul_sum, Finset.sum_add_distrib]
+    have hL_sum := opInner_PL_R_half (A * S)
+    have hR_sum := opInner_PR_R_half (S * A)
+    unfold opInner at hL_sum hR_sum
+    rw [hL_sum, hR_sum]
+    have hAS : Matrix.trace ((A * S)ᵀ * (A * S)) = Matrix.trace (Aᵀ * A) := by
+      calc Matrix.trace ((A * S)ᵀ * (A * S))
+          = Matrix.trace (Sᵀ * ((Aᵀ * A) * S)) := by simp only [Matrix.transpose_mul, Matrix.mul_assoc]
+        _ = Matrix.trace ((Aᵀ * A) * (S * Sᵀ)) := by
+              have hc := Matrix.trace_mul_comm Sᵀ ((Aᵀ * A) * S)
+              simpa only [Matrix.mul_assoc] using hc
+        _ = Matrix.trace (Aᵀ * A) := by rw [hST, hSsq, Matrix.mul_one]
+    have hSA : Matrix.trace ((S * A)ᵀ * (S * A)) = Matrix.trace (Aᵀ * A) := by
+      calc Matrix.trace ((S * A)ᵀ * (S * A))
+          = Matrix.trace (Aᵀ * (Sᵀ * S) * A) := by simp only [Matrix.transpose_mul, Matrix.mul_assoc]
+        _ = Matrix.trace (Aᵀ * A) := by rw [hST, hSsq, Matrix.mul_one]
+    rw [hAS, hSA, hA_tr]; ring
+  have h11 : opInner (fun X => g • (T_L1 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L1 X)))
+                     (fun X => g • (T_L1 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L1 X))) =
+             4 * g ^ 2 * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) := by
+    have h := hCa e3 (-1) (by norm_num) e3_transpose e3_sq
+    simpa [T_L1, J1_eq, smul_smul] using h
+  have h22 : opInner (fun X => g • (T_L2 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L2 X)))
+                     (fun X => g • (T_L2 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L2 X))) =
+             4 * g ^ 2 * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) := by
+    have h := hCa (e0 * e3) 1 (by norm_num) e03_transpose e03_sq
+    simpa [T_L2, J2_eq] using h
+  exact ⟨h33, h44, h34, h11, h22, hphot⟩
+
+-- ============================================================================
+-- 12. Extended discrete symmetries on the full weak multiplet
+-- ============================================================================
+
+/-- Weak charge-conjugation element `U_{Cw} = e1 e3 ∈ A_±(B)` (inverse `-(e1 e3)`). -/
+def U_Cw : Cl31 := e1 * e3
+def U_Cw_inv : Cl31 := -(e1 * e3)
+
+private theorem U_Cw_on_B : U_Cw_inv * B_dual * U_Cw = -B_dual := by
+  unfold U_Cw U_Cw_inv; cl31_decide
+private theorem U_Cw_on_e012 : U_Cw_inv * (e0 * e1 * e2) * U_Cw = -(e0 * e1 * e2) := by
+  unfold U_Cw U_Cw_inv; cl31_decide
+private theorem U_Cw_on_Jp : U_Cw_inv * (e3 - I_vol) * U_Cw = -(e3 + I_vol) := by
+  unfold U_Cw U_Cw_inv; cl31_decide
+private theorem U_C_on_e012 : U_C_inv * (e0 * e1 * e2) * U_C = e0 * e1 * e2 := by cl31_decide
+
+/-- Dual conjugation `C_dual` (`U_C = e1`) flips `Γ₅` and `i_eff`, while fixing `J₃`. -/
+theorem C_dual_fixes_J3 (X : Cl31) :
+    conjLR 1 1 U_C U_C_inv J3 X = J3 X := by
+  unfold conjLR; rw [J3_eq, J3_eq]; unfold R
+  rw [Matrix.one_mul, Matrix.one_mul, Matrix.smul_mul]
+  refine congrArg ((1 / 2 : ℝ) • ·) ?_
+  calc X * U_C_inv * (e0 * e1 * e2) * U_C
+      = X * (U_C_inv * (e0 * e1 * e2) * U_C) := by simp only [Matrix.mul_assoc]
+    _ = X * (e0 * e1 * e2) := by rw [U_C_on_e012]
+
+/-- Weak charge conjugation `C_weak` (`U_{Cw} = e1 e3`) flips `Γ₅`, `i_eff`, `J₃ ↦ -J₃`,
+and swaps `J_+ ↦ -J_-`. -/
+theorem C_weak_multiplet_action (X : Cl31) :
+    conjLR 1 1 U_Cw U_Cw_inv Gamma5 X = -Gamma5 X ∧
+    conjLR 1 1 U_Cw U_Cw_inv i_eff X = -i_eff X ∧
+    conjLR 1 1 U_Cw U_Cw_inv J3 X = -J3 X ∧
+    conjLR 1 1 U_Cw U_Cw_inv J_plus X = -J_minus X := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold conjLR; rw [Gamma5_eq, Gamma5_eq]
+    calc (1 : Cl31) * (I_vol * ((1 : Cl31) * X * U_Cw_inv) * B_dual) * U_Cw
+        = I_vol * X * (U_Cw_inv * B_dual * U_Cw) := by simp [Matrix.mul_assoc]
+      _ = -(I_vol * X * B_dual) := by rw [U_Cw_on_B]; simp
+  · unfold conjLR i_eff R
+    calc (1 : Cl31) * ((1 : Cl31) * X * U_Cw_inv * B_dual) * U_Cw
+        = X * (U_Cw_inv * B_dual * U_Cw) := by simp [Matrix.mul_assoc]
+      _ = -(X * B_dual) := by rw [U_Cw_on_B]; simp
+  · unfold conjLR; rw [J3_eq, J3_eq]; unfold R
+    rw [Matrix.one_mul, Matrix.one_mul, Matrix.smul_mul]
+    calc (1 / 2 : ℝ) • (X * U_Cw_inv * (e0 * e1 * e2) * U_Cw)
+        = (1 / 2 : ℝ) • (X * (U_Cw_inv * (e0 * e1 * e2) * U_Cw)) := by simp only [Matrix.mul_assoc]
+      _ = -((1 / 2 : ℝ) • (X * (e0 * e1 * e2))) := by rw [U_Cw_on_e012]; simp
+  · unfold conjLR; rw [J_plus_eq, J_minus_eq]; unfold R
+    rw [Matrix.one_mul, Matrix.one_mul, Matrix.smul_mul]
+    calc -(1 / 2 : ℝ) • (X * U_Cw_inv * (e3 - I_vol) * U_Cw)
+        = -(1 / 2 : ℝ) • (X * (U_Cw_inv * (e3 - I_vol) * U_Cw)) := by simp only [Matrix.mul_assoc]
+      _ = -(1 / 2 : ℝ) • (X * (-(e3 + I_vol))) := by rw [U_Cw_on_Jp]
+      _ = -(-(1 / 2 : ℝ) • (X * (e3 + I_vol))) := by rw [Matrix.mul_neg, smul_neg]
+
+/-- Combined `C_weak P` preserves `Γ₅` (`P_L ↦ P_L`), conjugates `i_eff ↦ -i_eff`, inverts
+`J₃ ↦ -J₃`, and swaps the left-handed charged current `P_L J_+ ↦ P_L J_-`. -/
+theorem C_weak_P_action (X : Cl31) :
+    conjLR U_P U_P_inv (U_P * U_Cw) (U_Cw_inv * U_P_inv) Gamma5 X = Gamma5 X ∧
+    conjLR U_P U_P_inv (U_P * U_Cw) (U_Cw_inv * U_P_inv) i_eff X = -i_eff X ∧
+    conjLR U_P U_P_inv (U_P * U_Cw) (U_Cw_inv * U_P_inv) J3 X = -J3 X ∧
+    conjLR U_P U_P_inv (U_P * U_Cw) (U_Cw_inv * U_P_inv) (fun Y => P_L (J_plus Y)) X =
+      P_L (J_minus X) := by
+  have h1 : (U_Cw_inv * U_P_inv) * B_dual * (U_P * U_Cw) = -B_dual := by
+    unfold U_Cw U_Cw_inv; cl31_decide
+  have h2 : (U_Cw_inv * U_P_inv) * (e0 * e1 * e2) * (U_P * U_Cw) = -(e0 * e1 * e2) := by
+    unfold U_Cw U_Cw_inv; cl31_decide
+  have h3 : (U_Cw_inv * U_P_inv) * (e3 - I_vol) * (U_P * U_Cw) = e3 + I_vol := by
+    unfold U_Cw U_Cw_inv; cl31_decide
+  have h3B : (U_Cw_inv * U_P_inv) * (e3 - I_vol) * B_dual * (U_P * U_Cw) = -((e3 + I_vol) * B_dual) := by
+    unfold U_Cw U_Cw_inv; cl31_decide
+  have hP_id : U_P * U_P_inv = 1 := by cl31_decide
+  have hG5 : ∀ Y : Cl31,
+      conjLR U_P U_P_inv (U_P * U_Cw) (U_Cw_inv * U_P_inv) Gamma5 Y = Gamma5 Y := by
+    intro Y; unfold conjLR; rw [Gamma5_eq, Gamma5_eq]
+    calc U_P * (I_vol * (U_P_inv * Y * (U_Cw_inv * U_P_inv)) * B_dual) * (U_P * U_Cw)
+        = (U_P * I_vol * U_P_inv) * Y * ((U_Cw_inv * U_P_inv) * B_dual * (U_P * U_Cw)) := by
+            simp only [Matrix.mul_assoc]
+      _ = (-I_vol) * Y * (-B_dual) := by rw [P_on_I, h1]
+      _ = I_vol * Y * B_dual := by simp
+  refine ⟨hG5 X, ?_, ?_, ?_⟩
+  · unfold conjLR i_eff R
+    calc U_P * (U_P_inv * X * (U_Cw_inv * U_P_inv) * B_dual) * (U_P * U_Cw)
+        = (U_P * U_P_inv) * X * ((U_Cw_inv * U_P_inv) * B_dual * (U_P * U_Cw)) := by
+            simp only [Matrix.mul_assoc]
+      _ = -(X * B_dual) := by rw [hP_id, h1]; simp
+  · unfold conjLR; rw [J3_eq, J3_eq]; unfold R
+    rw [Matrix.mul_smul, Matrix.smul_mul]
+    calc (1 / 2 : ℝ) • (U_P * (U_P_inv * X * (U_Cw_inv * U_P_inv) * (e0 * e1 * e2)) * (U_P * U_Cw))
+        = (1 / 2 : ℝ) • ((U_P * U_P_inv) * X * ((U_Cw_inv * U_P_inv) * (e0 * e1 * e2) * (U_P * U_Cw))) := by
+            simp only [Matrix.mul_assoc]
+      _ = -((1 / 2 : ℝ) • (X * (e0 * e1 * e2))) := by rw [hP_id, h2]; simp
+  · unfold conjLR P_L
+    dsimp only
+    rw [J_plus_eq, J_minus_eq]; unfold R
+    rw [Gamma5_smul, Gamma5_smul, Gamma5_eq, Gamma5_eq]
+    have hL : U_P * ((1 / 2 : ℝ) • (-(1 / 2 : ℝ) • (U_P_inv * X * (U_Cw_inv * U_P_inv) * (e3 - I_vol)) -
+              -(1 / 2 : ℝ) • (I_vol * (U_P_inv * X * (U_Cw_inv * U_P_inv) * (e3 - I_vol)) * B_dual))) * (U_P * U_Cw) =
+              (1 / 2 : ℝ) • (-(1 / 2 : ℝ) • ((U_P * U_P_inv) * X * ((U_Cw_inv * U_P_inv) * (e3 - I_vol) * (U_P * U_Cw))) -
+              -(1 / 2 : ℝ) • ((U_P * I_vol * U_P_inv) * X * ((U_Cw_inv * U_P_inv) * (e3 - I_vol) * B_dual * (U_P * U_Cw)))) := by
+      simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
+    rw [hL, hP_id, h3, P_on_I, h3B]
+    simp only [Matrix.one_mul, Matrix.neg_mul, Matrix.mul_neg, neg_neg, Matrix.mul_assoc]
+
+/-- Dual-intertwined time-arrow reversal `C_dual T_arrow` (realizing Branch A2 across `Ω = 0`)
+reverses `L_{e0} ↦ -L_{e0}`, preserves `Γ₅` (`P_L ↦ P_L`), conjugates `i_eff ↦ -i_eff`,
+inverts `J₃ ↦ -J₃`, and swaps `J_+ ↦ -J_-`. -/
+theorem C_dual_T_arrow_branch_A2 (X : Cl31) :
+    conjLR U_T U_T_inv (U_T * U_C) (U_C_inv * U_T_inv) (L e0) X = -L e0 X ∧
+    conjLR U_T U_T_inv (U_T * U_C) (U_C_inv * U_T_inv) Gamma5 X = Gamma5 X ∧
+    conjLR U_T U_T_inv (U_T * U_C) (U_C_inv * U_T_inv) i_eff X = -i_eff X ∧
+    conjLR U_T U_T_inv (U_T * U_C) (U_C_inv * U_T_inv) J3 X = -J3 X ∧
+    conjLR U_T U_T_inv (U_T * U_C) (U_C_inv * U_T_inv) J_plus X = -J_minus X := by
+  have hT_id : U_T * U_T_inv = 1 := by cl31_decide
+  have hR_id : (U_C_inv * U_T_inv) * (U_T * U_C) = 1 := by cl31_decide
+  have hT_e0 : U_T * e0 * U_T_inv = -e0 := by cl31_decide
+  have h1 : (U_C_inv * U_T_inv) * B_dual * (U_T * U_C) = -B_dual := by cl31_decide
+  have h2 : (U_C_inv * U_T_inv) * (e0 * e1 * e2) * (U_T * U_C) = -(e0 * e1 * e2) := by cl31_decide
+  have h3 : (U_C_inv * U_T_inv) * (e3 - I_vol) * (U_T * U_C) = -(e3 + I_vol) := by cl31_decide
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold conjLR L
+    calc U_T * (e0 * (U_T_inv * X * (U_C_inv * U_T_inv))) * (U_T * U_C)
+        = (U_T * e0 * U_T_inv) * X * ((U_C_inv * U_T_inv) * (U_T * U_C)) := by
+            simp only [Matrix.mul_assoc]
+      _ = -(e0 * X) := by rw [hT_e0, hR_id]; simp
+  · unfold conjLR; rw [Gamma5_eq, Gamma5_eq]
+    calc U_T * (I_vol * (U_T_inv * X * (U_C_inv * U_T_inv)) * B_dual) * (U_T * U_C)
+        = (U_T * I_vol * U_T_inv) * X * ((U_C_inv * U_T_inv) * B_dual * (U_T * U_C)) := by
+            simp only [Matrix.mul_assoc]
+      _ = (-I_vol) * X * (-B_dual) := by rw [T_on_I, h1]
+      _ = I_vol * X * B_dual := by simp
+  · unfold conjLR i_eff R
+    calc U_T * (U_T_inv * X * (U_C_inv * U_T_inv) * B_dual) * (U_T * U_C)
+        = (U_T * U_T_inv) * X * ((U_C_inv * U_T_inv) * B_dual * (U_T * U_C)) := by
+            simp only [Matrix.mul_assoc]
+      _ = -(X * B_dual) := by rw [hT_id, h1]; simp
+  · unfold conjLR; rw [J3_eq, J3_eq]; unfold R
+    rw [Matrix.mul_smul, Matrix.smul_mul]
+    calc (1 / 2 : ℝ) • (U_T * (U_T_inv * X * (U_C_inv * U_T_inv) * (e0 * e1 * e2)) * (U_T * U_C))
+        = (1 / 2 : ℝ) • ((U_T * U_T_inv) * X * ((U_C_inv * U_T_inv) * (e0 * e1 * e2) * (U_T * U_C))) := by
+            simp only [Matrix.mul_assoc]
+      _ = -((1 / 2 : ℝ) • (X * (e0 * e1 * e2))) := by rw [hT_id, h2]; simp
+  · unfold conjLR; rw [J_plus_eq, J_minus_eq]; unfold R
+    rw [Matrix.mul_smul, Matrix.smul_mul]
+    calc -(1 / 2 : ℝ) • (U_T * (U_T_inv * X * (U_C_inv * U_T_inv) * (e3 - I_vol)) * (U_T * U_C))
+        = -(1 / 2 : ℝ) • ((U_T * U_T_inv) * X * ((U_C_inv * U_T_inv) * (e3 - I_vol) * (U_T * U_C))) := by
+            simp only [Matrix.mul_assoc]
+      _ = -(1 / 2 : ℝ) • (X * (-(e3 + I_vol))) := by rw [hT_id, h3, Matrix.one_mul]
+      _ = -(-(1 / 2 : ℝ) • (X * (e3 + I_vol))) := by rw [Matrix.mul_neg, smul_neg]
+
+-- ============================================================================
+-- 13. Exact finite-time Kraus completeness and chiral-sector decoupling
+-- ============================================================================
+
+/-- Finite-time Kraus operators `K₀(s) = id - (1 - s) P_weak(Ω) P_↓`,
+`K₁(r) = r P_weak(Ω) J_+` (with `s = exp(-γ_eff t / 2)`, `r = √(1 - exp(-γ_eff t))`, `s² + r² = 1`)
+and adjoint `K₁†(r) = r P_weak(Ω) J_-`. -/
+def krausK0 (s Omega : ℝ) (X : Cl31) : Cl31 :=
+  X - (1 - s) • P_weak Omega (P_dn X)
+
+def krausK1 (r Omega : ℝ) (X : Cl31) : Cl31 :=
+  r • P_weak Omega (J_plus X)
+
+def krausK1Dag (r Omega : ℝ) (X : Cl31) : Cl31 :=
+  r • P_weak Omega (J_minus X)
+
+/-- Exact CPTP completeness `K₀† K₀ + K₁† K₁ = id` and strict invariance of the
+complementary chiral sector `P_weak(-Ω)` for all `s, r` with `s² + r² = 1`. -/
+theorem kraus_weak_completeness_and_decoupling (s r Omega : ℝ) (hsr : s ^ 2 + r ^ 2 = 1)
+    (hOm : Omega ≠ 0) (X : Cl31) :
+    krausK0 s Omega (krausK0 s Omega X) + krausK1Dag r Omega (krausK1 r Omega X) = X ∧
+    krausK0 s Omega (P_weak (-Omega) X) = P_weak (-Omega) X ∧
+    krausK1 r Omega (P_weak (-Omega) X) = 0 := by
+  have hPw_sub : ∀ A B : Cl31, P_weak Omega (A - B) = P_weak Omega A - P_weak Omega B := by
+    intro A B; by_cases h : 0 ≤ Omega
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_L; rw [Gamma5_sub]; ext i j; simp; ring
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_R; rw [Gamma5_sub]; ext i j; simp; ring
+  have hPw_smul : ∀ (c : ℝ) (A : Cl31), P_weak Omega (c • A) = c • P_weak Omega A := by
+    intro c A; by_cases h : 0 ≤ Omega
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_L; rw [Gamma5_smul]; ext i j; simp; ring
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_R; rw [Gamma5_smul]; ext i j; simp; ring
+  have hPw_comm_Pdn : ∀ Y : Cl31, P_weak Omega (P_dn Y) = P_dn (P_weak Omega Y) := by
+    intro Y; by_cases h : 0 ≤ Omega
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_dn
+      rw [← P_L_comm_J3]; unfold P_L; rw [Gamma5_sub, Gamma5_smul]; ext i j; simp; ring
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_dn
+      rw [← P_R_comm_J3]; unfold P_R; rw [Gamma5_sub, Gamma5_smul]; ext i j; simp; ring
+  have hPw_comm_Jm : ∀ Y : Cl31, P_weak Omega (J_minus Y) = J_minus (P_weak Omega Y) := by
+    intro Y; by_cases h : 0 ≤ Omega
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_L
+      rw [Gamma5_comm_J_minus, J_minus_eq, J_minus_eq, J_minus_eq]; unfold R
+      rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_R
+      rw [Gamma5_comm_J_minus, J_minus_eq, J_minus_eq, J_minus_eq]; unfold R
+      rw [Matrix.smul_mul, Matrix.add_mul]; ext i j; simp; ring
+  have hPw_orth : ∀ Y : Cl31, P_weak Omega (P_weak (-Omega) Y) = 0 := by
+    intro Y
+    rcases lt_or_gt_of_ne hOm with hneg | hpos
+    · rw [P_weak_neg hneg, P_weak_pos (neg_pos.mpr hneg)]; exact P_R_P_L Y
+    · rw [P_weak_pos hpos, P_weak_neg (neg_lt_zero.mpr hpos)]; exact P_L_P_R Y
+  refine ⟨?_, ?_, ?_⟩
+  · unfold krausK0 krausK1 krausK1Dag
+    have hPdn_sub : ∀ A B : Cl31, P_dn (A - B) = P_dn A - P_dn B := by
+      intro A B; unfold P_dn; rw [J3_eq, J3_eq, J3_eq]; unfold R
+      rw [Matrix.sub_mul]; ext i j; simp; ring
+    have hPdn_smul : ∀ (c : ℝ) (A : Cl31), P_dn (c • A) = c • P_dn A := by
+      intro c A; unfold P_dn; rw [J3_eq, J3_eq]; unfold R
+      rw [Matrix.smul_mul]; ext i j; simp; ring
+    have hJm_smul : ∀ (c : ℝ) (A : Cl31), J_minus (c • A) = c • J_minus A := by
+      intro c A; rw [J_minus_eq, J_minus_eq]; unfold R; rw [Matrix.smul_mul]; ext i j; simp; ring
+    have hterm1 : P_weak Omega (P_dn (P_weak Omega (P_dn X))) = P_weak Omega (P_dn X) := by
+      rw [hPw_comm_Pdn, P_weak_idem, ← hPw_comm_Pdn, P_dn_idem]
+    have hterm2 : P_weak Omega (J_minus (P_weak Omega (J_plus X))) = P_weak Omega (P_dn X) := by
+      rw [hPw_comm_Jm, P_weak_idem, ← hPw_comm_Jm, J_minus_J_plus_eq_P_dn]
+    rw [hPdn_sub, hPdn_smul, hPw_sub, hPw_smul, hterm1, hJm_smul, hPw_smul, hterm2]
+    ext i j
+    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+    linear_combination P_weak Omega (P_dn X) i j * hsr
+  · unfold krausK0
+    rw [hPw_comm_Pdn, hPw_orth]
+    unfold P_dn; rw [J3_eq]; unfold R; simp
+  · unfold krausK1
+    have hPw_Jp : P_weak Omega (J_plus (P_weak (-Omega) X)) = J_plus (P_weak Omega (P_weak (-Omega) X)) := by
+      by_cases h : 0 ≤ Omega
+      · simp only [P_weak, h, ↓reduceIte]; exact P_L_comm_J_plus _
+      · simp only [P_weak, h, ↓reduceIte]; exact P_R_comm_J_plus _
+    rw [hPw_Jp, hPw_orth, J_plus_eq]; unfold R; simp
+
 end DoubleSpacetimeTheory.WeakAlgebra
 
 end
