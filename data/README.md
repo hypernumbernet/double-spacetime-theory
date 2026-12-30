@@ -55,6 +55,7 @@
 | Sn | 追加済み | `nist/sn.toml`（`Sn_I1`–`Sn_I50`, `Sn_EA`） |
 | Sb | 追加済み | `nist/sb.toml`（`Sb_I1`–`Sb_I51`, `Sb_EA`） |
 | Te | 追加済み | `nist/te.toml`（`Te_I1`–`Te_I52`, `Te_EA`） |
+| I | 追加済み | `nist/i.toml`（`I_I1`–`I_I53`, `I_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

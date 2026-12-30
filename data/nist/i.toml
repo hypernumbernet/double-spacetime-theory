@@ -1,0 +1,485 @@
+[[quantity]]
+id = "I_I1"
+ion = "I I"
+quantity = "I1"
+value = "10.45126"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I2"
+ion = "I II"
+quantity = "I2"
+value = "19.1313"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I3"
+ion = "I III"
+quantity = "I3"
+value = "29.57"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I4"
+ion = "I IV"
+quantity = "I4"
+value = "40.357"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I5"
+ion = "I V"
+quantity = "I5"
+value = "51.52"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I6"
+ion = "I VI"
+quantity = "I6"
+value = "74.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I7"
+ion = "I VII"
+quantity = "I7"
+value = "87.61"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I8"
+ion = "I VIII"
+quantity = "I8"
+value = "150.81"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I9"
+ion = "I IX"
+quantity = "I9"
+value = "171.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I10"
+ion = "I X"
+quantity = "I10"
+value = "197.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I11"
+ion = "I XI"
+quantity = "I11"
+value = "220.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I12"
+ion = "I XII"
+quantity = "I12"
+value = "247.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I13"
+ion = "I XIII"
+quantity = "I13"
+value = "279.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I14"
+ion = "I XIV"
+quantity = "I14"
+value = "307.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I15"
+ion = "I XV"
+quantity = "I15"
+value = "335.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I16"
+ion = "I XVI"
+quantity = "I16"
+value = "365.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I17"
+ion = "I XVII"
+quantity = "I17"
+value = "393.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I18"
+ion = "I XVIII"
+quantity = "I18"
+value = "505.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I19"
+ion = "I XIX"
+quantity = "I19"
+value = "535.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I20"
+ion = "I XX"
+quantity = "I20"
+value = "569.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I21"
+ion = "I XXI"
+quantity = "I21"
+value = "601.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I22"
+ion = "I XXII"
+quantity = "I22"
+value = "649.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I23"
+ion = "I XXIII"
+quantity = "I23"
+value = "683.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I24"
+ion = "I XXIV"
+quantity = "I24"
+value = "762.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I25"
+ion = "I XXV"
+quantity = "I25"
+value = "800.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I26"
+ion = "I XXVI"
+quantity = "I26"
+value = "1397.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I27"
+ion = "I XXVII"
+quantity = "I27"
+value = "1472.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I28"
+ion = "I XXVIII"
+quantity = "I28"
+value = "1553.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I29"
+ion = "I XXIX"
+quantity = "I29"
+value = "1639.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I30"
+ion = "I XXX"
+quantity = "I30"
+value = "1720.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I31"
+ion = "I XXXI"
+quantity = "I31"
+value = "1812.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I32"
+ion = "I XXXII"
+quantity = "I32"
+value = "1911.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I33"
+ion = "I XXXIII"
+quantity = "I33"
+value = "1999.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I34"
+ion = "I XXXIV"
+quantity = "I34"
+value = "2093.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I35"
+ion = "I XXXV"
+quantity = "I35"
+value = "2181.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I36"
+ion = "I XXXVI"
+quantity = "I36"
+value = "2431.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I37"
+ion = "I XXXVII"
+quantity = "I37"
+value = "2510.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I38"
+ion = "I XXXVIII"
+quantity = "I38"
+value = "2598.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I39"
+ion = "I XXXIX"
+quantity = "I39"
+value = "2680.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I40"
+ion = "I XL"
+quantity = "I40"
+value = "2836.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I41"
+ion = "I XLI"
+quantity = "I41"
+value = "2926.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I42"
+ion = "I XLII"
+quantity = "I42"
+value = "3096.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I43"
+ion = "I XLIII"
+quantity = "I43"
+value = "3185.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I44"
+ion = "I XLIV"
+quantity = "I44"
+value = "7337.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I45"
+ion = "I XLV"
+quantity = "I45"
+value = "7563.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I46"
+ion = "I XLVI"
+quantity = "I46"
+value = "7811.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I47"
+ion = "I XLVII"
+quantity = "I47"
+value = "8044.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I48"
+ion = "I XLVIII"
+quantity = "I48"
+value = "8601.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I49"
+ion = "I XLIX"
+quantity = "I49"
+value = "8867.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I50"
+ion = "I L"
+quantity = "I50"
+value = "9196.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I51"
+ion = "I LI"
+quantity = "I51"
+value = "9421.10"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I52"
+ion = "I LII"
+quantity = "I52"
+value = "38717.00"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_I53"
+ion = "I LIII"
+quantity = "I53"
+value = "39721.55"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "I_EA"
+ion = "I-"
+quantity = "EA"
+value = "3.0590463"
+unit = "eV"
+kind = "literature"
+cite = "pelaez2009"

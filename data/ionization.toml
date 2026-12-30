@@ -19809,3 +19809,743 @@ dst = "38218.888"
 method = "Dirac $1s_{1/2}$"
 ref = "Te_I52"
 summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I-"
+quantity = "EA"
+dst = "2.585"
+method = "diffuse RHF ($20s+16p+12d$, $5s^2 5p^6\\;{}^1S_0$, Xe-like)"
+ref = "I_EA"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I-"
+quantity = "EA"
+dst = "3.050"
+method = "5-channel $5p^2\\to (s',p',d')^2$ pair CI"
+ref = "I_EA"
+summary = true
+
+[[row]]
+z = 53
+element = "I"
+ion = "I-"
+quantity = "EA"
+dst = "2.652"
+method = "5-channel pair CI + 4c DCB ($5p_{3/2}$ spinor)"
+ref = "I_EA"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I I"
+quantity = "I1"
+dst = "9.623"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^5$)"
+ref = "I_I1"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I I"
+quantity = "I1"
+dst = "10.056"
+method = "5-channel $5p^2\\to (s',p',d')^2$ pair CI"
+ref = "I_I1"
+summary = true
+
+[[row]]
+z = 53
+element = "I"
+ion = "I I"
+quantity = "I1"
+dst = "9.837"
+method = "5-channel pair CI + 4c DCB/IC"
+ref = "I_I1"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I II"
+quantity = "I2"
+dst = "17.482"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^4$)"
+ref = "I_I2"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I II"
+quantity = "I2"
+dst = "18.074"
+method = "RHF + 4c DCB/IC ${}^3P_2$ + $5p^2\\to (d')^2$ pair CI"
+ref = "I_I2"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I III"
+quantity = "I3"
+dst = "29.788"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^3$)"
+ref = "I_I3"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I III"
+quantity = "I3"
+dst = "29.343"
+method = "RHF + 4c DCB ($5p_{1/2}^2 5p_{3/2}$ spinor flip)"
+ref = "I_I3"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I IV"
+quantity = "I4"
+dst = "39.226"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p^2$)"
+ref = "I_I4"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I IV"
+quantity = "I4"
+dst = "40.279"
+method = "RHF + 4c DCB ($5p_{1/2}^2$ ground spinor)"
+ref = "I_I4"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I V"
+quantity = "I5"
+dst = "49.163"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2 5p$)"
+ref = "I_I5"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I V"
+quantity = "I5"
+dst = "50.536"
+method = "RHF + 4c DCB ($5p_{1/2}$ ground spinor)"
+ref = "I_I5"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I VI"
+quantity = "I6"
+dst = "69.803"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s^2$)"
+ref = "I_I6"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I VI"
+quantity = "I6"
+dst = "70.756"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI ($[\\mathrm{Kr}]\\,4d^{10} 5s^2$)"
+ref = "I_I6"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I VI"
+quantity = "I6"
+dst = "73.220"
+method = "RHF + $\\{5s^2,5p^2\\}$ CI + 4c DCB"
+ref = "I_I6"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I VII"
+quantity = "I7"
+dst = "83.079"
+method = "near-limit RHF ($18s+14p+10d$, $[\\mathrm{Kr}]\\,4d^{10} 5s$)"
+ref = "I_I7"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I VII"
+quantity = "I7"
+dst = "85.944"
+method = "RHF + 4c DCB ($5s_{1/2}$ contraction)"
+ref = "I_I7"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I VIII"
+quantity = "I8"
+dst = "150.201"
+method = "RHF + 4c DCB ($4d^{10}$)"
+ref = "I_I8"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I IX"
+quantity = "I9"
+dst = "172.169"
+method = "RHF + 4c DCB ($4d^{9}$)"
+ref = "I_I9"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I X"
+quantity = "I10"
+dst = "196.565"
+method = "RHF + 4c DCB ($4d^{8}$)"
+ref = "I_I10"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XI"
+quantity = "I11"
+dst = "221.728"
+method = "RHF + 4c DCB ($4d^{7}$)"
+ref = "I_I11"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XII"
+quantity = "I12"
+dst = "245.834"
+method = "RHF + 4c DCB ($4d^{6}$)"
+ref = "I_I12"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XIII"
+quantity = "I13"
+dst = "281.070"
+method = "RHF + 4c DCB ($4d^{5}$)"
+ref = "I_I13"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XIV"
+quantity = "I14"
+dst = "306.828"
+method = "RHF + 4c DCB ($4d^{4}$)"
+ref = "I_I14"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XV"
+quantity = "I15"
+dst = "335.100"
+method = "RHF + 4c DCB ($4d^{3}$)"
+ref = "I_I15"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XVI"
+quantity = "I16"
+dst = "364.038"
+method = "RHF + 4c DCB ($4d^{2}$)"
+ref = "I_I16"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XVII"
+quantity = "I17"
+dst = "391.753"
+method = "RHF + 4c DCB ($4d^{1}$)"
+ref = "I_I17"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XVIII"
+quantity = "I18"
+dst = "503.626"
+method = "near-limit RHF ($18s+14p+10d$, $4p^6$)"
+ref = "I_I18"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XVIII"
+quantity = "I18"
+dst = "505.064"
+method = "5-channel $4p^2\\to(s',p',d')^2$ pair CI"
+ref = "I_I18"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XIX"
+quantity = "I19"
+dst = "532.803"
+method = "near-limit RHF ($18s+14p+10d$, $4p^5$)"
+ref = "I_I19"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XIX"
+quantity = "I19"
+dst = "534.067"
+method = "5-channel $4p^2\\to(s',p',d')^2$ pair CI"
+ref = "I_I19"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XX"
+quantity = "I20"
+dst = "562.404"
+method = "near-limit RHF ($18s+14p+10d$, $4p^4$)"
+ref = "I_I20"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXI"
+quantity = "I21"
+dst = "603.614"
+method = "near-limit RHF ($18s+14p+10d$, $4p^3$)"
+ref = "I_I21"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXII"
+quantity = "I22"
+dst = "634.260"
+method = "near-limit RHF ($18s+14p+10d$, $4p^2$)"
+ref = "I_I22"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXIII"
+quantity = "I23"
+dst = "665.327"
+method = "near-limit RHF ($18s+14p+10d$, $4p^1$)"
+ref = "I_I23"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXIV"
+quantity = "I24"
+dst = "740.204"
+method = "single determinant"
+ref = "I_I24"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXIV"
+quantity = "I24"
+dst = "742.125"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "I_I24"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXV"
+quantity = "I25"
+dst = "776.254"
+method = "near-limit RHF ($18s+14p+10d$, $4s$)"
+ref = "I_I25"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXVI"
+quantity = "I26"
+dst = "1406.489"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{10}$)"
+ref = "I_I26"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXVII"
+quantity = "I27"
+dst = "1479.731"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{9}$)"
+ref = "I_I27"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXVIII"
+quantity = "I28"
+dst = "1559.786"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{8}$)"
+ref = "I_I28"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXIX"
+quantity = "I29"
+dst = "1641.380"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{7}$)"
+ref = "I_I29"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXX"
+quantity = "I30"
+dst = "1718.836"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{6}$)"
+ref = "I_I30"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXI"
+quantity = "I31"
+dst = "1829.136"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{5}$)"
+ref = "I_I31"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXII"
+quantity = "I32"
+dst = "1910.077"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{4}$)"
+ref = "I_I32"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXIII"
+quantity = "I33"
+dst = "1998.202"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{3}$)"
+ref = "I_I33"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXIV"
+quantity = "I34"
+dst = "2087.833"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{2}$)"
+ref = "I_I34"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXV"
+quantity = "I35"
+dst = "2172.934"
+method = "near-limit RHF ($18s+14p+10d$, $3d^{1}$)"
+ref = "I_I35"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXVI"
+quantity = "I36"
+dst = "2417.854"
+method = "near-limit RHF ($18s+14p+10d$, $3p^6$)"
+ref = "I_I36"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXVI"
+quantity = "I36"
+dst = "2420.691"
+method = "5-channel $3p^2\\to(s',p',d')^2$ pair CI"
+ref = "I_I36"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXVII"
+quantity = "I37"
+dst = "2493.263"
+method = "near-limit RHF ($18s+14p+10d$, $3p^5$)"
+ref = "I_I37"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXVII"
+quantity = "I37"
+dst = "2495.782"
+method = "5-channel $3p^2\\to(s',p',d')^2$ pair CI"
+ref = "I_I37"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXVIII"
+quantity = "I38"
+dst = "2569.420"
+method = "near-limit RHF ($18s+14p+10d$, $3p^4$)"
+ref = "I_I38"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XXXIX"
+quantity = "I39"
+dst = "2673.023"
+method = "near-limit RHF ($18s+14p+10d$, $3p^3$)"
+ref = "I_I39"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XL"
+quantity = "I40"
+dst = "2751.041"
+method = "near-limit RHF ($18s+14p+10d$, $3p^2$)"
+ref = "I_I40"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLI"
+quantity = "I41"
+dst = "2829.819"
+method = "near-limit RHF ($18s+14p+10d$, $3p^1$)"
+ref = "I_I41"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLII"
+quantity = "I42"
+dst = "2988.280"
+method = "single determinant"
+ref = "I_I42"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLII"
+quantity = "I42"
+dst = "2993.251"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "I_I42"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLIII"
+quantity = "I43"
+dst = "3072.912"
+method = "near-limit RHF ($18s+14p+10d$, $3s$)"
+ref = "I_I43"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLIV"
+quantity = "I44"
+dst = "7313.160"
+method = "near-limit RHF ($18s+14p+10d$, $2p^6$)"
+ref = "I_I44"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLIV"
+quantity = "I44"
+dst = "7313.738"
+method = "5-channel $2p^2\\to(s',p',d')^2$ pair CI"
+ref = "I_I44"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLV"
+quantity = "I45"
+dst = "7526.456"
+method = "near-limit RHF ($18s+14p+10d$, $2p^5$)"
+ref = "I_I45"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLV"
+quantity = "I45"
+dst = "7526.953"
+method = "5-channel $2p^2\\to(s',p',d')^2$ pair CI"
+ref = "I_I45"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLVI"
+quantity = "I46"
+dst = "7742.140"
+method = "near-limit RHF ($18s+14p+10d$, $2p^4$)"
+ref = "I_I46"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLVII"
+quantity = "I47"
+dst = "8032.199"
+method = "near-limit RHF ($18s+14p+10d$, $2p^3$)"
+ref = "I_I47"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLVIII"
+quantity = "I48"
+dst = "8254.000"
+method = "near-limit RHF ($18s+14p+10d$, $2p^2$)"
+ref = "I_I48"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I XLIX"
+quantity = "I49"
+dst = "8478.220"
+method = "near-limit RHF ($18s+14p+10d$, $2p^1$)"
+ref = "I_I49"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I L"
+quantity = "I50"
+dst = "8776.307"
+method = "single determinant"
+ref = "I_I50"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I L"
+quantity = "I50"
+dst = "8793.341"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "I_I50"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I LI"
+quantity = "I51"
+dst = "8987.530"
+method = "near-limit RHF ($18s+14p+10d$, $2s$)"
+ref = "I_I51"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I LII"
+quantity = "I52"
+dst = "37321.050"
+method = "6-term Hylleraas + recoil"
+ref = "I_I52"
+summary = false
+
+[[row]]
+z = 53
+element = "I"
+ion = "I LIII"
+quantity = "I53"
+dst = "39765.491"
+method = "Dirac $1s_{1/2}$"
+ref = "I_I53"
+summary = false
