@@ -2266,6 +2266,125 @@ theorem kraus_weak_completeness_and_decoupling (s r Omega : ℝ) (hsr : s ^ 2 + 
       · simp only [P_weak, h, ↓reduceIte]; exact P_R_comm_J_plus _
     rw [hPw_Jp, hPw_orth, J_plus_eq]; unfold R; simp
 
+-- ============================================================================
+-- 14. Complex up/down Yukawa splitting of A₀(B), Type-I seesaw singlet
+--     protection on V_{R,↑}, and 1-loop RG algebraic elimination
+-- ============================================================================
+
+private theorem e1_mul_B : e1 * B_dual = e2 := by cl31_decide
+private theorem e02_mul_B : (e0 * e2) * B_dual = -(e0 * e1) := by cl31_decide
+private theorem e1_mul_e012 : e1 * (e0 * e1 * e2) = -(e0 * e2) := by cl31_decide
+
+/-- Exact complex up/down Yukawa decomposition of the 4D neutral subspace `A₀(B)`:
+`P_↑ R_{e1} = (1/2) R_{e1 - e0e2}`, `i_eff P_↑ R_{e1} = (1/2) R_{e2 + e0e1}`,
+`P_↓ R_{e1} = (1/2) R_{e1 + e0e2}`, `i_eff P_↓ R_{e1} = (1/2) R_{e2 - e0e1}`,
+with norm identity `v₀² = (|y_u|² + |y_d|²) / 2`. -/
+theorem A0_complex_yukawa_decomp (ryu iyu ryd iyd : ℝ) (X : Cl31) :
+    P_up (R e1 X) = (1 / 2 : ℝ) • R (e1 - e0 * e2) X ∧
+    i_eff (P_up (R e1 X)) = (1 / 2 : ℝ) • R (e2 + e0 * e1) X ∧
+    P_dn (R e1 X) = (1 / 2 : ℝ) • R (e1 + e0 * e2) X ∧
+    i_eff (P_dn (R e1 X)) = (1 / 2 : ℝ) • R (e2 - e0 * e1) X ∧
+    (((ryu + ryd) / 2) ^ 2 + ((iyu + iyd) / 2) ^ 2 +
+     ((iyu - iyd) / 2) ^ 2 + ((ryd - ryu) / 2) ^ 2 =
+     (ryu ^ 2 + iyu ^ 2 + ryd ^ 2 + iyd ^ 2) / 2) := by
+  have hup : P_up (R e1 X) = (1 / 2 : ℝ) • R (e1 - e0 * e2) X := by
+    unfold P_up; rw [J3_eq]; unfold R
+    rw [Matrix.mul_sub, smul_sub, Matrix.mul_assoc, e1_mul_e012, Matrix.mul_neg, smul_neg]
+    ext i j; simp; ring
+  have hdn : P_dn (R e1 X) = (1 / 2 : ℝ) • R (e1 + e0 * e2) X := by
+    unfold P_dn; rw [J3_eq]; unfold R
+    rw [Matrix.mul_add, smul_add, Matrix.mul_assoc, e1_mul_e012, Matrix.mul_neg, smul_neg]
+    ext i j; simp
+  refine ⟨hup, ?_, hdn, ?_, by ring⟩
+  · rw [hup]; unfold i_eff R
+    rw [Matrix.smul_mul, Matrix.mul_assoc, Matrix.sub_mul, e1_mul_B, e02_mul_B, sub_neg_eq_add]
+  · rw [hdn]; unfold i_eff R
+    rw [Matrix.smul_mul, Matrix.mul_assoc, Matrix.add_mul, e1_mul_B, e02_mul_B, ← sub_eq_add_neg]
+
+/-- **Exact Type-I Seesaw Gauge-Singlet Protection on `V_{R,↑}`**:
+In the lepton sector (`y₀ = -1/2`), every operator `M_R = P_Ru ∘ O ∘ P_Ru` supported on the
+sterile right-handed neutrino sector commutes identically with `T_L^a`, `Y`, `Q`, and `Q_Z`
+(when `O` is linear and vanishes at `0`), leaving `M_γ² = 0` and tree-level `ρ = 1` strictly
+undisturbed for arbitrary Majorana scale `M_R`. -/
+theorem seesaw_singlet_comm_electroweak (O : Cl31 → Cl31) (hO0 : O 0 = 0)
+    (sw2 : ℝ) (X : Cl31) :
+    let MR (Y : Cl31) := P_Ru (O (P_Ru Y))
+    T_L1 (MR X) = MR (T_L1 X) ∧
+    T_L2 (MR X) = MR (T_L2 X) ∧
+    T_L3 (MR X) = MR (T_L3 X) ∧
+    Y_op (-(1 / 2 : ℝ)) (MR X) = MR (Y_op (-(1 / 2 : ℝ)) X) ∧
+    Q_op (-(1 / 2 : ℝ)) (MR X) = MR (Q_op (-(1 / 2 : ℝ)) X) ∧
+    Q_Z sw2 (-(1 / 2 : ℝ)) (MR X) = MR (Q_Z sw2 (-(1 / 2 : ℝ)) X) := by
+  dsimp only
+  have hPRu_zero : P_Ru 0 = 0 := by
+    unfold P_Ru P_R P_up Gamma5 L R; rw [J3_eq]; unfold R; simp
+  have hPRu_TL1 : P_Ru (T_L1 X) = 0 := by
+    unfold P_Ru T_L1; rw [← P_L_comm_P_up, P_R_P_L]
+  have hPRu_TL2 : P_Ru (T_L2 X) = 0 := by
+    unfold P_Ru T_L2; rw [← P_L_comm_P_up, P_R_P_L]
+  have hPRu_TL3 : P_Ru (T_L3 X) = 0 := by
+    unfold P_Ru T_L3; rw [← P_L_comm_P_up, P_R_P_L]
+  have hPRu_J3 : P_Ru (J3 X) = (1 / 2 : ℝ) • P_Ru X := by
+    have h1 : P_up (J3 X) = (1 / 2 : ℝ) • P_up X := by
+      unfold P_up; rw [J3_sq]; ext i j; simp; ring
+    unfold P_Ru; rw [h1]; unfold P_R; rw [Gamma5_smul, ← smul_add]
+  have hPRu_Q : P_Ru (Q_op (-(1 / 2 : ℝ)) X) = 0 := by
+    have hadd : ∀ A B : Cl31, P_Ru (A + B) = P_Ru A + P_Ru B := by
+      intro A B; unfold P_Ru P_R P_up
+      have hJ3_add : J3 (A + B) = J3 A + J3 B := by
+        rw [J3_eq, J3_eq, J3_eq]; unfold R; rw [Matrix.add_mul, smul_add]
+      have hre : (1 / 2 : ℝ) • (A + B) + J3 (A + B) =
+                 ((1 / 2 : ℝ) • A + J3 A) + ((1 / 2 : ℝ) • B + J3 B) := by
+        rw [hJ3_add, smul_add]; abel
+      rw [hre, Gamma5_add]; ext i j; simp; ring
+    have hsmul : ∀ (c : ℝ) (A : Cl31), P_Ru (c • A) = c • P_Ru A := by
+      intro c A; unfold P_Ru P_R P_up
+      have hJ3_smul : J3 (c • A) = c • J3 A := by
+        rw [J3_eq, J3_eq]; unfold R; rw [Matrix.smul_mul, smul_comm]
+      have hre : (1 / 2 : ℝ) • (c • A) + J3 (c • A) = c • ((1 / 2 : ℝ) • A + J3 A) := by
+        rw [hJ3_smul, smul_comm (1 / 2 : ℝ) c, ← smul_add]
+      rw [hre, Gamma5_smul, ← smul_add, smul_comm]
+    unfold Q_op; rw [hadd, hsmul, hPRu_J3]; ext i j; simp
+  have hPRu_sub : ∀ A B : Cl31, P_Ru (A - B) = P_Ru A - P_Ru B := by
+    intro A B; unfold P_Ru P_R P_up
+    have hJ3_sub : J3 (A - B) = J3 A - J3 B := by
+      rw [J3_eq, J3_eq, J3_eq]; unfold R; rw [Matrix.sub_mul, smul_sub]
+    have hre : (1 / 2 : ℝ) • (A - B) + J3 (A - B) =
+               ((1 / 2 : ℝ) • A + J3 A) - ((1 / 2 : ℝ) • B + J3 B) := by
+      rw [hJ3_sub, smul_sub]; abel
+    rw [hre, Gamma5_sub]; ext i j; simp; ring
+  have hPRu_smul : ∀ (c : ℝ) (A : Cl31), P_Ru (c • A) = c • P_Ru A := by
+    intro c A; unfold P_Ru P_R P_up
+    have hJ3_smul : J3 (c • A) = c • J3 A := by
+      rw [J3_eq, J3_eq]; unfold R; rw [Matrix.smul_mul, smul_comm]
+    have hre : (1 / 2 : ℝ) • (c • A) + J3 (c • A) = c • ((1 / 2 : ℝ) • A + J3 A) := by
+      rw [hJ3_smul, smul_comm (1 / 2 : ℝ) c, ← smul_add]
+    rw [hre, Gamma5_smul, ← smul_add, smul_comm]
+  have hPRu_Y : P_Ru (Y_op (-(1 / 2 : ℝ)) X) = 0 := by
+    have hgn : Y_op (-(1 / 2 : ℝ)) X = Q_op (-(1 / 2 : ℝ)) X - T_L3 X := by
+      have h := gell_mann_nishijima (-(1 / 2 : ℝ)) X
+      exact eq_sub_of_add_eq' h
+    rw [hgn, hPRu_sub, hPRu_Q, hPRu_TL3, sub_zero]
+  have hPRu_QZ : P_Ru (Q_Z sw2 (-(1 / 2 : ℝ)) X) = 0 := by
+    unfold Q_Z; rw [hPRu_sub, hPRu_smul, hPRu_TL3, hPRu_Q, smul_zero, sub_zero]
+  have hst := nu_R_sterile sw2 (O (P_Ru X))
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hst.1, hPRu_TL1, hO0, hPRu_zero]
+  · rw [hst.2.1, hPRu_TL2, hO0, hPRu_zero]
+  · rw [hst.2.2.1, hPRu_TL3, hO0, hPRu_zero]
+  · rw [hst.2.2.2.1, hPRu_Y, hO0, hPRu_zero]
+  · rw [hst.2.2.2.2.1, hPRu_Q, hO0, hPRu_zero]
+  · rw [hst.2.2.2.2.2, hPRu_QZ, hO0, hPRu_zero]
+
+/-- Exact one-loop RG algebraic elimination from `α₁(Λ_U) = α₂(Λ_U) = α_U` (`sin²θ_W(Λ_U) = 3/8`):
+given `a1 = aU + b1 * s`, `a2 = aU + b2 * s`, `aem = (5/3) * a1 + a2`, and `s = t / (2π)`,
+we have `a2 / aem = 3/8 - (5/8) * (b1 - b2) * s / aem`. -/
+theorem one_loop_sin2_theta_w_elimination (aU b1 b2 s aem : ℝ) (haem : aem ≠ 0)
+    (haem_eq : aem = (5 / 3 : ℝ) * (aU + b1 * s) + (aU + b2 * s)) :
+    (aU + b2 * s) / aem = 3 / 8 - (5 / 8 : ℝ) * (b1 - b2) * s / aem := by
+  field_simp [haem]
+  linarith [haem_eq]
+
 end DoubleSpacetimeTheory.WeakAlgebra
 
 end

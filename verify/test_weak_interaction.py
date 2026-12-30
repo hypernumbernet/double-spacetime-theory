@@ -35,12 +35,15 @@ from calc.mhd_pulsar import R0_OVER_LG, reference_star
 from calc.weak_interaction import (
     ALPHA_0,
     U_CRIT,
+    a0_complex_yukawa_op,
     acomm,
     admissible_delta_n,
     anticentralizer_b_basis,
     barrier_crossing_metrics,
+    barrier_matter_locking_max_mixing,
     barrier_neutrino_oscillation_metrics,
     centralizer_dimension,
+    ckm_matrix,
     cl31_basis,
     comm,
     conj_lr,
@@ -48,19 +51,24 @@ from calc.weak_interaction import (
     electroweak_mass_matrix,
     electroweak_ops,
     generation_anomaly_summary,
+    hyper_k_branch_a2_yields,
     hypercharge_op,
+    jarlskog_from_yukawa,
     lattice_half_turn_omega,
     layer2_spectral_split,
     left_op,
     mod2_noncommuting_pair,
     neutral_current_op,
+    one_loop_ew_rg_running,
     p_weak_operator,
     pauli_matrices,
     phi_m2c,
     psi_cl31,
     right_op,
+    signed_time_msw_gradient_profile,
     sn1987a_chirality_benchmark,
     two_pathway_cp_asymmetry,
+    type_i_seesaw_masses,
     vela_cooling_zones,
     vela_glitch_budget,
     weak_bimodule_ops,
@@ -643,3 +651,129 @@ def test_signed_time_neutrino_dispersion_and_barrier_oscillations() -> None:
     m_sol = barrier_neutrino_oscillation_metrics(3.0, 1_000_001, energy_mev=15.0, delta_m2_ev2=7.5e-5, cos_2theta=0.39)
     assert_rel_close(m_sol.dphi_vac_numeric_rad, 0.02806, rel_tol=1e-3)
     assert_rel_close(m_sol.rho_msw_flat_kgm3, 2.555e4, rel_tol=1e-2)
+
+
+def test_three_generation_yukawa_gim_and_jarlskog_invariant() -> None:
+    """Verify A_0(B) complex up/down splitting, GIM zero-FCNC, N_g=2 real det, and Jarlskog identity."""
+    b = cl31_basis()
+    ops = weak_bimodule_ops(b)
+    e1, e2, e01, e02 = anticentralizer_b_basis(b)[0]
+
+    # Exact complex up/down Yukawa basis inside A_0(B)
+    re1 = right_op(e1)
+    assert_abs_close(ops.p_up @ re1, 0.5 * right_op(e1 - e02))
+    assert_abs_close(ops.i_eff @ (ops.p_up @ re1), 0.5 * right_op(e2 + e01))
+    assert_abs_close(ops.p_dn @ re1, 0.5 * right_op(e1 + e02))
+    assert_abs_close(ops.i_eff @ (ops.p_dn @ re1), 0.5 * right_op(e2 - e01))
+
+    y_u_s = 1.3 - 0.7j
+    y_d_s = -0.5 + 0.9j
+    a0 = a0_complex_yukawa_op(y_u_s, y_d_s, b)
+    expected_op = (
+        (y_u_s.real * ops.p_up + y_u_s.imag * (ops.i_eff @ ops.p_up))
+        + (y_d_s.real * ops.p_dn + y_d_s.imag * (ops.i_eff @ ops.p_dn))
+    ) @ re1
+    assert_abs_close(right_op(a0), expected_op)
+    # Exact norm identity: v_0^2 = (1/4) Tr(A_0^T A_0) = (|y_u|^2 + |y_d|^2) / 2
+    assert_abs_close(0.25 * float(np.trace(a0.T @ a0)), 0.5 * (abs(y_u_s) ** 2 + abs(y_d_s) ** 2))
+
+    # Three-generation CKM, GIM neutrality, and exact Jarlskog determinant det([H_u, H_d]) = 2 i J_CP Delta_u Delta_d
+    th12, th23, th13, delta_km = 0.22736, 0.04182, 0.00369, 1.144
+    v_ckm = ckm_matrix(th12, th23, th13, delta_km)
+    _assert_complex_close(v_ckm.conj().T @ v_ckm, np.eye(3))
+    j_expected = (
+        math.cos(th12)
+        * math.cos(th23)
+        * (math.cos(th13) ** 2)
+        * math.sin(th12)
+        * math.sin(th23)
+        * math.sin(th13)
+        * math.sin(delta_km)
+    )
+    assert_rel_close(j_expected, 3.081e-5, rel_tol=1e-3)
+
+    rng = np.random.default_rng(2027)
+
+    def _rand_u(n: int) -> np.ndarray:
+        z = rng.normal(size=(n, n)) + 1.0j * rng.normal(size=(n, n))
+        q, r = np.linalg.qr(z)
+        d = np.diag(r)
+        return q * (d / np.abs(d))
+
+    u_ul = _rand_u(3)
+    u_dl = u_ul @ v_ckm
+    m_u = np.array([0.00216, 1.27, 172.69])
+    m_d = np.array([0.00467, 0.0934, 4.18])
+    y_u = u_ul @ np.diag(m_u) @ _rand_u(3).conj().T
+    y_d = u_dl @ np.diag(m_d) @ _rand_u(3).conj().T
+    det_c, du, dd, j_cp = jarlskog_from_yukawa(y_u, y_d)
+    assert_abs_close(float(np.real(det_c)) / (2.0 * du * dd), 0.0, abs_tol=1e-10)
+    assert_rel_close(j_cp, j_expected, rel_tol=1e-6)
+
+    # N_g = 2 symbolic check: det([H_u, H_d]) is strictly real (zero CP-odd imaginary part)
+    a1, a2, b1, b2, th, phi = sp.symbols("a1 a2 b1 b2 th phi", real=True)
+    v2 = sp.Matrix([[sp.cos(th), sp.sin(th) * sp.exp(sp.I * phi)], [-sp.sin(th) * sp.exp(-sp.I * phi), sp.cos(th)]])
+    c2 = sp.diag(a1, a2) * (v2 * sp.diag(b1, b2) * v2.H) - (v2 * sp.diag(b1, b2) * v2.H) * sp.diag(a1, a2)
+    assert sp.simplify(c2.det() - sp.Rational(1, 4) * (a1 - a2) ** 2 * (b1 - b2) ** 2 * sp.sin(2 * th) ** 2) == 0
+
+
+def test_one_loop_rg_running_and_seesaw_singlet_protection() -> None:
+    """Verify 1-loop sin^2(theta_W) running from 3/8 and Type-I seesaw singlet protection on V_{R,up}."""
+    rg1 = one_loop_ew_rg_running(n_higgs=1)
+    rg2 = one_loop_ew_rg_running(n_higgs=2)
+
+    assert_abs_close(rg1.b1 - rg1.b2, 109.0 / 15.0)
+    assert_abs_close(rg2.b1 - rg2.b2, 36.0 / 5.0)
+    # Direct desert running from Planck or DST charge scale ell_Q overshoots observed 0.23122
+    assert_rel_close(rg1.sw2_from_planck, 0.1522, rel_tol=2e-3)
+    assert_rel_close(rg1.sw2_from_charge_scale, 0.1383, rel_tol=2e-3)
+    assert_rel_close(rg2.sw2_from_planck, 0.1543, rel_tol=2e-3)
+    assert_rel_close(rg2.sw2_from_charge_scale, 0.1405, rel_tol=2e-3)
+    # Exact alpha_1 = alpha_2 meeting scale lies in the 10^13 GeV Type-I seesaw band
+    assert_rel_close(rg1.lambda_12_gev, 1.031e13, rel_tol=5e-3)
+    assert_rel_close(rg2.lambda_12_gev, 1.305e13, rel_tol=5e-3)
+    # Full 8D bidoublet (N_H = 2) shifts 3-coupling unification closer to observation
+    assert_rel_close(rg1.sw2_three_unif, 0.2076, rel_tol=2e-3)
+    assert_rel_close(rg2.sw2_three_unif, 0.2115, rel_tol=2e-3)
+    assert rg2.sw2_three_unif > rg1.sw2_three_unif
+
+    # Type-I seesaw gauge-singlet protection on V_{R,up} in lepton sector (y_0 = -1/2)
+    ops = weak_bimodule_ops()
+    ew = electroweak_ops(ops)
+    y_lep = hypercharge_op(-0.5, ops)
+    q_lep = electric_charge_op(-0.5, ops)
+    qz_lep = neutral_current_op(0.23122, -0.5, ops)
+    rng = np.random.default_rng(314)
+    m_maj = ops.p_ru @ rng.normal(size=(16, 16)) @ ops.p_ru
+    z16 = np.zeros((16, 16))
+    for gen in (ew.t_l1, ew.t_l2, ew.t_l3, y_lep, q_lep, qz_lep):
+        assert_abs_close(comm(gen, m_maj), z16)
+
+    # Seesaw eigenvalue product |m_light * m_heavy| = m_D^2 and sub-eV light neutrino at M_R = Lambda_12
+    m_light, m_heavy = type_i_seesaw_masses(m_d=25.0, m_r=rg2.lambda_12_gev)
+    assert_rel_close(m_light * m_heavy, 25.0**2, rel_tol=1e-12)
+    assert 0.03e-9 < m_light < 0.07e-9  # ~0.048 eV in GeV
+
+
+def test_signed_time_msw_adiabaticity_barrier_locking_and_hk_yields() -> None:
+    """Verify signed-time MSW gradient profile, dense barrier locking, and HK Branch A2 yields."""
+    rows = signed_time_msw_gradient_profile(mass_solar=3.0)
+    # Near barrier (r = 2.42, 2.50, 3.0 km), geometric |dln|Omega|/dr| dominates over 3/r
+    assert_rel_close(rows[0].geom_over_density_ratio, 351.0, rel_tol=2e-2)
+    assert_rel_close(rows[1].geom_over_density_ratio, 9.93, rel_tol=2e-2)
+    assert_rel_close(rows[2].geom_over_density_ratio, 1.505, rel_tol=2e-2)
+    # In the outer MSW envelope (r = 500, 5000 km), geometric correction is <= 3e-3
+    assert_rel_close(rows[6].geom_over_density_ratio, 2.95e-3, rel_tol=2e-2)
+    assert_rel_close(rows[7].geom_over_density_ratio, 2.95e-4, rel_tol=2e-2)
+
+    # Dense barrier matter locking: max sin^2(2 theta_m) < 1e-10
+    max_mix, phi_msw = barrier_matter_locking_max_mixing(mass_solar=3.0, n_lattice=1_000_001)
+    assert max_mix < 1.0e-10
+    assert phi_msw > 1.0e9
+
+    # Hyper-Kamiokande 187 kton Galactic (10 kpc) Branch A2 IBD event yields
+    yields = hyper_k_branch_a2_yields(distance_kpc=10.0, delta_e2_j=3.0e46)
+    assert_rel_close(yields[0].events_equipartition, 3.89e4, rel_tol=2e-2)
+    assert_rel_close(yields[1].events_equipartition, 6.98e4, rel_tol=2e-2)
+    assert_rel_close(yields[2].events_equipartition, 1.01e5, rel_tol=2e-2)
+    assert_rel_close(yields[2].events_barnue_dominated, 3.02e5, rel_tol=2e-2)

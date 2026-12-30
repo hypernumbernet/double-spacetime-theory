@@ -455,6 +455,131 @@ def two_pathway_cp_asymmetry(
 
 
 # ==============================================================================
+# Three-generation Yukawa / Jarlskog CP invariant, Type-I seesaw, and 1-loop RG
+# ==============================================================================
+
+
+def a0_complex_yukawa_op(
+    y_u: complex,
+    y_d: complex,
+    basis: Cl31Basis | None = None,
+) -> np.ndarray:
+    """Construct neutral Yukawa element ``A_0 in A_0(B)`` from complex ``(y_u, y_d)``."""
+    b = cl31_basis() if basis is None else basis
+    e1, e2, e01, e02 = anticentralizer_b_basis(b)[0]
+    c1 = 0.5 * (y_u.real + y_d.real)
+    c2 = 0.5 * (y_u.imag + y_d.imag)
+    c3 = 0.5 * (y_u.imag - y_d.imag)
+    c4 = 0.5 * (y_d.real - y_u.real)
+    return c1 * e1 + c2 * e2 + c3 * e01 + c4 * e02
+
+
+def ckm_matrix(theta12: float, theta23: float, theta13: float, delta_km: float) -> np.ndarray:
+    """Standard 3-generation unitary CKM mixing matrix."""
+    c12, s12 = math.cos(theta12), math.sin(theta12)
+    c23, s23 = math.cos(theta23), math.sin(theta23)
+    c13, s13 = math.cos(theta13), math.sin(theta13)
+    eid = np.exp(1.0j * delta_km)
+    return np.array(
+        [
+            [c12 * c13, s12 * c13, s13 * np.conj(eid)],
+            [-s12 * c23 - c12 * s23 * s13 * eid, c12 * c23 - s12 * s23 * s13 * eid, s23 * c13],
+            [s12 * s23 - c12 * c23 * s13 * eid, -c12 * s23 - s12 * c23 * s13 * eid, c23 * c13],
+        ],
+        dtype=complex,
+    )
+
+
+def jarlskog_from_yukawa(
+    y_u: np.ndarray,
+    y_d: np.ndarray,
+) -> tuple[complex, float, float, float]:
+    """Return ``(det([H_u, H_d]), Delta_u, Delta_d, J_CP)`` for 3x3 complex Yukawa matrices."""
+    h_u = y_u @ y_u.conj().T
+    h_d = y_d @ y_d.conj().T
+    det_comm = complex(np.linalg.det(h_u @ h_d - h_d @ h_u))
+    u_sq = np.sort(np.linalg.eigvalsh(h_u))
+    d_sq = np.sort(np.linalg.eigvalsh(h_d))
+    delta_u = float((u_sq[2] - u_sq[1]) * (u_sq[2] - u_sq[0]) * (u_sq[1] - u_sq[0]))
+    delta_d = float((d_sq[2] - d_sq[1]) * (d_sq[2] - d_sq[0]) * (d_sq[1] - d_sq[0]))
+    j_cp = float(np.imag(det_comm) / (2.0 * delta_u * delta_d))
+    return (det_comm, delta_u, delta_d, j_cp)
+
+
+@dataclass(frozen=True)
+class OneLoopRGResult:
+    """One-loop electroweak RG running from DST's algebraic ``sin^2(theta_W) = 3/8``."""
+
+    n_higgs: int
+    b1: float
+    b2: float
+    b3: float
+    lambda_12_gev: float
+    alpha_u_inv_12: float
+    sw2_three_unif: float
+    lambda_gut_gev: float
+    sw2_from_planck: float
+    sw2_from_charge_scale: float
+
+
+def one_loop_ew_rg_running(
+    n_higgs: int = 2,
+    n_gen: int = 3,
+    m_z_gev: float = 91.1876,
+    alpha_em_inv_mz: float = 127.951,
+    alpha_s_mz: float = 0.1180,
+    sw2_obs_mz: float = 0.23122,
+) -> OneLoopRGResult:
+    """Evaluate 1-loop RG evolution of ``sin^2(theta_W)`` from ``3/8`` down to ``M_Z``."""
+    codata = load_codata()
+    hbar_c_gev_m = 1.973269804e-16
+    ell_p = math.sqrt(codata.hbar * codata.G / (codata.c_light**3))
+    ell_q = math.sqrt(codata.alpha) * ell_p
+    lambda_p = hbar_c_gev_m / ell_p
+    lambda_q = hbar_c_gev_m / ell_q
+
+    alpha_em = 1.0 / alpha_em_inv_mz
+    b1 = (4.0 / 3.0) * n_gen + 0.1 * n_higgs
+    b2 = -(22.0 / 3.0) + (4.0 / 3.0) * n_gen + (n_higgs / 6.0)
+    b3 = -11.0 + (4.0 / 3.0) * n_gen
+
+    slope = (5.0 / (16.0 * math.pi)) * alpha_em * (b1 - b2)
+    t_12 = (0.375 - sw2_obs_mz) / slope
+    lambda_12 = m_z_gev * math.exp(t_12)
+    alpha_u_inv = (sw2_obs_mz / alpha_em) - (b2 / (2.0 * math.pi)) * t_12
+
+    sw2_3u = ((3.0 / 5.0) * (b2 - b3) + (b1 - b2) * (alpha_em / alpha_s_mz)) / (
+        (b1 - b2) + (8.0 / 5.0) * (b2 - b3)
+    )
+    t_gut = (0.375 - sw2_3u) / slope
+    lambda_gut = m_z_gev * math.exp(t_gut)
+
+    sw2_planck = 0.375 - slope * math.log(lambda_p / m_z_gev)
+    sw2_charge = 0.375 - slope * math.log(lambda_q / m_z_gev)
+
+    return OneLoopRGResult(
+        n_higgs=n_higgs,
+        b1=b1,
+        b2=b2,
+        b3=b3,
+        lambda_12_gev=lambda_12,
+        alpha_u_inv_12=alpha_u_inv,
+        sw2_three_unif=sw2_3u,
+        lambda_gut_gev=lambda_gut,
+        sw2_from_planck=sw2_planck,
+        sw2_from_charge_scale=sw2_charge,
+    )
+
+
+def type_i_seesaw_masses(m_d: float, m_r: float) -> tuple[float, float]:
+    """Return ``(m_light, m_heavy)`` magnitudes for a Type-I seesaw pair ``(m_D, M_R)``."""
+    disc = math.sqrt(m_r**2 + 4.0 * m_d**2)
+    m_heavy = 0.5 * (m_r + disc)
+    m_light = (m_d**2) / m_heavy
+    return (m_light, m_heavy)
+
+
+# ==============================================================================
 # Discrete dual lattice (4 ∤ N) & half-turn T_{1/2}
 # ==============================================================================
 
@@ -755,6 +880,126 @@ def barrier_neutrino_oscillation_metrics(
     )
 
 
+@dataclass(frozen=True)
+class MSWGradientRow:
+    """Comparison of geometric ``|d ln|Omega|/dr|`` against power-law density gradient ``3/r``."""
+
+    radius_m: float
+    u: float
+    omega: float
+    dln_omega_dr: float
+    geom_over_density_ratio: float
+
+
+def signed_time_msw_gradient_profile(
+    mass_solar: float = 3.0,
+    radii_km: Sequence[float] = (2.42, 2.50, 3.0, 5.0, 10.0, 50.0, 500.0, 5000.0),
+    density_power: float = 3.0,
+) -> tuple[MSWGradientRow, ...]:
+    """Evaluate the signed-time geometric MSW gradient ``d ln|Omega|/dr`` across Layer 1."""
+    star = reference_star(mass_solar)
+    rows: list[MSWGradientRow] = []
+    for r_km in radii_km:
+        r_m = r_km * 1.0e3
+        u_val = star.ell_g / r_m
+        om = float(field_omega(u_val))
+        dr = r_m * 1.0e-6
+        om_p = float(field_omega(star.ell_g / (r_m + dr)))
+        om_m = float(field_omega(star.ell_g / (r_m - dr)))
+        dln_om = (math.log(abs(om_p)) - math.log(abs(om_m))) / (2.0 * dr)
+        rows.append(
+            MSWGradientRow(
+                radius_m=r_m,
+                u=u_val,
+                omega=om,
+                dln_omega_dr=dln_om,
+                geom_over_density_ratio=abs(dln_om) / (density_power / r_m),
+            )
+        )
+    return tuple(rows)
+
+
+def barrier_matter_locking_max_mixing(
+    mass_solar: float = 3.0,
+    n_lattice: int = 1_000_001,
+    energy_mev: float = 15.0,
+    delta_m2_ev2: float = 2.5e-3,
+    theta_rad: float = 0.15,
+    rho_r0_kgm3: float = 1.0e15,
+    y_e: float = 0.3,
+    r_max_km: float = 50.0,
+    n_grid: int = 5_000,
+) -> tuple[float, float]:
+    """Return ``(max sin^2(2 theta_m), barrier MSW matter phase [rad])`` over ``[r_0+x_min, r_max]``."""
+    star = reference_star(mass_solar)
+    r0 = R0_OVER_LG * star.ell_g
+    sin_d = math.sin(admissible_delta_n(n_lattice))
+    x_min = (star.ell_g / ALPHA_0) * sin_d
+
+    hbar_c_gev_m = 1.973269804e-16
+    g_f_gev_m2 = 1.1663788e-5
+    m_u_kg = 1.66053906660e-27
+
+    e_gev = energy_mev * 1.0e-3
+    dm2_gev2 = delta_m2_ev2 * 1.0e-18
+    omega_vac = dm2_gev2 / (2.0 * e_gev * hbar_c_gev_m)
+
+    r_grid = r0 + np.geomspace(x_min, r_max_km * 1.0e3 - r0, n_grid)
+    om_grid = np.maximum(np.abs(field_omega(star.ell_g / r_grid)), sin_d)
+    rho_grid = rho_r0_kgm3 * (r0 / r_grid) ** 3
+    ne_grid = y_e * rho_grid / m_u_kg
+    v_cc_gev = math.sqrt(2.0) * g_f_gev_m2 * (hbar_c_gev_m**3) * ne_grid
+    omega_mat = v_cc_gev / (hbar_c_gev_m * om_grid)
+
+    sin2_2thm = (omega_vac * math.sin(2.0 * theta_rad)) ** 2 / (
+        (omega_vac * math.cos(2.0 * theta_rad) - omega_mat) ** 2
+        + (omega_vac * math.sin(2.0 * theta_rad)) ** 2
+    )
+    mask_bar = r_grid <= r0 + 0.5 * star.ell_g
+    phi_msw_bar = _trapz(omega_mat[mask_bar], r_grid[mask_bar])
+    return (float(np.max(sin2_2thm)), phi_msw_bar)
+
+
+@dataclass(frozen=True)
+class HKBranchYield:
+    """Hyper-Kamiokande IBD event yield forecast for a Galactic delayed secondary burst."""
+
+    energy_mev: float
+    sigma_ibd_m2: float
+    events_equipartition: float
+    events_barnue_dominated: float
+
+
+def hyper_k_branch_a2_yields(
+    distance_kpc: float = 10.0,
+    delta_e2_j: float = 3.0e46,
+    fiducial_kton: float = 187.0,
+    energies_mev: Sequence[float] = (15.0, 25.0, 35.0),
+) -> tuple[HKBranchYield, ...]:
+    """Compute Hyper-Kamiokande IBD event yields for Branch A2 (vs 0 for Branch A1)."""
+    codata = load_codata()
+    n_protons = (fiducial_kton * 1.0e6 / 0.018015) * 2.0 * codata.n_a
+    dist_m = distance_kpc * 3.085677581491367e19
+    mev_j = 1.0e6 * codata.e_charge
+    rows: list[HKBranchYield] = []
+    for e_mev in energies_mev:
+        e_e = e_mev - 1.293
+        p_e = math.sqrt(e_e**2 - 0.511**2)
+        sigma_m2 = 9.52e-48 * e_e * p_e
+        n_nu_eq = (delta_e2_j / 6.0) / (e_mev * mev_j)
+        fluence_eq = n_nu_eq / (4.0 * math.pi * (dist_m**2))
+        ev_eq = n_protons * fluence_eq * sigma_m2
+        rows.append(
+            HKBranchYield(
+                energy_mev=e_mev,
+                sigma_ibd_m2=sigma_m2,
+                events_equipartition=ev_eq,
+                events_barnue_dominated=3.0 * ev_eq,
+            )
+        )
+    return tuple(rows)
+
+
 # ==============================================================================
 # Benchmark 3: Vela-class non-rotating pulsar cooling and glitch budget
 # ==============================================================================
@@ -916,7 +1161,10 @@ __all__ = [
     "ElectroweakMassSpectrum",
     "ElectroweakOps",
     "GenerationAnomalySummary",
+    "HKBranchYield",
     "Layer2SpectralRow",
+    "MSWGradientRow",
+    "OneLoopRGResult",
     "SEC_PER_YEAR",
     "SN1987ABenchmark",
     "SN1987ARow",
@@ -924,12 +1172,15 @@ __all__ = [
     "VelaCoolingZone",
     "VelaGlitchBudget",
     "WeakBimoduleOps",
+    "a0_complex_yukawa_op",
     "acomm",
     "admissible_delta_n",
     "anticentralizer_b_basis",
     "barrier_crossing_metrics",
+    "barrier_matter_locking_max_mixing",
     "barrier_neutrino_oscillation_metrics",
     "centralizer_dimension",
+    "ckm_matrix",
     "cl31_basis",
     "comm",
     "conj_lr",
@@ -937,12 +1188,15 @@ __all__ = [
     "electroweak_mass_matrix",
     "electroweak_ops",
     "generation_anomaly_summary",
+    "hyper_k_branch_a2_yields",
     "hypercharge_op",
+    "jarlskog_from_yukawa",
     "lattice_half_turn_omega",
     "layer2_spectral_split",
     "left_op",
     "mod2_noncommuting_pair",
     "neutral_current_op",
+    "one_loop_ew_rg_running",
     "p_weak_operator",
     "pauli_matrices",
     "phi_m2c",
@@ -950,8 +1204,10 @@ __all__ = [
     "q_durca",
     "q_murca",
     "right_op",
+    "signed_time_msw_gradient_profile",
     "sn1987a_chirality_benchmark",
     "two_pathway_cp_asymmetry",
+    "type_i_seesaw_masses",
     "vela_cooling_zones",
     "vela_glitch_budget",
     "weak_bimodule_ops",
