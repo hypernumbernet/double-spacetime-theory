@@ -1,0 +1,521 @@
+[[quantity]]
+id = "La_I1"
+ion = "La I"
+quantity = "I1"
+value = "5.5769"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I2"
+ion = "La II"
+quantity = "I2"
+value = "11.18496"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I3"
+ion = "La III"
+quantity = "I3"
+value = "19.1773"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I4"
+ion = "La IV"
+quantity = "I4"
+value = "49.95"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I5"
+ion = "La V"
+quantity = "I5"
+value = "61.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I6"
+ion = "La VI"
+quantity = "I6"
+value = "74.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I7"
+ion = "La VII"
+quantity = "I7"
+value = "88.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I8"
+ion = "La VIII"
+quantity = "I8"
+value = "105.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I9"
+ion = "La IX"
+quantity = "I9"
+value = "119.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I10"
+ion = "La X"
+quantity = "I10"
+value = "151.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I11"
+ion = "La XI"
+quantity = "I11"
+value = "168.77"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I12"
+ion = "La XII"
+quantity = "I12"
+value = "275.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I13"
+ion = "La XIII"
+quantity = "I13"
+value = "303.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I14"
+ion = "La XIV"
+quantity = "I14"
+value = "332.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I15"
+ion = "La XV"
+quantity = "I15"
+value = "364.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I16"
+ion = "La XVI"
+quantity = "I16"
+value = "393.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I17"
+ion = "La XVII"
+quantity = "I17"
+value = "431.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I18"
+ion = "La XVIII"
+quantity = "I18"
+value = "464.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I19"
+ion = "La XIX"
+quantity = "I19"
+value = "498.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I20"
+ion = "La XX"
+quantity = "I20"
+value = "533.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I21"
+ion = "La XXI"
+quantity = "I21"
+value = "566.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I22"
+ion = "La XXII"
+quantity = "I22"
+value = "696.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I23"
+ion = "La XXIII"
+quantity = "I23"
+value = "731.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I24"
+ion = "La XXIV"
+quantity = "I24"
+value = "770.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I25"
+ion = "La XXV"
+quantity = "I25"
+value = "806.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I26"
+ion = "La XXVI"
+quantity = "I26"
+value = "865.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I27"
+ion = "La XXVII"
+quantity = "I27"
+value = "906.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I28"
+ion = "La XXVIII"
+quantity = "I28"
+value = "995.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I29"
+ion = "La XXIX"
+quantity = "I29"
+value = "1039.09"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I30"
+ion = "La XXX"
+quantity = "I30"
+value = "1800.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I31"
+ion = "La XXXI"
+quantity = "I31"
+value = "1884.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I32"
+ion = "La XXXII"
+quantity = "I32"
+value = "1974.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I33"
+ion = "La XXXIII"
+quantity = "I33"
+value = "2069.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I34"
+ion = "La XXXIV"
+quantity = "I34"
+value = "2162.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I35"
+ion = "La XXXV"
+quantity = "I35"
+value = "2259.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I36"
+ion = "La XXXVI"
+quantity = "I36"
+value = "2377.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I37"
+ion = "La XXXVII"
+quantity = "I37"
+value = "2473.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I38"
+ion = "La XXXVIII"
+quantity = "I38"
+value = "2577.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I39"
+ion = "La XXXIX"
+quantity = "I39"
+value = "2674.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I40"
+ion = "La XL"
+quantity = "I40"
+value = "2950.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I41"
+ion = "La XLI"
+quantity = "I41"
+value = "3036.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I42"
+ion = "La XLII"
+quantity = "I42"
+value = "3133.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I43"
+ion = "La XLIII"
+quantity = "I43"
+value = "3222.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I44"
+ion = "La XLIV"
+quantity = "I44"
+value = "3416.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I45"
+ion = "La XLV"
+quantity = "I45"
+value = "3515.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I46"
+ion = "La XLVI"
+quantity = "I46"
+value = "3704.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I47"
+ion = "La XLVII"
+quantity = "I47"
+value = "3800.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I48"
+ion = "La XLVIII"
+quantity = "I48"
+value = "8669.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I49"
+ion = "La XLIX"
+quantity = "I49"
+value = "8898.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I50"
+ion = "La L"
+quantity = "I50"
+value = "9184.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I51"
+ion = "La LI"
+quantity = "I51"
+value = "9437.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I52"
+ion = "La LII"
+quantity = "I52"
+value = "10136.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I53"
+ion = "La LIII"
+quantity = "I53"
+value = "10426.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I54"
+ion = "La LIV"
+quantity = "I54"
+value = "10789.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I55"
+ion = "La LV"
+quantity = "I55"
+value = "11033.40"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I56"
+ion = "La LVI"
+quantity = "I56"
+value = "45145.00"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_I57"
+ion = "La LVII"
+quantity = "I57"
+value = "46245.77"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "La_EA"
+ion = "La-"
+quantity = "EA"
+value = "0.557546"
+unit = "eV"
+kind = "literature"
+cite = "blondel2020"

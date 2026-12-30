@@ -22719,3 +22719,733 @@ dst = "44614.940"
 method = "Dirac $1s_{1/2}$"
 ref = "Ba_I56"
 summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La-"
+quantity = "EA"
+dst = "0.715"
+method = "diffuse RHF ($24s+26p+20d+12f$, $5d^2 6s^2\\;^3F$, bound)"
+ref = "La_EA"
+summary = true
+
+[[row]]
+z = 57
+element = "La"
+ion = "La-"
+quantity = "EA"
+dst = "-0.0158"
+method = "diffuse RHF ($24s+26p+20d+12f$, $5d 6s^2 6p$, unbound)"
+ref = "La_EA"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La I"
+quantity = "I1"
+dst = "3.322"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,5d 6s^2$)"
+ref = "La_I1"
+summary = true
+
+[[row]]
+z = 57
+element = "La"
+ion = "La I"
+quantity = "I1"
+dst = "4.788"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,5d 6s^2$)"
+ref = "La_I1"
+summary = true
+
+[[row]]
+z = 57
+element = "La"
+ion = "La I"
+quantity = "I1"
+dst = "5.334"
+method = "4c DHF + $2\\times 2$ $5d\\{6s^2,6p^2\\}$ CI"
+ref = "La_I1"
+summary = true
+
+[[row]]
+z = 57
+element = "La"
+ion = "La II"
+quantity = "I2"
+dst = "10.776"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5d^2$)"
+ref = "La_I2"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La II"
+quantity = "I2"
+dst = "9.929"
+method = "4c DHF + Fokker Breit ($5d_{3/2}^2$)"
+ref = "La_I2"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La III"
+quantity = "I3"
+dst = "18.677"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5d^1$)"
+ref = "La_I3"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La III"
+quantity = "I3"
+dst = "18.202"
+method = "4c DHF + Fokker Breit ($5d_{3/2}$)"
+ref = "La_I3"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La IV"
+quantity = "I4"
+dst = "49.514"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^6$)"
+ref = "La_I4"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La IV"
+quantity = "I4"
+dst = "49.832"
+method = "5-channel $5p^2\\to(s',p',d',f')^2$ pair CI"
+ref = "La_I4"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La V"
+quantity = "I5"
+dst = "60.866"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^5$)"
+ref = "La_I5"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La VI"
+quantity = "I6"
+dst = "72.654"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^4$)"
+ref = "La_I6"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La VII"
+quantity = "I7"
+dst = "89.863"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^3$)"
+ref = "La_I7"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La VIII"
+quantity = "I8"
+dst = "102.681"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^2$)"
+ref = "La_I8"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La IX"
+quantity = "I9"
+dst = "115.873"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^1$)"
+ref = "La_I9"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La X"
+quantity = "I10"
+dst = "144.600"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^2$)"
+ref = "La_I10"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La X"
+quantity = "I10"
+dst = "145.876"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "La_I10"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La X"
+quantity = "I10"
+dst = "149.799"
+method = "4c DHF + Fokker Breit ($5s^2$)"
+ref = "La_I10"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XI"
+quantity = "I11"
+dst = "161.170"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^1$)"
+ref = "La_I11"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XI"
+quantity = "I11"
+dst = "166.909"
+method = "4c DHF + Fokker Breit ($5s_{1/2}$)"
+ref = "La_I11"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XII"
+quantity = "I12"
+dst = "278.603"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "La_I12"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XIII"
+quantity = "I13"
+dst = "305.544"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^9$)"
+ref = "La_I13"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XIV"
+quantity = "I14"
+dst = "335.148"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^8$)"
+ref = "La_I14"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XV"
+quantity = "I15"
+dst = "365.451"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^7$)"
+ref = "La_I15"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XVI"
+quantity = "I16"
+dst = "394.340"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^6$)"
+ref = "La_I16"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XVII"
+quantity = "I17"
+dst = "436.032"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^5$)"
+ref = "La_I17"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XVIII"
+quantity = "I18"
+dst = "466.438"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^4$)"
+ref = "La_I18"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XIX"
+quantity = "I19"
+dst = "499.601"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^3$)"
+ref = "La_I19"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XX"
+quantity = "I20"
+dst = "533.415"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^2$)"
+ref = "La_I20"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXI"
+quantity = "I21"
+dst = "565.651"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^1$)"
+ref = "La_I21"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXII"
+quantity = "I22"
+dst = "694.039"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^6$)"
+ref = "La_I22"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXII"
+quantity = "I22"
+dst = "694.634"
+method = "5-channel $4p^2\\to(s',p',d',f')^2$ pair CI"
+ref = "La_I22"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXIII"
+quantity = "I23"
+dst = "727.211"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^5$)"
+ref = "La_I23"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXIV"
+quantity = "I24"
+dst = "760.793"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^4$)"
+ref = "La_I24"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXV"
+quantity = "I25"
+dst = "807.356"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^3$)"
+ref = "La_I25"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXVI"
+quantity = "I26"
+dst = "841.957"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^2$)"
+ref = "La_I26"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXVII"
+quantity = "I27"
+dst = "876.969"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^1$)"
+ref = "La_I27"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXVIII"
+quantity = "I28"
+dst = "962.376"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^2$)"
+ref = "La_I28"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXVIII"
+quantity = "I28"
+dst = "964.712"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "La_I28"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXIX"
+quantity = "I29"
+dst = "1002.614"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^1$)"
+ref = "La_I29"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXX"
+quantity = "I30"
+dst = "1811.306"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "La_I30"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXI"
+quantity = "I31"
+dst = "1893.254"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^9$)"
+ref = "La_I31"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXII"
+quantity = "I32"
+dst = "1982.592"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^8$)"
+ref = "La_I32"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXIII"
+quantity = "I33"
+dst = "2073.446"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^7$)"
+ref = "La_I33"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXIV"
+quantity = "I34"
+dst = "2159.552"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^6$)"
+ref = "La_I34"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXV"
+quantity = "I35"
+dst = "2281.732"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^5$)"
+ref = "La_I35"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXVI"
+quantity = "I36"
+dst = "2371.269"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^4$)"
+ref = "La_I36"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXVII"
+quantity = "I37"
+dst = "2468.560"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^3$)"
+ref = "La_I37"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXVIII"
+quantity = "I38"
+dst = "2567.340"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^2$)"
+ref = "La_I38"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XXXIX"
+quantity = "I39"
+dst = "2660.995"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^1$)"
+ref = "La_I39"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XL"
+quantity = "I40"
+dst = "2929.509"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^6$)"
+ref = "La_I40"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XL"
+quantity = "I40"
+dst = "2930.580"
+method = "5-channel $3p^2\\to(s',p',d',f')^2$ pair CI"
+ref = "La_I40"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLI"
+quantity = "I41"
+dst = "3011.993"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^5$)"
+ref = "La_I41"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLII"
+quantity = "I42"
+dst = "3095.224"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^4$)"
+ref = "La_I42"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLIII"
+quantity = "I43"
+dst = "3208.279"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^3$)"
+ref = "La_I43"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLIV"
+quantity = "I44"
+dst = "3293.366"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^2$)"
+ref = "La_I44"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLV"
+quantity = "I45"
+dst = "3379.212"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^1$)"
+ref = "La_I45"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLVI"
+quantity = "I46"
+dst = "3551.977"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^2$)"
+ref = "La_I46"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLVI"
+quantity = "I46"
+dst = "3558.124"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "La_I46"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLVII"
+quantity = "I47"
+dst = "3643.855"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^1$)"
+ref = "La_I47"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLVIII"
+quantity = "I48"
+dst = "8631.588"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^6$)"
+ref = "La_I48"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLVIII"
+quantity = "I48"
+dst = "8632.036"
+method = "5-channel $2p^2\\to(s',p',d',f')^2$ pair CI"
+ref = "La_I48"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La XLIX"
+quantity = "I49"
+dst = "8862.759"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^5$)"
+ref = "La_I49"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La L"
+quantity = "I50"
+dst = "9096.318"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^4$)"
+ref = "La_I50"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La LI"
+quantity = "I51"
+dst = "9409.995"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^3$)"
+ref = "La_I51"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La LII"
+quantity = "I52"
+dst = "9649.665"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^2$)"
+ref = "La_I52"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La LIII"
+quantity = "I53"
+dst = "9891.751"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^1$)"
+ref = "La_I53"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La LIV"
+quantity = "I54"
+dst = "10213.261"
+method = "single determinant"
+ref = "La_I54"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La LIV"
+quantity = "I54"
+dst = "10236.833"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "La_I54"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La LV"
+quantity = "I55"
+dst = "10440.855"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^1$)"
+ref = "La_I55"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La LVI"
+quantity = "I56"
+dst = "43239.487"
+method = "6-term Hylleraas + recoil"
+ref = "La_I56"
+summary = false
+
+[[row]]
+z = 57
+element = "La"
+ion = "La LVII"
+quantity = "I57"
+dst = "46302.506"
+method = "Dirac $1s_{1/2}$"
+ref = "La_I57"
+summary = false
