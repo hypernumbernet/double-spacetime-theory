@@ -1,0 +1,393 @@
+"""Verification suite for ``papers/dst-antigravity.tex``.
+
+Cross-checks the algebraic theorems, symbolic identities (including ``Ω < 0``
+branches), CODATA 2018 numerical benchmarks, 32D ``Cl(3,1) ⊗ R^2`` exact
+diagonalization, and Phase-1 experimental protocol simulation against:
+
+- Lean 4 positive source: ``DoubleSpacetimeTheory/Algebra/ChiralMod2Coupling.lean``
+- Shared calculation module: ``calc/antigravity.py``
+- CODATA 2018 SSOT: ``calc/constants.py`` (``data/codata2018.toml``)
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pytest
+import sympy as sp
+
+from calc.antigravity import (
+    G_SURF,
+    V_EW_EV,
+    build_coupled_mod2_ops,
+    build_hamiltonians_32d,
+    channel_b1_standing_accel,
+    channel_b1_static_slab_accel,
+    channel_b2_local_1g_delta_omega,
+    compute_systematic_budget,
+    default_clock_configs,
+    default_platforms,
+    energy_density_from_eV,
+    eps0_codata,
+    evaluate_platform_reach,
+    eV_from_energy_density,
+    faraday_bivector,
+    mod2_rotation_32d,
+    physical_scale_benchmarks,
+    route_a_benchmarks,
+    run_monte_carlo_campaign,
+    standing_cp_fields,
+    standing_lp_fields,
+    total_systematic_floor,
+    u_earth,
+)
+from calc.constants import load_codata
+from calc.weak_interaction import acomm, cl31_basis, comm
+from verify.tolerances import assert_abs_close, assert_rel_close
+
+
+def test_section1_nogo_scales_and_symbolic_release_acceleration() -> None:
+    """Verify DST release acceleration, Ω -> -Ω invariance, and ℓ_Q = √α ℓ_P."""
+    cd = load_codata()
+    assert_rel_close(cd.ell_q, 1.381e-36, rel_tol=1e-3)
+
+    # Symbolic release acceleration and half-turn invariance across Ω > 0 and Ω < 0
+    z, c = sp.symbols("z c", real=True, positive=True)
+    beta = sp.Function("beta", real=True)(z)
+    om = sp.cos(beta)
+    a_from_om3 = -(om ** 3) * c ** 2 * sp.diff(om, z)
+    a_from_om4 = -(c ** 2 / 4) * sp.diff(om ** 4, z)
+    a_from_beta = c ** 2 * sp.cos(beta) ** 3 * sp.sin(beta) * sp.diff(beta, z)
+    assert sp.simplify(a_from_om3 - a_from_om4) == 0
+    assert sp.simplify(a_from_om3 - a_from_beta) == 0
+
+    # Uniform half-turn inversion Ω -> -Ω leaves Ω^4 and release acceleration invariant
+    a_flipped = -((-om) ** 3) * c ** 2 * sp.diff(-om, z)
+    assert sp.simplify(a_flipped - a_from_om3) == 0
+
+
+def test_section2_route_a_cptp_bound_and_table1_benchmarks() -> None:
+    """Verify Route A symbolic Cauchy--Schwarz saturation and Table 1 CODATA 2018 values."""
+    cd = load_codata()
+
+    # Symbolic saturation by g(x) = sqrt(Gamma) * exp(i k x)
+    x, k = sp.symbols("x k", real=True)
+    gamma, hbar = sp.symbols("gamma hbar", real=True, positive=True)
+    g = sp.sqrt(gamma) * sp.exp(sp.I * k * x)
+    g_prime = sp.diff(g, x)
+    f_diss = sp.simplify(hbar * sp.im(sp.conjugate(g) * g_prime))
+    d_p = sp.simplify(hbar ** 2 * sp.Abs(g_prime) ** 2)
+    gamma_tot = sp.simplify(sp.Abs(g) ** 2)
+    assert sp.simplify(f_diss - hbar * gamma * k) == 0
+    assert sp.simplify(f_diss ** 2 - gamma_tot * d_p) == 0
+
+    # Vacuum photon-rocket wall P_EM = c * F_diss ~ 2.94 GW/kg at 1g
+    p_em_1kg = cd.c_light * G_SURF
+    assert_rel_close(p_em_1kg, 2.94e9, rel_tol=2e-3)
+
+    rows = route_a_benchmarks()
+    assert len(rows) == 6
+    rb, np_opt, np_1ms, si_nir, si_mw, dst_nat = rows
+
+    # Every row saturates F_diss^2 = Gamma_tot * D_p
+    for row in rows:
+        f_g = row.mass_kg * G_SURF
+        assert_rel_close(f_g ** 2, row.gamma_tot_inv_s * row.dp_min_n2_s, rel_tol=1e-12)
+
+    # Table 1 quantitative checks (SI units)
+    assert_rel_close(rb.k_eff_inv_m, 8.055e6, rel_tol=1e-3)
+    assert_rel_close(rb.gamma_tot_inv_s, 1.666e3, rel_tol=2e-3)
+    assert_rel_close(rb.dp_min_n2_s, 1.202e-51, rel_tol=2e-3)
+    assert_rel_close(rb.p_heat_min_w, 4.165e-27, rel_tol=2e-3)
+    assert rb.p_em_w is not None
+    assert_rel_close(rb.p_em_w, 4.243e-16, rel_tol=2e-3)
+
+    assert_rel_close(np_opt.k_eff_inv_m, 5.905e6, rel_tol=1e-3)
+    assert_rel_close(np_opt.gamma_tot_inv_s, 1.575e11, rel_tol=2e-3)
+    assert_rel_close(np_opt.dp_min_n2_s, 6.106e-44, rel_tol=2e-3)
+    assert_rel_close(np_opt.p_heat_min_w, 3.053e-27, rel_tol=2e-3)
+    assert np_opt.p_em_w is not None
+    assert_rel_close(np_opt.p_em_w, 2.940e-8, rel_tol=2e-3)
+
+    # Phase-2 falsification benchmark: 1 ms coherence nanoparticle heating ~ 6.97e4 K/s
+    assert_rel_close(np_1ms.k_eff_inv_m, 9.299e14, rel_tol=2e-3)
+    assert_rel_close(np_1ms.dp_min_n2_s, 9.617e-36, rel_tol=2e-3)
+    assert_rel_close(np_1ms.p_heat_min_w, 4.809e-19, rel_tol=2e-3)
+    assert_rel_close(np_1ms.t_dot_cm_k_s, 6.966e4, rel_tol=2e-3)
+
+    # 1 kg 28Si incoherent constituent recoil heating (NIR & 10 GHz MW)
+    assert_rel_close(si_nir.gamma_tot_inv_s, 1.480e28, rel_tol=2e-3)
+    assert_rel_close(si_nir.dp_min_n2_s, 6.498e-27, rel_tol=2e-3)
+    assert_rel_close(si_nir.p_heat_min_w, 69.93e-3, rel_tol=2e-3)
+
+    assert_rel_close(si_mw.k_eff_inv_m, 209.58, rel_tol=1e-3)
+    assert_rel_close(si_mw.gamma_tot_inv_s, 4.437e32, rel_tol=2e-3)
+    assert_rel_close(si_mw.dp_min_n2_s, 2.167e-31, rel_tol=2e-3)
+    assert_rel_close(si_mw.p_heat_min_w, 2.332e-6, rel_tol=2e-3)
+
+    # DST natural Compton-rate gravity baseline
+    assert_rel_close(dst_nat.k_eff_inv_m, G_SURF / (cd.c_light ** 2), rel_tol=1e-12)
+    assert_rel_close(dst_nat.dp_min_n2_s, 1.128e-49, rel_tol=2e-3)
+    assert_rel_close(dst_nat.p_heat_min_w, 3.373e-23, rel_tol=2e-3)
+
+
+def test_section3_faraday_cp_rotor_sweet_spots_and_channels_b1_b2() -> None:
+    """Verify Cl(3,1) Faraday square, traveling CP No-Go, standing CP rotor, sweet spots, and B1/B2."""
+    cd = load_codata()
+    eps0 = eps0_codata()
+    b = cl31_basis()
+    i4 = np.eye(4)
+
+    # (a) Random fields satisfy F^2 = (|E|^2/c^2 - |B|^2) 1 - (2/c)(E·B) I
+    rng = np.random.default_rng(20261230)
+    for _ in range(10):
+        e_vec = rng.normal(scale=1.0e7, size=3)
+        b_vec = rng.normal(scale=10.0, size=3)
+        f_mat = faraday_bivector(e_vec, b_vec)
+        s_inv = float(np.dot(e_vec, e_vec) / (cd.c_light ** 2) - np.dot(b_vec, b_vec))
+        p_inv = float(2.0 * np.dot(e_vec, b_vec) / cd.c_light)
+        rhs = s_inv * i4 - p_inv * b.i_vol
+        scale = max(1.0, abs(s_inv) + abs(p_inv))
+        assert_abs_close((f_mat @ f_mat - rhs) / scale, np.zeros((4, 4)), abs_tol=1e-12)
+
+    # (b) Traveling circularly polarized wave No-Go: F^2 = 0
+    e0 = 3.0e7
+    for sgn in (+1.0, -1.0):
+        for phase in np.linspace(0.0, 2.0 * math.pi, 13):
+            e_tr = np.array([e0 * math.cos(phase), sgn * e0 * math.sin(phase), 0.0])
+            b_tr = np.array([-sgn * e0 * math.sin(phase), e0 * math.cos(phase), 0.0]) / cd.c_light
+            f_tr = faraday_bivector(e_tr, b_tr)
+            assert_abs_close(
+                (f_tr @ f_tr) / ((e0 / cd.c_light) ** 2), np.zeros((4, 4)), abs_tol=1e-12
+            )
+
+    # (c) Mirror-reflected standing CP wave collapses to static spatial rotor
+    for sgn in (+1.0, -1.0):
+        for kz in np.linspace(0.0, math.pi, 9):
+            for wt in np.linspace(0.0, 2.0 * math.pi, 7):
+                e_st, b_st = standing_cp_fields(e0, kz, wt, sgn)
+                f_st = faraday_bivector(e_st, b_st)
+                expected = -(4.0 * (e0 / cd.c_light) ** 2) * (
+                    math.cos(2.0 * kz) * i4 - sgn * math.sin(2.0 * kz) * b.i_vol
+                )
+                assert_abs_close(
+                    (f_st @ f_st - expected) / ((e0 / cd.c_light) ** 2),
+                    np.zeros((4, 4)),
+                    abs_tol=1e-12,
+                )
+
+    # (d) Uniform energy density u_E + u_B = 4 I_cav / c, sweet spots kz = pi/4, 3pi/4, and LP control
+    e0_cav = 1.0e7
+    inv_amp = 2.0 * eps0 * (e0_cav ** 2)
+    kz_grid = np.linspace(0.0, 2.0 * math.pi, 181)
+    for sigma in (+1.0, -1.0):
+        for wt in np.linspace(0.0, 2.0 * math.pi, 17):
+            e_cp, b_cp = standing_cp_fields(e0_cav, kz_grid, wt, sigma)
+            u_e = 0.5 * eps0 * np.sum(e_cp ** 2, axis=-1)
+            u_b = 0.5 * np.sum(b_cp ** 2, axis=-1) / cd.mu_0
+            i_s = u_e - u_b
+            i_p = eps0 * cd.c_light * np.sum(e_cp * b_cp, axis=-1)
+            assert_rel_close(u_e + u_b, np.full_like(kz_grid, inv_amp), rel_tol=1e-12)
+            assert_abs_close((i_s + inv_amp * np.cos(2.0 * kz_grid)) / inv_amp, 0.0, abs_tol=1e-12)
+            assert_abs_close(
+                (i_p + sigma * inv_amp * np.sin(2.0 * kz_grid)) / inv_amp, 0.0, abs_tol=1e-12
+            )
+
+            e_lp, b_lp = standing_lp_fields(e0_cav, kz_grid, wt)
+            i_p_lp = eps0 * cd.c_light * np.sum(e_lp * b_lp, axis=-1)
+            assert_abs_close(i_p_lp, np.zeros_like(kz_grid), abs_tol=1e-12)
+
+    # Sweet spot A (pi/4) and B (3pi/4): identical |E|^2, I_S = 0, opposite-sign I_P
+    for sigma in (+1.0, -1.0):
+        e_a, b_a = standing_cp_fields(e0_cav, 0.25 * math.pi, 0.7, sigma)
+        e_b, b_b = standing_cp_fields(e0_cav, 0.75 * math.pi, 0.7, sigma)
+        assert_rel_close(float(np.dot(e_a, e_a)), float(np.dot(e_b, e_b)), rel_tol=1e-13)
+        ip_a = eps0 * cd.c_light * float(np.dot(e_a, b_a))
+        ip_b = eps0 * cd.c_light * float(np.dot(e_b, b_b))
+        assert_rel_close(ip_a, -sigma * inv_amp, rel_tol=1e-13)
+        assert_rel_close(ip_b, +sigma * inv_amp, rel_tol=1e-13)
+
+    # (e) Channel B1 & B2 quantitative checks
+    assert_rel_close(channel_b1_standing_accel(0.1, 3.0e7), 1.184e-24, rel_tol=2e-3)
+    assert_rel_close(channel_b1_static_slab_accel(1.0e8, 30.0, 1.0), 3.720e-20, rel_tol=2e-3)
+    assert_rel_close(channel_b2_local_1g_delta_omega(1.0e-6), 8.681e-24, rel_tol=2e-3)
+
+
+def test_section4_route_c_symbolic_fractional_rotation() -> None:
+    """Verify Route C Eq. (eq:routeC-accel) symbolically across Ω_G > 0 and Ω_G < 0."""
+    cd = load_codata()
+    z, c = sp.symbols("z c", real=True, positive=True)
+    theta = sp.Function("theta", real=True)(z)
+    om_g = sp.Function("Omega_G", real=True)(z)
+    a_z = -(c ** 2 / 4) * sp.diff((sp.cos(theta) ** 4) * (om_g ** 4), z)
+    a_bg = -(c ** 2 / 4) * sp.diff(om_g ** 4, z)
+    expected = (
+        c ** 2 * (sp.cos(theta) ** 3) * sp.sin(theta) * sp.diff(theta, z) * (om_g ** 4)
+        + (sp.cos(theta) ** 4) * a_bg
+    )
+    assert sp.simplify(a_z - expected) == 0
+
+    # Gradient thrust at theta = pi/4 requires dtheta/dz = 4g/c^2
+    dtheta_1g = 4.0 * G_SURF / (cd.c_light ** 2)
+    assert_rel_close(dtheta_1g, 4.365e-16, rel_tol=2e-3)
+
+
+@pytest.mark.parametrize("delta0_sign", [+1.0, -1.0])
+def test_section5_coupled_32d_hamiltonian_and_gap_bypass(delta0_sign: float) -> None:
+    """Verify 32D Cl(3,1) ⊗ R^2 Clifford algebra, Channel I/II exact spectra (Ω_G > 0 & < 0)."""
+    ops = build_coupled_mod2_ops()
+    i16 = np.eye(16)
+    i32 = np.eye(32)
+
+    # Real symmetric involutions and Clifford / charge relations
+    for op in (ops.gamma5, ops.beta_d, ops.j3, *ops.alpha):
+        assert_abs_close(op - op.T, np.zeros((16, 16)), abs_tol=1e-13)
+    assert_abs_close(ops.gamma5 @ ops.gamma5 - i16, np.zeros((16, 16)), abs_tol=1e-13)
+    assert_abs_close(ops.beta_d @ ops.beta_d - i16, np.zeros((16, 16)), abs_tol=1e-13)
+    assert_abs_close(acomm(ops.gamma5, ops.beta_d), np.zeros((16, 16)), abs_tol=1e-13)
+    assert_abs_close(comm(ops.beta_d, ops.j3), np.zeros((16, 16)), abs_tol=1e-13)
+    assert_abs_close(comm(ops.gamma5, ops.j3), np.zeros((16, 16)), abs_tol=1e-13)
+    for k in range(3):
+        assert_abs_close(ops.alpha[k] @ ops.alpha[k] - i16, np.zeros((16, 16)), abs_tol=1e-13)
+        assert_abs_close(acomm(ops.beta_d, ops.alpha[k]), np.zeros((16, 16)), abs_tol=1e-13)
+        assert_abs_close(comm(ops.gamma5, ops.alpha[k]), np.zeros((16, 16)), abs_tol=1e-13)
+        assert_abs_close(comm(ops.alpha[k], ops.j3), np.zeros((16, 16)), abs_tol=1e-13)
+        for j in range(k + 1, 3):
+            assert_abs_close(acomm(ops.alpha[k], ops.alpha[j]), np.zeros((16, 16)), abs_tol=1e-13)
+
+    c_om2 = 0.87
+    p_vec = np.array([0.41, -0.29, 0.53])
+    delta0 = delta0_sign * 1.75
+    g_s = 0.62
+    delta_vac = 0.035
+    g_p = 0.048
+
+    hams = build_hamiltonians_32d(c_om2, p_vec, delta0, g_s, delta_vac, g_p)
+    e_p = math.sqrt((c_om2 ** 2) * float(np.dot(p_vec, p_vec)) + delta0 ** 2)
+
+    # Exact 3D dispersion H0^2 = Ep^2 I_32
+    assert_abs_close(hams["H0"] @ hams["H0"] - (e_p ** 2) * i32, np.zeros((32, 32)), abs_tol=1e-12)
+
+    # Channel I: anticommutation & U(theta_I) diagonalization
+    assert_abs_close(acomm(hams["H_mass"], hams["H_int_I"]), np.zeros((32, 32)), abs_tol=1e-12)
+    assert_abs_close(
+        hams["H_I"] @ hams["H_I"] - (delta0 ** 2 + g_s ** 2) * i32,
+        np.zeros((32, 32)),
+        abs_tol=1e-12,
+    )
+    theta_i = math.atan2(g_s, delta0)
+    u_i = mod2_rotation_32d(theta_i)
+    e_i = math.sqrt(delta0 ** 2 + g_s ** 2)
+    assert_abs_close(
+        u_i.T @ hams["H_I"] @ u_i - e_i * np.kron(ops.beta_d, ops.z2),
+        np.zeros((32, 32)),
+        abs_tol=1e-12,
+    )
+    z2_rot = u_i.T @ np.kron(i16, ops.z2) @ u_i
+    assert_abs_close(float(z2_rot[0, 0]), math.cos(theta_i), abs_tol=1e-12)
+
+    # Channel II: double-anticommutation commutativity, charge conservation, 2mc^2 gap bypass
+    assert_abs_close(comm(hams["H0"], hams["H_int_II"]), np.zeros((32, 32)), abs_tol=1e-12)
+    assert_abs_close(comm(ops.j3_32, hams["H_int_II"]), np.zeros((32, 32)), abs_tol=1e-12)
+
+    evals_ii = np.sort(np.linalg.eigvalsh(hams["H_II"]))
+    split_ii = math.sqrt(delta_vac ** 2 + g_p ** 2)
+    expected_branches = np.sort(
+        np.repeat([-e_p - split_ii, -e_p + split_ii, +e_p - split_ii, +e_p + split_ii], 8)
+    )
+    assert_abs_close(evals_ii, expected_branches, abs_tol=1e-12)
+
+    # R/L circular polarization differential shift with background offset delta_P
+    delta_p = 0.005
+    h_r = hams["H0"] + hams["H_vac"] + (delta_p + g_p) * np.kron(ops.gamma5, ops.x2)
+    h_l = hams["H0"] + hams["H_vac"] + (delta_p - g_p) * np.kron(ops.gamma5, ops.x2)
+    de_num = float(np.max(np.linalg.eigvalsh(h_r)) - np.max(np.linalg.eigvalsh(h_l)))
+    de_ana = math.sqrt(delta_vac ** 2 + (delta_p + g_p) ** 2) - math.sqrt(
+        delta_vac ** 2 + (delta_p - g_p) ** 2
+    )
+    assert_abs_close(de_num, de_ana, abs_tol=1e-12)
+
+
+def test_section5_physical_scale_benchmarks_table3() -> None:
+    """Verify the five physical energy-scale benchmarks under CW (10^12) and PW (10^22 W/m^2)."""
+    assert_rel_close(u_earth(), 6.9613e-10, rel_tol=1e-3)
+    assert_rel_close(eV_from_energy_density(energy_density_from_eV(V_EW_EV)), V_EW_EV, rel_tol=1e-12)
+
+    rows = physical_scale_benchmarks()
+    assert len(rows) == 5
+    ch1_e, ch1_p, ew, ch2_e, jr = rows
+
+    assert_rel_close(ch1_e.rho_ref_j_m3, 1.422e24, rel_tol=2e-3)
+    assert_rel_close(ch1_e.theta_cw_rad, 9.38e-21, rel_tol=5e-3)
+    assert_rel_close(ch1_e.d_omega_cw, 4.40e-41, rel_tol=5e-3)
+    assert_rel_close(ch1_e.theta_pw_rad, 9.38e-11, rel_tol=5e-3)
+    assert_rel_close(ch1_e.d_omega_pw, 4.40e-21, rel_tol=5e-3)
+
+    assert_rel_close(ch1_p.rho_ref_j_m3, 1.616e37, rel_tol=2e-3)
+    assert_rel_close(ch1_p.theta_cw_rad, 8.26e-34, rel_tol=5e-3)
+    assert_rel_close(ch1_p.theta_pw_rad, 8.26e-24, rel_tol=5e-3)
+
+    assert_rel_close(ew.rho_ref_j_m3, 7.664e46, rel_tol=2e-3)
+    assert_rel_close(ew.theta_cw_rad, 1.74e-43, rel_tol=5e-3)
+    assert_rel_close(ew.theta_pw_rad, 1.74e-33, rel_tol=5e-3)
+
+    assert_rel_close(ch2_e.theta_cw_rad, 1.35e-11, rel_tol=5e-3)
+    assert_rel_close(ch2_e.d_omega_cw, 9.09e-23, rel_tol=5e-3)
+    assert_rel_close(ch2_e.theta_pw_rad, 0.134, rel_tol=5e-3)
+    assert_rel_close(ch2_e.d_omega_pw, 8.96e-3, rel_tol=5e-3)
+
+    assert_rel_close(jr.rho_ref_j_m3, 2.09e-7, rel_tol=5e-3)
+    assert_rel_close(jr.theta_cw_rad, 0.5 * math.pi, rel_tol=1e-6)
+
+
+def test_section6_phase1_clock_systematics_reach_and_monte_carlo() -> None:
+    """Verify 4-fold systematic cancellation, 95% CL reach, and Monte Carlo null/5-sigma runs."""
+    cfgs = default_clock_configs()
+    sys_sr_base = total_systematic_floor(cfgs["sr_base"])
+    sys_sr_upg = total_systematic_floor(cfgs["sr_upg"])
+    sys_th = total_systematic_floor(cfgs["th229"])
+
+    assert sys_sr_base < 1.0e-19
+    assert sys_sr_upg < 5.0e-20
+    assert sys_th < 1.0e-19
+    assert_rel_close(sys_sr_base, 1.29e-20, rel_tol=1e-2)
+    assert_rel_close(sys_sr_upg, 3.98e-20, rel_tol=1e-2)
+    assert_rel_close(sys_th, 2.06e-20, rel_tol=1e-2)
+
+    # Vector AC Stark raw shift suppressed by > 10^4 under +/-m_F + A-B cancellation
+    b_upg = compute_systematic_budget(cfgs["sr_upg"])
+    raw_vec, res_vec = b_upg["Vector AC Stark (+/-mF + A-B sign flip)"]
+    assert raw_vec / res_vec > 1.0e6
+
+    # 95% CL exclusion bounds across Platforms A1, A2, B, C at T_int = 10^5 s
+    reach = evaluate_platform_reach(default_platforms(), T_int_s=1.0e5)
+    assert len(reach) == 4
+    a1, a2, b_nuc, c_srf = reach
+
+    assert_rel_close(a1.bound_rl_95, 2.49e-19, rel_tol=1e-2)
+    assert_rel_close(a1.lambda_dual_min_ev, 7.12e4, rel_tol=1e-2)
+    assert_rel_close(a1.delta_vac_min_ev, 6.43e-8, rel_tol=1e-2)
+
+    assert_rel_close(a2.bound_rl_95, 1.46e-19, rel_tol=1e-2)
+    assert_rel_close(a2.lambda_dual_min_ev, 2.57e5, rel_tol=1e-2)
+    assert_rel_close(a2.delta_vac_min_ev, 5.30e-6, rel_tol=1e-2)
+    assert_rel_close(a2.ratio_to_earth_bias, 1.49e-2, rel_tol=2e-2)
+
+    assert_rel_close(b_nuc.bound_rl_95, 3.13e-19, rel_tol=1e-2)
+    assert_rel_close(b_nuc.lambda_dual_min_ev, 2.13e5, rel_tol=1e-2)
+    assert_rel_close(b_nuc.delta_vac_min_ev, 9.68e-16, rel_tol=2e-2)
+
+    assert_rel_close(c_srf.bound_rl_95, 4.64e-19, rel_tol=1e-2)
+    assert_rel_close(c_srf.lambda_dual_min_ev, 2.01e5, rel_tol=1e-2)
+    assert_rel_close(c_srf.delta_vac_min_ev, 4.03e-6, rel_tol=1e-2)
+
+    # Monte Carlo null test & 5-sigma injection recovery
+    mc_null = run_monte_carlo_campaign(n_cycles=2500, cycle_duration_s=40.0, injected_dOmega_RL=0.0, seed=101)
+    assert abs(mc_null["naive_mean"]) > 3.0 * mc_null["naive_se"]
+    assert abs(mc_null["z_score"]) < 3.0
+
+    target = 5.0 * mc_null["dd_se"]
+    mc_inj = run_monte_carlo_campaign(n_cycles=2500, cycle_duration_s=40.0, injected_dOmega_RL=target, seed=202)
+    assert abs(mc_inj["z_score"]) < 3.0
+    assert mc_inj["snr"] > 3.5

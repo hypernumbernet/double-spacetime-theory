@@ -1,0 +1,801 @@
+"""Electromagnetic--gravitational coupling, Route A/B/C benchmarks, 32D
+``Cl(3,1) ⊗ R^2`` chiral mod-2 diagonalization, and Phase-1 standing-wave
+clock differential simulation for ``papers/dst-antigravity.tex``.
+
+Positive algebraic source: ``DoubleSpacetimeTheory/Algebra/ChiralMod2Coupling.lean``
+(building on ``DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean``).
+Cross-checked in ``verify/test_antigravity.py``.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+
+import numpy as np
+
+from calc.constants import load_codata
+from calc.weak_interaction import acomm, cl31_basis, comm, left_op, right_op
+
+# Observational / geophysical reference inputs (distinct from CODATA 2018 SSOT)
+G_SURF: float = 9.80665            # Standard gravity [m s^-2]
+M_EARTH: float = 5.9722e24         # Earth mass [kg]
+R_EARTH: float = 6.371e6           # Earth mean radius [m]
+V_EW_EV: float = 246.22e9          # Electroweak Fermi VEV [eV]
+M_RB87_U: float = 86.909180527     # 87Rb atomic mass [u]
+M_SI28_U: float = 27.976926535     # 28Si atomic mass [u]
+
+
+def eps0_codata() -> float:
+    """Vacuum permittivity ``ε_0 = 1 / (μ_0 c^2)`` from CODATA 2018 SSOT."""
+    cd = load_codata()
+    return 1.0 / (cd.mu_0 * cd.c_light ** 2)
+
+
+def u_earth() -> float:
+    """Dimensionless Earth surface gravitational potential ``U_⊕ = G M_⊕ / (R_⊕ c^2)``."""
+    cd = load_codata()
+    return cd.G * M_EARTH / (R_EARTH * cd.c_light ** 2)
+
+
+def energy_density_from_eV(energy_ev: float) -> float:
+    """Compton energy density ``ρ_Λ = Λ^4 / (ħ c)^3`` [J m^-3] for ``Λ`` in eV."""
+    cd = load_codata()
+    e_j = energy_ev * cd.e_charge
+    return float((e_j ** 4) / ((cd.hbar * cd.c_light) ** 3))
+
+
+def eV_from_energy_density(rho_j_m3: float) -> float:
+    """Inverse of :func:`energy_density_from_eV`: scale ``Λ`` [eV] from ``ρ`` [J m^-3]."""
+    cd = load_codata()
+    e_j = float((rho_j_m3 * ((cd.hbar * cd.c_light) ** 3)) ** 0.25)
+    return e_j / cd.e_charge
+
+
+# ==============================================================================
+# 1. Route A: Phase-Biased Linear CPTP Dissipative Thrust
+# ==============================================================================
+
+@dataclass(frozen=True)
+class RouteABenchmark:
+    """Quantitative 1g cancellation benchmark for a linear CPTP dissipative channel."""
+
+    label: str
+    mass_kg: float
+    recoil_mass_kg: float
+    k_eff_inv_m: float
+    gamma_tot_inv_s: float
+    dp_min_n2_s: float
+    p_heat_min_w: float
+    p_em_w: float | None
+    t_dot_cm_k_s: float
+
+
+def route_a_from_k(
+    label: str,
+    mass_kg: float,
+    k_eff_inv_m: float,
+    *,
+    recoil_mass_kg: float | None = None,
+    accel_m_s2: float = G_SURF,
+    include_em_power: bool = True,
+) -> RouteABenchmark:
+    """Evaluate Cauchy--Schwarz-saturated Route A quantities from ``k_eff``."""
+    cd = load_codata()
+    m_rec = mass_kg if recoil_mass_kg is None else recoil_mass_kg
+    force = mass_kg * accel_m_s2
+    gamma_tot = force / (cd.hbar * k_eff_inv_m)
+    dp_min = (force ** 2) / gamma_tot
+    p_heat = dp_min / (2.0 * m_rec)
+    p_em = cd.c_light * force if include_em_power else None
+    t_dot_cm = dp_min / (mass_kg * cd.k_b)
+    return RouteABenchmark(
+        label=label,
+        mass_kg=mass_kg,
+        recoil_mass_kg=m_rec,
+        k_eff_inv_m=k_eff_inv_m,
+        gamma_tot_inv_s=gamma_tot,
+        dp_min_n2_s=dp_min,
+        p_heat_min_w=p_heat,
+        p_em_w=p_em,
+        t_dot_cm_k_s=t_dot_cm,
+    )
+
+
+def route_a_from_gamma(
+    label: str,
+    mass_kg: float,
+    gamma_tot_inv_s: float,
+    *,
+    recoil_mass_kg: float | None = None,
+    accel_m_s2: float = G_SURF,
+    include_em_power: bool = False,
+) -> RouteABenchmark:
+    """Evaluate Cauchy--Schwarz-saturated Route A quantities from ``Γ_tot``."""
+    cd = load_codata()
+    m_rec = mass_kg if recoil_mass_kg is None else recoil_mass_kg
+    force = mass_kg * accel_m_s2
+    k_eff = force / (cd.hbar * gamma_tot_inv_s)
+    dp_min = (force ** 2) / gamma_tot_inv_s
+    p_heat = dp_min / (2.0 * m_rec)
+    p_em = cd.c_light * force if include_em_power else None
+    t_dot_cm = dp_min / (mass_kg * cd.k_b)
+    return RouteABenchmark(
+        label=label,
+        mass_kg=mass_kg,
+        recoil_mass_kg=m_rec,
+        k_eff_inv_m=k_eff,
+        gamma_tot_inv_s=gamma_tot_inv_s,
+        dp_min_n2_s=dp_min,
+        p_heat_min_w=p_heat,
+        p_em_w=p_em,
+        t_dot_cm_k_s=t_dot_cm,
+    )
+
+
+def route_a_benchmarks() -> list[RouteABenchmark]:
+    """Return the six 1g benchmarks of Table 1 in ``papers/dst-antigravity.tex``."""
+    cd = load_codata()
+    m_rb = M_RB87_U * cd.u_amu
+    m_si = M_SI28_U * cd.u_amu
+    gamma_compton_p = cd.mp * (cd.c_light ** 2) / cd.hbar
+    n_nucleons_1kg = 1.0 / cd.mp
+
+    return [
+        route_a_from_k("87Rb atom (780 nm)", m_rb, 2.0 * math.pi / 780.0e-9),
+        route_a_from_k("Nanoparticle, optical (1064 nm)", 1.0e-17, 2.0 * math.pi / 1064.0e-9),
+        route_a_from_gamma(
+            "Nanoparticle, 1 ms test", 1.0e-17, 1.0e3, include_em_power=False
+        ),
+        route_a_from_k(
+            "1 kg 28Si, 1 um NIR", 1.0, 2.0 * math.pi / 1.0e-6, recoil_mass_kg=m_si
+        ),
+        route_a_from_k(
+            "1 kg 28Si, 10 GHz MW",
+            1.0,
+            2.0 * math.pi * 10.0e9 / cd.c_light,
+            recoil_mass_kg=m_si,
+        ),
+        route_a_from_gamma(
+            "DST natural gravity (1 kg nucleons)",
+            1.0,
+            n_nucleons_1kg * gamma_compton_p,
+            recoil_mass_kg=cd.mp,
+            include_em_power=False,
+        ),
+    ]
+
+
+# ==============================================================================
+# 2. Route B: Cl(3,1) Faraday Bivector, Standing CP Rotor, and Channels B1 / B2
+# ==============================================================================
+
+def faraday_bivector(
+    e_vec: np.ndarray,
+    b_vec: np.ndarray,
+    *,
+    c_light: float | None = None,
+) -> np.ndarray:
+    """Real 4x4 ``Cl(3,1)`` Faraday bivector ``F = Σ (E_k/c) e_k e_0 - Σ B_k I (e_k e_0)``."""
+    c_val = load_codata().c_light if c_light is None else c_light
+    b = cl31_basis()
+    bvs = (b.e1 @ b.e0, b.e2 @ b.e0, b.e3 @ b.e0)
+    f_mat = np.zeros((4, 4), dtype=float)
+    for k in range(3):
+        f_mat += (float(e_vec[k]) / c_val) * bvs[k] - float(b_vec[k]) * (b.i_vol @ bvs[k])
+    return f_mat
+
+
+def standing_cp_fields(
+    e0: float,
+    kz: np.ndarray | float,
+    wt: np.ndarray | float,
+    sigma: float,
+    *,
+    c_light: float | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Mirror-reflected circularly polarized standing wave ``(E, B)`` (``E=0`` at ``z=0``)."""
+    c_val = load_codata().c_light if c_light is None else c_light
+    kz_arr = np.asarray(kz, dtype=float)
+    wt_arr = np.asarray(wt, dtype=float)
+    zero = np.zeros_like(kz_arr + wt_arr, dtype=float)
+    e_vec = np.stack(
+        [
+            2.0 * e0 * np.sin(kz_arr) * np.sin(wt_arr),
+            -sigma * 2.0 * e0 * np.sin(kz_arr) * np.cos(wt_arr),
+            zero,
+        ],
+        axis=-1,
+    )
+    b_vec = np.stack(
+        [
+            (-sigma * 2.0 * e0 / c_val) * np.cos(kz_arr) * np.sin(wt_arr),
+            (2.0 * e0 / c_val) * np.cos(kz_arr) * np.cos(wt_arr),
+            zero,
+        ],
+        axis=-1,
+    )
+    return e_vec, b_vec
+
+
+def standing_lp_fields(
+    e0: float,
+    kz: np.ndarray | float,
+    wt: np.ndarray | float,
+    *,
+    c_light: float | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Control mirror-reflected linearly polarized standing wave matched to the same intensity."""
+    c_val = load_codata().c_light if c_light is None else c_light
+    kz_arr = np.asarray(kz, dtype=float)
+    wt_arr = np.asarray(wt, dtype=float)
+    zero = np.zeros_like(kz_arr + wt_arr, dtype=float)
+    amp = 2.0 * math.sqrt(2.0) * e0
+    e_vec = np.stack([amp * np.sin(kz_arr) * np.sin(wt_arr), zero, zero], axis=-1)
+    b_vec = np.stack([zero, (amp / c_val) * np.cos(kz_arr) * np.cos(wt_arr), zero], axis=-1)
+    return e_vec, b_vec
+
+
+def channel_b1_standing_accel(
+    wavelength_m: float,
+    e0_v_m: float,
+    xi_eff: float = 1.0,
+) -> float:
+    """Channel B1 field-equation backreaction acceleration ``|δa_z| = (2 G λ / c^2) ξ_eff ε_0 E_0^2``."""
+    cd = load_codata()
+    eps0 = eps0_codata()
+    return (2.0 * cd.G * wavelength_m / (cd.c_light ** 2)) * xi_eff * eps0 * (e0_v_m ** 2)
+
+
+def channel_b1_static_slab_accel(
+    e_v_m: float,
+    b_t: float,
+    length_m: float,
+    xi_eff: float = 1.0,
+) -> float:
+    """Channel B1 parallel static field slab acceleration ``2 π G L ξ_eff ε_0 (E B / c)``."""
+    cd = load_codata()
+    eps0 = eps0_codata()
+    # From ∇^2 U = -(4πG/c^2) (ξ_eff/c^2) I_P, I_P = ε_0 c E B -> δa = c^2 |∂_z U| = 2π G L ξ_eff I_P / c^2
+    i_p = eps0 * cd.c_light * e_v_m * b_t
+    return (2.0 * math.pi * cd.G * length_m / (cd.c_light ** 2)) * xi_eff * i_p
+
+
+def channel_b2_local_1g_delta_omega(wavelength_m: float, accel_m_s2: float = G_SURF) -> float:
+    """Required ``|δΩ_chiral|`` for local acceleration ``a`` across standing-wave gradient ``2k = 4π/λ``."""
+    cd = load_codata()
+    return accel_m_s2 * wavelength_m / (4.0 * math.pi * (cd.c_light ** 2))
+
+
+# ==============================================================================
+# 3. Unified Route B x Route C: 32D Real Bimodule Cl(3,1) ⊗ R^2
+# ==============================================================================
+
+@dataclass(frozen=True)
+class CoupledMod2Ops:
+    """16D bimodule operators and 32D coupled ``Cl(3,1) ⊗ R^2`` operators."""
+
+    alpha: tuple[np.ndarray, np.ndarray, np.ndarray]
+    beta_d: np.ndarray
+    gamma5: np.ndarray
+    j3: np.ndarray
+    z2: np.ndarray
+    x2: np.ndarray
+    j3_32: np.ndarray
+
+
+def build_coupled_mod2_ops() -> CoupledMod2Ops:
+    """Construct the exact real symmetric 16D/32D operators matching ``ChiralMod2Coupling.lean``."""
+    b = cl31_basis()
+    alpha = (left_op(b.e1 @ b.e0), left_op(b.e2 @ b.e0), left_op(b.e3 @ b.e0))
+    beta_d = left_op(b.e0) @ right_op(b.b_dual)
+    gamma5 = left_op(b.i_vol) @ right_op(b.b_dual)
+    j3 = 0.5 * right_op(b.e0 @ b.e1 @ b.e2)
+    z2 = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=float)
+    x2 = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=float)
+    j3_32 = np.kron(j3, np.eye(2))
+    return CoupledMod2Ops(
+        alpha=alpha,
+        beta_d=beta_d,
+        gamma5=gamma5,
+        j3=j3,
+        z2=z2,
+        x2=x2,
+        j3_32=j3_32,
+    )
+
+
+def build_hamiltonians_32d(
+    c_om2: float,
+    p_vec: np.ndarray,
+    delta0: float,
+    g_s: float,
+    delta_vac: float,
+    g_p: float,
+) -> dict[str, np.ndarray]:
+    """Assemble ``H_0``, ``H_mass``, ``H_int_I``, ``H_I``, ``H_vac``, ``H_int_II``, ``H_II``."""
+    ops = build_coupled_mod2_ops()
+    i16 = np.eye(16)
+    i2 = np.eye(2)
+    h_kin_16 = c_om2 * sum(float(p_vec[k]) * ops.alpha[k] for k in range(3))
+    h_mass = delta0 * np.kron(ops.beta_d, ops.z2)
+    h0 = np.kron(h_kin_16, i2) + h_mass
+    h_int_i = g_s * np.kron(ops.beta_d, ops.x2)
+    h_i = h_mass + h_int_i
+    h_vac = delta_vac * np.kron(i16, ops.z2)
+    h_int_ii = g_p * np.kron(ops.gamma5, ops.x2)
+    h_ii = h0 + h_vac + h_int_ii
+    return {
+        "H0": h0,
+        "H_mass": h_mass,
+        "H_int_I": h_int_i,
+        "H_I": h_i,
+        "H_vac": h_vac,
+        "H_int_II": h_int_ii,
+        "H_II": h_ii,
+    }
+
+
+def mod2_rotation_32d(theta: float) -> np.ndarray:
+    """Fractional rotation ``U(θ) = I_16 ⊗ exp(-i (θ/2) Y_2)`` on ``Cl(3,1) ⊗ R^2``."""
+    c_half = math.cos(0.5 * theta)
+    s_half = math.sin(0.5 * theta)
+    rot2 = np.array([[c_half, -s_half], [s_half, c_half]], dtype=float)
+    return np.kron(np.eye(16), rot2)
+
+
+@dataclass(frozen=True)
+class ScaleBenchmarkRow:
+    """Mixing angle and effective time-factor shift for one characteristic rigidity scale."""
+
+    label: str
+    rho_ref_j_m3: float
+    theta_cw_rad: float
+    d_omega_cw: float
+    theta_pw_rad: float
+    d_omega_pw: float
+
+
+def physical_scale_benchmarks(
+    i_cw_w_m2: float = 1.0e12,
+    i_pw_w_m2: float = 1.0e22,
+    delta_jr_ev: float = 5.0e-3,
+) -> list[ScaleBenchmarkRow]:
+    """Compute the five energy-scale benchmarks of Table 3 in ``papers/dst-antigravity.tex``."""
+    cd = load_codata()
+    inv_cw = 4.0 * i_cw_w_m2 / cd.c_light
+    inv_pw = 4.0 * i_pw_w_m2 / cd.c_light
+    u_e = u_earth()
+
+    m_e_ev = cd.me * (cd.c_light ** 2) / cd.e_charge
+    m_p_ev = cd.mp * (cd.c_light ** 2) / cd.e_charge
+
+    rho_me = energy_density_from_eV(m_e_ev)
+    rho_mp = energy_density_from_eV(m_p_ev)
+    rho_ew = energy_density_from_eV(V_EW_EV)
+    rho_me_earth = rho_me * u_e
+    rho_jr = energy_density_from_eV(2.0 * delta_jr_ev)
+
+    specs = [
+        ("Ch. I: Electron (m_e = 0.511 MeV)", rho_me),
+        ("Ch. I: Nucleon (m_p = 938 MeV)", rho_mp),
+        ("Electroweak rigidity (v_EW = 246.2 GeV)", rho_ew),
+        ("Ch. II: Electron + Earth bias (m_e c^2 U_earth)", rho_me_earth),
+        ("Solid-state JR / Weyl analog (2 Delta_JR = 10 meV)", rho_jr),
+    ]
+
+    rows: list[ScaleBenchmarkRow] = []
+    for label, rho_ref in specs:
+        r_cw = inv_cw / rho_ref
+        r_pw = inv_pw / rho_ref
+        th_cw = math.atan(r_cw)
+        th_pw = math.atan(r_pw)
+        d_om_cw = 0.5 * (r_cw ** 2) if r_cw < 1.0e-6 else (1.0 - math.cos(th_cw))
+        d_om_pw = 0.5 * (r_pw ** 2) if r_pw < 1.0e-6 else (1.0 - math.cos(th_pw))
+        rows.append(
+            ScaleBenchmarkRow(
+                label=label,
+                rho_ref_j_m3=rho_ref,
+                theta_cw_rad=th_cw,
+                d_omega_cw=d_om_cw,
+                theta_pw_rad=th_pw,
+                d_omega_pw=d_om_pw,
+            )
+        )
+    return rows
+
+
+# ==============================================================================
+# 4. Phase-1 Experimental Protocol: Clock Differential Systematic Budget & Reach
+# ==============================================================================
+
+@dataclass(frozen=True)
+class ClockSystematicsConfig:
+    """Parameters for an optical lattice clock / nuclear clock systematic budget."""
+
+    name: str
+    nu0_Hz: float
+    wavelength_m: float
+    I_cav_W_m2: float
+    scalar_stark_raw_per_I: float
+    magic_detuning_supp: float
+    vector_stark_per_I: float
+    tensor_stark_per_I: float
+    hyperpol_per_I2: float
+    rel_power_mismatch_RL: float
+    ellipticity_err_rad: float
+    pos_offset_m: float
+    dual_zone_I_grad: float
+    mF_avg_residual: float
+    bbr_diff_RL_frac: float
+    zeeman_quad_diff_RL: float
+    allan_1s: float
+
+
+def compute_systematic_budget(cfg: ClockSystematicsConfig) -> dict[str, tuple[float, float]]:
+    """Compute raw vs 4-fold double-difference residual shifts ``(raw, residual)``."""
+    k = 2.0 * math.pi / cfg.wavelength_m
+    i_loc = 2.0 * cfg.I_cav_W_m2
+    spatial_asym = math.hypot(cfg.dual_zone_I_grad, 2.0 * k * cfg.pos_offset_m)
+
+    raw_scalar = cfg.scalar_stark_raw_per_I * i_loc
+    res_scalar = raw_scalar * cfg.magic_detuning_supp * cfg.rel_power_mismatch_RL * spatial_asym
+
+    raw_vector = cfg.vector_stark_per_I * i_loc
+    res_vector = raw_vector * cfg.mF_avg_residual * spatial_asym
+
+    raw_tensor = cfg.tensor_stark_per_I * i_loc
+    res_tensor = (
+        raw_tensor
+        * math.hypot(cfg.rel_power_mismatch_RL, 2.0 * (cfg.ellipticity_err_rad ** 2))
+        * spatial_asym
+    )
+
+    raw_hyper = cfg.hyperpol_per_I2 * (i_loc ** 2)
+    res_hyper = raw_hyper * (2.0 * cfg.rel_power_mismatch_RL) * spatial_asym
+
+    raw_bbr = cfg.bbr_diff_RL_frac
+    res_bbr = cfg.bbr_diff_RL_frac * 1.0e-2
+
+    raw_zeeman = cfg.zeeman_quad_diff_RL
+    res_zeeman = cfg.zeeman_quad_diff_RL * cfg.mF_avg_residual * 1.0e-1
+
+    return {
+        "Scalar AC Stark (magic + R-L + A-B)": (raw_scalar, res_scalar),
+        "Vector AC Stark (+/-mF + A-B sign flip)": (raw_vector, res_vector),
+        "Tensor AC Stark (R-L + ellipticity + A-B)": (raw_tensor, res_tensor),
+        "Hyperpolarizability (I^2, R-L + A-B)": (raw_hyper, res_hyper),
+        "Differential BBR heating (A-B common mode)": (raw_bbr, res_bbr),
+        "Residual quadratic Zeeman shift": (raw_zeeman, res_zeeman),
+    }
+
+
+def total_systematic_floor(cfg: ClockSystematicsConfig) -> float:
+    """Quadrature sum of residual fractional shifts after the 4-fold DD protocol."""
+    budget = compute_systematic_budget(cfg)
+    return float(math.sqrt(sum(res ** 2 for _, res in budget.values())))
+
+
+def default_clock_configs() -> dict[str, ClockSystematicsConfig]:
+    """Return the three benchmark clock configurations (87Sr base/upgraded, 229Th)."""
+    return {
+        "sr_base": ClockSystematicsConfig(
+            name="87Sr Multiplexed OLC (Baseline, I_cav = 10^10 W/m^2)",
+            nu0_Hz=4.29228004229873e14,
+            wavelength_m=813.428e-9,
+            I_cav_W_m2=1.0e10,
+            scalar_stark_raw_per_I=1.0e-22,
+            magic_detuning_supp=1.0e-5,
+            vector_stark_per_I=2.5e-26,
+            tensor_stark_per_I=5.0e-27,
+            hyperpol_per_I2=1.0e-38,
+            rel_power_mismatch_RL=1.0e-4,
+            ellipticity_err_rad=1.0e-3,
+            pos_offset_m=1.0e-9,
+            dual_zone_I_grad=5.0e-3,
+            mF_avg_residual=1.0e-3,
+            bbr_diff_RL_frac=1.0e-18,
+            zeeman_quad_diff_RL=1.0e-18,
+            allan_1s=4.0e-17,
+        ),
+        "sr_upg": ClockSystematicsConfig(
+            name="87Sr High-Finesse Cavity OLC (Upgraded, I_cav = 10^12 W/m^2)",
+            nu0_Hz=4.29228004229873e14,
+            wavelength_m=813.428e-9,
+            I_cav_W_m2=1.0e12,
+            scalar_stark_raw_per_I=1.0e-22,
+            magic_detuning_supp=1.0e-6,
+            vector_stark_per_I=2.5e-26,
+            tensor_stark_per_I=5.0e-27,
+            hyperpol_per_I2=1.0e-38,
+            rel_power_mismatch_RL=1.0e-5,
+            ellipticity_err_rad=5.0e-4,
+            pos_offset_m=5.0e-10,
+            dual_zone_I_grad=1.0e-3,
+            mF_avg_residual=1.0e-4,
+            bbr_diff_RL_frac=5.0e-19,
+            zeeman_quad_diff_RL=5.0e-19,
+            allan_1s=2.0e-17,
+        ),
+        "th229": ClockSystematicsConfig(
+            name="229Th:CaF2 Nuclear Clock in 1064 nm CP Cavity (I_cav = 10^12 W/m^2)",
+            nu0_Hz=2.020407384335e15,
+            wavelength_m=1064.0e-9,
+            I_cav_W_m2=1.0e12,
+            scalar_stark_raw_per_I=1.0e-27,
+            magic_detuning_supp=1.0,
+            vector_stark_per_I=1.0e-31,
+            tensor_stark_per_I=1.0e-31,
+            hyperpol_per_I2=1.0e-45,
+            rel_power_mismatch_RL=1.0e-4,
+            ellipticity_err_rad=1.0e-3,
+            pos_offset_m=2.0e-9,
+            dual_zone_I_grad=5.0e-3,
+            mF_avg_residual=1.0e-2,
+            bbr_diff_RL_frac=2.0e-18,
+            zeeman_quad_diff_RL=1.0e-19,
+            allan_1s=5.0e-17,
+        ),
+    }
+
+
+@dataclass(frozen=True)
+class PlatformSpec:
+    """Platform specification for 95% CL exclusion reach evaluation."""
+
+    name: str
+    sector: str
+    wavelength_m: float
+    I_P_amp_J_m3: float
+    allan_1s: float
+    sys_floor_RL: float
+    sys_floor_CPLP: float
+
+
+@dataclass(frozen=True)
+class PlatformReachResult:
+    """95% CL bounds on ``|δΩ|``, ``Λ_dual``, and ``Δ_vac`` for one platform."""
+
+    name: str
+    sector: str
+    i_p_j_m3: float
+    sigma_stat: float
+    sigma_rl: float
+    bound_rl_95: float
+    bound_cplp_95: float
+    lambda_dual_min_ev: float
+    delta_vac_min_ev: float
+    ratio_to_earth_bias: float
+
+
+def default_platforms() -> list[PlatformSpec]:
+    """Build the four Phase-1 experimental platforms (A1, A2, B, C)."""
+    cd = load_codata()
+    eps0 = eps0_codata()
+    cfgs = default_clock_configs()
+    sr_base, sr_upg, th229 = cfgs["sr_base"], cfgs["sr_upg"], cfgs["th229"]
+    sys_sr_base = total_systematic_floor(sr_base)
+    sys_sr_upg = total_systematic_floor(sr_upg)
+    sys_th = total_systematic_floor(th229)
+
+    e0_mw = 3.0e7
+    i_p_mw = 2.0 * eps0 * (e0_mw ** 2)
+
+    return [
+        PlatformSpec(
+            name="A1: 87Sr OLC (10^10 W/m^2)",
+            sector="electron",
+            wavelength_m=sr_base.wavelength_m,
+            I_P_amp_J_m3=4.0 * sr_base.I_cav_W_m2 / cd.c_light,
+            allan_1s=sr_base.allan_1s,
+            sys_floor_RL=sys_sr_base,
+            sys_floor_CPLP=5.0 * sys_sr_base,
+        ),
+        PlatformSpec(
+            name="A2: 87Sr Cavity (10^12 W/m^2)",
+            sector="electron",
+            wavelength_m=sr_upg.wavelength_m,
+            I_P_amp_J_m3=4.0 * sr_upg.I_cav_W_m2 / cd.c_light,
+            allan_1s=sr_upg.allan_1s,
+            sys_floor_RL=sys_sr_upg,
+            sys_floor_CPLP=5.0 * sys_sr_upg,
+        ),
+        PlatformSpec(
+            name="B:  229Th Nuclear (10^12 W/m^2)",
+            sector="nucleon",
+            wavelength_m=th229.wavelength_m,
+            I_P_amp_J_m3=4.0 * th229.I_cav_W_m2 / cd.c_light,
+            allan_1s=th229.allan_1s,
+            sys_floor_RL=sys_th,
+            sys_floor_CPLP=2.0 * sys_th,
+        ),
+        PlatformSpec(
+            name="C:  10 GHz SRF + OLC (30 MV/m)",
+            sector="electron",
+            wavelength_m=cd.c_light / 10.0e9,
+            I_P_amp_J_m3=i_p_mw,
+            allan_1s=4.0e-17,
+            sys_floor_RL=2.0e-19,
+            sys_floor_CPLP=5.0e-19,
+        ),
+    ]
+
+
+def evaluate_platform_reach(
+    platforms: list[PlatformSpec] | None = None,
+    T_int_s: float = 1.0e5,
+) -> list[PlatformReachResult]:
+    """Compute 95% CL (1.96 sigma) exclusion bounds across platforms."""
+    cd = load_codata()
+    u_e = u_earth()
+    lam_ce = cd.ell_compton
+    lam_cp = cd.hbar / (cd.mp * cd.c_light)
+    delta_vac_earth_e = (cd.me * (cd.c_light ** 2) / cd.e_charge) * u_e
+    delta_vac_earth_p = (cd.mp * (cd.c_light ** 2) / cd.e_charge) * u_e
+
+    specs = default_platforms() if platforms is None else platforms
+    results: list[PlatformReachResult] = []
+    for p in specs:
+        sigma_stat = p.allan_1s / math.sqrt(T_int_s)
+        sigma_rl = math.hypot(sigma_stat, p.sys_floor_RL)
+        sigma_cplp = math.hypot(sigma_stat, p.sys_floor_CPLP)
+        bound_rl = 1.96 * sigma_rl
+        bound_cplp = 1.96 * sigma_cplp
+
+        rho_dual_min = p.I_P_amp_J_m3 / bound_rl
+        lambda_dual_min_ev = eV_from_energy_density(rho_dual_min)
+
+        if p.sector == "electron":
+            g_p_ev = ((lam_ce ** 3) * p.I_P_amp_J_m3) / cd.e_charge
+            ref_earth = delta_vac_earth_e
+        else:
+            g_p_ev = ((lam_cp ** 3) * p.I_P_amp_J_m3) / cd.e_charge
+            ref_earth = delta_vac_earth_p
+
+        delta_vac_min_ev = g_p_ev / math.sqrt(2.0 * bound_cplp)
+        results.append(
+            PlatformReachResult(
+                name=p.name,
+                sector=p.sector,
+                i_p_j_m3=p.I_P_amp_J_m3,
+                sigma_stat=sigma_stat,
+                sigma_rl=sigma_rl,
+                bound_rl_95=bound_rl,
+                bound_cplp_95=bound_cplp,
+                lambda_dual_min_ev=lambda_dual_min_ev,
+                delta_vac_min_ev=delta_vac_min_ev,
+                ratio_to_earth_bias=delta_vac_min_ev / ref_earth,
+            )
+        )
+    return results
+
+
+def run_monte_carlo_campaign(
+    n_cycles: int = 2500,
+    cycle_duration_s: float = 40.0,
+    allan_1s: float = 4.0e-17,
+    injected_dOmega_RL: float = 0.0,
+    seed: int = 20261230,
+) -> dict[str, float]:
+    """Simulate an interleaved R/L campaign with dual-zone ``kz_A = π/4, kz_B = 3π/4``."""
+    rng = np.random.default_rng(seed)
+    t_half = 0.5 * cycle_duration_s
+    sigma_half = allan_1s / math.sqrt(t_half)
+
+    t_cycles = np.arange(n_cycles, dtype=float) * cycle_duration_s
+    drift_common = 1.0e-15 * (t_cycles / (n_cycles * cycle_duration_s)) + 2.0e-16 * np.sin(
+        2.0 * math.pi * t_cycles / 3600.0
+    )
+    drift_diff_ab = 5.0e-18 * np.cos(2.0 * math.pi * t_cycles / 7200.0)
+
+    dp_rl = 1.0e-4 + rng.normal(0.0, 5.0e-5, size=n_cycles)
+    vec_common = 5.0e-19 * (1.0 + rng.normal(0.0, 0.02, size=n_cycles))
+    grad_ab = 5.0e-3
+    scalar_locked = 2.0e-17
+
+    order_sign = rng.choice([-1.0, +1.0], size=n_cycles)
+    intra_drift_diff = np.gradient(drift_diff_ab, t_cycles) * t_half * order_sign
+
+    ya_r = (
+        drift_common
+        + 0.5 * drift_diff_ab
+        + scalar_locked * (1.0 + 0.5 * dp_rl)
+        + vec_common * (1.0 + 0.5 * grad_ab)
+        + injected_dOmega_RL
+        + rng.normal(0.0, sigma_half, size=n_cycles)
+    )
+    yb_r = (
+        drift_common
+        - 0.5 * drift_diff_ab
+        + scalar_locked * (1.0 + 0.5 * dp_rl) * (1.0 - grad_ab)
+        + vec_common * (1.0 - 0.5 * grad_ab)
+        - injected_dOmega_RL
+        + rng.normal(0.0, sigma_half, size=n_cycles)
+    )
+    ya_l = (
+        drift_common
+        + 0.5 * (drift_diff_ab + intra_drift_diff)
+        + scalar_locked * (1.0 - 0.5 * dp_rl)
+        - vec_common * (1.0 + 0.5 * grad_ab)
+        - injected_dOmega_RL
+        + rng.normal(0.0, sigma_half, size=n_cycles)
+    )
+    yb_l = (
+        drift_common
+        - 0.5 * (drift_diff_ab + intra_drift_diff)
+        + scalar_locked * (1.0 - 0.5 * dp_rl) * (1.0 - grad_ab)
+        - vec_common * (1.0 - 0.5 * grad_ab)
+        + injected_dOmega_RL
+        + rng.normal(0.0, sigma_half, size=n_cycles)
+    )
+
+    naive_rl = 0.5 * (ya_r - ya_l)
+    naive_mean = float(np.mean(naive_rl))
+    naive_se = float(np.std(naive_rl, ddof=1) / math.sqrt(n_cycles))
+
+    dd_series = 0.25 * ((ya_r - yb_r) - (ya_l - yb_l))
+    dd_mean = float(np.mean(dd_series))
+    dd_se = float(np.std(dd_series, ddof=1) / math.sqrt(n_cycles))
+
+    return {
+        "T_total_s": float(n_cycles * cycle_duration_s),
+        "injected": float(injected_dOmega_RL),
+        "naive_mean": naive_mean,
+        "naive_se": naive_se,
+        "dd_mean": dd_mean,
+        "dd_se": dd_se,
+        "z_score": (dd_mean - injected_dOmega_RL) / dd_se,
+        "snr": abs(dd_mean) / dd_se,
+    }
+
+
+def _print_summary() -> None:
+    """Print complete numerical summary of all DST gravity-control benchmarks."""
+    print("=== 1. Route A: 1g Cancellation Benchmarks (CODATA 2018) ===")
+    for row in route_a_benchmarks():
+        p_em_str = "---" if row.p_em_w is None else f"{row.p_em_w:.2e} W"
+        print(
+            f"  {row.label:36s} | k={row.k_eff_inv_m:.2e} | G={row.gamma_tot_inv_s:.2e} | "
+            f"Dp={row.dp_min_n2_s:.2e} | P_heat={row.p_heat_min_w:.2e} W | P_EM={p_em_str} | "
+            f"Tdot={row.t_dot_cm_k_s:.2e} K/s"
+        )
+
+    print("\n=== 2. Route B Channel B1 & B2 Benchmarks ===")
+    print(f"  Channel B1 (MW cavity, 0.1 m, 30 MV/m): {channel_b1_standing_accel(0.1, 3.0e7):.2e} xi m/s^2")
+    print(f"  Channel B1 (Static E=1e8, B=30 T, 1 m): {channel_b1_static_slab_accel(1.0e8, 30.0, 1.0):.2e} xi m/s^2")
+    print(f"  Channel B2 (1 um local 1g |dOmega|):    {channel_b2_local_1g_delta_omega(1.0e-6):.2e}")
+
+    print("\n=== 3. Unified Route B x C Scale Benchmarks (CW 10^12 vs PW 10^22 W/m^2) ===")
+    for row in physical_scale_benchmarks():
+        print(
+            f"  {row.label:50s} | rho={row.rho_ref_j_m3:.2e} | "
+            f"CW: {row.theta_cw_rad:.2e}/{row.d_omega_cw:.2e} | "
+            f"PW: {row.theta_pw_rad:.2e}/{row.d_omega_pw:.2e}"
+        )
+
+    print("\n=== 4. Phase-1 Clock Systematic Floors & 95% CL Reach (T = 1e5 s) ===")
+    for key, cfg in default_clock_configs().items():
+        print(f"  {key:8s}: total 4-fold DD systematic floor = {total_systematic_floor(cfg):.2e}")
+    for res in evaluate_platform_reach(T_int_s=1.0e5):
+        print(
+            f"  {res.name:34s} | |I_P|={res.i_p_j_m3:.2e} | 95% RL={res.bound_rl_95:.2e} | "
+            f"Lambda_dual>{res.lambda_dual_min_ev:.2e} eV | "
+            f"Delta_vac>{res.delta_vac_min_ev:.2e} eV ({res.ratio_to_earth_bias:.2e}x U_E)"
+        )
+
+    print("\n=== 5. Phase-1 Monte Carlo Campaign (2500 cycles, 1e5 s) ===")
+    mc_null = run_monte_carlo_campaign(injected_dOmega_RL=0.0, seed=101)
+    mc_inj = run_monte_carlo_campaign(injected_dOmega_RL=5.0 * mc_null["dd_se"], seed=202)
+    print(
+        f"  Null: naive={mc_null['naive_mean']:+.2e}+/-{mc_null['naive_se']:.2e}, "
+        f"DD={mc_null['dd_mean']:+.2e}+/-{mc_null['dd_se']:.2e} (pull={mc_null['z_score']:+.2f}s)"
+    )
+    print(
+        f"  5sig: true={mc_inj['injected']:+.2e}, "
+        f"DD={mc_inj['dd_mean']:+.2e}+/-{mc_inj['dd_se']:.2e} "
+        f"(SNR={mc_inj['snr']:.2f}, pull={mc_inj['z_score']:+.2f}s)"
+    )
+
+
+if __name__ == "__main__":
+    _print_summary()

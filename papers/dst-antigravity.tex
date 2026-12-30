@@ -1,0 +1,536 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{bm}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\hypersetup{
+  pdftitle={Gravity Control and Electromagnetic-Gravitational Coupling in Double Spacetime Theory}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ellG}{\ell_G}
+\newcommand{\ellQ}{\ell_Q}
+\newcommand{\ellE}{\ell_E}
+
+\title{Gravity Control and Electromagnetic--Gravitational Coupling\\
+in Double Spacetime Theory:\\
+No-Go Bounds, Linear CPTP Dissipative Thrust, Standing Circularly\\
+Polarized Faraday Rotors, and $\mathrm{mod}\,2$ Chiral Gap Bypass}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In Double Spacetime Theory (DST), gravitation and electromagnetism share a common hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = U$ and signed time factor $\Omega = \cos\beta \in [-1,1]$, yet remain tightly decoupled in ordinary laboratory regimes. Building on the $\Cl(3,1)$ bimodule formulation of the weak interaction, we systematically investigate whether electromagnetic fields can couple to gravitational response and yield controlled gravity modulation or antigravity. First, we establish three strict DST No-Go bounds excluding naive electrostatic antigravity (via $\ellQ = \sqrt{\alpha}\,\ell_P \approx 1.381\times 10^{-36}\,\mathrm{m}$), continuous gravitational-angle chiral mixing (via SN~1987A cooling), and beta-decay-induced time-polarity reversal (via separation of $J_\pm$ from the $4 \nmid N$ lattice half-turn $T_{1/2}$). Second, we evaluate three surviving theoretical routes: (i)~Route~A (phase-biased linear CPTP dissipative thrust), where the strict inequality $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ permits low incoherent constituent recoil heating ($69.9\,\mathrm{mW}$ to $2.33\,\mu\mathrm{W}$ per $\mathrm{kg}$ at $1\,g$) while exposing a $2.94\,\mathrm{GW/kg}$ vacuum-photon drive wall; (ii)~Route~B (standing circularly polarized electromagnetic cavities), where a single traveling circularly polarized wave satisfies $F^2 = 0$ (No-Go), whereas mirror reflection produces a static pseudoscalar rotor $F^2(z) = -(4E_0^2/c^2)\exp(-s\,2kz\,I)$ with scalar-canceling sweet spots at $kz = \pi/4, 3\pi/4$ that directly modulate the left factor $L_I$ of $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$; and (iii)~Route~C (discrete dual-lattice $\mathrm{mod}\,2$ gates on $N \equiv 2 \pmod 4$), where uniform half-turn inversion $\Omega \mapsto -\Omega$ leaves $\Omega^4$ and gravitational acceleration invariant, but fractional unitary rotations $U(\theta)$ modulate $\Omega_{\mathrm{eff}} = \cos\theta\,\Omega_G$. Third, coupling Route~B and Route~C inside the signed-time Dirac Hamiltonian $H_\Omega$ on $\Cl(3,1) \otimes \mathbb{R}^2$, we prove that scalar driving ($\beta_D \otimes X_2$) is quadratically suppressed by the $2mc^2$ mass gap, whereas chiral circular-polarization driving ($\Gamma_5 \otimes X_2$) satisfies $[H_0, \Gamma_5 \otimes X_2] = 0$ by double anticommutation ($\{\beta_D, \Gamma_5\} = 0$, $\{Z_2, X_2\} = 0$), completely bypassing the $2mc^2$ gap and reducing feasibility to a single measurable parameter: the positive-time vacuum polarity bias $\Delta_{\mathrm{vac}}$. Finally, we design a three-phase experimental falsification program led by a dual-zone multiplexed $^{87}\mathrm{Sr}$ optical lattice clock and $^{229}\mathrm{Th}:\mathrm{CaF}_2$ nuclear clock standing-wave differential protocol (four-fold systematic floor $\le 3.98\times 10^{-20}$, $95\%$~CL reach $\Lambda_{\mathrm{dual}} > 257\,\mathrm{keV}$ and $\Delta_{\mathrm{vac}} > 5.30\,\mu\mathrm{eV}$ at $10^5\,\mathrm{s}$, validated by Monte Carlo null and $5\sigma$ injection-recovery simulations), complemented by levitated nanoparticle heating tests and solid-state analogs. All algebraic theorems are machine-verified without \texttt{sorry} in Lean~4 (\texttt{DoubleSpacetimeTheory/Algebra/ChiralMod2Coupling.lean}) and cross-checked numerically in Python (\texttt{calc/antigravity.py}, \texttt{verify/test\_antigravity.py}).
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+% ============================================================================
+\section{Introduction: Electroweak-Guided Map of Electromagnetic--Gravitational Coupling}
+\label{sec:intro}
+% ============================================================================
+
+Double Spacetime Theory (DST) formulates gravitation, electromagnetism, effective nuclear binding, and quantum mechanics on a flat ordinary chart anchored in the 16-dimensional real Clifford algebra $\Cl(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong M_4(\mathbb{R})$~\cite{dst-main,dst-qg}. Each massive particle carries paired ordinary and dual frames separated by an unwrapped frame angle $\beta$, defining the signed time factor $\Omega = \cos\beta \in [-1,1]$, coordinate speed ceiling $|\dot{\mathbf{x}}| \le c\Omega^2$, universal release acceleration
+\begin{equation}
+  a_i = -\Omega^3 c^2 \partial_i \Omega = -\frac{c^2}{4}\,\partial_i\!\left(\Omega^4\right) = +c^2 \cos^3\beta \sin\beta\,\partial_i\beta,
+  \label{eq:release}
+\end{equation}
+and bounded effective potential $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta)$. Although DST naturally generates repulsive gravity both inside negative-time layers ($\Omega < 0$, $U > U_{\mathrm{crit}} = \sinh^2(\pi/(2\sqrt{2})) \approx 1.832266$) and along positive-time outward frame-angle gradients ($\partial_r\beta > 0$, cosmological repulsion), ordinary laboratory electromagnetic fields do not perturb gravitational acceleration.
+
+The algebraic embedding of the weak interaction in DST~\cite{dst-weak} clarifies \emph{why} electromagnetism and gravity are decoupled at low energies and identifies the exact three structural bridges connecting them:
+\begin{enumerate}
+  \item \textbf{The bimodule bridge $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$.} In the $\Cl(3,1)$ bimodule, left multiplication $L_A(X) = AX$ carries spacetime Lorentz transformations, spin, and the Faraday bivector $F$, while right multiplication $R_B(X) = XB$ carries internal electroweak symmetry and the dual complex structure $i_{\mathrm{eff}} = R_{B_{\mathrm{dual}}}$ ($B_{\mathrm{dual}} = e_1 e_2$). Left and right actions strictly commute ($[L_A, R_B] = 0$). The real idempotent chirality operator $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$ ($I = e_0 e_1 e_2 e_3$, $\Gamma_5^2 = \mathrm{id}$) is the unique bilinear bridge coupling left spacetime orientation $L_I$ to right dual alignment $R_{B_{\mathrm{dual}}}$.
+  \item \textbf{Vector charge invariance versus gravitational chiral switching.} Electric charge $Q = T_L^3 + Y$ commutes with $\Gamma_5$, preserving the vacuum dual alignment $B_{\mathrm{dual}}$ and leaving the photon massless. Conversely, weak charged currents $P_L J_\pm$ couple asymmetrically to $B_{\mathrm{dual}}$ and respond directly to the gravitational causal-polarity switch $P_{\mathrm{weak}}(\Omega) = \frac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$.
+  \item \textbf{Isomorphism of $CP/T$ violation and dissipative gravity.} In DST's no-signaling linear CPTP quantum sector, purely Hermitian jump operators generate zero net force; a time-reversal-odd dissipative force arises solely from complex phase-biased jump operators, $F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}(g_k^* g_k')$~\cite{dst-qg}, mirroring the multi-pathway flavor interference $\operatorname{Im}(V_\alpha^* V_\beta)$ of weak $CP/T$ violation~\cite{dst-weak}.
+\end{enumerate}
+
+\subsection{Three Strict DST No-Go Bounds on Naive Antigravity}
+
+Before constructing viable coupling mechanisms, we record three naive antigravity proposals that are rigorously excluded by DST's theorems and observational bounds:
+\begin{enumerate}
+  \item \textbf{Static electrostatic antigravity:} Although the charge channel obeys the same bounded potential $V_E(r) = \frac{kq_1 q_2}{4\ellE}(1-\cos^4\beta_E)$, hydrogen $2s$--$2p$ Lamb-shift spectroscopy restricts $\ellE < 2.5 \times 10^{-7}\,\mathrm{fm}$, and DST fixes the parameter-free charge-spacetime length to $\ellQ = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}$~\cite{dst-electron}. Laboratory electric fields cannot approach $\beta_E \sim \pi/2$ by over twenty orders of magnitude.
+  \item \textbf{Continuous gravitational-angle chiral modulation:} Continuous mixing $g_R = \sin^2(\beta_G/2)$ between gravitational frame angle and right-handed currents would allow chiral control of $\beta_G$, but is ruled out by SN~1987A ($1.4\,M_\odot$), where $g_R \approx 0.103$ would trigger catastrophic right-handed neutrino cooling in $< 0.1\,\mathrm{s}$~\cite{dst-weak}.
+  \item \textbf{Beta-decay-induced time-polarity inversion:} On the null-excluding discrete dual lattice ($4 \nmid N$), the $\mathrm{mod}\,2$ half-turn involution $T_{1/2}$ flips $\Omega_{k+M} = -\Omega_k$, whereas weak flavor transitions reside exclusively in the right-acting nilpotent ladder operators $J_\pm = -\frac{1}{2}R_{e_3 \mp I}$~\cite{dst-weak}. Inducing beta decay does not invert $\Omega$.
+\end{enumerate}
+
+Bypassing these three No-Go bounds leaves exactly three DST-consistent pathways to electromagnetic gravity control: Route~A (phase-biased linear CPTP dissipative thrust), Route~B (standing circularly polarized Faraday rotors), and Route~C (discrete dual-lattice $\mathrm{mod}\,2$ gates).
+
+% ============================================================================
+\section{Route A: Phase-Biased Linear CPTP Dissipative Thrust}
+\label{sec:routeA}
+% ============================================================================
+
+In a Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation with position-dependent jump operators $L_k = g_k(\hat{x})$ ($[g_k] = \mathrm{s}^{-1/2}$), applying $[\hat{p}, g_k(\hat{x})] = -i\hbar g_k'(\hat{x})$ yields the exact dissipative force, momentum-diffusion rate, and total decoherence rate~\cite{dst-qg}:
+\begin{equation}
+  F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}\!\left(g_k^* g_k'\right), \qquad
+  D_p = \hbar^2 \sum_k |g_k'|^2, \qquad
+  \Gamma_{\mathrm{tot}} = \sum_k |g_k|^2.
+\end{equation}
+By the Cauchy--Schwarz inequality, every linear CPTP force obeys the model-independent bound
+\begin{equation}
+  F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}}\, D_p.
+  \label{eq:cs-bound}
+\end{equation}
+Equality is saturated by a pure spatial phase bias $g(x) = \sqrt{\Gamma_{\mathrm{tot}}}\,e^{i k_{\mathrm{eff}} x}$, for which each jump imparts a uniform momentum kick $\Delta p_1 = \hbar k_{\mathrm{eff}}$ and the minimum center-of-mass heating rate is
+\begin{equation}
+  F_{\mathrm{diss}} = \hbar \Gamma_{\mathrm{tot}} k_{\mathrm{eff}}, \qquad
+  P_{\mathrm{heat,CM}} = \frac{D_{p,\min}}{2M} = \frac{M a_{\mathrm{diss}}^2}{2\Gamma_{\mathrm{tot}}}, \qquad
+  \dot{T}_{\mathrm{CM}} = \frac{D_{p,\min}}{M k_B} \ge \frac{M a_{\mathrm{diss}}^2}{k_B \Gamma_{\mathrm{tot}}}.
+  \label{eq:routeA-heat}
+\end{equation}
+For a macroscopic solid of total mass $M$ composed of constituents of mass $m_{\mathrm{const}}$ (such as $^{28}\mathrm{Si}$ atoms or nucleons) undergoing incoherent individual scattering events, each kick deposits recoil energy $(\hbar k_{\mathrm{eff}})^2 / (2m_{\mathrm{const}})$, raising the minimum internal heating power to $P_{\mathrm{heat,min}} = D_{p,\min}/(2 m_{\mathrm{const}})$.
+
+Crucially, one must distinguish \emph{internal heating} $P_{\mathrm{heat,min}}$ from the \emph{external drive power} $P_{\mathrm{drive}}$ required to sustain the phase gradient. When the bath consists of vacuum electromagnetic modes ($\omega = c k_{\mathrm{eff}}$), each jump consumes energy $\hbar c k_{\mathrm{eff}}$, enforcing a wavelength-independent photon-rocket wall:
+\begin{equation}
+  P_{\mathrm{EM}} = \Gamma_{\mathrm{tot}}(\hbar c k_{\mathrm{eff}}) = c\,F_{\mathrm{diss}} \approx 3.00 \times 10^8\,\mathrm{W/N} \approx 2.94\,\mathrm{GW/kg} \quad (a_{\mathrm{diss}} = 1\,g).
+  \label{eq:photon-wall}
+\end{equation}
+
+Table~\ref{tab:routeA} evaluates $1\,g$ ($g = 9.80665\,\mathrm{m/s^2}$) cancellation across five laboratory and macroscopic benchmarks (CODATA~2018 constants via \texttt{calc/antigravity.py}) alongside DST's natural Compton-rate gravity baseline ($\Gamma_C = m_p c^2/\hbar \approx 1.425 \times 10^{24}\,\mathrm{s}^{-1}$ per nucleon, $k_{\mathrm{grav}} = g/c^2 \approx 1.091 \times 10^{-16}\,\mathrm{m}^{-1}$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Quantitative $1\,g$ cancellation benchmarks for Route~A phase-biased linear CPTP thrust compared with DST's natural Compton-rate gravitational baseline ($\Gamma_C = 1.43\times 10^{24}\,\mathrm{s}^{-1}$ per nucleon). For single-body rows ($^{87}\mathrm{Rb}$ and nanoparticles), $P_{\mathrm{heat,min}} = D_{p,\min}/(2M)$; for $1\,\mathrm{kg}$ $^{28}\mathrm{Si}$ and $1\,\mathrm{kg}$ nucleons, $P_{\mathrm{heat,min}} = D_{p,\min}/(2m_{\mathrm{const}})$ denotes the incoherent constituent recoil floor. The $1\,\mathrm{ms}$ nanoparticle row corresponds to $\dot{T}_{\mathrm{CM}} \approx 6.97\times 10^4\,\mathrm{K/s}$.}
+  \label{tab:routeA}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.24}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.5cm} c c c c Y@{}}
+    \toprule
+    \textbf{System ($M$, $F_g = Mg$)} & $k_{\mathrm{eff}}$ [$\mathrm{m}^{-1}$] & $\Gamma_{\mathrm{tot}}$ [$\mathrm{s}^{-1}$] & $D_{p,\min}$ [$\mathrm{N^2 s}$] & $P_{\mathrm{heat,min}}$ & $P_{\mathrm{EM}}$ \\
+    \midrule
+    $^{87}\mathrm{Rb}$ atom ($1.44\times 10^{-25}\,\mathrm{kg}$, $780\,\mathrm{nm}$) &
+      $8.06\times 10^6$ & $1.67\times 10^3$ & $1.20\times 10^{-51}$ & $4.17\times 10^{-27}\,\mathrm{W}$ & $4.24\times 10^{-16}\,\mathrm{W}$ \\
+    Nanoparticle, optical ($10^{-17}\,\mathrm{kg}$, $1064\,\mathrm{nm}$) &
+      $5.91\times 10^6$ & $1.57\times 10^{11}$ & $6.11\times 10^{-44}$ & $3.05\times 10^{-27}\,\mathrm{W}$ & $2.94\times 10^{-8}\,\mathrm{W}$ \\
+    Nanoparticle, $1\,\mathrm{ms}$ test ($10^{-17}\,\mathrm{kg}$) &
+      $9.30\times 10^{14}$ & $1.00\times 10^3$ & $9.62\times 10^{-36}$ & $4.81\times 10^{-19}\,\mathrm{W}$ & --- (falsification test) \\
+    $1\,\mathrm{kg}$ $^{28}\mathrm{Si}$, $1\,\mu\mathrm{m}$ NIR &
+      $6.28\times 10^6$ & $1.48\times 10^{28}$ & $6.50\times 10^{-27}$ & $69.9\,\mathrm{mW}$ & $2.94\,\mathrm{GW}$ \\
+    $1\,\mathrm{kg}$ $^{28}\mathrm{Si}$, $10\,\mathrm{GHz}$ MW &
+      $210$ & $4.44\times 10^{32}$ & $2.17\times 10^{-31}$ & $2.33\,\mu\mathrm{W}$ & $2.94\,\mathrm{GW}$ \\
+    DST natural gravity ($1\,\mathrm{kg}$ nucleons) &
+      $1.09\times 10^{-16}$ & $8.52\times 10^{50}$ & $1.13\times 10^{-49}$ & $3.37\times 10^{-23}\,\mathrm{W}$ & $0\,\mathrm{W}$ (background $\Omega$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Three conclusions follow directly from Table~\ref{tab:routeA}: (i)~internal heating is not the primary obstacle for macroscopic bodies when $\Gamma_{\mathrm{tot}}$ is large ($2.33\,\mu\mathrm{W}$ at $10\,\mathrm{GHz}$), whereas low-decoherence nanoparticle interferometry provides a sharp tabletop test of~\eqref{eq:cs-bound} (Section~\ref{sec:phase2}); (ii)~vacuum electromagnetic baths cannot bypass the $2.94\,\mathrm{GW/kg}$ photon-rocket barrier; and (iii)~practical gravity control must instead perturb the pre-existing Compton-rate phase bias ($\Omega$ or $B_{\mathrm{dual}}$) by a tiny spatial gradient $\delta k_{\mathrm{eff}} \sim g/c^2 \approx 1.09 \times 10^{-16}\,\mathrm{m}^{-1}$.
+
+% ============================================================================
+\section{Route B: Standing Circularly Polarized Faraday Rotors}
+\label{sec:routeB}
+% ============================================================================
+
+In $\Cl(3,1)$ with signature $(-,+,+,+)$ ($e_0^2 = -1$, $e_k^2 = +1$, $I = e_0 e_1 e_2 e_3$, $I^2 = -1$), the electromagnetic Faraday bivector $F$ squares cleanly into the two-dimensional left Lorentz centralizer $\mathrm{span}_{\mathbb{R}}\{\mathbf{1}, I\} \cong \mathbb{C}$~\cite{dst-weak}:
+\begin{equation}
+  F = \sum_{k=1}^{3}\frac{E_k}{c}\,e_k e_0 - \sum_{k=1}^{3} B_{\mathrm{mag},k}\,I(e_k e_0), \qquad
+  F^2 = \left(\frac{|\mathbf{E}|^2}{c^2} - |\mathbf{B}_{\mathrm{mag}}|^2\right)\mathbf{1} - \frac{2}{c}\bigl(\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}\bigr)\,I.
+  \label{eq:faraday-sq}
+\end{equation}
+The pseudoscalar coefficient $\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}$ directly excites the left factor $L_I$ of the chirality bridge $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$.
+
+\begin{proposition}[Traveling CP No-Go, Mirror-Reflected Standing Rotor, and Sweet Spots]
+\label{prop:cp-rotor}
+Let $E_0 \in \mathbb{R}$ and $s \in \{+1, -1\}$ label right- or left-handed circular polarization.
+\begin{enumerate}
+  \item \textbf{Traveling wave No-Go:} For a single circularly polarized plane wave $\mathbf{E} = E_0(\cos\phi, s\sin\phi, 0)$ and $\mathbf{B}_{\mathrm{mag}} = (E_0/c)(-s\sin\phi, \cos\phi, 0)$, the bivector is null, so $F^2 = 0$ identically (Lean theorem \texttt{faraday\_traveling\_cp\_sq\_zero}).
+  \item \textbf{Mirror-reflected standing CP rotor:} Reflecting a circularly polarized wave from a mirror at $z=0$ yields $\mathbf{E}(z,t) = 2E_0\sin(kz)(\sin\omega t, -s\cos\omega t, 0)$ and $\mathbf{B}_{\mathrm{mag}}(z,t) = (2E_0/c)\cos(kz)(-s\sin\omega t, \cos\omega t, 0)$. The time phase $\omega t$ cancels identically, collapsing $F^2$ to a static spatial pseudoscalar rotor (\texttt{faraday\_standing\_cp\_sq}):
+  \begin{equation}
+    F^2(z) = -\frac{4E_0^2}{c^2}\Bigl(\cos(2kz)\,\mathbf{1} - s\sin(2kz)\,I\Bigr) = -\frac{4E_0^2}{c^2}\exp\!\bigl(-s\,2kz\,I\bigr),
+    \label{eq:standing-rotor}
+  \end{equation}
+  while the total electromagnetic energy density $u_E(z,t) + u_B(z,t) = 2\varepsilon_0 E_0^2 = 4 I_{\mathrm{cav}}/c$ is strictly uniform in both $z$ and $t$.
+  \item \textbf{Sweet-spot scalar cancellation and LP control:} At the mirror-referenced sweet spots $kz_A = \pi/4$ and $kz_B = 3\pi/4$, the scalar invariant $\mathcal{I}_S(z) = u_E - u_B = -2\varepsilon_0 E_0^2 \cos(2kz)$ vanishes identically, the local electric intensities match ($|\mathbf{E}(z_A)|^2 = |\mathbf{E}(z_B)|^2 = 2E_0^2$), and $F^2$ reduces to a pure opposite-sign pseudoscalar (Lean theorems \texttt{faraday\_standing\_cp\_sweet\_spot\_A} and \texttt{faraday\_standing\_cp\_sweet\_spot\_B}):
+  \begin{equation}
+    F^2(z_A) = +s\frac{4E_0^2}{c^2}\,I, \qquad F^2(z_B) = -s\frac{4E_0^2}{c^2}\,I.
+    \label{eq:sweet-spots}
+  \end{equation}
+  Conversely, a matched mirror-reflected linearly polarized (LP) standing wave has $\mathcal{I}_P \equiv 0$ everywhere (\texttt{faraday\_standing\_lp\_pseudoscalar\_zero}).
+\end{enumerate}
+\end{proposition}
+
+Table~\ref{tab:em-configs} contrasts the four electromagnetic configurations. Only the mirror-reflected circularly polarized standing wave generates a static, DC pseudoscalar invariant $\mathcal{I}_P(z) \equiv \varepsilon_0 c(\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}) = -2s\varepsilon_0 E_0^2\sin(2kz)$ whose sign reverses cleanly upon flipping right/left polarization or shifting from $z_A$ to $z_B$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Algebraic invariants of polarized electromagnetic configurations in $\Cl(3,1)$.}
+  \label{tab:em-configs}
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.7cm} c c Y@{}}
+    \toprule
+    \textbf{Configuration} & $|\mathbf{E}|^2/c^2 - |\mathbf{B}_{\mathrm{mag}}|^2$ & $\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}$ ($L_I$ source) & \textbf{Suitability for Route~B} \\
+    \midrule
+    Single traveling CP wave & $0$ & $0$ & Excluded ($F^2 = 0$, no local helicity thrust). \\
+    Mirror-reflected standing LP & $-\frac{4E_0^2}{c^2}(\cos 2kz + \cos 2\omega t)$ & $0$ (identically) & Zero-$\mathcal{I}_P$ control for quadratic CP$-$LP differential tests. \\
+    Co-helicity counter-propagating & $0$ (time avg.) & $-\frac{2E_0^2}{c}\sin(2\omega t)$ ($2\omega$ AC) & High-frequency resonant chiral excitation only. \\
+    Mirror-reflected standing CP & $-\frac{4E_0^2}{c^2}\cos(2kz)$ & $-s\frac{2E_0^2}{c}\sin(2kz)$ (static DC) & \textbf{Optimal:} static $L_I$ spatial modulation reversible by $s$ and $z_A \leftrightarrow z_B$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Two Coupling Channels and Clock-Differential Falsification}
+
+Coupling $\mathcal{I}_P(z)$ to the gravitational sector splits into two distinct channels:
+\begin{itemize}
+  \item \textbf{Channel B1 (Field-equation backreaction):} Adding $\xi_{\mathrm{eff}}\,U\,\varepsilon_0 c(\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}})$ to the weak-field Lagrangian for $U = \sinh^2(\beta/\sqrt{2})$ modifies $\nabla^2 U = -\frac{4\pi G}{c^2}[\rho + (\xi_{\mathrm{eff}}/c^2)\mathcal{I}_P] + 3/L_U^2$. For the standing rotor~\eqref{eq:standing-rotor}, the induced acceleration $|\delta a_z| = (2G\lambda/c^2)\xi_{\mathrm{eff}}\varepsilon_0 E_0^2$ is severely suppressed by $G/c^2$: even in a superconducting microwave cavity ($\lambda = 0.1\,\mathrm{m}$, $E_0 = 3\times 10^7\,\mathrm{V/m}$), $|\delta a_z| \approx 1.18\times 10^{-24}\,\xi_{\mathrm{eff}}\,\mathrm{m/s^2}$. For a uniform slab of thickness $L = 1\,\mathrm{m}$ carrying parallel static fields ($E = 10^8\,\mathrm{V/m}$, $B_{\mathrm{mag}} = 30\,\mathrm{T}$), the symmetric surface acceleration is $2\pi G L \xi_{\mathrm{eff}} \mathcal{I}_P / c^2 \approx 3.72\times 10^{-20}\,\xi_{\mathrm{eff}}\,\mathrm{m/s^2}$ (full jump $7.44\times 10^{-20}\,\xi_{\mathrm{eff}}\,\mathrm{m/s^2}$).
+  \item \textbf{Channel B2 (Direct chiral bias on $\Omega_{\mathrm{eff}}$ in $H_\Omega$):} If $\mathcal{I}_P(z)$ shifts the effective signed time factor directly via $\Omega_{\mathrm{eff}} = \Omega_G + \eta_{\mathrm{ch}}\mathcal{I}_P/\rho_{\mathrm{dual}}$ (where $\rho_{\mathrm{dual}} = \Lambda_{\mathrm{dual}}^4/(\hbar c)^3$), the steep optical standing-wave gradient $2k = 4\pi/\lambda$ yields $|\delta a_z| \approx (4\pi c^2/\lambda)|\delta\Omega_{\mathrm{chiral}}|$, requiring only $|\delta\Omega_{\mathrm{chiral}}| \approx 8.68\times 10^{-24}$ for local $1\,g$ at $\lambda = 1\,\mu\mathrm{m}$ (or $|\partial_z\Omega_{\mathrm{eff}}| \approx 1.09\times 10^{-16}\,\mathrm{m}^{-1}$ for uniform macroscopic $1\,g$). Crucially, modern optical lattice clocks and $^{229}\mathrm{Th}$ nuclear clocks placed at the sweet spots $z_A, z_B$ directly test $\Lambda_{\mathrm{dual}}$ (Section~\ref{sec:phase1}).
+\end{itemize}
+
+% ============================================================================
+\section{Route C: Discrete Dual-Lattice \texorpdfstring{$\mathrm{mod}\,2$}{mod 2} Gate and Fractional Rotation}
+\label{sec:routeC}
+% ============================================================================
+
+On DST's null-excluding discrete dual circle $\mathbb{Z}/N\mathbb{Z}$ ($4 \nmid N$), the doubled-odd branch $N = 2M$ ($M$ odd) admits an exact Chinese Remainder Theorem (CRT) tensor factorization~\cite{dst-qg,dst-weak}:
+\begin{equation}
+  \ell^2(\mathbb{Z}/2M\mathbb{Z}) \cong \ell^2(\mathbb{Z}/2\mathbb{Z}) \otimes \ell^2(\mathbb{Z}/M\mathbb{Z}), \qquad
+  \hat{\Omega} = Z_2 \otimes \hat{\Omega}_M, \qquad
+  A_N \equiv X_N^M = X_2 \otimes I_M.
+  \label{eq:crt-omega}
+\end{equation}
+In the continuum refinement limit $M \to \infty$, all odd-modulus divisibility projections trivialize to the identity, leaving the $\mathrm{mod}\,2$ qubit $\mathbb{C}^2 = \ell^2(\mathbb{Z}/2\mathbb{Z})$ with non-commuting pair $[P_2, \widetilde{P}_2] = \frac{i}{2}\sigma_y$ ($s(2) = 1$) as the sole surviving discrete degree of freedom.
+
+\begin{remark}[Uniform Half-Turn Inversion Does Not Produce Antigravity]
+Because the effective potential $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \Omega^4)$ and acceleration $a_z = -\frac{c^2}{4}\partial_z(\Omega^4)$ depend on the \emph{even} power $\Omega^4$, a uniform half-turn $T_{1/2} = X_2 \otimes I_M$ ($\Omega_G \mapsto -\Omega_G$) leaves terrestrial gravity unchanged ($a_z = -g$). It flips only odd-$\Omega$ observables: the Dirac Hamiltonian $H_\Omega$, de~Sitter geodetic precession, and the weak chiral switch $P_{\mathrm{weak}}(\Omega)$.
+\end{remark}
+
+True modulation of $\Omega^4$ requires a \emph{fractional unitary rotation} $U(\theta) = \exp(-i\frac{\theta}{2}Y_2) \otimes I_M$ on the $\mathrm{mod}\,2$ qubit, which shifts the expectation value to $\langle\hat{\Omega}\rangle = \cos\theta\,\Omega_G(z)$ (\texttt{rotMod2\_Z2\_expectation}). For a spatially varying mixing angle $\theta(z)$, Eq.~\eqref{eq:release} gives
+\begin{equation}
+  a_z = -\frac{c^2}{4}\,\partial_z\!\Bigl(\cos^4\theta(z)\,\Omega_G^4(z)\Bigr) = c^2 \cos^3\theta \sin\theta\,(\partial_z\theta)\,\Omega_G^4 - \cos^4\theta\,g,
+  \label{eq:routeC-accel}
+\end{equation}
+yielding both a \textbf{gravitational shielding mode} ($\theta \to \pi/2 \implies \cos^4\theta \to 0$) and a \textbf{gradient thrust mode} ($\partial_z\theta \approx 4g/c^2 \approx 4.36 \times 10^{-16}\,\mathrm{m}^{-1}$ at $\theta = \pi/4$, $\Omega_G \approx 1$). However, Route~C alone faces three severe obstacles: (i)~the $2mc^2$ Dirac energy gap separating $|0\rangle_2$ and $|1\rangle_2$, (ii)~the absence of a direct electromagnetic coupling to the physical gravitational lattice $X_2$ (as opposed to mesoscopic quantum-dot ring simulators), and (iii)~macroscopic decoherence unless the body occupies a single collective condensate.
+
+% ============================================================================
+\section{Unified Route B \texorpdfstring{$\times$}{x} Route C Hamiltonian and the Double-Anticommutation Gap Bypass}
+\label{sec:unified}
+% ============================================================================
+
+To resolve the $2mc^2$ barrier and connect Route~B's electromagnetic rotor to Route~C's $\mathrm{mod}\,2$ qubit, we construct the signed-time Dirac Hamiltonian $H_\Omega$ directly on the real bimodule $\Cl(3,1) \otimes \mathbb{R}^2$ without external complexification. Using $i_{\mathrm{eff}} = R_{B_{\mathrm{dual}}}$, define the real symmetric involutory operators
+\begin{equation}
+  \alpha_k \equiv L_{e_k e_0} \quad (k=1,2,3), \qquad \beta_D \equiv L_{e_0} \circ R_{B_{\mathrm{dual}}}, \qquad \Gamma_5 \equiv L_I \circ R_{B_{\mathrm{dual}}}.
+\end{equation}
+They satisfy $\alpha_k^2 = \beta_D^2 = \Gamma_5^2 = \mathrm{id}$, $\{\alpha_j, \alpha_k\} = 2\delta_{jk}\mathrm{id}$, $\{\alpha_k, \beta_D\} = 0$, $[\Gamma_5, \alpha_k] = 0$, and $\{\Gamma_5, \beta_D\} = 0$ (matching the opposite-sign convention $(\alpha_{\mathrm{bim},k}, \beta_{\mathrm{bim}}) = (-\alpha_k, -\beta_D)$ of~\cite{dst-weak}). Restricting $\hat{\Omega} = \Omega_G Z_2$ and noting $Z_2^2 = \mathbf{1}_2$, the free Hamiltonian takes the form
+\begin{equation}
+  H_0 = c\Omega_G^2(\boldsymbol{\alpha}\cdot\mathbf{p}) \otimes \mathbf{1}_2 + \Delta_0\,(\beta_D \otimes Z_2), \qquad \Delta_0 \equiv m c^2 \Omega_G,
+  \label{eq:H0-coupled}
+\end{equation}
+satisfying the exact 3D relativistic dispersion relation $H_0^2 = (c^2\Omega_G^4\mathbf{p}^2 + \Delta_0^2)\mathrm{id}$ (\texttt{H0\_sq}) across both positive-time ($\Omega_G > 0$) and negative-time ($\Omega_G < 0$) branches.
+
+We now couple the scalar invariant $\mathcal{I}_S(z) = -2\varepsilon_0 E_0^2\cos(2kz)$ and pseudoscalar invariant $\mathcal{I}_P(z) = -2s\varepsilon_0 E_0^2\sin(2kz)$ of the standing circularly polarized rotor to $X_2$ via two parity-consistent channels:
+\begin{equation}
+  H_{\mathrm{int}}^{(\mathrm{I})} = g_S\,(\beta_D \otimes X_2), \qquad
+  H_{\mathrm{int}}^{(\mathrm{II})} = g_P\,(\Gamma_5 \otimes X_2).
+\end{equation}
+
+\subsection{Channel I: Scalar Drive and Quadratic \texorpdfstring{$2mc^2$}{2mc2} Suppression}
+
+In the rest frame ($\mathbf{p}=0$), $H_{\mathrm{int}}^{(\mathrm{I})}$ anticommutes with $H_{\mathrm{mass}} = \Delta_0(\beta_D \otimes Z_2)$ (\texttt{H\_mass\_acomm\_H\_int\_I}). The total Hamiltonian $H_{\mathrm{I}} = \beta_D \otimes (\Delta_0 Z_2 + g_S X_2)$ is diagonalized exactly by $U(\theta_{\mathrm{I}}) = \mathbf{1}_D \otimes \exp(-i\frac{\theta_{\mathrm{I}}}{2}Y_2)$ (\texttt{H\_I\_diagonalized}):
+\begin{equation}
+  \tan\theta_{\mathrm{I}} = \frac{g_S}{m c^2 \Omega_G}, \qquad
+  E_+ = \sqrt{(m c^2 \Omega_G)^2 + g_S^2}, \qquad
+  \Omega_{\mathrm{eff}} = \Omega_G\cos\theta_{\mathrm{I}} \approx \Omega_G\!\left(1 - \frac{g_S^2}{2m^2 c^4 \Omega_G^2}\right).
+\end{equation}
+Because the mass gap $2mc^2$ sits in the denominator, both $\delta\Omega_{\mathrm{I}}$ and $\Delta E_+$ are quadratically suppressed by $(g_S / mc^2)^2$ and are blind to circular polarization handedness.
+
+\subsection{Channel II: Double-Anticommutation Commutativity and \texorpdfstring{$2mc^2$}{2mc2} Gap Bypass}
+
+\begin{theorem}[Double-Anticommutation Commutativity and $2mc^2$ Gap Bypass]
+\label{thm:gap-bypass}
+For arbitrary 3D momentum $\mathbf{p} \in \mathbb{R}^3$ and mass gap $\Delta_0 = mc^2\Omega_G$:
+\begin{enumerate}
+  \item Because $\{\beta_D, \Gamma_5\} = 0$ and $\{Z_2, X_2\} = 0$, the chiral standing-wave interaction commutes strictly with both $H_0$ and the electric charge backbone $J_3$ (\texttt{H0\_comm\_H\_int\_II}, \texttt{J3\_comm\_H\_int\_II}):
+  \begin{equation}
+    \bigl[H_0,\; \Gamma_5 \otimes X_2\bigr] = 0, \qquad \bigl[J_3 \otimes \mathbf{1}_2,\; \Gamma_5 \otimes X_2\bigr] = 0.
+  \end{equation}
+  \item Every positive-energy eigenstate $|e_1\rangle = (u, 0)$ of $H_0$ with eigenvalue $E_p = \sqrt{c^2\Omega_G^4\mathbf{p}^2 + \Delta_0^2}$ is exactly degenerate with its negative-time chiral mirror partner $|e_2\rangle = (0, \Gamma_5 u)$ (\texttt{Vplus\_degenerate\_partner}).
+  \item Introducing a vacuum polarity bias $H_{\mathrm{vac}} = \Delta_{\mathrm{vac}}(\mathbf{1}_D \otimes Z_2)$ ($\Delta_{\mathrm{vac}} > 0$) stabilizing the positive-time layer, the total Hamiltonian $H_{\mathrm{II}} = H_0 + H_{\mathrm{vac}} + H_{\mathrm{int}}^{(\mathrm{II})}$ closes on $\mathcal{V}_+ = \mathrm{span}\{|e_1\rangle, |e_2\rangle\}$ as $E_p\mathbf{1}_2 + \Delta_{\mathrm{vac}}\sigma_z + g_P\sigma_x$ (\texttt{H\_II\_on\_Vplus}), yielding exact eigenvalues and mixing angle (\texttt{H\_II\_Vplus\_eigenstate}):
+  \begin{equation}
+    \tan\theta_{\mathrm{II}} = \frac{g_P}{\Delta_{\mathrm{vac}}}, \qquad
+    E_\pm^{(\mathrm{II})} = E_p \pm \sqrt{\Delta_{\mathrm{vac}}^2 + g_P^2}, \qquad
+    \Omega_{\mathrm{eff}} = \Omega_G\cos\theta_{\mathrm{II}}.
+    \label{eq:chII-bypass}
+  \end{equation}
+  The rest-mass gap $2mc^2$ drops out of the denominator completely.
+\end{enumerate}
+\end{theorem}
+
+Two distinct experimental observables follow immediately from Eq.~\eqref{eq:chII-bypass}: (a)~when a small background parity offset $\delta_P$ is present ($g_P \to \delta_P \pm g_P$ under right/left circular switching), the frequency shift is \emph{linear} in the polarization sign $s$, $\Delta E_{R-L} = \sqrt{\Delta_{\mathrm{vac}}^2 + (\delta_P + g_P)^2} - \sqrt{\Delta_{\mathrm{vac}}^2 + (\delta_P - g_P)^2}$; and (b)~even for a strictly parity-symmetric vacuum ($\delta_P = 0$), comparing circular polarization ($g_P \ne 0$) against matched standing linear polarization ($g_P = 0$) isolates the \emph{quadratic} Channel~II shift $|\delta\Omega_{\mathrm{II}}| = 1 - \cos\theta_{\mathrm{II}} \approx \frac{1}{2}(g_P/\Delta_{\mathrm{vac}})^2$.
+
+\subsection{Quantitative Benchmarks Across Five Energy Scales}
+
+Normalizing single-particle coupling to the Compton-volume invariant energy $g_0 = \lambda_C^3 \mathcal{I}_0$ reduces the mixing ratio to an energy-density ratio $\mathcal{I}_0 / \rho_\Lambda$, where $\rho_\Lambda = \Lambda^4/(\hbar c)^3$. Table~\ref{tab:unified-bench} compares five physical regimes under a high-finesse CW optical cavity ($I_{\mathrm{las}} = 10^{12}\,\mathrm{W/m^2}$, $\mathcal{I}_0 = 4I_{\mathrm{las}}/c \approx 1.334\times 10^4\,\mathrm{J/m^3}$) and a petawatt (PW) pulsed laser ($I_{\mathrm{las}} = 10^{22}\,\mathrm{W/m^2}$, $\mathcal{I}_0 \approx 1.334\times 10^{14}\,\mathrm{J/m^3}$), verified against CODATA~2018 in \texttt{calc/antigravity.py}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mixing angle $\theta$ [rad] and effective time-factor shift $|\delta\Omega| = 1 - \cos\theta$ across five coupling scales for CW ($10^{12}\,\mathrm{W/m^2}$) and PW ($10^{22}\,\mathrm{W/m^2}$) mirror-reflected circularly polarized standing waves ($U_\oplus = G M_\oplus / (R_\oplus c^2) \approx 6.961\times 10^{-10}$).}
+  \label{tab:unified-bench}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{4.7cm} c c Y@{}}
+    \toprule
+    \textbf{Model / Characteristic Rigidity $\rho_\Lambda$} & \textbf{CW: $\theta$ / $|\delta\Omega|$} & \textbf{PW: $\theta$ / $|\delta\Omega|$} & \textbf{Physical Assessment} \\
+    \midrule
+    Ch.~I: Electron ($\Lambda = m_e$, $\rho_{m_e} = 1.42\times 10^{24}\,\mathrm{J/m^3}$) &
+      $9.38\times 10^{-21}$ / $4.40\times 10^{-41}$ &
+      $9.38\times 10^{-11}$ / $4.40\times 10^{-21}$ &
+      Subdominant to standard optical ponderomotive forces by $\sim 18$ orders. \\
+    Ch.~I: Nucleon ($\Lambda = m_p$, $\rho_{m_p} = 1.62\times 10^{37}\,\mathrm{J/m^3}$) &
+      $8.26\times 10^{-34}$ / $3.41\times 10^{-67}$ &
+      $8.26\times 10^{-24}$ / $3.41\times 10^{-47}$ &
+      Bulk nuclear mass completely frozen by the $2m_p c^2$ barrier. \\
+    Electroweak rigidity ($\Lambda = v_{\mathrm{EW}} = 246.2\,\mathrm{GeV}$, $\rho_v = 7.66\times 10^{46}\,\mathrm{J/m^3}$) &
+      $1.74\times 10^{-43}$ / $1.52\times 10^{-86}$ &
+      $1.74\times 10^{-33}$ / $1.52\times 10^{-66}$ &
+      Electromagnetic access fully blocked if $\Delta_{\mathrm{vac}} \sim v_{\mathrm{EW}}$. \\
+    Ch.~II: Electron + Earth bias ($\Delta_{\mathrm{vac}} = m_e c^2 U_\oplus \approx 3.56\times 10^{-4}\,\mathrm{eV}$) &
+      $1.35\times 10^{-11}$ / $9.09\times 10^{-23}$ &
+      $\mathbf{0.134}$ / $\mathbf{8.96\times 10^{-3}}$ &
+      $1/U_\oplus \approx 1.44\times 10^9$ enhancement via gap bypass; nucleons still $\sim 10^{-14}\,\mathrm{rad}$. \\
+    Solid-state JR / Weyl analog ($2\Delta_{\mathrm{JR}} = 10\,\mathrm{meV}$, $\rho_{\mathrm{JR}} = 2.09\times 10^{-7}\,\mathrm{J/m^3}$) &
+      $\pi/2$ (saturated) &
+      Above damage threshold &
+      Tabletop analog of $\Omega_{\mathrm{eff}}$ and $T_{1/2}$ reversal at $I \sim 1\,\mathrm{W/m^2}$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Three-Phase Experimental Falsification Protocol}
+\label{sec:experiment}
+% ============================================================================
+
+The analysis of Sections~\ref{sec:routeA}--\ref{sec:unified} reduces the physical realizability of electromagnetic gravity control to three quantitative experimental questions: (1)~whether $\Delta_{\mathrm{vac}}$ and $\Lambda_{\mathrm{dual}}$ lie near the electroweak scale ($246\,\mathrm{GeV}$) or a softened gravitational/chiral scale; (2)~whether the Route~A CPTP lower bound $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ holds as an experimental floor on nanoparticle heating; and (3)~whether the discrete $\mathrm{mod}\,2$ gate $T_{1/2}$ and fractional rotation $U(\theta)$ can be realized cleanly in solid-state analogs. We organize their testability into three complementary experimental phases.
+
+\subsection{Phase 1: Dual-Zone Standing-Wave Clock Differential Test}
+\label{sec:phase1}
+
+To test Route~B $\times$ Route~C directly with existing metrology, two multiplexed clock ensembles (A and B) are trapped inside a high-finesse mirror-reflected circularly polarized standing-wave cavity at the sweet spots of Proposition~\ref{prop:cp-rotor}:
+\begin{equation}
+  kz_A = \frac{\pi}{4} \pmod{\pi} \implies \mathcal{I}_S = 0,\;\mathcal{I}_P = -s\mathcal{I}_0; \qquad
+  kz_B = \frac{3\pi}{4} \pmod{\pi} \implies \mathcal{I}_S = 0,\;\mathcal{I}_P = +s\mathcal{I}_0.
+\end{equation}
+Unlike a single-ensemble measurement or a node/antinode comparison, pairing $z_A$ and $z_B$ ensures identical local electric intensity $|\mathbf{E}(z_A)|^2 = |\mathbf{E}(z_B)|^2 = 2E_0^2$ and uniform total energy density $u_E + u_B = 4I_{\mathrm{cav}}/c$, while flipping the sign of $\mathcal{I}_P$ between A and B. Crucially, the most dangerous electromagnetic systematic---the vector AC Stark shift (fictitious magnetic field $\propto s\,m_F|\mathbf{E}|^2$)---has the \emph{same} sign of $s$ at A and B, whereas the DST pseudoscalar signal \emph{reverses} sign.
+
+Forming the interleaved four-fold double-difference estimator over right- ($s=+1$) and left-circular ($s=-1$) half-cycles,
+\begin{equation}
+  \widehat{\delta\Omega}_{RL} = \frac{1}{4}\Bigl[(y_{A,R} - y_{B,R}) - (y_{A,L} - y_{B,L})\Bigr],
+  \label{eq:dd-estimator}
+\end{equation}
+combines four independent layers of systematic suppression: (i)~magic-wavelength locking (or intrinsic nuclear insensitivity in $^{229}\mathrm{Th}:\mathrm{CaF}_2$) against scalar AC Stark shifts, (ii)~$\pm m_F$ stretched-state averaging with quantization axis $\mathbf{B}_0 \perp \mathbf{k}$ against vector AC Stark and linear Zeeman shifts, (iii)~simultaneous dual-zone $A - B$ multiplexing against common-mode laser drift, BBR gradients, and uniform vector shifts, and (iv)~fast $R/L$ modulation (testing linear odd-$s$ $\Lambda_{\mathrm{dual}}$ coupling) alongside CP versus matched LP standing-wave modulation (testing quadratic even-$s$ Channel~II $\Delta_{\mathrm{vac}}$ coupling).
+
+Table~\ref{tab:sys-budget} reports the quadrature systematic error budget simulated in \texttt{calc/antigravity.py} for three realistic clock configurations: a baseline $^{87}\mathrm{Sr}$ multiplexed optical lattice clock ($813.428\,\mathrm{nm}$, $I_{\mathrm{cav}} = 10^{10}\,\mathrm{W/m^2}$, $10^{-4}$ R/L power servo, $0.5\%$ A--B intensity match, $10^{-3}$ $\pm m_F$ residual), an upgraded high-finesse $^{87}\mathrm{Sr}$ cavity ($I_{\mathrm{cav}} = 10^{12}\,\mathrm{W/m^2}$, $10\,\mathrm{ppm}$ power servo, $0.1\%$ waist match, $10^{-4}$ $\pm m_F$ residual), and a $^{229}\mathrm{Th}:\mathrm{CaF}_2$ solid-state nuclear clock ($148.38\,\mathrm{nm}$ isomer probed inside a $1064\,\mathrm{nm}$, $10^{12}\,\mathrm{W/m^2}$ CP cavity, where nuclear electronic-Stark sensitivity is suppressed by $\sim 10^5$). All three reach residual floors of $1.29\text{--}3.98 \times 10^{-20}$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Four-fold double-difference systematic error budgets ($\Delta\nu/\nu_0$) for $^{87}\mathrm{Sr}$ optical lattice clocks and a $^{229}\mathrm{Th}:\mathrm{CaF}_2$ nuclear clock at the standing-wave sweet spots $kz_A = \pi/4$, $kz_B = 3\pi/4$ (\texttt{calc/antigravity.py}).}
+  \label{tab:sys-budget}
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}Y c c c c c c@{}}
+    \toprule
+    \textbf{Systematic Source} &
+      \multicolumn{2}{c}{\textbf{$^{87}\mathrm{Sr}$ Base ($10^{10}\,\mathrm{W/m^2}$)}} &
+      \multicolumn{2}{c}{\textbf{$^{87}\mathrm{Sr}$ Upg. ($10^{12}\,\mathrm{W/m^2}$)}} &
+      \multicolumn{2}{c}{\textbf{$^{229}\mathrm{Th}$ ($10^{12}\,\mathrm{W/m^2}$)}} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+     & Raw & 4-fold DD & Raw & 4-fold DD & Raw & 4-fold DD \\
+    \midrule
+    Scalar AC Stark & $2.0\times 10^{-12}$ & $3.3\times 10^{-23}$ & $2.0\times 10^{-10}$ & $1.6\times 10^{-23}$ & $2.0\times 10^{-15}$ & $4.8\times 10^{-21}$ \\
+    Vector AC Stark & $5.0\times 10^{-16}$ & $8.1\times 10^{-21}$ & $5.0\times 10^{-14}$ & $3.9\times 10^{-20}$ & $2.0\times 10^{-19}$ & $4.8\times 10^{-23}$ \\
+    Tensor AC Stark & $1.0\times 10^{-16}$ & $1.6\times 10^{-22}$ & $1.0\times 10^{-14}$ & $7.8\times 10^{-22}$ & $2.0\times 10^{-19}$ & $4.8\times 10^{-25}$ \\
+    Hyperpolarizability & $4.0\times 10^{-18}$ & $1.3\times 10^{-23}$ & $4.0\times 10^{-14}$ & $6.2\times 10^{-21}$ & $4.0\times 10^{-21}$ & $1.9\times 10^{-26}$ \\
+    Differential BBR & $1.0\times 10^{-18}$ & $1.0\times 10^{-20}$ & $5.0\times 10^{-19}$ & $5.0\times 10^{-21}$ & $2.0\times 10^{-18}$ & $2.0\times 10^{-20}$ \\
+    Quadratic Zeeman & $1.0\times 10^{-18}$ & $1.0\times 10^{-22}$ & $5.0\times 10^{-19}$ & $5.0\times 10^{-24}$ & $1.0\times 10^{-19}$ & $1.0\times 10^{-22}$ \\
+    \midrule
+    \textbf{Total quadrature} & --- & $\mathbf{1.29\times 10^{-20}}$ & --- & $\mathbf{3.98\times 10^{-20}}$ & --- & $\mathbf{2.06\times 10^{-20}}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:phase1-reach} translates these systematic floors and $1\,\mathrm{s}$ Allan deviations into $95\%$~CL ($1.96\sigma$) exclusion bounds after $T_{\mathrm{int}} = 10^5\,\mathrm{s}$ ($\approx 1.16\,\mathrm{days}$) across four platforms, including a $10\,\mathrm{GHz}$ superconducting radio-frequency (SRF) cavity ($E_0 = 30\,\mathrm{MV/m}$, $|\mathcal{I}_P| \approx 1.59\times 10^4\,\mathrm{J/m^3}$) paired with an optical lattice clock. For the upgraded $^{87}\mathrm{Sr}$ cavity (Platform~A2), extending integration from $10^3\,\mathrm{s}$ to $10^6\,\mathrm{s}$ improves the $95\%$~CL reach from $\Lambda_{\mathrm{dual}} > 151\,\mathrm{keV}$ ($\Delta_{\mathrm{vac}} > 2.97\,\mu\mathrm{eV}$) to $\Lambda_{\mathrm{dual}} > 293\,\mathrm{keV}$ ($\Delta_{\mathrm{vac}} > 5.42\,\mu\mathrm{eV}$), reaching $1.5\%$ of the electron Earth gravitational bias benchmark $m_e c^2 U_\oplus \approx 356\,\mu\mathrm{eV}$ purely via quadratic CP$-$LP modulation (and probing directly across the $m_e c^2 U_\oplus$ scale whenever a linear R$-$L background offset $\delta_P$ is present). Simultaneously, comparing Platform~A2 (electronic transition) against Platform~B ($^{229}\mathrm{Th}$ nuclear transition) provides an immediate universality test distinguishing a true $\Omega_{\mathrm{eff}}$ shift from an electron-only chiral effect.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Projected $95\%$~CL exclusion reach after $T_{\mathrm{int}} = 10^5\,\mathrm{s}$ across four Phase-1 platforms: linear R$-$L bound on $|\delta\Omega|$ and dual alignment rigidity $\Lambda_{\mathrm{dual}}$, and quadratic CP$-$LP Channel-II bound on the positive-time vacuum bias $\Delta_{\mathrm{vac}}$ (expressed also as a multiple of the Earth gravitational bias $m c^2 U_\oplus$).}
+  \label{tab:phase1-reach}
+  \small
+  \renewcommand{\arraystretch}{1.24}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}L{4.0cm} c c c Y@{}}
+    \toprule
+    \textbf{Platform (Sector)} & $|\mathcal{I}_P|$ [$\mathrm{J/m^3}$] & $95\%$ $|\delta\Omega|_{RL}$ & $\Lambda_{\mathrm{dual}} >$ & $\Delta_{\mathrm{vac}} >$ (CP$-$LP) \\
+    \midrule
+    A1: $^{87}\mathrm{Sr}$ OLC, $10^{10}\,\mathrm{W/m^2}$ ($e^-$) &
+      $1.33\times 10^2$ & $2.49\times 10^{-19}$ & $71.2\,\mathrm{keV}$ & $6.43\times 10^{-8}\,\mathrm{eV}$ ($1.81\times 10^{-4}\,U_\oplus$) \\
+    A2: $^{87}\mathrm{Sr}$ Cavity, $10^{12}\,\mathrm{W/m^2}$ ($e^-$) &
+      $1.33\times 10^4$ & $1.46\times 10^{-19}$ & $257\,\mathrm{keV}$ & $5.30\times 10^{-6}\,\mathrm{eV}$ ($1.49\times 10^{-2}\,U_\oplus$) \\
+    B: $^{229}\mathrm{Th}$ Nuclear, $10^{12}\,\mathrm{W/m^2}$ ($p/n$) &
+      $1.33\times 10^4$ & $3.13\times 10^{-19}$ & $213\,\mathrm{keV}$ & $9.68\times 10^{-16}\,\mathrm{eV}$ ($1.48\times 10^{-15}\,U_\oplus$) \\
+    C: $10\,\mathrm{GHz}$ SRF + OLC, $30\,\mathrm{MV/m}$ ($e^-$) &
+      $1.59\times 10^4$ & $4.64\times 10^{-19}$ & $201\,\mathrm{keV}$ & $4.03\times 10^{-6}\,\mathrm{eV}$ ($1.13\times 10^{-2}\,U_\oplus$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+To validate robustness against time-varying noise, \texttt{calc/antigravity.py} runs a 2500-cycle ($T_{\mathrm{tot}} = 10^5\,\mathrm{s}$, $40\,\mathrm{s}$ randomized R/L cycles, $\sigma_y(1\,\mathrm{s}) = 4\times 10^{-17}$) Monte Carlo campaign incorporating $10^{-15}$ slow laser/BBR drift, $5\times 10^{-19}$ residual common-mode vector AC Stark shifts with $0.5\%$ A--B intensity mismatch, and $10^{-4}$ R/L power jitter coupling to $2\times 10^{-17}$ residual scalar shifts. Under a null hypothesis ($\delta\Omega_{\mathrm{true}} = 0$), a naive single-ensemble R$-$L estimator suffers a $> 3.5\sigma$ false positive ($+4.50 \pm 1.28 \times 10^{-19}$) driven by vector Stark leakage, whereas the four-fold double-difference estimator~\eqref{eq:dd-estimator} remains strictly unbiased ($+7.27 \pm 9.08 \times 10^{-20}$, pull $+0.80\sigma$). Under a $5\sigma$ signal injection ($\delta\Omega_{\mathrm{true}} = +4.54\times 10^{-19}$), the double-difference estimator recovers $+4.63 \pm 0.90 \times 10^{-19}$ ($\mathrm{SNR} = 5.17$, pull $+0.10\sigma$).
+
+\subsection{Phase 2: Levitated Cryogenic Nanoparticle Test of Route A}
+\label{sec:phase2}
+
+Although Route~A cannot serve as macroscopic propulsion due to the $2.94\,\mathrm{GW/kg}$ vacuum-photon wall, Eq.~\eqref{eq:routeA-heat} yields a sharp falsification test for any low-decoherence dissipative-gravity mechanism. A cryogenic silica nanosphere ($M = 1.0\times 10^{-17}\,\mathrm{kg}$, diameter $\sim 200\,\mathrm{nm}$) is magnetically or optically levitated in ultra-high vacuum ($< 10^{-10}\,\mathrm{mbar}$) and feedback-cooled near its center-of-mass ground state ($T_{\mathrm{CM}} \sim \mu\mathrm{K}$). Applying a calibrated asymmetric phase-biased open channel while simultaneously tracking the center-of-mass heating rate $\dot{T}_{\mathrm{CM}}$ and interferometric visibility decay $\Gamma_{\mathrm{tot}}$ tests both the universal inequality $D_p \Gamma_{\mathrm{tot}} / F_{\mathrm{diss}}^2 \ge 1$ and saturation at unity for a pure spatial phase bias. Any putative dissipative $1\,g$ force preserving $1\,\mathrm{ms}$ coherence ($\Gamma_{\mathrm{tot}} = 10^3\,\mathrm{s}^{-1}$) must produce an unavoidable heating rate $\dot{T}_{\mathrm{CM}} \ge 6.97\times 10^4\,\mathrm{K/s}$ (Table~\ref{tab:routeA}); its absence immediately excludes low-decoherence dissipative-gravity models.
+
+\subsection{Phase 3: Solid-State Analogs of Route C (\texorpdfstring{$\mathrm{mod}\,2$}{mod 2} Gate and Chiral Reversal)}
+\label{sec:phase3}
+
+Independently of the fundamental scale of $\Delta_{\mathrm{vac}}$, the algebraic machinery of Route~C and Channel~II can be demonstrated directly on two condensed-matter platforms:
+\begin{enumerate}
+  \item \textbf{$^{28}\mathrm{Si}/\mathrm{SiGe}$ quantum-dot rings ($N=6$ vs.\ $N=9$):} On a cryogenic ($20\,\mathrm{mK}\text{--}1\,\mathrm{K}$) periodic quantum-dot ring coupled to a $^{31}\mathrm{P}$ ancilla spin for controlled-Weyl readout~\cite{dst-qg,dst-atg}, comparing composite $N = 6 = 2\times 3$ against prime-power $N = 9 = 3^2$ tests DST's arithmetic contextuality jump ($M_6 = 2(1+\sqrt{2})/\sqrt{3} \approx 2.787694 > 2$ versus $\mathrm{CHSH} \le 2$), while applying the half-turn gate $A_6 = X_6^3$ and fractional rotations $R_y(\theta)$ demonstrates direct polarity reversal $\Omega_m \mapsto -\Omega_m$ and continuous $\cos\theta\,\Omega_m$ modulation.
+  \item \textbf{Weyl semimetal / Jackiw--Rebbi interfaces:} Placing a band-inverted topological interface with small effective gap ($2\Delta_{\mathrm{JR}} \sim 10\,\mathrm{meV}$, $\rho_{\mathrm{JR}} \approx 2.09\times 10^{-7}\,\mathrm{J/m^3}$) inside the mirror-reflected circularly polarized standing-wave cavity of Phase~1 drives the mixing angle $\theta_{\mathrm{II}} \to \pi/2$ at weak optical intensity ($I_{\mathrm{las}} \sim 1\,\mathrm{W/m^2}$; Table~\ref{tab:unified-bench}), providing a tabletop simulator of polarization-reversible chiral transport and effective $\Omega_{\mathrm{eff}}$ sign reversal.
+\end{enumerate}
+
+\subsection{Experimental Decision Branches}
+
+Phase~1 cleanly bifurcates DST's phenomenological landscape:
+\begin{itemize}
+  \item \textbf{Positive detection} ($|\widehat{\delta\Omega}_{RL}| > 5\sigma$, invariant under $\pm m_F$ averaging and reversing sign under both $s \mapsto -s$ and mirror translation $\Delta z = \lambda/4$): immediate cross-check on $^{229}\mathrm{Th}$ (Platform~B) and intensity-scaling scan ($I_{\mathrm{cav}}^1$ vs.\ $I_{\mathrm{cav}}^2$). Agreement between electronic and nuclear transitions establishes a universal electromagnetic coupling to $\Omega_{\mathrm{eff}}$; disagreement isolates a new electron-specific chiral shift.
+  \item \textbf{Null result} ($|\delta\Omega| \lesssim 10^{-19}$): establishes rigorous laboratory lower bounds on $\Lambda_{\mathrm{dual}}$ and $\Delta_{\mathrm{vac}}$, indicating that terrestrial electromagnetic gravity control is screened by high-scale vacuum rigidity (such as $v_{\mathrm{EW}} \approx 246\,\mathrm{GeV}$) and directing primary DST experimental efforts toward compact-object neutrino astrophysics~\cite{dst-weak,dst-mhd}, Phase~2 nanoparticle CPTP bounds, and Phase~3 solid-state analogs.
+\end{itemize}
+
+% ============================================================================
+\section{Comparative Synthesis, Structural Scope, Verification Ledger, and Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+Table~\ref{tab:synthesis} summarizes the three surviving pathways side by side. Route~A serves not as a propulsion engine (blocked by the $2.94\,\mathrm{GW/kg}$ vacuum-photon wall), but as a rigorous tabletop falsification benchmark for DST's dissipative-gravity inequality $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$. Genuine gravity control in DST narrows exclusively to the intersection of Route~B (the mirror-reflected standing circularly polarized rotor $F^2(z) \propto \exp(-s\,2kz\,I)$) and Route~C (the $\mathrm{mod}\,2$ qubit $\hat{\Omega} = \Omega_G Z_2$), enabled by the exact double-anticommutation theorem $[H_0, \Gamma_5 \otimes X_2] = 0$ (Theorem~\ref{thm:gap-bypass}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparative synthesis of the three DST gravity-control pathways.}
+  \label{tab:synthesis}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{1.9cm} L{3.6cm} L{4.2cm} Y@{}}
+    \toprule
+    \textbf{Pathway} & \textbf{DST Core Mechanism} & \textbf{Primary Bottleneck} & \textbf{Immediate Experimental Test} \\
+    \midrule
+    Route~A & Phase-biased linear CPTP ($F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$) & $2.94\,\mathrm{GW/kg}$ vacuum electromagnetic drive wall & Phase~2 levitated nanoparticle heating bound ($\dot{T}_{\mathrm{CM}} \ge 6.97\times 10^4\,\mathrm{K/s}$ at $1\,\mathrm{ms}$ coherence). \\
+    Route~B & Standing CP rotor $F^2 \propto e^{-s 2kz I}$ + $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$ & $G/c^2$ (Ch.~B1); unknown rigidity $\Lambda_{\mathrm{dual}}$ (Ch.~B2) & Phase~1 dual-zone ($kz = \pi/4, 3\pi/4$) $^{87}\mathrm{Sr}$ OLC and $^{229}\mathrm{Th}$ nuclear clock differential test ($10^{-19}$). \\
+    Route~C & CRT $\mathrm{mod}\,2$ qubit $\hat{\Omega} = Z_2 \otimes \hat{\Omega}_M$ + $U(\theta)$ & $2mc^2$ gap (bypassed via Route~B Ch.~II), $\Delta_{\mathrm{vac}}$, decoherence & Phase~3 $^{28}\mathrm{Si}/\mathrm{SiGe}$ $N=6$ quantum-dot ring ($M_6 \approx 2.788$) and JR/Weyl analog. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Table~\ref{tab:ledger} records the explicit boundary between machine-verified algebraic theorems, strict exclusions, quantitative experimental predictions, observational inputs, and remaining open problems.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Structural scope and boundary ledger separating exact derivations, exclusions, observational inputs, and open problems.}
+  \label{tab:ledger}
+  \small
+  \renewcommand{\arraystretch}{1.24}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.2cm} Y@{}}
+    \toprule
+    \textbf{Category} & \textbf{Content} \\
+    \midrule
+    \textbf{Exact algebraic \& CPTP core} &
+      Faraday square $F^2 = (|\mathbf{E}|^2/c^2 - |\mathbf{B}|^2)\mathbf{1} - \frac{2}{c}(\mathbf{E}\cdot\mathbf{B})I$; traveling CP No-Go ($F^2 = 0$); mirror-reflected standing CP static rotor $F^2(z) = -(4E_0^2/c^2)\exp(-s\,2kz\,I)$, sweet-spot cancellation $F^2(\pi/4) = +s(4E_0^2/c^2)I = -F^2(3\pi/4)$, and standing LP zero pseudoscalar; real bimodule Dirac algebra on $\Cl(3,1)\otimes\mathbb{R}^2$ and 3D dispersion $H_0^2 = (c^2\Omega_G^4\mathbf{p}^2 + \Delta_0^2)\mathrm{id}$; Channel~I fractional diagonalization ($\tan\theta_{\mathrm{I}} = g_S/\Delta_0$, $\langle Z_2\rangle = \cos\theta_{\mathrm{I}}$); Channel~II double-anticommutation commutativity $[H_0, \Gamma_5\otimes X_2] = 0$, charge conservation $[J_3\otimes\mathbf{1}_2, \Gamma_5\otimes X_2] = 0$, degenerate partner $(0,\Gamma_5 u)$, and complete $2mc^2$ gap bypass ($\tan\theta_{\mathrm{II}} = g_P/\Delta_{\mathrm{vac}}$); Route~A bound $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ and photon-rocket wall $P_{\mathrm{EM}} = c F_{\mathrm{diss}}$. \\
+    \textbf{Strict exclusions} &
+      Naive static electrostatic antigravity ($\ellQ \approx 1.381\times 10^{-36}\,\mathrm{m}$); continuous gravitational-angle chiral mixing $g_R = \sin^2(\beta_G/2)$ (SN~1987A); beta-decay-induced time-polarity inversion ($J_\pm \neq T_{1/2}$); single traveling CP wave helicity thrust ($F^2 = 0$); uniform half-turn $\Omega \mapsto -\Omega$ antigravity ($\Omega^4$ invariant); macroscopic vacuum-photon CPTP propulsion ($2.94\,\mathrm{GW/kg}$). \\
+    \textbf{Quantitative \& experimental predictions} &
+      Route~A $1\,g$ benchmarks and nanoparticle $1\,\mathrm{ms}$ floor $\dot{T}_{\mathrm{CM}} \ge 6.97\times 10^4\,\mathrm{K/s}$ (Table~\ref{tab:routeA}); five-scale CW/PW mixing table with $1/U_\oplus \approx 1.44\times 10^9$ Channel~II enhancement (Table~\ref{tab:unified-bench}); Phase-1 four-fold DD systematic floors $1.29\text{--}3.98\times 10^{-20}$ (Table~\ref{tab:sys-budget}), $95\%$~CL reach $\Lambda_{\mathrm{dual}} > 71.2\text{--}257\,\mathrm{keV}$ and $\Delta_{\mathrm{vac}} > 5.30\,\mu\mathrm{eV}$ at $10^5\,\mathrm{s}$ (Table~\ref{tab:phase1-reach}), and Monte Carlo null/5$\sigma$ recovery. \\
+    \textbf{Observational inputs \& model parameters} &
+      CODATA~2018 constants ($c, \hbar, e, \mu_0, G, k_B, m_e, m_p, u, \alpha$); standard gravity $g = 9.80665\,\mathrm{m/s^2}$; Earth parameters ($M_\oplus, R_\oplus$); electroweak Fermi scale $v_{\mathrm{EW}} = 246.22\,\mathrm{GeV}$; atomic masses ($^{87}\mathrm{Rb}, ^{28}\mathrm{Si}$); $^{87}\mathrm{Sr}$ and $^{229}\mathrm{Th}$ clock transition frequencies, polarizability coefficients, and Allan stabilities; effective coupling scales $\Lambda_{\mathrm{dual}}$, $\Delta_{\mathrm{vac}}$, $\xi_{\mathrm{eff}}$, and $\Delta_{\mathrm{JR}}$. \\
+    \textbf{Open problems} &
+      First-principles derivation of the positive-time vacuum polarity bias $\Delta_{\mathrm{vac}}$ and dual alignment rigidity $\Lambda_{\mathrm{dual}}$; determining whether $\Delta_{\mathrm{vac}}$ is locked at $v_{\mathrm{EW}}$ or softened in chiral condensates and Jackiw--Rebbi boundaries; macroscopic coherence mechanisms for multi-nucleon $\mathrm{mod}\,2$ state manipulation. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Verification Ledger.}
+All finite-dimensional algebraic results---the Faraday square identity (\texttt{faraday\_sq}), traveling circular-polarization No-Go (\texttt{faraday\_traveling\_cp\_sq\_zero}), mirror-reflected standing rotor (\texttt{faraday\_standing\_cp\_sq}), sweet-spot cancellation (\texttt{faraday\_standing\_cp\_sweet\_spot\_A/B}), standing LP zero-pseudoscalar control (\texttt{faraday\_standing\_lp\_pseudoscalar\_zero}), real bimodule Dirac algebra and 3D dispersion (\texttt{H0\_sq}), Channel~I fractional diagonalization (\texttt{H\_I\_diagonalized}), and Channel~II double-anticommutation gap bypass (\texttt{H0\_comm\_H\_int\_II}, \texttt{J3\_comm\_H\_int\_II}, \texttt{H\_II\_Vplus\_eigenstate})---are machine-verified without \texttt{sorry} in \texttt{DoubleSpacetimeTheory/Algebra/ChiralMod2Coupling.lean}. All symbolic limits (including $\Omega < 0$ branches), independent 32-dimensional numerical diagonalization (\texttt{np.linalg.eigvalsh}), CODATA~2018 scale benchmarks (Tables~\ref{tab:routeA} and~\ref{tab:unified-bench}), Phase-1 four-fold systematic error budgets (Table~\ref{tab:sys-budget}), $95\%$~CL reach calculations (Table~\ref{tab:phase1-reach}), and Monte Carlo time-series campaigns are implemented in \texttt{calc/antigravity.py} and cross-checked in \texttt{verify/test\_antigravity.py}. The decisive open problem determining whether electromagnetic gravity control is physically realizable is the first-principles derivation and Phase-1 experimental bounding of the vacuum polarity bias $\Delta_{\mathrm{vac}}$.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+T.~Inoue, \emph{Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity}, Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.25757867}{doi:10.5281/zenodo.25757867}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-electron}
+Signed Electrostatic Force, Quartic Spherical Grooves, and Electronic Shells in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-electron-shell.pdf}.
+
+\bibitem{dst-weak}
+The Weak Interaction in Double Spacetime Theory: $\Cl(3,1)$ Bimodule Chirality, Linear CPTP Transitions, and Compact-Object Neutrino Signatures (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-weak-interaction.pdf}.
+
+\bibitem{dst-mhd}
+Strong-Field MHD and Non-Rotating Multilayer Torsion-Star Pulsars: BEC-like Collective Emission and Discontinuous Glitches in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-mhd-pulser.pdf}.
+
+\bibitem{dst-atg}
+Arithmetic Tensor Geometry and Relational Distance in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-arithmetic-tensor-geometry.pdf}.
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number $1/2$,''
+\textit{Phys.\ Rev.\ D} \textbf{13}, 3398--3409 (1976).
+
+\end{thebibliography}
+
+\end{document}

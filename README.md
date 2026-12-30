@@ -64,6 +64,7 @@
 | `papers/dst-supernova.tex` | 超新星爆発の二段階斥力反転、外殻斥力層、カオスねじれ星連星 |
 | `papers/dst-finite-layer-torsion-stars.tex` | たまねぎにはなりきれないねじれ星：有限層上限、動的自己遮断、核密度飽和、対向流プラズマ乱流 |
 | `papers/dst-weak-interaction.tex` | 弱い相互作用の $`\mathrm{Cl}(3,1)`$ バイモジュール構造、線形 CPTP 遷移、超新星・パルサーでのニュートリノ検証 |
+| `papers/dst-antigravity.tex` | DST における電磁重力結合と重力制御の考察：No-Go 限界、線形 CPTP 散逸推力、円偏光定在波ローター、$`\mathrm{mod}\,2`$ カイラルギャップ回避と 3 段階実験検証プロトコル |
 
 ### 元素別（符号付き時間の電子殻）
 
