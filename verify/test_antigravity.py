@@ -20,12 +20,14 @@ import sympy as sp
 from calc.antigravity import (
     G_SURF,
     V_EW_EV,
+    ab_initio_dhf_chiral_ion_series,
     bouchiat_relativistic_enhancement,
     build_coupled_mod2_ops,
     build_hamiltonians_32d,
     channel_b1_standing_accel,
     channel_b1_static_slab_accel,
     channel_b2_local_1g_delta_omega,
+    cohelicity_cp_fields,
     compute_systematic_budget,
     default_clock_configs,
     default_platforms,
@@ -37,11 +39,20 @@ from calc.antigravity import (
     flux_quantum_wb,
     heavy_metal_chiral_table,
     hg199_edm_cell_benchmarks,
+    hybrid_3d_eigenvalues_analytic,
+    hybrid_ehrenfest_shielding_factor,
+    many_body_bulk_stiffening,
+    many_body_domain_wall_vs_bulk,
+    many_body_tunnel_splitting,
     mercury_null_baseline,
     mod2_rotation_32d,
+    opposite_helicity_cp_fields,
     physical_scale_benchmarks,
+    resonant_channel_ii_benchmarks,
+    resonant_earth_electron_frequency,
     route_a_benchmarks,
     run_monte_carlo_campaign,
+    solve_non_rwa_lindblad_steady_state,
     standing_cp_fields,
     standing_lp_fields,
     standing_wave_spatial_form_factor,
@@ -471,4 +482,161 @@ def test_section7_hg199_edm_cell_and_superconducting_collective_scaling() -> Non
     assert_rel_close(ext_row.collective_gap_enhancement, 1.0e15, rel_tol=1e-12)
     assert_rel_close(bnd_row.theta_enhancement, 1.0e5, rel_tol=1e-12)
     assert_rel_close(mode_row.theta_enhancement, 1.0e15, rel_tol=1e-12)
+
+
+@pytest.mark.parametrize("delta0_sign", [+1.0, -1.0])
+def test_section8_hybrid_3d_anticommutation_and_ehrenfest_no_free_lunch(delta0_sign: float) -> None:
+    """Verify full-3D Hybrid I+II anticommutation, exact spectrum, and Ehrenfest decoupling."""
+    c_om2 = 0.87
+    p_vec = np.array([0.41, -0.29, 0.53])
+    delta0 = delta0_sign * 1.75
+    g_s = 0.12
+    delta_vac = 0.035
+    g_p = 0.08
+
+    hams = build_hamiltonians_32d(c_om2, p_vec, delta0, g_s, delta_vac, g_p)
+    h_ii = hams["H_II"]
+    h_int1 = hams["H_int_I"]
+    h_hyb = h_ii + h_int1
+
+    # Exact anticommutation {H_II, H_int_I} = 0 and H_hyb^2 = H_II^2 + g_S^2 I for arbitrary 3D p
+    assert_abs_close(acomm(h_ii, h_int1), np.zeros((32, 32)), abs_tol=1e-12)
+    assert_abs_close(
+        h_hyb @ h_hyb - (h_ii @ h_ii + (g_s ** 2) * np.eye(32)),
+        np.zeros((32, 32)),
+        abs_tol=1e-12,
+    )
+
+    # Full 32D numerical spectrum matches closed-form ±√((E_p ± √(Δ_vac^2 + g_P^2))^2 + g_S^2)
+    evals_num = np.sort(np.linalg.eigvalsh(h_hyb))
+    evals_ana = hybrid_3d_eigenvalues_analytic(c_om2, p_vec, delta0, delta_vac, g_s, g_p)
+    assert_abs_close(evals_num, evals_ana, abs_tol=1e-12)
+
+    # Pure Channel II (g_S = 0): zero linear gravitational shielding (∂E/∂Δ_0 = ±1 independent of g_P)
+    assert_abs_close(hybrid_ehrenfest_shielding_factor(abs(delta0), delta_vac, 0.0, g_p, branch_sign=-1), 1.0, abs_tol=1e-15)
+    assert_abs_close(hybrid_ehrenfest_shielding_factor(abs(delta0), delta_vac, 0.0, g_p, branch_sign=+1), 1.0, abs_tol=1e-15)
+
+    # Hybrid I+II rest-frame finite-difference check of ∂E/∂Δ_0
+    eps = 1.0e-6
+    hp = build_hamiltonians_32d(0.0, np.zeros(3), abs(delta0) + eps, g_s, delta_vac, g_p)
+    hm = build_hamiltonians_32d(0.0, np.zeros(3), abs(delta0) - eps, g_s, delta_vac, g_p)
+    ep_vals = np.unique(np.round(np.linalg.eigvalsh(hp["H_II"] + hp["H_int_I"]), 12))
+    em_vals = np.unique(np.round(np.linalg.eigvalsh(hm["H_II"] + hm["H_int_I"]), 12))
+    de_num_minus = float((ep_vals[2] - em_vals[2]) / (2.0 * eps))
+    de_num_plus = float((ep_vals[3] - em_vals[3]) / (2.0 * eps))
+    assert_abs_close(
+        de_num_minus,
+        hybrid_ehrenfest_shielding_factor(abs(delta0), delta_vac, g_s, g_p, branch_sign=-1),
+        abs_tol=1e-6,
+    )
+    assert_abs_close(
+        de_num_plus,
+        hybrid_ehrenfest_shielding_factor(abs(delta0), delta_vac, g_s, g_p, branch_sign=+1),
+        abs_tol=1e-6,
+    )
+
+
+def test_section9_cohelicity_bichromatic_rotors_and_resonant_lindblad() -> None:
+    """Verify co-helicity spatial uniformity (F_geo=1), W-band 86.0 GHz resonance, and Lindblad."""
+    cd = load_codata()
+    b = cl31_basis()
+    i4 = np.eye(4)
+
+    # (a) General bichromatic co-helicity & opposite-helicity F^2 identities
+    e1, e2 = 2.0e7, 1.5e7
+    scale = 4.0 * e1 * e2 / (cd.c_light ** 2)
+    for sigma in (+1.0, -1.0):
+        for phi1 in (0.3, 1.7, 4.1):
+            for phi2 in (0.8, 2.5, 5.2):
+                e_co, b_co = cohelicity_cp_fields(e1, e2, phi1, phi2, sigma)
+                f_co = faraday_bivector(e_co, b_co)
+                exp_co = scale * (math.cos(phi1 + phi2) * i4 + sigma * math.sin(phi1 + phi2) * b.i_vol)
+                assert_abs_close((f_co @ f_co - exp_co) / scale, np.zeros((4, 4)), abs_tol=1e-12)
+
+                e_op, b_op = opposite_helicity_cp_fields(e1, e2, phi1, phi2, sigma)
+                f_op = faraday_bivector(e_op, b_op)
+                exp_op = scale * (math.cos(phi1 - phi2) * i4 + sigma * math.sin(phi1 - phi2) * b.i_vol)
+                assert_abs_close((f_op @ f_op - exp_op) / scale, np.zeros((4, 4)), abs_tol=1e-12)
+
+        # Equal-frequency co-helicity: strictly z-independent (F_geo = 1 for arbitrary bulk)
+        wt = 1.13
+        f_ref = None
+        for kz in (0.0, 0.7, 2.1, 5.4):
+            e_u, b_u = cohelicity_cp_fields(e1, e1, wt - kz, wt + kz, sigma)
+            f_sq = faraday_bivector(e_u, b_u) @ faraday_bivector(e_u, b_u)
+            if f_ref is None:
+                f_ref = f_sq
+            assert_abs_close((f_sq - f_ref) / (4.0 * (e1 / cd.c_light) ** 2), np.zeros((4, 4)), abs_tol=1e-12)
+
+    # (b) Electron Earth bias resonant frequency: 86.013 GHz (W-band, 3.485 mm)
+    dvac_ev, nu_hz, lam_m = resonant_earth_electron_frequency()
+    assert_rel_close(dvac_ev, 3.5572e-4, rel_tol=2e-3)
+    assert_rel_close(nu_hz, 86.013e9, rel_tol=2e-3)
+    assert_rel_close(lam_m, 3.485e-3, rel_tol=2e-3)
+
+    # (c) Full non-RWA time-dependent Lindblad steady state matches RWA 1/(1+S)
+    w_num, w_rwa = solve_non_rwa_lindblad_steady_state(
+        delta_vac=1.0, g_p=0.01, gamma1=0.005, gamma_phi=0.0025
+    )
+    assert_rel_close(w_rwa, 0.2, rel_tol=1e-12)
+    assert_abs_close(w_num, w_rwa, abs_tol=2.0e-3)
+
+    # (d) Resonant drive benchmarks (10^17x gain at 1 ms coherence, sub-GW dissipation)
+    rows = resonant_channel_ii_benchmarks()
+    assert len(rows) == 4
+    w_1ms, _, cav_1ms, _ = rows
+    assert_rel_close(w_1ms.delta_omega_res, 5.31e-11, rel_tol=1e-2)
+    assert_rel_close(w_1ms.resonant_gain, 5.84e17, rel_tol=1e-2)
+    assert_rel_close(cav_1ms.delta_omega_res, 5.31e-5, rel_tol=1e-2)
+
+
+def test_section10_many_body_stiffening_vs_domain_wall_alpha0() -> None:
+    """Verify bulk ferromagnetic stiffening, exponential tunnel suppression, and domain-wall α=0."""
+    # Bulk periodic chain stiffening: δΩ ≈ 0.5 * (g_P / (Δ_vac + 2J))^2
+    d0, p0, _ = many_body_bulk_stiffening(6, delta_vac=1.0, g_p=0.05, j_lock=0.0)
+    d1, p1, _ = many_body_bulk_stiffening(6, delta_vac=1.0, g_p=0.05, j_lock=1.0)
+    d5, p5, _ = many_body_bulk_stiffening(6, delta_vac=1.0, g_p=0.05, j_lock=5.0)
+    assert_rel_close(d0, p0, rel_tol=5e-3)
+    assert_rel_close(d1, p1, rel_tol=5e-3)
+    assert_rel_close(d5, p5, rel_tol=5e-3)
+    assert d5 < d1 < d0
+
+    # Exponential collective tunneling suppression at Δ_vac = 0
+    splits = [many_body_tunnel_splitting(n, g_p=0.2, j_lock=1.0) for n in (2, 4, 6, 8)]
+    for i in range(len(splits) - 1):
+        assert splits[i + 1] < 0.05 * splits[i]
+
+    # Pinned 1D domain wall escapes J stiffening (α = 0) with > 2000x enhancement over bulk
+    dz_dw, dz_bk, ratio = many_body_domain_wall_vs_bulk(8, delta_vac=0.1, g_p=0.2, j_lock=10.0)
+    assert dz_dw > 0.8
+    assert dz_bk < 1.0e-3
+    assert ratio > 2000.0
+
+
+def test_section11_ab_initio_4c_dhf_chiral_overlaps_and_hg199_transfer() -> None:
+    """Verify 4c-DHF (+ Breit, Gaussian nucleus) chiral overlaps and closed-shell Hg suppression."""
+    rows, tr = ab_initio_dhf_chiral_ion_series(n_basis=30, n_panels=40)
+    assert [r.symbol for r in rows] == ["Zn+", "Sr+", "Cd+", "Hg+"]
+    zn, sr, cd_ion, hg = rows
+
+    # Bound np1/2 virtual orbitals for all four ions
+    for r in rows:
+        assert r.e_ns_ha < r.e_np12_ha < 0.0
+
+    # Nuclear-overlap chiral ratio confirms massive heavy-metal enhancement (64.7x vs Sr+)
+    assert_rel_close(hg.w_chiral_nuc_au / sr.w_chiral_nuc_au, 64.7, rel_tol=2e-2)
+    assert_rel_close(hg.w_chiral_nuc_au / zn.w_chiral_nuc_au, 61.3, rel_tol=2e-2)
+    assert cd_ion.w_chiral_nuc_au < hg.w_chiral_nuc_au
+
+    # Global valence <ns|gamma_5|np> remains O(10^-3) and nearly Z-independent
+    assert 1.0 < hg.gamma5_global / sr.gamma5_global < 2.0
+    assert_rel_close(hg.gamma5_global, 4.12e-3, rel_tol=2e-2)
+
+    # Ab-initio 199Hg+ hyperfine constant benchmarks within 10% of 40.507 GHz clock transition
+    assert_rel_close(tr.a_hf_hgp_ghz, 36.94, rel_tol=2e-2)
+    assert_rel_close(tr.eps_hf_open_ratio, 1.18e-5, rel_tol=3e-2)
+    assert_rel_close(tr.eps_hf_closed_est, 3.04e-8, rel_tol=5e-2)
+    assert tr.eps_hf_closed_est < 1.0e-7
+    assert tr.delta_vac_closed_srf_ev < 1.0e-18
+
 

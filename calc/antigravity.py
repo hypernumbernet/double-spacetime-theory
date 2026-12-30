@@ -961,6 +961,491 @@ def vortex_lattice_density(b_field_t: float) -> float:
     return b_field_t / flux_quantum_wb()
 
 
+# ==============================================================================
+# 6. Bichromatic / Co-Helicity CP Rotors & Resonant Open-Quantum-System Dynamics
+# ==============================================================================
+
+def cohelicity_cp_fields(
+    e1: float,
+    e2: float,
+    phi1: np.ndarray | float,
+    phi2: np.ndarray | float,
+    sigma: float,
+    *,
+    c_light: float | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Counter-propagating co-helicity CP waves (``+z`` phase ``φ_1``, ``-z`` phase ``φ_2``).
+
+    For equal frequencies (``φ_1 = ωt - kz``, ``φ_2 = ωt + kz``), ``φ_1 + φ_2 = 2ωt``
+    eliminates ``kz`` identically, achieving bulk spatial form factor ``F_geo = 1``.
+    """
+    c_val = load_codata().c_light if c_light is None else c_light
+    p1 = np.asarray(phi1, dtype=float)
+    p2 = np.asarray(phi2, dtype=float)
+    zero = np.zeros_like(p1 + p2, dtype=float)
+    e_vec = np.stack(
+        [
+            e1 * np.cos(p1) + e2 * np.cos(p2),
+            sigma * e1 * np.sin(p1) - sigma * e2 * np.sin(p2),
+            zero,
+        ],
+        axis=-1,
+    )
+    b_vec = np.stack(
+        [
+            (-sigma * e1 * np.sin(p1) - sigma * e2 * np.sin(p2)) / c_val,
+            (e1 * np.cos(p1) - e2 * np.cos(p2)) / c_val,
+            zero,
+        ],
+        axis=-1,
+    )
+    return e_vec, b_vec
+
+
+def opposite_helicity_cp_fields(
+    e1: float,
+    e2: float,
+    phi1: np.ndarray | float,
+    phi2: np.ndarray | float,
+    sigma: float,
+    *,
+    c_light: float | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Bichromatic opposite-helicity counter-propagating CP waves driven by ``φ_1 - φ_2``."""
+    c_val = load_codata().c_light if c_light is None else c_light
+    p1 = np.asarray(phi1, dtype=float)
+    p2 = np.asarray(phi2, dtype=float)
+    zero = np.zeros_like(p1 + p2, dtype=float)
+    e_vec = np.stack(
+        [
+            e1 * np.cos(p1) + e2 * np.cos(p2),
+            sigma * e1 * np.sin(p1) + sigma * e2 * np.sin(p2),
+            zero,
+        ],
+        axis=-1,
+    )
+    b_vec = np.stack(
+        [
+            (-sigma * e1 * np.sin(p1) + sigma * e2 * np.sin(p2)) / c_val,
+            (e1 * np.cos(p1) - e2 * np.cos(p2)) / c_val,
+            zero,
+        ],
+        axis=-1,
+    )
+    return e_vec, b_vec
+
+
+def resonant_earth_electron_frequency() -> tuple[float, float, float]:
+    """Return ``(Δ_vac [eV], ν_res [Hz], λ_res [m])`` for ``Δ_vac = m_e c^2 U_⊕``.
+
+    For equal-frequency co-helicity counter-propagating CP waves, the pseudoscalar
+    drive oscillates at ``2ω``, so resonance ``2ω = 2 Δ_vac / ħ`` fixes ``ν = Δ_vac / h``.
+    """
+    cd = load_codata()
+    dvac_ev = (cd.me * (cd.c_light ** 2) / cd.e_charge) * u_earth()
+    nu_res_hz = (dvac_ev * cd.e_charge) / cd.h_planck
+    lam_res_m = cd.c_light / nu_res_hz
+    return dvac_ev, nu_res_hz, lam_res_m
+
+
+@dataclass(frozen=True)
+class ResonantDriveBenchmark:
+    """Open-quantum-system RWA resonant Channel II drive metrics at ``Δ_vac = m_e c^2 U_⊕``."""
+
+    label: str
+    intensity_w_m2: float
+    t1_s: float
+    t2_s: float
+    rabi_freq_rad_s: float
+    saturation_s: float
+    delta_omega_res: float
+    delta_omega_dc: float
+    resonant_gain: float
+    p_diss_per_electron_w: float
+    p_diss_1kg_si_w: float
+
+
+def resonant_channel_ii_benchmarks() -> list[ResonantDriveBenchmark]:
+    """Evaluate resonant co-helicity W-band (86.01 GHz) drive vs static DC Channel II."""
+    cd = load_codata()
+    dvac_ev, _, _ = resonant_earth_electron_frequency()
+    dvac_j = dvac_ev * cd.e_charge
+    # Number of electrons in 1 kg of 28Si (14 electrons per 28Si atom)
+    n_elec_1kg_si = 14.0 / (M_SI28_U * cd.u_amu)
+
+    specs = [
+        ("W-band gyrotron (10^9 W/m^2, T1=T2=1 ms)", 1.0e9, 1.0e-3, 1.0e-3),
+        ("W-band gyrotron (10^9 W/m^2, T1=T2=1 us)", 1.0e9, 1.0e-6, 1.0e-6),
+        ("High-finesse cavity (10^12 W/m^2, T1=T2=1 ms)", 1.0e12, 1.0e-3, 1.0e-3),
+        ("High-finesse cavity (10^12 W/m^2, T1=T2=1 ns)", 1.0e12, 1.0e-9, 1.0e-9),
+    ]
+    rows: list[ResonantDriveBenchmark] = []
+    for label, i_las, t1, t2 in specs:
+        i_p = 4.0 * i_las / cd.c_light
+        g_p_j = (cd.ell_compton ** 3) * i_p
+        omega_r = g_p_j / cd.hbar
+        sat_s = (omega_r ** 2) * t1 * t2
+        d_om_res = sat_s / (1.0 + sat_s)
+        d_om_dc = 0.5 * ((g_p_j / dvac_j) ** 2)
+        # Steady-state absorption rate per electron: (2 Δ_vac) * Γ_1 * ρ_11 = Δ_vac * Γ_1 * δΩ_res
+        p_diss_e = dvac_j * (1.0 / t1) * d_om_res
+        rows.append(
+            ResonantDriveBenchmark(
+                label=label,
+                intensity_w_m2=i_las,
+                t1_s=t1,
+                t2_s=t2,
+                rabi_freq_rad_s=omega_r,
+                saturation_s=sat_s,
+                delta_omega_res=d_om_res,
+                delta_omega_dc=d_om_dc,
+                resonant_gain=d_om_res / d_om_dc,
+                p_diss_per_electron_w=p_diss_e,
+                p_diss_1kg_si_w=n_elec_1kg_si * p_diss_e,
+            )
+        )
+    return rows
+
+
+def solve_non_rwa_lindblad_steady_state(
+    delta_vac: float,
+    g_p: float,
+    gamma1: float,
+    gamma_phi: float,
+    *,
+    t_relax_mult: float = 10.0,
+    n_steps: int = 16000,
+) -> tuple[float, float]:
+    """Integrate the full non-RWA time-dependent Lindblad equation by RK4.
+
+    Returns ``(<Z2>_ss_numerical, <Z2>_ss_rwa)`` for ``H(t) = Δ_vac σ_z + g_P sin(2 Δ_vac t) σ_x``.
+    """
+    wd = 2.0 * delta_vac
+    gamma2 = 0.5 * gamma1 + gamma_phi
+    sat_s = (g_p ** 2) / (gamma1 * gamma2)
+    w_rwa = 1.0 / (1.0 + sat_s)
+
+    sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=complex)
+    sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=complex)
+    l1 = math.sqrt(gamma1) * np.array([[0.0, 1.0], [0.0, 0.0]], dtype=complex)
+    l1_dag = l1.conj().T
+    l1_dag_l1 = l1_dag @ l1
+    lp = math.sqrt(0.5 * gamma_phi) * sz
+    lp_sq = lp @ lp
+
+    def rhs(t: float, rho: np.ndarray) -> np.ndarray:
+        h = delta_vac * sz + g_p * math.sin(wd * t) * sx
+        drho = -1j * (h @ rho - rho @ h)
+        drho += l1 @ rho @ l1_dag - 0.5 * (l1_dag_l1 @ rho + rho @ l1_dag_l1)
+        drho += lp @ rho @ lp - 0.5 * (lp_sq @ rho + rho @ lp_sq)
+        return drho
+
+    rho = np.array([[1.0, 0.0], [0.0, 0.0]], dtype=complex)
+    t_end = t_relax_mult / gamma1
+    dt = t_end / n_steps
+    t = 0.0
+    for _ in range(n_steps):
+        k1 = rhs(t, rho)
+        k2 = rhs(t + 0.5 * dt, rho + 0.5 * dt * k1)
+        k3 = rhs(t + 0.5 * dt, rho + 0.5 * dt * k2)
+        k4 = rhs(t + dt, rho + dt * k3)
+        rho = rho + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+        t += dt
+    w_num = float(np.real(np.trace(rho @ sz)))
+    return w_num, w_rwa
+
+
+# ==============================================================================
+# 7. Full 3D Hybrid Channel I + II Spectrum & Ehrenfest Gravitational Shielding
+# ==============================================================================
+
+def hybrid_3d_eigenvalues_analytic(
+    c_om2: float,
+    p_vec: np.ndarray,
+    delta0: float,
+    delta_vac: float,
+    g_s: float,
+    g_p: float,
+) -> np.ndarray:
+    """Exact 32D Hybrid I+II eigenvalues ``±√((E_p ± √(Δ_vac^2 + g_P^2))^2 + g_S^2)``."""
+    e_p = math.sqrt((c_om2 ** 2) * float(np.dot(p_vec, p_vec)) + delta0 ** 2)
+    r_vac = math.hypot(delta_vac, g_p)
+    e_pp = math.hypot(e_p + r_vac, g_s)
+    e_pm = math.hypot(e_p - r_vac, g_s)
+    return np.sort(np.repeat([-e_pp, -e_pm, +e_pm, +e_pp], 8))
+
+
+def hybrid_ehrenfest_shielding_factor(
+    delta0: float,
+    delta_vac: float,
+    g_s: float,
+    g_p: float,
+    *,
+    branch_sign: int = -1,
+) -> float:
+    """Rest-frame Ehrenfest gravitational-response factor ``∂E/∂Δ_0`` on branch ``±``."""
+    r_vac = math.hypot(delta_vac, g_p)
+    eff_gap = delta0 + branch_sign * r_vac
+    e_branch = math.hypot(eff_gap, g_s)
+    if e_branch == 0.0:
+        return 0.0
+    return eff_gap / e_branch
+
+
+# ==============================================================================
+# 8. Many-Body mod-2 Exact Diagonalization: Bulk Stiffening vs Domain-Wall α = 0
+# ==============================================================================
+
+def _spin_op_on_site(op: np.ndarray, site: int, n_sites: int) -> np.ndarray:
+    res = np.array([[1.0]], dtype=float)
+    eye2 = np.eye(2, dtype=float)
+    for j in range(n_sites):
+        res = np.kron(res, op if j == site else eye2)
+    return res
+
+
+def many_body_bulk_stiffening(
+    n_sites: int,
+    delta_vac: float,
+    g_p: float,
+    j_lock: float,
+) -> tuple[float, float, float]:
+    """Exact diagonalization of periodic ``N``-site ferromagnetic ``mod 2`` chain.
+
+    Returns ``(delta_omega_exact, delta_omega_pert, spectral_gap)`` where the perturbative
+    single-flip prediction is ``0.5 * (g_P / (Δ_vac + 2 J))^2``.
+    """
+    sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=float)
+    sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=float)
+    z_ops = [_spin_op_on_site(sz, j, n_sites) for j in range(n_sites)]
+    x_ops = [_spin_op_on_site(sx, j, n_sites) for j in range(n_sites)]
+
+    h = -delta_vac * sum(z_ops) + g_p * sum(x_ops)
+    if j_lock != 0.0:
+        h = h - j_lock * sum(z_ops[j] @ z_ops[(j + 1) % n_sites] for j in range(n_sites))
+    evals, evecs = np.linalg.eigh(h)
+    gs = evecs[:, 0]
+    z_avg = sum(z_ops) / float(n_sites)
+    d_om_exact = 1.0 - float(gs.T @ z_avg @ gs)
+    d_om_pert = 0.5 * ((g_p / (delta_vac + 2.0 * j_lock)) ** 2)
+    return d_om_exact, d_om_pert, float(evals[1] - evals[0])
+
+
+def many_body_tunnel_splitting(
+    n_sites: int,
+    g_p: float,
+    j_lock: float,
+) -> float:
+    """Collective tunneling splitting ``ΔE_01`` between ``|0..0⟩`` and ``|1..1⟩`` at ``Δ_vac=0``."""
+    sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=float)
+    sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=float)
+    z_ops = [_spin_op_on_site(sz, j, n_sites) for j in range(n_sites)]
+    x_ops = [_spin_op_on_site(sx, j, n_sites) for j in range(n_sites)]
+    h = g_p * sum(x_ops) - j_lock * sum(z_ops[j] @ z_ops[(j + 1) % n_sites] for j in range(n_sites))
+    evals = np.linalg.eigvalsh(h)
+    return float(evals[1] - evals[0])
+
+
+def many_body_domain_wall_vs_bulk(
+    n_sites: int,
+    delta_vac: float,
+    g_p: float,
+    j_lock: float,
+    h_pin: float = 50.0,
+) -> tuple[float, float, float]:
+    """Compare opposite-pinned 1D domain-wall response against same-pinned bulk.
+
+    Returns ``(delta_z_domain_wall, delta_z_bulk, enhancement_ratio)``.
+    """
+    sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=float)
+    sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=float)
+    z_ops = [_spin_op_on_site(sz, j, n_sites) for j in range(n_sites)]
+    x_ops = [_spin_op_on_site(sx, j, n_sites) for j in range(n_sites)]
+
+    h_ising = -j_lock * sum(z_ops[j] @ z_ops[j + 1] for j in range(n_sites - 1))
+    h_vac = -delta_vac * sum(z_ops)
+    h_drv = g_p * sum(x_ops)
+    z_tot = sum(z_ops)
+
+    h_pin_dw = -h_pin * z_ops[0] + h_pin * z_ops[-1]
+    _, v_dw0 = np.linalg.eigh(h_ising + h_pin_dw + h_vac)
+    _, v_dw1 = np.linalg.eigh(h_ising + h_pin_dw + h_vac + h_drv)
+    dz_dw = abs(float(v_dw1[:, 0].T @ z_tot @ v_dw1[:, 0]) - float(v_dw0[:, 0].T @ z_tot @ v_dw0[:, 0]))
+
+    h_pin_bk = -h_pin * z_ops[0] - h_pin * z_ops[-1]
+    _, v_bk0 = np.linalg.eigh(h_ising + h_pin_bk + h_vac)
+    _, v_bk1 = np.linalg.eigh(h_ising + h_pin_bk + h_vac + h_drv)
+    dz_bk = abs(float(v_bk1[:, 0].T @ z_tot @ v_bk1[:, 0]) - float(v_bk0[:, 0].T @ z_tot @ v_bk0[:, 0]))
+    return dz_dw, dz_bk, dz_dw / max(1.0e-15, dz_bk)
+
+
+# ==============================================================================
+# 9. Ab-Initio 4-Component DHF (+ Fokker Breit, Gaussian Nucleus) Chiral Overlaps
+# ==============================================================================
+
+HA_TO_EV: float = 27.211386245988
+G_I_HG199: float = 1.011771  # μ(199Hg)/I = +0.5058855 / (1/2) μ_N
+
+
+def nuclear_rms_radius_fm(a_mass: int) -> float:
+    """Empirical RMS nuclear charge radius ``R_rms = 0.836 A^{1/3} + 0.570`` [fm]."""
+    return 0.836 * (a_mass ** (1.0 / 3.0)) + 0.570
+
+
+def _gaussian_nuclear_density(r_au: np.ndarray, rms_fm: float) -> np.ndarray:
+    cd = load_codata()
+    r_rms_au = (rms_fm * 1.0e-15) / cd.a0
+    eta = 1.5 / (r_rms_au ** 2)
+    return ((eta / math.pi) ** 1.5) * np.exp(-eta * (r_au ** 2))
+
+
+def _extract_dhf_orbital(res, grid, kappa: int, rad_idx: int) -> tuple[float, np.ndarray, np.ndarray]:
+    basis = res.bases[kappa]
+    evals, evecs = np.linalg.eigh(res.fock_matrices[kappa])
+    pos = np.where(evals > -(res.c_light ** 2))[0]
+    idx = pos[rad_idx]
+    vec = evecs[:, idx]
+    p_r = vec[:basis.n_L] @ basis.P_orth
+    q_r = vec[basis.n_L:] @ basis.Q_orth
+    norm = math.sqrt(float(np.sum(grid.w * (p_r ** 2 + q_r ** 2))))
+    p_r /= norm
+    q_r /= norm
+    if p_r[5] < 0.0:
+        p_r, q_r = -p_r, -q_r
+    return float(evals[idx]), p_r, q_r
+
+
+@dataclass(frozen=True)
+class DHFChiralIonMetrics:
+    """Ab-initio 4c-DHF (+ Fokker Breit, Gaussian finite nucleus) chiral metrics."""
+
+    symbol: str
+    z_atomic: int
+    a_mass: int
+    n_val: int
+    e_ns_ha: float
+    e_np12_ha: float
+    delta_e_sp_ev: float
+    psi0_sq_au: float
+    w_chiral_nuc_au: float
+    gamma5_global: float
+    small_norm_sq: float
+
+
+@dataclass(frozen=True)
+class Hg199AbInitioTransfer:
+    """Ab-initio 4c-DHF hyperfine benchmark and closed- vs open-shell transfer in 199Hg."""
+
+    a_hf_hgp_ghz: float
+    e_hf_hgp_ev: float
+    delta_e_sp_hg0_ev: float
+    delta_e_sp_hgp_ev: float
+    gamma5_global_hg0: float
+    gamma5_global_hgp: float
+    eps_hf_open_ratio: float
+    eps_hf_closed_est: float
+    delta_vac_closed_srf_ev: float
+
+
+def ab_initio_dhf_chiral_ion_series(
+    *,
+    n_basis: int = 32,
+    n_panels: int = 42,
+) -> tuple[list[DHFChiralIonMetrics], Hg199AbInitioTransfer]:
+    """Run 4c-DHF (+ Breit, Gaussian nucleus) on ``Zn+, Sr+, Cd+, Hg+`` and neutral ``199Hg``."""
+    from calc.dirac_hf import RadialGrid, SubshellSpec, closed_shell_config, solve_dhf
+
+    cd = load_codata()
+    mu_n_si = cd.e_charge * cd.hbar / (2.0 * cd.mp)
+    pref_si = (cd.mu_0 / (4.0 * math.pi)) * (cd.e_charge * cd.c_light / (cd.a0 ** 2))
+
+    ion_specs = [
+        ("Zn+", 30, 67, 4),
+        ("Sr+", 38, 87, 5),
+        ("Cd+", 48, 111, 5),
+        ("Hg+", 80, 199, 6),
+    ]
+    rows: list[DHFChiralIonMetrics] = []
+    a_hf_hgp_ghz = 0.0
+    g5_hgp = 0.0
+    de_sp_hgp_ev = 0.0
+
+    for sym, z_val, a_val, n_val in ion_specs:
+        rms_fm = nuclear_rms_radius_fm(a_val)
+        r0 = min(1.0e-7, 1.0e-6 / z_val)
+        grid = RadialGrid.create(r_max=60.0, r0=r0, n_panels=n_panels, order=8)
+        cfg0 = closed_shell_config(z_val)
+        cfgp = [
+            SubshellSpec(s.n, s.kappa, 1.0 if (s.n == n_val and s.kappa == -1) else s.occ)
+            for s in cfg0
+        ]
+        res = solve_dhf(
+            z_val, cfgp, nuclear_model="gaussian", rms_radius_fm=rms_fm,
+            breit_mode="perturbative", n_basis=n_basis, n_panels=n_panels,
+            r_max=60.0, compute_x2c=False,
+        )
+        orb_s = res.orbital(n_val, -1)
+        e_p, p_p, q_p = _extract_dhf_orbital(res, grid, +1, n_val - 2)
+        rho_nuc = _gaussian_nuclear_density(grid.r, rms_fm)
+        w_ch = abs(float(np.sum(grid.w * rho_nuc * (orb_s.P * q_p - orb_s.Q * p_p))))
+        g5_gl = abs(float(np.sum(grid.w * (orb_s.P * q_p - orb_s.Q * p_p))))
+        psi0_sq = float(np.sum(grid.w * rho_nuc * (orb_s.P ** 2 + orb_s.Q ** 2)))
+        de_sp_ev = (e_p - orb_s.energy) * HA_TO_EV
+        rows.append(
+            DHFChiralIonMetrics(
+                symbol=sym,
+                z_atomic=z_val,
+                a_mass=a_val,
+                n_val=n_val,
+                e_ns_ha=orb_s.energy,
+                e_np12_ha=e_p,
+                delta_e_sp_ev=de_sp_ev,
+                psi0_sq_au=psi0_sq,
+                w_chiral_nuc_au=w_ch,
+                gamma5_global=g5_gl,
+                small_norm_sq=orb_s.small_norm_sq,
+            )
+        )
+        if sym == "Hg+":
+            int_pq = float(np.sum(grid.w * orb_s.P * orb_s.Q / (grid.r ** 2)))
+            a_hf_hgp_ghz = abs(pref_si * (G_I_HG199 * mu_n_si) * (-8.0 / 3.0) * int_pq / cd.h_planck) / 1.0e9
+            g5_hgp = g5_gl
+            de_sp_hgp_ev = de_sp_ev
+
+    # Neutral closed-shell 199Hg (6s^2 ^1S_0)
+    rms_hg = nuclear_rms_radius_fm(199)
+    grid_hg = RadialGrid.create(r_max=60.0, r0=min(1.0e-7, 1.0e-6 / 80), n_panels=n_panels, order=8)
+    res_hg0 = solve_dhf(
+        80, closed_shell_config(80), nuclear_model="gaussian", rms_radius_fm=rms_hg,
+        breit_mode="perturbative", n_basis=n_basis, n_panels=n_panels,
+        r_max=60.0, compute_x2c=False,
+    )
+    orb_6s0 = res_hg0.orbital(6, -1)
+    e_6p0, p_6p0, q_6p0 = _extract_dhf_orbital(res_hg0, grid_hg, +1, 4)
+    g5_hg0 = abs(float(np.sum(grid_hg.w * (orb_6s0.P * q_6p0 - orb_6s0.Q * p_6p0))))
+    de_sp_hg0_ev = (e_6p0 - orb_6s0.energy) * HA_TO_EV
+
+    e_hf_hgp_ev = (a_hf_hgp_ghz * 1.0e9) * cd.h_planck / cd.e_charge
+    eps_open = e_hf_hgp_ev / de_sp_hgp_ev
+    eps_closed = (e_hf_hgp_ev / de_sp_hg0_ev) * g5_hg0
+
+    hg_bench = hg199_edm_cell_benchmarks()
+    dvac_closed_ev = ((eps_closed * hg_bench.g_p_electron_ev) ** 2) / hg_bench.delta_e_min_ev
+
+    transfer = Hg199AbInitioTransfer(
+        a_hf_hgp_ghz=a_hf_hgp_ghz,
+        e_hf_hgp_ev=e_hf_hgp_ev,
+        delta_e_sp_hg0_ev=de_sp_hg0_ev,
+        delta_e_sp_hgp_ev=de_sp_hgp_ev,
+        gamma5_global_hg0=g5_hg0,
+        gamma5_global_hgp=g5_hgp,
+        eps_hf_open_ratio=eps_open,
+        eps_hf_closed_est=eps_closed,
+        delta_vac_closed_srf_ev=dvac_closed_ev,
+    )
+    return rows, transfer
+
+
 def _print_summary() -> None:
     """Print complete numerical summary of all DST gravity-control benchmarks."""
     print("=== 1. Route A: 1g Cancellation Benchmarks (CODATA 2018) ===")

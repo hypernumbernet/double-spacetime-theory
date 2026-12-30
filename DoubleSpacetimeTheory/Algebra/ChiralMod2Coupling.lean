@@ -817,6 +817,287 @@ theorem collective_mod2_subextensive_gap_scaling (N α_scale Δvac gP θ : ℝ)
     (lam • (Real.cos (θ / 2) • u), lam • (Real.sin (θ / 2) • Gamma5 u)) :=
   H_II_Vplus_eigenstate cOm2 p1 p2 p3 Δ0 (α_scale * Δvac) (N * gP) Ep θ u hu hmix
 
+-- ============================================================================
+-- 7. Bichromatic co-helicity and opposite-helicity counter-propagating CP rotors
+-- ============================================================================
+
+/--
+Bichromatic co-helicity counter-propagating circularly polarized waves
+(`+z` wave with amplitude `E1`, phase `φ1 = ω1 t - k1 z`, helicity `s`, and
+`-z` wave with amplitude `E2`, phase `φ2 = ω2 t + k2 z`, same helicity `s`)
+yield an exact `Cl(3,1)` Faraday square depending purely on `φ1 + φ2`:
+`F² = 4 E1 E2 (cos(φ1 + φ2) 1 + s sin(φ1 + φ2) I)`.
+-/
+theorem faraday_bichromatic_cohelicity_sq (E1 E2 φ1 φ2 s : ℝ) (hs : s ^ 2 = 1) :
+    let F := faraday
+      (E1 * Real.cos φ1 + E2 * Real.cos φ2)
+      (s * E1 * Real.sin φ1 - s * E2 * Real.sin φ2) 0
+      (-s * E1 * Real.sin φ1 - s * E2 * Real.sin φ2)
+      (E1 * Real.cos φ1 - E2 * Real.cos φ2) 0
+    F * F = (4 * E1 * E2 * Real.cos (φ1 + φ2)) • (1 : Cl31) +
+            (s * 4 * E1 * E2 * Real.sin (φ1 + φ2)) • I_vol := by
+  intro F
+  change faraday _ _ _ _ _ _ * faraday _ _ _ _ _ _ = _
+  rw [faraday_sq]
+  have hS :
+      (E1 * Real.cos φ1 + E2 * Real.cos φ2) ^ 2 +
+      (s * E1 * Real.sin φ1 - s * E2 * Real.sin φ2) ^ 2 + 0 ^ 2 -
+      (-s * E1 * Real.sin φ1 - s * E2 * Real.sin φ2) ^ 2 -
+      (E1 * Real.cos φ1 - E2 * Real.cos φ2) ^ 2 - 0 ^ 2 =
+      4 * E1 * E2 * Real.cos (φ1 + φ2) := by
+    rw [Real.cos_add]
+    linear_combination -4 * E1 * E2 * Real.sin φ1 * Real.sin φ2 * hs
+  have hP :
+      2 * ((E1 * Real.cos φ1 + E2 * Real.cos φ2) *
+           (-s * E1 * Real.sin φ1 - s * E2 * Real.sin φ2) +
+           (s * E1 * Real.sin φ1 - s * E2 * Real.sin φ2) *
+           (E1 * Real.cos φ1 - E2 * Real.cos φ2) + 0 * 0) =
+      -(s * 4 * E1 * E2 * Real.sin (φ1 + φ2)) := by
+    rw [Real.sin_add]
+    ring
+  rw [hS, hP, neg_smul, sub_neg_eq_add]
+
+/--
+Equal-frequency co-helicity counter-propagating CP waves (`φ1 = ωt - kz`, `φ2 = ωt + kz`)
+cancel the spatial coordinate `kz` identically, yielding a strictly spatially uniform
+(`F_geo = 1` for arbitrary bulk thickness) pure-AC pseudoscalar rotor at frequency `2ω`.
+-/
+theorem faraday_cohelicity_spatially_uniform (E0 kz wt s : ℝ) (hs : s ^ 2 = 1) :
+    let φ1 := wt - kz
+    let φ2 := wt + kz
+    let F := faraday
+      (E0 * Real.cos φ1 + E0 * Real.cos φ2)
+      (s * E0 * Real.sin φ1 - s * E0 * Real.sin φ2) 0
+      (-s * E0 * Real.sin φ1 - s * E0 * Real.sin φ2)
+      (E0 * Real.cos φ1 - E0 * Real.cos φ2) 0
+    F * F = (4 * E0 ^ 2 * Real.cos (2 * wt)) • (1 : Cl31) +
+            (s * 4 * E0 ^ 2 * Real.sin (2 * wt)) • I_vol := by
+  intro φ1 φ2 F
+  have h := faraday_bichromatic_cohelicity_sq E0 E0 φ1 φ2 s hs
+  have hphi : φ1 + φ2 = 2 * wt := by dsimp [φ1, φ2]; ring
+  rw [hphi] at h
+  have hsq : E0 * E0 = E0 ^ 2 := by ring
+  simpa [F, mul_assoc, hsq] using h
+
+/--
+Bichromatic opposite-helicity counter-propagating CP waves yield an exact Faraday rotor
+driven by the difference phase `φ1 - φ2 = (ω1 - ω2)t - (k1 + k2)z`, enabling arbitrary
+low-frequency beat-resonance tuning `|ω1 - ω2| = 2 Δvac / ħ`.
+-/
+theorem faraday_bichromatic_opp_helicity_sq (E1 E2 φ1 φ2 s : ℝ) (hs : s ^ 2 = 1) :
+    let F := faraday
+      (E1 * Real.cos φ1 + E2 * Real.cos φ2)
+      (s * E1 * Real.sin φ1 + s * E2 * Real.sin φ2) 0
+      (-s * E1 * Real.sin φ1 + s * E2 * Real.sin φ2)
+      (E1 * Real.cos φ1 - E2 * Real.cos φ2) 0
+    F * F = (4 * E1 * E2 * Real.cos (φ1 - φ2)) • (1 : Cl31) +
+            (s * 4 * E1 * E2 * Real.sin (φ1 - φ2)) • I_vol := by
+  intro F
+  change faraday _ _ _ _ _ _ * faraday _ _ _ _ _ _ = _
+  rw [faraday_sq]
+  have hS :
+      (E1 * Real.cos φ1 + E2 * Real.cos φ2) ^ 2 +
+      (s * E1 * Real.sin φ1 + s * E2 * Real.sin φ2) ^ 2 + 0 ^ 2 -
+      (-s * E1 * Real.sin φ1 + s * E2 * Real.sin φ2) ^ 2 -
+      (E1 * Real.cos φ1 - E2 * Real.cos φ2) ^ 2 - 0 ^ 2 =
+      4 * E1 * E2 * Real.cos (φ1 - φ2) := by
+    rw [Real.cos_sub]
+    linear_combination 4 * E1 * E2 * Real.sin φ1 * Real.sin φ2 * hs
+  have hP :
+      2 * ((E1 * Real.cos φ1 + E2 * Real.cos φ2) *
+           (-s * E1 * Real.sin φ1 + s * E2 * Real.sin φ2) +
+           (s * E1 * Real.sin φ1 + s * E2 * Real.sin φ2) *
+           (E1 * Real.cos φ1 - E2 * Real.cos φ2) + 0 * 0) =
+      -(s * 4 * E1 * E2 * Real.sin (φ1 - φ2)) := by
+    rw [Real.sin_sub]
+    ring
+  rw [hS, hP, neg_smul, sub_neg_eq_add]
+
+-- ============================================================================
+-- 8. Full 3D Hybrid Channel I + II exact anticommutation & Ehrenfest no-free-lunch
+-- ============================================================================
+
+/-- Hybrid Channel I + II Hamiltonian `H_hyb = H_II + H_int_I` on `Cl(3,1) ⊗ ℓ²(ℤ/2ℤ)`. -/
+def H_hyb (cOm2 p1 p2 p3 Δ0 Δvac gS gP : ℝ) (v : Cl31Mod2) : Cl31Mod2 :=
+  let h2 := H_II cOm2 p1 p2 p3 Δ0 Δvac gP v
+  let h1 := H_int_I gS v
+  (h2.1 + h1.1, h2.2 + h1.2)
+
+private lemma H_II_add (cOm2 p1 p2 p3 Δ0 Δvac gP : ℝ) (v w : Cl31Mod2) :
+    H_II cOm2 p1 p2 p3 Δ0 Δvac gP (v.1 + w.1, v.2 + w.2) =
+    ((H_II cOm2 p1 p2 p3 Δ0 Δvac gP v).1 + (H_II cOm2 p1 p2 p3 Δ0 Δvac gP w).1,
+     (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v).2 + (H_II cOm2 p1 p2 p3 Δ0 Δvac gP w).2) := by
+  unfold H_II H0 H_vac H_int_II
+  simp only [H_kin_add, betaD_add, Gamma5_add, smul_add]
+  apply Prod.ext <;> (ext i j; simp; ring)
+
+private lemma H_int_I_add (gS : ℝ) (v w : Cl31Mod2) :
+    H_int_I gS (v.1 + w.1, v.2 + w.2) =
+    ((H_int_I gS v).1 + (H_int_I gS w).1, (H_int_I gS v).2 + (H_int_I gS w).2) := by
+  unfold H_int_I
+  simp only [betaD_add, smul_add]
+
+private lemma H_int_I_sq (gS : ℝ) (v : Cl31Mod2) :
+    H_int_I gS (H_int_I gS v) = ((gS ^ 2) • v.1, (gS ^ 2) • v.2) := by
+  unfold H_int_I
+  simp only [betaD_smul, betaD_sq, smul_smul, sq]
+
+/--
+Exact 3D anticommutation between the entire Channel II Hamiltonian `H_II` and the
+Channel I scalar drive `H_int_I = gS (β_D ⊗ X2)` for arbitrary 3-momentum `(p1, p2, p3)`.
+-/
+theorem H_II_acomm_H_int_I (cOm2 p1 p2 p3 Δ0 Δvac gS gP : ℝ) (v : Cl31Mod2) :
+    let a := H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_int_I gS v)
+    let b := H_int_I gS (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v)
+    (a.1 + b.1, a.2 + b.2) = (0, 0) := by
+  unfold H_II H0 H_vac H_int_II H_int_I
+  dsimp only
+  have hk1 := H_kin_acomm_betaD cOm2 p1 p2 p3 v.1
+  have hk2 := H_kin_acomm_betaD cOm2 p1 p2 p3 v.2
+  have hk1' : H_kin cOm2 p1 p2 p3 (betaD v.1) = -betaD (H_kin cOm2 p1 p2 p3 v.1) :=
+    eq_neg_of_add_eq_zero_left hk1
+  have hk2' : H_kin cOm2 p1 p2 p3 (betaD v.2) = -betaD (H_kin cOm2 p1 p2 p3 v.2) :=
+    eq_neg_of_add_eq_zero_left hk2
+  have hgb1 : Gamma5 (betaD v.1) = -betaD (Gamma5 v.1) :=
+    eq_neg_of_add_eq_zero_left (Gamma5_acomm_betaD v.1)
+  have hgb2 : Gamma5 (betaD v.2) = -betaD (Gamma5 v.2) :=
+    eq_neg_of_add_eq_zero_left (Gamma5_acomm_betaD v.2)
+  apply Prod.ext
+  · simp only [H_kin_smul, betaD_add, betaD_sub, betaD_neg, betaD_smul, betaD_sq,
+               Gamma5_smul, hk2', hgb1]
+    ext i j; simp; ring
+  · simp only [H_kin_smul, betaD_add, betaD_sub, betaD_neg, betaD_smul, betaD_sq,
+               Gamma5_smul, hk1', hgb2]
+    ext i j; simp; ring
+
+/--
+Exact full-3D Hybrid Channel I + II square law:
+`H_hyb² = H_II² + gS² id` identically on `Cl(3,1) ⊗ ℓ²(ℤ/2ℤ)`.
+-/
+theorem H_hyb_sq (cOm2 p1 p2 p3 Δ0 Δvac gS gP : ℝ) (v : Cl31Mod2) :
+    let h2sq := H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v)
+    H_hyb cOm2 p1 p2 p3 Δ0 Δvac gS gP (H_hyb cOm2 p1 p2 p3 Δ0 Δvac gS gP v) =
+    (h2sq.1 + (gS ^ 2) • v.1, h2sq.2 + (gS ^ 2) • v.2) := by
+  intro h2sq
+  have ha := H_II_acomm_H_int_I cOm2 p1 p2 p3 Δ0 Δvac gS gP v
+  have ha1 : (H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_int_I gS v)).1 +
+             (H_int_I gS (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v)).1 = 0 := congrArg Prod.fst ha
+  have ha2 : (H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_int_I gS v)).2 +
+             (H_int_I gS (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v)).2 = 0 := congrArg Prod.snd ha
+  have hsq1 := H_int_I_sq gS v
+  have hsq1_1 : (H_int_I gS (H_int_I gS v)).1 = (gS ^ 2) • v.1 := congrArg Prod.fst hsq1
+  have hsq1_2 : (H_int_I gS (H_int_I gS v)).2 = (gS ^ 2) • v.2 := congrArg Prod.snd hsq1
+  unfold H_hyb
+  dsimp only
+  rw [H_II_add, H_int_I_add]
+  apply Prod.ext
+  · calc
+      h2sq.1 + (H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_int_I gS v)).1 +
+      ((H_int_I gS (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v)).1 + (H_int_I gS (H_int_I gS v)).1)
+          = h2sq.1 +
+            ((H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_int_I gS v)).1 +
+             (H_int_I gS (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v)).1) +
+            (H_int_I gS (H_int_I gS v)).1 := by abel
+      _ = h2sq.1 + (gS ^ 2) • v.1 := by rw [ha1, hsq1_1, add_zero]
+  · calc
+      h2sq.2 + (H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_int_I gS v)).2 +
+      ((H_int_I gS (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v)).2 + (H_int_I gS (H_int_I gS v)).2)
+          = h2sq.2 +
+            ((H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_int_I gS v)).2 +
+             (H_int_I gS (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v)).2) +
+            (H_int_I gS (H_int_I gS v)).2 := by abel
+      _ = h2sq.2 + (gS ^ 2) • v.2 := by rw [ha2, hsq1_2, add_zero]
+
+/--
+Exact Hybrid Channel I + II squared eigenvalue on every `V_+` Channel II eigenstate:
+`H_hyb² w = ((Ep + (Δvac cos θ + gP sin θ))² + gS²) w`, giving exact 3D branches
+`E = ±√((Ep ± √(Δvac² + gP²))² + gS²)`.
+-/
+theorem H_hyb_sq_on_Vplus_eigenstate (cOm2 p1 p2 p3 Δ0 Δvac gS gP Ep θ : ℝ) (u : Cl31)
+    (hu : H_kin cOm2 p1 p2 p3 u + Δ0 • betaD u = Ep • u)
+    (hmix : Δvac * Real.sin θ = gP * Real.cos θ) :
+    let w : Cl31Mod2 := (Real.cos (θ / 2) • u, Real.sin (θ / 2) • Gamma5 u)
+    let lam := Ep + (Δvac * Real.cos θ + gP * Real.sin θ)
+    H_hyb cOm2 p1 p2 p3 Δ0 Δvac gS gP (H_hyb cOm2 p1 p2 p3 Δ0 Δvac gS gP w) =
+    ((lam ^ 2 + gS ^ 2) • w.1, (lam ^ 2 + gS ^ 2) • w.2) := by
+  intro w lam
+  have h1 : H_II cOm2 p1 p2 p3 Δ0 Δvac gP w = (lam • w.1, lam • w.2) :=
+    H_II_Vplus_eigenstate cOm2 p1 p2 p3 Δ0 Δvac gP Ep θ u hu hmix
+  have h_smul : ∀ (a : ℝ) (v : Cl31Mod2),
+      H_II cOm2 p1 p2 p3 Δ0 Δvac gP (a • v.1, a • v.2) =
+      (a • (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v).1, a • (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v).2) := by
+    intro a v
+    unfold H_II H0 H_vac H_int_II
+    simp only [H_kin_smul, betaD_smul, Gamma5_smul]
+    apply Prod.ext <;> (ext i j; simp; ring)
+  have h2 : H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_II cOm2 p1 p2 p3 Δ0 Δvac gP w) =
+      ((lam ^ 2) • w.1, (lam ^ 2) • w.2) := by
+    rw [h1, h_smul, h1]
+    apply Prod.ext <;> (ext i j; simp; ring)
+  rw [H_hyb_sq, h2]
+  apply Prod.ext <;> (ext i j; simp; ring)
+
+/--
+Ehrenfest No-Free-Lunch separation for pure Channel II (`gS = 0`):
+because `[H0, Γ5 ⊗ X2] = 0`, changing the gravitational mass energy `Ep → Ep'` at fixed
+chiral drive `gP` shifts the Channel II eigenvalue by `Ep' - Ep` identically, independent
+of `gP` (zero linear gravitational shielding of background `Ω_G(z)`).
+-/
+theorem channel_II_ehrenfest_no_shielding (Ep Ep' Δvac gP : ℝ) :
+    (Ep' + Real.sqrt (Δvac ^ 2 + gP ^ 2)) - (Ep + Real.sqrt (Δvac ^ 2 + gP ^ 2)) = Ep' - Ep ∧
+    (Ep' - Real.sqrt (Δvac ^ 2 + gP ^ 2)) - (Ep - Real.sqrt (Δvac ^ 2 + gP ^ 2)) = Ep' - Ep := by
+  constructor <;> ring
+
+-- ============================================================================
+-- 9. Resonant Bloch steady state & many-body stiffening vs α = 0 domain wall
+-- ============================================================================
+
+/--
+Exact RWA steady state of the open-quantum-system Channel II optical Bloch equations
+under resonant AC driving (`Γ1 (w - 1) + ΩR u = 0`, `Γ2 u - ΩR w = 0`):
+`<Z2>_ss = 1 / (1 + S)` and `δΩ_res = S / (1 + S)` with saturation parameter
+`S = ΩR² / (Γ1 Γ2)`.
+-/
+theorem bloch_resonant_steady_state (Γ1 Γ2 ΩR w u : ℝ)
+    (hΓ1 : 0 < Γ1) (hΓ2 : 0 < Γ2)
+    (h1 : Γ1 * (w - 1) + ΩR * u = 0)
+    (h2 : Γ2 * u - ΩR * w = 0) :
+    w = (Γ1 * Γ2) / (Γ1 * Γ2 + ΩR ^ 2) ∧
+    1 - w = (ΩR ^ 2) / (Γ1 * Γ2 + ΩR ^ 2) := by
+  have hden : Γ1 * Γ2 + ΩR ^ 2 ≠ 0 := by positivity
+  have hu : u = ΩR * w / Γ2 := by
+    have h2' : Γ2 * u = ΩR * w := by linarith
+    field_simp [ne_of_gt hΓ2]
+    linarith
+  have hw_eq : (Γ1 * Γ2 + ΩR ^ 2) * w = Γ1 * Γ2 := by
+    have hsub : Γ1 * (w - 1) + ΩR * (ΩR * w / Γ2) = 0 := by rw [← hu]; exact h1
+    have hmul : Γ2 * (Γ1 * (w - 1) + ΩR * (ΩR * w / Γ2)) = 0 := by rw [hsub, mul_zero]
+    have hcancel : Γ2 * (ΩR * (ΩR * w / Γ2)) = ΩR ^ 2 * w := by
+      field_simp [ne_of_gt hΓ2]
+    linarith
+  have hw : w = (Γ1 * Γ2) / (Γ1 * Γ2 + ΩR ^ 2) := by
+    field_simp [hden]
+    linarith
+  constructor
+  · exact hw
+  · rw [hw]
+    field_simp [hden]
+    ring
+
+/--
+Bulk ferromagnetic stiffening vs topological domain-wall `α = 0` translation cost:
+1. Flipping a single site in a uniform ferromagnetic bulk (`z_c` bonds of strength `J`)
+   costs `2 (Δvac + z_c J)` (increasing the effective local bias from `Δvac` to `Δvac + z_c J`).
+2. Translating a pinned 1D Jackiw--Rebbi domain wall (`k` sites in `|0⟩`, `N - k` in `|1⟩`,
+   carrying exactly one frustrated bond) by one site `k ↦ k + 1` changes the total energy
+   by `-2 Δvac`, strictly independent of both the locking stiffness `J` and chain length `N`.
+-/
+theorem bulk_stiffening_vs_domain_wall_kink (Δvac J zc N k : ℝ) :
+    ((Δvac - (-Δvac)) + zc * (J - (-J)) = 2 * (Δvac + zc * J)) ∧
+    ((-Δvac * (2 * (k + 1) - N) - J * (N - 3)) - (-Δvac * (2 * k - N) - J * (N - 3)) =
+      -(2 * Δvac)) := by
+  constructor <;> ring
+
 end DoubleSpacetimeTheory.ChiralMod2Coupling
 
 end
