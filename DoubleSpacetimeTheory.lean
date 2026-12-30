@@ -10,6 +10,7 @@ import DoubleSpacetimeTheory.Algebra.DualMap
 import DoubleSpacetimeTheory.Algebra.MulTable
 import DoubleSpacetimeTheory.Algebra.NullRotor
 import DoubleSpacetimeTheory.Algebra.PoincareMoment
+import DoubleSpacetimeTheory.Algebra.WeakAlgebra
 
 -- Kinematics
 import DoubleSpacetimeTheory.Kinematics.Rotors

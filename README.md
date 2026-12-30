@@ -63,6 +63,7 @@
 | `papers/dst-nuclear-many-body.tex` | 核力の有限レンジ遮蔽、核子多体系、原始ねじれ星としての原子核 |
 | `papers/dst-supernova.tex` | 超新星爆発の二段階斥力反転、外殻斥力層、カオスねじれ星連星 |
 | `papers/dst-finite-layer-torsion-stars.tex` | たまねぎにはなりきれないねじれ星：有限層上限、動的自己遮断、核密度飽和、対向流プラズマ乱流 |
+| `papers/dst-weak-interaction.tex` | 弱い相互作用の $`\mathrm{Cl}(3,1)`$ バイモジュール構造、線形 CPTP 遷移、超新星・パルサーでのニュートリノ検証 |
 
 ### 元素別（符号付き時間の電子殻）
 

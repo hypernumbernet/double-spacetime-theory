@@ -1,0 +1,530 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{bm}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\hypersetup{
+  pdftitle={The Weak Interaction in Double Spacetime Theory: Cl(3,1) Bimodule Chirality, Linear CPTP Transitions, and Compact-Object Neutrino Signatures}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\uu}{\mathfrak{u}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ellG}{\ell_G}
+\newcommand{\ellQ}{\ell_Q}
+\newcommand{\ellE}{\ell_E}
+\newcommand{\ellnuc}{\ell_{\mathrm{nuc}}}
+
+\title{The Weak Interaction in Double Spacetime Theory:\\
+$\Cl(3,1)$ Bimodule Chirality, Linear CPTP Transitions,\\
+and Compact-Object Neutrino Signatures}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In Double Spacetime Theory (DST), gravitation, electromagnetism, and the effective nuclear force share a common hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = U$ and signed time factor $\Omega = \cos\beta$, which generate bounded spatial potentials and attractive--repulsive inversions across time-reversal barriers. The weak interaction occupies a structurally distinct tier: rather than forming bound states through a fourth static potential channel, it mediates irreversible flavor transitions with maximal parity violation and $CP$/$T$ nonconservation. We establish an exact algebraic framework for the electroweak sector inside DST's 16-dimensional real Clifford algebra $\Cl(3,1) \cong M_4(\mathbb{R})$ without external complexification. First, we prove a left-action No-Go theorem showing that the centralizer of the Lorentz algebra $\so(3,1)$ in $\Cl(3,1)$ is strictly two-dimensional ($\mathrm{span}_{\mathbb{R}}\{1, I\} \cong \mathbb{C}$), precluding any left-acting internal $\su(2)$. Second, passing to the $\Cl(3,1)$ bimodule with left Lorentz action and right internal action, we construct a Lorentz-covariant real idempotent chirality operator $\Gamma_5 = L_I R_B$ ($B = e_1 e_2$, $\Gamma_5^2 = +1$) generating the $V-A$ projectors $P_{L,R} = \tfrac{1}{2}(1 \mp \Gamma_5)$, and prove an explicit $\mathbb{R}$-$*$-algebra isomorphism $\Phi : M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ under which Hermitian conjugation maps identically to real matrix transposition. The skew-symmetric subalgebra yields $\uu(2) = \su(2) \oplus \uu(1)$ commuting with spin, nilpotent charged-current ladder operators $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$, a parity-preserving vector charge structure $P_L J_3 + P_R J_3 = J_3$, and a four-sector orthogonal decomposition with exact $V-A$ selection rules. Third, on the null-excluding discrete dual lattice ($4 \nmid N$), we prove that the surviving $\bmod\,2$ half-turn involution $T_{1/2}$ flips $\Omega_k \mapsto -\Omega_k$, demonstrating that weak flavor transitions must reside in $J_\pm$ rather than $T_{1/2}$. Coupling these algebraic operators to DST's no-signaling linear CPTP quantum sector with a causal-polarity chiral switch $P_{\mathrm{weak}}(\Omega) = \tfrac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$, we evaluate three astrophysical benchmarks: (i)~SN~1987A ($1.4\,M_\odot$) excludes continuous gravitational-angle left--right mixing while validating the step-like switch; (ii)~massive core collapse ($3\text{--}10\,M_\odot$) on admissible odd-branch lattices ($N = 10^3+1$ to $10^6+1$) produces delayed secondary neutrino bursts and echoes ($0.036\text{--}120\,\mathrm{s}$) with sharp observational divergence between sterile mirror-right cooling and $CP$-mapped $\bar\nu_e$-dominated bursts; and (iii)~in Vela-class non-rotating torsion-star pulsars, weak cooling freezes on the micrometer Jackiw--Rebbi barrier shell ($\Omega^2 \approx 2.5\times 10^{-17}$), identifying the interior Layer~2 counter-streaming chaotic sea as the primary direct-URCA cooling engine supporting branch-invariant $\sim 3\,\mathrm{yr}$ glitch intervals and rapid ($\sim 2.4\,\mathrm{s}$) non-brightening thermal dissipation. Every finite-dimensional algebraic and discrete-lattice theorem is formally verified in Lean~4 (\texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean}), and all numerical benchmarks are cross-checked in Python (\texttt{calc/weak\_interaction.py} and \texttt{verify/test\_weak\_interaction.py}).
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+% ============================================================================
+\section{Introduction: Structural Position of the Weak Force in DST}
+\label{sec:intro}
+% ============================================================================
+
+Double Spacetime Theory (DST) formulates relativistic gravitation, electromagnetism, effective nuclear binding, galactic dynamics, and cosmological repulsion on a flat ordinary chart anchored in the 16-dimensional real Clifford algebra $\Cl(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong M_4(\mathbb{R})$~\cite{dst-main}. Each massive particle carries paired ordinary (non-compact) and dual (compact $S^3 \cong \SU(2)$, time-reversed) frames separated by an unwrapped frame angle $\beta$. Evaluating the versor norm without taking an absolute value defines the signed time factor
+\begin{equation}
+  \Omega = \cos\beta \in [-1, 1], \qquad \dd\tau = \Omega\,\dd t.
+\end{equation}
+From the mass-shell Hamiltonian $H(\mathbf{x},\mathbf{p}) = \Omega\sqrt{\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4}$ follow three universal relations: a coordinate speed ceiling $|\dot{\mathbf{x}}| \le c\Omega^2$, the release acceleration $a_i = -\Omega^3 c^2 \partial_i\Omega$, and the bounded effective potential $\Phi_{\mathrm{eff}} = -\tfrac{c^2}{4}(1 - \cos^4\beta)$. Combined with the hyperbolic constitutive law
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U = \frac{\ell}{r},
+  \label{eq:constitutive}
+\end{equation}
+crossing the outermost time-reversal barrier $\beta_0 = \pi/2$ ($U_{\mathrm{crit}} = \sinh^2(\pi/(2\sqrt{2})) \approx 1.832266$, $r_0 \approx 0.545772\,\ell$) flips $\Omega$ from positive to negative, inverting attraction into repulsion via the odd power $\Omega^3$. On the discrete dual lattice $\beta_k = 2\pi k/N$ ($N > 4$, $4 \nmid N$), exact null points $\cos\beta = 0$ are excluded, ensuring $|\Omega| \ge \sin\delta_N > 0$ and eliminating both event horizons and central singularities~\cite{dst-main,dst-qg}.
+
+Table~\ref{tab:four-forces} summarizes the resulting architecture of the four fundamental interactions within DST. Whereas gravity, electromagnetism, and the effective nuclear force share the constitutive law~\eqref{eq:constitutive} and produce spatial binding or repulsion, attempting to copy~\eqref{eq:constitutive} as a fourth static channel $\sinh^2(\beta_W/\sqrt{2}) = \ell_W / r$ for the weak interaction fails for three structural reasons:
+\begin{enumerate}
+  \item \textbf{Flavor-changing transitions rather than bound-state potentials.} The weak interaction does not form bound states; its defining features are irreversible flavor transitions ($d \to u + e^- + \bar\nu_e$, $p + e^- \to n + \nu_e$), maximal parity violation ($V-A$ chirality), and $CP$/$T$ nonconservation.
+  \item \textbf{Scale-hierarchy conflict with atomic spectroscopy.} The Standard Model weak boson range $\lambda_W = \hbar/(M_W c) \approx 2.5 \times 10^{-3}\,\mathrm{fm}$ lies $\sim 400\text{--}700$ times inside the nuclear barrier ($0.5\text{--}1\,\mathrm{fm}$) yet $\sim 10^4$ times \emph{outside} the hydrogen Lamb-shift upper bound $\ellE < 2.5 \times 10^{-7}\,\mathrm{fm}$ (and $\sim 10^{18}$ times larger than DST's parameter-free charge length $\ellQ = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}$)~\cite{dst-electron}. Weak effects therefore cannot be absorbed as short-distance modifications of the signed Coulomb channel without destroying atomic spectroscopy; they require an exponentially screened axial-vector sector.
+  \item \textbf{Dimensional budget of $\Cl(3,1)$ and $\SU(2)$ role separation.} Real $\Cl(3,1)$ has dimension $1+4+6+4+1 = 16$, with its six-dimensional bivector space already occupied by Lorentz generators and the Faraday electromagnetic bivector, while DST's compact dual $S^3 \cong \SU(2)$ already governs electron/nucleon spin and galactic dynamics. Any embedding of weak isospin $\SU(2)_L$ must strictly commute with spacetime Lorentz transformations and spin.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Architectural placement of the four fundamental interactions in Double Spacetime Theory.}
+  \label{tab:four-forces}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{2.5cm} L{4.2cm} L{3.8cm} Y@{}}
+    \toprule
+    \textbf{Interaction} & \textbf{DST Core Structure} & \textbf{Scale / Parameter Class} & \textbf{Architectural Tier \& Status} \\
+    \midrule
+    Gravitation &
+      $\sinh^2(\beta/\sqrt{2}) = \ellG/r$, $\Phi_{\mathrm{eff}} = -\tfrac{c^2}{4}(1-\cos^4\beta)$; $S^3$ ($x\coth x$); $\partial_r\beta > 0$ &
+      $\ellG = GM/c^2$, $L_U \approx 5.12\,\mathrm{Gpc}$ ($G, a_0, L_U$ inputs) &
+      Macroscopic \& strong-field geometry: 1PN exact, $+7.6\%$ shadow, finite-layer torsion stars. \\
+    Electromagnetism &
+      $\sinh^2(\beta_E/\sqrt{2}) = \ellE/r$, $F_E = \kappa(\beta_E)kq_1q_2/r^2$; $\Cl(3,1)$ Faraday bivector, $g=2$, $H_\Omega$ &
+      $\ellQ = \sqrt{\alpha}\,\ell_P \approx 1.381\times 10^{-36}\,\mathrm{m}$ ($\ellE < 2.5\times 10^{-7}\,\mathrm{fm}$) &
+      Atomic \& condensed-matter binding: spectral lower bounds, $Z_{\mathrm{crit}}=137.31$, element series. \\
+    Strong (Nuclear) &
+      $\sinh^2(\beta/\sqrt{2}) = \ellnuc/r$, negative-time hard core; rational quark charges $(+\tfrac{2}{3}, -\tfrac{1}{3})$ via null rotors &
+      $0.5\,\mathrm{fm} < r_{\mathrm{nuc},0}^{\mathrm{null}} < 1\,\mathrm{fm}$ ($\ellnuc, V_0$ inputs) &
+      Effective nuclear binding \& saturation. Underlying $\SU(3)_c$ confinement remains open. \\
+    Weak &
+      \textbf{Present work:} $\Cl(3,1)$ bimodule $\Gamma_5 = L_I R_B$, $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$, $J_\pm$, linear CPTP channel &
+      $\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$, $v \approx 246\,\mathrm{GeV}$, $m_n - m_p$ (inputs) &
+      Irreversible flavor-transition \& symmetry-breaking tier. $\sin^2\theta_W$, gauge dynamics, and $\SU(3)_c$ anomaly cancellation remain open. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The purpose of this paper is to construct the exact algebraic skeleton of the weak interaction directly inside DST's existing $\Cl(3,1)$ and discrete-lattice machinery, connect it to DST's no-signaling linear completely positive trace-preserving (CPTP) quantum sector, and extract quantitative, falsifiable predictions in core-collapse supernovae and non-rotating torsion-star pulsars.
+
+% ============================================================================
+\section{Algebraic Embedding in the \texorpdfstring{$\Cl(3,1)$}{Cl(3,1)} Bimodule}
+\label{sec:algebra}
+% ============================================================================
+
+We work in the real faithful matrix representation $\Cl(3,1) \cong M_4(\mathbb{R})$ with signature $(-,+,+,+)$, generated by four real $4\times 4$ matrices $\{e_0, e_1, e_2, e_3\}$ satisfying
+\begin{equation}
+  \{e_\mu, e_\nu\} = 2\eta_{\mu\nu} \mathbf{1}_4, \qquad \eta = \mathrm{diag}(-1, +1, +1, +1).
+\end{equation}
+Explicitly, with real $2\times 2$ blocks $I_2 = \mathrm{diag}(1,1)$, $s_1 = \bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, $s_3 = \bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)$, and $J = \bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ ($J^2 = -I_2$), we set
+\begin{equation}
+  e_0 = J \otimes I_2, \qquad e_1 = s_1 \otimes I_2, \qquad e_2 = s_3 \otimes s_1, \qquad e_3 = s_3 \otimes s_3.
+  \label{eq:cl31-basis}
+\end{equation}
+The pseudoscalar volume element $I \equiv e_0 e_1 e_2 e_3$ and the spatial bivector $B \equiv e_1 e_2$ (which realizes DST's dual involution $X \mapsto X i$) satisfy
+\begin{equation}
+  I^2 = -\mathbf{1}_4, \qquad B^2 = -\mathbf{1}_4, \qquad [I, B] = 0, \qquad \{I, e_\mu\} = 0, \qquad [I, e_\mu e_\nu] = 0.
+\end{equation}
+Every finite-dimensional theorem in this section is formally verified without gaps (zero \texttt{sorry}) in the companion Lean~4 module \texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean} and numerically cross-checked in \texttt{calc/weak\_interaction.py} and \texttt{verify/test\_weak\_interaction.py}.
+
+\subsection{Left-Action No-Go Theorem}
+
+Because $I^2 = -\mathbf{1}_4$, the naive combinations $\tfrac{1}{2}(1 \pm I)$ fail to be idempotent in real $\Cl(3,1)$ ($\bigl[\tfrac{1}{2}(1 \pm I)\bigr]^2 = \pm \tfrac{1}{2} I$). Using a boost bivector $(e_k e_0)^2 = +1$ yields real projectors, but breaks Lorentz invariance down to the stabilizer $\so(2,1)$. More fundamentally, the internal gauge algebra cannot sit inside the left action alone:
+
+\begin{theorem}[Left-Action Centralizer No-Go]
+\label{thm:nogo}
+An element $X \in \Cl(3,1)$ commutes with the Lorentz bivector subalgebra $\so(3,1) = \Lambda^2 \Cl(3,1)$ (in fact, merely with the three bivectors $e_0 e_1$, $e_1 e_2$, and $e_2 e_3$) if and only if
+\begin{equation}
+  X = a\,\mathbf{1}_4 + b\,I \qquad (a, b \in \mathbb{R}).
+\end{equation}
+Since $\{\mathbf{1}_4, I\}$ is $\mathbb{R}$-linearly independent, $\dim_{\mathbb{R}} Z_{\Cl(3,1)}(\so(3,1)) = 2$ (isomorphic to $\mathbb{C}$). Consequently, no non-Abelian three-dimensional internal algebra $\su(2)$ commuting with Lorentz transformations can be embedded solely via left multiplication in a single copy of $\Cl(3,1)$ (\texttt{lorentz\_centralizer\_eq\_span\_one\_I}, \texttt{one\_I\_vol\_linear\_indep}).
+\end{theorem}
+
+\subsection{Real Idempotent Chirality \texorpdfstring{$\Gamma_5 = L_I R_B$}{Gamma5 = L\_I R\_B} and \texorpdfstring{$V-A$}{V-A} Structure}
+
+To obtain both Lorentz-covariant chirality and a spin-commuting internal $\su(2) \oplus \uu(1)$ without introducing external complexification, we treat $\Cl(3,1)$ as a \emph{bimodule} under left multiplication $L_A(X) \equiv A X$ (spacetime and Lorentz sector) and right multiplication $R_B(X) \equiv X B$ (internal symmetry sector). By matrix associativity, $[L_A, R_B] = 0$ identically (\texttt{L\_R\_comm}) and $R_A \circ R_B = R_{BA}$ (\texttt{R\_comp}, anti-homomorphism).
+
+\begin{proposition}[Real Idempotent Chirality and $V-A$ Coupling]
+\label{prop:chirality}
+Define $\Gamma_5 \equiv L_I \circ R_B$, i.e., $\Gamma_5(X) = I X B$, and the chiral projectors
+\begin{equation}
+  P_L \equiv \frac{1 - \Gamma_5}{2}, \qquad P_R \equiv \frac{1 + \Gamma_5}{2}.
+\end{equation}
+Then over $\mathbb{R}$ alone:
+\begin{enumerate}
+  \item $\Gamma_5^2 = \mathrm{id}$ (\texttt{Gamma5\_invol}), so $P_L^2 = P_L$, $P_R^2 = P_R$, $P_L P_R = P_R P_L = 0$, and $P_L + P_R = \mathrm{id}$.
+  \item $\Gamma_5$ commutes with every left Lorentz generator: $[\Gamma_5, L_{e_\mu e_\nu}] = 0$ (\texttt{Gamma5\_comm\_L\_bivector}).
+  \item $\Gamma_5$ anticommutes with every left 1-vector: $\{\Gamma_5, L_{e_\mu}\} = 0$ (\texttt{Gamma5\_acomm\_L\_vec}), yielding the grade-1 (vector) plus grade-3 (axial-vector) $V-A$ decomposition (\texttt{L\_vec\_P\_L\_VA}):
+  \begin{equation}
+    L_{e_\mu} P_L(X) = \frac{1}{2}\Bigl(\underbrace{e_\mu}_{\text{grade }1} X + \underbrace{(I e_\mu)}_{\text{grade }3} X B\Bigr).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\subsection{Exact \texorpdfstring{$\mathbb{R}$-$*$-Algebra Isomorphism $M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$}{R-*-Algebra Isomorphism M2(C) -> Z\_Cl(3,1)(B)}}
+
+Right actions preserving the dual complex structure $i_{\mathrm{eff}} \equiv R_B$ (and therefore commuting with $\Gamma_5$) form the centralizer $Z_{\Cl(3,1)}(B) = \{X \in \Cl(3,1) \mid X B = B X\}$. Because $B = e_1 e_2$ anticommutes with $\{e_1, e_2\}$ and commutes with $\{e_3, e_0\}$, $Z_{\Cl(3,1)}(B)$ is strictly eight-dimensional over $\mathbb{R}$ and carries an exact $*$-isomorphism to $M_2(\mathbb{C})$ in which real transposition matches Hermitian conjugation.
+
+\begin{theorem}[$M_2(\mathbb{C})$ $*$-Isomorphism and Complete Basis]
+\label{thm:m2c-iso}
+For $M = A + i Y \in M_2(\mathbb{C})$ ($A, Y \in M_2(\mathbb{R})$), define $\Phi : M_2(\mathbb{C}) \to \Cl(3,1)$ by
+\begin{equation}
+  \Phi(A + i Y) = \begin{pmatrix} A & -Y s_1 \\ s_1 Y & s_1 A s_1 \end{pmatrix}.
+  \label{eq:phi-m2c}
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $\Phi$ is an injective $\mathbb{R}$-algebra homomorphism ($\Phi(\mathbf{1}_2) = \mathbf{1}_4$, $\Phi(MN) = \Phi(M)\Phi(N)$) whose image is identically $Z_{\Cl(3,1)}(B)$, with explicit inverse $\Psi(X)_{ab} = X_{ab} - i X_{a,3-b}$ ($a,b \in \{0,1\}$) (\texttt{phiM2C\_mul}, \texttt{phiM2C\_injective}, \texttt{comm\_B\_iff\_mem\_range\_phiM2C}).
+  \item $\Phi$ intertwines Hermitian conjugation with real matrix transposition (\texttt{phiM2C\_conjTranspose}):
+  \begin{equation}
+    \Phi(M^\dagger) = \bigl(\Phi(M)\bigr)^T.
+  \end{equation}
+  \item Complex traces are recovered by real traces inside $\Cl(3,1)$ (\texttt{trace\_phiM2C\_re}, \texttt{trace\_B\_phiM2C\_im}):
+  \begin{equation}
+    \Tr\bigl(\Phi(M)\bigr) = 2\operatorname{Re}\Tr(M), \qquad \Tr\bigl(B\,\Phi(M)\bigr) = -2\operatorname{Im}\Tr(M).
+  \end{equation}
+  \item Under $\Phi$, the eight Pauli basis matrices $\{\sigma_\alpha, i\sigma_\alpha\}_{\alpha=0}^3$ map bijectively onto four symmetric (Hermitian) elements and four skew-symmetric (anti-Hermitian) elements of $\Cl(3,1)$:
+  \begin{align}
+    \{H_0, H_1, H_2, H_3\} &= \Phi(\{\sigma_0, \sigma_1, \sigma_2, \sigma_3\}) = \{1,\; -e_0 e_1 e_2,\; e_0 e_3,\; e_3\}, \\
+    \{T_0, T_3, I, T_1\} &= \Phi(\{i\sigma_0, i\sigma_1, i\sigma_2, i\sigma_3\}) = \{e_1 e_2,\; e_0,\; e_0 e_1 e_2 e_3,\; e_1 e_2 e_3\},
+  \end{align}
+  with $T_2 \equiv e_1 e_2 e_3 e_0 = -I$. These eight matrices form a complete $\mathbb{R}$-basis of $Z_{\Cl(3,1)}(B)$ (\texttt{centralizer\_B\_\allowbreak basis\_expansion}, \texttt{centralizer\_B\_\allowbreak basis\_linear\_indep}). In particular, $\{X \in Z_{\Cl(3,1)}(B) \mid X^T = -X\} = \mathrm{span}_{\mathbb{R}}\{T_0, T_3, I, T_1\} \cong \uu(2)$ (\texttt{centralizer\_B\_\allowbreak skew\_eq\_u2}), and imposing $\Tr(B X) = 0$ isolates the three-dimensional $\su(2) = \mathrm{span}_{\mathbb{R}}\{T_3, I, T_1\}$ (\texttt{centralizer\_B\_\allowbreak skew\_traceless\_eq\_su2}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Spin-Commuting \texorpdfstring{$\su(2) \oplus \uu(1)$}{su(2) + u(1)}, Nilpotent Ladder Operators \texorpdfstring{$J_\pm$}{J\_+-}, and Four-Sector Decomposition}
+
+Defining the right-action compact generators $r_\alpha \equiv \tfrac{1}{2} R_{T_\alpha}$ ($\alpha = 0,1,2,3$), the anti-homomorphism $[R_A, R_B] = -R_{[A,B]}$ yields the exact Lie brackets (\texttt{r1\_r2\_comm}--\texttt{r\_comm\_L})
+\begin{equation}
+  [r_1, r_2] = r_3, \qquad [r_2, r_3] = r_1, \qquad [r_3, r_1] = r_2, \qquad [r_0, r_a] = 0, \qquad [r_\alpha, L_{\so(3,1)}] = 0.
+\end{equation}
+Because spin rotations $\SU(2)_{\mathrm{spin}} \subset \Spin^+(3,1)_L$ act from the left, the internal $\su(2)$ commutes identically with spacetime spin. Multiplying by the effective imaginary unit $i_{\mathrm{eff}} = R_B$ produces the Hermitian weak-isospin generators $J_a \equiv i_{\mathrm{eff}} r_a = \tfrac{1}{2} R_{T_a B}$:
+\begin{equation}
+  J_1 = -\frac{1}{2} R_{e_3}, \qquad J_2 = \frac{1}{2} R_{e_0 e_3}, \qquad J_3 = \frac{1}{2} R_{e_0 e_1 e_2}, \qquad J_3^2 = \frac{1}{4}\mathrm{id}.
+\end{equation}
+Forming the charged-current raising and lowering operators $J_\pm \equiv J_1 \pm i_{\mathrm{eff}} J_2$ simplifies them to a single right multiplication by $e_3 \mp I$:
+
+\begin{proposition}[Nilpotent Flavor Ladder Operators and Four-Sector Selection Rules]
+\label{prop:ladder}
+The operators $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$ (\texttt{J\_plus\_eq}, \texttt{J\_minus\_eq}) satisfy
+\begin{equation}
+  J_\pm^2 = 0, \qquad [J_3, J_\pm] = \pm J_\pm, \qquad [J_+, J_-] = 2 J_3, \qquad \{J_+, J_-\} = \mathrm{id}, \qquad [\Gamma_5, J_\pm] = 0.
+\end{equation}
+Setting $P_\uparrow \equiv J_+ J_- = \tfrac{1}{2} + J_3$ and $P_\downarrow \equiv J_- J_+ = \tfrac{1}{2} - J_3$, the four composite projectors $P_{L\uparrow} = P_L P_\uparrow$, $P_{L\downarrow} = P_L P_\downarrow$, $P_{R\uparrow} = P_R P_\uparrow$, and $P_{R\downarrow} = P_R P_\downarrow$ decompose $\Cl(3,1) \cong \mathbb{C}^4_{\mathrm{Dirac}} \otimes_{\mathbb{C}} \mathbb{C}^2_{\mathrm{doublet}}$ into four mutually orthogonal sectors (\texttt{four\_sector\_completeness}):
+\begin{equation}
+  P_{L\uparrow} + P_{L\downarrow} + P_{R\uparrow} + P_{R\downarrow} = \mathrm{id}.
+\end{equation}
+Moreover:
+\begin{enumerate}
+  \item \textbf{Parity-preserving charge backbone:} Projecting $J_3$ onto left and right chiral sectors produces $T_{3L} + T_{3R} = P_L J_3 + P_R J_3 = J_3$, which commutes with $\Gamma_5$ (\texttt{charge\_parity\_preserving}). Adding the external hypercharge offset $\tfrac{1}{2}(B-L)$ yields $Q = J_3 + \tfrac{1}{2}(B-L)$, unifying DST's rational quark charges $(+\tfrac{2}{3}, -\tfrac{1}{3})$ ($B-L = +\tfrac{1}{3}$) and lepton charges $(0, -1)$ ($B-L = -1$) as a pure vector operator.
+  \item \textbf{Exact $V-A$ charged-current selection rules:} The left-handed transition operator $P_L J_+$ annihilates the entire right-handed sector ($P_L J_+ P_R = 0$, \texttt{W\_plus\_L\_annihilates\_right}) and the upper isospin component ($P_L J_+ P_\uparrow = 0$, \texttt{W\_plus\_L\_annihilates\_up}), while any vector-coupled current $L_{e_\mu} P_L J_+$ maps strictly into the target sector $V_{R,\uparrow}$ (\texttt{VA\_charged\_current\_target}):
+  \begin{equation}
+    P_{R\uparrow} \circ L_{e_\mu} \circ P_L \circ J_+ = L_{e_\mu} \circ P_L \circ J_+.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\subsection{Discrete Symmetries (\texorpdfstring{$P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, CP$}{P, T\_arrow, C\_dual, CP})}
+
+For bilateral conjugation $\mathrm{conj}_{U_L, U_R}(M)(X) \equiv U_L M(U_L^{-1} X U_R^{-1}) U_R$, spatial inversion $P$ ($U_P = e_0$: $e_0 \mapsto +e_0$, $e_k \mapsto -e_k$), time-arrow reversal $T_{\mathrm{arrow}}$ ($U_T = e_1 e_2 e_3$: $e_0 \mapsto -e_0$, $e_k \mapsto +e_k$), and dual conjugation $C_{\mathrm{dual}}$ (acting on the right sector via $U_C = e_1$ so that $B \mapsto -B$ with $I$ fixed) transform $\Gamma_5$ according to (\texttt{Gamma5\_P}--\texttt{Gamma5\_CP})
+\begin{equation}
+  P : \Gamma_5 \mapsto -\Gamma_5, \qquad
+  T_{\mathrm{arrow}} : \Gamma_5 \mapsto -\Gamma_5, \qquad
+  C_{\mathrm{dual}} : \Gamma_5 \mapsto -\Gamma_5, \qquad
+  CP : \Gamma_5 \mapsto +\Gamma_5.
+  \label{eq:discrete-sym}
+\end{equation}
+Thus $P$, $T_{\mathrm{arrow}}$, and $C_{\mathrm{dual}}$ each interchange $P_L \leftrightarrow P_R$, whereas $CP$ leaves the chiral splitting strictly invariant.
+
+% ============================================================================
+\section{Discrete Dual Lattice Separation and Linear CPTP Weak Channel}
+\label{sec:lattice-cptp}
+% ============================================================================
+
+\subsection{Null Exclusion (\texorpdfstring{$4 \nmid N$}{4 not dividing N}) and Separation from the Half-Turn Involution \texorpdfstring{$T_{1/2}$}{T\_1/2}}
+
+On DST's discrete dual circle $\mathbb{Z}/N\mathbb{Z}$ ($N > 4$) with frame angles $\beta_k = 2\pi k/N$ and signed time factors $\Omega_k = \cos\beta_k$, avoiding time-reversal barriers $\cos\beta_k = 0$ requires $4k \neq N(2m+1)$ for all $k, m \in \mathbb{Z}$, which holds if and only if $4 \nmid N$ (\texttt{four\_not\_dvd\_null\_exclusion})~\cite{dst-qg}. The minimum angular margin is $\delta_N = \pi/(2N)$ for odd $N$ and $\delta_N = \pi/N$ for the even-odd branch $N = 2M$ ($M$ odd, i.e., $N \equiv 2 \pmod 4$).
+
+In the continuum refinement limit $M \to \infty$ of the even-odd branch, all odd-modulus divisibility projections trivialize to the identity, leaving a unique surviving non-commuting $\bmod\,2$ pair $[P_2, \widetilde{P}_2] = \tfrac{i}{2}\sigma_y$ on $\ell^2(\mathbb{Z}/2\mathbb{Z})$ with maximal norm $s(2) = 2\|[P_2, \widetilde{P}_2]\|_2 = 1$. Although $\{P_2, \widetilde{P}_2\}$ generates $M_2(\mathbb{C})$ as an associative algebra, it \emph{cannot} be identified directly with weak-isospin flavor doublets:
+
+\begin{proposition}[Half-Turn Polarity Flip and Role Separation]
+\label{prop:halfturn}
+For every $M \ge 1$ and $k \in \mathbb{Z}$, the half-turn shift $T_{1/2} : k \mapsto k + M$ on $\mathbb{Z}/(2M\mathbb{Z})$ satisfies (\texttt{half\_turn\_flips\_omega})
+\begin{equation}
+  \Omega_{k + M} = \cos\!\left(\frac{2\pi(k+M)}{2M}\right) = -\cos\!\left(\frac{2\pi k}{2M}\right) = -\Omega_k.
+\end{equation}
+\end{proposition}
+
+Because the $\bmod\,2$ shift $X_2$ (lifting to $A_N = X_N^{N/2}$, with $A_N^\dagger Z_N A_N = -Z_N$) is already occupied by causal-polarity inversion $\Omega \mapsto -\Omega$, identifying $X_2$ with $W^\pm$ emission would force every weak-field beta decay ($\Omega \approx +1$) to invert the sign of proper time. Separating flavor transitions into the $\Cl(3,1)$ right-action nilpotent operator $J_\pm$ resolves this conflict completely: $J_\pm$ acts on the internal bimodule fiber without disturbing the lattice site $k$ or the sign of $\Omega_k$.
+
+\subsection{Causal-Polarity Chiral Switch and Linear CPTP Jump Operators}
+
+DST's quantum sector excludes nonlinear Born-rule reweighting to preserve strict no-signaling, restricting causal state evolution to linear CPTP channels~\cite{dst-qg}. Furthermore, in dissipative DST analyses, pure Hermitian jump operators generate zero time-reversal-odd force, whereas complex phase-biased jump operators produce $F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}(g_k^* g_k')$.
+
+Combining these principles with Propositions~\ref{prop:chirality}--\ref{prop:ladder} and the discrete symmetry law~\eqref{eq:discrete-sym}, we formulate charged-current weak transitions via a Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) master equation:
+\begin{equation}
+  \dot{\rho} = -\frac{i}{\hbar}[H_\Omega, \rho] + \sum_{k} \left( L_k \rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k, \rho\} \right),
+\end{equation}
+with local jump operators
+\begin{equation}
+  L_{ij}^{(\pm)}(\mathbf{x}) = \sqrt{|\Omega(\mathbf{x})|\,\Gamma_{ij}^{(0)}}\, V_{ij}\,\mathcal{O}_{\mathrm{lep}}^{(\pm)} \otimes \Bigl(P_{\mathrm{weak}}\bigl(\Omega(\mathbf{x})\bigr)\,J_\pm\Bigr).
+  \label{eq:gksl-jump}
+\end{equation}
+Here $\Gamma_{ij}^{(0)}$ is the local proper-frame transition rate, $V_{ij}$ is the flavor mixing matrix (whose multi-pathway interference terms $\operatorname{Im}(V_\alpha^* V_\beta)$ directly mirror DST's complex phase bias for $CP$/$T$ violation), and $P_{\mathrm{weak}}(\Omega)$ is the step-like causal-polarity chiral switch (defined everywhere on the null-free $4 \nmid N$ lattice where $\Omega \neq 0$):
+\begin{equation}
+  P_{\mathrm{weak}}(\Omega) \equiv \frac{1 - \sgn(\Omega)\,\Gamma_5}{2} =
+  \begin{cases}
+    P_L & (\Omega > 0: \text{positive-time layer}), \\
+    P_R & (\Omega < 0: \text{negative-time layer}).
+  \end{cases}
+  \label{eq:pweak-step}
+\end{equation}
+On $\Omega \neq 0$, $P_{\mathrm{weak}}$ is idempotent (\texttt{P\_weak\_idem}) and obeys the complementary polarity flip $P_{\mathrm{weak}}(-\Omega) + P_{\mathrm{weak}}(\Omega) = \mathrm{id}$ (\texttt{P\_weak\_flip}). Physically, maximal parity violation in our local universe ($\Omega > 0$) emerges from living on the positive-time side of the future light-cone filter $m(u)$, while the underlying $\Cl(3,1)$ bimodule remains left--right symmetric.
+
+\begin{remark}[Selective Screening versus the Massless Photon]
+Because a single universal scalar $\Omega$ acts uniformly on all fields in $H_\Omega$, it cannot by itself keep the photon massless while giving $W^\pm$ and $Z^0$ masses obeying $M_W/M_Z = \cos\theta_W$. In the bimodule picture, the structural distinction is chiral versus vector: the electric charge $Q = J_3 + \tfrac{1}{2}(B-L)$ commutes with $\Gamma_5$ and preserves the vacuum dual alignment $B = e_1 e_2$, leaving the Faraday bivector massless (with bare scale $\ellQ$), whereas the chiral charged currents $P_L J_\pm$ and axial neutral current couple asymmetrically to the dual alignment and are exponentially Yukawa-screened at the Fermi length $\lambda_W \approx 2.5 \times 10^{-3}\,\mathrm{fm}$. Deriving the numerical values of $v \approx 246\,\mathrm{GeV}$ and $\sin^2\theta_W$ dynamically remains an open problem recorded in Table~\ref{tab:ledger}.
+\end{remark}
+
+% ============================================================================
+\section{Quantitative Astrophysical Connections}
+\label{sec:astrophysics}
+% ============================================================================
+
+\subsection{Signed-Time Neutrino Transport and Barrier Optical-Depth Scaling}
+
+From Eq.~\eqref{eq:gksl-jump}, the Hamiltonian $H_\Omega$, and DST's coordinate speed ceiling, four coupled transport relations govern neutrinos in strong gravitational fields:
+\begin{align}
+  \Gamma_{\mathrm{coord}}(r) &= |\Omega(r)|\,\Gamma^{(0)}\bigl(T(r), \rho(r), Y_e(r)\bigr), \label{eq:rate-coord} \\
+  E_{\nu,\infty} &= |\Omega(r_{\mathrm{emit}})|\,E_{\nu,\mathrm{loc}}, \qquad
+  L_{\nu,\infty} = \int \Omega(r)^2\,Q_\nu^{\mathrm{loc}}(r)\,\dd V, \label{eq:lum-inf} \\
+  v_{\nu,\mathrm{coord}}(r) &= c\,\max\!\bigl(\Omega(r)^2,\; \sin^2\delta_N\bigr), \label{eq:vnu} \\
+  \frac{\dd\tau_\nu}{\dd r} &= \frac{\Gamma_{\mathrm{scatt,coord}}(r)}{v_{\nu,\mathrm{coord}}(r)} = \frac{1}{|\Omega(r)|\,\lambda_{\mathrm{loc}}(r)}. \label{eq:dtau}
+\end{align}
+In the weak field, $\Omega^2 = 1 - 2U + 2U^2 - \tfrac{8}{5}U^3 + O(U^4)$ reproduces the standard 1PN gravitational redshift factor $-g_{00}$. Near the outermost barrier $r_0 = \ellG / U_{\mathrm{crit}} \approx 0.545772\,\ellG$, expanding $\Omega(r) \approx (\alpha_0/\ellG)(r - r_0)$ with
+\begin{equation}
+  \alpha_0 = \frac{\sin(\pi/2)\,U_{\mathrm{crit}}^2}{\sinh(\pi/\sqrt{2})/\sqrt{2}}
+  = \frac{\sqrt{2}\,U_{\mathrm{crit}}^2}{\sinh(\pi/\sqrt{2})} \approx 1.042079
+\end{equation}
+and applying the discrete lattice cutoff $x_{\min} = (\ellG/\alpha_0)\sin\delta_N$ reveals a sharp scaling contrast between crossing delay and barrier opacity:
+\begin{equation}
+  t_{\mathrm{cross}} = \int_{x_{\min}}^{\Delta r} \frac{\dd x}{c\Omega^2} \approx \frac{\ellG}{c\,\alpha_0\,\sin\delta_N} \propto N,
+  \qquad
+  \Delta\tau_{\mathrm{bar}} = \int_{x_{\min}}^{\Delta r} \frac{\dd x}{|\Omega|\,\lambda_{\mathrm{loc}}} \approx \frac{\ellG}{\alpha_0\,\lambda_{\mathrm{loc}}}\ln\!\left(\frac{\alpha_0 \Delta r}{\ellG \sin\delta_N}\right) \propto \ln N.
+  \label{eq:tcross-tau}
+\end{equation}
+Whereas the crossing time scales linearly with $N$ (in contrast to the uniform-floor worst-case bound $T_{\mathrm{upper}} = 2r_0/(c\sin^2\delta_N) \propto N^2$), the barrier optical-depth enhancement grows only logarithmically with $N$. Full log-grid numerical quadrature of the exact constitutive law $\Omega(U(r))$ over $x \in [x_{\min}, 0.5\,\ellG]$ in \texttt{calc/weak\_interaction.py} confirms the analytic leading term $t_{\mathrm{cross}} \approx \ellG/(c\alpha_0\sin\delta_N)$ to within $\lesssim 2.5\%$ across $N = 10^3+1$ through $10^6+1$.
+
+\subsection{Benchmark 1: SN~1987A (\texorpdfstring{$1.4\,M_\odot$}{1.4 M\_sun}) Selects Step-Like Chirality Switching}
+
+For a canonical iron core of mass $M_c = 1.4\,M_\odot$ ($\ellG \approx 2.067\,\mathrm{km}$) reaching nuclear saturation density $\rho_0 = 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$ (uniform-sphere radius $R_{\mathrm{sat}} \approx 13.50\,\mathrm{km}$), the static central dimensionless potential is $U(0) = \tfrac{3}{2}\ellG/R_{\mathrm{sat}} \approx 0.230$, rising only to $U(0) \approx 0.495$ even under tenfold compression ($10\rho_0$). Thus the entire core stays strictly inside Layer~1 ($\Omega > 0$, well below $U_{\mathrm{crit}} \approx 1.832$)~\cite{dst-supernova,dst-finite-layer}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Signed time factor and hypothetical continuous right-handed weight $\tfrac{1}{2}(1-\Omega)$ in a $1.4\,M_\odot$ core-collapse supernova.}
+  \label{tab:sn1987a}
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{Location / Compression ($1.4\,M_\odot$)} & $U$ & $\beta$ [rad] & $\Omega = \cos\beta$ & $\Omega^2$ & $\tfrac{1}{2}(1-\Omega)$ \\
+    \midrule
+    Surface ($\rho_0$, $R = 13.50\,\mathrm{km}$) & $0.153$ & $0.540$ & $+0.858$ & $0.736$ & $0.071$ \\
+    Center ($\rho_0$)                            & $0.230$ & $0.654$ & $+0.794$ & $0.630$ & $0.103$ \\
+    Extreme central compression ($10\rho_0$)     & $0.495$ & $0.927$ & $+0.600$ & $0.360$ & $0.200$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:sn1987a} discriminates between two candidate switching laws:
+\begin{itemize}
+  \item \textbf{Candidate A (Step-like switch, Eq.~\eqref{eq:pweak-step}):} Since $\Omega \ge +0.600 > 0$ throughout the core, $P_R \equiv 0$ everywhere. The luminosity redshift factor $\Omega^2 \approx 0.63\text{--}0.74$ matches standard relativistic cooling, preserving SN~1987A's $\sim 10\,\mathrm{s}$ diffusive neutrino signal~\cite{hirata1987} ($E_b \approx 3\times 10^{46}\,\mathrm{J}$, $L_{\nu_L} \sim 3\times 10^{45}\,\mathrm{W}$).
+  \item \textbf{Candidate B (Continuous gravitational-angle mixing $g_L = \cos^2(\beta_G/2)$, $g_R = \sin^2(\beta_G/2)$):} Although weak-field solar-system tests ($U \lesssim 10^{-6}$) are easily evaded, at the supernova center $g_R = \tfrac{1}{2}(1-\Omega) \approx 0.103$, giving $\sigma_R/\sigma_L = \tan^2(\beta_G/2) \approx 0.115$ (amplitude mixing) or $\tan^4(\beta_G/2) \approx 0.013$ (weight mixing). Given a typical central left-handed opacity $\tau_{\nu_L} \sim 6\times 10^3$, the right-handed optical depth collapses to $\tau_{\nu_R} \sim 79$ (weight) to $\sim 691$ (amplitude), shifting the right-handed neutrinosphere deep into the hot core ($T_{\nu_R} \sim 2\text{--}4\,T_{\nu_L}$) or opening free streaming for $E_\nu \lesssim 20\,\mathrm{MeV}$, driving $L_{\nu_R} \sim 10^{46}\text{--}10^{48}\,\mathrm{W}$ and quenching the proto-neutron star in $< 0.1\,\mathrm{s}$. \textbf{SN~1987A therefore rules out continuous gravitational-angle mixing and selects the step-like causal-polarity switch.}
+\end{itemize}
+
+\subsection{Benchmark 2: Massive Core Collapse (\texorpdfstring{$3\,M_\odot$, $10\,M_\odot$}{3 M\_sun, 10 M\_sun}) and Branch A1 vs.\ A2}
+
+When a collapsing core exceeds the Tolman--Oppenheimer--Volkoff limit ($M_c = 3\,M_\odot$: $\ellG = 4.43\,\mathrm{km}$, $r_0 = 2.42\,\mathrm{km}$, $t_G = \ellG/c = 14.78\,\mu\mathrm{s}$; or $M_c = 10\,M_\odot$: $\ellG = 14.77\,\mathrm{km}$, $r_0 = 8.06\,\mathrm{km}$, $t_G = 49.26\,\mu\mathrm{s}$), collapse penetrates $U_{\mathrm{crit}} \approx 1.832$ into Layer~2 ($\Omega < 0$), triggering a second gravitational repulsive bounce~\cite{dst-supernova}. Finite-layer self-shielding and counter-streaming turbulence truncate the interior to effectively 2--3 active shells~\cite{dst-finite-layer}, closing the resonant echo cavity cleanly between the exterior photon sphere and the outermost barrier with round-trip echo spacing $\Delta t_{\mathrm{echo}} \approx 4 t_{\mathrm{cross}}$~\cite{dst-supernova}.
+
+Table~\ref{tab:massive-collapse} lists the barrier delay, echo period, peak secondary luminosity $L_{\nu,2}^{\mathrm{peak}} \sim \Delta E_2 / \Delta t_{\mathrm{echo}}$ (for a representative secondary energy release $\Delta E_2 = 3 \times 10^{46}\,\mathrm{J}$, or $\approx 22.4\%$ of the $3\,M_\odot$ theoretical ceiling $\tfrac{1}{4}M_c c^2 \approx 1.34 \times 10^{47}\,\mathrm{J}$), and the logarithmic barrier opacity factor $\ln(1/\sin\delta_N) \approx \ln(2N/\pi)$ across admissible odd-branch lattice resolutions $N = 10^3+1$ through $10^6+1$ ($4 \nmid N$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Delayed secondary neutrino burst timescales, peak luminosities ($\Delta E_2 = 3\times 10^{46}\,\mathrm{J}$), and logarithmic opacity enhancement for massive core collapse on admissible odd-branch lattices ($4 \nmid N$, $\delta_N = \pi/(2N)$).}
+  \label{tab:massive-collapse}
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\textwidth}{@{}c c c c c Y@{}}
+    \toprule
+    $N$ & \tabhead{$3\,M_\odot$:\\$t_{\mathrm{cross}}$ / $\Delta t_{\mathrm{echo}}$} & \tabhead{$3\,M_\odot$:\\$L_{\nu,2}^{\mathrm{peak}}$ [W]} & \tabhead{$10\,M_\odot$:\\$t_{\mathrm{cross}}$ / $\Delta t_{\mathrm{echo}}$} & $\ln(1/\sin\delta_N)$ & Qualitative Signature \\
+    \midrule
+    $10^3 + 1$ & $9.0\,\mathrm{ms}$ / $36\,\mathrm{ms}$   & $8.3\times 10^{47}$ & $30\,\mathrm{ms}$ / $0.12\,\mathrm{s}$ & $6.46$  & Rapid ms pulsing overlapping bounce~1 \\
+    $10^4 + 1$ & $90\,\mathrm{ms}$ / $0.36\,\mathrm{s}$  & $8.3\times 10^{46}$ & $0.30\,\mathrm{s}$ / $1.2\,\mathrm{s}$ & $8.76$  & Distinct dark gap + sharp burst~2 \\
+    $10^5 + 1$ & $0.90\,\mathrm{s}$ / $3.6\,\mathrm{s}$  & $8.3\times 10^{45}$ & $3.0\,\mathrm{s}$ / $12\,\mathrm{s}$   & $11.06$ & Standard-SN luminosity, $1\text{--}3\,\mathrm{s}$ delay \\
+    $10^6 + 1$ & $9.0\,\mathrm{s}$ / $36\,\mathrm{s}$    & $8.3\times 10^{44}$ & $30\,\mathrm{s}$ / $120\,\mathrm{s}$   & $13.36$ & Pulsar-band $N$; long-GRB-scale echo train \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Inside Layer~2, the signed time factor recovers to $\Omega = -0.050$ ($U=2.0$), $-0.180$ ($U=2.5$), $-0.576$ ($U=5.0$), and $-0.758$ at the dynamical Plummer-collapse peak ($U = 7.29$). For local thermal energies $E_{\mathrm{loc}} \sim 30\text{--}50\,\mathrm{MeV}$, the delayed signal splits into two spectral components: (i)~direct deep-Layer~2 emission arriving after $t_{\mathrm{cross}}$ at $E_{\nu,\infty} = |\Omega_{\mathrm{emit}}|E_{\mathrm{loc}} \approx 17.3\text{--}37.9\,\mathrm{MeV}$, and (ii)~a barrier-rethermalized soft echo tail ($|\Omega| \lesssim 0.05$, $E_{\nu,\infty} \lesssim 1.5\text{--}2.5\,\mathrm{MeV}$).
+
+Crucially, because $\Omega \to -\Omega$ can act either as pure time-arrow inversion $T_{\mathrm{arrow}}$ ($I \to -I$, flipping $P_L \to P_R$) or as $CP$-intertwined dual conjugation ($I \to -I$ and $B \to -B$, leaving $\Gamma_5$ invariant while mapping particles to antiparticles), DST yields a sharp observational dichotomy for next-generation megaton detectors (e.g., Hyper-Kamiokande):
+\begin{itemize}
+  \item \textbf{Branch A1 (Mirror-$P_R$ opening):} Layer~2 emits right-handed neutrinos $\nu_{e,R}$ that decouple from Layer~1 matter and terrestrial $P_L$ detectors. The secondary bounce appears in gravitational-wave echoes alongside an apparent ``dark-cooling'' neutrino energy deficit.
+  \item \textbf{Branch A2 ($CP$ antiparticle mapping):} Layer~2 emission exits as active right-handed \emph{antineutrinos} $\bar\nu_{e,R}$, directly triggering inverse beta decay ($\bar\nu_e + p \to n + e^+$) in water Cherenkov detectors as a strong, $\bar\nu_e$-dominated secondary burst synchronized with gravitational-wave echoes and flavor-inverted relative to the initial $\nu_e$ neutronization peak.
+\end{itemize}
+
+\subsection{Benchmark 3: Vela-Class Non-Rotating Pulsar Cooling and Glitch Budget}
+
+In DST's non-rotating multilayer torsion-star pulsar model~\cite{dst-mhd}, both admissible null-free lattice branches---odd $N$ with minimum branch-preserving jump $|\Delta N_{\min}| = 2$ ($\delta_N = \pi/(2N)$), and $N \equiv 2 \pmod 4$ with minimum branch-preserving jump $|\Delta N_{\min}| = 4$ ($\delta_N = \pi/N$)---yield the exact same branch-invariant minimum glitch amplitude
+\begin{equation}
+  \left|\frac{\Delta P}{P}\right|_{\min} = \frac{2|\Delta N_{\min}|}{N} = \frac{8\,\delta_N}{\pi}.
+\end{equation}
+Continuous radiative and neutrino mass loss between glitches (``energy prepayment'') loads a condensed barrier shell of mass $M_{\mathrm{shell}} \ll M$ until a mechanical snap-back releases the discrete jump, with branch-invariant waiting time
+\begin{equation}
+  \Delta t_{\mathrm{glitch}} \approx \frac{M_{\mathrm{shell}} c^2}{L_{\mathrm{rad}} + L_\nu}\,\left|\frac{\Delta P}{P}\right|_{\min}
+  = \frac{M_{\mathrm{shell}} c^2}{L_{\mathrm{rad}} + L_\nu}\,\frac{2|\Delta N_{\min}|}{N}.
+  \label{eq:glitch-wait}
+\end{equation}
+For a Vela-class star ($M = 1.4\,M_\odot$, $M c^2 = 2.50\times 10^{47}\,\mathrm{J}$, $\ellG = 2.067\,\mathrm{km}$, $r_0 = 1.128\,\mathrm{km}$, $L_{\mathrm{rad}} \sim 7\times 10^{29}\,\mathrm{W}$), explaining $\Delta t_{\mathrm{glitch}} \sim 3\,\mathrm{yr} \approx 10^8\,\mathrm{s}$ at $|\Delta P/P|_{\min} \sim (2\text{--}4)\times 10^{-6}$ without supernova-scale optical brightening requires $L_\nu \sim 10^{31}\text{--}10^{32}\,\mathrm{W}$~\cite{dst-mhd}.
+
+Evaluating Eq.~\eqref{eq:lum-inf} across three candidate zones using standard direct-URCA ($Q_{\mathrm{dURCA}} \approx 4\times 10^{26}(\rho/\rho_0)^{1/3} T_9^6\,\mathrm{W\,m^{-3}}$)~\cite{lattimer1991} and modified-URCA ($Q_{\mathrm{mURCA}} \approx 10^{20}(\rho/\rho_0)^{2/3} T_9^8\,\mathrm{W\,m^{-3}}$) emissivities ($T_9 \equiv T / 10^9\,\mathrm{K}$) yields Table~\ref{tab:vela-cooling}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Redshifted neutrino luminosity $L_{\nu,\infty} = \Omega^2 V Q_\nu$ across three structural zones of a $1.4\,M_\odot$ Vela-class torsion-star pulsar.}
+  \label{tab:vela-cooling}
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.2cm} Y c c c c@{}}
+    \toprule
+    \textbf{Cooling Zone (Process)} & \textbf{Geometry \& $\Omega^2$} & $T_9 = 0.2$ & $T_9 = 0.3$ & $T_9 = 0.5$ & $T_9 = 1.0$ \\
+    \midrule
+    Barrier JR shell (dURCA) &
+      $V = 1.60\times 10^2\,\mathrm{m^3}$, $\Omega^2 = 2.54\times 10^{-17}$ &
+      $1.0\times 10^8\,\mathrm{W}$ & $1.2\times 10^9\,\mathrm{W}$ & $2.5\times 10^{10}\,\mathrm{W}$ & $1.6\times 10^{12}\,\mathrm{W}$ \\
+    Layer~1 bulk (mURCA) &
+      $V_1 = 4.19\times 10^{12}\,\mathrm{m^3}$, $\langle\Omega^2\rangle = 0.6$ &
+      $6.4\times 10^{26}\,\mathrm{W}$ & $1.7\times 10^{28}\,\mathrm{W}$ & $9.8\times 10^{29}\,\mathrm{W}$ & $2.5\times 10^{32}\,\mathrm{W}$ \\
+    Layer~2 chaotic sea (dURCA) &
+      $V_2 = 6.02\times 10^9\,\mathrm{m^3}$, $\rho = 5\rho_0$, $\Omega^2 = 0.1$ &
+      $\mathbf{2.6\times 10^{31}\,\mathrm{W}}$ & $\mathbf{3.0\times 10^{32}\,\mathrm{W}}$ & $6.4\times 10^{33}\,\mathrm{W}$ & $\mathbf{4.1\times 10^{35}\,\mathrm{W}}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Two quantitative findings emerge immediately:
+\begin{enumerate}
+  \item \textbf{Weak freezing on the Jackiw--Rebbi barrier shell:} For the micrometer chiral shell~\cite{jackiw-rebbi1976,dst-mhd} ($\Delta R \approx 10\,\mu\mathrm{m}$, $\eta = \Delta R/\ellG \approx 4.84\times 10^{-9}$, $V_{\mathrm{JR}} = 4\pi r_0^2 \Delta R \approx 1.60\times 10^2\,\mathrm{m^3}$), $|\Omega_{\mathrm{shell}}| \approx \alpha_0 \eta \approx 5.04\times 10^{-9}$ imposes a crushing suppression $\Omega_{\mathrm{shell}}^2 \approx 2.54\times 10^{-17}$. Even with fully unlocked direct URCA at $T_9 = 0.5$, $L_{\nu,\mathrm{JR}} \approx 2.5\times 10^{10}\,\mathrm{W}$ falls 21 orders of magnitude short of the cooling budget. The chiral shell therefore stores topological strain and powers coherent BEC superradiance, not weak cooling.
+  \item \textbf{Layer~2 chaotic sea as the cooling engine:} Inside $r < r_0$ ($V_2 = \tfrac{4}{3}\pi r_0^3 \approx 6.02\times 10^9\,\mathrm{m^3}$, $\rho \sim 5\rho_0$, representative $\Omega^2 \approx 0.1$), weak freezing lifts and counter-streaming turbulence relaxes momentum thresholds for direct URCA. At $T_9 \approx 0.223$ ($L_\nu = 5.0\times 10^{31}\,\mathrm{W}$; exact $T_9 = 0.22$ gives $4.67\times 10^{31}\,\mathrm{W}$) with shell mass fraction $M_{\mathrm{shell}}/M = 10^{-2}$ and $|\Delta P/P|_{\min} \approx 2.0\times 10^{-6}$ (realized identically by $N_{\mathrm{odd}} = 2{,}000{,}001$ with $\Delta N = -2$ or $N_{\mathrm{even}} = 4{,}000{,}002 \equiv 2 \pmod 4$ with $\Delta N = -4$), Eq.~\eqref{eq:glitch-wait} yields
+  \begin{equation}
+    \Delta t_{\mathrm{glitch}} \approx \frac{2.50\times 10^{45}\,\mathrm{J}}{5.07\times 10^{31}\,\mathrm{W}} \cdot (2.0\times 10^{-6}) \approx 9.87\times 10^7\,\mathrm{s} \approx 3.13\,\mathrm{yr},
+  \end{equation}
+  matching the observed Vela recurrence timescale ($\sim 2.8\text{--}3\,\mathrm{yr}$). Likewise, at the proper-time JR shell threshold $|\Delta P/P|_{\min} \approx 4.0\times 10^{-6}$ of~\cite{dst-mhd} ($N_{\mathrm{odd}} = 1{,}000{,}001$, $\Delta N = -2$, or $N_{\mathrm{even}} = 2{,}000{,}002$, $\Delta N = -4$), raising Layer~2 only to $T_9 \approx 0.250$ ($L_\nu \approx 1.0\times 10^{32}\,\mathrm{W}$) preserves $\Delta t_{\mathrm{glitch}} \approx 3.15\,\mathrm{yr}$. Moreover, if a snap-back glitch deposits residual strain heat $\Delta E_{\mathrm{res}} \sim 10^{36}\,\mathrm{J}$ into Layer~2, briefly heating it to $T_9 \sim 1.0$, the resulting $L_{\nu,\mathrm{L2}} \approx 4.12\times 10^{35}\,\mathrm{W}$ evacuates the heat in $\sim 2.43\,\mathrm{s}$ (exiting through the barrier with branch-invariant delay $t_{\mathrm{cross}} \approx 4.21\text{--}8.42\,\mathrm{s}$ across $|\Delta P/P|_{\min} \approx 2\text{--}4\times 10^{-6}$), naturally accounting for the absence of a bright electromagnetic counterpart.
+\end{enumerate}
+
+% ============================================================================
+\section{Verification Boundary and Series Ledger}
+\label{sec:ledger}
+% ============================================================================
+
+Following DST's hybrid verification protocol, Table~\ref{tab:ledger} strictly separates machine-checked algebraic theorems, numerical consistency benchmarks, observational inputs, and open problems.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Verification ledger for the DST weak-interaction framework.}
+  \label{tab:ledger}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.2cm} Y@{}}
+    \toprule
+    \textbf{Grade} & \textbf{Content and Verification Artifact} \\
+    \midrule
+    \textbf{Machine-verified algebraic core} (Lean~4) &
+      \texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean} (zero \texttt{sorry}): left Lorentz centralizer No-Go ($\dim_{\mathbb{R}} Z(\so(3,1)) = 2$); real idempotent chirality $\Gamma_5 = L_I R_B$ and $V-A$ expansion; $\mathbb{R}$-$*$-isomorphism $\Phi: M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ with $\Phi(M^\dagger) = \Phi(M)^T$; complete 8D basis and $\uu(2)/\su(2)$ characterization; spin-commuting $r_\alpha$ and nilpotent ladder operators $J_\pm = -\tfrac{1}{2}R_{e_3 \mp I}$; four-sector orthogonal decomposition and $V-A$ selection rules; $P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, CP$ laws; step-like $P_{\mathrm{weak}}(\Omega)$ flip; $4 \nmid N$ null exclusion and half-turn $\Omega_{k+M} = -\Omega_k$. \\
+    \textbf{Exclusions} (Analytical \& Python) &
+      Left-only $\Cl(3,1)$ embedding of $\su(2)$ is excluded algebraically (Theorem~\ref{thm:nogo}). Direct identification of $W^\pm$ with the lattice half-turn $T_{1/2}$ is excluded by weak-field proper-time positivity (Proposition~\ref{prop:halfturn}). Continuous gravitational-angle mixing $g_R = \sin^2(\beta_G/2)$ is excluded by SN~1987A cooling. Weak cooling on the $\mu\mathrm{m}$ JR barrier shell is excluded by $\Omega_{\mathrm{shell}}^2 \approx 2.54\times 10^{-17}$. \\
+    \textbf{Consistency benchmarks} (Python) &
+      \texttt{calc/weak\_interaction.py} and \texttt{verify/test\_weak\_interaction.py} reproduce all matrix identities, $\Phi$ $*$-isomorphism and 4-sector selection rules, $\bmod\,2$ non-commutativity ($s(2)=1$), symbolic 1PN expansion and $\alpha_0$, SN~1987A Layer~1 bounds (Table~\ref{tab:sn1987a}), $3\text{--}10\,M_\odot$ crossing integrals (Table~\ref{tab:massive-collapse}, analytic vs.\ log-grid quadrature), Layer~2 $\Omega(U)$ spectral splits, and Vela cooling/branch-invariant glitch timescales (Table~\ref{tab:vela-cooling}, $\Delta t_{\mathrm{glitch}} \approx 3.13\,\mathrm{yr}$, burst cooling $\sim 2.43\,\mathrm{s}$). \\
+    \textbf{Observational inputs \& assumptions} &
+      CODATA~2018 constants ($G, c$, \texttt{data/codata2018.toml}), IAU~2015 nominal $GM_\odot$, $\rho_0 = 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$, Fermi scale $v \approx 246\,\mathrm{GeV}$ ($\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$), $\sin^2\theta_W$, CKM mixing phases $V_{ij}$, free nucleon mass difference $m_n - m_p$, and standard URCA emissivity coefficients $Q_{\mathrm{dURCA}}, Q_{\mathrm{mURCA}}$ are observational/phenomenological inputs. The step-like form of $P_{\mathrm{weak}}(\Omega)$ and Branch~A1 vs.\ A2 selection are hypotheses under investigation. \\
+    \textbf{Open problems} &
+      Embedding of color $\SU(3)_c$ and quark/lepton $B-L$ branching beyond a single 16D $\Cl(3,1)$ copy; gauge anomaly cancellation $\operatorname{Tr}(Y) = 0$; first-principles derivation of $\sin^2\theta_W$, $v$, and local non-Abelian gauge connections $W_\mu^a(x)$; full dynamical hydrodynamic + neutrino-transport simulations across the Layer~1/Layer~2 barrier. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+Within Double Spacetime Theory, the weak interaction is naturally organized not as a fourth static hyperbolic potential, but as a chiral flavor-transition tier sitting atop the signed-time spatial channels. Inside a single 16-dimensional $\Cl(3,1)$ bimodule, real idempotent chirality $\Gamma_5 = L_I R_B$ and the $*$-isomorphic right centralizer $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$ recover spin-commuting $\su(2) \oplus \uu(1)$, nilpotent charged-current operators $J_\pm$, four-sector $V-A$ selection rules, and parity-preserving electric charge without external complexification, while neatly separating flavor flips from the $4 \nmid N$ lattice half-turn $T_{1/2}$. Coupled to DST's no-signaling linear CPTP evolution through the causal-polarity switch $P_{\mathrm{weak}}(\Omega)$, this framework passes the SN~1987A cooling constraint, generates sharp Branch~A1 versus Branch~A2 neutrino signatures for massive core collapse, and closes the non-brightening cooling and branch-invariant recurrence budget of Vela-class torsion-star pulsars through the Layer~2 chaotic sea.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+T.~Inoue, \emph{Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity}, Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.25757867}{doi:10.5281/zenodo.25757867}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-electron}
+Signed Electrostatic Force, Quartic Spherical Grooves, and Electronic Shells in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{dst-supernova}
+A Unified Physical Picture of Supernova Explosions in Double Spacetime Theory: Two-Stage Repulsive Reversal, Dynamical Emergence of an Outer-Shell Repulsive Layer, and Evolution of Chaotic Torsion-Star Binaries (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-supernova.pdf}.
+
+\bibitem{dst-finite-layer}
+The Torsion Star That Cannot Become an Onion: First-Principles Layer Ceilings (Typically Two or Three, Always Fewer Than Ten) and the Spontaneous Plasma Storm in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-finite-layer-torsion-stars.pdf}.
+
+\bibitem{dst-mhd}
+Strong-Field MHD and Non-Rotating Multilayer Torsion-Star Pulsars: BEC-like Collective Emission and Discontinuous Glitches in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-mhd-pulser.pdf}.
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number $1/2$,''
+\textit{Phys.\ Rev.\ D} \textbf{13}, 3398--3409 (1976).
+
+\bibitem{hirata1987}
+K.~Hirata \textit{et al.} (Kamiokande-II Collaboration),
+``Observation of a neutrino burst from the supernova SN1987A,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{58}, 1490--1493 (1987).
+
+\bibitem{lattimer1991}
+J.~M.~Lattimer, C.~J.~Pethick, M.~Prakash, and P.~Haensel,
+``Direct URCA process in neutron stars,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{66}, 2701--2704 (1991).
+
+\end{thebibliography}
+
+\end{document}
