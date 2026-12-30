@@ -1,0 +1,530 @@
+[[quantity]]
+id = "Ce_I1"
+ion = "Ce I"
+quantity = "I1"
+value = "5.5386"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I2"
+ion = "Ce II"
+quantity = "I2"
+value = "10.956"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I3"
+ion = "Ce III"
+quantity = "I3"
+value = "20.1974"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I4"
+ion = "Ce IV"
+quantity = "I4"
+value = "36.906"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I5"
+ion = "Ce V"
+quantity = "I5"
+value = "65.55"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I6"
+ion = "Ce VI"
+quantity = "I6"
+value = "77.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I7"
+ion = "Ce VII"
+quantity = "I7"
+value = "91.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I8"
+ion = "Ce VIII"
+quantity = "I8"
+value = "106.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I9"
+ion = "Ce IX"
+quantity = "I9"
+value = "125.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I10"
+ion = "Ce X"
+quantity = "I10"
+value = "140.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I11"
+ion = "Ce XI"
+quantity = "I11"
+value = "172.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I12"
+ion = "Ce XII"
+quantity = "I12"
+value = "192.24"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I13"
+ion = "Ce XIII"
+quantity = "I13"
+value = "312.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I14"
+ion = "Ce XIV"
+quantity = "I14"
+value = "340.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I15"
+ion = "Ce XV"
+quantity = "I15"
+value = "371.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I16"
+ion = "Ce XVI"
+quantity = "I16"
+value = "403.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I17"
+ion = "Ce XVII"
+quantity = "I17"
+value = "435.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I18"
+ion = "Ce XVIII"
+quantity = "I18"
+value = "472.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I19"
+ion = "Ce XIX"
+quantity = "I19"
+value = "509.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I20"
+ion = "Ce XX"
+quantity = "I20"
+value = "543.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I21"
+ion = "Ce XXI"
+quantity = "I21"
+value = "579.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I22"
+ion = "Ce XXII"
+quantity = "I22"
+value = "613.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I23"
+ion = "Ce XXIII"
+quantity = "I23"
+value = "749.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I24"
+ion = "Ce XXIV"
+quantity = "I24"
+value = "785.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I25"
+ion = "Ce XXV"
+quantity = "I25"
+value = "824.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I26"
+ion = "Ce XXVI"
+quantity = "I26"
+value = "862.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I27"
+ion = "Ce XXVII"
+quantity = "I27"
+value = "924.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I28"
+ion = "Ce XXVIII"
+quantity = "I28"
+value = "965.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I29"
+ion = "Ce XXIX"
+quantity = "I29"
+value = "1060.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I30"
+ion = "Ce XXX"
+quantity = "I30"
+value = "1103.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I31"
+ion = "Ce XXXI"
+quantity = "I31"
+value = "1908.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I32"
+ion = "Ce XXXII"
+quantity = "I32"
+value = "1994.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I33"
+ion = "Ce XXXIII"
+quantity = "I33"
+value = "2087.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I34"
+ion = "Ce XXXIV"
+quantity = "I34"
+value = "2185.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I35"
+ion = "Ce XXXV"
+quantity = "I35"
+value = "2280.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I36"
+ion = "Ce XXXVI"
+quantity = "I36"
+value = "2378.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I37"
+ion = "Ce XXXVII"
+quantity = "I37"
+value = "2500.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I38"
+ion = "Ce XXXVIII"
+quantity = "I38"
+value = "2600.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I39"
+ion = "Ce XXXIX"
+quantity = "I39"
+value = "2706.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I40"
+ion = "Ce XL"
+quantity = "I40"
+value = "2806.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I41"
+ion = "Ce XLI"
+quantity = "I41"
+value = "3087.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I42"
+ion = "Ce XLII"
+quantity = "I42"
+value = "3176.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I43"
+ion = "Ce XLIII"
+quantity = "I43"
+value = "3274.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I44"
+ion = "Ce XLIV"
+quantity = "I44"
+value = "3366.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I45"
+ion = "Ce XLV"
+quantity = "I45"
+value = "3570.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I46"
+ion = "Ce XLVI"
+quantity = "I46"
+value = "3672.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I47"
+ion = "Ce XLVII"
+quantity = "I47"
+value = "3865.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I48"
+ion = "Ce XLVIII"
+quantity = "I48"
+value = "3963.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I49"
+ion = "Ce XLIX"
+quantity = "I49"
+value = "9020.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I50"
+ion = "Ce L"
+quantity = "I50"
+value = "9269.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I51"
+ion = "Ce LI"
+quantity = "I51"
+value = "9545.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I52"
+ion = "Ce LII"
+quantity = "I52"
+value = "9803.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I53"
+ion = "Ce LIII"
+quantity = "I53"
+value = "10542.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I54"
+ion = "Ce LIV"
+quantity = "I54"
+value = "10840.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I55"
+ion = "Ce LV"
+quantity = "I55"
+value = "11210.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I56"
+ion = "Ce LVI"
+quantity = "I56"
+value = "11459.85"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I57"
+ion = "Ce LVII"
+quantity = "I57"
+value = "46840.31"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_I58"
+ion = "Ce LVIII"
+quantity = "I58"
+value = "47965.89"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ce_EA"
+ion = "Ce-"
+quantity = "EA"
+value = "0.600160"
+unit = "eV"
+kind = "literature"
+cite = "fu2020"

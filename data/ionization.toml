@@ -23449,3 +23449,753 @@ dst = "46302.506"
 method = "Dirac $1s_{1/2}$"
 ref = "La_I57"
 summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce-"
+quantity = "EA"
+dst = "0.651"
+method = "diffuse RHF ($24s+26p+20d+12f$, $4f 5d^2 6s^2$, bound)"
+ref = "Ce_EA"
+summary = true
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce-"
+quantity = "EA"
+dst = "-0.00259"
+method = "diffuse RHF ($24s+26p+20d+12f$, $4f 5d 6s^2 6p$, unbound)"
+ref = "Ce_EA"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce I"
+quantity = "I1"
+dst = "3.439"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f 5d 6s^2$)"
+ref = "Ce_I1"
+summary = true
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce I"
+quantity = "I1"
+dst = "4.878"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f 5d 6s^2$)"
+ref = "Ce_I1"
+summary = true
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce I"
+quantity = "I1"
+dst = "5.589"
+method = "4c DHF + $2\\times 2$ $4f 5d\\{6s^2,6p^2\\}$ CI"
+ref = "Ce_I1"
+summary = true
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce II"
+quantity = "I2"
+dst = "8.198"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f 5d^2$)"
+ref = "Ce_I2"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce II"
+quantity = "I2"
+dst = "10.993"
+method = "4c DHF + Fokker Breit ($4f_{5/2} 5d_{3/2}^2$)"
+ref = "Ce_I2"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce III"
+quantity = "I3"
+dst = "21.518"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^2$)"
+ref = "Ce_I3"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce III"
+quantity = "I3"
+dst = "17.563"
+method = "4c DHF + Fokker Breit ($4f_{5/2}^2$)"
+ref = "Ce_I3"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce IV"
+quantity = "I4"
+dst = "38.791"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^1$)"
+ref = "Ce_I4"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce IV"
+quantity = "I4"
+dst = "35.176"
+method = "4c DHF + Fokker Breit ($4f_{5/2}$)"
+ref = "Ce_I4"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce V"
+quantity = "I5"
+dst = "65.085"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^6$)"
+ref = "Ce_I5"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce V"
+quantity = "I5"
+dst = "65.244"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Ce_I5"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce VI"
+quantity = "I6"
+dst = "77.288"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^5$)"
+ref = "Ce_I6"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce VII"
+quantity = "I7"
+dst = "89.896"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^4$)"
+ref = "Ce_I7"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce VIII"
+quantity = "I8"
+dst = "108.175"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^3$)"
+ref = "Ce_I8"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce IX"
+quantity = "I9"
+dst = "121.755"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^2$)"
+ref = "Ce_I9"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce X"
+quantity = "I10"
+dst = "135.694"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^1$)"
+ref = "Ce_I10"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XI"
+quantity = "I11"
+dst = "166.363"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^2$)"
+ref = "Ce_I11"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XI"
+quantity = "I11"
+dst = "167.669"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Ce_I11"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XI"
+quantity = "I11"
+dst = "172.432"
+method = "4c DHF + Fokker Breit ($5s^2$)"
+ref = "Ce_I11"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XII"
+quantity = "I12"
+dst = "183.712"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^1$)"
+ref = "Ce_I12"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XII"
+quantity = "I12"
+dst = "190.356"
+method = "4c DHF + Fokker Breit ($5s_{1/2}$)"
+ref = "Ce_I12"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XIII"
+quantity = "I13"
+dst = "314.947"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Ce_I13"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XIV"
+quantity = "I14"
+dst = "343.069"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^9$)"
+ref = "Ce_I14"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XV"
+quantity = "I15"
+dst = "373.915"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^8$)"
+ref = "Ce_I15"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XVI"
+quantity = "I16"
+dst = "405.450"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^7$)"
+ref = "Ce_I16"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XVII"
+quantity = "I17"
+dst = "435.488"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^6$)"
+ref = "Ce_I17"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XVIII"
+quantity = "I18"
+dst = "478.755"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^5$)"
+ref = "Ce_I18"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XIX"
+quantity = "I19"
+dst = "510.298"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^4$)"
+ref = "Ce_I19"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XX"
+quantity = "I20"
+dst = "544.666"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^3$)"
+ref = "Ce_I20"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXI"
+quantity = "I21"
+dst = "579.680"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^2$)"
+ref = "Ce_I21"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXII"
+quantity = "I22"
+dst = "613.038"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^1$)"
+ref = "Ce_I22"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXIII"
+quantity = "I23"
+dst = "745.971"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^6$)"
+ref = "Ce_I23"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXIII"
+quantity = "I23"
+dst = "746.388"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Ce_I23"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXIV"
+quantity = "I24"
+dst = "780.133"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^5$)"
+ref = "Ce_I24"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXV"
+quantity = "I25"
+dst = "814.704"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^4$)"
+ref = "Ce_I25"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXVI"
+quantity = "I26"
+dst = "862.599"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^3$)"
+ref = "Ce_I26"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXVII"
+quantity = "I27"
+dst = "898.186"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^2$)"
+ref = "Ce_I27"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXVIII"
+quantity = "I28"
+dst = "934.182"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^1$)"
+ref = "Ce_I28"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXIX"
+quantity = "I29"
+dst = "1022.214"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^2$)"
+ref = "Ce_I29"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXIX"
+quantity = "I29"
+dst = "1024.595"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Ce_I29"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXX"
+quantity = "I30"
+dst = "1063.495"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^1$)"
+ref = "Ce_I30"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXI"
+quantity = "I31"
+dst = "1920.118"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Ce_I31"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXII"
+quantity = "I32"
+dst = "2004.230"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^9$)"
+ref = "Ce_I32"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXIII"
+quantity = "I33"
+dst = "2095.878"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^8$)"
+ref = "Ce_I33"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXIV"
+quantity = "I34"
+dst = "2189.039"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^7$)"
+ref = "Ce_I34"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXV"
+quantity = "I35"
+dst = "2277.302"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^6$)"
+ref = "Ce_I35"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXVI"
+quantity = "I36"
+dst = "2402.449"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^5$)"
+ref = "Ce_I36"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXVII"
+quantity = "I37"
+dst = "2494.136"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^4$)"
+ref = "Ce_I37"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXVIII"
+quantity = "I38"
+dst = "2593.719"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^3$)"
+ref = "Ce_I38"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XXXIX"
+quantity = "I39"
+dst = "2694.789"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^2$)"
+ref = "Ce_I39"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XL"
+quantity = "I40"
+dst = "2790.586"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^1$)"
+ref = "Ce_I40"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLI"
+quantity = "I41"
+dst = "3064.987"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^6$)"
+ref = "Ce_I41"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLI"
+quantity = "I41"
+dst = "3065.808"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Ce_I41"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLII"
+quantity = "I42"
+dst = "3149.239"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^5$)"
+ref = "Ce_I42"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLIII"
+quantity = "I43"
+dst = "3234.237"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^4$)"
+ref = "Ce_I43"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLIV"
+quantity = "I44"
+dst = "3349.652"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^3$)"
+ref = "Ce_I44"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLV"
+quantity = "I45"
+dst = "3436.506"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^2$)"
+ref = "Ce_I45"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLVI"
+quantity = "I46"
+dst = "3524.117"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^1$)"
+ref = "Ce_I46"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLVII"
+quantity = "I47"
+dst = "3700.461"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^2$)"
+ref = "Ce_I47"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLVII"
+quantity = "I47"
+dst = "3706.717"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Ce_I47"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLVIII"
+quantity = "I48"
+dst = "3794.152"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^1$)"
+ref = "Ce_I48"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLIX"
+quantity = "I49"
+dst = "8978.205"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^6$)"
+ref = "Ce_I49"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce XLIX"
+quantity = "I49"
+dst = "8978.232"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Ce_I49"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce L"
+quantity = "I50"
+dst = "9213.845"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^5$)"
+ref = "Ce_I50"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LI"
+quantity = "I51"
+dst = "9451.871"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^4$)"
+ref = "Ce_I51"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LII"
+quantity = "I52"
+dst = "9771.451"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^3$)"
+ref = "Ce_I52"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LIII"
+quantity = "I53"
+dst = "10015.587"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^2$)"
+ref = "Ce_I53"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LIV"
+quantity = "I54"
+dst = "10262.140"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^1$)"
+ref = "Ce_I54"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LV"
+quantity = "I55"
+dst = "10589.507"
+method = "single determinant"
+ref = "Ce_I55"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LV"
+quantity = "I55"
+dst = "10613.491"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ce_I55"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LVI"
+quantity = "I56"
+dst = "10821.194"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^1$)"
+ref = "Ce_I56"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LVII"
+quantity = "I57"
+dst = "44787.125"
+method = "6-term Hylleraas + recoil"
+ref = "Ce_I57"
+summary = false
+
+[[row]]
+z = 58
+element = "Ce"
+ion = "Ce LVIII"
+quantity = "I58"
+dst = "48026.256"
+method = "Dirac $1s_{1/2}$"
+ref = "Ce_I58"
+summary = false
