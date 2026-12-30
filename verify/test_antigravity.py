@@ -20,6 +20,7 @@ import sympy as sp
 from calc.antigravity import (
     G_SURF,
     V_EW_EV,
+    bouchiat_relativistic_enhancement,
     build_coupled_mod2_ops,
     build_hamiltonians_32d,
     channel_b1_standing_accel,
@@ -33,14 +34,21 @@ from calc.antigravity import (
     evaluate_platform_reach,
     eV_from_energy_density,
     faraday_bivector,
+    flux_quantum_wb,
+    heavy_metal_chiral_table,
+    hg199_edm_cell_benchmarks,
+    mercury_null_baseline,
     mod2_rotation_32d,
     physical_scale_benchmarks,
     route_a_benchmarks,
     run_monte_carlo_campaign,
     standing_cp_fields,
     standing_lp_fields,
+    standing_wave_spatial_form_factor,
+    superconducting_collective_scaling,
     total_systematic_floor,
     u_earth,
+    vortex_lattice_density,
 )
 from calc.constants import load_codata
 from calc.weak_interaction import acomm, cl31_basis, comm
@@ -391,3 +399,76 @@ def test_section6_phase1_clock_systematics_reach_and_monte_carlo() -> None:
     mc_inj = run_monte_carlo_campaign(n_cycles=2500, cycle_duration_s=40.0, injected_dOmega_RL=target, seed=202)
     assert abs(mc_inj["z_score"]) < 3.0
     assert mc_inj["snr"] > 3.5
+
+
+def test_section7_mercury_null_baseline_and_relativistic_chiral_enhancement() -> None:
+    """Verify classical ambient Hg null baseline and Bouchiat Z^3 K_rel(Z alpha) table."""
+    base = mercury_null_baseline()
+    assert_rel_close(base["ell_q_m"], 1.381e-36, rel_tol=1e-3)
+    assert base["u_e_at_1_angstrom"] < 1.0e-25
+    assert base["z_herbst_salpeter_max"] == 87.0
+    assert 80.0 <= base["z_herbst_salpeter_max"]
+    assert_rel_close(base["hg_density_ratio_to_fe"], 1.719, rel_tol=2e-3)
+    assert_rel_close(base["hg_z_alpha"], 0.5838, rel_tol=1e-3)
+
+    rows = heavy_metal_chiral_table()
+    assert [r.symbol for r in rows] == ["Si", "Sr", "Hg", "Th"]
+    si, sr, hg, th = rows
+
+    # Monotonic increase of Z*alpha, K_rel, and Z^3*K_rel with Z
+    assert si.z_alpha < sr.z_alpha < hg.z_alpha < th.z_alpha < 1.0
+    assert si.k_rel_bouchiat < sr.k_rel_bouchiat < hg.k_rel_bouchiat < th.k_rel_bouchiat
+
+    assert_rel_close(hg.gamma_dirac, 0.8119, rel_tol=1e-3)
+    assert_rel_close(hg.k_rel_bouchiat, 8.05, rel_tol=5e-3)
+    assert_rel_close(hg.z3_k_rel / si.z3_k_rel, 1379.8, rel_tol=2e-3)
+    assert_rel_close(hg.z3_k_rel / sr.z3_k_rel, 44.4, rel_tol=5e-3)
+    assert_rel_close(th.z3_k_rel / si.z3_k_rel, 3353.2, rel_tol=2e-3)
+
+
+def test_section7_hg199_edm_cell_and_superconducting_collective_scaling() -> None:
+    """Verify Theme 1 (199Hg cell reach) and Theme 2 (SC Cooper-pair scaling + spatial form factor)."""
+    # Theme 1: 199Hg EDM cell vs 10 GHz SRF CP standing wave
+    hg = hg199_edm_cell_benchmarks()
+    assert_rel_close(hg.larmor_freq_hz, 11.385, rel_tol=1e-3)
+    assert_rel_close(hg.delta_nu_min_hz, 3.579e-11, rel_tol=2e-3)
+    assert_rel_close(hg.delta_e_min_ev, 1.480e-25, rel_tol=2e-3)
+    assert_rel_close(hg.frac_larmor_min, 3.143e-12, rel_tol=2e-3)
+    assert_rel_close(hg.ip_static_edm_j_m3, 3.982e-3, rel_tol=2e-3)
+    assert_rel_close(hg.ip_srf_cp_j_m3, 1.594e4, rel_tol=2e-3)
+    assert_rel_close(hg.ip_boost_factor, 4.002e6, rel_tol=2e-3)
+    assert_rel_close(hg.delta_vac_nucleon_direct_ev, 5.79e-24, rel_tol=5e-3)
+    assert_rel_close(hg.delta_vac_transfer_lo_ev, 2.22e-12, rel_tol=5e-3)
+    assert_rel_close(hg.delta_vac_transfer_hi_ev, 2.22e-8, rel_tol=5e-3)
+
+    # Theme 2: Symbolic spatial form factor (1/L) ∫_{z0}^{z0+L} sin(2kz) dz
+    z, z0, L, k = sp.symbols("z z0 L k", real=True, positive=True)
+    exact_avg = sp.simplify(sp.integrate(sp.sin(2 * k * z), (z, z0, z0 + L)) / L)
+    closed_form = sp.sin(k * L) * sp.sin(k * (2 * z0 + L)) / (k * L)
+    assert sp.simplify(sp.trigsimp(exact_avg - closed_form)) == 0
+
+    # Bulk 1 cm crystal in 1 um optical standing wave suffers >= 1/(kL) ~ 1.59e-5 suppression
+    k_opt = 2.0 * math.pi / 1.0e-6
+    for z0_val in (0.0, 1.25e-7, 3.7e-7):
+        f_bulk = abs(standing_wave_spatial_form_factor(1.0e-6, z0_val, 1.0e-2))
+        assert f_bulk <= 1.0 / (k_opt * 1.0e-2) + 1e-12
+
+    # Thin film at sweet spot kz = pi/4 achieves F_geo -> 1; 7.5 mm lobe at 10 GHz achieves 2/pi
+    lam_10ghz = load_codata().c_light / 10.0e9
+    f_thin = standing_wave_spatial_form_factor(1.0e-6, 1.0e-6 / 8.0, 1.0e-8)
+    assert f_thin > 0.99
+    f_lobe = standing_wave_spatial_form_factor(lam_10ghz, 0.0, lam_10ghz / 4.0)
+    assert_rel_close(f_lobe, 2.0 / math.pi, rel_tol=1e-12)
+
+    # Superconducting flux quantum and vortex density at 10 T
+    assert_rel_close(flux_quantum_wb(), 2.067833848e-15, rel_tol=1e-6)
+    assert_rel_close(vortex_lattice_density(10.0), 4.835978e15, rel_tol=1e-5)
+
+    # Collective N-body dichotomy: alpha=1 gives unit theta boost; alpha<1 gives N^(1-alpha)
+    rows = superconducting_collective_scaling(n_pairs=1.0e15, f_geo=1.0)
+    ext_row, bnd_row, mode_row = rows
+    assert_rel_close(ext_row.theta_enhancement, 1.0, rel_tol=1e-12)
+    assert_rel_close(ext_row.collective_gap_enhancement, 1.0e15, rel_tol=1e-12)
+    assert_rel_close(bnd_row.theta_enhancement, 1.0e5, rel_tol=1e-12)
+    assert_rel_close(mode_row.theta_enhancement, 1.0e15, rel_tol=1e-12)
+

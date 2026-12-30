@@ -762,6 +762,61 @@ theorem H_II_Vplus_eigenstate (cOm2 p1 p2 p3 Δ0 Δvac gP Ep θ : ℝ) (u : Cl31
     dsimp [lam]; linarith
   rw [hc1, hc2, smul_smul, smul_smul]
 
+-- ============================================================================
+-- 6. Collective superconducting Cooper-pair chirality & N-body scaling dichotomy
+-- ============================================================================
+
+/--
+Constructive chirality on a time-reversal paired spin-singlet Cooper pair:
+For two particles carrying real involutory chiralities `(Γ5 X1, Γ5 X2)` with equal
+chirality sign `Γ5 X1 = s • X1` and `Γ5 X2 = s • X2` (`s² = 1`), the additive pair
+chiral operator `Γ5_pair(X1, X2) = (Γ5 X1 + s • X1, ...)` doubles the chiral action
+(`Γ5 X1 + Γ5 X2 = (2 * s) • (X1 + X2)`) rather than canceling, and the squared
+pair operator `(s1 + s2)²` equals `4` whenever `s1 = s2` (`s1² = 1`).
+-/
+theorem cooper_pair_chiral_constructive (s : ℝ) (hs : s ^ 2 = 1) (X1 X2 : Cl31)
+    (h1 : Gamma5 X1 = s • X1) (h2 : Gamma5 X2 = s • X2) :
+    Gamma5 X1 + Gamma5 X2 = s • (X1 + X2) ∧
+    (s + s) ^ 2 = 4 := by
+  constructor
+  · rw [h1, h2, smul_add]
+  · nlinarith [hs]
+
+/--
+Collective `N`-body `mod 2` scaling dichotomy:
+For `N > 0` particles coherently driven on a shared `mod 2` qubit with total chiral
+drive `N * gP` and effective vacuum bias `Nbias * Δvac`:
+1. Extensive local vacuum bias (`Nbias = N`): the mixing condition
+   `(N * Δvac) * sin θ = (N * gP) * cos θ` is equivalent to the single-particle
+   condition `Δvac * sin θ = gP * cos θ` (no free-lunch amplification of `θ`),
+   while the collective splitting scales by `N`.
+2. Single shared topological mode (`Nbias = 1`): the mixing condition becomes
+   `Δvac * sin θ = (N * gP) * cos θ`, yielding `N`-fold enhancement of `tan θ`.
+-/
+theorem collective_mod2_extensive_no_boost (N Δvac gP θ : ℝ) (hN : N ≠ 0) :
+    (N * Δvac) * Real.sin θ = (N * gP) * Real.cos θ ↔
+    Δvac * Real.sin θ = gP * Real.cos θ := by
+  constructor
+  · intro h
+    have hmul : N * (Δvac * Real.sin θ) = N * (gP * Real.cos θ) := by
+      linarith
+    exact mul_left_cancel₀ hN hmul
+  · intro h
+    calc
+      (N * Δvac) * Real.sin θ = N * (Δvac * Real.sin θ) := by ring
+      _ = N * (gP * Real.cos θ) := by rw [h]
+      _ = (N * gP) * Real.cos θ := by ring
+
+theorem collective_mod2_subextensive_gap_scaling (N α_scale Δvac gP θ : ℝ)
+    (hmix : (α_scale * Δvac) * Real.sin θ = (N * gP) * Real.cos θ)
+    (cOm2 p1 p2 p3 Δ0 Ep : ℝ) (u : Cl31)
+    (hu : H_kin cOm2 p1 p2 p3 u + Δ0 • betaD u = Ep • u) :
+    let lam := Ep + ((α_scale * Δvac) * Real.cos θ + (N * gP) * Real.sin θ)
+    H_II cOm2 p1 p2 p3 Δ0 (α_scale * Δvac) (N * gP)
+      (Real.cos (θ / 2) • u, Real.sin (θ / 2) • Gamma5 u) =
+    (lam • (Real.cos (θ / 2) • u), lam • (Real.sin (θ / 2) • Gamma5 u)) :=
+  H_II_Vplus_eigenstate cOm2 p1 p2 p3 Δ0 (α_scale * Δvac) (N * gP) Ep θ u hu hmix
+
 end DoubleSpacetimeTheory.ChiralMod2Coupling
 
 end

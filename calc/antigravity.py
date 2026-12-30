@@ -749,6 +749,218 @@ def run_monte_carlo_campaign(
     }
 
 
+# ==============================================================================
+# 5. Relativistic Heavy Metals (Hg, Z=80), 199Hg Spin Cells & SC Collective Scaling
+# ==============================================================================
+
+# Observational condensed-matter & nuclear-spin inputs (distinct from CODATA 2018 SSOT)
+RHO_HG_G_CM3: float = 13.534          # Liquid Hg density at 293 K [g cm^-3]
+RHO_FE_G_CM3: float = 7.874           # Solid Fe density at 293 K [g cm^-3]
+TC_HG_ELEMENTAL_K: float = 4.15       # Elemental Hg (Type-I) superconducting Tc [K]
+HC_HG_ELEMENTAL_T: float = 41.1e-3    # Elemental Hg thermodynamic critical field Hc(0) [T]
+TC_HG1223_K: float = 133.0            # HgBa2Ca2Cu3O_{8+delta} (Type-II) ambient-pressure Tc [K]
+GAMMA_HG199_HZ_PER_T: float = 7.5901152e6  # 199Hg nuclear gyromagnetic ratio gamma/(2*pi) [Hz T^-1]
+EDM_HG199_UPPER_E_CM: float = 7.4e-30      # Graner et al. (2016) 95% CL |d_Hg| upper limit [e cm]
+EDM_HG199_E_FIELD_V_M: float = 1.0e6       # 10 kV/cm static electric field in 199Hg EDM stack [V m^-1]
+EDM_HG199_B_FIELD_T: float = 1.5e-6        # 1.5 uT holding magnetic field in 199Hg EDM stack [T]
+
+
+def flux_quantum_wb() -> float:
+    """Superconducting magnetic flux quantum ``Φ_0 = h / (2 e)`` [Wb]."""
+    cd = load_codata()
+    return cd.h_planck / (2.0 * cd.e_charge)
+
+
+@dataclass(frozen=True)
+class RelativisticChiralEnhancement:
+    """Bouchiat--Bouchiat relativistic ``Z^3 K_rel(Z α)`` chiral enhancement metrics."""
+
+    symbol: str
+    z_atomic: int
+    a_mass: int
+    z_alpha: float
+    gamma_dirac: float
+    k_rel_bouchiat: float
+    z3_k_rel: float
+
+
+def bouchiat_relativistic_enhancement(
+    symbol: str,
+    z_atomic: int,
+    a_mass: int,
+) -> RelativisticChiralEnhancement:
+    """Compute Dirac ``γ_D = √(1 - (Zα)^2)`` and Bouchiat relativistic factor ``K_rel``.
+
+    Uses the standard point-nucleus Dirac ``s_{1/2}-p_{1/2}`` enhancement factor
+    ``K_rel = 4 / Γ(2γ_D + 1)^2 * (2 Z R_nuc / a_0)^{2(γ_D - 1)}`` with
+    ``R_nuc = 1.2 fm * A^{1/3}``.
+    """
+    cd = load_codata()
+    z_alpha = z_atomic * cd.alpha
+    gamma_d = math.sqrt(1.0 - z_alpha ** 2)
+    r_nuc = 1.2e-15 * (a_mass ** (1.0 / 3.0))
+    k_rel = (
+        4.0 / (math.gamma(2.0 * gamma_d + 1.0) ** 2)
+        * ((2.0 * z_atomic * r_nuc / cd.a0) ** (2.0 * (gamma_d - 1.0)))
+    )
+    return RelativisticChiralEnhancement(
+        symbol=symbol,
+        z_atomic=z_atomic,
+        a_mass=a_mass,
+        z_alpha=z_alpha,
+        gamma_dirac=gamma_d,
+        k_rel_bouchiat=k_rel,
+        z3_k_rel=(z_atomic ** 3) * k_rel,
+    )
+
+
+def heavy_metal_chiral_table() -> list[RelativisticChiralEnhancement]:
+    """Compare relativistic ``Z^3 K_rel`` chiral enhancement across Si, Sr, Hg, and Th."""
+    return [
+        bouchiat_relativistic_enhancement("Si", 14, 28),
+        bouchiat_relativistic_enhancement("Sr", 38, 87),
+        bouchiat_relativistic_enhancement("Hg", 80, 199),
+        bouchiat_relativistic_enhancement("Th", 90, 229),
+    ]
+
+
+def mercury_null_baseline() -> dict[str, float]:
+    """Verify DST null-baseline numbers for classical ambient liquid mercury."""
+    cd = load_codata()
+    z_hs_max = math.floor(2.0 / (math.pi * cd.alpha))
+    u_e_atomic = cd.ell_q / 1.0e-10  # at r = 1 Angstrom
+    return {
+        "ell_q_m": cd.ell_q,
+        "u_e_at_1_angstrom": u_e_atomic,
+        "z_herbst_salpeter_max": float(z_hs_max),
+        "hg_density_ratio_to_fe": RHO_HG_G_CM3 / RHO_FE_G_CM3,
+        "hg_z_alpha": 80.0 * cd.alpha,
+    }
+
+
+@dataclass(frozen=True)
+class Hg199CellReach:
+    """Quantitative sensitivity of a ``199Hg`` nuclear-spin cell in a CP standing wave."""
+
+    larmor_freq_hz: float
+    delta_nu_min_hz: float
+    delta_e_min_ev: float
+    frac_larmor_min: float
+    ip_static_edm_j_m3: float
+    ip_srf_cp_j_m3: float
+    ip_boost_factor: float
+    g_p_nucleon_ev: float
+    g_p_electron_ev: float
+    delta_vac_nucleon_direct_ev: float
+    delta_vac_transfer_lo_ev: float   # eps_HF = 1e-4
+    delta_vac_transfer_hi_ev: float   # eps_HF = 1e-2
+
+
+def hg199_edm_cell_benchmarks(
+    e0_srf_v_m: float = 3.0e7,
+    eps_hf_lo: float = 1.0e-4,
+    eps_hf_hi: float = 1.0e-2,
+) -> Hg199CellReach:
+    """Evaluate Theme 1: ``199Hg`` EDM cell sensitivity under static vs 10 GHz SRF CP fields."""
+    cd = load_codata()
+    eps0 = eps0_codata()
+    nu_l = GAMMA_HG199_HZ_PER_T * EDM_HG199_B_FIELD_T
+
+    # Spin-1/2 EDM splitting Delta E = 2 * d * E -> Delta nu = 2 * d * E / h
+    d_e_m = EDM_HG199_UPPER_E_CM * 1.0e-2  # [e m]
+    delta_e_ev = 2.0 * d_e_m * EDM_HG199_E_FIELD_V_M  # [eV]
+    h_ev_s = cd.h_planck / cd.e_charge
+    delta_nu_min = delta_e_ev / h_ev_s
+    frac_larmor = delta_nu_min / nu_l
+
+    ip_static = eps0 * cd.c_light * EDM_HG199_E_FIELD_V_M * EDM_HG199_B_FIELD_T
+    ip_srf = 2.0 * eps0 * (e0_srf_v_m ** 2)
+
+    lam_cp = cd.hbar / (cd.mp * cd.c_light)
+    lam_ce = cd.ell_compton
+    g_p_p_ev = ((lam_cp ** 3) * ip_srf) / cd.e_charge
+    g_p_e_ev = ((lam_ce ** 3) * ip_srf) / cd.e_charge
+
+    # Quadratic Channel-II direct spin splitting: Delta E = g_P^2 / Delta_vac <= delta_e_ev
+    dvac_p = (g_p_p_ev ** 2) / delta_e_ev
+    dvac_lo = ((eps_hf_lo * g_p_e_ev) ** 2) / delta_e_ev
+    dvac_hi = ((eps_hf_hi * g_p_e_ev) ** 2) / delta_e_ev
+
+    return Hg199CellReach(
+        larmor_freq_hz=nu_l,
+        delta_nu_min_hz=delta_nu_min,
+        delta_e_min_ev=delta_e_ev,
+        frac_larmor_min=frac_larmor,
+        ip_static_edm_j_m3=ip_static,
+        ip_srf_cp_j_m3=ip_srf,
+        ip_boost_factor=ip_srf / ip_static,
+        g_p_nucleon_ev=g_p_p_ev,
+        g_p_electron_ev=g_p_e_ev,
+        delta_vac_nucleon_direct_ev=dvac_p,
+        delta_vac_transfer_lo_ev=dvac_lo,
+        delta_vac_transfer_hi_ev=dvac_hi,
+    )
+
+
+def standing_wave_spatial_form_factor(
+    wavelength_m: float,
+    z0_m: float,
+    thickness_m: float,
+) -> float:
+    """Exact spatial average ``(1/L) ∫_{z0}^{z0+L} sin(2kz) dz`` of ``I_P(z)`` across a slab."""
+    k = 2.0 * math.pi / wavelength_m
+    if thickness_m == 0.0:
+        return math.sin(2.0 * k * z0_m)
+    # Integral of sin(2kz) from z0 to z0+L is [cos(2kz0) - cos(2k(z0+L))] / (2k)
+    # = sin(kL) * sin(k(2z0 + L)) / k
+    return (math.sin(k * thickness_m) * math.sin(k * (2.0 * z0_m + thickness_m))) / (k * thickness_m)
+
+
+@dataclass(frozen=True)
+class CollectiveScalingRow:
+    """Superconducting Cooper-pair collective scaling row for ``Δ_vac^{(N)} = N^α Δ_vac^{(1)}``."""
+
+    regime: str
+    alpha_bias: float
+    theta_enhancement: float
+    phase_rate_enhancement: float
+    collective_gap_enhancement: float
+
+
+def superconducting_collective_scaling(
+    n_pairs: float = 1.0e15,
+    f_geo: float = 1.0,
+) -> list[CollectiveScalingRow]:
+    """Evaluate Theme 2: collective scaling across extensive, boundary, and single-mode biases."""
+    regimes = [
+        ("Extensive local bias (alpha = 1)", 1.0),
+        ("JR boundary / surface bias (alpha = 2/3)", 2.0 / 3.0),
+        ("Single topological mode (alpha = 0)", 0.0),
+    ]
+    rows: list[CollectiveScalingRow] = []
+    for label, alpha in regimes:
+        # tan(theta_N) / tan(theta_1) = (N * f_geo) / N^alpha = f_geo * N^(1 - alpha)
+        theta_enh = abs(f_geo) * (n_pairs ** (1.0 - alpha))
+        # Collective energy splitting scales as N^alpha (small-angle) and phase readout as N
+        gap_enh = n_pairs ** alpha
+        phase_enh = n_pairs * (abs(f_geo) ** 2) * (n_pairs ** (1.0 - alpha))
+        rows.append(
+            CollectiveScalingRow(
+                regime=label,
+                alpha_bias=alpha,
+                theta_enhancement=theta_enh,
+                phase_rate_enhancement=phase_enh,
+                collective_gap_enhancement=gap_enh,
+            )
+        )
+    return rows
+
+
+def vortex_lattice_density(b_field_t: float) -> float:
+    """Abrikosov quantized flux-vortex areal density ``n_v = B / Φ_0`` [m^-2]."""
+    return b_field_t / flux_quantum_wb()
+
+
 def _print_summary() -> None:
     """Print complete numerical summary of all DST gravity-control benchmarks."""
     print("=== 1. Route A: 1g Cancellation Benchmarks (CODATA 2018) ===")
@@ -795,6 +1007,45 @@ def _print_summary() -> None:
         f"DD={mc_inj['dd_mean']:+.2e}+/-{mc_inj['dd_se']:.2e} "
         f"(SNR={mc_inj['snr']:.2f}, pull={mc_inj['z_score']:+.2f}s)"
     )
+
+    print("\n=== 6. Relativistic Heavy Metals (Z=80 Hg), 199Hg Cell & SC Collective Scaling ===")
+    hm_rows = heavy_metal_chiral_table()
+    si_ref = hm_rows[0].z3_k_rel
+    sr_ref = hm_rows[1].z3_k_rel
+    for r in hm_rows:
+        print(
+            f"  {r.symbol:2s} (Z={r.z_atomic:2d}, A={r.a_mass:3d}) | Z*alpha={r.z_alpha:.4f} | "
+            f"gamma_D={r.gamma_dirac:.4f} | K_rel={r.k_rel_bouchiat:.2f} | "
+            f"Z^3*K_rel={r.z3_k_rel:.2e} ({r.z3_k_rel/si_ref:.1f}x Si, {r.z3_k_rel/sr_ref:.1f}x Sr)"
+        )
+    hg = hg199_edm_cell_benchmarks()
+    print(
+        f"  199Hg EDM cell: nu_L={hg.larmor_freq_hz:.2f} Hz, dnu={hg.delta_nu_min_hz:.2e} Hz, "
+        f"dE={hg.delta_e_min_ev:.2e} eV, frac={hg.frac_larmor_min:.2e}"
+    )
+    print(
+        f"  199Hg |I_P|: static EDM={hg.ip_static_edm_j_m3:.2e} vs 10GHz SRF={hg.ip_srf_cp_j_m3:.2e} "
+        f"({hg.ip_boost_factor:.2e}x boost)"
+    )
+    print(
+        f"  199Hg Delta_vac reach: bare nucleon={hg.delta_vac_nucleon_direct_ev:.2e} eV, "
+        f"e-n transfer (1e-4..1e-2)={hg.delta_vac_transfer_lo_ev:.2e}..{hg.delta_vac_transfer_hi_ev:.2e} eV"
+    )
+    f_opt_bulk = abs(standing_wave_spatial_form_factor(1.0e-6, 0.0, 1.0e-2))
+    f_srf_lobe = standing_wave_spatial_form_factor(load_codata().c_light / 10.0e9, 0.0, 7.5e-3)
+    print(
+        f"  Spatial form factor: 1cm bulk @ 1um <= {f_opt_bulk:.2e} (1/(kL)={1.0e-6/(2*math.pi*1e-2):.2e}) | "
+        f"7.5mm lobe @ 10GHz = {f_srf_lobe:.4f}"
+    )
+    print(
+        f"  Flux quantum Phi_0 = {flux_quantum_wb():.4e} Wb, "
+        f"vortex density at 10 T = {vortex_lattice_density(10.0):.2e} m^-2"
+    )
+    for row in superconducting_collective_scaling():
+        print(
+            f"  {row.regime:42s} | theta_enh={row.theta_enhancement:.2e} | "
+            f"gap_enh={row.collective_gap_enhancement:.2e}"
+        )
 
 
 if __name__ == "__main__":
