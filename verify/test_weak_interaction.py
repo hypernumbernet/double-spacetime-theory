@@ -57,7 +57,11 @@ from calc.weak_interaction import (
     h_omega_oblique_flux_averages,
     h_omega_oblique_slab_scattering,
     h_omega_seesaw_barrier_scattering,
+    h_omega_seesaw_bogoliubov,
     h_omega_smooth_tanh_reflection,
+    h_omega_spin_orbit_adiabatic_flip,
+    h_omega_varying_omega_spin_polarization,
+    h_omega_weyl_msw_oblique,
     hyper_k_branch_a2_yields,
     hypercharge_op,
     jarlskog_from_yukawa,
@@ -1084,4 +1088,92 @@ def test_h_omega_smooth_tanh_msw_and_seesaw_barriers() -> None:
     n_bulk = h_omega_oblique_barrier_scattering(energy=950.0, m0=939.0 * 0.5, theta_rad=0.0)
     assert_rel_close(e_bulk.r_flip, 0.06528, rel_tol=1e-3)
     assert_rel_close(n_bulk.r_flip, 0.2442, rel_tol=1e-3)
+
+
+def test_h_omega_spin_orbit_filtering_oblique_weyl_msw_and_seesaw_bogoliubov() -> None:
+    """Verify exact spin-orbit gauge reduction, polarization filtering, oblique Weyl MSW, and seesaw Bogoliubov."""
+    # 1. Exact 2x2 spin-orbit gauge reduction identity:
+    #    U_s^dag (p_perp Om^2 s1 + s m Om s2) U_s = s R_signed s2 with U_s = exp(+i s psi s3 / 2)
+    s1 = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=complex)
+    s2 = np.array([[0.0, -1.0j], [1.0j, 0.0]], dtype=complex)
+    s3 = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=complex)
+    for om in (0.9, 0.2, 0.0, -0.4, -1.0):
+        m_val, p_perp = 1.0, 1.8
+        psi = math.atan(p_perp * om / m_val)
+        r_sig = om * math.sqrt(m_val**2 + (p_perp * om) ** 2)
+        for s_v in (+1.0, -1.0):
+            u_s = np.diag([np.exp(+0.5j * s_v * psi), np.exp(-0.5j * s_v * psi)])
+            h_orig = (p_perp * om * om) * s1 + s_v * (m_val * om) * s2
+            _assert_complex_close(u_s.conj().T @ h_orig @ u_s, s_v * r_sig * s2)
+
+    # Strong transverse spin-orbit polarization filtering at w = 0.20, vanishing in adiabatic limit w = 3.0
+    pol_sharp = h_omega_varying_omega_spin_polarization(energy=2.5, m0=1.0, theta_rad=math.radians(60.0), width_tortoise=0.20)
+    assert_rel_close(pol_sharp.t_plus, 0.67219, rel_tol=1e-3)
+    assert_rel_close(pol_sharp.t_minus, 0.24242, rel_tol=1e-3)
+    assert_rel_close(pol_sharp.polarization, 0.46989, rel_tol=1e-3)
+
+    pol_adiab = h_omega_varying_omega_spin_polarization(energy=2.5, m0=1.0, theta_rad=math.radians(60.0), width_tortoise=3.0)
+    assert_abs_close(pol_adiab.t_plus, 1.0, abs_tol=1e-5)
+    assert_abs_close(pol_adiab.t_minus, 1.0, abs_tol=1e-5)
+    assert_abs_close(pol_adiab.polarization, 0.0, abs_tol=1e-5)
+
+    # Adiabatic Berry/WKB transmitted helicity flip matches exact formula across parameters
+    ad1 = h_omega_spin_orbit_adiabatic_flip(energy=2.5, m0=1.0, theta_rad=math.radians(60.0))
+    ad2 = h_omega_spin_orbit_adiabatic_flip(energy=3.0, m0=0.8, theta_rad=math.radians(45.0))
+    assert_rel_close(ad1.t_flip_adiabatic, 0.024839, rel_tol=1e-3)
+    assert_rel_close(ad2.t_flip_adiabatic, 0.005485, rel_tol=1e-3)
+    # Normal incidence (theta = 0) gives strictly zero adiabatic flip
+    ad0 = h_omega_spin_orbit_adiabatic_flip(energy=2.5, m0=1.0, theta_rad=0.0)
+    assert_abs_close(ad0.t_flip_adiabatic, 0.0, abs_tol=1e-15)
+
+    # 2. 3+1D oblique massless Weyl scattering across chiral MSW potential step (Branch A1 vs A2 asymmetry)
+    #    Cross-check directly against 2x2 Weyl boundary matching
+    e_w, v0 = 10.0, 4.0
+    # Entry (L1 -> L2): no critical angle under either A1 or A2
+    a1_in = h_omega_weyl_msw_oblique(e_w, v_1=v0, v_2=0.0, theta1_rad=math.radians(45.0))
+    a2_in = h_omega_weyl_msw_oblique(e_w, v_1=v0, v_2=-v0, theta1_rad=math.radians(45.0))
+    assert a1_in.critical_angle_rad is None and not a1_in.total_reflection
+    assert a2_in.critical_angle_rad is None and not a2_in.total_reflection
+    assert a2_in.r_pres > a1_in.r_pres > 0.0
+
+    # Escape (L2 -> L1): critical total-reflection angles sin(th_c^A1) = (E-V0)/E = 0.6, sin(th_c^A2) = (E-V0)/(E+V0) = 6/14
+    a1_out = h_omega_weyl_msw_oblique(e_w, v_1=0.0, v_2=v0, theta1_rad=math.radians(30.0))
+    a2_out = h_omega_weyl_msw_oblique(e_w, v_1=-v0, v_2=v0, theta1_rad=math.radians(30.0))
+    assert a1_out.critical_angle_rad is not None and a2_out.critical_angle_rad is not None
+    assert_abs_close(math.sin(a1_out.critical_angle_rad), (e_w - v0) / e_w, abs_tol=1e-14)
+    assert_abs_close(math.sin(a2_out.critical_angle_rad), (e_w - v0) / (e_w + v0), abs_tol=1e-14)
+    assert not a1_out.total_reflection
+    assert a2_out.total_reflection and a2_out.r_pres == 1.0 and a2_out.t_pres == 0.0
+
+    # Direct 2x2 Weyl boundary matching check for a1_out at theta1 = 30 deg
+    kx_w = a1_out.k_1 * math.sin(a1_out.theta1_rad)
+    kz1 = math.sqrt(a1_out.k_1**2 - kx_w**2)
+    kz2 = math.sqrt(a1_out.k_2**2 - kx_w**2)
+    ur1 = np.array([-kx_w, a1_out.k_1 + kz1], dtype=complex)
+    ul1 = np.array([a1_out.k_1 + kz1, -kx_w], dtype=complex)
+    ur2 = np.array([-kx_w, a1_out.k_2 + kz2], dtype=complex)
+    ur1 /= math.sqrt(float(np.real(ur1.conj() @ (-s3) @ ur1)))
+    ul1 /= math.sqrt(-float(np.real(ul1.conj() @ (-s3) @ ul1)))
+    ur2 /= math.sqrt(float(np.real(ur2.conj() @ (-s3) @ ur2)))
+    _, r_w_num = np.linalg.solve(np.column_stack([ur2, -ul1]), ur1)
+    assert_abs_close(abs(r_w_num) ** 2, a1_out.r_pres, abs_tol=1e-13)
+
+    # 3. Dynamical collapse Bogoliubov pair creation in Type-I seesaw sector
+    bg_dirac = h_omega_seesaw_bogoliubov(momentum=2.0, m_d=0.5, m_r=0.0, omega_0=1.0)
+    # Pure Dirac limit: exact lepton-number conservation (zero Delta L = 2 anomalous correlation)
+    assert_abs_close(bg_dirac.p_anom_active_active, 0.0, abs_tol=1e-15)
+    assert_abs_close(bg_dirac.n_active, bg_dirac.n_sterile, abs_tol=1e-15)
+    assert_abs_close(bg_dirac.beta_light_sq, (0.5**2) / (2.0**2 + 0.5**2), abs_tol=1e-15)
+
+    # Peak entanglement entropy S_EE = ln 2 at Om0 * p = m_light
+    bg_res = h_omega_seesaw_bogoliubov(momentum=0.5, m_d=0.5, m_r=0.0, omega_0=1.0)
+    assert_abs_close(bg_res.s_ee_light, math.log(2.0), abs_tol=1e-14)
+
+    # Heavy seesaw (M_R = 100 >> m_D = 0.5): Delta L = 2 active-active pair correlation dominates over active-sterile
+    bg_heavy = h_omega_seesaw_bogoliubov(momentum=2.0, m_d=0.5, m_r=100.0, omega_0=1.0)
+    assert bg_heavy.p_anom_active_active > 10.0 * bg_heavy.p_anom_active_sterile
+    # Exact resonance of light Majorana eigenstate at Om0 * p = m_light yields S_EE,light = ln 2
+    bg_light_res = h_omega_seesaw_bogoliubov(momentum=bg_heavy.m_light, m_d=0.5, m_r=100.0, omega_0=1.0)
+    assert_abs_close(bg_light_res.s_ee_light, math.log(2.0), abs_tol=1e-14)
+
 

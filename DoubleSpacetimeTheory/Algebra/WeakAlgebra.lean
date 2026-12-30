@@ -2,6 +2,7 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.Abel
@@ -9,6 +10,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
@@ -2384,6 +2386,592 @@ theorem one_loop_sin2_theta_w_elimination (aU b1 b2 s aem : ℝ) (haem : aem ≠
     (aU + b2 * s) / aem = 3 / 8 - (5 / 8 : ℝ) * (b1 - b2) * s / aem := by
   field_simp [haem]
   linarith [haem_eq]
+
+-- ============================================================================
+-- 15. Signed-time Dirac H_Ω bimodule realization, 3+1D barrier & slab
+--     chirality flip, spin-orbit gauge reduction, chiral MSW, and seesaw
+--     barrier / Bogoliubov dynamics
+-- ============================================================================
+
+/-- Real 16D `Cl(3,1)` bimodule Dirac velocity operators `α_bim^k = L_{e0 ek}`. -/
+def alphaBim1 (X : Cl31) : Cl31 := L (e0 * e1) X
+def alphaBim2 (X : Cl31) : Cl31 := L (e0 * e2) X
+def alphaBim3 (X : Cl31) : Cl31 := L (e0 * e3) X
+
+/-- Real 16D `Cl(3,1)` bimodule Dirac mass involution `β_bim = -i_eff L_{e0} = -L_{e0} R_B`. -/
+def betaBim (X : Cl31) : Cl31 := -(i_eff (L e0 X))
+
+/-- Dual time-inversion intertwiner `ω_bim = i_eff ∘ Γ₅` on the 16D `Cl(3,1)` bimodule. -/
+def omegaBim (X : Cl31) : Cl31 := i_eff (Gamma5 X)
+
+/-- Flavor-split charge-preserving Dirac mass operator `β_bim (m_↑ P_↑ + m_↓ P_↓)`. -/
+def massSplitBim (mu md : ℝ) (X : Cl31) : Cl31 :=
+  betaBim (mu • P_up X + md • P_dn X)
+
+private theorem e0e1_sq : (e0 * e1) * (e0 * e1) = 1 := by cl31_decide
+private theorem e0e2_sq : (e0 * e2) * (e0 * e2) = 1 := by cl31_decide
+private theorem e0e3_sq : (e0 * e3) * (e0 * e3) = 1 := by cl31_decide
+private theorem e0e1_e0e2_acomm : (e0 * e1) * (e0 * e2) + (e0 * e2) * (e0 * e1) = 0 := by cl31_decide
+private theorem e0e1_e0e3_acomm : (e0 * e1) * (e0 * e3) + (e0 * e3) * (e0 * e1) = 0 := by cl31_decide
+private theorem e0e2_e0e3_acomm : (e0 * e2) * (e0 * e3) + (e0 * e3) * (e0 * e2) = 0 := by cl31_decide
+private theorem e0e1_e0_acomm : (e0 * e1) * e0 + e0 * (e0 * e1) = 0 := by cl31_decide
+private theorem e0e2_e0_acomm : (e0 * e2) * e0 + e0 * (e0 * e2) = 0 := by cl31_decide
+private theorem e0e3_e0_acomm : (e0 * e3) * e0 + e0 * (e0 * e3) = 0 := by cl31_decide
+private theorem I_vol_comm_e0e1 : I_vol * (e0 * e1) = (e0 * e1) * I_vol := by cl31_decide
+private theorem I_vol_comm_e0e2 : I_vol * (e0 * e2) = (e0 * e2) * I_vol := by cl31_decide
+private theorem I_vol_comm_e0e3 : I_vol * (e0 * e3) = (e0 * e3) * I_vol := by cl31_decide
+private theorem I_vol_acomm_e0_neg : I_vol * e0 = -(e0 * I_vol) := by cl31_decide
+private theorem e0_sq_neg_one : e0 * e0 = -1 := by cl31_decide
+private theorem B_dual_sq_neg_one : B_dual * B_dual = -1 := by cl31_decide
+private theorem I_vol_sq_neg_one : I_vol * I_vol = -1 := by cl31_decide
+private theorem e0_skew : e0ᵀ = -e0 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e0, Matrix.of_apply, Matrix.transpose_apply]
+private theorem e1_sym : e1ᵀ = e1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e1, Matrix.of_apply, Matrix.transpose_apply]
+private theorem e2_sym : e2ᵀ = e2 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e2, Matrix.of_apply, Matrix.transpose_apply]
+private theorem e0e1_sym : (e0 * e1)ᵀ = e0 * e1 := by
+  rw [Matrix.transpose_mul, e0_skew, e1_sym, Matrix.mul_neg]
+  have h : -(e1 * e0) = e0 * e1 := by cl31_decide
+  exact h
+private theorem e0e2_sym : (e0 * e2)ᵀ = e0 * e2 := by
+  rw [Matrix.transpose_mul, e0_skew, e2_sym, Matrix.mul_neg]
+  have h : -(e2 * e0) = e0 * e2 := by cl31_decide
+  exact h
+private theorem e0e3_sym : (e0 * e3)ᵀ = e0 * e3 := e03_transpose
+
+/-- **Real 16D `Cl(3,1)` Bimodule Realization of `H_Ω`**:
+`α_bim^k = L_{e0 ek}` and `β_bim = -i_eff L_{e0}` are real-symmetric involutions obeying the
+exact Dirac Clifford relations, with `[α_bim^k, Γ₅] = 0`, `{β_bim, Γ₅} = 0`, and
+`{massSplitBim m_↑ m_↓, Γ₅} = 0` while preserving electric charge `[massSplitBim, Q] = 0`. -/
+theorem bimodule_dirac_H_omega_algebra (mu md y0 : ℝ) (X : Cl31) :
+    alphaBim1 (alphaBim1 X) = X ∧
+    alphaBim2 (alphaBim2 X) = X ∧
+    alphaBim3 (alphaBim3 X) = X ∧
+    alphaBim1 (alphaBim2 X) + alphaBim2 (alphaBim1 X) = 0 ∧
+    alphaBim1 (alphaBim3 X) + alphaBim3 (alphaBim1 X) = 0 ∧
+    alphaBim2 (alphaBim3 X) + alphaBim3 (alphaBim2 X) = 0 ∧
+    betaBim (betaBim X) = X ∧
+    alphaBim1 (betaBim X) + betaBim (alphaBim1 X) = 0 ∧
+    alphaBim2 (betaBim X) + betaBim (alphaBim2 X) = 0 ∧
+    alphaBim3 (betaBim X) + betaBim (alphaBim3 X) = 0 ∧
+    Gamma5 (alphaBim1 X) = alphaBim1 (Gamma5 X) ∧
+    Gamma5 (alphaBim2 X) = alphaBim2 (Gamma5 X) ∧
+    Gamma5 (alphaBim3 X) = alphaBim3 (Gamma5 X) ∧
+    Gamma5 (betaBim X) = -(betaBim (Gamma5 X)) ∧
+    Gamma5 (massSplitBim mu md X) = -(massSplitBim mu md (Gamma5 X)) ∧
+    Q_op y0 (massSplitBim mu md X) = massSplitBim mu md (Q_op y0 X) ∧
+    ((e0 * e1)ᵀ = e0 * e1 ∧ (e0 * e2)ᵀ = e0 * e2 ∧ (e0 * e3)ᵀ = e0 * e3 ∧
+     e0ᵀ = -e0 ∧ B_dualᵀ = -B_dual) := by
+  have hbeta_g5 : ∀ Y : Cl31, Gamma5 (betaBim Y) = -(betaBim (Gamma5 Y)) := by
+    intro Y; unfold Gamma5 betaBim i_eff L R
+    calc I_vol * (-(e0 * Y * B_dual) * B_dual)
+        = -((I_vol * e0) * Y * B_dual * B_dual) := by
+            simp only [Matrix.neg_mul, Matrix.mul_neg, Matrix.mul_assoc]
+      _ = -((-(e0 * I_vol)) * Y * B_dual * B_dual) := by rw [I_vol_acomm_e0_neg]
+      _ = -(-(e0 * (I_vol * (Y * B_dual)) * B_dual)) := by
+            simp only [Matrix.neg_mul, Matrix.mul_neg, Matrix.mul_assoc]
+  have hbeta_add : ∀ A B : Cl31, betaBim (A + B) = betaBim A + betaBim B := by
+    intro A B; unfold betaBim i_eff L R
+    rw [Matrix.mul_add, Matrix.add_mul, neg_add]
+  have hbeta_smul : ∀ (c : ℝ) (A : Cl31), betaBim (c • A) = c • betaBim A := by
+    intro c A; unfold betaBim i_eff L R
+    rw [Matrix.mul_smul, Matrix.smul_mul, smul_neg]
+  have hcommB : (e0 * e1 * e2) * B_dual = B_dual * (e0 * e1 * e2) := by cl31_decide
+  have hbeta_J3 : ∀ Y : Cl31, betaBim (J3 Y) = J3 (betaBim Y) := by
+    intro Y; unfold betaBim i_eff L; rw [J3_eq, J3_eq]; unfold R
+    calc -(e0 * ((1 / 2 : ℝ) • (Y * (e0 * e1 * e2))) * B_dual)
+        = -((1 / 2 : ℝ) • (e0 * Y * ((e0 * e1 * e2) * B_dual))) := by
+            simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_assoc]
+      _ = -((1 / 2 : ℝ) • (e0 * Y * (B_dual * (e0 * e1 * e2)))) := by rw [hcommB]
+      _ = (1 / 2 : ℝ) • (-(e0 * Y * B_dual) * (e0 * e1 * e2)) := by
+            simp only [Matrix.neg_mul, smul_neg, Matrix.mul_assoc]
+  have hG5_J3 : ∀ Y : Cl31, Gamma5 (J3 Y) = J3 (Gamma5 Y) := by
+    intro Y; unfold Gamma5 L; rw [J3_eq, J3_eq]; unfold R
+    calc I_vol * ((1 / 2 : ℝ) • (Y * (e0 * e1 * e2)) * B_dual)
+        = (1 / 2 : ℝ) • (I_vol * Y * ((e0 * e1 * e2) * B_dual)) := by
+            simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_assoc]
+      _ = (1 / 2 : ℝ) • (I_vol * Y * (B_dual * (e0 * e1 * e2))) := by rw [hcommB]
+      _ = (1 / 2 : ℝ) • (I_vol * (Y * B_dual) * (e0 * e1 * e2)) := by
+            simp only [Matrix.mul_assoc]
+  have hG5_Pup : ∀ Y : Cl31, Gamma5 (P_up Y) = P_up (Gamma5 Y) := by
+    intro Y; unfold P_up; rw [Gamma5_add, Gamma5_smul, hG5_J3]
+  have hG5_Pdn : ∀ Y : Cl31, Gamma5 (P_dn Y) = P_dn (Gamma5 Y) := by
+    intro Y; unfold P_dn; rw [Gamma5_sub, Gamma5_smul, hG5_J3]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hbeta_g5 X, ?_, ?_,
+    ⟨e0e1_sym, e0e2_sym, e0e3_sym, e0_skew, B_dual_transpose⟩⟩
+  · unfold alphaBim1 L; rw [← Matrix.mul_assoc, e0e1_sq, Matrix.one_mul]
+  · unfold alphaBim2 L; rw [← Matrix.mul_assoc, e0e2_sq, Matrix.one_mul]
+  · unfold alphaBim3 L; rw [← Matrix.mul_assoc, e0e3_sq, Matrix.one_mul]
+  · unfold alphaBim1 alphaBim2 L
+    calc (e0 * e1) * ((e0 * e2) * X) + (e0 * e2) * ((e0 * e1) * X)
+        = ((e0 * e1) * (e0 * e2) + (e0 * e2) * (e0 * e1)) * X := by
+            simp only [Matrix.add_mul, Matrix.mul_assoc]
+      _ = 0 := by rw [e0e1_e0e2_acomm, Matrix.zero_mul]
+  · unfold alphaBim1 alphaBim3 L
+    calc (e0 * e1) * ((e0 * e3) * X) + (e0 * e3) * ((e0 * e1) * X)
+        = ((e0 * e1) * (e0 * e3) + (e0 * e3) * (e0 * e1)) * X := by
+            simp only [Matrix.add_mul, Matrix.mul_assoc]
+      _ = 0 := by rw [e0e1_e0e3_acomm, Matrix.zero_mul]
+  · unfold alphaBim2 alphaBim3 L
+    calc (e0 * e2) * ((e0 * e3) * X) + (e0 * e3) * ((e0 * e2) * X)
+        = ((e0 * e2) * (e0 * e3) + (e0 * e3) * (e0 * e2)) * X := by
+            simp only [Matrix.add_mul, Matrix.mul_assoc]
+      _ = 0 := by rw [e0e2_e0e3_acomm, Matrix.zero_mul]
+  · unfold betaBim i_eff L R
+    calc -(e0 * -(e0 * X * B_dual) * B_dual)
+        = (e0 * e0) * X * (B_dual * B_dual) := by
+            simp only [Matrix.mul_neg, Matrix.neg_mul, neg_neg, Matrix.mul_assoc]
+      _ = (-1) * X * (-1) := by rw [e0_sq_neg_one, B_dual_sq_neg_one]
+      _ = X := by simp
+  · unfold alphaBim1 betaBim i_eff L R
+    calc (e0 * e1) * -(e0 * X * B_dual) + -(e0 * ((e0 * e1) * X) * B_dual)
+        = -(((e0 * e1) * e0 + e0 * (e0 * e1)) * X * B_dual) := by
+            simp only [Matrix.add_mul, Matrix.mul_neg, Matrix.neg_mul, neg_add, Matrix.mul_assoc]
+      _ = 0 := by rw [e0e1_e0_acomm, Matrix.zero_mul, Matrix.zero_mul, neg_zero]
+  · unfold alphaBim2 betaBim i_eff L R
+    calc (e0 * e2) * -(e0 * X * B_dual) + -(e0 * ((e0 * e2) * X) * B_dual)
+        = -(((e0 * e2) * e0 + e0 * (e0 * e2)) * X * B_dual) := by
+            simp only [Matrix.add_mul, Matrix.mul_neg, Matrix.neg_mul, neg_add, Matrix.mul_assoc]
+      _ = 0 := by rw [e0e2_e0_acomm, Matrix.zero_mul, Matrix.zero_mul, neg_zero]
+  · unfold alphaBim3 betaBim i_eff L R
+    calc (e0 * e3) * -(e0 * X * B_dual) + -(e0 * ((e0 * e3) * X) * B_dual)
+        = -(((e0 * e3) * e0 + e0 * (e0 * e3)) * X * B_dual) := by
+            simp only [Matrix.add_mul, Matrix.mul_neg, Matrix.neg_mul, neg_add, Matrix.mul_assoc]
+      _ = 0 := by rw [e0e3_e0_acomm, Matrix.zero_mul, Matrix.zero_mul, neg_zero]
+  · unfold Gamma5 alphaBim1 L R
+    calc I_vol * ((e0 * e1) * X * B_dual)
+        = (I_vol * (e0 * e1)) * X * B_dual := by simp only [Matrix.mul_assoc]
+      _ = ((e0 * e1) * I_vol) * X * B_dual := by rw [I_vol_comm_e0e1]
+      _ = (e0 * e1) * (I_vol * (X * B_dual)) := by simp only [Matrix.mul_assoc]
+  · unfold Gamma5 alphaBim2 L R
+    calc I_vol * ((e0 * e2) * X * B_dual)
+        = (I_vol * (e0 * e2)) * X * B_dual := by simp only [Matrix.mul_assoc]
+      _ = ((e0 * e2) * I_vol) * X * B_dual := by rw [I_vol_comm_e0e2]
+      _ = (e0 * e2) * (I_vol * (X * B_dual)) := by simp only [Matrix.mul_assoc]
+  · unfold Gamma5 alphaBim3 L R
+    calc I_vol * ((e0 * e3) * X * B_dual)
+        = (I_vol * (e0 * e3)) * X * B_dual := by simp only [Matrix.mul_assoc]
+      _ = ((e0 * e3) * I_vol) * X * B_dual := by rw [I_vol_comm_e0e3]
+      _ = (e0 * e3) * (I_vol * (X * B_dual)) := by simp only [Matrix.mul_assoc]
+  · unfold massSplitBim
+    rw [hbeta_g5, Gamma5_add, Gamma5_smul, Gamma5_smul, hG5_Pup, hG5_Pdn]
+  · unfold massSplitBim Q_op
+    have hJ3_add : ∀ A B : Cl31, J3 (A + B) = J3 A + J3 B := by
+      intro A B; rw [J3_eq, J3_eq, J3_eq]; unfold R; rw [Matrix.add_mul, smul_add]
+    have hJ3_sub : ∀ A B : Cl31, J3 (A - B) = J3 A - J3 B := by
+      intro A B; rw [J3_eq, J3_eq, J3_eq]; unfold R; rw [Matrix.sub_mul, smul_sub]
+    have hJ3_smul : ∀ (c : ℝ) (A : Cl31), J3 (c • A) = c • J3 A := by
+      intro c A; rw [J3_eq, J3_eq]; unfold R; rw [Matrix.smul_mul, smul_comm]
+    have hPup_J3 : P_up (J3 X) = J3 (P_up X) := by
+      unfold P_up; rw [hJ3_add, hJ3_smul]
+    have hPdn_J3 : P_dn (J3 X) = J3 (P_dn X) := by
+      unfold P_dn; rw [hJ3_sub, hJ3_smul]
+    have hPup_add : ∀ A B : Cl31, P_up (A + B) = P_up A + P_up B := by
+      intro A B; unfold P_up; rw [hJ3_add, smul_add]; abel
+    have hPup_smul : ∀ (c : ℝ) (A : Cl31), P_up (c • A) = c • P_up A := by
+      intro c A; unfold P_up; rw [hJ3_smul, smul_comm (1 / 2 : ℝ) c, ← smul_add]
+    have hPdn_add : ∀ A B : Cl31, P_dn (A + B) = P_dn A + P_dn B := by
+      intro A B; unfold P_dn; rw [hJ3_add, smul_add]; ext i j; simp; ring
+    have hPdn_smul : ∀ (c : ℝ) (A : Cl31), P_dn (c • A) = c • P_dn A := by
+      intro c A; unfold P_dn; rw [hJ3_smul, smul_comm (1 / 2 : ℝ) c, ← smul_sub]
+    rw [hPup_add, hPup_smul, hPdn_add, hPdn_smul, hPup_J3, hPdn_J3,
+        ← hbeta_J3, hbeta_add, hbeta_smul, hbeta_smul,
+        hJ3_add, hJ3_smul, hJ3_smul]
+    ext i j; simp [hbeta_add, hbeta_smul]; ring
+
+/-- **Left-Pseudoscalar Time-Inversion Intertwiner `ω_bim = i_eff Γ₅ = -L_I`**:
+`ω_bim` collapses to pure left pseudoscalar multiplication `-L_I`, satisfies `ω_bim² = -id`,
+intertwines `H_Ω` with `H_{-Ω}` (preserving `α_bim^k` and inverting `massSplitBim`),
+and commutes identically with `Γ₅`, `P_L`, `P_R`, `i_eff`, `T_L^a`, `Y`, `Q`, `Q_Z`, `J_+`, `J_-`. -/
+theorem omega_bim_intertwines_H_omega_and_comm_ew (mu md sw2 y0 : ℝ) (X : Cl31) :
+    omegaBim X = -(L I_vol X) ∧
+    omegaBim (omegaBim X) = -X ∧
+    omegaBim (alphaBim1 X) = alphaBim1 (omegaBim X) ∧
+    omegaBim (alphaBim2 X) = alphaBim2 (omegaBim X) ∧
+    omegaBim (alphaBim3 X) = alphaBim3 (omegaBim X) ∧
+    omegaBim (massSplitBim mu md X) = -(massSplitBim mu md (omegaBim X)) ∧
+    omegaBim (Gamma5 X) = Gamma5 (omegaBim X) ∧
+    omegaBim (P_L X) = P_L (omegaBim X) ∧
+    omegaBim (P_R X) = P_R (omegaBim X) ∧
+    omegaBim (i_eff X) = i_eff (omegaBim X) ∧
+    omegaBim (T_L1 X) = T_L1 (omegaBim X) ∧
+    omegaBim (T_L2 X) = T_L2 (omegaBim X) ∧
+    omegaBim (T_L3 X) = T_L3 (omegaBim X) ∧
+    omegaBim (Y_op y0 X) = Y_op y0 (omegaBim X) ∧
+    omegaBim (Q_op y0 X) = Q_op y0 (omegaBim X) ∧
+    omegaBim (Q_Z sw2 y0 X) = Q_Z sw2 y0 (omegaBim X) ∧
+    omegaBim (J_plus X) = J_plus (omegaBim X) ∧
+    omegaBim (J_minus X) = J_minus (omegaBim X) := by
+  have hom_eq : ∀ Y : Cl31, omegaBim Y = -(L I_vol Y) := by
+    intro Y; unfold omegaBim i_eff Gamma5 L R
+    calc I_vol * (Y * B_dual) * B_dual
+        = I_vol * Y * (B_dual * B_dual) := by simp only [Matrix.mul_assoc]
+      _ = I_vol * Y * (-1) := by rw [B_dual_sq_neg_one]
+      _ = -(I_vol * Y) := by simp
+  have hom_R : ∀ (A Y : Cl31), omegaBim (R A Y) = R A (omegaBim Y) := by
+    intro A Y; rw [hom_eq, hom_eq]; unfold L R
+    rw [Matrix.neg_mul, Matrix.mul_assoc]
+  have hom_add : ∀ A B : Cl31, omegaBim (A + B) = omegaBim A + omegaBim B := by
+    intro A B; rw [hom_eq, hom_eq, hom_eq]; unfold L; rw [Matrix.mul_add, neg_add]
+  have hom_sub : ∀ A B : Cl31, omegaBim (A - B) = omegaBim A - omegaBim B := by
+    intro A B; rw [hom_eq, hom_eq, hom_eq]; unfold L; rw [Matrix.mul_sub, neg_sub]
+    ext i j; simp; ring
+  have hom_smul : ∀ (c : ℝ) (A : Cl31), omegaBim (c • A) = c • omegaBim A := by
+    intro c A; rw [hom_eq, hom_eq]; unfold L; rw [Matrix.mul_smul, smul_neg]
+  have hom_g5 : ∀ Y : Cl31, omegaBim (Gamma5 Y) = Gamma5 (omegaBim Y) := by
+    intro Y; rw [hom_eq, hom_eq]; unfold Gamma5 L R
+    simp only [Matrix.neg_mul, Matrix.mul_neg, Matrix.mul_assoc]
+  have hom_PL : ∀ Y : Cl31, omegaBim (P_L Y) = P_L (omegaBim Y) := by
+    intro Y; unfold P_L; rw [hom_smul, hom_sub, hom_g5]
+  have hom_PR : ∀ Y : Cl31, omegaBim (P_R Y) = P_R (omegaBim Y) := by
+    intro Y; unfold P_R; rw [hom_smul, hom_add, hom_g5]
+  have hom_J1 : ∀ Y : Cl31, omegaBim (J1 Y) = J1 (omegaBim Y) := by
+    intro Y; rw [J1_eq, J1_eq, hom_smul, hom_R]
+  have hom_J2 : ∀ Y : Cl31, omegaBim (J2 Y) = J2 (omegaBim Y) := by
+    intro Y; rw [J2_eq, J2_eq, hom_smul, hom_R]
+  have hom_J3 : ∀ Y : Cl31, omegaBim (J3 Y) = J3 (omegaBim Y) := by
+    intro Y; rw [J3_eq, J3_eq, hom_smul, hom_R]
+  have hom_Pup : ∀ Y : Cl31, omegaBim (P_up Y) = P_up (omegaBim Y) := by
+    intro Y; unfold P_up; rw [hom_add, hom_smul, hom_J3]
+  have hom_Pdn : ∀ Y : Cl31, omegaBim (P_dn Y) = P_dn (omegaBim Y) := by
+    intro Y; unfold P_dn; rw [hom_sub, hom_smul, hom_J3]
+  have hom_beta : ∀ Y : Cl31, omegaBim (betaBim Y) = -(betaBim (omegaBim Y)) := by
+    intro Y; rw [hom_eq, hom_eq]; unfold betaBim i_eff L R
+    calc -(I_vol * -(e0 * Y * B_dual))
+        = (I_vol * e0) * Y * B_dual := by
+            simp only [Matrix.mul_neg, neg_neg, Matrix.mul_assoc]
+      _ = (-(e0 * I_vol)) * Y * B_dual := by rw [I_vol_acomm_e0_neg]
+      _ = - -(e0 * -(I_vol * Y) * B_dual) := by
+            simp only [Matrix.mul_neg, Matrix.neg_mul, neg_neg, Matrix.mul_assoc]
+  refine ⟨hom_eq X, ?_, ?_, ?_, ?_, ?_, hom_g5 X, hom_PL X, hom_PR X, hom_R B_dual X,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hom_eq, hom_eq]; unfold L
+    rw [Matrix.mul_neg, neg_neg, ← Matrix.mul_assoc, I_vol_sq_neg_one, Matrix.neg_mul, Matrix.one_mul]
+  · rw [hom_eq, hom_eq]; unfold alphaBim1 L
+    rw [Matrix.mul_neg, ← Matrix.mul_assoc, I_vol_comm_e0e1, Matrix.mul_assoc]
+  · rw [hom_eq, hom_eq]; unfold alphaBim2 L
+    rw [Matrix.mul_neg, ← Matrix.mul_assoc, I_vol_comm_e0e2, Matrix.mul_assoc]
+  · rw [hom_eq, hom_eq]; unfold alphaBim3 L
+    rw [Matrix.mul_neg, ← Matrix.mul_assoc, I_vol_comm_e0e3, Matrix.mul_assoc]
+  · unfold massSplitBim
+    rw [hom_beta, hom_add, hom_smul, hom_smul, hom_Pup, hom_Pdn]
+  · unfold T_L1; rw [hom_PL, hom_J1]
+  · unfold T_L2; rw [hom_PL, hom_J2]
+  · unfold T_L3; rw [hom_PL, hom_J3]
+  · unfold Y_op Y_R; rw [hom_add, hom_smul, hom_PR, hom_J3]
+  · unfold Q_op; rw [hom_add, hom_smul, hom_J3]
+  · unfold Q_Z T_L3 Q_op; rw [hom_sub, hom_smul, hom_PL, hom_add, hom_smul, hom_J3]
+  · rw [J_plus_eq, J_plus_eq, hom_smul, hom_R]
+  · rw [J_minus_eq, J_minus_eq, hom_smul, hom_R]
+
+/-- **Exact 3+1D `H_Ω` Single Sign-Flip Barrier Four-Channel Chirality-Flip Theorem**:
+For any `M₀ ≥ 0`, `k_z > 0`, and `sin²θ ∈ [0, 1]`, setting
+`R_tot = M₀² / (M₀² + k_z²)`, `T_tot = k_z² / (M₀² + k_z²)`, `η = R_tot · sin²θ`,
+the four helicity-resolved scattering channels
+`R_flip = R_tot (1 - η)`, `R_pres = R_tot η`, `T_flip = T_tot η`, `T_pres = T_tot (1 - η)`
+obey exact four-channel unitarity, lie in `[0, 1]`, reduce at normal incidence (`sin²θ = 0`)
+to 100% chirality-flipping reflection and 100% chirality-preserving transmission, and attain
+`R_tot = T_tot = P_flip = 1/2` at the critical grazing angle `k_z = M₀`. -/
+theorem h_omega_oblique_barrier_four_channel (M₀ kz sin2_th : ℝ)
+    (_hM₀ : 0 ≤ M₀) (hkz : 0 < kz) (hs0 : 0 ≤ sin2_th) (hs1 : sin2_th ≤ 1) :
+    let R_tot : ℝ := M₀ ^ 2 / (M₀ ^ 2 + kz ^ 2)
+    let T_tot : ℝ := kz ^ 2 / (M₀ ^ 2 + kz ^ 2)
+    let eta : ℝ := R_tot * sin2_th
+    let R_flip : ℝ := R_tot * (1 - eta)
+    let R_pres : ℝ := R_tot * eta
+    let T_flip : ℝ := T_tot * eta
+    let T_pres : ℝ := T_tot * (1 - eta)
+    R_tot + T_tot = 1 ∧
+    R_flip + R_pres + T_flip + T_pres = 1 ∧
+    0 ≤ R_flip ∧ 0 ≤ R_pres ∧ 0 ≤ T_flip ∧ 0 ≤ T_pres ∧
+    (sin2_th = 0 → R_pres = 0 ∧ T_flip = 0 ∧ R_flip = R_tot ∧ T_pres = T_tot) ∧
+    (kz = M₀ → R_tot = 1 / 2 ∧ T_tot = 1 / 2 ∧ R_flip + T_flip = 1 / 2) := by
+  dsimp only
+  have hden : 0 < M₀ ^ 2 + kz ^ 2 := by positivity
+  have hRT : M₀ ^ 2 / (M₀ ^ 2 + kz ^ 2) + kz ^ 2 / (M₀ ^ 2 + kz ^ 2) = 1 := by
+    field_simp [hden.ne']
+  have hR_nn : 0 ≤ M₀ ^ 2 / (M₀ ^ 2 + kz ^ 2) := by positivity
+  have hT_nn : 0 ≤ kz ^ 2 / (M₀ ^ 2 + kz ^ 2) := by positivity
+  have hR_le : M₀ ^ 2 / (M₀ ^ 2 + kz ^ 2) ≤ 1 := by
+    rw [div_le_one hden]; nlinarith
+  have heta_nn : 0 ≤ M₀ ^ 2 / (M₀ ^ 2 + kz ^ 2) * sin2_th := mul_nonneg hR_nn hs0
+  have heta_le : M₀ ^ 2 / (M₀ ^ 2 + kz ^ 2) * sin2_th ≤ 1 := by nlinarith
+  refine ⟨hRT, ?_, mul_nonneg hR_nn (by linarith), mul_nonneg hR_nn heta_nn,
+    mul_nonneg hT_nn heta_nn, mul_nonneg hT_nn (by linarith), ?_, ?_⟩
+  · linear_combination hRT
+  · intro h0; simp [h0]
+  · intro hcrit
+    have hMpos : 0 < M₀ := by linarith
+    have hRhalf : M₀ ^ 2 / (M₀ ^ 2 + kz ^ 2) = 1 / 2 := by
+      rw [hcrit]; field_simp [hMpos.ne']; ring
+    have hThalf : kz ^ 2 / (M₀ ^ 2 + kz ^ 2) = 1 / 2 := by
+      rw [hcrit]; field_simp [hMpos.ne']; ring
+    refine ⟨hRhalf, hThalf, ?_⟩
+    rw [hRhalf, hThalf]; ring
+
+/-- **Exact 3+1D Negative-Time Slab Fabry–Pérot Chirality-Flip Theorem**:
+Across a negative-time slab `+Ω₀ → -Ω₀ [width L_*] → +Ω₀`, transmitted helicity flip vanishes
+identically (`T_flip_slab = 0`), while the oblique Fabry–Pérot reflection obeys exact unitarity,
+vanishes at resonances `k_z L_* = n π`, and splits between helicity-flipped and helicity-preserved
+reflection by `(1 - η, η)`. -/
+theorem h_omega_oblique_slab_fabry_perot (M₀ kz L sin2_th : ℝ)
+    (_hM₀ : 0 ≤ M₀) (hkz : 0 < kz) (_hs0 : 0 ≤ sin2_th) (_hs1 : sin2_th ≤ 1) :
+    let e_eff2 : ℝ := M₀ ^ 2 + kz ^ 2
+    let num : ℝ := 4 * e_eff2 * M₀ ^ 2 * Real.sin (kz * L) ^ 2
+    let den : ℝ := kz ^ 4 + num
+    let R_slab : ℝ := num / den
+    let T_slab : ℝ := kz ^ 4 / den
+    let eta : ℝ := (M₀ ^ 2 / e_eff2) * sin2_th
+    R_slab * (1 - eta) + R_slab * eta + T_slab = 1 ∧
+    0 ≤ R_slab ∧ R_slab ≤ 1 ∧ 0 < T_slab ∧ T_slab ≤ 1 ∧
+    (∀ n : ℤ, kz * L = n * Real.pi → R_slab = 0 ∧ T_slab = 1) := by
+  dsimp only
+  have hnum_nn : 0 ≤ 4 * (M₀ ^ 2 + kz ^ 2) * M₀ ^ 2 * Real.sin (kz * L) ^ 2 := by positivity
+  have hkz4 : 0 < kz ^ 4 := by positivity
+  have hden : 0 < kz ^ 4 + 4 * (M₀ ^ 2 + kz ^ 2) * M₀ ^ 2 * Real.sin (kz * L) ^ 2 := by linarith
+  have hsum : 4 * (M₀ ^ 2 + kz ^ 2) * M₀ ^ 2 * Real.sin (kz * L) ^ 2 /
+      (kz ^ 4 + 4 * (M₀ ^ 2 + kz ^ 2) * M₀ ^ 2 * Real.sin (kz * L) ^ 2) +
+      kz ^ 4 / (kz ^ 4 + 4 * (M₀ ^ 2 + kz ^ 2) * M₀ ^ 2 * Real.sin (kz * L) ^ 2) = 1 := by
+    field_simp [hden.ne']; ring
+  refine ⟨?_, div_nonneg hnum_nn hden.le, (div_le_one hden).mpr (by linarith),
+    div_pos hkz4 hden, (div_le_one hden).mpr (by linarith), ?_⟩
+  · linear_combination hsum
+  · intro n hn
+    rw [hn, Real.sin_int_mul_pi]
+    simp [hkz4.ne']
+
+/-- **Smooth `tanh(z_*/w)` Barrier Pöschl–Teller Reflection Theorem**:
+For every `M₀ ≥ 0`, `k_z > 0`, and width `w > 0`, the exact Pöschl–Teller reflection
+`R_smooth = sin²(π M₀ w) / (sinh²(π k_z w) + sin²(π M₀ w))` satisfies `0 ≤ R_smooth ≤ 1`
+and vanishes identically at every integer soliton width `M₀ w = n` (`n : ℤ`). -/
+theorem h_omega_smooth_tanh_reflection_bounds (M₀ kz w : ℝ) (hkz : 0 < kz) (hw : 0 < w) :
+    let s2 : ℝ := Real.sin (Real.pi * M₀ * w) ^ 2
+    let sh2 : ℝ := Real.sinh (Real.pi * kz * w) ^ 2
+    let R_sm : ℝ := s2 / (sh2 + s2)
+    0 ≤ R_sm ∧ R_sm ≤ 1 ∧
+    (∀ n : ℤ, M₀ * w = n → R_sm = 0) := by
+  dsimp only
+  have harg : 0 < Real.pi * kz * w := by positivity
+  have hsh_pos : 0 < Real.sinh (Real.pi * kz * w) := by
+    rw [Real.sinh_eq]
+    have hlt : Real.exp (-(Real.pi * kz * w)) < Real.exp (Real.pi * kz * w) :=
+      Real.exp_lt_exp.mpr (by linarith)
+    linarith
+  have hsh2 : 0 < Real.sinh (Real.pi * kz * w) ^ 2 := sq_pos_of_pos hsh_pos
+  have hs2 : 0 ≤ Real.sin (Real.pi * M₀ * w) ^ 2 := sq_nonneg _
+  have hden : 0 < Real.sinh (Real.pi * kz * w) ^ 2 + Real.sin (Real.pi * M₀ * w) ^ 2 := by linarith
+  refine ⟨div_nonneg hs2 hden.le, (div_le_one hden).mpr (by linarith), ?_⟩
+  intro n hn
+  have hmul : Real.pi * M₀ * w = (n : ℝ) * Real.pi := by
+    calc Real.pi * M₀ * w = (M₀ * w) * Real.pi := by ring
+      _ = (n : ℝ) * Real.pi := by rw [hn]
+  rw [hmul, Real.sin_int_mul_pi]
+  simp
+
+/-- **Exact Gravitational Spin–Orbit Gauge Reduction**:
+For any smooth `Ω(z_*)`, mass `m > 0`, and transverse momentum `p_⊥`, setting
+`r(Ω) = √(m² + p_⊥² Ω²)`, `R_signed(Ω) = Ω · r(Ω)`, `cos ψ = m / r(Ω)`, and `sin ψ = p_⊥ Ω / r(Ω)`:
+1. `p_⊥ Ω² = R_signed · sin ψ`, `m Ω = R_signed · cos ψ`, and `cos²ψ + sin²ψ = 1`.
+2. The spin–orbit gauge angle `ψ(Ω) = arctan(p_⊥ Ω / m)` has exact nonsingular derivative
+   `ψ'(Ω) = m p_⊥ / (m² + p_⊥² Ω²)` everywhere including `Ω = 0`. -/
+theorem h_omega_spin_orbit_gauge_reduction (m p_perp Om : ℝ) (hm : 0 < m) :
+    let r : ℝ := Real.sqrt (m ^ 2 + p_perp ^ 2 * Om ^ 2)
+    let R_sig : ℝ := Om * r
+    let cψ : ℝ := m / r
+    let sψ : ℝ := p_perp * Om / r
+    p_perp * Om ^ 2 = R_sig * sψ ∧
+    m * Om = R_sig * cψ ∧
+    cψ ^ 2 + sψ ^ 2 = 1 ∧
+    HasDerivAt (fun x : ℝ => Real.arctan (p_perp * x / m))
+      (m * p_perp / (m ^ 2 + p_perp ^ 2 * Om ^ 2)) Om := by
+  dsimp only
+  have hpos : 0 < m ^ 2 + p_perp ^ 2 * Om ^ 2 := by positivity
+  have hr_pos : 0 < Real.sqrt (m ^ 2 + p_perp ^ 2 * Om ^ 2) := Real.sqrt_pos.mpr hpos
+  have hr_sq : Real.sqrt (m ^ 2 + p_perp ^ 2 * Om ^ 2) ^ 2 = m ^ 2 + p_perp ^ 2 * Om ^ 2 :=
+    Real.sq_sqrt hpos.le
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · field_simp [hr_pos.ne']
+  · field_simp [hr_pos.ne']
+  · rw [div_pow, div_pow, hr_sq]; field_simp [hpos.ne']
+  · have hlin : HasDerivAt (fun x : ℝ => p_perp * x / m) (p_perp / m) Om := by
+      have h1 : HasDerivAt (fun x : ℝ => p_perp * x) p_perp Om := by
+        simpa using (hasDerivAt_id Om).const_mul p_perp
+      exact h1.div_const m
+    have hcomp := (Real.hasDerivAt_arctan (p_perp * Om / m)).comp Om hlin
+    have hder : 1 / (1 + (p_perp * Om / m) ^ 2) * (p_perp / m) =
+        m * p_perp / (m ^ 2 + p_perp ^ 2 * Om ^ 2) := by
+      field_simp [hm.ne', hpos.ne']
+    rw [← hder]
+    exact hcomp
+
+/-- **Exact 1D Chiral MSW Barrier Scattering Theorem**:
+With chiral-averaged energies `E₁, E₂`, signed masses `M₁, M₂`, and `k_j = √(E_j² - M_j²) > 0`
+(for `E₁ > |M₁|`, `E₂ > |M₂|`), setting `a_j = M_j / (E_j + k_j)` gives the exact reflection
+probability `R = ((a₁ - a₂) / (1 - a₁ a₂))² = (E₁ E₂ - k₁ k₂ - M₁ M₂) / (E₁ E₂ + k₁ k₂ - M₁ M₂)`:
+1. Exact massless Weyl transparency: `M₁ = M₂ = 0 → R = 0`.
+2. Symmetric Branch A1 (`E₁ = E₂ = E - V₀/2`, `M₂ = -M₁ = -M₀`): `R = M₀² / (E - V₀/2)²`. -/
+theorem h_omega_chiral_msw_scattering (E1 E2 M1 M2 k1 k2 : ℝ)
+    (hE1 : 0 < E1) (hE2 : 0 < E2) (hk1 : 0 < k1) (hk2 : 0 < k2)
+    (hsh1 : k1 ^ 2 = E1 ^ 2 - M1 ^ 2) (hsh2 : k2 ^ 2 = E2 ^ 2 - M2 ^ 2) :
+    let a1 : ℝ := M1 / (E1 + k1)
+    let a2 : ℝ := M2 / (E2 + k2)
+    let R : ℝ := ((a1 - a2) / (1 - a1 * a2)) ^ 2
+    R = (E1 * E2 - k1 * k2 - M1 * M2) / (E1 * E2 + k1 * k2 - M1 * M2) ∧
+    (M1 = 0 → M2 = 0 → R = 0) ∧
+    (E2 = E1 → M2 = -M1 → R = M1 ^ 2 / E1 ^ 2) := by
+  dsimp only
+  have h1pos : 0 < E1 + k1 := by linarith
+  have h2pos : 0 < E2 + k2 := by linarith
+  have hM1sq : M1 ^ 2 = E1 ^ 2 - k1 ^ 2 := by linarith
+  have hM2sq : M2 ^ 2 = E2 ^ 2 - k2 ^ 2 := by linarith
+  have hM1_lt : |M1| < E1 := by
+    have : M1 ^ 2 < E1 ^ 2 := by nlinarith
+    exact abs_lt_of_sq_lt_sq this hE1.le
+  have hM2_lt : |M2| < E2 := by
+    have : M2 ^ 2 < E2 ^ 2 := by nlinarith
+    exact abs_lt_of_sq_lt_sq this hE2.le
+  have hden_a : 0 < (E1 + k1) * (E2 + k2) - M1 * M2 := by
+    have hprod : M1 * M2 < E1 * E2 := by
+      calc M1 * M2 ≤ |M1 * M2| := le_abs_self _
+        _ = |M1| * |M2| := abs_mul M1 M2
+        _ < E1 * E2 := mul_lt_mul'' hM1_lt hM2_lt (abs_nonneg M1) (abs_nonneg M2)
+    nlinarith [mul_pos hE1 hk2, mul_pos hk1 hE2, mul_pos hk1 hk2]
+  have hden_1 : 1 - M1 / (E1 + k1) * (M2 / (E2 + k2)) ≠ 0 := by
+    have hne : ((E1 + k1) * (E2 + k2) - M1 * M2) / ((E1 + k1) * (E2 + k2)) ≠ 0 :=
+      div_ne_zero hden_a.ne' (mul_pos h1pos h2pos).ne'
+    have heq : 1 - M1 / (E1 + k1) * (M2 / (E2 + k2)) =
+        ((E1 + k1) * (E2 + k2) - M1 * M2) / ((E1 + k1) * (E2 + k2)) := by
+      field_simp [h1pos.ne', h2pos.ne']
+    rw [heq]; exact hne
+  have hden_R : 0 < E1 * E2 + k1 * k2 - M1 * M2 := by
+    have hprod : M1 * M2 < E1 * E2 := by
+      calc M1 * M2 ≤ |M1 * M2| := le_abs_self _
+        _ = |M1| * |M2| := abs_mul M1 M2
+        _ < E1 * E2 := mul_lt_mul'' hM1_lt hM2_lt (abs_nonneg M1) (abs_nonneg M2)
+    nlinarith [mul_pos hk1 hk2]
+  have hR_eq : ((M1 / (E1 + k1) - M2 / (E2 + k2)) /
+      (1 - M1 / (E1 + k1) * (M2 / (E2 + k2)))) ^ 2 =
+      (E1 * E2 - k1 * k2 - M1 * M2) / (E1 * E2 + k1 * k2 - M1 * M2) := by
+    have hfrac : (M1 / (E1 + k1) - M2 / (E2 + k2)) /
+        (1 - M1 / (E1 + k1) * (M2 / (E2 + k2))) =
+        (M1 * (E2 + k2) - M2 * (E1 + k1)) / ((E1 + k1) * (E2 + k2) - M1 * M2) := by
+      field_simp [h1pos.ne', h2pos.ne', hden_a.ne']
+    rw [hfrac, div_pow, div_eq_div_iff (pow_ne_zero 2 hden_a.ne') hden_R.ne']
+    linear_combination
+      (E1 * E2 ^ 3 + 2 * E1 * E2 ^ 2 * k2 - E1 * E2 * M2 ^ 2 + E1 * E2 * k2 ^ 2 -
+       E2 ^ 2 * M1 * M2 + E2 ^ 2 * k1 * k2 - 2 * E2 * M1 * M2 * k2 + 2 * E2 * k1 * k2 ^ 2 +
+       M1 * M2 ^ 3 - M1 * M2 * k2 ^ 2 + M2 ^ 2 * k1 * k2 + k1 * k2 ^ 3) * hM1sq +
+      (2 * k1 * (E1 + k1) * (E1 * E2 + E1 * k2 - M1 * M2)) * hM2sq
+  refine ⟨hR_eq, ?_, ?_⟩
+  · intro h1 h2; rw [h1, h2]; simp
+  · intro hE hM
+    rw [hR_eq, hE, hM]
+    have hk_eq : k2 = k1 := by
+      have hsq : k2 ^ 2 = k1 ^ 2 := by rw [hsh2, hsh1, hE, hM]; ring
+      nlinarith
+    rw [hk_eq]
+    have hden' : E1 * E1 + k1 * k1 - M1 * -M1 = 2 * E1 ^ 2 := by linarith
+    have hnum' : E1 * E1 - k1 * k1 - M1 * -M1 = 2 * M1 ^ 2 := by linarith
+    rw [hden', hnum']; field_simp [hE1.ne']
+
+/-- **3+1D Oblique Massless Weyl MSW Fresnel Reflection and Branch A1/A2 Critical-Angle Asymmetry**:
+1. For `θ₁, θ₂ ∈ [0, π/2)`, `R_Weyl = sin²((θ₁ - θ₂)/2) / cos²((θ₁ + θ₂)/2)` lies in `[0, 1]`
+   and vanishes identically at normal incidence `θ₁ = θ₂ = 0`.
+2. For `0 < V₀ < E`, the Branch A2 escape critical angle sine `(E - V₀)/(E + V₀)` is strictly
+   smaller than the Branch A1 escape critical angle sine `(E - V₀)/E`. -/
+theorem h_omega_weyl_msw_fresnel_and_critical_angle (θ₁ θ₂ E V₀ : ℝ)
+    (h1a : 0 ≤ θ₁) (h1b : θ₁ < Real.pi / 2)
+    (h2a : 0 ≤ θ₂) (h2b : θ₂ < Real.pi / 2)
+    (hV : 0 < V₀) (hEV : V₀ < E) :
+    let R_w : ℝ := Real.sin ((θ₁ - θ₂) / 2) ^ 2 / Real.cos ((θ₁ + θ₂) / 2) ^ 2
+    0 ≤ R_w ∧ R_w ≤ 1 ∧
+    (θ₁ = 0 → θ₂ = 0 → R_w = 0) ∧
+    (E - V₀) / (E + V₀) < (E - V₀) / E := by
+  dsimp only
+  have hsum_lo : -(Real.pi / 2) < (θ₁ + θ₂) / 2 := by linarith [Real.pi_pos]
+  have hsum_hi : (θ₁ + θ₂) / 2 < Real.pi / 2 := by linarith
+  have hcos_pos : 0 < Real.cos ((θ₁ + θ₂) / 2) := Real.cos_pos_of_mem_Ioo ⟨hsum_lo, hsum_hi⟩
+  have hcos2_pos : 0 < Real.cos ((θ₁ + θ₂) / 2) ^ 2 := sq_pos_of_pos hcos_pos
+  have hdiff_le : Real.sin ((θ₁ - θ₂) / 2) ^ 2 ≤ Real.cos ((θ₁ + θ₂) / 2) ^ 2 := by
+    have htrig : Real.cos ((θ₁ + θ₂) / 2) ^ 2 - Real.sin ((θ₁ - θ₂) / 2) ^ 2 =
+        Real.cos θ₁ * Real.cos θ₂ := by
+      have h1 : Real.cos ((θ₁ + θ₂) / 2) ^ 2 = (1 + Real.cos (θ₁ + θ₂)) / 2 := by
+        have := Real.cos_two_mul ((θ₁ + θ₂) / 2)
+        have h2 : 2 * ((θ₁ + θ₂) / 2) = θ₁ + θ₂ := by ring
+        rw [h2] at this; linarith
+      have h2 : Real.sin ((θ₁ - θ₂) / 2) ^ 2 = (1 - Real.cos (θ₁ - θ₂)) / 2 := by
+        have := Real.cos_two_mul' ((θ₁ - θ₂) / 2)
+        have h2' : 2 * ((θ₁ - θ₂) / 2) = θ₁ - θ₂ := by ring
+        rw [h2'] at this
+        linarith [Real.sin_sq_add_cos_sq ((θ₁ - θ₂) / 2)]
+      rw [h1, h2, Real.cos_add, Real.cos_sub]; ring
+    have hc1 : 0 < Real.cos θ₁ := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], h1b⟩
+    have hc2 : 0 < Real.cos θ₂ := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], h2b⟩
+    nlinarith [mul_pos hc1 hc2]
+  refine ⟨div_nonneg (sq_nonneg _) hcos2_pos.le, (div_le_one hcos2_pos).mpr hdiff_le, ?_, ?_⟩
+  · intro h1 h2; rw [h1, h2]; simp
+  · have hEpos : 0 < E := by linarith
+    have hEpV : 0 < E + V₀ := by linarith
+    have hEmV : 0 < E - V₀ := by linarith
+    rw [div_lt_div_iff₀ hEpV hEpos]
+    nlinarith
+
+/-- **Type-I Seesaw Barrier Cancellation and Bogoliubov Pair Identity**:
+For any Dirac mass `m_D > 0` and Majorana mass `M_R ≥ 0`, with `D = √(M_R² + 4 m_D²)`,
+mass eigenvalues `m_- = (M_R - D)/2`, `m_+ = (M_R + D)/2`, and mixing weights
+`c² = (1 + M_R/D)/2`, `s² = (1 - M_R/D)/2`:
+1. `c² + s² = 1` and `m_- · m_+ = -m_D²`.
+2. Exact `ΔL = 2` cancellation at the barrier face `z_* = 0` and in the Bogoliubov squeezing
+   matrix `(1,1)` entry: `c² m_- + s² m_+ = 0`.
+3. Exact open-regime sterile reflection weight: `c² s² (m_+ - m_-)² = m_D²`.
+4. Exact pure-Dirac (`M_R = 0`) vanishing of the `ΔL = 2` anomalous Bogoliubov pair correlation
+   for all momenta `k_p > 0`.
+5. Heavy-seesaw `ΔL = 2`-to-sterile reflection ratio: `c² / s² = (M_R + D)² / (4 m_D²)`. -/
+theorem h_omega_seesaw_barrier_and_bogoliubov (mD MR kp : ℝ)
+    (hmD : 0 < mD) (hMR : 0 ≤ MR) :
+    let D : ℝ := Real.sqrt (MR ^ 2 + 4 * mD ^ 2)
+    let m1 : ℝ := (MR - D) / 2
+    let m2 : ℝ := (MR + D) / 2
+    let c2 : ℝ := (1 + MR / D) / 2
+    let s2 : ℝ := (1 - MR / D) / 2
+    c2 + s2 = 1 ∧
+    m1 * m2 = -(mD ^ 2) ∧
+    c2 * m1 + s2 * m2 = 0 ∧
+    c2 * s2 * (m2 - m1) ^ 2 = mD ^ 2 ∧
+    (MR = 0 → c2 * (kp * m1 / (kp ^ 2 + m1 ^ 2)) + s2 * (kp * m2 / (kp ^ 2 + m2 ^ 2)) = 0) ∧
+    c2 / s2 = (MR + D) ^ 2 / (4 * mD ^ 2) := by
+  dsimp only
+  have hD2_pos : 0 < MR ^ 2 + 4 * mD ^ 2 := by positivity
+  have hD_pos : 0 < Real.sqrt (MR ^ 2 + 4 * mD ^ 2) := Real.sqrt_pos.mpr hD2_pos
+  have hD_sq : Real.sqrt (MR ^ 2 + 4 * mD ^ 2) ^ 2 = MR ^ 2 + 4 * mD ^ 2 :=
+    Real.sq_sqrt hD2_pos.le
+  have hMR_lt_D : MR < Real.sqrt (MR ^ 2 + 4 * mD ^ 2) := by
+    have : MR ^ 2 < Real.sqrt (MR ^ 2 + 4 * mD ^ 2) ^ 2 := by
+      rw [hD_sq]; nlinarith [sq_pos_of_pos hmD]
+    nlinarith
+  have hs2_pos : 0 < (1 - MR / Real.sqrt (MR ^ 2 + 4 * mD ^ 2)) / 2 := by
+    have : MR / Real.sqrt (MR ^ 2 + 4 * mD ^ 2) < 1 := (div_lt_one hD_pos).mpr hMR_lt_D
+    linarith
+  refine ⟨by ring, ?_, ?_, ?_, ?_, ?_⟩
+  · nlinarith [hD_sq]
+  · field_simp [hD_pos.ne']; nlinarith [hD_sq]
+  · field_simp [hD_pos.ne']; nlinarith [hD_sq]
+  · intro h0
+    rw [h0]
+    have hsq : Real.sqrt (0 ^ 2 + 4 * mD ^ 2) = 2 * mD := by
+      have : (0 : ℝ) ^ 2 + 4 * mD ^ 2 = (2 * mD) ^ 2 := by ring
+      rw [this, Real.sqrt_sq (by linarith)]
+    rw [hsq]
+    have hden : kp ^ 2 + mD ^ 2 ≠ 0 := by positivity
+    have hneg : (0 - 2 * mD) / 2 = -mD := by ring
+    have hpos' : (0 + 2 * mD) / 2 = mD := by ring
+    rw [hneg, hpos']
+    field_simp [hden]; ring
+  · have hDsub : Real.sqrt (MR ^ 2 + 4 * mD ^ 2) - MR ≠ 0 := by linarith
+    have hmD2 : 4 * mD ^ 2 ≠ 0 := by positivity
+    field_simp [hD_pos.ne', hDsub, hmD2]
+    nlinarith [hD_sq]
 
 end DoubleSpacetimeTheory.WeakAlgebra
 

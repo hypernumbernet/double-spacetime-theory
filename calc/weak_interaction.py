@@ -938,6 +938,244 @@ def h_omega_seesaw_barrier_scattering(
     )
 
 
+@dataclass(frozen=True)
+class AdiabaticSpinOrbitFlip:
+    """Profile-independent adiabatic Berry/WKB spin-orbit phase and transmitted helicity flip."""
+
+    phi_so_rad: float
+    geom_angle_rad: float
+    t_flip_adiabatic: float
+    t_pres_adiabatic: float
+
+
+def h_omega_spin_orbit_adiabatic_flip(
+    energy: float,
+    m0: float,
+    theta_rad: float,
+    n_grid: int = 20_000,
+) -> AdiabaticSpinOrbitFlip:
+    """Evaluate exact adiabatic transmitted helicity flip under simultaneously varying
+    ``K_perp(z_*) = p_perp Omega(z_*)^2`` and ``M(z_*) = m Omega(z_*)`` across ``Omega: +Omega0 -> -Omega0``.
+    """
+    if m0 <= 0.0 or energy <= m0:
+        raise ValueError("Require energy > m0 > 0")
+    if not (0.0 <= theta_rad < 0.5 * math.pi):
+        raise ValueError("theta_rad must lie in [0, pi/2)")
+    k_tot = math.sqrt(energy**2 - m0**2)
+    kx0 = k_tot * math.sin(theta_rad)
+    # Dimensionless variable u = Omega / Omega0 in [-1, 1]:
+    # R_signed(u) = u * sqrt(m0^2 + (kx0 * u)^2), dpsi/du = (m0 * kx0) / (m0^2 + (kx0 * u)^2)
+    u_grid = np.linspace(-1.0, 1.0, n_grid + 1)
+    r2 = (u_grid**2) * (m0**2 + (kx0 * u_grid) ** 2)
+    integrand = (energy / np.sqrt(energy**2 - r2)) * (m0 * kx0) / (m0**2 + (kx0 * u_grid) ** 2)
+    phi_so = _trapz(integrand, u_grid)
+    geom_ang = math.atan((energy / m0) * math.tan(theta_rad))
+    t_flip = math.sin(0.5 * phi_so - geom_ang) ** 2
+    return AdiabaticSpinOrbitFlip(
+        phi_so_rad=phi_so,
+        geom_angle_rad=geom_ang,
+        t_flip_adiabatic=t_flip,
+        t_pres_adiabatic=1.0 - t_flip,
+    )
+
+
+@dataclass(frozen=True)
+class SpinOrbitPolarizationResult:
+    """Transverse spin-orbit polarization filtering ``(T_+, T_-, P_T)`` across a smooth ``tanh`` barrier."""
+
+    t_plus: float
+    t_minus: float
+    polarization: float
+
+
+def h_omega_varying_omega_spin_polarization(
+    energy: float,
+    m0: float,
+    theta_rad: float,
+    width_tortoise: float,
+    n_steps: int = 3_000,
+) -> SpinOrbitPolarizationResult:
+    """Integrate the decoupled ``S_T = +-1`` 2x2 blocks for ``Omega(z_*)/Omega_0 = -tanh(z_*/w)``
+    with simultaneously varying ``K_perp(z_*) = K_perp0 (Omega/Omega_0)^2`` and ``M(z_*) = M_0 (Omega/Omega_0)``.
+    """
+    if m0 <= 0.0 or energy <= m0 or width_tortoise <= 0.0:
+        raise ValueError("Require energy > m0 > 0 and width_tortoise > 0")
+    s1 = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=complex)
+    s2 = np.array([[0.0, -1.0j], [1.0j, 0.0]], dtype=complex)
+    s3 = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=complex)
+    i2 = np.eye(2, dtype=complex)
+
+    k_tot = math.sqrt(energy**2 - m0**2)
+    kx0 = k_tot * math.sin(theta_rad)
+    z_lim = max(12.0 * width_tortoise, 2.0)
+    zs = np.linspace(z_lim, -z_lim, n_steps + 1)
+    h_st = float(zs[1] - zs[0])
+
+    def _solve_block(s_val: float) -> float:
+        def _modes(m_sgn: float) -> tuple[np.ndarray, np.ndarray]:
+            k_mat = s3 @ (energy * i2 - kx0 * s1 - s_val * m_sgn * s2)
+            _, evecs = np.linalg.eig(k_mat)
+            u_r = u_l = None
+            for idx in range(2):
+                v = evecs[:, idx]
+                jz = float(np.real(v.conj() @ s3 @ v))
+                if jz > 0.0:
+                    u_r = v / math.sqrt(jz)
+                else:
+                    u_l = v / math.sqrt(-jz)
+            assert u_r is not None and u_l is not None
+            return u_r, u_l
+
+        ur_in, ul_in = _modes(+m0)
+        ur_out, _ = _modes(-m0)
+        y = ur_out.copy()
+        for idx in range(n_steps):
+            z = float(zs[idx])
+
+            def _rhs(zv: float, yv: np.ndarray) -> np.ndarray:
+                u = -math.tanh(zv / width_tortoise)
+                return (1.0j * s3 @ (energy * i2 - (kx0 * u * u) * s1 - s_val * (m0 * u) * s2)) @ yv
+
+            k1 = _rhs(z, y)
+            k2 = _rhs(z + 0.5 * h_st, y + 0.5 * h_st * k1)
+            k3 = _rhs(z + 0.5 * h_st, y + 0.5 * h_st * k2)
+            k4 = _rhs(z + h_st, y + h_st * k3)
+            y = y + (h_st / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+        coeffs = np.linalg.solve(np.column_stack([ur_in, ul_in]), y)
+        return float(abs(1.0 / coeffs[0]) ** 2)
+
+    t_p = _solve_block(+1.0)
+    t_m = _solve_block(-1.0)
+    pol = (t_p - t_m) / (t_p + t_m)
+    return SpinOrbitPolarizationResult(t_plus=t_p, t_minus=t_m, polarization=pol)
+
+
+@dataclass(frozen=True)
+class WeylMSWObliqueScattering:
+    """Exact 3+1D oblique chirality-preserving Weyl scattering across a chiral MSW potential step."""
+
+    k_1: float
+    k_2: float
+    theta1_rad: float
+    theta2_rad: float | None
+    critical_angle_rad: float | None
+    total_reflection: bool
+    r_pres: float
+    t_pres: float
+
+
+def h_omega_weyl_msw_oblique(
+    energy: float,
+    v_1: float,
+    v_2: float,
+    theta1_rad: float,
+) -> WeylMSWObliqueScattering:
+    """Exact 3+1D massless left-handed Weyl Fresnel reflection and critical total-reflection angle
+    across a chiral MSW potential step ``V_L: V_1 -> V_2`` (strictly chirality-preserving).
+    """
+    k1 = abs(energy - v_1)
+    k2 = abs(energy - v_2)
+    if k1 <= 0.0:
+        raise ValueError("Incident region requires E != V_1")
+    if not (0.0 <= theta1_rad < 0.5 * math.pi):
+        raise ValueError("theta1_rad must lie in [0, pi/2)")
+    crit = math.asin(k2 / k1) if k2 < k1 else None
+    sin_th2 = (k1 / k2) * math.sin(theta1_rad) if k2 > 0.0 else float("inf")
+    if sin_th2 >= 1.0:
+        return WeylMSWObliqueScattering(
+            k_1=k1,
+            k_2=k2,
+            theta1_rad=theta1_rad,
+            theta2_rad=None,
+            critical_angle_rad=crit,
+            total_reflection=True,
+            r_pres=1.0,
+            t_pres=0.0,
+        )
+    th2 = math.asin(sin_th2)
+    r_w = (math.sin(0.5 * (theta1_rad - th2)) ** 2) / (math.cos(0.5 * (theta1_rad + th2)) ** 2)
+    return WeylMSWObliqueScattering(
+        k_1=k1,
+        k_2=k2,
+        theta1_rad=theta1_rad,
+        theta2_rad=th2,
+        critical_angle_rad=crit,
+        total_reflection=False,
+        r_pres=r_w,
+        t_pres=1.0 - r_w,
+    )
+
+
+def _binary_entropy(x: float) -> float:
+    if x <= 0.0 or x >= 1.0:
+        return 0.0
+    return -x * math.log(x) - (1.0 - x) * math.log(1.0 - x)
+
+
+@dataclass(frozen=True)
+class SeesawBogoliubovSpectrum:
+    """Dynamical sign-flip Bogoliubov pair creation in the Type-I seesaw ``(m_D, M_R)`` sector."""
+
+    m_light: float
+    m_heavy: float
+    beta_light_sq: float
+    beta_heavy_sq: float
+    n_active: float
+    n_sterile: float
+    p_anom_active_active: float
+    p_anom_active_sterile: float
+    s_ee_light: float
+    s_ee_heavy: float
+
+
+def h_omega_seesaw_bogoliubov(
+    momentum: float,
+    m_d: float,
+    m_r: float,
+    omega_0: float = 1.0,
+) -> SeesawBogoliubovSpectrum:
+    """Compute exact dynamical-collapse Bogoliubov pair numbers, ``Delta L = 2`` anomalous
+    pair correlation, and mode entanglement entropies for a rapid flip ``Omega: +Omega_0 -> -Omega_0``.
+    """
+    if momentum <= 0.0 or omega_0 <= 0.0 or m_d < 0.0 or m_r < 0.0:
+        raise ValueError("Require momentum > 0, omega_0 > 0, m_d >= 0, m_r >= 0")
+    m_light, m_heavy = type_i_seesaw_masses(m_d, m_r)
+    m1 = -m_light
+    m2 = m_heavy
+    disc = math.sqrt(m_r**2 + 4.0 * m_d**2)
+    if disc == 0.0:
+        c2, s2, cs = 1.0, 0.0, 0.0
+    else:
+        c2 = 0.5 * (1.0 + m_r / disc)
+        s2 = 0.5 * (1.0 - m_r / disc)
+        cs = math.sqrt(c2 * s2)
+
+    kp = omega_0 * momentum
+    e1_sq = kp**2 + m1**2
+    e2_sq = kp**2 + m2**2
+    b1_sq = (m1**2) / e1_sq
+    b2_sq = (m2**2) / e2_sq
+    n_act = c2 * b1_sq + s2 * b2_sq
+    n_ster = s2 * b1_sq + c2 * b2_sq
+    # Anomalous pair correlations P_ab = (O diag(a1 b1, a2 b2) O^T)_ab with a_j b_j = -i kp m_j / (kp^2 + m_j^2)
+    ab1 = kp * m1 / e1_sq
+    ab2 = kp * m2 / e2_sq
+    p_aa = abs(c2 * ab1 + s2 * ab2)
+    p_as = abs(cs * (ab2 - ab1))
+    return SeesawBogoliubovSpectrum(
+        m_light=m_light,
+        m_heavy=m_heavy,
+        beta_light_sq=b1_sq,
+        beta_heavy_sq=b2_sq,
+        n_active=n_act,
+        n_sterile=n_ster,
+        p_anom_active_active=p_aa,
+        p_anom_active_sterile=p_as,
+        s_ee_light=_binary_entropy(b1_sq),
+        s_ee_heavy=_binary_entropy(b2_sq),
+    )
+
+
 # ==============================================================================
 # Discrete dual lattice (4 ∤ N) & half-turn T_{1/2}
 # ==============================================================================
@@ -1514,6 +1752,7 @@ def vela_glitch_budget(
 
 __all__ = [
     "ALPHA_0",
+    "AdiabaticSpinOrbitFlip",
     "BarrierCrossingMetrics",
     "BarrierOscillationMetrics",
     "BimoduleDiracOps",
@@ -1533,10 +1772,13 @@ __all__ = [
     "SN1987ABenchmark",
     "SN1987ARow",
     "SeesawBarrierScattering",
+    "SeesawBogoliubovSpectrum",
+    "SpinOrbitPolarizationResult",
     "U_CRIT",
     "VelaCoolingZone",
     "VelaGlitchBudget",
     "WeakBimoduleOps",
+    "WeylMSWObliqueScattering",
     "a0_complex_yukawa_op",
     "acomm",
     "admissible_delta_n",
@@ -1559,7 +1801,11 @@ __all__ = [
     "h_omega_oblique_flux_averages",
     "h_omega_oblique_slab_scattering",
     "h_omega_seesaw_barrier_scattering",
+    "h_omega_seesaw_bogoliubov",
     "h_omega_smooth_tanh_reflection",
+    "h_omega_spin_orbit_adiabatic_flip",
+    "h_omega_varying_omega_spin_polarization",
+    "h_omega_weyl_msw_oblique",
     "hyper_k_branch_a2_yields",
     "hypercharge_op",
     "jarlskog_from_yukawa",
