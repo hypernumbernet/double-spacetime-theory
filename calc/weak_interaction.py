@@ -580,6 +580,365 @@ def type_i_seesaw_masses(m_d: float, m_r: float) -> tuple[float, float]:
 
 
 # ==============================================================================
+# Signed-time Dirac H_Omega barrier scattering, chirality flip, MSW, and seesaw
+# ==============================================================================
+
+
+@dataclass(frozen=True)
+class BimoduleDiracOps:
+    """Real 16D Cl(3,1) bimodule realization of the signed-time Dirac operators."""
+
+    alpha_1: np.ndarray
+    alpha_2: np.ndarray
+    alpha_3: np.ndarray
+    beta_d: np.ndarray
+    omega_dual: np.ndarray
+
+    @property
+    def alphas(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        return (self.alpha_1, self.alpha_2, self.alpha_3)
+
+
+def bimodule_dirac_ops(basis: Cl31Basis | None = None) -> BimoduleDiracOps:
+    """Construct ``alpha_bim^k = L_{e0 ek}``, ``beta_bim = -L_{e0} R_B``, and ``omega_bim = -L_I``."""
+    b = cl31_basis() if basis is None else basis
+    ops = weak_bimodule_ops(b)
+    return BimoduleDiracOps(
+        alpha_1=left_op(b.e0 @ b.e1),
+        alpha_2=left_op(b.e0 @ b.e2),
+        alpha_3=left_op(b.e0 @ b.e3),
+        beta_d=-ops.i_eff @ left_op(b.e0),
+        omega_dual=ops.i_eff @ ops.gamma5,
+    )
+
+
+@dataclass(frozen=True)
+class ObliqueBarrierScattering:
+    """Exact 3+1D H_Omega single sign-flip barrier scattering (Omega: +Omega0 -> -Omega0)."""
+
+    energy: float
+    m0: float
+    theta_rad: float
+    k_tot: float
+    k_perp: float
+    k_z: float
+    r_tot: float
+    t_tot: float
+    eta_spin_mix: float
+    r_flip: float
+    r_pres: float
+    t_flip: float
+    t_pres: float
+    p_flip_tot: float
+    gamma5_incident: float
+    gamma5_reflected_flip: float
+    gamma5_transmitted_pres: float
+
+
+def h_omega_oblique_barrier_scattering(
+    energy: float,
+    m0: float,
+    theta_rad: float = 0.0,
+) -> ObliqueBarrierScattering:
+    """Evaluate exact 3+1D transmission, reflection, and helicity/chirality flip across
+    a discrete sign-flip barrier ``Omega: +Omega_0 -> -Omega_0`` (``M_0 = m Omega_0``).
+    """
+    if m0 < 0.0 or energy <= m0:
+        raise ValueError("Propagating barrier scattering requires energy > m0 >= 0")
+    if not (0.0 <= theta_rad < 0.5 * math.pi):
+        raise ValueError("Incident angle theta_rad must lie in [0, pi/2)")
+
+    k_tot = math.sqrt(energy**2 - m0**2)
+    sin_th = math.sin(theta_rad)
+    cos_th = math.cos(theta_rad)
+    k_perp = k_tot * sin_th
+    k_z = k_tot * cos_th
+
+    r_tot = (m0**2) / (m0**2 + k_z**2)
+    t_tot = (k_z**2) / (m0**2 + k_z**2)
+    eta = r_tot * (sin_th**2)
+    r_flip = r_tot * (1.0 - eta)
+    r_pres = r_tot * eta
+    t_flip = t_tot * eta
+    t_pres = t_tot * (1.0 - eta)
+    g5_mag = k_tot / energy
+
+    return ObliqueBarrierScattering(
+        energy=energy,
+        m0=m0,
+        theta_rad=theta_rad,
+        k_tot=k_tot,
+        k_perp=k_perp,
+        k_z=k_z,
+        r_tot=r_tot,
+        t_tot=t_tot,
+        eta_spin_mix=eta,
+        r_flip=r_flip,
+        r_pres=r_pres,
+        t_flip=t_flip,
+        t_pres=t_pres,
+        p_flip_tot=r_flip + t_flip,
+        gamma5_incident=-g5_mag,
+        gamma5_reflected_flip=+g5_mag,
+        gamma5_transmitted_pres=-g5_mag,
+    )
+
+
+@dataclass(frozen=True)
+class ObliqueFluxAverages:
+    """Exact isotropic hemisphere flux-weighted averages (weight ``2 cos(theta) sin(theta) dtheta``)."""
+
+    x_ratio: float
+    r_tot_flux: float
+    t_tot_flux: float
+    r_flip_flux: float
+    r_pres_flux: float
+    t_flip_flux: float
+    t_pres_flux: float
+    p_flip_flux: float
+
+
+def h_omega_oblique_flux_averages(energy: float, m0: float) -> ObliqueFluxAverages:
+    """Exact closed-form isotropic incident-hemisphere flux averages for a single sign-flip barrier."""
+    if m0 < 0.0 or energy <= m0:
+        raise ValueError("Propagating flux averages require energy > m0 >= 0")
+    if m0 == 0.0:
+        return ObliqueFluxAverages(
+            x_ratio=0.0,
+            r_tot_flux=0.0,
+            t_tot_flux=1.0,
+            r_flip_flux=0.0,
+            r_pres_flux=0.0,
+            t_flip_flux=0.0,
+            t_pres_flux=1.0,
+            p_flip_flux=0.0,
+        )
+    k_tot = math.sqrt(energy**2 - m0**2)
+    x = m0 / k_tot
+    x2 = x * x
+    log_term = math.log1p(1.0 / x2)
+    r_tot_f = x2 * log_term
+    t_tot_f = 1.0 - r_tot_f
+    r_flip_f = x2 * ((1.0 + x2) * log_term - 1.0)
+    r_pres_f = r_tot_f - r_flip_f
+    t_flip_f = x2 * ((1.0 + 2.0 * x2) * log_term - 2.0)
+    t_pres_f = t_tot_f - t_flip_f
+    return ObliqueFluxAverages(
+        x_ratio=x,
+        r_tot_flux=r_tot_f,
+        t_tot_flux=t_tot_f,
+        r_flip_flux=r_flip_f,
+        r_pres_flux=r_pres_f,
+        t_flip_flux=t_flip_f,
+        t_pres_flux=t_pres_f,
+        p_flip_flux=r_flip_f + t_flip_f,
+    )
+
+
+@dataclass(frozen=True)
+class ObliqueSlabScattering:
+    """Exact 3+1D H_Omega negative-time slab scattering (+Omega0 -> -Omega0 [L_*] -> +Omega0)."""
+
+    energy: float
+    m0: float
+    theta_rad: float
+    width_tortoise: float
+    k_z: float
+    r_tot: float
+    t_tot: float
+    eta_spin_mix: float
+    r_flip: float
+    r_pres: float
+    t_flip: float
+    t_pres: float
+
+
+def h_omega_oblique_slab_scattering(
+    energy: float,
+    m0: float,
+    theta_rad: float,
+    width_tortoise: float,
+) -> ObliqueSlabScattering:
+    """Exact 3+1D Fabry-Perot reflection and helicity-flip across a negative-time slab of tortoise width ``L_*``."""
+    if m0 < 0.0 or energy <= m0:
+        raise ValueError("Propagating slab scattering requires energy > m0 >= 0")
+    if width_tortoise < 0.0:
+        raise ValueError("width_tortoise must be non-negative")
+    if not (0.0 <= theta_rad < 0.5 * math.pi):
+        raise ValueError("Incident angle theta_rad must lie in [0, pi/2)")
+
+    k_tot = math.sqrt(energy**2 - m0**2)
+    sin_th = math.sin(theta_rad)
+    k_z = k_tot * math.cos(theta_rad)
+    e_eff2 = m0**2 + k_z**2
+    sin2_kl = math.sin(k_z * width_tortoise) ** 2
+    num = 4.0 * e_eff2 * (m0**2) * sin2_kl
+    den = (k_z**4) + num
+    r_tot = num / den
+    t_tot = (k_z**4) / den
+    eta = ((m0**2) / e_eff2) * (sin_th**2)
+    return ObliqueSlabScattering(
+        energy=energy,
+        m0=m0,
+        theta_rad=theta_rad,
+        width_tortoise=width_tortoise,
+        k_z=k_z,
+        r_tot=r_tot,
+        t_tot=t_tot,
+        eta_spin_mix=eta,
+        r_flip=r_tot * (1.0 - eta),
+        r_pres=r_tot * eta,
+        t_flip=0.0,
+        t_pres=t_tot,
+    )
+
+
+def h_omega_smooth_tanh_reflection(
+    energy: float,
+    m0: float,
+    width_tortoise: float,
+    theta_rad: float = 0.0,
+) -> float:
+    """Exact Poschl-Teller reflection probability for a smooth barrier ``M(z_*) = -M_0 tanh(z_*/w)``."""
+    if m0 < 0.0 or energy <= m0:
+        raise ValueError("Propagating smooth-barrier reflection requires energy > m0 >= 0")
+    if width_tortoise < 0.0:
+        raise ValueError("width_tortoise must be non-negative")
+    k_z = math.sqrt(energy**2 - m0**2) * math.cos(theta_rad)
+    if width_tortoise == 0.0:
+        return (m0**2) / (m0**2 + k_z**2)
+    s2 = math.sin(math.pi * m0 * width_tortoise) ** 2
+    sh2 = math.sinh(math.pi * k_z * width_tortoise) ** 2
+    return s2 / (sh2 + s2)
+
+
+@dataclass(frozen=True)
+class ChiralMSWBarrierScattering:
+    """Exact 1D H_Omega barrier scattering with chiral MSW potentials ``V_L P_L + V_R P_R``."""
+
+    e_eff_1: float
+    e_eff_2: float
+    m_1: float
+    m_2: float
+    propagating_2: bool
+    r_flip: float
+    t_pres: float
+
+
+def h_omega_chiral_msw_barrier(
+    energy: float,
+    m_1: float,
+    m_2: float,
+    v_l1: float,
+    v_r1: float,
+    v_l2: float,
+    v_r2: float,
+) -> ChiralMSWBarrierScattering:
+    """Exact 1D reflection (chirality-flipping) and transmission (chirality-preserving)
+    across a barrier with signed masses ``(M_1, M_2)`` and chiral potentials ``(V_{L,j}, V_{R,j})``.
+    """
+    e1 = energy - 0.5 * (v_l1 + v_r1)
+    e2 = energy - 0.5 * (v_l2 + v_r2)
+    if abs(e1) <= abs(m_1):
+        raise ValueError("Incident region must be propagating (|E_eff,1| > |M_1|)")
+    if abs(e2) <= abs(m_2):
+        return ChiralMSWBarrierScattering(
+            e_eff_1=e1,
+            e_eff_2=e2,
+            m_1=m_1,
+            m_2=m_2,
+            propagating_2=False,
+            r_flip=1.0,
+            t_pres=0.0,
+        )
+    k1 = math.sqrt(e1**2 - m_1**2)
+    k2 = math.sqrt(e2**2 - m_2**2)
+    s1_e = 1.0 if e1 > 0.0 else -1.0
+    s2_e = 1.0 if e2 > 0.0 else -1.0
+    a1 = m_1 / (e1 + s1_e * k1)
+    a2 = m_2 / (e2 + s2_e * k2)
+    r_amp = (a1 - a2) / (1.0 - a1 * a2)
+    r_prob = r_amp**2
+    return ChiralMSWBarrierScattering(
+        e_eff_1=e1,
+        e_eff_2=e2,
+        m_1=m_1,
+        m_2=m_2,
+        propagating_2=True,
+        r_flip=r_prob,
+        t_pres=1.0 - r_prob,
+    )
+
+
+@dataclass(frozen=True)
+class SeesawBarrierScattering:
+    """1D H_Omega sign-flip barrier scattering in the Type-I seesaw (Dirac ``m_D`` + Majorana ``M_R``) sector."""
+
+    m_light: float
+    m_heavy: float
+    sin2_theta_s: float
+    heavy_channel_open: bool
+    r_to_sterile_at_barrier: float
+    r_to_antinu_at_barrier: float
+    r_to_sterile_asymp: float
+    r_to_antinu_asymp: float
+
+
+def h_omega_seesaw_barrier_scattering(
+    energy: float,
+    m_d: float,
+    m_r: float,
+    omega_0: float = 1.0,
+) -> SeesawBarrierScattering:
+    """Evaluate sterile ``nu_L -> nu_R`` vs ``Delta L = 2`` active ``nu_L -> bar_nu_R`` barrier reflection."""
+    if energy <= 0.0 or m_d < 0.0 or m_r < 0.0 or omega_0 <= 0.0:
+        raise ValueError("Require energy > 0, omega_0 > 0, m_d >= 0, m_r >= 0")
+    m_light, m_heavy = type_i_seesaw_masses(m_d, m_r)
+    if m_light * omega_0 >= energy:
+        raise ValueError("Light seesaw eigenstate must be above barrier threshold (m_light * Omega_0 < E)")
+    disc = math.sqrt(m_r**2 + 4.0 * m_d**2)
+    if disc == 0.0:
+        sin2_th = 0.0
+        cos2_th = 1.0
+    else:
+        cos2_th = 0.5 * (1.0 + m_r / disc)
+        sin2_th = 0.5 * (1.0 - m_r / disc)
+
+    r1_sq = (m_light * omega_0 / energy) ** 2
+    if m_heavy * omega_0 < energy:
+        r2_sq = (m_heavy * omega_0 / energy) ** 2
+        r_ster_0 = (m_d * omega_0 / energy) ** 2
+        r_anti_0 = 0.0
+        if m_r == 0.0:
+            r_ster_inf = r_ster_0
+            r_anti_inf = 0.0
+        else:
+            r_ster_inf = cos2_th * sin2_th * (r1_sq + r2_sq)
+            r_anti_inf = (cos2_th**2) * r1_sq + (sin2_th**2) * r2_sq
+        return SeesawBarrierScattering(
+            m_light=m_light,
+            m_heavy=m_heavy,
+            sin2_theta_s=sin2_th,
+            heavy_channel_open=True,
+            r_to_sterile_at_barrier=r_ster_0,
+            r_to_antinu_at_barrier=r_anti_0,
+            r_to_sterile_asymp=r_ster_inf,
+            r_to_antinu_asymp=r_anti_inf,
+        )
+    # Heavy eigenstate kinematically closed (evanescent): only light Majorana state propagates
+    return SeesawBarrierScattering(
+        m_light=m_light,
+        m_heavy=m_heavy,
+        sin2_theta_s=sin2_th,
+        heavy_channel_open=False,
+        r_to_sterile_at_barrier=sin2_th * r1_sq,
+        r_to_antinu_at_barrier=cos2_th * r1_sq,
+        r_to_sterile_asymp=sin2_th * r1_sq,
+        r_to_antinu_asymp=cos2_th * r1_sq,
+    )
+
+
+# ==============================================================================
 # Discrete dual lattice (4 ∤ N) & half-turn T_{1/2}
 # ==============================================================================
 
@@ -1157,6 +1516,8 @@ __all__ = [
     "ALPHA_0",
     "BarrierCrossingMetrics",
     "BarrierOscillationMetrics",
+    "BimoduleDiracOps",
+    "ChiralMSWBarrierScattering",
     "Cl31Basis",
     "ElectroweakMassSpectrum",
     "ElectroweakOps",
@@ -1164,10 +1525,14 @@ __all__ = [
     "HKBranchYield",
     "Layer2SpectralRow",
     "MSWGradientRow",
+    "ObliqueBarrierScattering",
+    "ObliqueFluxAverages",
+    "ObliqueSlabScattering",
     "OneLoopRGResult",
     "SEC_PER_YEAR",
     "SN1987ABenchmark",
     "SN1987ARow",
+    "SeesawBarrierScattering",
     "U_CRIT",
     "VelaCoolingZone",
     "VelaGlitchBudget",
@@ -1179,6 +1544,7 @@ __all__ = [
     "barrier_crossing_metrics",
     "barrier_matter_locking_max_mixing",
     "barrier_neutrino_oscillation_metrics",
+    "bimodule_dirac_ops",
     "centralizer_dimension",
     "ckm_matrix",
     "cl31_basis",
@@ -1188,6 +1554,12 @@ __all__ = [
     "electroweak_mass_matrix",
     "electroweak_ops",
     "generation_anomaly_summary",
+    "h_omega_chiral_msw_barrier",
+    "h_omega_oblique_barrier_scattering",
+    "h_omega_oblique_flux_averages",
+    "h_omega_oblique_slab_scattering",
+    "h_omega_seesaw_barrier_scattering",
+    "h_omega_smooth_tanh_reflection",
     "hyper_k_branch_a2_yields",
     "hypercharge_op",
     "jarlskog_from_yukawa",

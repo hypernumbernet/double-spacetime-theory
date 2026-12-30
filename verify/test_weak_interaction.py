@@ -42,6 +42,7 @@ from calc.weak_interaction import (
     barrier_crossing_metrics,
     barrier_matter_locking_max_mixing,
     barrier_neutrino_oscillation_metrics,
+    bimodule_dirac_ops,
     centralizer_dimension,
     ckm_matrix,
     cl31_basis,
@@ -51,6 +52,12 @@ from calc.weak_interaction import (
     electroweak_mass_matrix,
     electroweak_ops,
     generation_anomaly_summary,
+    h_omega_chiral_msw_barrier,
+    h_omega_oblique_barrier_scattering,
+    h_omega_oblique_flux_averages,
+    h_omega_oblique_slab_scattering,
+    h_omega_seesaw_barrier_scattering,
+    h_omega_smooth_tanh_reflection,
     hyper_k_branch_a2_yields,
     hypercharge_op,
     jarlskog_from_yukawa,
@@ -777,3 +784,304 @@ def test_signed_time_msw_adiabaticity_barrier_locking_and_hk_yields() -> None:
     assert_rel_close(yields[1].events_equipartition, 6.98e4, rel_tol=2e-2)
     assert_rel_close(yields[2].events_equipartition, 1.01e5, rel_tol=2e-2)
     assert_rel_close(yields[2].events_barnue_dominated, 3.02e5, rel_tol=2e-2)
+
+
+def _weyl_dirac_matrices() -> tuple[list[np.ndarray], np.ndarray, np.ndarray, list[np.ndarray]]:
+    """Standard 4x4 Weyl representation matrices matching H_Omega in DST."""
+    s1 = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=complex)
+    s2 = np.array([[0.0, -1.0j], [1.0j, 0.0]], dtype=complex)
+    s3 = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=complex)
+    i2 = np.eye(2, dtype=complex)
+    z2 = np.zeros((2, 2), dtype=complex)
+    alpha = [
+        np.block([[s1, z2], [z2, -s1]]),
+        np.block([[s2, z2], [z2, -s2]]),
+        np.block([[s3, z2], [z2, -s3]]),
+    ]
+    beta_d = np.block([[z2, -1.0j * i2], [1.0j * i2, z2]])
+    gamma5 = np.block([[i2, z2], [z2, -i2]])
+    sigma = [
+        np.block([[s1, z2], [z2, s1]]),
+        np.block([[s2, z2], [z2, s2]]),
+        np.block([[s3, z2], [z2, s3]]),
+    ]
+    return alpha, beta_d, gamma5, sigma
+
+
+def _helicity_plane_modes_4d(
+    energy: float,
+    m_signed: float,
+    k_x: float,
+) -> tuple[list[np.ndarray], list[np.ndarray]]:
+    """Flux-normalized right-moving and left-moving helicity eigenstates [h=-1, h=+1] of H_Omega."""
+    alpha, beta_d, _, sigma = _weyl_dirac_matrices()
+    i4 = np.eye(4, dtype=complex)
+    k_mat = alpha[2] @ (energy * i4 - alpha[0] * k_x - m_signed * beta_d)
+    evals, evecs = np.linalg.eig(k_mat)
+    r_raw, l_raw = [], []
+    for idx in range(4):
+        v = evecs[:, idx]
+        jz = float(np.real(v.conj() @ alpha[2] @ v))
+        if jz > 0.0:
+            r_raw.append((float(evals[idx].real), v / math.sqrt(jz)))
+        else:
+            l_raw.append((float(evals[idx].real), v / math.sqrt(-jz)))
+
+    def _diag_helicity(modes: list[tuple[float, np.ndarray]], sgn: float) -> list[np.ndarray]:
+        kz_val = modes[0][0]
+        u_mat = np.column_stack([modes[0][1], modes[1][1]])
+        gram = sgn * (u_mat.conj().T @ alpha[2] @ u_mat)
+        w_vals, w_vecs = np.linalg.eigh(gram)
+        u_orth = u_mat @ w_vecs @ np.diag(1.0 / np.sqrt(w_vals))
+        h_op = (k_x * sigma[0] + kz_val * sigma[2]) / math.sqrt(k_x**2 + kz_val**2)
+        c_mat = sgn * (u_orth.conj().T @ alpha[2] @ (h_op @ u_orth))
+        h_vals, h_vecs = np.linalg.eig(c_mat)
+        order = np.argsort(np.real(h_vals))
+        out = []
+        for j in order:
+            vec = u_orth @ h_vecs[:, j]
+            jz_v = float(np.real(vec.conj() @ alpha[2] @ vec))
+            out.append(vec / math.sqrt(abs(jz_v)))
+        return out
+
+    return _diag_helicity(r_raw, +1.0), _diag_helicity(l_raw, -1.0)
+
+
+def test_cl31_bimodule_h_omega_realization_and_intertwining() -> None:
+    """Verify real 16D Cl(3,1) realization of H_Omega and left-pseudoscalar omega_bim = -L_I."""
+    b = cl31_basis()
+    ops = weak_bimodule_ops(b)
+    ew = electroweak_ops(ops)
+    d = bimodule_dirac_ops(b)
+    i16 = np.eye(16)
+    z16 = np.zeros((16, 16))
+
+    # Real symmetry, Clifford involution, and chirality commutation / anticommutation
+    for a_k in d.alphas:
+        assert_abs_close(a_k.T, a_k)
+        assert_abs_close(a_k @ a_k, i16)
+        assert_abs_close(acomm(a_k, d.beta_d), z16)
+        assert_abs_close(comm(a_k, ops.gamma5), z16)
+        assert_abs_close(comm(a_k, ops.i_eff), z16)
+    for j in range(3):
+        for k in range(j + 1, 3):
+            assert_abs_close(acomm(d.alphas[j], d.alphas[k]), z16)
+
+    assert_abs_close(d.beta_d.T, d.beta_d)
+    assert_abs_close(d.beta_d @ d.beta_d, i16)
+    assert_abs_close(acomm(d.beta_d, ops.gamma5), z16)
+    assert_abs_close(comm(d.beta_d, ops.i_eff), z16)
+
+    # Flavor-split mass operator beta_bim (m_u P_up + m_d P_dn) preserves charge Q and flips Gamma_5
+    m_split = d.beta_d @ (1.7 * ops.p_up + 0.4 * ops.p_dn)
+    assert_abs_close(m_split.T, m_split)
+    assert_abs_close(acomm(m_split, ops.gamma5), z16)
+    assert_abs_close(comm(m_split, electric_charge_op(1.0 / 6.0, ops)), z16)
+
+    # Exact dual time-inversion intertwiner omega_bim = i_eff Gamma_5 = -L_I
+    assert_abs_close(d.omega_dual, -left_op(b.i_vol))
+    assert_abs_close(d.omega_dual.T, -d.omega_dual)
+    assert_abs_close(d.omega_dual @ d.omega_dual, -i16)
+    for a_k in d.alphas:
+        assert_abs_close(d.omega_dual @ a_k @ (-d.omega_dual), a_k)
+    assert_abs_close(d.omega_dual @ m_split @ (-d.omega_dual), -m_split)
+
+    # omega_bim = -L_I commutes identically with the entire electroweak and chiral operator algebra
+    for gen in (
+        ops.gamma5,
+        ops.p_l,
+        ops.p_r,
+        ops.i_eff,
+        ew.t_l1,
+        ew.t_l2,
+        ew.t_l3,
+        hypercharge_op(-0.5, ops),
+        electric_charge_op(-0.5, ops),
+        neutral_current_op(0.23122, -0.5, ops),
+        ops.j_plus,
+        ops.j_minus,
+    ):
+        assert_abs_close(comm(d.omega_dual, gen), z16)
+
+
+def test_h_omega_3d_oblique_barrier_slab_and_flux_averages() -> None:
+    """Cross-check exact 3+1D H_Omega oblique barrier, slab, and flux averages against 4x4 matching and SymPy."""
+    alpha, beta_d, gamma5, sigma = _weyl_dirac_matrices()
+    i4 = np.eye(4, dtype=complex)
+    # Conserved transverse spin operator S_T = beta_D Sigma_y commutes with {alpha_x, alpha_z, beta_D}
+    s_t = beta_d @ sigma[1]
+    _assert_complex_close(s_t @ s_t, i4)
+    _assert_complex_close(comm(s_t, alpha[0]), np.zeros((4, 4), dtype=complex))
+    _assert_complex_close(comm(s_t, alpha[2]), np.zeros((4, 4), dtype=complex))
+    _assert_complex_close(comm(s_t, beta_d), np.zeros((4, 4), dtype=complex))
+
+    # Direct 4x4 single-barrier matching vs closed-form formulas across angles
+    for energy, m0 in ((2.5, 1.0), (5.0, 0.7)):
+        k_tot = math.sqrt(energy**2 - m0**2)
+        for deg in (0.0, 15.0, 30.0, 45.0, 60.0, 75.0):
+            th = math.radians(deg)
+            kx = k_tot * math.sin(th)
+            res = h_omega_oblique_barrier_scattering(energy, m0, th)
+
+            r_in, l_in = _helicity_plane_modes_4d(energy, +m0, kx)
+            r_out, _ = _helicity_plane_modes_4d(energy, -m0, kx)
+            m_match = np.column_stack([r_out[0], r_out[1], -l_in[0], -l_in[1]])
+            t_l, t_r, r_l, r_r = np.linalg.solve(m_match, r_in[0])
+
+            assert_abs_close(abs(r_r) ** 2, res.r_flip, abs_tol=1e-12)
+            assert_abs_close(abs(r_l) ** 2, res.r_pres, abs_tol=1e-12)
+            assert_abs_close(abs(t_r) ** 2, res.t_flip, abs_tol=1e-12)
+            assert_abs_close(abs(t_l) ** 2, res.t_pres, abs_tol=1e-12)
+            assert_abs_close(res.r_tot + res.t_tot, 1.0, abs_tol=1e-14)
+
+            # Verify exact chirality expectation values <gamma5> = u^dag gamma5 u / (u^dag u)
+            g5_in = float(np.real(r_in[0].conj() @ gamma5 @ r_in[0]) / np.real(r_in[0].conj() @ r_in[0]))
+            g5_ref_flip = float(np.real(l_in[1].conj() @ gamma5 @ l_in[1]) / np.real(l_in[1].conj() @ l_in[1]))
+            g5_tr_pres = float(np.real(r_out[0].conj() @ gamma5 @ r_out[0]) / np.real(r_out[0].conj() @ r_out[0]))
+            assert_abs_close(g5_in, res.gamma5_incident, abs_tol=1e-12)
+            assert_abs_close(g5_ref_flip, res.gamma5_reflected_flip, abs_tol=1e-12)
+            assert_abs_close(g5_tr_pres, res.gamma5_transmitted_pres, abs_tol=1e-12)
+
+    # Critical grazing angle cos(theta_*) = M0 / K attains P_flip = 1/2 even for E >> M0
+    e_ur, m0_ur = 100.0, 1.0
+    k_ur = math.sqrt(e_ur**2 - m0_ur**2)
+    res_crit = h_omega_oblique_barrier_scattering(e_ur, m0_ur, math.acos(m0_ur / k_ur))
+    assert_abs_close(res_crit.r_tot, 0.5, abs_tol=1e-14)
+    assert_abs_close(res_crit.t_tot, 0.5, abs_tol=1e-14)
+    assert_abs_close(res_crit.p_flip_tot, 0.5, abs_tol=1e-14)
+    assert_rel_close(res_crit.t_flip, 0.25, rel_tol=2e-4)
+
+    # Direct 4x4 negative-time slab transfer matrix vs exact oblique Fabry-Perot formulas
+    e_sl, m0_sl, th_sl = 2.5, 1.0, math.radians(60.0)
+    k_sl = math.sqrt(e_sl**2 - m0_sl**2)
+    kx_sl, kz_sl = k_sl * math.sin(th_sl), k_sl * math.cos(th_sl)
+    r_pos, l_pos = _helicity_plane_modes_4d(e_sl, +m0_sl, kx_sl)
+    a_neg = 1.0j * alpha[2] @ (e_sl * i4 - alpha[0] * kx_sl + m0_sl * beta_d)
+    b_pos = np.column_stack([r_pos[0], r_pos[1], l_pos[0], l_pos[1]])
+    for frac in (0.0, 0.25, 0.5, 0.75, 1.0):
+        width = frac * math.pi / kz_sl
+        slab = h_omega_oblique_slab_scattering(e_sl, m0_sl, th_sl, width)
+        t_mat = math.cos(kz_sl * width) * i4 + (math.sin(kz_sl * width) / kz_sl) * a_neg
+        t_inv = np.linalg.inv(t_mat)
+        c0 = np.linalg.solve(b_pos, t_inv @ r_pos[0])
+        c1 = np.linalg.solve(b_pos, t_inv @ r_pos[1])
+        t_l, t_r = np.linalg.solve(np.column_stack([c0[:2], c1[:2]]), np.array([1.0, 0.0]))
+        r_l, r_r = t_l * c0[2:] + t_r * c1[2:]
+        # Transmitted helicity flip vanishes identically across a negative-time slab for all (theta, L_*)
+        assert_abs_close(abs(t_r) ** 2, 0.0, abs_tol=1e-13)
+        assert_abs_close(abs(t_l) ** 2, slab.t_pres, abs_tol=1e-12)
+        assert_abs_close(abs(r_r) ** 2, slab.r_flip, abs_tol=1e-12)
+        assert_abs_close(abs(r_l) ** 2, slab.r_pres, abs_tol=1e-12)
+
+    # Symbolic & numerical verification of isotropic hemisphere flux averages
+    mu_s, x_s = sp.symbols("mu x", positive=True)
+    r_tot_s = x_s**2 / (x_s**2 + mu_s**2)
+    eta_s = r_tot_s * (1 - mu_s**2)
+    r_flip_avg = sp.simplify(sp.integrate(2 * mu_s * r_tot_s * (1 - eta_s), (mu_s, 0, 1)))
+    t_flip_avg = sp.simplify(sp.integrate(2 * mu_s * (1 - r_tot_s) * eta_s, (mu_s, 0, 1)))
+    flux = h_omega_oblique_flux_averages(energy=5.0, m0=0.4)
+    xv = flux.x_ratio
+    assert_rel_close(flux.r_flip_flux, float(r_flip_avg.subs(x_s, xv)), rel_tol=1e-12)
+    assert_rel_close(flux.t_flip_flux, float(t_flip_avg.subs(x_s, xv)), rel_tol=1e-12)
+    assert_abs_close(flux.r_tot_flux + flux.t_tot_flux, 1.0, abs_tol=1e-14)
+
+
+def test_h_omega_smooth_tanh_msw_and_seesaw_barriers() -> None:
+    """Verify smooth Poschl-Teller RK4 reflection, chiral MSW gap, seesaw transition, and SN scales."""
+    alpha, beta_d, _, _ = _weyl_dirac_matrices()
+    i4 = np.eye(4, dtype=complex)
+
+    # 1. Direct 4D RK4 integration of smooth oblique tanh(z_*/w) barrier vs Poschl-Teller formula
+    #    and verification of profile-independent T_flip / T_tot = eta(theta) at constant K_perp
+    e_s, m0_s, th_s = 2.5, 1.0, math.radians(60.0)
+    k_s = math.sqrt(e_s**2 - m0_s**2)
+    kx_s, kz_s = k_s * math.sin(th_s), k_s * math.cos(th_s)
+    eta_geo = (m0_s**2 / (m0_s**2 + kz_s**2)) * (math.sin(th_s) ** 2)
+    r_in, l_in = _helicity_plane_modes_4d(e_s, +m0_s, kx_s)
+    r_out, _ = _helicity_plane_modes_4d(e_s, -m0_s, kx_s)
+    b_in = np.column_stack([r_in[0], r_in[1], l_in[0], l_in[1]])
+
+    for w_val in (0.3, 1.0):
+        z_lim = 12.0 * w_val
+        zs = np.linspace(z_lim, -z_lim, 2401)
+        h_step = float(zs[1] - zs[0])
+
+        def _rk4(y0: np.ndarray) -> np.ndarray:
+            y = y0.astype(complex).copy()
+            for idx in range(len(zs) - 1):
+                z = float(zs[idx])
+
+                def _rhs(zv: float, yv: np.ndarray) -> np.ndarray:
+                    mz = -m0_s * math.tanh(zv / w_val)
+                    return (1.0j * alpha[2] @ (e_s * i4 - alpha[0] * kx_s - mz * beta_d)) @ yv
+
+                k1 = _rhs(z, y)
+                k2 = _rhs(z + 0.5 * h_step, y + 0.5 * h_step * k1)
+                k3 = _rhs(z + 0.5 * h_step, y + 0.5 * h_step * k2)
+                k4 = _rhs(z + h_step, y + h_step * k3)
+                y = y + (h_step / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
+            return y
+
+        c_l = np.linalg.solve(b_in, _rk4(r_out[0]))
+        c_r = np.linalg.solve(b_in, _rk4(r_out[1]))
+        t_l, t_r = np.linalg.solve(np.column_stack([c_l[:2], c_r[:2]]), np.array([1.0, 0.0]))
+        r_l, r_r = t_l * c_l[2:] + t_r * c_r[2:]
+        r_tot_rk4 = abs(r_l) ** 2 + abs(r_r) ** 2
+        t_tot_rk4 = abs(t_l) ** 2 + abs(t_r) ** 2
+        r_exact = h_omega_smooth_tanh_reflection(e_s, m0_s, w_val, th_s)
+        assert_abs_close(r_tot_rk4, r_exact, abs_tol=1e-9)
+        assert_abs_close(abs(t_r) ** 2 / t_tot_rk4, eta_geo, abs_tol=1e-9)
+    # Integer soliton width M_0 w = 1 is strictly reflectionless
+    assert_abs_close(h_omega_smooth_tanh_reflection(e_s, m0_s, 1.0, th_s), 0.0, abs_tol=1e-15)
+
+    # 2. Chiral MSW barrier scattering: total-reflection MSW gap, Branch A1 vs A2, & massless transparency
+    #    Incident region propagating (V_L1 = 2 -> E_eff,1 = 4 > M_1 = 1), target region inside MSW gap
+    #    (V_R2 = 10 -> E_eff,2 = 0, |E_eff,2| <= M_2 = 1) => exact 100% chirality-flipping total reflection
+    msw_gap = h_omega_chiral_msw_barrier(energy=5.0, m_1=+1.0, m_2=-1.0, v_l1=2.0, v_r1=0.0, v_l2=0.0, v_r2=10.0)
+    assert_abs_close(msw_gap.r_flip, 1.0)
+    assert_abs_close(msw_gap.t_pres, 0.0)
+    assert not msw_gap.propagating_2
+    #    Branch A2 escape (Layer 2 with V_L = -10 -> E_eff,1 = 10 > 1 into Layer 1 with V_L = +10 -> E_eff,2 = 0)
+    msw_a2_gap = h_omega_chiral_msw_barrier(energy=5.0, m_1=-1.0, m_2=+1.0, v_l1=-10.0, v_r1=0.0, v_l2=10.0, v_r2=0.0)
+    assert_abs_close(msw_a2_gap.r_flip, 1.0)
+    assert not msw_a2_gap.propagating_2
+    #    Symmetric Branch A1 (V_L1 = V_R2 = V_0): R_A1 = M_0^2 / (E - V_0/2)^2 -> 1 at gap edge |E - V_0/2| -> M_0^+
+    msw_a1 = h_omega_chiral_msw_barrier(energy=10.0, m_1=+1.0, m_2=-1.0, v_l1=15.0, v_r1=0.0, v_l2=0.0, v_r2=15.0)
+    assert_abs_close(msw_a1.r_flip, (1.0 / (10.0 - 7.5)) ** 2, abs_tol=1e-14)
+    #    Exact check of relativistic expansion R_A2 ~ E^2 M_0^2 / (E^2 - V_0^2/4)^2 for small M_0
+    msw_a2_ur = h_omega_chiral_msw_barrier(energy=100.0, m_1=+0.1, m_2=-0.1, v_l1=20.0, v_r1=0.0, v_l2=-20.0, v_r2=0.0)
+    assert_rel_close(msw_a2_ur.r_flip, (100.0 * 0.1 / (100.0**2 - 10.0**2)) ** 2, rel_tol=1e-5)
+    #    Massless Weyl fermions (M_1 = M_2 = 0) are 100% transparent in 1D under both branches
+    msw_m0 = h_omega_chiral_msw_barrier(energy=10.0, m_1=0.0, m_2=0.0, v_l1=6.0, v_r1=0.0, v_l2=0.0, v_r2=6.0)
+    assert_abs_close(msw_m0.r_flip, 0.0, abs_tol=1e-15)
+    assert_abs_close(msw_m0.t_pres, 1.0, abs_tol=1e-15)
+
+    # 3. Type-I seesaw barrier transition: open sterile regime vs closed heavy-seesaw Delta L = 2 regime
+    ss_dirac = h_omega_seesaw_barrier_scattering(energy=5.0, m_d=0.5, m_r=0.0, omega_0=1.0)
+    assert ss_dirac.heavy_channel_open
+    assert_abs_close(ss_dirac.r_to_antinu_at_barrier, 0.0)
+    assert_abs_close(ss_dirac.r_to_antinu_asymp, 0.0)
+    assert_abs_close(ss_dirac.r_to_sterile_at_barrier, (0.5 / 5.0) ** 2)
+
+    ss_open = h_omega_seesaw_barrier_scattering(energy=5.0, m_d=0.5, m_r=2.0, omega_0=1.0)
+    assert ss_open.heavy_channel_open
+    assert_abs_close(ss_open.r_to_antinu_at_barrier, 0.0)
+    assert_abs_close(ss_open.r_to_sterile_at_barrier, (0.5 / 5.0) ** 2)
+
+    ss_heavy = h_omega_seesaw_barrier_scattering(energy=5.0, m_d=0.5, m_r=100.0, omega_0=1.0)
+    assert not ss_heavy.heavy_channel_open
+    # Heavy state closed: Delta L = 2 active antineutrino dominates by (M_R / m_D)^2 = 40000
+    assert_rel_close(ss_heavy.r_to_antinu_asymp / ss_heavy.r_to_sterile_asymp, 4.0e4, rel_tol=1e-3)
+    assert_rel_close(ss_heavy.r_to_antinu_asymp, (ss_heavy.m_light / 5.0) ** 2, rel_tol=1e-4)
+
+    # 4. Quantitative supernova neutrino robustness vs bulk electron/nucleon chirality flip
+    om_1e6 = math.sin(admissible_delta_n(1_000_001))
+    nu_floor = h_omega_oblique_flux_averages(energy=15.0e6, m0=0.05 * om_1e6)
+    nu_bulk = h_omega_oblique_flux_averages(energy=15.0e6, m0=0.05 * 0.5)
+    assert nu_floor.p_flip_flux < 1.0e-26
+    assert nu_bulk.p_flip_flux < 1.0e-15
+    e_bulk = h_omega_oblique_barrier_scattering(energy=1.0, m0=0.511 * 0.5, theta_rad=0.0)
+    n_bulk = h_omega_oblique_barrier_scattering(energy=950.0, m0=939.0 * 0.5, theta_rad=0.0)
+    assert_rel_close(e_bulk.r_flip, 0.06528, rel_tol=1e-3)
+    assert_rel_close(n_bulk.r_flip, 0.2442, rel_tol=1e-3)
+
