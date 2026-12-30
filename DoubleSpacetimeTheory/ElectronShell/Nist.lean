@@ -358,6 +358,177 @@ noncomputable abbrev nist_B_I1 : ℝ := 8.30
 /-- B V I5: 340.2 eV (NIST, nist-b). -/
 noncomputable abbrev nist_B_I5 : ℝ := 340.2
 
+/-- Ba- EA: 0.14462 eV (literature, petrunin1995). -/
+noncomputable abbrev nist_Ba_EA : ℝ := 0.14462
+
+/-- Ba I I1: 5.2116646 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I1 : ℝ := 5.2116646
+
+/-- Ba X I10: 146.52 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I10 : ℝ := 146.52
+
+/-- Ba XI I11: 241.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I11 : ℝ := 241.0
+
+/-- Ba XII I12: 267.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I12 : ℝ := 267.1
+
+/-- Ba XIII I13: 296.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I13 : ℝ := 296.0
+
+/-- Ba XIV I14: 325.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I14 : ℝ := 325.0
+
+/-- Ba XV I15: 354.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I15 : ℝ := 354.0
+
+/-- Ba XVI I16: 390.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I16 : ℝ := 390.0
+
+/-- Ba XVII I17: 422.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I17 : ℝ := 422.0
+
+/-- Ba XVIII I18: 455.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I18 : ℝ := 455.0
+
+/-- Ba XIX I19: 488.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I19 : ℝ := 488.0
+
+/-- Ba II I2: 10.003826 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I2 : ℝ := 10.003826
+
+/-- Ba XX I20: 520.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I20 : ℝ := 520.0
+
+/-- Ba XXI I21: 646.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I21 : ℝ := 646.0
+
+/-- Ba XXII I22: 679.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I22 : ℝ := 679.0
+
+/-- Ba XXIII I23: 717.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I23 : ℝ := 717.0
+
+/-- Ba XXIV I24: 752.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I24 : ℝ := 752.0
+
+/-- Ba XXV I25: 809.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I25 : ℝ := 809.0
+
+/-- Ba XXVI I26: 846.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I26 : ℝ := 846.0
+
+/-- Ba XXVII I27: 935.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I27 : ℝ := 935.0
+
+/-- Ba XXVIII I28: 976.62 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I28 : ℝ := 976.62
+
+/-- Ba XXIX I29: 1695.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I29 : ℝ := 1695.0
+
+/-- Ba III I3: 35.8438 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I3 : ℝ := 35.8438
+
+/-- Ba XXX I30: 1776.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I30 : ℝ := 1776.0
+
+/-- Ba XXXI I31: 1864.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I31 : ℝ := 1864.0
+
+/-- Ba XXXII I32: 1958.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I32 : ℝ := 1958.0
+
+/-- Ba XXXIII I33: 2047.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I33 : ℝ := 2047.0
+
+/-- Ba XXXIV I34: 2142.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I34 : ℝ := 2142.0
+
+/-- Ba XXXV I35: 2256.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I35 : ℝ := 2256.0
+
+/-- Ba XXXVI I36: 2349.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I36 : ℝ := 2349.0
+
+/-- Ba XXXVII I37: 2452.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I37 : ℝ := 2452.0
+
+/-- Ba XXXVIII I38: 2547.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I38 : ℝ := 2547.0
+
+/-- Ba XXXIX I39: 2814.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I39 : ℝ := 2814.0
+
+/-- Ba IV I4: 47.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I4 : ℝ := 47.0
+
+/-- Ba XL I40: 2901.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I40 : ℝ := 2901.0
+
+/-- Ba XLI I41: 2994.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I41 : ℝ := 2994.0
+
+/-- Ba XLII I42: 3081.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I42 : ℝ := 3081.0
+
+/-- Ba XLIII I43: 3266.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I43 : ℝ := 3266.0
+
+/-- Ba XLIV I44: 3363.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I44 : ℝ := 3363.0
+
+/-- Ba XLV I45: 3546.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I45 : ℝ := 3546.0
+
+/-- Ba XLVI I46: 3640.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I46 : ℝ := 3640.0
+
+/-- Ba XLVII I47: 8326.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I47 : ℝ := 8326.0
+
+/-- Ba XLVIII I48: 8565.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I48 : ℝ := 8565.0
+
+/-- Ba XLIX I49: 8831.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I49 : ℝ := 8831.0
+
+/-- Ba V I5: 58.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I5 : ℝ := 58.0
+
+/-- Ba L I50: 9077.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I50 : ℝ := 9077.0
+
+/-- Ba LI I51: 9739.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I51 : ℝ := 9739.0
+
+/-- Ba LII I52: 10023.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I52 : ℝ := 10023.0
+
+/-- Ba LIII I53: 10376.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I53 : ℝ := 10376.0
+
+/-- Ba LIV I54: 10616.42 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I54 : ℝ := 10616.42
+
+/-- Ba LV I55: 43485.37 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I55 : ℝ := 43485.37
+
+/-- Ba LVI I56: 44561.633 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I56 : ℝ := 44561.633
+
+/-- Ba VI I6: 71.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I6 : ℝ := 71.0
+
+/-- Ba VII I7: 86.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I7 : ℝ := 86.0
+
+/-- Ba VIII I8: 101.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I8 : ℝ := 101.0
+
+/-- Ba IX I9: 130.5 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ba_I9 : ℝ := 130.5
+
 /-- Be I I1: 9.323 eV (NIST, nist-be). -/
 noncomputable abbrev nist_Be_I1 : ℝ := 9.323
 

@@ -1,0 +1,512 @@
+[[quantity]]
+id = "Ba_I1"
+ion = "Ba I"
+quantity = "I1"
+value = "5.2116646"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I2"
+ion = "Ba II"
+quantity = "I2"
+value = "10.003826"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I3"
+ion = "Ba III"
+quantity = "I3"
+value = "35.8438"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I4"
+ion = "Ba IV"
+quantity = "I4"
+value = "47.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I5"
+ion = "Ba V"
+quantity = "I5"
+value = "58.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I6"
+ion = "Ba VI"
+quantity = "I6"
+value = "71.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I7"
+ion = "Ba VII"
+quantity = "I7"
+value = "86.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I8"
+ion = "Ba VIII"
+quantity = "I8"
+value = "101.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I9"
+ion = "Ba IX"
+quantity = "I9"
+value = "130.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I10"
+ion = "Ba X"
+quantity = "I10"
+value = "146.52"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I11"
+ion = "Ba XI"
+quantity = "I11"
+value = "241.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I12"
+ion = "Ba XII"
+quantity = "I12"
+value = "267.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I13"
+ion = "Ba XIII"
+quantity = "I13"
+value = "296.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I14"
+ion = "Ba XIV"
+quantity = "I14"
+value = "325.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I15"
+ion = "Ba XV"
+quantity = "I15"
+value = "354.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I16"
+ion = "Ba XVI"
+quantity = "I16"
+value = "390.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I17"
+ion = "Ba XVII"
+quantity = "I17"
+value = "422.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I18"
+ion = "Ba XVIII"
+quantity = "I18"
+value = "455.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I19"
+ion = "Ba XIX"
+quantity = "I19"
+value = "488.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I20"
+ion = "Ba XX"
+quantity = "I20"
+value = "520.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I21"
+ion = "Ba XXI"
+quantity = "I21"
+value = "646.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I22"
+ion = "Ba XXII"
+quantity = "I22"
+value = "679.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I23"
+ion = "Ba XXIII"
+quantity = "I23"
+value = "717.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I24"
+ion = "Ba XXIV"
+quantity = "I24"
+value = "752.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I25"
+ion = "Ba XXV"
+quantity = "I25"
+value = "809.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I26"
+ion = "Ba XXVI"
+quantity = "I26"
+value = "846.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I27"
+ion = "Ba XXVII"
+quantity = "I27"
+value = "935.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I28"
+ion = "Ba XXVIII"
+quantity = "I28"
+value = "976.62"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I29"
+ion = "Ba XXIX"
+quantity = "I29"
+value = "1695.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I30"
+ion = "Ba XXX"
+quantity = "I30"
+value = "1776.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I31"
+ion = "Ba XXXI"
+quantity = "I31"
+value = "1864.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I32"
+ion = "Ba XXXII"
+quantity = "I32"
+value = "1958.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I33"
+ion = "Ba XXXIII"
+quantity = "I33"
+value = "2047.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I34"
+ion = "Ba XXXIV"
+quantity = "I34"
+value = "2142.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I35"
+ion = "Ba XXXV"
+quantity = "I35"
+value = "2256.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I36"
+ion = "Ba XXXVI"
+quantity = "I36"
+value = "2349.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I37"
+ion = "Ba XXXVII"
+quantity = "I37"
+value = "2452.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I38"
+ion = "Ba XXXVIII"
+quantity = "I38"
+value = "2547.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I39"
+ion = "Ba XXXIX"
+quantity = "I39"
+value = "2814.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I40"
+ion = "Ba XL"
+quantity = "I40"
+value = "2901.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I41"
+ion = "Ba XLI"
+quantity = "I41"
+value = "2994.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I42"
+ion = "Ba XLII"
+quantity = "I42"
+value = "3081.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I43"
+ion = "Ba XLIII"
+quantity = "I43"
+value = "3266.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I44"
+ion = "Ba XLIV"
+quantity = "I44"
+value = "3363.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I45"
+ion = "Ba XLV"
+quantity = "I45"
+value = "3546.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I46"
+ion = "Ba XLVI"
+quantity = "I46"
+value = "3640.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I47"
+ion = "Ba XLVII"
+quantity = "I47"
+value = "8326.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I48"
+ion = "Ba XLVIII"
+quantity = "I48"
+value = "8565.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I49"
+ion = "Ba XLIX"
+quantity = "I49"
+value = "8831.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I50"
+ion = "Ba L"
+quantity = "I50"
+value = "9077.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I51"
+ion = "Ba LI"
+quantity = "I51"
+value = "9739.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I52"
+ion = "Ba LII"
+quantity = "I52"
+value = "10023.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I53"
+ion = "Ba LIII"
+quantity = "I53"
+value = "10376.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I54"
+ion = "Ba LIV"
+quantity = "I54"
+value = "10616.42"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I55"
+ion = "Ba LV"
+quantity = "I55"
+value = "43485.37"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_I56"
+ion = "Ba LVI"
+quantity = "I56"
+value = "44561.633"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ba_EA"
+ion = "Ba-"
+quantity = "EA"
+value = "0.14462"
+unit = "eV"
+kind = "literature"
+cite = "petrunin1995"
