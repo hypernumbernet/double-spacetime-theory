@@ -35729,3 +35729,1104 @@ dst = "71697.601"
 method = "Dirac $1s_{1/2}$"
 ref = "Yb_I70"
 summary = false
+
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu-"
+quantity = "EA"
+dst = "-0.16703"
+method = "diffuse RHF ($24s+26p+20d+12f$, $4f^{14} 5d 6s^2 6p$, unbound)"
+ref = "Lu_EA"
+summary = true
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu-"
+quantity = "EA"
+dst = "-0.259"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2} 6s^2 6p_{1/2}$, unbound)"
+ref = "Lu_EA"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu I"
+quantity = "I1"
+dst = "5.632"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d 6s^2$)"
+ref = "Lu_I1"
+summary = true
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu I"
+quantity = "I1"
+dst = "4.451"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d_{3/2} 6s^2$)"
+ref = "Lu_I1"
+summary = true
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu I"
+quantity = "I1"
+dst = "4.363"
+method = "4c DHF + $2\\times 2$ $\\{6s^2,6p^2\\}$ diff. CI"
+ref = "Lu_I1"
+summary = true
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu II"
+quantity = "I2"
+dst = "11.799"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 6s^2$)"
+ref = "Lu_I2"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu II"
+quantity = "I2"
+dst = "12.609"
+method = "4c DHF + Fokker Breit ($4f^{14} 6s^2$)"
+ref = "Lu_I2"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu II"
+quantity = "I2"
+dst = "13.352"
+method = "4c DHF + $2\\times 2$ $4f^{14}\\{6s^2,6p^2\\}$ CI"
+ref = "Lu_I2"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu III"
+quantity = "I3"
+dst = "18.708"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 6s$)"
+ref = "Lu_I3"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu III"
+quantity = "I3"
+dst = "19.961"
+method = "4c DHF + Fokker Breit ($4f^{14} 6s$)"
+ref = "Lu_I3"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu IV"
+quantity = "I4"
+dst = "48.184"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14}$)"
+ref = "Lu_I4"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu IV"
+quantity = "I4"
+dst = "42.019"
+method = "4c DHF + Fokker Breit ($4f^{14}$)"
+ref = "Lu_I4"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu V"
+quantity = "I5"
+dst = "72.271"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13}$)"
+ref = "Lu_I5"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu V"
+quantity = "I5"
+dst = "65.268"
+method = "4c DHF + Fokker Breit ($4f^{13}$ LS-AoC)"
+ref = "Lu_I5"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu VI"
+quantity = "I6"
+dst = "98.290"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{12}$)"
+ref = "Lu_I6"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu VI"
+quantity = "I6"
+dst = "90.529"
+method = "4c DHF + Fokker Breit ($4f^{12}$ LS-AoC)"
+ref = "Lu_I6"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu VII"
+quantity = "I7"
+dst = "126.086"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Lu_I7"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu VII"
+quantity = "I7"
+dst = "116.302"
+method = "4c DHF + Fokker Breit ($4f^{11} 5p^6\\to 4f^{11} 5p^5$)"
+ref = "Lu_I7"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu VIII"
+quantity = "I8"
+dst = "155.539"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Lu_I8"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu VIII"
+quantity = "I8"
+dst = "133.811"
+method = "4c DHF + Fokker Breit ($4f^{11} 5p^5\\to 4f^{11} 5p^4$)"
+ref = "Lu_I8"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu IX"
+quantity = "I9"
+dst = "186.555"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^9$)"
+ref = "Lu_I9"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu IX"
+quantity = "I9"
+dst = "150.567"
+method = "4c DHF + Fokker Breit ($4f^{11} 5p^4\\to 4f^{12} 5p^2$)"
+ref = "Lu_I9"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu X"
+quantity = "I10"
+dst = "219.056"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^8$)"
+ref = "Lu_I10"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu X"
+quantity = "I10"
+dst = "171.465"
+method = "4c DHF + Fokker Breit ($4f^{12} 5p^2\\to 4f^{11} 5p^2$)"
+ref = "Lu_I10"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XI"
+quantity = "I11"
+dst = "252.980"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^7$)"
+ref = "Lu_I11"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XI"
+quantity = "I11"
+dst = "198.480"
+method = "4c DHF + Fokker Breit ($4f^{11} 5p^2\\to 4f^{11} 5p$)"
+ref = "Lu_I11"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XII"
+quantity = "I12"
+dst = "288.274"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^6$)"
+ref = "Lu_I12"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XII"
+quantity = "I12"
+dst = "219.420"
+method = "4c DHF + Fokker Breit ($4f^{11} 5p\\to 4f^{11} 5p^0$)"
+ref = "Lu_I12"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XIII"
+quantity = "I13"
+dst = "324.894"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^5$)"
+ref = "Lu_I13"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XIII"
+quantity = "I13"
+dst = "249.411"
+method = "4c DHF + Fokker Breit ($4f^{11} 5p^0\\to 4f^{10} 5p^0$)"
+ref = "Lu_I13"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XIV"
+quantity = "I14"
+dst = "362.803"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^4$)"
+ref = "Lu_I14"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XIV"
+quantity = "I14"
+dst = "283.177"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p^0\\to 4f^9 5p^0$)"
+ref = "Lu_I14"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XV"
+quantity = "I15"
+dst = "401.967"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^3$)"
+ref = "Lu_I15"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XV"
+quantity = "I15"
+dst = "317.780"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Cd}]\\,4f^9 5p^0\\to 4d^{10} 4f^9 5s$)"
+ref = "Lu_I15"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XVI"
+quantity = "I16"
+dst = "442.357"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^2$)"
+ref = "Lu_I16"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XVI"
+quantity = "I16"
+dst = "341.644"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^9 5s\\to 4d^{10} 4f^9$)"
+ref = "Lu_I16"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XVII"
+quantity = "I17"
+dst = "483.948"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^1$)"
+ref = "Lu_I17"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XVII"
+quantity = "I17"
+dst = "372.458"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^9\\to 4d^{10} 4f^8$)"
+ref = "Lu_I17"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XVIII"
+quantity = "I18"
+dst = "380.840"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^6$)"
+ref = "Lu_I18"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XVIII"
+quantity = "I18"
+dst = "382.001"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Lu_I18"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XVIII"
+quantity = "I18"
+dst = "410.375"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^8\\to 4d^{10} 4f^7$)"
+ref = "Lu_I18"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XIX"
+quantity = "I19"
+dst = "404.006"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^5$)"
+ref = "Lu_I19"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XIX"
+quantity = "I19"
+dst = "449.564"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^7\\to 4d^{10} 4f^6$)"
+ref = "Lu_I19"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XX"
+quantity = "I20"
+dst = "427.498"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^4$)"
+ref = "Lu_I20"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XX"
+quantity = "I20"
+dst = "489.993"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^6\\to 4d^{10} 4f^5$)"
+ref = "Lu_I20"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXI"
+quantity = "I21"
+dst = "451.312"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^3$)"
+ref = "Lu_I21"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXI"
+quantity = "I21"
+dst = "531.638"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^5\\to 4d^{10} 4f^4$)"
+ref = "Lu_I21"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXII"
+quantity = "I22"
+dst = "475.446"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^2$)"
+ref = "Lu_I22"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXII"
+quantity = "I22"
+dst = "574.474"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^4\\to 4d^{10} 4f^3$)"
+ref = "Lu_I22"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXIII"
+quantity = "I23"
+dst = "499.864"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^1$)"
+ref = "Lu_I23"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXIII"
+quantity = "I23"
+dst = "614.718"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^3\\to 4d^{10} 4f_{5/2}^2$)"
+ref = "Lu_I23"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXIV"
+quantity = "I24"
+dst = "554.810"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^2$)"
+ref = "Lu_I24"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXIV"
+quantity = "I24"
+dst = "556.432"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Lu_I24"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXIV"
+quantity = "I24"
+dst = "583.078"
+method = "4c DHF + Fokker Breit ($5s^2\\to 5s$)"
+ref = "Lu_I24"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXIV"
+quantity = "I24"
+dst = "665.707"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}^2\\to 4d^{10} 4f_{5/2}$)"
+ref = "Lu_I24"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXV"
+quantity = "I25"
+dst = "581.574"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^1$)"
+ref = "Lu_I25"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXV"
+quantity = "I25"
+dst = "611.109"
+method = "4c DHF + Fokker Breit ($4d^{10} 5s^1$)"
+ref = "Lu_I25"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXV"
+quantity = "I25"
+dst = "711.646"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}$)"
+ref = "Lu_I25"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXVI"
+quantity = "I26"
+dst = "948.972"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Lu_I26"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXVII"
+quantity = "I27"
+dst = "995.079"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^9$)"
+ref = "Lu_I27"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXVIII"
+quantity = "I28"
+dst = "1041.816"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^8$)"
+ref = "Lu_I28"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXIX"
+quantity = "I29"
+dst = "1089.182"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^7$)"
+ref = "Lu_I29"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXX"
+quantity = "I30"
+dst = "1137.173"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^6$)"
+ref = "Lu_I30"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXI"
+quantity = "I31"
+dst = "1185.788"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^5$)"
+ref = "Lu_I31"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXII"
+quantity = "I32"
+dst = "1235.024"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^4$)"
+ref = "Lu_I32"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXIII"
+quantity = "I33"
+dst = "1284.879"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^3$)"
+ref = "Lu_I33"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXIV"
+quantity = "I34"
+dst = "1335.352"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^2$)"
+ref = "Lu_I34"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXV"
+quantity = "I35"
+dst = "1386.344"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^1$)"
+ref = "Lu_I35"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXVI"
+quantity = "I36"
+dst = "1577.660"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^6$)"
+ref = "Lu_I36"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXVI"
+quantity = "I36"
+dst = "1579.735"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Lu_I36"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXVII"
+quantity = "I37"
+dst = "1627.954"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^5$)"
+ref = "Lu_I37"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXVIII"
+quantity = "I38"
+dst = "1678.695"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^4$)"
+ref = "Lu_I38"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XXXIX"
+quantity = "I39"
+dst = "1729.882"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^3$)"
+ref = "Lu_I39"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XL"
+quantity = "I40"
+dst = "1781.513"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^2$)"
+ref = "Lu_I40"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLI"
+quantity = "I41"
+dst = "1833.535"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^1$)"
+ref = "Lu_I41"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLII"
+quantity = "I42"
+dst = "1955.815"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^2$)"
+ref = "Lu_I42"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLII"
+quantity = "I42"
+dst = "1958.689"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Lu_I42"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLIII"
+quantity = "I43"
+dst = "2010.538"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^1$)"
+ref = "Lu_I43"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLIV"
+quantity = "I44"
+dst = "3611.148"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Lu_I44"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLV"
+quantity = "I45"
+dst = "3731.770"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^9$)"
+ref = "Lu_I45"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLVI"
+quantity = "I46"
+dst = "3853.898"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^8$)"
+ref = "Lu_I46"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLVII"
+quantity = "I47"
+dst = "3977.530"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^7$)"
+ref = "Lu_I47"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLVIII"
+quantity = "I48"
+dst = "4102.660"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^6$)"
+ref = "Lu_I48"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu XLIX"
+quantity = "I49"
+dst = "4229.287"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^5$)"
+ref = "Lu_I49"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu L"
+quantity = "I50"
+dst = "4357.406"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^4$)"
+ref = "Lu_I50"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LI"
+quantity = "I51"
+dst = "4487.015"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^3$)"
+ref = "Lu_I51"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LII"
+quantity = "I52"
+dst = "4618.109"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^2$)"
+ref = "Lu_I52"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LIII"
+quantity = "I53"
+dst = "4750.687"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^1$)"
+ref = "Lu_I53"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LIV"
+quantity = "I54"
+dst = "5101.526"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^6$)"
+ref = "Lu_I54"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LIV"
+quantity = "I54"
+dst = "5105.638"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Lu_I54"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LV"
+quantity = "I55"
+dst = "5216.118"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^5$)"
+ref = "Lu_I55"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LVI"
+quantity = "I56"
+dst = "5331.562"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^4$)"
+ref = "Lu_I56"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LVII"
+quantity = "I57"
+dst = "5447.858"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^3$)"
+ref = "Lu_I57"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LVIII"
+quantity = "I58"
+dst = "5565.007"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^2$)"
+ref = "Lu_I58"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LIX"
+quantity = "I59"
+dst = "5682.933"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^1$)"
+ref = "Lu_I59"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LX"
+quantity = "I60"
+dst = "5905.960"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^2$)"
+ref = "Lu_I60"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LX"
+quantity = "I60"
+dst = "5913.403"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Lu_I60"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXI"
+quantity = "I61"
+dst = "6023.171"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^1$)"
+ref = "Lu_I61"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXII"
+quantity = "I62"
+dst = "14103.318"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^6$)"
+ref = "Lu_I62"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXII"
+quantity = "I62"
+dst = "14103.427"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Lu_I62"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXIII"
+quantity = "I63"
+dst = "14416.324"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^5$)"
+ref = "Lu_I63"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXIV"
+quantity = "I64"
+dst = "14732.121"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^4$)"
+ref = "Lu_I64"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXV"
+quantity = "I65"
+dst = "15050.706"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^3$)"
+ref = "Lu_I65"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXVI"
+quantity = "I66"
+dst = "15372.078"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^2$)"
+ref = "Lu_I66"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXVII"
+quantity = "I67"
+dst = "15696.234"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^1$)"
+ref = "Lu_I67"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXVIII"
+quantity = "I68"
+dst = "16099.767"
+method = "single determinant"
+ref = "Lu_I68"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXVIII"
+quantity = "I68"
+dst = "16127.528"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Lu_I68"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXIX"
+quantity = "I69"
+dst = "16384.649"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^1$)"
+ref = "Lu_I69"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXX"
+quantity = "I70"
+dst = "67382.614"
+method = "6-term Hylleraas + recoil"
+ref = "Lu_I70"
+summary = false
+
+[[row]]
+z = 71
+element = "Lu"
+ion = "Lu LXXI"
+quantity = "I71"
+dst = "73934.795"
+method = "Dirac $1s_{1/2}$"
+ref = "Lu_I71"
+summary = false

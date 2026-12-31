@@ -1,0 +1,647 @@
+[[quantity]]
+id = "Lu_I1"
+ion = "Lu I"
+quantity = "I1"
+value = "5.425871"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I2"
+ion = "Lu II"
+quantity = "I2"
+value = "14.13"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I3"
+ion = "Lu III"
+quantity = "I3"
+value = "20.9594"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I4"
+ion = "Lu IV"
+quantity = "I4"
+value = "45.249"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I5"
+ion = "Lu V"
+quantity = "I5"
+value = "66.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I6"
+ion = "Lu VI"
+quantity = "I6"
+value = "98.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I7"
+ion = "Lu VII"
+quantity = "I7"
+value = "117.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I8"
+ion = "Lu VIII"
+quantity = "I8"
+value = "136.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I9"
+ion = "Lu IX"
+quantity = "I9"
+value = "159.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I10"
+ion = "Lu X"
+quantity = "I10"
+value = "185.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I11"
+ion = "Lu XI"
+quantity = "I11"
+value = "205.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I12"
+ion = "Lu XII"
+quantity = "I12"
+value = "238.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I13"
+ion = "Lu XIII"
+quantity = "I13"
+value = "276.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I14"
+ion = "Lu XIV"
+quantity = "I14"
+value = "305.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I15"
+ion = "Lu XV"
+quantity = "I15"
+value = "328.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I16"
+ion = "Lu XVI"
+quantity = "I16"
+value = "361.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I17"
+ion = "Lu XVII"
+quantity = "I17"
+value = "399.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I18"
+ion = "Lu XVIII"
+quantity = "I18"
+value = "438.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I19"
+ion = "Lu XIX"
+quantity = "I19"
+value = "476.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I20"
+ion = "Lu XX"
+quantity = "I20"
+value = "517.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I21"
+ion = "Lu XXI"
+quantity = "I21"
+value = "555.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I22"
+ion = "Lu XXII"
+quantity = "I22"
+value = "595.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I23"
+ion = "Lu XXIII"
+quantity = "I23"
+value = "635.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I24"
+ion = "Lu XXIV"
+quantity = "I24"
+value = "673.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I25"
+ion = "Lu XXV"
+quantity = "I25"
+value = "713.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I26"
+ion = "Lu XXVI"
+quantity = "I26"
+value = "941.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I27"
+ion = "Lu XXVII"
+quantity = "I27"
+value = "985.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I28"
+ion = "Lu XXVIII"
+quantity = "I28"
+value = "1032.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I29"
+ion = "Lu XXIX"
+quantity = "I29"
+value = "1081.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I30"
+ion = "Lu XXX"
+quantity = "I30"
+value = "1130.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I31"
+ion = "Lu XXXI"
+quantity = "I31"
+value = "1178.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I32"
+ion = "Lu XXXII"
+quantity = "I32"
+value = "1242.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I33"
+ion = "Lu XXXIII"
+quantity = "I33"
+value = "1292.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I34"
+ion = "Lu XXXIV"
+quantity = "I34"
+value = "1345.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I35"
+ion = "Lu XXXV"
+quantity = "I35"
+value = "1395.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I36"
+ion = "Lu XXXVI"
+quantity = "I36"
+value = "1591.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I37"
+ion = "Lu XXXVII"
+quantity = "I37"
+value = "1641.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I38"
+ion = "Lu XXXVIII"
+quantity = "I38"
+value = "1696.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I39"
+ion = "Lu XXXIX"
+quantity = "I39"
+value = "1747.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I40"
+ion = "Lu XL"
+quantity = "I40"
+value = "1875.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I41"
+ion = "Lu XLI"
+quantity = "I41"
+value = "1933.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I42"
+ion = "Lu XLII"
+quantity = "I42"
+value = "2067.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I43"
+ion = "Lu XLIII"
+quantity = "I43"
+value = "2125.5"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I44"
+ion = "Lu XLIV"
+quantity = "I44"
+value = "3590.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I45"
+ion = "Lu XLV"
+quantity = "I45"
+value = "3706.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I46"
+ion = "Lu XLVI"
+quantity = "I46"
+value = "3828.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I47"
+ion = "Lu XLVII"
+quantity = "I47"
+value = "3960.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I48"
+ion = "Lu XLVIII"
+quantity = "I48"
+value = "4086.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I49"
+ion = "Lu XLIX"
+quantity = "I49"
+value = "4211.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I50"
+ion = "Lu L"
+quantity = "I50"
+value = "4403.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I51"
+ion = "Lu LI"
+quantity = "I51"
+value = "4532.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I52"
+ion = "Lu LII"
+quantity = "I52"
+value = "4673.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I53"
+ion = "Lu LIII"
+quantity = "I53"
+value = "4803.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I54"
+ion = "Lu LIV"
+quantity = "I54"
+value = "5168.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I55"
+ion = "Lu LV"
+quantity = "I55"
+value = "5282.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I56"
+ion = "Lu LVI"
+quantity = "I56"
+value = "5408.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I57"
+ion = "Lu LVII"
+quantity = "I57"
+value = "5525.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I58"
+ion = "Lu LVIII"
+quantity = "I58"
+value = "5937.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I59"
+ion = "Lu LIX"
+quantity = "I59"
+value = "6070.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I60"
+ion = "Lu LX"
+quantity = "I60"
+value = "6326.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I61"
+ion = "Lu LXI"
+quantity = "I61"
+value = "6452.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I62"
+ion = "Lu LXII"
+quantity = "I62"
+value = "14228.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I63"
+ion = "Lu LXIII"
+quantity = "I63"
+value = "14542.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I64"
+ion = "Lu LXIV"
+quantity = "I64"
+value = "14890.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I65"
+ion = "Lu LXV"
+quantity = "I65"
+value = "15211.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I66"
+ion = "Lu LXVI"
+quantity = "I66"
+value = "16731.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I67"
+ion = "Lu LXVII"
+quantity = "I67"
+value = "17118.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I68"
+ion = "Lu LXVIII"
+quantity = "I68"
+value = "17607.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I69"
+ion = "Lu LXIX"
+quantity = "I69"
+value = "17928.05"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I70"
+ion = "Lu LXX"
+quantity = "I70"
+value = "72322.91"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_I71"
+ion = "Lu LXXI"
+quantity = "I71"
+value = "73804.35"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Lu_EA"
+ion = "Lu-"
+quantity = "EA"
+value = "0.23882"
+unit = "eV"
+kind = "literature"
+cite = "ning2022"
