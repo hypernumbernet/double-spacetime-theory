@@ -37950,3 +37950,1123 @@ dst = "76215.485"
 method = "Dirac $1s_{1/2}$"
 ref = "Hf_I72"
 summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta-"
+quantity = "EA"
+dst = "+0.352"
+method = "NR ETG ($c=5000$, $4f^{14} 5d^4 6s^2$)"
+ref = "Ta_EA"
+summary = true
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta-"
+quantity = "EA"
+dst = "-0.255"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^3 6s^2 6p_{1/2}$, unbound)"
+ref = "Ta_EA"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta-"
+quantity = "EA"
+dst = "-0.956"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 6s^2$, unbound)"
+ref = "Ta_EA"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta I"
+quantity = "I1"
+dst = "5.731"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^3 6s^2$)"
+ref = "Ta_I1"
+summary = true
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta I"
+quantity = "I1"
+dst = "6.491"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d_{3/2}^3 6s^2$)"
+ref = "Ta_I1"
+summary = true
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta I"
+quantity = "I1"
+dst = "7.152"
+method = "4c DHF + $2\\times 2$ $4f^{14} 5d^3\\{6s^2,6p^2\\}$ CI"
+ref = "Ta_I1"
+summary = true
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta II"
+quantity = "I2"
+dst = "12.154"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^3 6s$)"
+ref = "Ta_I2"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta II"
+quantity = "I2"
+dst = "13.408"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^3 6s\\to 5d_{3/2}^3$)"
+ref = "Ta_I2"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta III"
+quantity = "I3"
+dst = "23.215"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^3$)"
+ref = "Ta_I3"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta III"
+quantity = "I3"
+dst = "22.703"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^3$)"
+ref = "Ta_I3"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta IV"
+quantity = "I4"
+dst = "35.065"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^2$)"
+ref = "Ta_I4"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta IV"
+quantity = "I4"
+dst = "34.399"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^2$)"
+ref = "Ta_I4"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta V"
+quantity = "I5"
+dst = "47.913"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^1$)"
+ref = "Ta_I5"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta V"
+quantity = "I5"
+dst = "47.124"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^1$)"
+ref = "Ta_I5"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta VI"
+quantity = "I6"
+dst = "100.023"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14}$)"
+ref = "Ta_I6"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta VI"
+quantity = "I6"
+dst = "90.756"
+method = "4c DHF + Fokker Breit ($4f^{14}$)"
+ref = "Ta_I6"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta VII"
+quantity = "I7"
+dst = "128.371"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13}$)"
+ref = "Ta_I7"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta VII"
+quantity = "I7"
+dst = "118.067"
+method = "4c DHF + Fokker Breit ($4f^{13}$)"
+ref = "Ta_I7"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta VIII"
+quantity = "I8"
+dst = "158.392"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{12}$)"
+ref = "Ta_I8"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta VIII"
+quantity = "I8"
+dst = "138.027"
+method = "4c DHF + Fokker Breit ($4f^{12} 5p^6\\to 4f^{13} 5p^4$)"
+ref = "Ta_I8"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta IX"
+quantity = "I9"
+dst = "189.992"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Ta_I9"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta IX"
+quantity = "I9"
+dst = "155.430"
+method = "4c DHF + Fokker Breit ($4f^{13} 5p^4\\to 4f^{13} 5p^3$)"
+ref = "Ta_I9"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta X"
+quantity = "I10"
+dst = "223.094"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Ta_I10"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta X"
+quantity = "I10"
+dst = "174.309"
+method = "4c DHF + Fokker Breit ($4f^{13} 5p^3\\to 4f^{13} 5p^2$)"
+ref = "Ta_I10"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XI"
+quantity = "I11"
+dst = "257.634"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^9$)"
+ref = "Ta_I11"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XI"
+quantity = "I11"
+dst = "204.187"
+method = "4c DHF + Fokker Breit ($4f^{13} 5p^2\\to 4f^{12} 5p^2$)"
+ref = "Ta_I11"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XII"
+quantity = "I12"
+dst = "293.559"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^8$)"
+ref = "Ta_I12"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XII"
+quantity = "I12"
+dst = "226.062"
+method = "4c DHF + Fokker Breit ($4f^{12} 5p^2\\to 4f^{13} 5p^0$)"
+ref = "Ta_I12"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XIII"
+quantity = "I13"
+dst = "330.821"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^7$)"
+ref = "Ta_I13"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XIII"
+quantity = "I13"
+dst = "252.734"
+method = "4c DHF + Fokker Breit ($4f^{13} 5p^0\\to 4f^{12} 5p^0$)"
+ref = "Ta_I13"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XIV"
+quantity = "I14"
+dst = "369.381"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^6$)"
+ref = "Ta_I14"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XIV"
+quantity = "I14"
+dst = "286.764"
+method = "4c DHF + Fokker Breit ($4f^{12} 5p^0\\to 4f^{11} 5p^0$)"
+ref = "Ta_I14"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XV"
+quantity = "I15"
+dst = "409.205"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^5$)"
+ref = "Ta_I15"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XV"
+quantity = "I15"
+dst = "322.185"
+method = "4c DHF + Fokker Breit ($4f^{11} 5p^0\\to 4f^{10} 5p^0$)"
+ref = "Ta_I15"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XVI"
+quantity = "I16"
+dst = "450.265"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^4$)"
+ref = "Ta_I16"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XVI"
+quantity = "I16"
+dst = "354.758"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p^0\\to 4f^{10} 5s^1$)"
+ref = "Ta_I16"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XVII"
+quantity = "I17"
+dst = "492.535"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^3$)"
+ref = "Ta_I17"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XVII"
+quantity = "I17"
+dst = "379.765"
+method = "4c DHF + Fokker Breit ($4f^{10} 5s^1\\to 4f^{10}$)"
+ref = "Ta_I17"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XVIII"
+quantity = "I18"
+dst = "535.994"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^2$)"
+ref = "Ta_I18"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XVIII"
+quantity = "I18"
+dst = "415.660"
+method = "4c DHF + Fokker Breit ($4f^{10}\\to 4f^9$)"
+ref = "Ta_I18"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XIX"
+quantity = "I19"
+dst = "580.622"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^1$)"
+ref = "Ta_I19"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XIX"
+quantity = "I19"
+dst = "455.103"
+method = "4c DHF + Fokker Breit ($4f^9\\to 4f^8$)"
+ref = "Ta_I19"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XX"
+quantity = "I20"
+dst = "446.967"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^6$)"
+ref = "Ta_I20"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XX"
+quantity = "I20"
+dst = "495.778"
+method = "4c DHF + Fokker Breit ($4f^8\\to 4f^7$)"
+ref = "Ta_I20"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XX"
+quantity = "I20"
+dst = "447.377"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Ta_I20"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXI"
+quantity = "I21"
+dst = "471.539"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^5$)"
+ref = "Ta_I21"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXI"
+quantity = "I21"
+dst = "537.659"
+method = "4c DHF + Fokker Breit ($4f^7\\to 4f^6$)"
+ref = "Ta_I21"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXII"
+quantity = "I22"
+dst = "496.429"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^4$)"
+ref = "Ta_I22"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXII"
+quantity = "I22"
+dst = "588.391"
+method = "4c DHF + Fokker Breit ($4f^6\\to 4f^5$)"
+ref = "Ta_I22"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXIII"
+quantity = "I23"
+dst = "521.634"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^3$)"
+ref = "Ta_I23"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXIII"
+quantity = "I23"
+dst = "632.796"
+method = "4c DHF + Fokker Breit ($4f^5\\to 4f^4$)"
+ref = "Ta_I23"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXIV"
+quantity = "I24"
+dst = "547.152"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^2$)"
+ref = "Ta_I24"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXIV"
+quantity = "I24"
+dst = "678.336"
+method = "4c DHF + Fokker Breit ($4f^4\\to 4f^3$)"
+ref = "Ta_I24"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXV"
+quantity = "I25"
+dst = "572.980"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^1$)"
+ref = "Ta_I25"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXV"
+quantity = "I25"
+dst = "724.997"
+method = "4c DHF + Fokker Breit ($4f^3\\to 4f^2$)"
+ref = "Ta_I25"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXVI"
+quantity = "I26"
+dst = "631.543"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^2$)"
+ref = "Ta_I26"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXVI"
+quantity = "I26"
+dst = "772.763"
+method = "4c DHF + Fokker Breit ($4f^2\\to 4f^1$)"
+ref = "Ta_I26"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXVI"
+quantity = "I26"
+dst = "633.216"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Ta_I26"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXVII"
+quantity = "I27"
+dst = "659.703"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^1$)"
+ref = "Ta_I27"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXVII"
+quantity = "I27"
+dst = "821.623"
+method = "4c DHF + Fokker Breit ($4f^1\\to 4d^{10}$)"
+ref = "Ta_I27"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXVIII"
+quantity = "I28"
+dst = "1072.721"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Ta_I28"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXIX"
+quantity = "I29"
+dst = "1121.186"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^9$)"
+ref = "Ta_I29"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXX"
+quantity = "I30"
+dst = "1170.277"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^8$)"
+ref = "Ta_I30"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXI"
+quantity = "I31"
+dst = "1219.990"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^7$)"
+ref = "Ta_I31"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXII"
+quantity = "I32"
+dst = "1270.323"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^6$)"
+ref = "Ta_I32"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXIII"
+quantity = "I33"
+dst = "1321.274"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^5$)"
+ref = "Ta_I33"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXIV"
+quantity = "I34"
+dst = "1372.839"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^4$)"
+ref = "Ta_I34"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXV"
+quantity = "I35"
+dst = "1425.018"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^3$)"
+ref = "Ta_I35"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXVI"
+quantity = "I36"
+dst = "1477.807"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^2$)"
+ref = "Ta_I36"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXVII"
+quantity = "I37"
+dst = "1531.207"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^1$)"
+ref = "Ta_I37"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXVIII"
+quantity = "I38"
+dst = "1731.314"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^6$)"
+ref = "Ta_I38"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXVIII"
+quantity = "I38"
+dst = "1732.045"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Ta_I38"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XXXIX"
+quantity = "I39"
+dst = "1783.680"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^5$)"
+ref = "Ta_I39"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XL"
+quantity = "I40"
+dst = "1836.491"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^4$)"
+ref = "Ta_I40"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLI"
+quantity = "I41"
+dst = "1889.745"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^3$)"
+ref = "Ta_I41"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLII"
+quantity = "I42"
+dst = "1943.440"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^2$)"
+ref = "Ta_I42"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLIII"
+quantity = "I43"
+dst = "1997.577"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^1$)"
+ref = "Ta_I43"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLIV"
+quantity = "I44"
+dst = "2125.058"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^2$)"
+ref = "Ta_I44"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLIV"
+quantity = "I44"
+dst = "2128.016"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Ta_I44"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLV"
+quantity = "I45"
+dst = "2181.852"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^1$)"
+ref = "Ta_I45"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLVI"
+quantity = "I46"
+dst = "3916.806"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Ta_I46"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLVII"
+quantity = "I47"
+dst = "4042.031"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^9$)"
+ref = "Ta_I47"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLVIII"
+quantity = "I48"
+dst = "4168.759"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^8$)"
+ref = "Ta_I48"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta XLIX"
+quantity = "I49"
+dst = "4296.986"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^7$)"
+ref = "Ta_I49"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta L"
+quantity = "I50"
+dst = "4426.708"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^6$)"
+ref = "Ta_I50"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LI"
+quantity = "I51"
+dst = "4557.922"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^5$)"
+ref = "Ta_I51"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LII"
+quantity = "I52"
+dst = "4690.625"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^4$)"
+ref = "Ta_I52"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LIII"
+quantity = "I53"
+dst = "4824.812"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^3$)"
+ref = "Ta_I53"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LIV"
+quantity = "I54"
+dst = "4960.482"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^2$)"
+ref = "Ta_I54"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LV"
+quantity = "I55"
+dst = "5097.631"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^1$)"
+ref = "Ta_I55"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LVI"
+quantity = "I56"
+dst = "5460.203"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^6$)"
+ref = "Ta_I56"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LVI"
+quantity = "I56"
+dst = "5461.669"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Ta_I56"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LVII"
+quantity = "I57"
+dst = "5578.557"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^5$)"
+ref = "Ta_I57"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LVIII"
+quantity = "I58"
+dst = "5697.764"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^4$)"
+ref = "Ta_I58"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LIX"
+quantity = "I59"
+dst = "5817.821"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^3$)"
+ref = "Ta_I59"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LX"
+quantity = "I60"
+dst = "5938.730"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^2$)"
+ref = "Ta_I60"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXI"
+quantity = "I61"
+dst = "6060.490"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^1$)"
+ref = "Ta_I61"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXII"
+quantity = "I62"
+dst = "6290.618"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^2$)"
+ref = "Ta_I62"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXII"
+quantity = "I62"
+dst = "6298.271"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Ta_I62"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXIII"
+quantity = "I63"
+dst = "6411.463"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^1$)"
+ref = "Ta_I63"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXIV"
+quantity = "I64"
+dst = "14993.846"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^6$)"
+ref = "Ta_I64"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXIV"
+quantity = "I64"
+dst = "14993.880"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Ta_I64"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXV"
+quantity = "I65"
+dst = "15316.360"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^5$)"
+ref = "Ta_I65"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXVI"
+quantity = "I66"
+dst = "15641.664"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^4$)"
+ref = "Ta_I66"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXVII"
+quantity = "I67"
+dst = "15969.755"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^3$)"
+ref = "Ta_I67"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXVIII"
+quantity = "I68"
+dst = "16300.632"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^2$)"
+ref = "Ta_I68"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXIX"
+quantity = "I69"
+dst = "16634.292"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^1$)"
+ref = "Ta_I69"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXX"
+quantity = "I70"
+dst = "17049.537"
+method = "single determinant"
+ref = "Ta_I70"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXX"
+quantity = "I70"
+dst = "17078.077"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ta_I70"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXXI"
+quantity = "I71"
+dst = "17342.614"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^1$)"
+ref = "Ta_I71"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXXII"
+quantity = "I72"
+dst = "71267.013"
+method = "6-term Hylleraas + recoil"
+ref = "Ta_I72"
+summary = false
+
+[[row]]
+z = 73
+element = "Ta"
+ion = "Ta LXXIII"
+quantity = "I73"
+dst = "78540.348"
+method = "Dirac $1s_{1/2}$"
+ref = "Ta_I73"
+summary = false

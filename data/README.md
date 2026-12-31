@@ -75,6 +75,7 @@
 | Yb | 追加済み | `nist/yb.toml`（`Yb_I1`–`Yb_I70`、EA は非束縛のため行なし） |
 | Lu | 追加済み | `nist/lu.toml`（`Lu_I1`–`Lu_I71`, `Lu_EA`） |
 | Hf | 追加済み | `nist/hf.toml`（`Hf_I1`–`Hf_I72`, `Hf_EA`） |
+| Ta | 追加済み | `nist/ta.toml`（`Ta_I1`–`Ta_I73`, `Ta_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。

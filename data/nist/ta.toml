@@ -1,0 +1,668 @@
+# Tantalum (Z = 73) reference ionization energies and electron affinity.
+# Single source of truth for Lean, TeX, and Python.
+
+[[quantity]]
+id = "Ta_I1"
+ion = "Ta I"
+quantity = "I1"
+value = "7.549571"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I2"
+ion = "Ta II"
+quantity = "I2"
+value = "16.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I3"
+ion = "Ta III"
+quantity = "I3"
+value = "23.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I4"
+ion = "Ta IV"
+quantity = "I4"
+value = "35.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I5"
+ion = "Ta V"
+quantity = "I5"
+value = "48.272"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I6"
+ion = "Ta VI"
+quantity = "I6"
+value = "94.01"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I7"
+ion = "Ta VII"
+quantity = "I7"
+value = "119.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I8"
+ion = "Ta VIII"
+quantity = "I8"
+value = "139.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I9"
+ion = "Ta IX"
+quantity = "I9"
+value = "159.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I10"
+ion = "Ta X"
+quantity = "I10"
+value = "180.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I11"
+ion = "Ta XI"
+quantity = "I11"
+value = "213.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I12"
+ion = "Ta XII"
+quantity = "I12"
+value = "235.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I13"
+ion = "Ta XIII"
+quantity = "I13"
+value = "262.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I14"
+ion = "Ta XIV"
+quantity = "I14"
+value = "304.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I15"
+ion = "Ta XV"
+quantity = "I15"
+value = "338.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I16"
+ion = "Ta XVI"
+quantity = "I16"
+value = "363.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I17"
+ion = "Ta XVII"
+quantity = "I17"
+value = "396.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I18"
+ion = "Ta XVIII"
+quantity = "I18"
+value = "439.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I19"
+ion = "Ta XIX"
+quantity = "I19"
+value = "482.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I20"
+ion = "Ta XX"
+quantity = "I20"
+value = "530.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I21"
+ion = "Ta XXI"
+quantity = "I21"
+value = "570.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I22"
+ion = "Ta XXII"
+quantity = "I22"
+value = "610.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I23"
+ion = "Ta XXIII"
+quantity = "I23"
+value = "660.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I24"
+ion = "Ta XXIV"
+quantity = "I24"
+value = "700.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I25"
+ion = "Ta XXV"
+quantity = "I25"
+value = "750.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I26"
+ion = "Ta XXVI"
+quantity = "I26"
+value = "790.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I27"
+ion = "Ta XXVII"
+quantity = "I27"
+value = "832.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I28"
+ion = "Ta XXVIII"
+quantity = "I28"
+value = "1064.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I29"
+ion = "Ta XXIX"
+quantity = "I29"
+value = "1110.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I30"
+ion = "Ta XXX"
+quantity = "I30"
+value = "1160.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I31"
+ion = "Ta XXXI"
+quantity = "I31"
+value = "1211.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I32"
+ion = "Ta XXXII"
+quantity = "I32"
+value = "1262.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I33"
+ion = "Ta XXXIII"
+quantity = "I33"
+value = "1313.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I34"
+ion = "Ta XXXIV"
+quantity = "I34"
+value = "1382.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I35"
+ion = "Ta XXXV"
+quantity = "I35"
+value = "1434.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I36"
+ion = "Ta XXXVI"
+quantity = "I36"
+value = "1490.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I37"
+ion = "Ta XXXVII"
+quantity = "I37"
+value = "1542.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I38"
+ion = "Ta XXXVIII"
+quantity = "I38"
+value = "1748.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I39"
+ion = "Ta XXXIX"
+quantity = "I39"
+value = "1799.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I40"
+ion = "Ta XL"
+quantity = "I40"
+value = "1857.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I41"
+ion = "Ta XLI"
+quantity = "I41"
+value = "1910.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I42"
+ion = "Ta XLII"
+quantity = "I42"
+value = "2053.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I43"
+ion = "Ta XLIII"
+quantity = "I43"
+value = "2113.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I44"
+ion = "Ta XLIV"
+quantity = "I44"
+value = "2254.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I45"
+ion = "Ta XLV"
+quantity = "I45"
+value = "2314.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I46"
+ion = "Ta XLVI"
+quantity = "I46"
+value = "3898.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I47"
+ion = "Ta XLVII"
+quantity = "I47"
+value = "4014.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I48"
+ion = "Ta XLVIII"
+quantity = "I48"
+value = "4143.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I49"
+ion = "Ta XLIX"
+quantity = "I49"
+value = "4278.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I50"
+ion = "Ta L"
+quantity = "I50"
+value = "4410.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I51"
+ion = "Ta LI"
+quantity = "I51"
+value = "4537.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I52"
+ion = "Ta LII"
+quantity = "I52"
+value = "4745.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I53"
+ion = "Ta LIII"
+quantity = "I53"
+value = "4877.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I54"
+ion = "Ta LIV"
+quantity = "I54"
+value = "5024.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I55"
+ion = "Ta LV"
+quantity = "I55"
+value = "5159.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I56"
+ion = "Ta LVI"
+quantity = "I56"
+value = "5537.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I57"
+ion = "Ta LVII"
+quantity = "I57"
+value = "5655.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I58"
+ion = "Ta LVIII"
+quantity = "I58"
+value = "5785.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I59"
+ion = "Ta LIX"
+quantity = "I59"
+value = "5907.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I60"
+ion = "Ta LX"
+quantity = "I60"
+value = "6364.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I61"
+ion = "Ta LXI"
+quantity = "I61"
+value = "6502.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I62"
+ion = "Ta LXII"
+quantity = "I62"
+value = "6769.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I63"
+ion = "Ta LXIII"
+quantity = "I63"
+value = "6900.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I64"
+ion = "Ta LXIV"
+quantity = "I64"
+value = "15137.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I65"
+ion = "Ta LXV"
+quantity = "I65"
+value = "15461.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I66"
+ion = "Ta LXVI"
+quantity = "I66"
+value = "15821.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I67"
+ion = "Ta LXVII"
+quantity = "I67"
+value = "16153.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I68"
+ion = "Ta LXVIII"
+quantity = "I68"
+value = "17844.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I69"
+ion = "Ta LXIX"
+quantity = "I69"
+value = "18247.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I70"
+ion = "Ta LXX"
+quantity = "I70"
+value = "18756.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I71"
+ion = "Ta LXXI"
+quantity = "I71"
+value = "19088.51"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I72"
+ion = "Ta LXXII"
+quantity = "I72"
+value = "76852.02"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_I73"
+ion = "Ta LXXIII"
+quantity = "I73"
+value = "78394.63"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ta_EA"
+ion = "Ta-"
+quantity = "EA"
+value = "0.328859"
+unit = "eV"
+kind = "literature"
+cite = "tang2022"

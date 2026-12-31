@@ -6442,6 +6442,228 @@ noncomputable abbrev nist_Sr_I8 : ℝ := 121.21
 /-- Sr IX I9: 158.33 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Sr_I9 : ℝ := 158.33
 
+/-- Ta- EA: 0.328859 eV (literature, tang2022). -/
+noncomputable abbrev nist_Ta_EA : ℝ := 0.328859
+
+/-- Ta I I1: 7.549571 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I1 : ℝ := 7.549571
+
+/-- Ta X I10: 180.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I10 : ℝ := 180.0
+
+/-- Ta XI I11: 213.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I11 : ℝ := 213.0
+
+/-- Ta XII I12: 235.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I12 : ℝ := 235.0
+
+/-- Ta XIII I13: 262.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I13 : ℝ := 262.0
+
+/-- Ta XIV I14: 304.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I14 : ℝ := 304.0
+
+/-- Ta XV I15: 338.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I15 : ℝ := 338.0
+
+/-- Ta XVI I16: 363.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I16 : ℝ := 363.0
+
+/-- Ta XVII I17: 396.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I17 : ℝ := 396.0
+
+/-- Ta XVIII I18: 439.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I18 : ℝ := 439.0
+
+/-- Ta XIX I19: 482.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I19 : ℝ := 482.0
+
+/-- Ta II I2: 16.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I2 : ℝ := 16.2
+
+/-- Ta XX I20: 530.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I20 : ℝ := 530.0
+
+/-- Ta XXI I21: 570.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I21 : ℝ := 570.0
+
+/-- Ta XXII I22: 610.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I22 : ℝ := 610.0
+
+/-- Ta XXIII I23: 660.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I23 : ℝ := 660.0
+
+/-- Ta XXIV I24: 700.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I24 : ℝ := 700.0
+
+/-- Ta XXV I25: 750.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I25 : ℝ := 750.0
+
+/-- Ta XXVI I26: 790.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I26 : ℝ := 790.0
+
+/-- Ta XXVII I27: 832.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I27 : ℝ := 832.0
+
+/-- Ta XXVIII I28: 1064.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I28 : ℝ := 1064.0
+
+/-- Ta XXIX I29: 1110.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I29 : ℝ := 1110.0
+
+/-- Ta III I3: 23.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I3 : ℝ := 23.1
+
+/-- Ta XXX I30: 1160.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I30 : ℝ := 1160.0
+
+/-- Ta XXXI I31: 1211.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I31 : ℝ := 1211.0
+
+/-- Ta XXXII I32: 1262.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I32 : ℝ := 1262.0
+
+/-- Ta XXXIII I33: 1313.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I33 : ℝ := 1313.0
+
+/-- Ta XXXIV I34: 1382.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I34 : ℝ := 1382.0
+
+/-- Ta XXXV I35: 1434.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I35 : ℝ := 1434.0
+
+/-- Ta XXXVI I36: 1490.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I36 : ℝ := 1490.0
+
+/-- Ta XXXVII I37: 1542.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I37 : ℝ := 1542.0
+
+/-- Ta XXXVIII I38: 1748.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I38 : ℝ := 1748.0
+
+/-- Ta XXXIX I39: 1799.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I39 : ℝ := 1799.0
+
+/-- Ta IV I4: 35.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I4 : ℝ := 35.0
+
+/-- Ta XL I40: 1857.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I40 : ℝ := 1857.0
+
+/-- Ta XLI I41: 1910.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I41 : ℝ := 1910.0
+
+/-- Ta XLII I42: 2053.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I42 : ℝ := 2053.0
+
+/-- Ta XLIII I43: 2113.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I43 : ℝ := 2113.0
+
+/-- Ta XLIV I44: 2254.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I44 : ℝ := 2254.0
+
+/-- Ta XLV I45: 2314.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I45 : ℝ := 2314.7
+
+/-- Ta XLVI I46: 3898.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I46 : ℝ := 3898.7
+
+/-- Ta XLVII I47: 4014.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I47 : ℝ := 4014.0
+
+/-- Ta XLVIII I48: 4143.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I48 : ℝ := 4143.0
+
+/-- Ta XLIX I49: 4278.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I49 : ℝ := 4278.0
+
+/-- Ta V I5: 48.272 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I5 : ℝ := 48.272
+
+/-- Ta L I50: 4410.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I50 : ℝ := 4410.0
+
+/-- Ta LI I51: 4537.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I51 : ℝ := 4537.0
+
+/-- Ta LII I52: 4745.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I52 : ℝ := 4745.0
+
+/-- Ta LIII I53: 4877.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I53 : ℝ := 4877.0
+
+/-- Ta LIV I54: 5024.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I54 : ℝ := 5024.0
+
+/-- Ta LV I55: 5159.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I55 : ℝ := 5159.0
+
+/-- Ta LVI I56: 5537.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I56 : ℝ := 5537.0
+
+/-- Ta LVII I57: 5655.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I57 : ℝ := 5655.0
+
+/-- Ta LVIII I58: 5785.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I58 : ℝ := 5785.0
+
+/-- Ta LIX I59: 5907.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I59 : ℝ := 5907.0
+
+/-- Ta VI I6: 94.01 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I6 : ℝ := 94.01
+
+/-- Ta LX I60: 6364.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I60 : ℝ := 6364.0
+
+/-- Ta LXI I61: 6502.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I61 : ℝ := 6502.0
+
+/-- Ta LXII I62: 6769.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I62 : ℝ := 6769.0
+
+/-- Ta LXIII I63: 6900.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I63 : ℝ := 6900.0
+
+/-- Ta LXIV I64: 15137.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I64 : ℝ := 15137.0
+
+/-- Ta LXV I65: 15461.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I65 : ℝ := 15461.0
+
+/-- Ta LXVI I66: 15821.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I66 : ℝ := 15821.0
+
+/-- Ta LXVII I67: 16153.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I67 : ℝ := 16153.0
+
+/-- Ta LXVIII I68: 17844.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I68 : ℝ := 17844.0
+
+/-- Ta LXIX I69: 18247.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I69 : ℝ := 18247.0
+
+/-- Ta VII I7: 119.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I7 : ℝ := 119.0
+
+/-- Ta LXX I70: 18756.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I70 : ℝ := 18756.0
+
+/-- Ta LXXI I71: 19088.51 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I71 : ℝ := 19088.51
+
+/-- Ta LXXII I72: 76852.02 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I72 : ℝ := 76852.02
+
+/-- Ta LXXIII I73: 78394.63 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I73 : ℝ := 78394.63
+
+/-- Ta VIII I8: 139.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I8 : ℝ := 139.0
+
+/-- Ta IX I9: 159.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Ta_I9 : ℝ := 159.0
+
 /-- Tb- EA: 0.13131 eV (literature, ning2022). -/
 noncomputable abbrev nist_Tb_EA : ℝ := 0.13131
 
