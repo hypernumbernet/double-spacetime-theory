@@ -61,6 +61,7 @@
 | Ba | 追加済み | `nist/ba.toml`（`Ba_I1`–`Ba_I56`, `Ba_EA`） |
 | La | 追加済み | `nist/la.toml`（`La_I1`–`La_I57`, `La_EA`） |
 | Ce | 追加済み | `nist/ce.toml`（`Ce_I1`–`Ce_I58`, `Ce_EA`） |
+| Pr | 追加済み | `nist/pr.toml`（`Pr_I1`–`Pr_I59`, `Pr_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。
