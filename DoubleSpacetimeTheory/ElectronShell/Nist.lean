@@ -2596,6 +2596,225 @@ noncomputable abbrev nist_He_I1 : ℝ := 24.587387
 /-- He II I2: 54.417760 eV (NIST, nist-he). -/
 noncomputable abbrev nist_He_I2 : ℝ := 54.417760
 
+/-- Hf- EA: 0.1780 eV (literature, ning2022). -/
+noncomputable abbrev nist_Hf_EA : ℝ := 0.1780
+
+/-- Hf I I1: 6.825070 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I1 : ℝ := 6.825070
+
+/-- Hf X I10: 187.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I10 : ℝ := 187.0
+
+/-- Hf XI I11: 209.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I11 : ℝ := 209.0
+
+/-- Hf XII I12: 230.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I12 : ℝ := 230.0
+
+/-- Hf XIII I13: 270.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I13 : ℝ := 270.0
+
+/-- Hf XIV I14: 310.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I14 : ℝ := 310.0
+
+/-- Hf XV I15: 334.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I15 : ℝ := 334.0
+
+/-- Hf XVI I16: 359.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I16 : ℝ := 359.0
+
+/-- Hf XVII I17: 399.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I17 : ℝ := 399.0
+
+/-- Hf XVIII I18: 440.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I18 : ℝ := 440.0
+
+/-- Hf XIX I19: 481.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I19 : ℝ := 481.0
+
+/-- Hf II I2: 14.61 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I2 : ℝ := 14.61
+
+/-- Hf XX I20: 520.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I20 : ℝ := 520.0
+
+/-- Hf XXI I21: 570.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I21 : ℝ := 570.0
+
+/-- Hf XXII I22: 610.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I22 : ℝ := 610.0
+
+/-- Hf XXIII I23: 650.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I23 : ℝ := 650.0
+
+/-- Hf XXIV I24: 690.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I24 : ℝ := 690.0
+
+/-- Hf XXV I25: 730.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I25 : ℝ := 730.0
+
+/-- Hf XXVI I26: 772.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I26 : ℝ := 772.0
+
+/-- Hf XXVII I27: 1002.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I27 : ℝ := 1002.0
+
+/-- Hf XXVIII I28: 1047.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I28 : ℝ := 1047.0
+
+/-- Hf XXIX I29: 1094.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I29 : ℝ := 1094.0
+
+/-- Hf III I3: 22.55 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I3 : ℝ := 22.55
+
+/-- Hf XXX I30: 1146.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I30 : ℝ := 1146.0
+
+/-- Hf XXXI I31: 1195.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I31 : ℝ := 1195.0
+
+/-- Hf XXXII I32: 1245.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I32 : ℝ := 1245.0
+
+/-- Hf XXXIII I33: 1311.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I33 : ℝ := 1311.0
+
+/-- Hf XXXIV I34: 1362.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I34 : ℝ := 1362.0
+
+/-- Hf XXXV I35: 1417.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I35 : ℝ := 1417.0
+
+/-- Hf XXXVI I36: 1467.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I36 : ℝ := 1467.0
+
+/-- Hf XXXVII I37: 1669.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I37 : ℝ := 1669.0
+
+/-- Hf XXXVIII I38: 1719.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I38 : ℝ := 1719.0
+
+/-- Hf XXXIX I39: 1776.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I39 : ℝ := 1776.0
+
+/-- Hf IV I4: 33.370 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I4 : ℝ := 33.370
+
+/-- Hf XL I40: 1827.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I40 : ℝ := 1827.0
+
+/-- Hf XLI I41: 1963.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I41 : ℝ := 1963.0
+
+/-- Hf XLII I42: 2022.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I42 : ℝ := 2022.0
+
+/-- Hf XLIII I43: 2159.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I43 : ℝ := 2159.0
+
+/-- Hf XLIV I44: 2218.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I44 : ℝ := 2218.9
+
+/-- Hf XLV I45: 3741.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I45 : ℝ := 3741.0
+
+/-- Hf XLVI I46: 3858.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I46 : ℝ := 3858.0
+
+/-- Hf XLVII I47: 3984.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I47 : ℝ := 3984.0
+
+/-- Hf XLVIII I48: 4118.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I48 : ℝ := 4118.0
+
+/-- Hf XLIX I49: 4246.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I49 : ℝ := 4246.0
+
+/-- Hf V I5: 68.37 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I5 : ℝ := 68.37
+
+/-- Hf L I50: 4372.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I50 : ℝ := 4372.0
+
+/-- Hf LI I51: 4573.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I51 : ℝ := 4573.0
+
+/-- Hf LII I52: 4703.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I52 : ℝ := 4703.0
+
+/-- Hf LIII I53: 4846.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I53 : ℝ := 4846.0
+
+/-- Hf LIV I54: 4980.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I54 : ℝ := 4980.0
+
+/-- Hf LV I55: 5350.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I55 : ℝ := 5350.0
+
+/-- Hf LVI I56: 5468.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I56 : ℝ := 5468.0
+
+/-- Hf LVII I57: 5595.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I57 : ℝ := 5595.0
+
+/-- Hf LVIII I58: 5713.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I58 : ℝ := 5713.0
+
+/-- Hf LIX I59: 6149.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I59 : ℝ := 6149.0
+
+/-- Hf VI I6: 98.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I6 : ℝ := 98.0
+
+/-- Hf LX I60: 6284.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I60 : ℝ := 6284.0
+
+/-- Hf LXI I61: 6545.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I61 : ℝ := 6545.0
+
+/-- Hf LXII I62: 6674.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I62 : ℝ := 6674.0
+
+/-- Hf LXIII I63: 14678.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I63 : ℝ := 14678.0
+
+/-- Hf LXIV I64: 14999.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I64 : ℝ := 14999.0
+
+/-- Hf LXV I65: 15351.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I65 : ℝ := 15351.0
+
+/-- Hf LXVI I66: 15679.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I66 : ℝ := 15679.0
+
+/-- Hf LXVII I67: 17281.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I67 : ℝ := 17281.0
+
+/-- Hf LXVIII I68: 17677.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I68 : ℝ := 17677.0
+
+/-- Hf LXIX I69: 18176.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I69 : ℝ := 18176.0
+
+/-- Hf VII I7: 118.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I7 : ℝ := 118.0
+
+/-- Hf LXX I70: 18502.32 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I70 : ℝ := 18502.32
+
+/-- Hf LXXI I71: 74565.93 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I71 : ℝ := 74565.93
+
+/-- Hf LXXII I72: 76077.82 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I72 : ℝ := 76077.82
+
+/-- Hf VIII I8: 137.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I8 : ℝ := 137.0
+
+/-- Hf IX I9: 157.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hf_I9 : ℝ := 157.0
+
 /-- Ho- EA: 0.338 eV (literature, ning2022). -/
 noncomputable abbrev nist_Ho_EA : ℝ := 0.338
 

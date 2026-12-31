@@ -1,0 +1,659 @@
+# Hafnium (Z = 72) reference ionization energies and electron affinity.
+# Single source of truth for Lean, TeX, and Python.
+
+[[quantity]]
+id = "Hf_I1"
+ion = "Hf I"
+quantity = "I1"
+value = "6.825070"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I2"
+ion = "Hf II"
+quantity = "I2"
+value = "14.61"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I3"
+ion = "Hf III"
+quantity = "I3"
+value = "22.55"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I4"
+ion = "Hf IV"
+quantity = "I4"
+value = "33.370"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I5"
+ion = "Hf V"
+quantity = "I5"
+value = "68.37"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I6"
+ion = "Hf VI"
+quantity = "I6"
+value = "98.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I7"
+ion = "Hf VII"
+quantity = "I7"
+value = "118.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I8"
+ion = "Hf VIII"
+quantity = "I8"
+value = "137.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I9"
+ion = "Hf IX"
+quantity = "I9"
+value = "157.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I10"
+ion = "Hf X"
+quantity = "I10"
+value = "187.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I11"
+ion = "Hf XI"
+quantity = "I11"
+value = "209.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I12"
+ion = "Hf XII"
+quantity = "I12"
+value = "230.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I13"
+ion = "Hf XIII"
+quantity = "I13"
+value = "270.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I14"
+ion = "Hf XIV"
+quantity = "I14"
+value = "310.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I15"
+ion = "Hf XV"
+quantity = "I15"
+value = "334.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I16"
+ion = "Hf XVI"
+quantity = "I16"
+value = "359.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I17"
+ion = "Hf XVII"
+quantity = "I17"
+value = "399.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I18"
+ion = "Hf XVIII"
+quantity = "I18"
+value = "440.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I19"
+ion = "Hf XIX"
+quantity = "I19"
+value = "481.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I20"
+ion = "Hf XX"
+quantity = "I20"
+value = "520.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I21"
+ion = "Hf XXI"
+quantity = "I21"
+value = "570.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I22"
+ion = "Hf XXII"
+quantity = "I22"
+value = "610.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I23"
+ion = "Hf XXIII"
+quantity = "I23"
+value = "650.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I24"
+ion = "Hf XXIV"
+quantity = "I24"
+value = "690.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I25"
+ion = "Hf XXV"
+quantity = "I25"
+value = "730.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I26"
+ion = "Hf XXVI"
+quantity = "I26"
+value = "772.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I27"
+ion = "Hf XXVII"
+quantity = "I27"
+value = "1002.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I28"
+ion = "Hf XXVIII"
+quantity = "I28"
+value = "1047.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I29"
+ion = "Hf XXIX"
+quantity = "I29"
+value = "1094.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I30"
+ion = "Hf XXX"
+quantity = "I30"
+value = "1146.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I31"
+ion = "Hf XXXI"
+quantity = "I31"
+value = "1195.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I32"
+ion = "Hf XXXII"
+quantity = "I32"
+value = "1245.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I33"
+ion = "Hf XXXIII"
+quantity = "I33"
+value = "1311.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I34"
+ion = "Hf XXXIV"
+quantity = "I34"
+value = "1362.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I35"
+ion = "Hf XXXV"
+quantity = "I35"
+value = "1417.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I36"
+ion = "Hf XXXVI"
+quantity = "I36"
+value = "1467.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I37"
+ion = "Hf XXXVII"
+quantity = "I37"
+value = "1669.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I38"
+ion = "Hf XXXVIII"
+quantity = "I38"
+value = "1719.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I39"
+ion = "Hf XXXIX"
+quantity = "I39"
+value = "1776.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I40"
+ion = "Hf XL"
+quantity = "I40"
+value = "1827.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I41"
+ion = "Hf XLI"
+quantity = "I41"
+value = "1963.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I42"
+ion = "Hf XLII"
+quantity = "I42"
+value = "2022.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I43"
+ion = "Hf XLIII"
+quantity = "I43"
+value = "2159.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I44"
+ion = "Hf XLIV"
+quantity = "I44"
+value = "2218.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I45"
+ion = "Hf XLV"
+quantity = "I45"
+value = "3741.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I46"
+ion = "Hf XLVI"
+quantity = "I46"
+value = "3858.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I47"
+ion = "Hf XLVII"
+quantity = "I47"
+value = "3984.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I48"
+ion = "Hf XLVIII"
+quantity = "I48"
+value = "4118.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I49"
+ion = "Hf XLIX"
+quantity = "I49"
+value = "4246.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I50"
+ion = "Hf L"
+quantity = "I50"
+value = "4372.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I51"
+ion = "Hf LI"
+quantity = "I51"
+value = "4573.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I52"
+ion = "Hf LII"
+quantity = "I52"
+value = "4703.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I53"
+ion = "Hf LIII"
+quantity = "I53"
+value = "4846.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I54"
+ion = "Hf LIV"
+quantity = "I54"
+value = "4980.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I55"
+ion = "Hf LV"
+quantity = "I55"
+value = "5350.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I56"
+ion = "Hf LVI"
+quantity = "I56"
+value = "5468.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I57"
+ion = "Hf LVII"
+quantity = "I57"
+value = "5595.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I58"
+ion = "Hf LVIII"
+quantity = "I58"
+value = "5713.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I59"
+ion = "Hf LIX"
+quantity = "I59"
+value = "6149.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I60"
+ion = "Hf LX"
+quantity = "I60"
+value = "6284.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I61"
+ion = "Hf LXI"
+quantity = "I61"
+value = "6545.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I62"
+ion = "Hf LXII"
+quantity = "I62"
+value = "6674.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I63"
+ion = "Hf LXIII"
+quantity = "I63"
+value = "14678.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I64"
+ion = "Hf LXIV"
+quantity = "I64"
+value = "14999.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I65"
+ion = "Hf LXV"
+quantity = "I65"
+value = "15351.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I66"
+ion = "Hf LXVI"
+quantity = "I66"
+value = "15679.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I67"
+ion = "Hf LXVII"
+quantity = "I67"
+value = "17281.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I68"
+ion = "Hf LXVIII"
+quantity = "I68"
+value = "17677.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I69"
+ion = "Hf LXIX"
+quantity = "I69"
+value = "18176.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I70"
+ion = "Hf LXX"
+quantity = "I70"
+value = "18502.32"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I71"
+ion = "Hf LXXI"
+quantity = "I71"
+value = "74565.93"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_I72"
+ion = "Hf LXXII"
+quantity = "I72"
+value = "76077.82"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hf_EA"
+ion = "Hf-"
+quantity = "EA"
+value = "0.1780"
+unit = "eV"
+kind = "literature"
+cite = "ning2022"
