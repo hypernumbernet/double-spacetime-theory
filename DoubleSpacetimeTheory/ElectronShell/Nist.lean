@@ -3373,6 +3373,192 @@ noncomputable abbrev nist_Pd_I8 : ℝ := 120.0
 /-- Pd IX I9: 141.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Pd_I9 : ℝ := 141.0
 
+/-- Pm- EA: 0.129 eV (literature, omalley2008). -/
+noncomputable abbrev nist_Pm_EA : ℝ := 0.129
+
+/-- Pm I I1: 5.58187 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I1 : ℝ := 5.58187
+
+/-- Pm X I10: 155.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I10 : ℝ := 155.0
+
+/-- Pm XI I11: 174.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I11 : ℝ := 174.0
+
+/-- Pm XII I12: 202.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I12 : ℝ := 202.0
+
+/-- Pm XIII I13: 229.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I13 : ℝ := 229.0
+
+/-- Pm XIV I14: 248.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I14 : ℝ := 248.0
+
+/-- Pm XV I15: 269.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I15 : ℝ := 269.0
+
+/-- Pm XVI I16: 430.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I16 : ℝ := 430.0
+
+/-- Pm XVII I17: 462.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I17 : ℝ := 462.0
+
+/-- Pm XVIII I18: 497.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I18 : ℝ := 497.0
+
+/-- Pm XIX I19: 534.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I19 : ℝ := 534.0
+
+/-- Pm II I2: 10.90 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I2 : ℝ := 10.90
+
+/-- Pm XX I20: 569.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I20 : ℝ := 569.0
+
+/-- Pm XXI I21: 608.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I21 : ℝ := 608.0
+
+/-- Pm XXII I22: 651.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I22 : ℝ := 651.0
+
+/-- Pm XXIII I23: 689.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I23 : ℝ := 689.0
+
+/-- Pm XXIV I24: 730.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I24 : ℝ := 730.0
+
+/-- Pm XXV I25: 767.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I25 : ℝ := 767.0
+
+/-- Pm XXVI I26: 916.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I26 : ℝ := 916.0
+
+/-- Pm XXVII I27: 956.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I27 : ℝ := 956.0
+
+/-- Pm XXVIII I28: 998.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I28 : ℝ := 998.0
+
+/-- Pm XXIX I29: 1038.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I29 : ℝ := 1038.0
+
+/-- Pm III I3: 22.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I3 : ℝ := 22.4
+
+/-- Pm XXX I30: 1113.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I30 : ℝ := 1113.0
+
+/-- Pm XXXI I31: 1158.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I31 : ℝ := 1158.0
+
+/-- Pm XXXII I32: 1261.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I32 : ℝ := 1261.0
+
+/-- Pm XXXIII I33: 1308.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I33 : ℝ := 1308.7
+
+/-- Pm XXXIV I34: 2251.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I34 : ℝ := 2251.0
+
+/-- Pm XXXV I35: 2344.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I35 : ℝ := 2344.0
+
+/-- Pm XXXVI I36: 2443.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I36 : ℝ := 2443.0
+
+/-- Pm XXXVII I37: 2549.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I37 : ℝ := 2549.0
+
+/-- Pm XXXVIII I38: 2652.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I38 : ℝ := 2652.0
+
+/-- Pm XXXIX I39: 2755.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I39 : ℝ := 2755.0
+
+/-- Pm IV I4: 41.17 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I4 : ℝ := 41.17
+
+/-- Pm XL I40: 2892.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I40 : ℝ := 2892.0
+
+/-- Pm XLI I41: 2997.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I41 : ℝ := 2997.0
+
+/-- Pm XLII I42: 3112.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I42 : ℝ := 3112.0
+
+/-- Pm XLIII I43: 3219.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I43 : ℝ := 3219.0
+
+/-- Pm XLIV I44: 3519.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I44 : ℝ := 3519.0
+
+/-- Pm XLV I45: 3613.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I45 : ℝ := 3613.0
+
+/-- Pm XLVI I46: 3718.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I46 : ℝ := 3718.0
+
+/-- Pm XLVII I47: 3816.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I47 : ℝ := 3816.0
+
+/-- Pm XLVIII I48: 4056.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I48 : ℝ := 4056.0
+
+/-- Pm XLIX I49: 4166.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I49 : ℝ := 4166.0
+
+/-- Pm V I5: 61.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I5 : ℝ := 61.7
+
+/-- Pm L I50: 4371.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I50 : ℝ := 4371.0
+
+/-- Pm LI I51: 4476.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I51 : ℝ := 4476.0
+
+/-- Pm LII I52: 10115.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I52 : ℝ := 10115.0
+
+/-- Pm LIII I53: 10378.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I53 : ℝ := 10378.0
+
+/-- Pm LIV I54: 10671.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I54 : ℝ := 10671.0
+
+/-- Pm LV I55: 10942.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I55 : ℝ := 10942.0
+
+/-- Pm LVI I56: 11819.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I56 : ℝ := 11819.0
+
+/-- Pm LVII I57: 12136.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I57 : ℝ := 12136.0
+
+/-- Pm LVIII I58: 12532.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I58 : ℝ := 12532.0
+
+/-- Pm LIX I59: 12797.26 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I59 : ℝ := 12797.26
+
+/-- Pm VI I6: 85.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I6 : ℝ := 85.0
+
+/-- Pm LX I60: 52144.30 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I60 : ℝ := 52144.30
+
+/-- Pm LXI I61: 53346.10 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I61 : ℝ := 53346.10
+
+/-- Pm VII I7: 101.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I7 : ℝ := 101.0
+
+/-- Pm VIII I8: 116.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I8 : ℝ := 116.0
+
+/-- Pm IX I9: 138.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Pm_I9 : ℝ := 138.0
+
 /-- Pr- EA: 0.10923 eV (literature, fu2020pr). -/
 noncomputable abbrev nist_Pr_EA : ℝ := 0.10923
 
