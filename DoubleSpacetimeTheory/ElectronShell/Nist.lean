@@ -1885,6 +1885,201 @@ noncomputable abbrev nist_Ga_I8 : ℝ := 169.9
 /-- Ga IX I9: 211.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Ga_I9 : ℝ := 211.0
 
+/-- Gd- EA: 0.212 eV (literature, ning2022). -/
+noncomputable abbrev nist_Gd_EA : ℝ := 0.212
+
+/-- Gd I I1: 6.14980 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I1 : ℝ := 6.14980
+
+/-- Gd X I10: 165.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I10 : ℝ := 165.0
+
+/-- Gd XI I11: 183.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I11 : ℝ := 183.0
+
+/-- Gd XII I12: 213.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I12 : ℝ := 213.0
+
+/-- Gd XIII I13: 246.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I13 : ℝ := 246.0
+
+/-- Gd XIV I14: 268.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I14 : ℝ := 268.0
+
+/-- Gd XV I15: 288.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I15 : ℝ := 288.0
+
+/-- Gd XVI I16: 319.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I16 : ℝ := 319.0
+
+/-- Gd XVII I17: 352.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I17 : ℝ := 352.0
+
+/-- Gd XVIII I18: 384.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I18 : ℝ := 384.4
+
+/-- Gd XIX I19: 565.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I19 : ℝ := 565.0
+
+/-- Gd II I2: 12.076 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I2 : ℝ := 12.076
+
+/-- Gd XX I20: 601.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I20 : ℝ := 601.0
+
+/-- Gd XXI I21: 639.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I21 : ℝ := 639.0
+
+/-- Gd XXII I22: 680.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I22 : ℝ := 680.0
+
+/-- Gd XXIII I23: 719.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I23 : ℝ := 719.0
+
+/-- Gd XXIV I24: 761.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I24 : ℝ := 761.0
+
+/-- Gd XXV I25: 810.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I25 : ℝ := 810.0
+
+/-- Gd XXVI I26: 851.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I26 : ℝ := 851.0
+
+/-- Gd XXVII I27: 895.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I27 : ℝ := 895.0
+
+/-- Gd XXVIII I28: 937.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I28 : ℝ := 937.0
+
+/-- Gd XXIX I29: 1100.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I29 : ℝ := 1100.0
+
+/-- Gd III I3: 20.54 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I3 : ℝ := 20.54
+
+/-- Gd XXX I30: 1142.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I30 : ℝ := 1142.0
+
+/-- Gd XXXI I31: 1189.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I31 : ℝ := 1189.0
+
+/-- Gd XXXII I32: 1233.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I32 : ℝ := 1233.0
+
+/-- Gd XXXIII I33: 1321.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I33 : ℝ := 1321.0
+
+/-- Gd XXXIV I34: 1368.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I34 : ℝ := 1368.0
+
+/-- Gd XXXV I35: 1481.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I35 : ℝ := 1481.0
+
+/-- Gd XXXVI I36: 1532.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I36 : ℝ := 1532.3
+
+/-- Gd XXXVII I37: 2621.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I37 : ℝ := 2621.0
+
+/-- Gd XXXVIII I38: 2720.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I38 : ℝ := 2720.0
+
+/-- Gd XXXIX I39: 2827.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I39 : ℝ := 2827.0
+
+/-- Gd IV I4: 44.44 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I4 : ℝ := 44.44
+
+/-- Gd XL I40: 2941.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I40 : ℝ := 2941.0
+
+/-- Gd XLI I41: 3050.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I41 : ℝ := 3050.0
+
+/-- Gd XLII I42: 3160.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I42 : ℝ := 3160.0
+
+/-- Gd XLIII I43: 3312.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I43 : ℝ := 3312.0
+
+/-- Gd XLIV I44: 3424.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I44 : ℝ := 3424.0
+
+/-- Gd XLV I45: 3546.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I45 : ℝ := 3546.0
+
+/-- Gd XLVI I46: 3660.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I46 : ℝ := 3660.0
+
+/-- Gd XLVII I47: 3980.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I47 : ℝ := 3980.0
+
+/-- Gd XLVIII I48: 4080.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I48 : ℝ := 4080.0
+
+/-- Gd XLIX I49: 4191.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I49 : ℝ := 4191.0
+
+/-- Gd V I5: 64.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I5 : ℝ := 64.8
+
+/-- Gd L I50: 4294.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I50 : ℝ := 4294.0
+
+/-- Gd LI I51: 4578.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I51 : ℝ := 4578.0
+
+/-- Gd LII I52: 4693.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I52 : ℝ := 4693.0
+
+/-- Gd LIII I53: 4914.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I53 : ℝ := 4914.0
+
+/-- Gd LIV I54: 5025.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I54 : ℝ := 5025.0
+
+/-- Gd LV I55: 11273.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I55 : ℝ := 11273.0
+
+/-- Gd LVI I56: 11552.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I56 : ℝ := 11552.0
+
+/-- Gd LVII I57: 11861.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I57 : ℝ := 11861.0
+
+/-- Gd LVIII I58: 12147.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I58 : ℝ := 12147.0
+
+/-- Gd LIX I59: 13183.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I59 : ℝ := 13183.0
+
+/-- Gd VI I6: 89.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I6 : ℝ := 89.0
+
+/-- Gd LX I60: 13521.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I60 : ℝ := 13521.0
+
+/-- Gd LXI I61: 13943.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I61 : ℝ := 13943.0
+
+/-- Gd LXII I62: 14224.57 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I62 : ℝ := 14224.57
+
+/-- Gd LXIII I63: 57783.91 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I63 : ℝ := 57783.91
+
+/-- Gd LXIV I64: 59065.54 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I64 : ℝ := 59065.54
+
+/-- Gd VII I7: 106.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I7 : ℝ := 106.0
+
+/-- Gd VIII I8: 123.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I8 : ℝ := 123.0
+
+/-- Gd IX I9: 144.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Gd_I9 : ℝ := 144.0
+
 /-- Ge- EA: 1.232712 eV (literature, scheer1998ge). -/
 noncomputable abbrev nist_Ge_EA : ℝ := 1.232712
 
