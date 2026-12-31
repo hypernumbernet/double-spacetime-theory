@@ -31439,3 +31439,1053 @@ dst = "63170.880"
 method = "Dirac $1s_{1/2}$"
 ref = "Dy_I66"
 summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho-"
+quantity = "EA"
+dst = "-0.00320"
+method = "diffuse RHF ($24s+26p+20d+12f$, $4f^{11} 6s^2 6p$, unbound)"
+ref = "Ho_EA"
+summary = true
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho-"
+quantity = "EA"
+dst = "-0.297"
+method = "4c DHF + Fokker Breit ($4f^{11} 6s^2 6p_{1/2}$, unbound)"
+ref = "Ho_EA"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho I"
+quantity = "I1"
+dst = "4.666"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{11} 6s^2$)"
+ref = "Ho_I1"
+summary = true
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho I"
+quantity = "I1"
+dst = "4.975"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{11} 6s^2$)"
+ref = "Ho_I1"
+summary = true
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho I"
+quantity = "I1"
+dst = "5.633"
+method = "4c DHF + $2\\times 2$ $4f^{11}\\{6s^2,6p^2\\}$ CI"
+ref = "Ho_I1"
+summary = true
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho II"
+quantity = "I2"
+dst = "10.250"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11} 6s$)"
+ref = "Ho_I2"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho II"
+quantity = "I2"
+dst = "10.899"
+method = "4c DHF + Fokker Breit ($4f^{11} 6s$ LS-AoC)"
+ref = "Ho_I2"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho III"
+quantity = "I3"
+dst = "25.418"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Ho_I3"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho III"
+quantity = "I3"
+dst = "20.429"
+method = "4c DHF + Fokker Breit ($4f^{11}$ LS-AoC)"
+ref = "Ho_I3"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho III"
+quantity = "I3"
+dst = "18.098"
+method = "4c DHF + exact Slater--Racah Hund ($^4I^\\circ\\to{}^5I$)"
+ref = "Ho_I3"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho IV"
+quantity = "I4"
+dst = "46.332"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Ho_I4"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho IV"
+quantity = "I4"
+dst = "40.440"
+method = "4c DHF + Fokker Breit ($4f^{10}$ LS-AoC)"
+ref = "Ho_I4"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho IV"
+quantity = "I4"
+dst = "38.497"
+method = "4c DHF + exact Slater--Racah Hund ($^5I\\to{}^6H^\\circ$)"
+ref = "Ho_I4"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho V"
+quantity = "I5"
+dst = "69.362"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^9$)"
+ref = "Ho_I5"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho V"
+quantity = "I5"
+dst = "62.686"
+method = "4c DHF + Fokker Breit ($4f^9$ LS-AoC)"
+ref = "Ho_I5"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho V"
+quantity = "I5"
+dst = "59.475"
+method = "4c DHF + exact Slater--Racah Hund ($^6H^\\circ\\to{}^7F$)"
+ref = "Ho_I5"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho VI"
+quantity = "I6"
+dst = "94.290"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^8$)"
+ref = "Ho_I6"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho VI"
+quantity = "I6"
+dst = "86.904"
+method = "4c DHF + Fokker Breit ($4f^8$ LS-AoC)"
+ref = "Ho_I6"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho VI"
+quantity = "I6"
+dst = "81.538"
+method = "4c DHF + exact Slater--Racah Hund ($^7F\\to{}^8S^\\circ$)"
+ref = "Ho_I6"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho VII"
+quantity = "I7"
+dst = "120.960"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^7$)"
+ref = "Ho_I7"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho VII"
+quantity = "I7"
+dst = "110.217"
+method = "4c DHF + Fokker Breit ($4f^7 5p^6\\to 4f^7 5p^5$)"
+ref = "Ho_I7"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho VIII"
+quantity = "I8"
+dst = "149.256"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^6$)"
+ref = "Ho_I8"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho VIII"
+quantity = "I8"
+dst = "126.547"
+method = "4c DHF + Fokker Breit ($4f^7 5p^5\\to 4f^8 5p^3$)"
+ref = "Ho_I8"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho IX"
+quantity = "I9"
+dst = "179.083"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^5$)"
+ref = "Ho_I9"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho IX"
+quantity = "I9"
+dst = "140.858"
+method = "4c DHF + Fokker Breit ($4f^8 5p^3\\to 4f^8 5p^2$)"
+ref = "Ho_I9"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho X"
+quantity = "I10"
+dst = "210.368"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^4$)"
+ref = "Ho_I10"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho X"
+quantity = "I10"
+dst = "164.107"
+method = "4c DHF + Fokker Breit ($4f^8 5p^2\\to 4f^7 5p^2$)"
+ref = "Ho_I10"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XI"
+quantity = "I11"
+dst = "243.048"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^3$)"
+ref = "Ho_I11"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XI"
+quantity = "I11"
+dst = "188.036"
+method = "4c DHF + Fokker Breit ($4f^7 5p^2\\to 4f^8 5p^0$)"
+ref = "Ho_I11"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XII"
+quantity = "I12"
+dst = "277.073"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^2$)"
+ref = "Ho_I12"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XII"
+quantity = "I12"
+dst = "207.730"
+method = "4c DHF + Fokker Breit ($4f^8 5p^0\\to 4f^7 5p^0$)"
+ref = "Ho_I12"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XIII"
+quantity = "I13"
+dst = "312.402"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^1$)"
+ref = "Ho_I13"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XIII"
+quantity = "I13"
+dst = "238.838"
+method = "4c DHF + Fokker Breit ($4f^7 5p^0\\to 4f^6 5p^0$)"
+ref = "Ho_I13"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XIV"
+quantity = "I14"
+dst = "262.316"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^6$)"
+ref = "Ho_I14"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XIV"
+quantity = "I14"
+dst = "262.697"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Ho_I14"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XIV"
+quantity = "I14"
+dst = "272.600"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Cd}]\\,4f^6 5p^0\\to [\\mathrm{Cd}]\\,4f^5$)"
+ref = "Ho_I14"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XV"
+quantity = "I15"
+dst = "282.612"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^5$)"
+ref = "Ho_I15"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XV"
+quantity = "I15"
+dst = "297.357"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Cd}]\\,4f^5\\to 4d^{10} 4f^6$)"
+ref = "Ho_I15"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XVI"
+quantity = "I16"
+dst = "303.255"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^4$)"
+ref = "Ho_I16"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XVI"
+quantity = "I16"
+dst = "322.918"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^6\\to 4d^{10} 4f^5$)"
+ref = "Ho_I16"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XVII"
+quantity = "I17"
+dst = "324.239"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^3$)"
+ref = "Ho_I17"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XVII"
+quantity = "I17"
+dst = "358.396"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^5\\to 4d^{10} 4f^4$)"
+ref = "Ho_I17"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XVIII"
+quantity = "I18"
+dst = "345.558"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^2$)"
+ref = "Ho_I18"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XVIII"
+quantity = "I18"
+dst = "395.167"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^4\\to 4d^{10} 4f^3$)"
+ref = "Ho_I18"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XIX"
+quantity = "I19"
+dst = "367.179"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^1$)"
+ref = "Ho_I19"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XIX"
+quantity = "I19"
+dst = "433.196"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^3\\to 4d^{10} 4f^2$)"
+ref = "Ho_I19"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XX"
+quantity = "I20"
+dst = "414.783"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^2$)"
+ref = "Ho_I20"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XX"
+quantity = "I20"
+dst = "416.299"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Ho_I20"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XX"
+quantity = "I20"
+dst = "433.700"
+method = "4c DHF + Fokker Breit ($5s^2\\to 5s$)"
+ref = "Ho_I20"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XX"
+quantity = "I20"
+dst = "472.453"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^2\\to 4d^{10} 4f$)"
+ref = "Ho_I20"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXI"
+quantity = "I21"
+dst = "438.737"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^1$)"
+ref = "Ho_I21"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXI"
+quantity = "I21"
+dst = "458.709"
+method = "4c DHF + Fokker Breit ($4d^{10} 5s^1$)"
+ref = "Ho_I21"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXI"
+quantity = "I21"
+dst = "512.915"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}$)"
+ref = "Ho_I21"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXII"
+quantity = "I22"
+dst = "722.294"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Ho_I22"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXIII"
+quantity = "I23"
+dst = "763.651"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^9$)"
+ref = "Ho_I23"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXIV"
+quantity = "I24"
+dst = "805.655"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^8$)"
+ref = "Ho_I24"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXV"
+quantity = "I25"
+dst = "848.300"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^7$)"
+ref = "Ho_I25"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXVI"
+quantity = "I26"
+dst = "891.584"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^6$)"
+ref = "Ho_I26"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXVII"
+quantity = "I27"
+dst = "935.502"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^5$)"
+ref = "Ho_I27"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXVIII"
+quantity = "I28"
+dst = "980.052"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^4$)"
+ref = "Ho_I28"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXIX"
+quantity = "I29"
+dst = "1025.230"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^3$)"
+ref = "Ho_I29"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXX"
+quantity = "I30"
+dst = "1071.033"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^2$)"
+ref = "Ho_I30"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXI"
+quantity = "I31"
+dst = "1117.369"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^1$)"
+ref = "Ho_I31"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXII"
+quantity = "I32"
+dst = "1290.880"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^6$)"
+ref = "Ho_I32"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXII"
+quantity = "I32"
+dst = "1291.560"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Ho_I32"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXIII"
+quantity = "I33"
+dst = "1337.016"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^5$)"
+ref = "Ho_I33"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXIV"
+quantity = "I34"
+dst = "1383.603"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^4$)"
+ref = "Ho_I34"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXV"
+quantity = "I35"
+dst = "1430.640"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^3$)"
+ref = "Ho_I35"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXVI"
+quantity = "I36"
+dst = "1478.125"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^2$)"
+ref = "Ho_I36"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXVII"
+quantity = "I37"
+dst = "1526.009"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^1$)"
+ref = "Ho_I37"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXVIII"
+quantity = "I38"
+dst = "1637.796"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^2$)"
+ref = "Ho_I38"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXVIII"
+quantity = "I38"
+dst = "1640.501"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Ho_I38"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XXXIX"
+quantity = "I39"
+dst = "1688.396"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^1$)"
+ref = "Ho_I39"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XL"
+quantity = "I40"
+dst = "3036.203"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Ho_I40"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLI"
+quantity = "I41"
+dst = "3147.613"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^9$)"
+ref = "Ho_I41"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLII"
+quantity = "I42"
+dst = "3260.539"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^8$)"
+ref = "Ho_I42"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLIII"
+quantity = "I43"
+dst = "3374.977"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^7$)"
+ref = "Ho_I43"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLIV"
+quantity = "I44"
+dst = "3490.921"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^6$)"
+ref = "Ho_I44"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLV"
+quantity = "I45"
+dst = "3608.368"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^5$)"
+ref = "Ho_I45"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLVI"
+quantity = "I46"
+dst = "3727.315"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^4$)"
+ref = "Ho_I46"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLVII"
+quantity = "I47"
+dst = "3847.756"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^3$)"
+ref = "Ho_I47"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLVIII"
+quantity = "I48"
+dst = "3969.689"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^2$)"
+ref = "Ho_I48"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho XLIX"
+quantity = "I49"
+dst = "4093.109"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^1$)"
+ref = "Ho_I49"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho L"
+quantity = "I50"
+dst = "4420.453"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^6$)"
+ref = "Ho_I50"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho L"
+quantity = "I50"
+dst = "4421.802"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Ho_I50"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LI"
+quantity = "I51"
+dst = "4527.514"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^5$)"
+ref = "Ho_I51"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LII"
+quantity = "I52"
+dst = "4635.429"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^4$)"
+ref = "Ho_I52"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LIII"
+quantity = "I53"
+dst = "4744.197"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^3$)"
+ref = "Ho_I53"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LIV"
+quantity = "I54"
+dst = "4853.818"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^2$)"
+ref = "Ho_I54"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LV"
+quantity = "I55"
+dst = "4964.219"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^1$)"
+ref = "Ho_I55"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LVI"
+quantity = "I56"
+dst = "5172.915"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^2$)"
+ref = "Ho_I56"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LVI"
+quantity = "I56"
+dst = "5179.936"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Ho_I56"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LVII"
+quantity = "I57"
+dst = "5282.887"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^1$)"
+ref = "Ho_I57"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LVIII"
+quantity = "I58"
+dst = "12403.902"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^6$)"
+ref = "Ho_I58"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LVIII"
+quantity = "I58"
+dst = "12403.942"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Ho_I58"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LIX"
+quantity = "I59"
+dst = "12697.891"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^5$)"
+ref = "Ho_I59"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LX"
+quantity = "I60"
+dst = "12994.673"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^4$)"
+ref = "Ho_I60"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LXI"
+quantity = "I61"
+dst = "13294.246"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^3$)"
+ref = "Ho_I61"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LXII"
+quantity = "I62"
+dst = "13596.606"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^2$)"
+ref = "Ho_I62"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LXIII"
+quantity = "I63"
+dst = "13901.751"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^1$)"
+ref = "Ho_I63"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LXIV"
+quantity = "I64"
+dst = "14281.852"
+method = "single determinant"
+ref = "Ho_I64"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LXIV"
+quantity = "I64"
+dst = "14308.055"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Ho_I64"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LXV"
+quantity = "I65"
+dst = "14550.364"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^1$)"
+ref = "Ho_I65"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LXVI"
+quantity = "I66"
+dst = "59940.354"
+method = "6-term Hylleraas + recoil"
+ref = "Ho_I66"
+summary = false
+
+[[row]]
+z = 67
+element = "Ho"
+ion = "Ho LXVII"
+quantity = "I67"
+dst = "65240.472"
+method = "Dirac $1s_{1/2}$"
+ref = "Ho_I67"
+summary = false

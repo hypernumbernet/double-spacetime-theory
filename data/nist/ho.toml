@@ -1,0 +1,611 @@
+[[quantity]]
+id = "Ho_I1"
+ion = "Ho I"
+quantity = "I1"
+value = "6.0215"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I2"
+ion = "Ho II"
+quantity = "I2"
+value = "11.781"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I3"
+ion = "Ho III"
+quantity = "I3"
+value = "22.79"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I4"
+ion = "Ho IV"
+quantity = "I4"
+value = "42.52"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I5"
+ion = "Ho V"
+quantity = "I5"
+value = "63.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I6"
+ion = "Ho VI"
+quantity = "I6"
+value = "95.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I7"
+ion = "Ho VII"
+quantity = "I7"
+value = "112.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I8"
+ion = "Ho VIII"
+quantity = "I8"
+value = "129.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I9"
+ion = "Ho IX"
+quantity = "I9"
+value = "155.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I10"
+ion = "Ho X"
+quantity = "I10"
+value = "173.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I11"
+ion = "Ho XI"
+quantity = "I11"
+value = "197.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I12"
+ion = "Ho XII"
+quantity = "I12"
+value = "229.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I13"
+ion = "Ho XIII"
+quantity = "I13"
+value = "263.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I14"
+ion = "Ho XIV"
+quantity = "I14"
+value = "284.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I15"
+ion = "Ho XV"
+quantity = "I15"
+value = "305.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I16"
+ion = "Ho XVI"
+quantity = "I16"
+value = "340.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I17"
+ion = "Ho XVII"
+quantity = "I17"
+value = "373.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I18"
+ion = "Ho XVIII"
+quantity = "I18"
+value = "408.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I19"
+ion = "Ho XIX"
+quantity = "I19"
+value = "441.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I20"
+ion = "Ho XX"
+quantity = "I20"
+value = "475.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I21"
+ion = "Ho XXI"
+quantity = "I21"
+value = "510.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I22"
+ion = "Ho XXII"
+quantity = "I22"
+value = "715.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I23"
+ion = "Ho XXIII"
+quantity = "I23"
+value = "755.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I24"
+ion = "Ho XXIV"
+quantity = "I24"
+value = "797.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I25"
+ion = "Ho XXV"
+quantity = "I25"
+value = "842.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I26"
+ion = "Ho XXVI"
+quantity = "I26"
+value = "885.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I27"
+ion = "Ho XXVII"
+quantity = "I27"
+value = "929.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I28"
+ion = "Ho XXVIII"
+quantity = "I28"
+value = "985.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I29"
+ion = "Ho XXIX"
+quantity = "I29"
+value = "1029.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I30"
+ion = "Ho XXX"
+quantity = "I30"
+value = "1077.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I31"
+ion = "Ho XXXI"
+quantity = "I31"
+value = "1122.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I32"
+ion = "Ho XXXII"
+quantity = "I32"
+value = "1300.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I33"
+ion = "Ho XXXIII"
+quantity = "I33"
+value = "1346.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I34"
+ion = "Ho XXXIV"
+quantity = "I34"
+value = "1395.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I35"
+ion = "Ho XXXV"
+quantity = "I35"
+value = "1443.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I36"
+ion = "Ho XXXVI"
+quantity = "I36"
+value = "1545.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I37"
+ion = "Ho XXXVII"
+quantity = "I37"
+value = "1598.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I38"
+ion = "Ho XXXVIII"
+quantity = "I38"
+value = "1719.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I39"
+ion = "Ho XXXIX"
+quantity = "I39"
+value = "1773.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I40"
+ion = "Ho XL"
+quantity = "I40"
+value = "3018.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I41"
+ion = "Ho XLI"
+quantity = "I41"
+value = "3125.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I42"
+ion = "Ho XLII"
+quantity = "I42"
+value = "3238.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I43"
+ion = "Ho XLIII"
+quantity = "I43"
+value = "3359.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I44"
+ion = "Ho XLIV"
+quantity = "I44"
+value = "3476.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I45"
+ion = "Ho XLV"
+quantity = "I45"
+value = "3592.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I46"
+ion = "Ho XLVI"
+quantity = "I46"
+value = "3760.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I47"
+ion = "Ho XLVII"
+quantity = "I47"
+value = "3880.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I48"
+ion = "Ho XLVIII"
+quantity = "I48"
+value = "4009.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I49"
+ion = "Ho XLIX"
+quantity = "I49"
+value = "4131.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I50"
+ion = "Ho L"
+quantity = "I50"
+value = "4469.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I51"
+ion = "Ho LI"
+quantity = "I51"
+value = "4576.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I52"
+ion = "Ho LII"
+quantity = "I52"
+value = "4693.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I53"
+ion = "Ho LIII"
+quantity = "I53"
+value = "4802.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I54"
+ion = "Ho LIV"
+quantity = "I54"
+value = "5135.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I55"
+ion = "Ho LV"
+quantity = "I55"
+value = "5258.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I56"
+ion = "Ho LVI"
+quantity = "I56"
+value = "5494.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I57"
+ion = "Ho LVII"
+quantity = "I57"
+value = "5611.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I58"
+ion = "Ho LVIII"
+quantity = "I58"
+value = "12495.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I59"
+ion = "Ho LIX"
+quantity = "I59"
+value = "12790.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I60"
+ion = "Ho LX"
+quantity = "I60"
+value = "13116.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I61"
+ion = "Ho LXI"
+quantity = "I61"
+value = "13417.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I62"
+ion = "Ho LXII"
+quantity = "I62"
+value = "14639.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I63"
+ion = "Ho LXIII"
+quantity = "I63"
+value = "14998.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I64"
+ion = "Ho LXIV"
+quantity = "I64"
+value = "15448.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I65"
+ion = "Ho LXV"
+quantity = "I65"
+value = "15745.77"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I66"
+ion = "Ho LXVI"
+quantity = "I66"
+value = "63772.42"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_I67"
+ion = "Ho LXVII"
+quantity = "I67"
+value = "65137.13"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Ho_EA"
+ion = "Ho-"
+quantity = "EA"
+value = "0.338"
+unit = "eV"
+kind = "literature"
+cite = "ning2022"
