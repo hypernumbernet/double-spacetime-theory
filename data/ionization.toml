@@ -34649,3 +34649,1083 @@ dst = "69503.231"
 method = "Dirac $1s_{1/2}$"
 ref = "Tm_I69"
 summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb I"
+quantity = "I1"
+dst = "4.785"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 6s^2$)"
+ref = "Yb_I1"
+summary = true
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb I"
+quantity = "I1"
+dst = "5.148"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 6s^2$)"
+ref = "Yb_I1"
+summary = true
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb I"
+quantity = "I1"
+dst = "5.804"
+method = "4c DHF + $2\\times 2$ $4f^{14}\\{6s^2,6p^2\\}$ CI"
+ref = "Yb_I1"
+summary = true
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb II"
+quantity = "I2"
+dst = "10.518"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 6s$)"
+ref = "Yb_I2"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb II"
+quantity = "I2"
+dst = "11.280"
+method = "4c DHF + Fokker Breit ($4f^{14} 6s$)"
+ref = "Yb_I2"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb III"
+quantity = "I3"
+dst = "26.098"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14}$)"
+ref = "Yb_I3"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb III"
+quantity = "I3"
+dst = "21.090"
+method = "4c DHF + Fokker Breit ($4f^{14}$)"
+ref = "Yb_I3"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb IV"
+quantity = "I4"
+dst = "47.784"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13}$)"
+ref = "Yb_I4"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb IV"
+quantity = "I4"
+dst = "41.839"
+method = "4c DHF + Fokker Breit ($4f^{13}$ LS-AoC)"
+ref = "Yb_I4"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb IV"
+quantity = "I4"
+dst = "40.001"
+method = "4c DHF + exact Slater--Racah Hund ($^2F^\\circ\\to{}^3H$)"
+ref = "Yb_I4"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb V"
+quantity = "I5"
+dst = "71.611"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{12}$)"
+ref = "Yb_I5"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb V"
+quantity = "I5"
+dst = "64.854"
+method = "4c DHF + Fokker Breit ($4f^{12}$ LS-AoC)"
+ref = "Yb_I5"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb V"
+quantity = "I5"
+dst = "61.668"
+method = "4c DHF + exact Slater--Racah Hund ($^3H\\to{}^4I^\\circ$)"
+ref = "Yb_I5"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb VI"
+quantity = "I6"
+dst = "97.361"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Yb_I6"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb VI"
+quantity = "I6"
+dst = "89.868"
+method = "4c DHF + Fokker Breit ($4f^{11}$ LS-AoC)"
+ref = "Yb_I6"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb VI"
+quantity = "I6"
+dst = "87.130"
+method = "4c DHF + exact Slater--Racah Hund ($^4I^\\circ\\to{}^5I$)"
+ref = "Yb_I6"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb VII"
+quantity = "I7"
+dst = "124.877"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Yb_I7"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb VII"
+quantity = "I7"
+dst = "114.875"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p^6\\to 4f^{10} 5p^5$)"
+ref = "Yb_I7"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb VIII"
+quantity = "I8"
+dst = "154.043"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^9$)"
+ref = "Yb_I8"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb VIII"
+quantity = "I8"
+dst = "132.171"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p^5\\to 4f^{10} 5p^4$)"
+ref = "Yb_I8"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb IX"
+quantity = "I9"
+dst = "184.763"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^8$)"
+ref = "Yb_I9"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb IX"
+quantity = "I9"
+dst = "148.178"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p^4\\to 4f^{11} 5p^2$)"
+ref = "Yb_I9"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb X"
+quantity = "I10"
+dst = "216.962"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^7$)"
+ref = "Yb_I10"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb X"
+quantity = "I10"
+dst = "169.917"
+method = "4c DHF + Fokker Breit ($4f^{11} 5p^2\\to 4f^{10} 5p^2$)"
+ref = "Yb_I10"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XI"
+quantity = "I11"
+dst = "250.576"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^6$)"
+ref = "Yb_I11"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XI"
+quantity = "I11"
+dst = "195.597"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p^2\\to 4f^{10} 5p$)"
+ref = "Yb_I11"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XII"
+quantity = "I12"
+dst = "285.554"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^5$)"
+ref = "Yb_I12"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XII"
+quantity = "I12"
+dst = "216.253"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p\\to 4f^{10} 5p^0$)"
+ref = "Yb_I12"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XIII"
+quantity = "I13"
+dst = "321.853"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^4$)"
+ref = "Yb_I13"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XIII"
+quantity = "I13"
+dst = "247.035"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p^0\\to 4f^9 5p^0$)"
+ref = "Yb_I13"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XIV"
+quantity = "I14"
+dst = "359.435"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^3$)"
+ref = "Yb_I14"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XIV"
+quantity = "I14"
+dst = "280.506"
+method = "4c DHF + Fokker Breit ($4f^9 5p^0\\to 4f^8 5p^0$)"
+ref = "Yb_I14"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XV"
+quantity = "I15"
+dst = "398.268"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^2$)"
+ref = "Yb_I15"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XV"
+quantity = "I15"
+dst = "313.016"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Cd}]\\,4f^8 5p^0\\to 4d^{10} 4f^8 5s$)"
+ref = "Yb_I15"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XVI"
+quantity = "I16"
+dst = "438.322"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^1$)"
+ref = "Yb_I16"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XVI"
+quantity = "I16"
+dst = "336.566"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^8 5s\\to 4d^{10} 4f^8$)"
+ref = "Yb_I16"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XVII"
+quantity = "I17"
+dst = "349.484"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^6$)"
+ref = "Yb_I17"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XVII"
+quantity = "I17"
+dst = "350.617"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Yb_I17"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XVII"
+quantity = "I17"
+dst = "368.880"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^8\\to 4d^{10} 4f^7$)"
+ref = "Yb_I17"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XVIII"
+quantity = "I18"
+dst = "371.941"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^5$)"
+ref = "Yb_I18"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XVIII"
+quantity = "I18"
+dst = "406.483"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^7\\to 4d^{10} 4f^6$)"
+ref = "Yb_I18"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XIX"
+quantity = "I19"
+dst = "394.727"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^4$)"
+ref = "Yb_I19"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XIX"
+quantity = "I19"
+dst = "445.352"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^6\\to 4d^{10} 4f^5$)"
+ref = "Yb_I19"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XX"
+quantity = "I20"
+dst = "417.840"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^3$)"
+ref = "Yb_I20"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XX"
+quantity = "I20"
+dst = "485.457"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^5\\to 4d^{10} 4f^4$)"
+ref = "Yb_I20"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXI"
+quantity = "I21"
+dst = "441.276"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^2$)"
+ref = "Yb_I21"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXI"
+quantity = "I21"
+dst = "526.773"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^4\\to 4d^{10} 4f^3$)"
+ref = "Yb_I21"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXII"
+quantity = "I22"
+dst = "465.001"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^1$)"
+ref = "Yb_I22"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXII"
+quantity = "I22"
+dst = "565.854"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^3\\to 4d^{10} 4f_{5/2}^2$)"
+ref = "Yb_I22"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXIII"
+quantity = "I23"
+dst = "518.117"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^2$)"
+ref = "Yb_I23"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXIII"
+quantity = "I23"
+dst = "519.713"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Yb_I23"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXIII"
+quantity = "I23"
+dst = "543.814"
+method = "4c DHF + Fokker Breit ($5s^2\\to 5s$)"
+ref = "Yb_I23"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXIII"
+quantity = "I23"
+dst = "614.836"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}^2\\to 4d^{10} 4f_{5/2}$)"
+ref = "Yb_I23"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXIV"
+quantity = "I24"
+dst = "544.183"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^1$)"
+ref = "Yb_I24"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXIV"
+quantity = "I24"
+dst = "571.100"
+method = "4c DHF + Fokker Breit ($4d^{10} 5s^1$)"
+ref = "Yb_I24"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXIV"
+quantity = "I24"
+dst = "659.305"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}$)"
+ref = "Yb_I24"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXV"
+quantity = "I25"
+dst = "889.695"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Yb_I25"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXVI"
+quantity = "I26"
+dst = "934.620"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^9$)"
+ref = "Yb_I26"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXVII"
+quantity = "I27"
+dst = "980.178"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^8$)"
+ref = "Yb_I27"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXVIII"
+quantity = "I28"
+dst = "1026.368"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^7$)"
+ref = "Yb_I28"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXIX"
+quantity = "I29"
+dst = "1073.185"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^6$)"
+ref = "Yb_I29"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXX"
+quantity = "I30"
+dst = "1120.628"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^5$)"
+ref = "Yb_I30"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXI"
+quantity = "I31"
+dst = "1168.694"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^4$)"
+ref = "Yb_I31"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXII"
+quantity = "I32"
+dst = "1217.382"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^3$)"
+ref = "Yb_I32"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXIII"
+quantity = "I33"
+dst = "1266.689"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^2$)"
+ref = "Yb_I33"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXIV"
+quantity = "I34"
+dst = "1316.520"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^1$)"
+ref = "Yb_I34"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXV"
+quantity = "I35"
+dst = "1503.396"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^6$)"
+ref = "Yb_I35"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXV"
+quantity = "I35"
+dst = "1505.439"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Yb_I35"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXVI"
+quantity = "I36"
+dst = "1552.652"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^5$)"
+ref = "Yb_I36"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXVII"
+quantity = "I37"
+dst = "1602.357"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^4$)"
+ref = "Yb_I37"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXVIII"
+quantity = "I38"
+dst = "1652.508"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^3$)"
+ref = "Yb_I38"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XXXIX"
+quantity = "I39"
+dst = "1703.105"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^2$)"
+ref = "Yb_I39"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XL"
+quantity = "I40"
+dst = "1754.095"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^1$)"
+ref = "Yb_I40"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLI"
+quantity = "I41"
+dst = "1873.749"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^2$)"
+ref = "Yb_I41"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLI"
+quantity = "I41"
+dst = "1876.582"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Yb_I41"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLII"
+quantity = "I42"
+dst = "1927.443"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^1$)"
+ref = "Yb_I42"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLIII"
+quantity = "I43"
+dst = "3462.865"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Yb_I43"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLIV"
+quantity = "I44"
+dst = "3581.186"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^9$)"
+ref = "Yb_I44"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLV"
+quantity = "I45"
+dst = "3701.015"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^8$)"
+ref = "Yb_I45"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLVI"
+quantity = "I46"
+dst = "3822.349"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^7$)"
+ref = "Yb_I46"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLVII"
+quantity = "I47"
+dst = "3945.183"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^6$)"
+ref = "Yb_I47"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLVIII"
+quantity = "I48"
+dst = "4069.516"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^5$)"
+ref = "Yb_I48"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb XLIX"
+quantity = "I49"
+dst = "4195.342"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^4$)"
+ref = "Yb_I49"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb L"
+quantity = "I50"
+dst = "4322.659"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^3$)"
+ref = "Yb_I50"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LI"
+quantity = "I51"
+dst = "4451.463"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^2$)"
+ref = "Yb_I51"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LII"
+quantity = "I52"
+dst = "4581.752"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^1$)"
+ref = "Yb_I52"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LIII"
+quantity = "I53"
+dst = "4926.720"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^6$)"
+ref = "Yb_I53"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LIII"
+quantity = "I53"
+dst = "4930.776"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Yb_I53"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LIV"
+quantity = "I54"
+dst = "5039.430"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^5$)"
+ref = "Yb_I54"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LV"
+quantity = "I55"
+dst = "5152.992"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^4$)"
+ref = "Yb_I55"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LVI"
+quantity = "I56"
+dst = "5267.407"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^3$)"
+ref = "Yb_I56"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LVII"
+quantity = "I57"
+dst = "5382.675"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^2$)"
+ref = "Yb_I57"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LVIII"
+quantity = "I58"
+dst = "5498.720"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^1$)"
+ref = "Yb_I58"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LIX"
+quantity = "I59"
+dst = "5718.163"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^2$)"
+ref = "Yb_I59"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LIX"
+quantity = "I59"
+dst = "5725.501"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Yb_I59"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LX"
+quantity = "I60"
+dst = "5833.564"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^1$)"
+ref = "Yb_I60"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXI"
+quantity = "I61"
+dst = "13668.259"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^6$)"
+ref = "Yb_I61"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXI"
+quantity = "I61"
+dst = "13668.368"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Yb_I61"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXII"
+quantity = "I62"
+dst = "13976.511"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^5$)"
+ref = "Yb_I62"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXIII"
+quantity = "I63"
+dst = "14287.554"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^4$)"
+ref = "Yb_I63"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXIV"
+quantity = "I64"
+dst = "14601.387"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^3$)"
+ref = "Yb_I64"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXV"
+quantity = "I65"
+dst = "14918.006"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^2$)"
+ref = "Yb_I65"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXVI"
+quantity = "I66"
+dst = "15237.409"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^1$)"
+ref = "Yb_I66"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXVII"
+quantity = "I67"
+dst = "15635.084"
+method = "single determinant"
+ref = "Yb_I67"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXVII"
+quantity = "I67"
+dst = "15662.456"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Yb_I67"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXVIII"
+quantity = "I68"
+dst = "15915.874"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^1$)"
+ref = "Yb_I68"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXIX"
+quantity = "I69"
+dst = "65481.232"
+method = "6-term Hylleraas + recoil"
+ref = "Yb_I69"
+summary = false
+
+[[row]]
+z = 70
+element = "Yb"
+ion = "Yb LXX"
+quantity = "I70"
+dst = "71697.601"
+method = "Dirac $1s_{1/2}$"
+ref = "Yb_I70"
+summary = false

@@ -1,0 +1,629 @@
+[[quantity]]
+id = "Yb_I1"
+ion = "Yb I"
+quantity = "I1"
+value = "6.254160"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I2"
+ion = "Yb II"
+quantity = "I2"
+value = "12.179185"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I3"
+ion = "Yb III"
+quantity = "I3"
+value = "25.053"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I4"
+ion = "Yb IV"
+quantity = "I4"
+value = "43.61"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I5"
+ion = "Yb V"
+quantity = "I5"
+value = "65.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I6"
+ion = "Yb VI"
+quantity = "I6"
+value = "99.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I7"
+ion = "Yb VII"
+quantity = "I7"
+value = "117.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I8"
+ion = "Yb VIII"
+quantity = "I8"
+value = "135.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I9"
+ion = "Yb IX"
+quantity = "I9"
+value = "163.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I10"
+ion = "Yb X"
+quantity = "I10"
+value = "182.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I11"
+ion = "Yb XI"
+quantity = "I11"
+value = "209.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I12"
+ion = "Yb XII"
+quantity = "I12"
+value = "244.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I13"
+ion = "Yb XIII"
+quantity = "I13"
+value = "279.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I14"
+ion = "Yb XIV"
+quantity = "I14"
+value = "301.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I15"
+ion = "Yb XV"
+quantity = "I15"
+value = "324.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I16"
+ion = "Yb XVI"
+quantity = "I16"
+value = "360.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I17"
+ion = "Yb XVII"
+quantity = "I17"
+value = "396.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I18"
+ion = "Yb XVIII"
+quantity = "I18"
+value = "431.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I19"
+ion = "Yb XIX"
+quantity = "I19"
+value = "469.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I20"
+ion = "Yb XX"
+quantity = "I20"
+value = "505.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I21"
+ion = "Yb XXI"
+quantity = "I21"
+value = "540.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I22"
+ion = "Yb XXII"
+quantity = "I22"
+value = "580.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I23"
+ion = "Yb XXIII"
+quantity = "I23"
+value = "610.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I24"
+ion = "Yb XXIV"
+quantity = "I24"
+value = "651.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I25"
+ion = "Yb XXV"
+quantity = "I25"
+value = "882.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I26"
+ion = "Yb XXVI"
+quantity = "I26"
+value = "924.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I27"
+ion = "Yb XXVII"
+quantity = "I27"
+value = "971.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I28"
+ion = "Yb XXVIII"
+quantity = "I28"
+value = "1019.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I29"
+ion = "Yb XXIX"
+quantity = "I29"
+value = "1065.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I30"
+ion = "Yb XXX"
+quantity = "I30"
+value = "1114.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I31"
+ion = "Yb XXXI"
+quantity = "I31"
+value = "1175.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I32"
+ion = "Yb XXXII"
+quantity = "I32"
+value = "1224.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I33"
+ion = "Yb XXXIII"
+quantity = "I33"
+value = "1275.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I34"
+ion = "Yb XXXIV"
+quantity = "I34"
+value = "1324.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I35"
+ion = "Yb XXXV"
+quantity = "I35"
+value = "1516.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I36"
+ion = "Yb XXXVI"
+quantity = "I36"
+value = "1564.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I37"
+ion = "Yb XXXVII"
+quantity = "I37"
+value = "1618.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I38"
+ion = "Yb XXXVIII"
+quantity = "I38"
+value = "1668.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I39"
+ion = "Yb XXXIX"
+quantity = "I39"
+value = "1789.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I40"
+ion = "Yb XL"
+quantity = "I40"
+value = "1845.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I41"
+ion = "Yb XLI"
+quantity = "I41"
+value = "1978.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I42"
+ion = "Yb XLII"
+quantity = "I42"
+value = "2036.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I43"
+ion = "Yb XLIII"
+quantity = "I43"
+value = "3443.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I44"
+ion = "Yb XLIV"
+quantity = "I44"
+value = "3555.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I45"
+ion = "Yb XLV"
+quantity = "I45"
+value = "3677.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I46"
+ion = "Yb XLVI"
+quantity = "I46"
+value = "3805.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I47"
+ion = "Yb XLVII"
+quantity = "I47"
+value = "3929.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I48"
+ion = "Yb XLVIII"
+quantity = "I48"
+value = "4051.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I49"
+ion = "Yb XLIX"
+quantity = "I49"
+value = "4238.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I50"
+ion = "Yb L"
+quantity = "I50"
+value = "4364.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I51"
+ion = "Yb LI"
+quantity = "I51"
+value = "4502.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I52"
+ion = "Yb LII"
+quantity = "I52"
+value = "4630.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I53"
+ion = "Yb LIII"
+quantity = "I53"
+value = "4988.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I54"
+ion = "Yb LIV"
+quantity = "I54"
+value = "5101.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I55"
+ion = "Yb LV"
+quantity = "I55"
+value = "5224.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I56"
+ion = "Yb LVI"
+quantity = "I56"
+value = "5339.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I57"
+ion = "Yb LVII"
+quantity = "I57"
+value = "5731.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I58"
+ion = "Yb LVIII"
+quantity = "I58"
+value = "5860.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I59"
+ion = "Yb LIX"
+quantity = "I59"
+value = "6111.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I60"
+ion = "Yb LX"
+quantity = "I60"
+value = "6236.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I61"
+ion = "Yb LXI"
+quantity = "I61"
+value = "13784.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I62"
+ion = "Yb LXII"
+quantity = "I62"
+value = "14093.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I63"
+ion = "Yb LXIII"
+quantity = "I63"
+value = "14435.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I64"
+ion = "Yb LXIV"
+quantity = "I64"
+value = "14752.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I65"
+ion = "Yb LXV"
+quantity = "I65"
+value = "16191.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I66"
+ion = "Yb LXVI"
+quantity = "I66"
+value = "16570.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I67"
+ion = "Yb LXVII"
+quantity = "I67"
+value = "17050.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I68"
+ion = "Yb LXVIII"
+quantity = "I68"
+value = "17365.44"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I69"
+ion = "Yb LXIX"
+quantity = "I69"
+value = "70123.04"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Yb_I70"
+ion = "Yb LXX"
+quantity = "I70"
+value = "71574.63"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

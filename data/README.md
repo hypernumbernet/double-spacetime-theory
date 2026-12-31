@@ -72,6 +72,7 @@
 | Ho | 追加済み | `nist/ho.toml`（`Ho_I1`–`Ho_I67`, `Ho_EA`） |
 | Er | 追加済み | `nist/er.toml`（`Er_I1`–`Er_I68`, `Er_EA`） |
 | Tm | 追加済み | `nist/tm.toml`（`Tm_I1`–`Tm_I69`, `Tm_EA`） |
+| Yb | 追加済み | `nist/yb.toml`（`Yb_I1`–`Yb_I70`、EA は非束縛のため行なし） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。
