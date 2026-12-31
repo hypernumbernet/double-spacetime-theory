@@ -33559,3 +33559,1093 @@ dst = "67351.058"
 method = "Dirac $1s_{1/2}$"
 ref = "Er_I68"
 summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm-"
+quantity = "EA"
+dst = "-0.00102"
+method = "diffuse RHF ($24s+26p+20d+12f$, $4f^{13} 6s^2 6p$, unbound)"
+ref = "Tm_EA"
+summary = true
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm-"
+quantity = "EA"
+dst = "-0.318"
+method = "4c DHF + Fokker Breit ($4f^{13} 6s^2 6p_{1/2}$, unbound)"
+ref = "Tm_EA"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm I"
+quantity = "I1"
+dst = "4.746"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{13} 6s^2$)"
+ref = "Tm_I1"
+summary = true
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm I"
+quantity = "I1"
+dst = "5.090"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{13} 6s^2$)"
+ref = "Tm_I1"
+summary = true
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm I"
+quantity = "I1"
+dst = "5.747"
+method = "4c DHF + $2\\times 2$ $4f^{13}\\{6s^2,6p^2\\}$ CI"
+ref = "Tm_I1"
+summary = true
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm II"
+quantity = "I2"
+dst = "10.430"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13} 6s$)"
+ref = "Tm_I2"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm II"
+quantity = "I2"
+dst = "11.153"
+method = "4c DHF + Fokker Breit ($4f^{13} 6s$ LS-AoC)"
+ref = "Tm_I2"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm III"
+quantity = "I3"
+dst = "25.911"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13}$)"
+ref = "Tm_I3"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm III"
+quantity = "I3"
+dst = "20.990"
+method = "4c DHF + Fokker Breit ($4f^{13}$ LS-AoC)"
+ref = "Tm_I3"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm III"
+quantity = "I3"
+dst = "19.280"
+method = "4c DHF + exact Slater--Racah Hund ($^2F^\\circ\\to{}^3H$)"
+ref = "Tm_I3"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm IV"
+quantity = "I4"
+dst = "47.343"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{12}$)"
+ref = "Tm_I4"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm IV"
+quantity = "I4"
+dst = "41.521"
+method = "4c DHF + Fokker Breit ($4f^{12}$ LS-AoC)"
+ref = "Tm_I4"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm IV"
+quantity = "I4"
+dst = "38.527"
+method = "4c DHF + exact Slater--Racah Hund ($^3H\\to{}^4I^\\circ$)"
+ref = "Tm_I4"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm V"
+quantity = "I5"
+dst = "70.908"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Tm_I5"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm V"
+quantity = "I5"
+dst = "64.310"
+method = "4c DHF + Fokker Breit ($4f^{11}$ LS-AoC)"
+ref = "Tm_I5"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm V"
+quantity = "I5"
+dst = "61.709"
+method = "4c DHF + exact Slater--Racah Hund ($^4I^\\circ\\to{}^5I$)"
+ref = "Tm_I5"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm VI"
+quantity = "I6"
+dst = "96.386"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Tm_I6"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm VI"
+quantity = "I6"
+dst = "89.090"
+method = "4c DHF + Fokker Breit ($4f^{10}$ LS-AoC)"
+ref = "Tm_I6"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm VI"
+quantity = "I6"
+dst = "86.978"
+method = "4c DHF + exact Slater--Racah Hund ($^5I\\to{}^6H^\\circ$)"
+ref = "Tm_I6"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm VII"
+quantity = "I7"
+dst = "123.623"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^9$)"
+ref = "Tm_I7"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm VII"
+quantity = "I7"
+dst = "113.433"
+method = "4c DHF + Fokker Breit ($4f^9 5p^6\\to 4f^9 5p^5$)"
+ref = "Tm_I7"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm VIII"
+quantity = "I8"
+dst = "152.499"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^8$)"
+ref = "Tm_I8"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm VIII"
+quantity = "I8"
+dst = "130.514"
+method = "4c DHF + Fokker Breit ($4f^9 5p^5\\to 4f^9 5p^4$)"
+ref = "Tm_I8"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm IX"
+quantity = "I9"
+dst = "182.922"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^7$)"
+ref = "Tm_I9"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm IX"
+quantity = "I9"
+dst = "145.873"
+method = "4c DHF + Fokker Breit ($4f^9 5p^4\\to 4f^{10} 5p^2$)"
+ref = "Tm_I9"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm X"
+quantity = "I10"
+dst = "214.815"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^6$)"
+ref = "Tm_I10"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm X"
+quantity = "I10"
+dst = "168.247"
+method = "4c DHF + Fokker Breit ($4f^{10} 5p^2\\to 4f^9 5p^2$)"
+ref = "Tm_I10"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XI"
+quantity = "I11"
+dst = "248.119"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^5$)"
+ref = "Tm_I11"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XI"
+quantity = "I11"
+dst = "192.720"
+method = "4c DHF + Fokker Breit ($4f^9 5p^2\\to 4f^9 5p$)"
+ref = "Tm_I11"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XII"
+quantity = "I12"
+dst = "282.781"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^4$)"
+ref = "Tm_I12"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XII"
+quantity = "I12"
+dst = "213.094"
+method = "4c DHF + Fokker Breit ($4f^9 5p\\to 4f^9 5p^0$)"
+ref = "Tm_I12"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XIII"
+quantity = "I13"
+dst = "318.757"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^3$)"
+ref = "Tm_I13"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XIII"
+quantity = "I13"
+dst = "244.556"
+method = "4c DHF + Fokker Breit ($4f^9 5p^0\\to 4f^8 5p^0$)"
+ref = "Tm_I13"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XIV"
+quantity = "I14"
+dst = "356.011"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^2$)"
+ref = "Tm_I14"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XIV"
+quantity = "I14"
+dst = "277.751"
+method = "4c DHF + Fokker Breit ($4f^8 5p^0\\to 4f^7 5p^0$)"
+ref = "Tm_I14"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XV"
+quantity = "I15"
+dst = "394.511"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^1$)"
+ref = "Tm_I15"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XV"
+quantity = "I15"
+dst = "308.278"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Cd}]\\,4f^7 5p^0\\to 4d^{10} 4f^7 5s$)"
+ref = "Tm_I15"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XVI"
+quantity = "I16"
+dst = "319.269"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^6$)"
+ref = "Tm_I16"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XVI"
+quantity = "I16"
+dst = "319.838"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Tm_I16"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XVI"
+quantity = "I16"
+dst = "331.514"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^7 5s\\to 4d^{10} 4f^7$)"
+ref = "Tm_I16"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XVII"
+quantity = "I17"
+dst = "341.011"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^5$)"
+ref = "Tm_I17"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XVII"
+quantity = "I17"
+dst = "365.242"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^7\\to 4d^{10} 4f^6$)"
+ref = "Tm_I17"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XVIII"
+quantity = "I18"
+dst = "363.088"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^4$)"
+ref = "Tm_I18"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XVIII"
+quantity = "I18"
+dst = "402.553"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^6\\to 4d^{10} 4f^5$)"
+ref = "Tm_I18"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XIX"
+quantity = "I19"
+dst = "385.496"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^3$)"
+ref = "Tm_I19"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XIX"
+quantity = "I19"
+dst = "441.128"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^5\\to 4d^{10} 4f^4$)"
+ref = "Tm_I19"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XX"
+quantity = "I20"
+dst = "408.231"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^2$)"
+ref = "Tm_I20"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XX"
+quantity = "I20"
+dst = "480.937"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^4\\to 4d^{10} 4f^3$)"
+ref = "Tm_I20"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXI"
+quantity = "I21"
+dst = "431.290"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^1$)"
+ref = "Tm_I21"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXI"
+quantity = "I21"
+dst = "521.953"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^3\\to 4d^{10} 4f^2$)"
+ref = "Tm_I21"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXII"
+quantity = "I22"
+dst = "482.541"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^2$)"
+ref = "Tm_I22"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXII"
+quantity = "I22"
+dst = "484.110"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Tm_I22"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXII"
+quantity = "I22"
+dst = "505.830"
+method = "4c DHF + Fokker Breit ($5s^2\\to 5s$)"
+ref = "Tm_I22"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXII"
+quantity = "I22"
+dst = "564.155"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^2\\to 4d^{10} 4f$)"
+ref = "Tm_I22"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXIII"
+quantity = "I23"
+dst = "507.914"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^1$)"
+ref = "Tm_I23"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXIII"
+quantity = "I23"
+dst = "532.366"
+method = "4c DHF + Fokker Breit ($4d^{10} 5s^1$)"
+ref = "Tm_I23"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXIII"
+quantity = "I23"
+dst = "607.524"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}$)"
+ref = "Tm_I23"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXIV"
+quantity = "I24"
+dst = "832.144"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Tm_I24"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXV"
+quantity = "I25"
+dst = "875.883"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^9$)"
+ref = "Tm_I25"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXVI"
+quantity = "I26"
+dst = "920.260"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^8$)"
+ref = "Tm_I26"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXVII"
+quantity = "I27"
+dst = "965.272"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^7$)"
+ref = "Tm_I27"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXVIII"
+quantity = "I28"
+dst = "1010.914"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^6$)"
+ref = "Tm_I28"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXIX"
+quantity = "I29"
+dst = "1057.185"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^5$)"
+ref = "Tm_I29"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXX"
+quantity = "I30"
+dst = "1104.080"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^4$)"
+ref = "Tm_I30"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXI"
+quantity = "I31"
+dst = "1151.599"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^3$)"
+ref = "Tm_I31"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXII"
+quantity = "I32"
+dst = "1199.737"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^2$)"
+ref = "Tm_I32"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXIII"
+quantity = "I33"
+dst = "1248.493"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^1$)"
+ref = "Tm_I33"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXIV"
+quantity = "I34"
+dst = "1430.836"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^6$)"
+ref = "Tm_I34"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXIV"
+quantity = "I34"
+dst = "1431.864"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Tm_I34"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXV"
+quantity = "I35"
+dst = "1479.054"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^5$)"
+ref = "Tm_I35"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXVI"
+quantity = "I36"
+dst = "1527.721"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^4$)"
+ref = "Tm_I36"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXVII"
+quantity = "I37"
+dst = "1576.837"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^3$)"
+ref = "Tm_I37"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXVIII"
+quantity = "I38"
+dst = "1626.400"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^2$)"
+ref = "Tm_I38"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XXXIX"
+quantity = "I39"
+dst = "1676.408"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^1$)"
+ref = "Tm_I39"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XL"
+quantity = "I40"
+dst = "1793.385"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^2$)"
+ref = "Tm_I40"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XL"
+quantity = "I40"
+dst = "1796.175"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Tm_I40"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLI"
+quantity = "I41"
+dst = "1846.059"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^1$)"
+ref = "Tm_I41"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLII"
+quantity = "I42"
+dst = "3317.610"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Tm_I42"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLIII"
+quantity = "I43"
+dst = "3433.630"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^9$)"
+ref = "Tm_I43"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLIV"
+quantity = "I44"
+dst = "3551.161"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^8$)"
+ref = "Tm_I44"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLV"
+quantity = "I45"
+dst = "3670.198"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^7$)"
+ref = "Tm_I45"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLVI"
+quantity = "I46"
+dst = "3790.738"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^6$)"
+ref = "Tm_I46"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLVII"
+quantity = "I47"
+dst = "3912.776"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^5$)"
+ref = "Tm_I47"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLVIII"
+quantity = "I48"
+dst = "4036.309"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^4$)"
+ref = "Tm_I48"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm XLIX"
+quantity = "I49"
+dst = "4161.334"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^3$)"
+ref = "Tm_I49"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm L"
+quantity = "I50"
+dst = "4287.846"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^2$)"
+ref = "Tm_I50"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LI"
+quantity = "I51"
+dst = "4415.844"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^1$)"
+ref = "Tm_I51"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LII"
+quantity = "I52"
+dst = "4754.928"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^6$)"
+ref = "Tm_I52"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LII"
+quantity = "I52"
+dst = "4756.924"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Tm_I52"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LIII"
+quantity = "I53"
+dst = "4865.756"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^5$)"
+ref = "Tm_I53"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LIV"
+quantity = "I54"
+dst = "4977.436"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^4$)"
+ref = "Tm_I54"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LV"
+quantity = "I55"
+dst = "5089.970"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^3$)"
+ref = "Tm_I55"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LVI"
+quantity = "I56"
+dst = "5203.356"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^2$)"
+ref = "Tm_I56"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LVII"
+quantity = "I57"
+dst = "5317.594"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^1$)"
+ref = "Tm_I57"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LVIII"
+quantity = "I58"
+dst = "5533.383"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^2$)"
+ref = "Tm_I58"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LVIII"
+quantity = "I58"
+dst = "5540.616"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Tm_I58"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LIX"
+quantity = "I59"
+dst = "5646.988"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^1$)"
+ref = "Tm_I59"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LX"
+quantity = "I60"
+dst = "13240.004"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^6$)"
+ref = "Tm_I60"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LX"
+quantity = "I60"
+dst = "13240.062"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Tm_I60"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXI"
+quantity = "I61"
+dst = "13543.502"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^5$)"
+ref = "Tm_I61"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXII"
+quantity = "I62"
+dst = "13849.792"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^4$)"
+ref = "Tm_I62"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXIII"
+quantity = "I63"
+dst = "14158.871"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^3$)"
+ref = "Tm_I63"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXIV"
+quantity = "I64"
+dst = "14470.737"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^2$)"
+ref = "Tm_I64"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXV"
+quantity = "I65"
+dst = "14785.388"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^1$)"
+ref = "Tm_I65"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXVI"
+quantity = "I66"
+dst = "15177.199"
+method = "single determinant"
+ref = "Tm_I66"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXVI"
+quantity = "I66"
+dst = "15204.181"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Tm_I66"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXVII"
+quantity = "I67"
+dst = "15453.906"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^1$)"
+ref = "Tm_I67"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXVIII"
+quantity = "I68"
+dst = "63607.049"
+method = "6-term Hylleraas + recoil"
+ref = "Tm_I68"
+summary = false
+
+[[row]]
+z = 69
+element = "Tm"
+ion = "Tm LXIX"
+quantity = "I69"
+dst = "69503.231"
+method = "Dirac $1s_{1/2}$"
+ref = "Tm_I69"
+summary = false
