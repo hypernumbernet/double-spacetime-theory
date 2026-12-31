@@ -1507,6 +1507,207 @@ noncomputable abbrev nist_Cu_I8 : ℝ := 166.0
 /-- Cu IX I9: 198.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Cu_I9 : ℝ := 198.0
 
+/-- Dy- EA: 0.015 eV (literature, ning2022). -/
+noncomputable abbrev nist_Dy_EA : ℝ := 0.015
+
+/-- Dy I I1: 5.939061 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I1 : ℝ := 5.939061
+
+/-- Dy X I10: 170.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I10 : ℝ := 170.0
+
+/-- Dy XI I11: 192.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I11 : ℝ := 192.0
+
+/-- Dy XII I12: 224.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I12 : ℝ := 224.0
+
+/-- Dy XIII I13: 259.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I13 : ℝ := 259.0
+
+/-- Dy XIV I14: 279.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I14 : ℝ := 279.0
+
+/-- Dy XV I15: 300.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I15 : ℝ := 300.0
+
+/-- Dy XVI I16: 332.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I16 : ℝ := 332.0
+
+/-- Dy XVII I17: 366.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I17 : ℝ := 366.0
+
+/-- Dy XVIII I18: 399.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I18 : ℝ := 399.0
+
+/-- Dy XIX I19: 431.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I19 : ℝ := 431.0
+
+/-- Dy II I2: 11.647 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I2 : ℝ := 11.647
+
+/-- Dy XX I20: 464.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I20 : ℝ := 464.9
+
+/-- Dy XXI I21: 664.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I21 : ℝ := 664.0
+
+/-- Dy XXII I22: 702.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I22 : ℝ := 702.0
+
+/-- Dy XXIII I23: 743.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I23 : ℝ := 743.0
+
+/-- Dy XXIV I24: 786.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I24 : ℝ := 786.0
+
+/-- Dy XXV I25: 827.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I25 : ℝ := 827.0
+
+/-- Dy XXVI I26: 872.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I26 : ℝ := 872.0
+
+/-- Dy XXVII I27: 924.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I27 : ℝ := 924.0
+
+/-- Dy XXVIII I28: 969.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I28 : ℝ := 969.0
+
+/-- Dy XXIX I29: 1014.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I29 : ℝ := 1014.0
+
+/-- Dy III I3: 22.89 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I3 : ℝ := 22.89
+
+/-- Dy XXX I30: 1059.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I30 : ℝ := 1059.0
+
+/-- Dy XXXI I31: 1232.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I31 : ℝ := 1232.0
+
+/-- Dy XXXII I32: 1275.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I32 : ℝ := 1275.0
+
+/-- Dy XXXIII I33: 1325.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I33 : ℝ := 1325.0
+
+/-- Dy XXXIV I34: 1371.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I34 : ℝ := 1371.0
+
+/-- Dy XXXV I35: 1468.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I35 : ℝ := 1468.0
+
+/-- Dy XXXVI I36: 1520.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I36 : ℝ := 1520.0
+
+/-- Dy XXXVII I37: 1638.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I37 : ℝ := 1638.0
+
+/-- Dy XXXVIII I38: 1691.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I38 : ℝ := 1691.7
+
+/-- Dy XXXIX I39: 2882.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I39 : ℝ := 2882.0
+
+/-- Dy IV I4: 41.23 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I4 : ℝ := 41.23
+
+/-- Dy XL I40: 2987.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I40 : ℝ := 2987.0
+
+/-- Dy XLI I41: 3098.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I41 : ℝ := 3098.0
+
+/-- Dy XLII I42: 3217.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I42 : ℝ := 3217.0
+
+/-- Dy XLIII I43: 3331.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I43 : ℝ := 3331.0
+
+/-- Dy XLIV I44: 3445.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I44 : ℝ := 3445.0
+
+/-- Dy XLV I45: 3607.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I45 : ℝ := 3607.0
+
+/-- Dy XLVI I46: 3725.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I46 : ℝ := 3725.0
+
+/-- Dy XLVII I47: 3852.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I47 : ℝ := 3852.0
+
+/-- Dy XLVIII I48: 3970.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I48 : ℝ := 3970.0
+
+/-- Dy XLIX I49: 4303.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I49 : ℝ := 4303.0
+
+/-- Dy V I5: 62.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I5 : ℝ := 62.1
+
+/-- Dy L I50: 4407.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I50 : ℝ := 4407.0
+
+/-- Dy LI I51: 4523.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I51 : ℝ := 4523.0
+
+/-- Dy LII I52: 4629.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I52 : ℝ := 4629.0
+
+/-- Dy LIII I53: 4945.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I53 : ℝ := 4945.0
+
+/-- Dy LIV I54: 5066.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I54 : ℝ := 5066.0
+
+/-- Dy LV I55: 5296.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I55 : ℝ := 5296.0
+
+/-- Dy LVI I56: 5412.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I56 : ℝ := 5412.0
+
+/-- Dy LVII I57: 12081.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I57 : ℝ := 12081.0
+
+/-- Dy LVIII I58: 12370.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I58 : ℝ := 12370.0
+
+/-- Dy LIX I59: 12690.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I59 : ℝ := 12690.0
+
+/-- Dy VI I6: 93.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I6 : ℝ := 93.0
+
+/-- Dy LX I60: 12986.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I60 : ℝ := 12986.0
+
+/-- Dy LXI I61: 14144.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I61 : ℝ := 14144.0
+
+/-- Dy LXII I62: 14495.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I62 : ℝ := 14495.0
+
+/-- Dy LXIII I63: 14936.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I63 : ℝ := 14936.0
+
+/-- Dy LXIV I64: 15228.06 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I64 : ℝ := 15228.06
+
+/-- Dy LXV I65: 61736.62 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I65 : ℝ := 61736.62
+
+/-- Dy LXVI I66: 63073.23 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I66 : ℝ := 63073.23
+
+/-- Dy VII I7: 110.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I7 : ℝ := 110.0
+
+/-- Dy VIII I8: 127.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I8 : ℝ := 127.0
+
+/-- Dy IX I9: 152.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Dy_I9 : ℝ := 152.0
+
 /-- Eu- EA: 0.116 eV (literature, cheng2015). -/
 noncomputable abbrev nist_Eu_EA : ℝ := 0.116
 
