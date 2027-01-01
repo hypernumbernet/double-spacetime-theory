@@ -80,6 +80,7 @@
 | Re | 追加済み | `nist/re.toml`（`Re_I1`–`Re_I75`, `Re_EA`） |
 | Os | 追加済み | `nist/os.toml`（`Os_I1`–`Os_I76`, `Os_EA`） |
 | Ir | 追加済み | `nist/ir.toml`（`Ir_I1`–`Ir_I77`, `Ir_EA`） |
+| Pt | 追加済み | `nist/pt.toml`（`Pt_I1`–`Pt_I78`, `Pt_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。
