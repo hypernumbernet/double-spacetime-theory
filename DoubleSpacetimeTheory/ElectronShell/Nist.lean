@@ -8632,6 +8632,252 @@ noncomputable abbrev nist_Ti_I8 : ℝ := 170.4
 /-- Ti IX I9: 192.1 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Ti_I9 : ℝ := 192.1
 
+/-- Tl- EA: 0.320053 eV (literature, walter2020). -/
+noncomputable abbrev nist_Tl_EA : ℝ := 0.320053
+
+/-- Tl I I1: 6.1082873 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I1 : ℝ := 6.1082873
+
+/-- Tl X I10: 158.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I10 : ℝ := 158.0
+
+/-- Tl XI I11: 177.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I11 : ℝ := 177.0
+
+/-- Tl XII I12: 198.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I12 : ℝ := 198.0
+
+/-- Tl XIII I13: 218.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I13 : ℝ := 218.3
+
+/-- Tl XIV I14: 306.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I14 : ℝ := 306.9
+
+/-- Tl XV I15: 340 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I15 : ℝ := 340
+
+/-- Tl XVI I16: 366 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I16 : ℝ := 366
+
+/-- Tl XVII I17: 392 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I17 : ℝ := 392
+
+/-- Tl XVIII I18: 439 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I18 : ℝ := 439
+
+/-- Tl XIX I19: 467 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I19 : ℝ := 467
+
+/-- Tl II I2: 20.4283 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I2 : ℝ := 20.4283
+
+/-- Tl XX I20: 520 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I20 : ℝ := 520
+
+/-- Tl XXI I21: 570 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I21 : ℝ := 570
+
+/-- Tl XXII I22: 600 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I22 : ℝ := 600
+
+/-- Tl XXIII I23: 640 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I23 : ℝ := 640
+
+/-- Tl XXIV I24: 700 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I24 : ℝ := 700
+
+/-- Tl XXV I25: 760 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I25 : ℝ := 760
+
+/-- Tl XXVI I26: 820 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I26 : ℝ := 820
+
+/-- Tl XXVII I27: 880 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I27 : ℝ := 880
+
+/-- Tl XXVIII I28: 930 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I28 : ℝ := 930
+
+/-- Tl XXIX I29: 990 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I29 : ℝ := 990
+
+/-- Tl III I3: 29.8520 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I3 : ℝ := 29.8520
+
+/-- Tl XXX I30: 1060 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I30 : ℝ := 1060
+
+/-- Tl XXXI I31: 1110 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I31 : ℝ := 1110
+
+/-- Tl XXXII I32: 1170 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I32 : ℝ := 1170
+
+/-- Tl XXXIII I33: 1230 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I33 : ℝ := 1230
+
+/-- Tl XXXIV I34: 1290 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I34 : ℝ := 1290
+
+/-- Tl XXXV I35: 1350 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I35 : ℝ := 1350
+
+/-- Tl XXXVI I36: 1625 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I36 : ℝ := 1625
+
+/-- Tl XXXVII I37: 1681 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I37 : ℝ := 1681
+
+/-- Tl XXXVIII I38: 1740 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I38 : ℝ := 1740
+
+/-- Tl XXXIX I39: 1802 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I39 : ℝ := 1802
+
+/-- Tl IV I4: 51.14 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I4 : ℝ := 51.14
+
+/-- Tl XL I40: 1862 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I40 : ℝ := 1862
+
+/-- Tl XLI I41: 1920 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I41 : ℝ := 1920
+
+/-- Tl XLII I42: 2014 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I42 : ℝ := 2014
+
+/-- Tl XLIII I43: 2075 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I43 : ℝ := 2075
+
+/-- Tl XLIV I44: 2140 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I44 : ℝ := 2140
+
+/-- Tl XLV I45: 2202 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I45 : ℝ := 2202
+
+/-- Tl XLVI I46: 2447 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I46 : ℝ := 2447
+
+/-- Tl XLVII I47: 2508 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I47 : ℝ := 2508
+
+/-- Tl XLVIII I48: 2574 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I48 : ℝ := 2574
+
+/-- Tl XLIX I49: 2635 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I49 : ℝ := 2635
+
+/-- Tl V I5: 62.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I5 : ℝ := 62.6
+
+/-- Tl L I50: 2854 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I50 : ℝ := 2854
+
+/-- Tl LI I51: 2925 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I51 : ℝ := 2925
+
+/-- Tl LII I52: 3094 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I52 : ℝ := 3094
+
+/-- Tl LIII I53: 3164.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I53 : ℝ := 3164.7
+
+/-- Tl LIV I54: 5234 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I54 : ℝ := 5234
+
+/-- Tl LV I55: 5371 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I55 : ℝ := 5371
+
+/-- Tl LVI I56: 5518 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I56 : ℝ := 5518
+
+/-- Tl LVII I57: 5674 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I57 : ℝ := 5674
+
+/-- Tl LVIII I58: 5824 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I58 : ℝ := 5824
+
+/-- Tl LIX I59: 5969 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I59 : ℝ := 5969
+
+/-- Tl VI I6: 80.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I6 : ℝ := 80.0
+
+/-- Tl LX I60: 6241 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I60 : ℝ := 6241
+
+/-- Tl LXI I61: 6392 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I61 : ℝ := 6392
+
+/-- Tl LXII I62: 6560 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I62 : ℝ := 6560
+
+/-- Tl LXIII I63: 6714 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I63 : ℝ := 6714
+
+/-- Tl LXIV I64: 7146 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I64 : ℝ := 7146
+
+/-- Tl LXV I65: 7281 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I65 : ℝ := 7281
+
+/-- Tl LXVI I66: 7430 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I66 : ℝ := 7430
+
+/-- Tl LXVII I67: 7570 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I67 : ℝ := 7570
+
+/-- Tl LXVIII I68: 8260 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I68 : ℝ := 8260
+
+/-- Tl LXIX I69: 8420 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I69 : ℝ := 8420
+
+/-- Tl VII I7: 97.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I7 : ℝ := 97.9
+
+/-- Tl LXX I70: 8730 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I70 : ℝ := 8730
+
+/-- Tl LXXI I71: 8880 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I71 : ℝ := 8880
+
+/-- Tl LXXII I72: 19070 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I72 : ℝ := 19070
+
+/-- Tl LXXIII I73: 19440 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I73 : ℝ := 19440
+
+/-- Tl LXXIV I74: 19840 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I74 : ℝ := 19840
+
+/-- Tl LXXV I75: 20210 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I75 : ℝ := 20210
+
+/-- Tl LXXVI I76: 22780 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I76 : ℝ := 22780
+
+/-- Tl LXXVII I77: 23250 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I77 : ℝ := 23250
+
+/-- Tl LXXVIII I78: 23850 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I78 : ℝ := 23850
+
+/-- Tl LXXIX I79: 24234.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I79 : ℝ := 24234.1
+
+/-- Tl VIII I8: 116.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I8 : ℝ := 116.0
+
+/-- Tl LXXX I80: 96783.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I80 : ℝ := 96783.2
+
+/-- Tl LXXXI I81: 98592.12 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I81 : ℝ := 98592.12
+
+/-- Tl IX I9: 135.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Tl_I9 : ℝ := 135.0
+
 /-- Tm- EA: 0.032 eV (literature, ning2022). -/
 noncomputable abbrev nist_Tm_EA : ℝ := 0.032
 
