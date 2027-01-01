@@ -48661,3 +48661,1303 @@ dst = "98822.402"
 method = "Dirac $1s_{1/2}$"
 ref = "Tl_I81"
 summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb-"
+quantity = "EA"
+dst = "+1.150"
+method = "diffuse RHF ($24s+20p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p^3\\;{}^4S_{3/2}^\\circ$)"
+ref = "Pb_EA"
+summary = true
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb-"
+quantity = "EA"
+dst = "-0.255"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p_{1/2}^2 6p_{3/2}\\;J=3/2$)"
+ref = "Pb_EA"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb-"
+quantity = "EA"
+dst = "-0.462"
+method = "4c DHF + $3\\times 3$ $J=3/2$ / $2\\times 2$ $J=0$ IC"
+ref = "Pb_EA"
+summary = true
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb I"
+quantity = "I1"
+dst = "6.665"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p^2$)"
+ref = "Pb_I1"
+summary = true
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb I"
+quantity = "I1"
+dst = "6.501"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p_{1/2}^2$)"
+ref = "Pb_I1"
+summary = true
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb I"
+quantity = "I1"
+dst = "6.806"
+method = "4c DHF + $2\\times 2$ $\\{6p_{1/2}^2,6p_{3/2}^2\\}\\;J=0$ IC"
+ref = "Pb_I1"
+summary = true
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb II"
+quantity = "I2"
+dst = "13.036"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p$)"
+ref = "Pb_I2"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb II"
+quantity = "I2"
+dst = "14.376"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p_{1/2}$)"
+ref = "Pb_I2"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb III"
+quantity = "I3"
+dst = "26.102"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2$)"
+ref = "Pb_I3"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb III"
+quantity = "I3"
+dst = "29.836"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2$)"
+ref = "Pb_I3"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb III"
+quantity = "I3"
+dst = "30.720"
+method = "4c DHF + $2\\times 2$ $4f^{14} 5d^{10}\\{6s^2,6p^2\\}$ CI"
+ref = "Pb_I3"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb IV"
+quantity = "I4"
+dst = "35.880"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s$)"
+ref = "Pb_I4"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb IV"
+quantity = "I4"
+dst = "40.574"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s$)"
+ref = "Pb_I4"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb V"
+quantity = "I5"
+dst = "70.166"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{10}$)"
+ref = "Pb_I5"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb V"
+quantity = "I5"
+dst = "67.260"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d^{10}$)"
+ref = "Pb_I5"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb VI"
+quantity = "I6"
+dst = "87.201"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{9}$)"
+ref = "Pb_I6"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb VI"
+quantity = "I6"
+dst = "83.952"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{5}$)"
+ref = "Pb_I6"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb VII"
+quantity = "I7"
+dst = "104.934"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{8}$)"
+ref = "Pb_I7"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb VII"
+quantity = "I7"
+dst = "101.360"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{4}$)"
+ref = "Pb_I7"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb VIII"
+quantity = "I8"
+dst = "123.314"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{7}$)"
+ref = "Pb_I8"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb VIII"
+quantity = "I8"
+dst = "119.430"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{3}$)"
+ref = "Pb_I8"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb IX"
+quantity = "I9"
+dst = "142.300"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{6}$)"
+ref = "Pb_I9"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb IX"
+quantity = "I9"
+dst = "138.119"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{2}$)"
+ref = "Pb_I9"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb X"
+quantity = "I10"
+dst = "161.861"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{5}$)"
+ref = "Pb_I10"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb X"
+quantity = "I10"
+dst = "157.393"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{1}$)"
+ref = "Pb_I10"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XI"
+quantity = "I11"
+dst = "181.970"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{4}$)"
+ref = "Pb_I11"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XI"
+quantity = "I11"
+dst = "181.794"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{4}$)"
+ref = "Pb_I11"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XII"
+quantity = "I12"
+dst = "202.605"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{3}$)"
+ref = "Pb_I12"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XII"
+quantity = "I12"
+dst = "202.438"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{3}$)"
+ref = "Pb_I12"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XIII"
+quantity = "I13"
+dst = "223.747"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{2}$)"
+ref = "Pb_I13"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XIII"
+quantity = "I13"
+dst = "223.596"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{2}$)"
+ref = "Pb_I13"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XIV"
+quantity = "I14"
+dst = "245.379"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{1}$)"
+ref = "Pb_I14"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XIV"
+quantity = "I14"
+dst = "245.251"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{1}$)"
+ref = "Pb_I14"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XV"
+quantity = "I15"
+dst = "439.346"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14}$)"
+ref = "Pb_I15"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XV"
+quantity = "I15"
+dst = "336.445"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{6}\\to 4f^{14} 5p^{5}$)"
+ref = "Pb_I15"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XVI"
+quantity = "I16"
+dst = "483.382"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13}$)"
+ref = "Pb_I16"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XVI"
+quantity = "I16"
+dst = "361.112"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{5}\\to 4f^{14} 5p^{4}$)"
+ref = "Pb_I16"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XVII"
+quantity = "I17"
+dst = "528.675"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{12}$)"
+ref = "Pb_I17"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XVII"
+quantity = "I17"
+dst = "386.160"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{4}\\to 4f^{14} 5p^{3}$)"
+ref = "Pb_I17"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XVIII"
+quantity = "I18"
+dst = "575.195"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Pb_I18"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XVIII"
+quantity = "I18"
+dst = "411.577"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{3}\\to 4f^{14} 5p_{1/2}^2$)"
+ref = "Pb_I18"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XIX"
+quantity = "I19"
+dst = "622.920"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Pb_I19"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XIX"
+quantity = "I19"
+dst = "465.665"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p_{1/2}^2\\to 4f^{14} 5p_{1/2}$)"
+ref = "Pb_I19"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XX"
+quantity = "I20"
+dst = "671.826"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{9}$)"
+ref = "Pb_I20"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XX"
+quantity = "I20"
+dst = "494.404"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p_{1/2}\\to [\\mathrm{Cd}]\\,4f^{14}$)"
+ref = "Pb_I20"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXI"
+quantity = "I21"
+dst = "721.894"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{8}$)"
+ref = "Pb_I21"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXI"
+quantity = "I21"
+dst = "565.055"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Cd}]\\,4f^{14}\\to 4d^{10} 4f^{14} 5s$)"
+ref = "Pb_I21"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXII"
+quantity = "I22"
+dst = "773.104"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{7}$)"
+ref = "Pb_I22"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXII"
+quantity = "I22"
+dst = "595.460"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{14} 5s\\to 4d^{10} 4f^{14}$)"
+ref = "Pb_I22"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXIII"
+quantity = "I23"
+dst = "825.441"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{6}$)"
+ref = "Pb_I23"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXIII"
+quantity = "I23"
+dst = "673.157"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{14}\\to 4d^{10} 4f^{13}$)"
+ref = "Pb_I23"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXIV"
+quantity = "I24"
+dst = "878.891"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{5}$)"
+ref = "Pb_I24"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXIV"
+quantity = "I24"
+dst = "721.569"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{13}\\to 4d^{10} 4f^{12}$)"
+ref = "Pb_I24"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXV"
+quantity = "I25"
+dst = "933.441"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{4}$)"
+ref = "Pb_I25"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXV"
+quantity = "I25"
+dst = "771.144"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{12}\\to 4d^{10} 4f^{11}$)"
+ref = "Pb_I25"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXVI"
+quantity = "I26"
+dst = "989.083"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{3}$)"
+ref = "Pb_I26"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXVI"
+quantity = "I26"
+dst = "821.865"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{11}\\to 4d^{10} 4f^{10}$)"
+ref = "Pb_I26"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXVII"
+quantity = "I27"
+dst = "1045.808"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{2}$)"
+ref = "Pb_I27"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXVII"
+quantity = "I27"
+dst = "873.718"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{10}\\to 4d^{10} 4f^{9}$)"
+ref = "Pb_I27"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXVIII"
+quantity = "I28"
+dst = "1103.608"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{1}$)"
+ref = "Pb_I28"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXVIII"
+quantity = "I28"
+dst = "926.687"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{9}\\to 4d^{10} 4f^{8}$)"
+ref = "Pb_I28"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXIX"
+quantity = "I29"
+dst = "800.356"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{6}$)"
+ref = "Pb_I29"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXIX"
+quantity = "I29"
+dst = "980.760"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{8}\\to 4d^{10} 4f^{7}$)"
+ref = "Pb_I29"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXIX"
+quantity = "I29"
+dst = "801.784"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Pb_I29"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXX"
+quantity = "I30"
+dst = "828.948"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{5}$)"
+ref = "Pb_I30"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXX"
+quantity = "I30"
+dst = "1035.924"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{7}\\to 4d^{10} 4f^{6}$)"
+ref = "Pb_I30"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXI"
+quantity = "I31"
+dst = "857.797"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{4}$)"
+ref = "Pb_I31"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXI"
+quantity = "I31"
+dst = "1104.941"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{6}\\to 4d^{10} 4f^{5}$)"
+ref = "Pb_I31"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXII"
+quantity = "I32"
+dst = "897.796"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{3}$)"
+ref = "Pb_I32"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXII"
+quantity = "I32"
+dst = "1162.512"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{5}\\to 4d^{10} 4f^{4}$)"
+ref = "Pb_I32"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXIII"
+quantity = "I33"
+dst = "927.278"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{2}$)"
+ref = "Pb_I33"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXIII"
+quantity = "I33"
+dst = "1221.141"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{4}\\to 4d^{10} 4f^{3}$)"
+ref = "Pb_I33"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXIV"
+quantity = "I34"
+dst = "957.018"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{1}$)"
+ref = "Pb_I34"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXIV"
+quantity = "I34"
+dst = "1280.821"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{3}\\to 4d^{10} 4f^{2}$)"
+ref = "Pb_I34"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXV"
+quantity = "I35"
+dst = "1031.919"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^{2}$)"
+ref = "Pb_I35"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXV"
+quantity = "I35"
+dst = "1341.545"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{2}\\to 4d^{10} 4f_{5/2}$)"
+ref = "Pb_I35"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXVI"
+quantity = "I36"
+dst = "1066.233"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^{1}$)"
+ref = "Pb_I36"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXVI"
+quantity = "I36"
+dst = "1403.306"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}\\to 4d^{10}$)"
+ref = "Pb_I36"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXVII"
+quantity = "I37"
+dst = "1715.096"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Pb_I37"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXVIII"
+quantity = "I38"
+dst = "1774.064"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{9}$)"
+ref = "Pb_I38"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XXXIX"
+quantity = "I39"
+dst = "1833.640"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{8}$)"
+ref = "Pb_I39"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XL"
+quantity = "I40"
+dst = "1893.824"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{7}$)"
+ref = "Pb_I40"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLI"
+quantity = "I41"
+dst = "1954.613"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{6}$)"
+ref = "Pb_I41"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLII"
+quantity = "I42"
+dst = "2016.007"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{5}$)"
+ref = "Pb_I42"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLIII"
+quantity = "I43"
+dst = "2078.004"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{4}$)"
+ref = "Pb_I43"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLIV"
+quantity = "I44"
+dst = "2140.604"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{3}$)"
+ref = "Pb_I44"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLV"
+quantity = "I45"
+dst = "2203.806"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{2}$)"
+ref = "Pb_I45"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLVI"
+quantity = "I46"
+dst = "2267.609"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{1}$)"
+ref = "Pb_I46"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLVII"
+quantity = "I47"
+dst = "2507.373"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{6}$)"
+ref = "Pb_I47"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLVII"
+quantity = "I47"
+dst = "2509.787"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Pb_I47"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLVIII"
+quantity = "I48"
+dst = "2564.885"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{5}$)"
+ref = "Pb_I48"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb XLIX"
+quantity = "I49"
+dst = "2622.776"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{4}$)"
+ref = "Pb_I49"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb L"
+quantity = "I50"
+dst = "2701.955"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{3}$)"
+ref = "Pb_I50"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LI"
+quantity = "I51"
+dst = "2760.787"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{2}$)"
+ref = "Pb_I51"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LII"
+quantity = "I52"
+dst = "2820.003"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{1}$)"
+ref = "Pb_I52"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LIII"
+quantity = "I53"
+dst = "2971.096"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^{2}$)"
+ref = "Pb_I53"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LIII"
+quantity = "I53"
+dst = "2974.429"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Pb_I53"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LIV"
+quantity = "I54"
+dst = "3037.129"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^{1}$)"
+ref = "Pb_I54"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LV"
+quantity = "I55"
+dst = "5442.261"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Pb_I55"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LVI"
+quantity = "I56"
+dst = "5588.148"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{9}$)"
+ref = "Pb_I56"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LVII"
+quantity = "I57"
+dst = "5735.525"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{8}$)"
+ref = "Pb_I57"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LVIII"
+quantity = "I58"
+dst = "5884.389"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{7}$)"
+ref = "Pb_I58"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LIX"
+quantity = "I59"
+dst = "6034.737"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{6}$)"
+ref = "Pb_I59"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LX"
+quantity = "I60"
+dst = "6186.567"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{5}$)"
+ref = "Pb_I60"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXI"
+quantity = "I61"
+dst = "6339.876"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{4}$)"
+ref = "Pb_I61"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXII"
+quantity = "I62"
+dst = "6494.662"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{3}$)"
+ref = "Pb_I62"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXIII"
+quantity = "I63"
+dst = "6650.922"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{2}$)"
+ref = "Pb_I63"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXIV"
+quantity = "I64"
+dst = "6808.653"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{1}$)"
+ref = "Pb_I64"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXV"
+quantity = "I65"
+dst = "7223.999"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{6}$)"
+ref = "Pb_I65"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXV"
+quantity = "I65"
+dst = "7228.233"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Pb_I65"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXVI"
+quantity = "I66"
+dst = "7350.595"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{5}$)"
+ref = "Pb_I66"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXVII"
+quantity = "I67"
+dst = "7477.930"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{4}$)"
+ref = "Pb_I67"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXVIII"
+quantity = "I68"
+dst = "7649.814"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{3}$)"
+ref = "Pb_I68"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXIX"
+quantity = "I69"
+dst = "7778.986"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{2}$)"
+ref = "Pb_I69"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXX"
+quantity = "I70"
+dst = "7908.910"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{1}$)"
+ref = "Pb_I70"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXI"
+quantity = "I71"
+dst = "8171.290"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^{2}$)"
+ref = "Pb_I71"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXI"
+quantity = "I71"
+dst = "8179.887"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Pb_I71"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXII"
+quantity = "I72"
+dst = "8308.418"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^{1}$)"
+ref = "Pb_I72"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXIII"
+quantity = "I73"
+dst = "19337.972"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{6}$)"
+ref = "Pb_I73"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXIII"
+quantity = "I73"
+dst = "19338.337"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Pb_I73"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXIV"
+quantity = "I74"
+dst = "19680.820"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{5}$)"
+ref = "Pb_I74"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXV"
+quantity = "I75"
+dst = "20026.044"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{4}$)"
+ref = "Pb_I75"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXVI"
+quantity = "I76"
+dst = "20487.262"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{3}$)"
+ref = "Pb_I76"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXVII"
+quantity = "I77"
+dst = "20838.573"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{2}$)"
+ref = "Pb_I77"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXVIII"
+quantity = "I78"
+dst = "21192.295"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{1}$)"
+ref = "Pb_I78"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXIX"
+quantity = "I79"
+dst = "21660.264"
+method = "single determinant"
+ref = "Pb_I79"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXIX"
+quantity = "I79"
+dst = "21692.309"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Pb_I79"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXX"
+quantity = "I80"
+dst = "21990.175"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^{1}$)"
+ref = "Pb_I80"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXXI"
+quantity = "I81"
+dst = "90093.736"
+method = "6-term Hylleraas + recoil"
+ref = "Pb_I81"
+summary = false
+
+[[row]]
+z = 82
+element = "Pb"
+ion = "Pb LXXXII"
+quantity = "I82"
+dst = "101581.077"
+method = "Dirac $1s_{1/2}$"
+ref = "Pb_I82"
+summary = false

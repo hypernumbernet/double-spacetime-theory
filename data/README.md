@@ -84,6 +84,7 @@
 | Au | 追加済み | `nist/au.toml`（`Au_I1`–`Au_I79`, `Au_EA`） |
 | Hg | 追加済み | `nist/hg.toml`（`Hg_I1`–`Hg_I80`、EA は非束縛のため行なし） |
 | Tl | 追加済み | `nist/tl.toml`（`Tl_I1`–`Tl_I81`, `Tl_EA`） |
+| Pb | 追加済み | `nist/pb.toml`（`Pb_I1`–`Pb_I82`, `Pb_EA`） |
 
 Python は `calc.constants` 経由でこのディレクトリを読む（方針 A）。  
 Lean / TeX は `python3 scripts/emit_data.py` で再生成する。
