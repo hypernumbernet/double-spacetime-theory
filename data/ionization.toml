@@ -40210,3 +40210,1163 @@ dst = "80910.110"
 method = "Dirac $1s_{1/2}$"
 ref = "W_I74"
 summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re-"
+quantity = "EA"
+dst = "+1.483"
+method = "NR ETG ($c=5000$, $4f^{14} 5d^6 6s^2$)"
+ref = "Re_EA"
+summary = true
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re-"
+quantity = "EA"
+dst = "-0.339"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d^5 6s^2 6p_{1/2}$, unbound)"
+ref = "Re_EA"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re-"
+quantity = "EA"
+dst = "-0.719"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^2 6s^2$, unbound)"
+ref = "Re_EA"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re I"
+quantity = "I1"
+dst = "6.128"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^5 6s^2$)"
+ref = "Re_I1"
+summary = true
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re I"
+quantity = "I1"
+dst = "7.135"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d_{3/2}^4 5d_{5/2} 6s^2$)"
+ref = "Re_I1"
+summary = true
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re I"
+quantity = "I1"
+dst = "7.802"
+method = "4c DHF + $2\\times 2$ $4f^{14} 5d^5\\{6s^2,6p^2\\}$ CI"
+ref = "Re_I1"
+summary = true
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re II"
+quantity = "I2"
+dst = "12.941"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^5 6s$)"
+ref = "Re_I2"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re II"
+quantity = "I2"
+dst = "14.558"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d^5 6s\\to 5d^5$)"
+ref = "Re_I2"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re III"
+quantity = "I3"
+dst = "26.574"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{5}$)"
+ref = "Re_I3"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re III"
+quantity = "I3"
+dst = "24.727"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}$)"
+ref = "Re_I3"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re IV"
+quantity = "I4"
+dst = "39.217"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{4}$)"
+ref = "Re_I4"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re IV"
+quantity = "I4"
+dst = "38.674"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4$)"
+ref = "Re_I4"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re V"
+quantity = "I5"
+dst = "52.810"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{3}$)"
+ref = "Re_I5"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re V"
+quantity = "I5"
+dst = "52.154"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^3$)"
+ref = "Re_I5"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re VI"
+quantity = "I6"
+dst = "67.226"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{2}$)"
+ref = "Re_I6"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re VI"
+quantity = "I6"
+dst = "66.479"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^2$)"
+ref = "Re_I6"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re VII"
+quantity = "I7"
+dst = "82.378"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{1}$)"
+ref = "Re_I7"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re VII"
+quantity = "I7"
+dst = "81.557"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^1$)"
+ref = "Re_I7"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re VIII"
+quantity = "I8"
+dst = "161.076"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14}$)"
+ref = "Re_I8"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re VIII"
+quantity = "I8"
+dst = "142.973"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^6\\to 4f^{14} 5p^5$)"
+ref = "Re_I8"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re IX"
+quantity = "I9"
+dst = "193.258"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13}$)"
+ref = "Re_I9"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re IX"
+quantity = "I9"
+dst = "161.986"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^5\\to 4f^{14} 5p^4$)"
+ref = "Re_I9"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re X"
+quantity = "I10"
+dst = "226.957"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{12}$)"
+ref = "Re_I10"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re X"
+quantity = "I10"
+dst = "181.466"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^4\\to 4f^{14} 5p^3$)"
+ref = "Re_I10"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XI"
+quantity = "I11"
+dst = "262.107"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Re_I11"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XI"
+quantity = "I11"
+dst = "201.392"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^3\\to 4f^{14} 5p^2$)"
+ref = "Re_I11"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XII"
+quantity = "I12"
+dst = "298.653"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Re_I12"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XII"
+quantity = "I12"
+dst = "234.624"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p_{1/2}^2\\to 4f^{14} 5p_{1/2}$)"
+ref = "Re_I12"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XIII"
+quantity = "I13"
+dst = "336.549"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{9}$)"
+ref = "Re_I13"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XIII"
+quantity = "I13"
+dst = "257.319"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p_{1/2}\\to 4f^{14} 5p^0$)"
+ref = "Re_I13"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XIV"
+quantity = "I14"
+dst = "375.755"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{8}$)"
+ref = "Re_I14"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XIV"
+quantity = "I14"
+dst = "292.108"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^0\\to 4f^{13} 5p^0$)"
+ref = "Re_I14"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XV"
+quantity = "I15"
+dst = "416.237"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{7}$)"
+ref = "Re_I15"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XV"
+quantity = "I15"
+dst = "328.134"
+method = "4c DHF + Fokker Breit ($4f^{13} 5p^0\\to 4f^{12} 5p^0$)"
+ref = "Re_I15"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XVI"
+quantity = "I16"
+dst = "457.964"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{6}$)"
+ref = "Re_I16"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XVI"
+quantity = "I16"
+dst = "365.191"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Cd}]\\,4f^{12}\\to 4f^{12} 5s$)"
+ref = "Re_I16"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XVII"
+quantity = "I17"
+dst = "500.911"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{5}$)"
+ref = "Re_I17"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XVII"
+quantity = "I17"
+dst = "390.842"
+method = "4c DHF + Fokker Breit ($4f^{12} 5s\\to 4f^{12}$)"
+ref = "Re_I17"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XVIII"
+quantity = "I18"
+dst = "545.054"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{4}$)"
+ref = "Re_I18"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XVIII"
+quantity = "I18"
+dst = "423.471"
+method = "4c DHF + Fokker Breit ($4f^{12}\\to 4f^{11}$)"
+ref = "Re_I18"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XIX"
+quantity = "I19"
+dst = "590.373"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{3}$)"
+ref = "Re_I19"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XIX"
+quantity = "I19"
+dst = "463.554"
+method = "4c DHF + Fokker Breit ($4f^{11}\\to 4f^{10}$)"
+ref = "Re_I19"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XX"
+quantity = "I20"
+dst = "636.849"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{2}$)"
+ref = "Re_I20"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XX"
+quantity = "I20"
+dst = "504.878"
+method = "4c DHF + Fokker Breit ($4f^{10}\\to 4f^9$)"
+ref = "Re_I20"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXI"
+quantity = "I21"
+dst = "684.466"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{1}$)"
+ref = "Re_I21"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXI"
+quantity = "I21"
+dst = "547.418"
+method = "4c DHF + Fokker Breit ($4f^9\\to 4f^8$)"
+ref = "Re_I21"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXII"
+quantity = "I22"
+dst = "517.636"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{6}$)"
+ref = "Re_I22"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXII"
+quantity = "I22"
+dst = "591.149"
+method = "4c DHF + Fokker Breit ($4f^8\\to 4f^7$)"
+ref = "Re_I22"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXII"
+quantity = "I22"
+dst = "518.146"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Re_I22"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXIII"
+quantity = "I23"
+dst = "543.599"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{5}$)"
+ref = "Re_I23"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXIII"
+quantity = "I23"
+dst = "636.051"
+method = "4c DHF + Fokker Breit ($4f^7\\to 4f^6$)"
+ref = "Re_I23"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXIV"
+quantity = "I24"
+dst = "569.874"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{4}$)"
+ref = "Re_I24"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXIV"
+quantity = "I24"
+dst = "690.737"
+method = "4c DHF + Fokker Breit ($4f^6\\to 4f^5$)"
+ref = "Re_I24"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXV"
+quantity = "I25"
+dst = "596.457"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{3}$)"
+ref = "Re_I25"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXV"
+quantity = "I25"
+dst = "738.116"
+method = "4c DHF + Fokker Breit ($4f^5\\to 4f^4$)"
+ref = "Re_I25"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXVI"
+quantity = "I26"
+dst = "623.347"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{2}$)"
+ref = "Re_I26"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXVI"
+quantity = "I26"
+dst = "786.609"
+method = "4c DHF + Fokker Breit ($4f^4\\to 4f^3$)"
+ref = "Re_I26"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXVII"
+quantity = "I27"
+dst = "650.541"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{1}$)"
+ref = "Re_I27"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXVII"
+quantity = "I27"
+dst = "836.201"
+method = "4c DHF + Fokker Breit ($4f^3\\to 4f^2$)"
+ref = "Re_I27"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXVIII"
+quantity = "I28"
+dst = "712.745"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^{2}$)"
+ref = "Re_I28"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXVIII"
+quantity = "I28"
+dst = "886.881"
+method = "4c DHF + Fokker Breit ($4f^2\\to 4f^1$)"
+ref = "Re_I28"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXVIII"
+quantity = "I28"
+dst = "714.470"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Re_I28"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXIX"
+quantity = "I29"
+dst = "742.285"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^{1}$)"
+ref = "Re_I29"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXIX"
+quantity = "I29"
+dst = "938.638"
+method = "4c DHF + Fokker Breit ($4f^1\\to 4d^{10}$)"
+ref = "Re_I29"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXX"
+quantity = "I30"
+dst = "1203.397"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Re_I30"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXI"
+quantity = "I31"
+dst = "1254.208"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{9}$)"
+ref = "Re_I31"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXII"
+quantity = "I32"
+dst = "1305.640"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{8}$)"
+ref = "Re_I32"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXIII"
+quantity = "I33"
+dst = "1357.690"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{7}$)"
+ref = "Re_I33"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXIV"
+quantity = "I34"
+dst = "1410.357"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{6}$)"
+ref = "Re_I34"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXV"
+quantity = "I35"
+dst = "1463.638"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{5}$)"
+ref = "Re_I35"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXVI"
+quantity = "I36"
+dst = "1517.533"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{4}$)"
+ref = "Re_I36"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXVII"
+quantity = "I37"
+dst = "1572.039"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{3}$)"
+ref = "Re_I37"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXVIII"
+quantity = "I38"
+dst = "1627.155"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{2}$)"
+ref = "Re_I38"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XXXIX"
+quantity = "I39"
+dst = "1682.879"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{1}$)"
+ref = "Re_I39"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XL"
+quantity = "I40"
+dst = "1891.814"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{6}$)"
+ref = "Re_I40"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XL"
+quantity = "I40"
+dst = "1892.720"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Re_I40"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLI"
+quantity = "I41"
+dst = "1946.248"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{5}$)"
+ref = "Re_I41"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLII"
+quantity = "I42"
+dst = "2001.125"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{4}$)"
+ref = "Re_I42"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLIII"
+quantity = "I43"
+dst = "2056.444"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{3}$)"
+ref = "Re_I43"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLIV"
+quantity = "I44"
+dst = "2112.202"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{2}$)"
+ref = "Re_I44"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLV"
+quantity = "I45"
+dst = "2168.399"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{1}$)"
+ref = "Re_I45"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLVI"
+quantity = "I46"
+dst = "2301.129"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^{2}$)"
+ref = "Re_I46"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLVI"
+quantity = "I46"
+dst = "2304.170"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Re_I46"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLVII"
+quantity = "I47"
+dst = "2359.979"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^{1}$)"
+ref = "Re_I47"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLVIII"
+quantity = "I48"
+dst = "4234.596"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Re_I48"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re XLIX"
+quantity = "I49"
+dst = "4364.417"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{9}$)"
+ref = "Re_I49"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re L"
+quantity = "I50"
+dst = "4495.736"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{8}$)"
+ref = "Re_I50"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LI"
+quantity = "I51"
+dst = "4628.551"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{7}$)"
+ref = "Re_I51"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LII"
+quantity = "I52"
+dst = "4762.858"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{6}$)"
+ref = "Re_I52"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LIII"
+quantity = "I53"
+dst = "4898.654"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{5}$)"
+ref = "Re_I53"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LIV"
+quantity = "I54"
+dst = "5035.935"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{4}$)"
+ref = "Re_I54"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LV"
+quantity = "I55"
+dst = "5174.700"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{3}$)"
+ref = "Re_I55"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LVI"
+quantity = "I56"
+dst = "5314.945"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{2}$)"
+ref = "Re_I56"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LVII"
+quantity = "I57"
+dst = "5456.667"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{1}$)"
+ref = "Re_I57"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LVIII"
+quantity = "I58"
+dst = "5830.987"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{6}$)"
+ref = "Re_I58"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LVIII"
+quantity = "I58"
+dst = "5832.638"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Re_I58"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LIX"
+quantity = "I59"
+dst = "5953.104"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{5}$)"
+ref = "Re_I59"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LX"
+quantity = "I60"
+dst = "6076.073"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{4}$)"
+ref = "Re_I60"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXI"
+quantity = "I61"
+dst = "6199.892"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{3}$)"
+ref = "Re_I61"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXII"
+quantity = "I62"
+dst = "6324.562"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{2}$)"
+ref = "Re_I62"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXIII"
+quantity = "I63"
+dst = "6450.082"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{1}$)"
+ref = "Re_I63"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXIV"
+quantity = "I64"
+dst = "6687.378"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^{2}$)"
+ref = "Re_I64"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXIV"
+quantity = "I64"
+dst = "6695.241"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Re_I64"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXV"
+quantity = "I65"
+dst = "6811.842"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^{1}$)"
+ref = "Re_I65"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXVI"
+quantity = "I66"
+dst = "15911.588"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{6}$)"
+ref = "Re_I66"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXVI"
+quantity = "I66"
+dst = "15911.736"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Re_I66"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXVII"
+quantity = "I67"
+dst = "16243.608"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{5}$)"
+ref = "Re_I67"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXVIII"
+quantity = "I68"
+dst = "16578.418"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{4}$)"
+ref = "Re_I68"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXIX"
+quantity = "I69"
+dst = "16916.014"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{3}$)"
+ref = "Re_I69"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXX"
+quantity = "I70"
+dst = "17256.394"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{2}$)"
+ref = "Re_I70"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXXI"
+quantity = "I71"
+dst = "17599.557"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{1}$)"
+ref = "Re_I71"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXXII"
+quantity = "I72"
+dst = "18026.523"
+method = "single determinant"
+ref = "Re_I72"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXXII"
+quantity = "I72"
+dst = "18055.839"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Re_I72"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXXIII"
+quantity = "I73"
+dst = "18327.786"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^1$)"
+ref = "Re_I73"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXXIV"
+quantity = "I74"
+dst = "75260.255"
+method = "6-term Hylleraas + recoil"
+ref = "Re_I74"
+summary = false
+
+[[row]]
+z = 75
+element = "Re"
+ion = "Re LXXV"
+quantity = "I75"
+dst = "83325.513"
+method = "Dirac $1s_{1/2}$"
+ref = "Re_I75"
+summary = false
