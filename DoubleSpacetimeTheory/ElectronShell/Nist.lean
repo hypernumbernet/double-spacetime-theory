@@ -3055,6 +3055,246 @@ noncomputable abbrev nist_Hf_I8 : ℝ := 137.0
 /-- Hf IX I9: 157.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Hf_I9 : ℝ := 157.0
 
+/-- Hg I I1: 10.437504 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I1 : ℝ := 10.437504
+
+/-- Hg X I10: 153.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I10 : ℝ := 153.0
+
+/-- Hg XI I11: 173.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I11 : ℝ := 173.0
+
+/-- Hg XII I12: 192.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I12 : ℝ := 192.7
+
+/-- Hg XIII I13: 276.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I13 : ℝ := 276.9
+
+/-- Hg XIV I14: 307 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I14 : ℝ := 307
+
+/-- Hg XV I15: 332 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I15 : ℝ := 332
+
+/-- Hg XVI I16: 357 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I16 : ℝ := 357
+
+/-- Hg XVII I17: 402 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I17 : ℝ := 402
+
+/-- Hg XVIII I18: 429 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I18 : ℝ := 429
+
+/-- Hg XIX I19: 477 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I19 : ℝ := 477
+
+/-- Hg II I2: 18.75688 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I2 : ℝ := 18.75688
+
+/-- Hg XX I20: 530 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I20 : ℝ := 530
+
+/-- Hg XXI I21: 560 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I21 : ℝ := 560
+
+/-- Hg XXII I22: 590 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I22 : ℝ := 590
+
+/-- Hg XXIII I23: 650 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I23 : ℝ := 650
+
+/-- Hg XXIV I24: 710 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I24 : ℝ := 710
+
+/-- Hg XXV I25: 760 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I25 : ℝ := 760
+
+/-- Hg XXVI I26: 820 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I26 : ℝ := 820
+
+/-- Hg XXVII I27: 880 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I27 : ℝ := 880
+
+/-- Hg XXVIII I28: 930 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I28 : ℝ := 930
+
+/-- Hg XXIX I29: 990 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I29 : ℝ := 990
+
+/-- Hg III I3: 34.49 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I3 : ℝ := 34.49
+
+/-- Hg XXX I30: 1050 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I30 : ℝ := 1050
+
+/-- Hg XXXI I31: 1110 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I31 : ℝ := 1110
+
+/-- Hg XXXII I32: 1160 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I32 : ℝ := 1160
+
+/-- Hg XXXIII I33: 1220 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I33 : ℝ := 1220
+
+/-- Hg XXXIV I34: 1280 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I34 : ℝ := 1280
+
+/-- Hg XXXV I35: 1549 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I35 : ℝ := 1549
+
+/-- Hg XXXVI I36: 1603 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I36 : ℝ := 1603
+
+/-- Hg XXXVII I37: 1661 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I37 : ℝ := 1661
+
+/-- Hg XXXVIII I38: 1723 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I38 : ℝ := 1723
+
+/-- Hg XXXIX I39: 1780 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I39 : ℝ := 1780
+
+/-- Hg IV I4: 48.55 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I4 : ℝ := 48.55
+
+/-- Hg XL I40: 1839 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I40 : ℝ := 1839
+
+/-- Hg XLI I41: 1928 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I41 : ℝ := 1928
+
+/-- Hg XLII I42: 1989 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I42 : ℝ := 1989
+
+/-- Hg XLIII I43: 2052 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I43 : ℝ := 2052
+
+/-- Hg XLIV I44: 2113 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I44 : ℝ := 2113
+
+/-- Hg XLV I45: 2354 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I45 : ℝ := 2354
+
+/-- Hg XLVI I46: 2412 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I46 : ℝ := 2412
+
+/-- Hg XLVII I47: 2478 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I47 : ℝ := 2478
+
+/-- Hg XLVIII I48: 2539 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I48 : ℝ := 2539
+
+/-- Hg XLIX I49: 2745 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I49 : ℝ := 2745
+
+/-- Hg V I5: 61.20 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I5 : ℝ := 61.20
+
+/-- Hg L I50: 2815 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I50 : ℝ := 2815
+
+/-- Hg LI I51: 2981 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I51 : ℝ := 2981
+
+/-- Hg LII I52: 3049.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I52 : ℝ := 3049.9
+
+/-- Hg LIII I53: 5055 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I53 : ℝ := 5055
+
+/-- Hg LIV I54: 5191 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I54 : ℝ := 5191
+
+/-- Hg LV I55: 5335 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I55 : ℝ := 5335
+
+/-- Hg LVI I56: 5490 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I56 : ℝ := 5490
+
+/-- Hg LVII I57: 5636 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I57 : ℝ := 5636
+
+/-- Hg LVIII I58: 5780 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I58 : ℝ := 5780
+
+/-- Hg LIX I59: 6041 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I59 : ℝ := 6041
+
+/-- Hg VI I6: 76.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I6 : ℝ := 76.6
+
+/-- Hg LX I60: 6192 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I60 : ℝ := 6192
+
+/-- Hg LXI I61: 6356 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I61 : ℝ := 6356
+
+/-- Hg LXII I62: 6508 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I62 : ℝ := 6508
+
+/-- Hg LXIII I63: 6933 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I63 : ℝ := 6933
+
+/-- Hg LXIV I64: 7066 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I64 : ℝ := 7066
+
+/-- Hg LXV I65: 7211 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I65 : ℝ := 7211
+
+/-- Hg LXVI I66: 7350 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I66 : ℝ := 7350
+
+/-- Hg LXVII I67: 8010 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I67 : ℝ := 8010
+
+/-- Hg LXVIII I68: 8160 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I68 : ℝ := 8160
+
+/-- Hg LXIX I69: 8470 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I69 : ℝ := 8470
+
+/-- Hg VII I7: 93.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I7 : ℝ := 93.0
+
+/-- Hg LXX I70: 8620 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I70 : ℝ := 8620
+
+/-- Hg LXXI I71: 18550 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I71 : ℝ := 18550
+
+/-- Hg LXXII I72: 18910 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I72 : ℝ := 18910
+
+/-- Hg LXXIII I73: 19310 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I73 : ℝ := 19310
+
+/-- Hg LXXIV I74: 19680 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I74 : ℝ := 19680
+
+/-- Hg LXXV I75: 22120 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I75 : ℝ := 22120
+
+/-- Hg LXXVI I76: 22580 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I76 : ℝ := 22580
+
+/-- Hg LXXVII I77: 23170 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I77 : ℝ := 23170
+
+/-- Hg LXXVIII I78: 23544.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I78 : ℝ := 23544.1
+
+/-- Hg LXXIX I79: 94124.7 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I79 : ℝ := 94124.7
+
+/-- Hg VIII I8: 113.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I8 : ℝ := 113.9
+
+/-- Hg LXXX I80: 95898.19 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I80 : ℝ := 95898.19
+
+/-- Hg IX I9: 134.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Hg_I9 : ℝ := 134.0
+
 /-- Ho- EA: 0.338 eV (literature, ning2022). -/
 noncomputable abbrev nist_Ho_EA : ℝ := 0.338
 

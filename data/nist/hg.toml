@@ -1,0 +1,722 @@
+# Mercury (Z = 80) reference ionization energies (Hg- is strictly unbound).
+# Single source of truth for Lean, TeX, and Python.
+
+[[quantity]]
+id = "Hg_I1"
+ion = "Hg I"
+quantity = "I1"
+value = "10.437504"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I2"
+ion = "Hg II"
+quantity = "I2"
+value = "18.75688"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I3"
+ion = "Hg III"
+quantity = "I3"
+value = "34.49"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I4"
+ion = "Hg IV"
+quantity = "I4"
+value = "48.55"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I5"
+ion = "Hg V"
+quantity = "I5"
+value = "61.20"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I6"
+ion = "Hg VI"
+quantity = "I6"
+value = "76.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I7"
+ion = "Hg VII"
+quantity = "I7"
+value = "93.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I8"
+ion = "Hg VIII"
+quantity = "I8"
+value = "113.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I9"
+ion = "Hg IX"
+quantity = "I9"
+value = "134.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I10"
+ion = "Hg X"
+quantity = "I10"
+value = "153.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I11"
+ion = "Hg XI"
+quantity = "I11"
+value = "173.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I12"
+ion = "Hg XII"
+quantity = "I12"
+value = "192.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I13"
+ion = "Hg XIII"
+quantity = "I13"
+value = "276.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I14"
+ion = "Hg XIV"
+quantity = "I14"
+value = "307"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I15"
+ion = "Hg XV"
+quantity = "I15"
+value = "332"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I16"
+ion = "Hg XVI"
+quantity = "I16"
+value = "357"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I17"
+ion = "Hg XVII"
+quantity = "I17"
+value = "402"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I18"
+ion = "Hg XVIII"
+quantity = "I18"
+value = "429"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I19"
+ion = "Hg XIX"
+quantity = "I19"
+value = "477"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I20"
+ion = "Hg XX"
+quantity = "I20"
+value = "530"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I21"
+ion = "Hg XXI"
+quantity = "I21"
+value = "560"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I22"
+ion = "Hg XXII"
+quantity = "I22"
+value = "590"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I23"
+ion = "Hg XXIII"
+quantity = "I23"
+value = "650"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I24"
+ion = "Hg XXIV"
+quantity = "I24"
+value = "710"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I25"
+ion = "Hg XXV"
+quantity = "I25"
+value = "760"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I26"
+ion = "Hg XXVI"
+quantity = "I26"
+value = "820"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I27"
+ion = "Hg XXVII"
+quantity = "I27"
+value = "880"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I28"
+ion = "Hg XXVIII"
+quantity = "I28"
+value = "930"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I29"
+ion = "Hg XXIX"
+quantity = "I29"
+value = "990"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I30"
+ion = "Hg XXX"
+quantity = "I30"
+value = "1050"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I31"
+ion = "Hg XXXI"
+quantity = "I31"
+value = "1110"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I32"
+ion = "Hg XXXII"
+quantity = "I32"
+value = "1160"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I33"
+ion = "Hg XXXIII"
+quantity = "I33"
+value = "1220"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I34"
+ion = "Hg XXXIV"
+quantity = "I34"
+value = "1280"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I35"
+ion = "Hg XXXV"
+quantity = "I35"
+value = "1549"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I36"
+ion = "Hg XXXVI"
+quantity = "I36"
+value = "1603"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I37"
+ion = "Hg XXXVII"
+quantity = "I37"
+value = "1661"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I38"
+ion = "Hg XXXVIII"
+quantity = "I38"
+value = "1723"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I39"
+ion = "Hg XXXIX"
+quantity = "I39"
+value = "1780"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I40"
+ion = "Hg XL"
+quantity = "I40"
+value = "1839"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I41"
+ion = "Hg XLI"
+quantity = "I41"
+value = "1928"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I42"
+ion = "Hg XLII"
+quantity = "I42"
+value = "1989"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I43"
+ion = "Hg XLIII"
+quantity = "I43"
+value = "2052"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I44"
+ion = "Hg XLIV"
+quantity = "I44"
+value = "2113"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I45"
+ion = "Hg XLV"
+quantity = "I45"
+value = "2354"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I46"
+ion = "Hg XLVI"
+quantity = "I46"
+value = "2412"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I47"
+ion = "Hg XLVII"
+quantity = "I47"
+value = "2478"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I48"
+ion = "Hg XLVIII"
+quantity = "I48"
+value = "2539"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I49"
+ion = "Hg XLIX"
+quantity = "I49"
+value = "2745"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I50"
+ion = "Hg L"
+quantity = "I50"
+value = "2815"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I51"
+ion = "Hg LI"
+quantity = "I51"
+value = "2981"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I52"
+ion = "Hg LII"
+quantity = "I52"
+value = "3049.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I53"
+ion = "Hg LIII"
+quantity = "I53"
+value = "5055"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I54"
+ion = "Hg LIV"
+quantity = "I54"
+value = "5191"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I55"
+ion = "Hg LV"
+quantity = "I55"
+value = "5335"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I56"
+ion = "Hg LVI"
+quantity = "I56"
+value = "5490"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I57"
+ion = "Hg LVII"
+quantity = "I57"
+value = "5636"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I58"
+ion = "Hg LVIII"
+quantity = "I58"
+value = "5780"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I59"
+ion = "Hg LIX"
+quantity = "I59"
+value = "6041"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I60"
+ion = "Hg LX"
+quantity = "I60"
+value = "6192"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I61"
+ion = "Hg LXI"
+quantity = "I61"
+value = "6356"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I62"
+ion = "Hg LXII"
+quantity = "I62"
+value = "6508"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I63"
+ion = "Hg LXIII"
+quantity = "I63"
+value = "6933"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I64"
+ion = "Hg LXIV"
+quantity = "I64"
+value = "7066"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I65"
+ion = "Hg LXV"
+quantity = "I65"
+value = "7211"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I66"
+ion = "Hg LXVI"
+quantity = "I66"
+value = "7350"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I67"
+ion = "Hg LXVII"
+quantity = "I67"
+value = "8010"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I68"
+ion = "Hg LXVIII"
+quantity = "I68"
+value = "8160"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I69"
+ion = "Hg LXIX"
+quantity = "I69"
+value = "8470"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I70"
+ion = "Hg LXX"
+quantity = "I70"
+value = "8620"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I71"
+ion = "Hg LXXI"
+quantity = "I71"
+value = "18550"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I72"
+ion = "Hg LXXII"
+quantity = "I72"
+value = "18910"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I73"
+ion = "Hg LXXIII"
+quantity = "I73"
+value = "19310"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I74"
+ion = "Hg LXXIV"
+quantity = "I74"
+value = "19680"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I75"
+ion = "Hg LXXV"
+quantity = "I75"
+value = "22120"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I76"
+ion = "Hg LXXVI"
+quantity = "I76"
+value = "22580"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I77"
+ion = "Hg LXXVII"
+quantity = "I77"
+value = "23170"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I78"
+ion = "Hg LXXVIII"
+quantity = "I78"
+value = "23544.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I79"
+ion = "Hg LXXIX"
+quantity = "I79"
+value = "94124.7"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Hg_I80"
+ion = "Hg LXXX"
+quantity = "I80"
+value = "95898.19"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"

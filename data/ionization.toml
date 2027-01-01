@@ -46171,3 +46171,1223 @@ dst = "93459.607"
 method = "Dirac $1s_{1/2}$"
 ref = "Au_I79"
 summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg I"
+quantity = "I1"
+dst = "6.830"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2$)"
+ref = "Hg_I1"
+summary = true
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg I"
+quantity = "I1"
+dst = "8.541"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2$)"
+ref = "Hg_I1"
+summary = true
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg I"
+quantity = "I1"
+dst = "9.218"
+method = "4c DHF + $2\\times 2$ $4f^{14} 5d^{10}\\{6s^2,6p^2\\}$ CI"
+ref = "Hg_I1"
+summary = true
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg II"
+quantity = "I2"
+dst = "14.447"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s$)"
+ref = "Hg_I2"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg II"
+quantity = "I2"
+dst = "17.132"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s$)"
+ref = "Hg_I2"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg III"
+quantity = "I3"
+dst = "35.021"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{10}$)"
+ref = "Hg_I3"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg III"
+quantity = "I3"
+dst = "32.979"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d^{10}$)"
+ref = "Hg_I3"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg IV"
+quantity = "I4"
+dst = "49.653"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{9}$)"
+ref = "Hg_I4"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg IV"
+quantity = "I4"
+dst = "47.218"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{5}$)"
+ref = "Hg_I4"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg V"
+quantity = "I5"
+dst = "65.159"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{8}$)"
+ref = "Hg_I5"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg V"
+quantity = "I5"
+dst = "62.364"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{4}$)"
+ref = "Hg_I5"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg VI"
+quantity = "I6"
+dst = "81.442"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{7}$)"
+ref = "Hg_I6"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg VI"
+quantity = "I6"
+dst = "78.313"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{3}$)"
+ref = "Hg_I6"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg VII"
+quantity = "I7"
+dst = "98.433"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{6}$)"
+ref = "Hg_I7"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg VII"
+quantity = "I7"
+dst = "94.990"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{2}$)"
+ref = "Hg_I7"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg VIII"
+quantity = "I8"
+dst = "116.078"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{5}$)"
+ref = "Hg_I8"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg VIII"
+quantity = "I8"
+dst = "112.334"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^4 5d_{5/2}^{1}$)"
+ref = "Hg_I8"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg IX"
+quantity = "I9"
+dst = "134.333"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{4}$)"
+ref = "Hg_I9"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg IX"
+quantity = "I9"
+dst = "133.907"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{4}$)"
+ref = "Hg_I9"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg X"
+quantity = "I10"
+dst = "153.165"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{3}$)"
+ref = "Hg_I10"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg X"
+quantity = "I10"
+dst = "152.716"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{3}$)"
+ref = "Hg_I10"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XI"
+quantity = "I11"
+dst = "172.545"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{2}$)"
+ref = "Hg_I11"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XI"
+quantity = "I11"
+dst = "172.082"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{2}$)"
+ref = "Hg_I11"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XII"
+quantity = "I12"
+dst = "192.452"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{1}$)"
+ref = "Hg_I12"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XII"
+quantity = "I12"
+dst = "191.982"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{1}$)"
+ref = "Hg_I12"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XIII"
+quantity = "I13"
+dst = "350.056"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14}$)"
+ref = "Hg_I13"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XIII"
+quantity = "I13"
+dst = "274.844"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{6}\\to 4f^{14} 5p^{5}$)"
+ref = "Hg_I13"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XIV"
+quantity = "I14"
+dst = "390.868"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13}$)"
+ref = "Hg_I14"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XIV"
+quantity = "I14"
+dst = "297.950"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{5}\\to 4f^{14} 5p^{4}$)"
+ref = "Hg_I14"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XV"
+quantity = "I15"
+dst = "432.987"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{12}$)"
+ref = "Hg_I15"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XV"
+quantity = "I15"
+dst = "321.459"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{4}\\to 4f^{14} 5p^{3}$)"
+ref = "Hg_I15"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XVI"
+quantity = "I16"
+dst = "476.381"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Hg_I16"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XVI"
+quantity = "I16"
+dst = "345.360"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{3}\\to 4f^{14} 5p_{1/2}^2$)"
+ref = "Hg_I16"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XVII"
+quantity = "I17"
+dst = "521.018"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Hg_I17"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XVII"
+quantity = "I17"
+dst = "392.688"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p_{1/2}^2\\to 4f^{14} 5p_{1/2}$)"
+ref = "Hg_I17"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XVIII"
+quantity = "I18"
+dst = "566.870"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{9}$)"
+ref = "Hg_I18"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XVIII"
+quantity = "I18"
+dst = "419.734"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p_{1/2}\\to [\\mathrm{Cd}]\\,4f^{14}$)"
+ref = "Hg_I18"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XIX"
+quantity = "I19"
+dst = "613.913"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{8}$)"
+ref = "Hg_I19"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XIX"
+quantity = "I19"
+dst = "485.152"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Cd}]\\,4f^{14}\\to 4d^{10} 4f^{14} 5s$)"
+ref = "Hg_I19"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XX"
+quantity = "I20"
+dst = "662.125"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{7}$)"
+ref = "Hg_I20"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XX"
+quantity = "I20"
+dst = "513.931"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{14} 5s\\to 4d^{10} 4f^{14}$)"
+ref = "Hg_I20"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXI"
+quantity = "I21"
+dst = "711.487"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{6}$)"
+ref = "Hg_I21"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXI"
+quantity = "I21"
+dst = "570.873"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{14}\\to 4d^{10} 4f^{13}$)"
+ref = "Hg_I21"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXII"
+quantity = "I22"
+dst = "761.985"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{5}$)"
+ref = "Hg_I22"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXII"
+quantity = "I22"
+dst = "616.252"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{13}\\to 4d^{10} 4f^{12}$)"
+ref = "Hg_I22"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXIII"
+quantity = "I23"
+dst = "813.605"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{4}$)"
+ref = "Hg_I23"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXIII"
+quantity = "I23"
+dst = "662.824"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{12}\\to 4d^{10} 4f^{11}$)"
+ref = "Hg_I23"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXIV"
+quantity = "I24"
+dst = "866.337"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{3}$)"
+ref = "Hg_I24"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXIV"
+quantity = "I24"
+dst = "710.568"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{11}\\to 4d^{10} 4f^{10}$)"
+ref = "Hg_I24"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXV"
+quantity = "I25"
+dst = "920.172"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{2}$)"
+ref = "Hg_I25"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXV"
+quantity = "I25"
+dst = "759.467"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{10}\\to 4d^{10} 4f^{9}$)"
+ref = "Hg_I25"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXVI"
+quantity = "I26"
+dst = "975.104"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{1}$)"
+ref = "Hg_I26"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXVI"
+quantity = "I26"
+dst = "809.506"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{9}\\to 4d^{10} 4f^{8}$)"
+ref = "Hg_I26"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXVII"
+quantity = "I27"
+dst = "713.990"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{6}$)"
+ref = "Hg_I27"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXVII"
+quantity = "I27"
+dst = "860.669"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{8}\\to 4d^{10} 4f^{7}$)"
+ref = "Hg_I27"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXVII"
+quantity = "I27"
+dst = "715.757"
+method = "$5p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Hg_I27"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXVIII"
+quantity = "I28"
+dst = "743.374"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{5}$)"
+ref = "Hg_I28"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXVIII"
+quantity = "I28"
+dst = "912.942"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{7}\\to 4d^{10} 4f^{6}$)"
+ref = "Hg_I28"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXIX"
+quantity = "I29"
+dst = "773.056"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{4}$)"
+ref = "Hg_I29"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXIX"
+quantity = "I29"
+dst = "977.765"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{6}\\to 4d^{10} 4f^{5}$)"
+ref = "Hg_I29"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXX"
+quantity = "I30"
+dst = "803.035"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{3}$)"
+ref = "Hg_I30"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXX"
+quantity = "I30"
+dst = "1032.453"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{5}\\to 4d^{10} 4f^{4}$)"
+ref = "Hg_I30"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXI"
+quantity = "I31"
+dst = "833.308"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{2}$)"
+ref = "Hg_I31"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXI"
+quantity = "I31"
+dst = "1088.212"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{4}\\to 4d^{10} 4f^{3}$)"
+ref = "Hg_I31"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXII"
+quantity = "I32"
+dst = "863.876"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{1}$)"
+ref = "Hg_I32"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXII"
+quantity = "I32"
+dst = "1145.033"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{3}\\to 4d^{10} 4f^{2}$)"
+ref = "Hg_I32"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXIII"
+quantity = "I33"
+dst = "935.188"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^{2}$)"
+ref = "Hg_I33"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXIII"
+quantity = "I33"
+dst = "1202.907"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{2}\\to 4d^{10} 4f_{5/2}$)"
+ref = "Hg_I33"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXIV"
+quantity = "I34"
+dst = "968.146"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^{1}$)"
+ref = "Hg_I34"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXIV"
+quantity = "I34"
+dst = "1261.827"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}\\to 4d^{10}$)"
+ref = "Hg_I34"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXV"
+quantity = "I35"
+dst = "1560.349"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Hg_I35"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXVI"
+quantity = "I36"
+dst = "1616.997"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{9}$)"
+ref = "Hg_I36"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXVII"
+quantity = "I37"
+dst = "1674.252"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{8}$)"
+ref = "Hg_I37"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXVIII"
+quantity = "I38"
+dst = "1732.111"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{7}$)"
+ref = "Hg_I38"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XXXIX"
+quantity = "I39"
+dst = "1790.573"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{6}$)"
+ref = "Hg_I39"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XL"
+quantity = "I40"
+dst = "1849.634"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{5}$)"
+ref = "Hg_I40"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLI"
+quantity = "I41"
+dst = "1909.293"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{4}$)"
+ref = "Hg_I41"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLII"
+quantity = "I42"
+dst = "1969.549"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{3}$)"
+ref = "Hg_I42"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLIII"
+quantity = "I43"
+dst = "2030.398"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{2}$)"
+ref = "Hg_I43"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLIV"
+quantity = "I44"
+dst = "2091.842"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{1}$)"
+ref = "Hg_I44"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLV"
+quantity = "I45"
+dst = "2322.956"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{6}$)"
+ref = "Hg_I45"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLV"
+quantity = "I45"
+dst = "2325.942"
+method = "$4p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Hg_I45"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLVI"
+quantity = "I46"
+dst = "2382.538"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{5}$)"
+ref = "Hg_I46"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLVII"
+quantity = "I47"
+dst = "2442.556"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{4}$)"
+ref = "Hg_I47"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLVIII"
+quantity = "I48"
+dst = "2503.007"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{3}$)"
+ref = "Hg_I48"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg XLIX"
+quantity = "I49"
+dst = "2563.892"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{2}$)"
+ref = "Hg_I49"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg L"
+quantity = "I50"
+dst = "2625.210"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{1}$)"
+ref = "Hg_I50"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LI"
+quantity = "I51"
+dst = "2771.154"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^{2}$)"
+ref = "Hg_I51"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LI"
+quantity = "I51"
+dst = "2774.396"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Hg_I51"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LII"
+quantity = "I52"
+dst = "2835.136"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^{1}$)"
+ref = "Hg_I52"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LIII"
+quantity = "I53"
+dst = "5082.052"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Hg_I53"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LIV"
+quantity = "I54"
+dst = "5223.360"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{9}$)"
+ref = "Hg_I54"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LV"
+quantity = "I55"
+dst = "5366.160"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{8}$)"
+ref = "Hg_I55"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LVI"
+quantity = "I56"
+dst = "5510.450"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{7}$)"
+ref = "Hg_I56"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LVII"
+quantity = "I57"
+dst = "5656.225"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{6}$)"
+ref = "Hg_I57"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LVIII"
+quantity = "I58"
+dst = "5803.483"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{5}$)"
+ref = "Hg_I58"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LIX"
+quantity = "I59"
+dst = "5952.219"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{4}$)"
+ref = "Hg_I59"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LX"
+quantity = "I60"
+dst = "6102.430"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{3}$)"
+ref = "Hg_I60"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXI"
+quantity = "I61"
+dst = "6254.111"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{2}$)"
+ref = "Hg_I61"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXII"
+quantity = "I62"
+dst = "6407.260"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{1}$)"
+ref = "Hg_I62"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXIII"
+quantity = "I63"
+dst = "6810.878"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{6}$)"
+ref = "Hg_I63"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXIII"
+quantity = "I63"
+dst = "6816.549"
+method = "$3p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Hg_I63"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXIV"
+quantity = "I64"
+dst = "6942.394"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{5}$)"
+ref = "Hg_I64"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXV"
+quantity = "I65"
+dst = "7074.758"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{4}$)"
+ref = "Hg_I65"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXVI"
+quantity = "I66"
+dst = "7207.969"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{3}$)"
+ref = "Hg_I66"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXVII"
+quantity = "I67"
+dst = "7342.027"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{2}$)"
+ref = "Hg_I67"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXVIII"
+quantity = "I68"
+dst = "7476.932"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{1}$)"
+ref = "Hg_I68"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXIX"
+quantity = "I69"
+dst = "7732.196"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^{2}$)"
+ref = "Hg_I69"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXIX"
+quantity = "I69"
+dst = "7740.578"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Hg_I69"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXX"
+quantity = "I70"
+dst = "7865.706"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^{1}$)"
+ref = "Hg_I70"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXI"
+quantity = "I71"
+dst = "18324.994"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{6}$)"
+ref = "Hg_I71"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXI"
+quantity = "I71"
+dst = "18325.151"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Hg_I71"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXII"
+quantity = "I72"
+dst = "18680.783"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{5}$)"
+ref = "Hg_I72"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXIII"
+quantity = "I73"
+dst = "19039.357"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{4}$)"
+ref = "Hg_I73"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXIV"
+quantity = "I74"
+dst = "19400.715"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{3}$)"
+ref = "Hg_I74"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXV"
+quantity = "I75"
+dst = "19764.855"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{2}$)"
+ref = "Hg_I75"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXVI"
+quantity = "I76"
+dst = "20131.773"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{1}$)"
+ref = "Hg_I76"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXVII"
+quantity = "I77"
+dst = "20588.038"
+method = "single determinant"
+ref = "Hg_I77"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXVII"
+quantity = "I77"
+dst = "20619.300"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Hg_I77"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXVIII"
+quantity = "I78"
+dst = "20909.763"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^{1}$)"
+ref = "Hg_I78"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXIX"
+quantity = "I79"
+dst = "85719.547"
+method = "6-term Hylleraas + recoil"
+ref = "Hg_I79"
+summary = false
+
+[[row]]
+z = 80
+element = "Hg"
+ion = "Hg LXXX"
+quantity = "I80"
+dst = "96115.582"
+method = "Dirac $1s_{1/2}$"
+ref = "Hg_I80"
+summary = false
