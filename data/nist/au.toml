@@ -1,0 +1,722 @@
+# Gold (Z = 79) reference ionization energies and electron affinity.
+# Single source of truth for Lean, TeX, and Python.
+
+[[quantity]]
+id = "Au_I1"
+ion = "Au I"
+quantity = "I1"
+value = "9.225554"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I2"
+ion = "Au II"
+quantity = "I2"
+value = "20.203"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I3"
+ion = "Au III"
+quantity = "I3"
+value = "30.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I4"
+ion = "Au IV"
+quantity = "I4"
+value = "45.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I5"
+ion = "Au V"
+quantity = "I5"
+value = "60.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I6"
+ion = "Au VI"
+quantity = "I6"
+value = "74.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I7"
+ion = "Au VII"
+quantity = "I7"
+value = "94.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I8"
+ion = "Au VIII"
+quantity = "I8"
+value = "112.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I9"
+ion = "Au IX"
+quantity = "I9"
+value = "130.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I10"
+ion = "Au X"
+quantity = "I10"
+value = "149.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I11"
+ion = "Au XI"
+quantity = "I11"
+value = "168.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I12"
+ion = "Au XII"
+quantity = "I12"
+value = "248.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I13"
+ion = "Au XIII"
+quantity = "I13"
+value = "275"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I14"
+ion = "Au XIV"
+quantity = "I14"
+value = "299"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I15"
+ion = "Au XV"
+quantity = "I15"
+value = "324"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I16"
+ion = "Au XVI"
+quantity = "I16"
+value = "365"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I17"
+ion = "Au XVII"
+quantity = "I17"
+value = "392"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I18"
+ion = "Au XVIII"
+quantity = "I18"
+value = "433"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I19"
+ion = "Au XIX"
+quantity = "I19"
+value = "487"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I20"
+ion = "Au XX"
+quantity = "I20"
+value = "520"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I21"
+ion = "Au XXI"
+quantity = "I21"
+value = "550"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I22"
+ion = "Au XXII"
+quantity = "I22"
+value = "600"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I23"
+ion = "Au XXIII"
+quantity = "I23"
+value = "650"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I24"
+ion = "Au XXIV"
+quantity = "I24"
+value = "710"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I25"
+ion = "Au XXV"
+quantity = "I25"
+value = "760"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I26"
+ion = "Au XXVI"
+quantity = "I26"
+value = "820"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I27"
+ion = "Au XXVII"
+quantity = "I27"
+value = "870"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I28"
+ion = "Au XXVIII"
+quantity = "I28"
+value = "930"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I29"
+ion = "Au XXIX"
+quantity = "I29"
+value = "990"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I30"
+ion = "Au XXX"
+quantity = "I30"
+value = "1040"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I31"
+ion = "Au XXXI"
+quantity = "I31"
+value = "1100"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I32"
+ion = "Au XXXII"
+quantity = "I32"
+value = "1150"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I33"
+ion = "Au XXXIII"
+quantity = "I33"
+value = "1210"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I34"
+ion = "Au XXXIV"
+quantity = "I34"
+value = "1475"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I35"
+ion = "Au XXXV"
+quantity = "I35"
+value = "1527"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I36"
+ion = "Au XXXVI"
+quantity = "I36"
+value = "1584"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I37"
+ion = "Au XXXVII"
+quantity = "I37"
+value = "1644"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I38"
+ion = "Au XXXVIII"
+quantity = "I38"
+value = "1702"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I39"
+ion = "Au XXXIX"
+quantity = "I39"
+value = "1758"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I40"
+ion = "Au XL"
+quantity = "I40"
+value = "1845"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I41"
+ion = "Au XLI"
+quantity = "I41"
+value = "1904"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I42"
+ion = "Au XLII"
+quantity = "I42"
+value = "1967"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I43"
+ion = "Au XLIII"
+quantity = "I43"
+value = "2026"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I44"
+ion = "Au XLIV"
+quantity = "I44"
+value = "2261"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I45"
+ion = "Au XLV"
+quantity = "I45"
+value = "2320"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I46"
+ion = "Au XLVI"
+quantity = "I46"
+value = "2383"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I47"
+ion = "Au XLVII"
+quantity = "I47"
+value = "2443"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I48"
+ion = "Au XLVIII"
+quantity = "I48"
+value = "2640"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I49"
+ion = "Au XLIX"
+quantity = "I49"
+value = "2708"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I50"
+ion = "Au L"
+quantity = "I50"
+value = "2870"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I51"
+ion = "Au LI"
+quantity = "I51"
+value = "2941.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I52"
+ion = "Au LII"
+quantity = "I52"
+value = "4888"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I53"
+ion = "Au LIII"
+quantity = "I53"
+value = "5013"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I54"
+ion = "Au LIV"
+quantity = "I54"
+value = "5156"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I55"
+ion = "Au LV"
+quantity = "I55"
+value = "5307"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I56"
+ion = "Au LVI"
+quantity = "I56"
+value = "5452"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I57"
+ion = "Au LVII"
+quantity = "I57"
+value = "5594"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I58"
+ion = "Au LVIII"
+quantity = "I58"
+value = "5846"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I59"
+ion = "Au LIX"
+quantity = "I59"
+value = "5994"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I60"
+ion = "Au LX"
+quantity = "I60"
+value = "6156"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I61"
+ion = "Au LXI"
+quantity = "I61"
+value = "6305"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I62"
+ion = "Au LXII"
+quantity = "I62"
+value = "6724"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I63"
+ion = "Au LXIII"
+quantity = "I63"
+value = "6854"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I64"
+ion = "Au LXIV"
+quantity = "I64"
+value = "6997"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I65"
+ion = "Au LXV"
+quantity = "I65"
+value = "7130"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I66"
+ion = "Au LXVI"
+quantity = "I66"
+value = "7760"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I67"
+ion = "Au LXVII"
+quantity = "I67"
+value = "7910"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I68"
+ion = "Au LXVIII"
+quantity = "I68"
+value = "8210"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I69"
+ion = "Au LXIX"
+quantity = "I69"
+value = "8360"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I70"
+ion = "Au LXX"
+quantity = "I70"
+value = "18040"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I71"
+ion = "Au LXXI"
+quantity = "I71"
+value = "18400"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I72"
+ion = "Au LXXII"
+quantity = "I72"
+value = "18790"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I73"
+ion = "Au LXXIII"
+quantity = "I73"
+value = "19150"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I74"
+ion = "Au LXXIV"
+quantity = "I74"
+value = "21470"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I75"
+ion = "Au LXXV"
+quantity = "I75"
+value = "21920"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I76"
+ion = "Au LXXVI"
+quantity = "I76"
+value = "22500"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I77"
+ion = "Au LXXVII"
+quantity = "I77"
+value = "22868.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I78"
+ion = "Au LXXVIII"
+quantity = "I78"
+value = "91515.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_I79"
+ion = "Au LXXIX"
+quantity = "I79"
+value = "93254.62"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Au_EA"
+ion = "Au-"
+quantity = "EA"
+value = "2.308610"
+unit = "eV"
+kind = "literature"
+cite = "andersen1999"

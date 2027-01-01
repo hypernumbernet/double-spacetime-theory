@@ -349,6 +349,246 @@ noncomputable abbrev nist_As_I8 : ℝ := 180.0
 /-- As IX I9: 213.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_As_I9 : ℝ := 213.0
 
+/-- Au- EA: 2.308610 eV (literature, andersen1999). -/
+noncomputable abbrev nist_Au_EA : ℝ := 2.308610
+
+/-- Au I I1: 9.225554 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I1 : ℝ := 9.225554
+
+/-- Au X I10: 149.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I10 : ℝ := 149.0
+
+/-- Au XI I11: 168.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I11 : ℝ := 168.2
+
+/-- Au XII I12: 248.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I12 : ℝ := 248.0
+
+/-- Au XIII I13: 275 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I13 : ℝ := 275
+
+/-- Au XIV I14: 299 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I14 : ℝ := 299
+
+/-- Au XV I15: 324 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I15 : ℝ := 324
+
+/-- Au XVI I16: 365 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I16 : ℝ := 365
+
+/-- Au XVII I17: 392 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I17 : ℝ := 392
+
+/-- Au XVIII I18: 433 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I18 : ℝ := 433
+
+/-- Au XIX I19: 487 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I19 : ℝ := 487
+
+/-- Au II I2: 20.203 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I2 : ℝ := 20.203
+
+/-- Au XX I20: 520 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I20 : ℝ := 520
+
+/-- Au XXI I21: 550 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I21 : ℝ := 550
+
+/-- Au XXII I22: 600 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I22 : ℝ := 600
+
+/-- Au XXIII I23: 650 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I23 : ℝ := 650
+
+/-- Au XXIV I24: 710 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I24 : ℝ := 710
+
+/-- Au XXV I25: 760 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I25 : ℝ := 760
+
+/-- Au XXVI I26: 820 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I26 : ℝ := 820
+
+/-- Au XXVII I27: 870 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I27 : ℝ := 870
+
+/-- Au XXVIII I28: 930 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I28 : ℝ := 930
+
+/-- Au XXIX I29: 990 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I29 : ℝ := 990
+
+/-- Au III I3: 30.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I3 : ℝ := 30.0
+
+/-- Au XXX I30: 1040 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I30 : ℝ := 1040
+
+/-- Au XXXI I31: 1100 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I31 : ℝ := 1100
+
+/-- Au XXXII I32: 1150 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I32 : ℝ := 1150
+
+/-- Au XXXIII I33: 1210 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I33 : ℝ := 1210
+
+/-- Au XXXIV I34: 1475 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I34 : ℝ := 1475
+
+/-- Au XXXV I35: 1527 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I35 : ℝ := 1527
+
+/-- Au XXXVI I36: 1584 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I36 : ℝ := 1584
+
+/-- Au XXXVII I37: 1644 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I37 : ℝ := 1644
+
+/-- Au XXXVIII I38: 1702 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I38 : ℝ := 1702
+
+/-- Au XXXIX I39: 1758 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I39 : ℝ := 1758
+
+/-- Au IV I4: 45.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I4 : ℝ := 45.0
+
+/-- Au XL I40: 1845 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I40 : ℝ := 1845
+
+/-- Au XLI I41: 1904 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I41 : ℝ := 1904
+
+/-- Au XLII I42: 1967 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I42 : ℝ := 1967
+
+/-- Au XLIII I43: 2026 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I43 : ℝ := 2026
+
+/-- Au XLIV I44: 2261 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I44 : ℝ := 2261
+
+/-- Au XLV I45: 2320 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I45 : ℝ := 2320
+
+/-- Au XLVI I46: 2383 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I46 : ℝ := 2383
+
+/-- Au XLVII I47: 2443 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I47 : ℝ := 2443
+
+/-- Au XLVIII I48: 2640 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I48 : ℝ := 2640
+
+/-- Au XLIX I49: 2708 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I49 : ℝ := 2708
+
+/-- Au V I5: 60.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I5 : ℝ := 60.0
+
+/-- Au L I50: 2870 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I50 : ℝ := 2870
+
+/-- Au LI I51: 2941.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I51 : ℝ := 2941.0
+
+/-- Au LII I52: 4888 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I52 : ℝ := 4888
+
+/-- Au LIII I53: 5013 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I53 : ℝ := 5013
+
+/-- Au LIV I54: 5156 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I54 : ℝ := 5156
+
+/-- Au LV I55: 5307 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I55 : ℝ := 5307
+
+/-- Au LVI I56: 5452 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I56 : ℝ := 5452
+
+/-- Au LVII I57: 5594 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I57 : ℝ := 5594
+
+/-- Au LVIII I58: 5846 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I58 : ℝ := 5846
+
+/-- Au LIX I59: 5994 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I59 : ℝ := 5994
+
+/-- Au VI I6: 74.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I6 : ℝ := 74.0
+
+/-- Au LX I60: 6156 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I60 : ℝ := 6156
+
+/-- Au LXI I61: 6305 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I61 : ℝ := 6305
+
+/-- Au LXII I62: 6724 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I62 : ℝ := 6724
+
+/-- Au LXIII I63: 6854 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I63 : ℝ := 6854
+
+/-- Au LXIV I64: 6997 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I64 : ℝ := 6997
+
+/-- Au LXV I65: 7130 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I65 : ℝ := 7130
+
+/-- Au LXVI I66: 7760 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I66 : ℝ := 7760
+
+/-- Au LXVII I67: 7910 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I67 : ℝ := 7910
+
+/-- Au LXVIII I68: 8210 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I68 : ℝ := 8210
+
+/-- Au LXIX I69: 8360 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I69 : ℝ := 8360
+
+/-- Au VII I7: 94.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I7 : ℝ := 94.0
+
+/-- Au LXX I70: 18040 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I70 : ℝ := 18040
+
+/-- Au LXXI I71: 18400 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I71 : ℝ := 18400
+
+/-- Au LXXII I72: 18790 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I72 : ℝ := 18790
+
+/-- Au LXXIII I73: 19150 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I73 : ℝ := 19150
+
+/-- Au LXXIV I74: 21470 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I74 : ℝ := 21470
+
+/-- Au LXXV I75: 21920 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I75 : ℝ := 21920
+
+/-- Au LXXVI I76: 22500 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I76 : ℝ := 22500
+
+/-- Au LXXVII I77: 22868.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I77 : ℝ := 22868.1
+
+/-- Au LXXVIII I78: 91515.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I78 : ℝ := 91515.8
+
+/-- Au LXXIX I79: 93254.62 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I79 : ℝ := 93254.62
+
+/-- Au VIII I8: 112.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I8 : ℝ := 112.0
+
+/-- Au IX I9: 130.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Au_I9 : ℝ := 130.1
+
 /-- B- EA: 0.2797 eV (literature, scheer1998). -/
 noncomputable abbrev nist_B_EA : ℝ := 0.2797
 
