@@ -1,4 +1,4 @@
-"""Cross-element ionization and electron-affinity ledger checks (H through Po).
+"""Cross-element ionization and electron-affinity ledger checks (H through At).
 
 NIST / literature reference values and DST comparison rows are loaded from
 ``data/nist/`` and ``data/ionization.toml`` via ``calc.constants``. Tests never
@@ -24,7 +24,7 @@ from verify.tolerances import assert_abs_close
 # MVP element set (papers dst-001 … dst-010).
 MVP_ELEMENTS = ("H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne")
 
-# Phase-2 ledger (papers dst-011 … dst-084).
+# Phase-2 ledger (papers dst-011 … dst-085).
 PHASE2_ELEMENTS = (
     "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar",
     "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn",
@@ -33,7 +33,7 @@ PHASE2_ELEMENTS = (
     "In", "Sn", "Sb", "Te", "I", "Xe",
     "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy",
     "Ho", "Er", "Tm", "Yb", "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt",
-    "Au", "Hg", "Tl", "Pb", "Bi", "Po",
+    "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At",
 )
 
 LEDGER_ELEMENTS = MVP_ELEMENTS + PHASE2_ELEMENTS

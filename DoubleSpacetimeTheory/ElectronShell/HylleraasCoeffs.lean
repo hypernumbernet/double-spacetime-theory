@@ -177,6 +177,8 @@ def biHyllCoeffs3 : List ℚ := [1, 3 / 1000, 1 / 1000]
 def biHyllCoeffs6 : List ℚ := [1, 7 / 1000, 1 / 1000, 26 / 1000, 1 / 1000, -(1 / 1000)]
 def poHyllCoeffs3 : List ℚ := [1, 3 / 1000, 1 / 1000]
 def poHyllCoeffs6 : List ℚ := [1, 7 / 1000, 1 / 1000, 26 / 1000, 1 / 1000, -(1 / 1000)]
+def atHyllCoeffs3 : List ℚ := [1, 3 / 1000, 1 / 1000]
+def atHyllCoeffs6 : List ℚ := [1, 7 / 1000, 1 / 1000, 26 / 1000, 1 / 1000, -(1 / 1000)]
 
 abbrev liHyllCoeffs6 : List ℚ := hyllCoeffsZ3
 abbrev beHyllCoeffs6 : List ℚ := hyllCoeffsZ4
