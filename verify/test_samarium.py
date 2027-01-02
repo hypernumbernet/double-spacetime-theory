@@ -57,9 +57,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -230,8 +229,8 @@ def test_sm62_short_distance_za045_55kev_dirac_m5kev_tw_6m_2p_42kev_lya1_and_hs(
 
 def test_sixty_two_charge_polyhedra_chiral_d5_sextuplet_ih_crossings_d60h_and_366pair_c61v() -> None:
     """Two-pole release 62-2=60=|I|: chiral nonpolar D_5 (FIRST V''>125), sextuplet Ih/D_nd triple-crossings, FIRST 300-pair D_60h, FIRST 366-pair C_61v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(62, 0), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        62, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), target_energy=1652.9099, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     d5_len = [float(d) for d in pair_distances_array(best_pts)]

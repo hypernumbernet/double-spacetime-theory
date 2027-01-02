@@ -53,9 +53,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -209,8 +208,8 @@ def test_hf72_short_distance_first_410kev_btot_70kev_nr_76kev_dirac_340ev_lamb_d
 
 def test_seventy_two_charge_polyhedra_chiral_icosahedral_i_nine_triple_crossings_and_504pair_d72h() -> None:
     """Highly-composite 72, prime 71, sphenic 70: exact chiral icosahedral I (12+60, p=210>200, magic rebound Omega_E=-0.090253), record NINE triple-crossing families, FIRST 420-pair 2p D70h, sole 1p 497-pair C71v, and FIRST >500-pair / C/N>50 equatorial D72h."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(72, 0), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        72, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), target_energy=2255.0017, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     ico_len = [float(d) for d in pair_distances_array(best_pts)]

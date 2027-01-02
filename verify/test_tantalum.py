@@ -48,9 +48,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -185,8 +184,8 @@ def test_ta73_short_distance_first_60kev_lya1_m19kev_tw_and_360ev_lamb() -> None
 
 def test_seventy_three_charge_polyhedra_twin_prime_polar_c2_five_polar_triples_and_511pair_d73h() -> None:
     """Twin-prime sandwich (73 prime, 72=2^3*3^2, 71 prime): polar chiral C2 (FIRST >+20% penetration, Omega_E<-0.13), 5 all-polar triples, 426p D71h, FIRST >500p 1p C72v, and FIRST >510p/<-0.95 D73h."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(73, 0), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        73, (0, 1, 2, 3, 4, 5), target_energy=2320.6344, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]

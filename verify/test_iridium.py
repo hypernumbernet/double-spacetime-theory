@@ -52,9 +52,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -225,8 +224,8 @@ def test_ir77_short_distance_zalpha056_80kev_nr_88kev_dirac_dual65kev_lya_and_m2
 
 def test_seventy_seven_charge_polyhedra_chiral_d5_all_pole_triples_and_omega096_d77h() -> None:
     """Five-fold symmetry surge (77=7*11, 76=2^2*19, 75=3*5^2): exact zero-dipole two-pole chiral D_5 global minimum (39/40, FIRST p>220 at p=225, +18.68%), all-three-pole-class triple-crossing triad (0p D7h_s, 2p D5h_s, 1p C4v_s), 525p D75h, 532p C76v, and FIRST Omega_E<-0.96 D77h (p=539, Omega_E=-0.962039)."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(77, 1), max_iter=5000, tol=1e-12
+    best_e, best_pts = thomson_search(
+        77, (1, 2, 3, 4, 5, 6, 7), target_energy=2591.8506, max_iter=5000, tol=1e-12
     )
     assert best_pts is not None
     d5_len = [float(d) for d in pair_distances_array(best_pts)]

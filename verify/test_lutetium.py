@@ -53,9 +53,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -205,8 +204,8 @@ def test_lu71_short_distance_first_z2_5000_395kev_btot_320ev_lamb_11m_2p_sub0p02
 
 def test_seventy_one_charge_polyhedra_first_global_omega_m0p10_c2_five_triple_crossings_and_420pair_c70v() -> None:
     """Prime-sphenic-semiprime 71,70,69: 39/40-captured one-pole polar chiral C_2 (FIRST global Omega_E<-0.10 [-0.106617], FIRST V''>163 [163.153], p=189), FIVE one-pole triple-crossing families, 414-pair D_69h, FIRST 420-pair / <0.080 ell_E / Omega_E<-0.940 C_70v, and sole 0p 497-pair D_71h."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(71, 0), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        71, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), target_energy=2190.6504, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]

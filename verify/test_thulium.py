@@ -58,9 +58,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -206,8 +205,8 @@ def test_tm69_short_distance_first_zalpha_gt_half_sub2ellc_bohr_w_gt_1_tw_and_69
 
 def test_sixty_nine_charge_polyhedra_first_vpp150_d3_lone_c4v_crossing_402pair_d67h_and_408pair_c68v() -> None:
     """Semiprime-composite-prime 69,68,67: zero-pole chiral D_3 (FIRST V''>150 [154.263], FIRST sub-0.46 ell_E chord [0.459945], p=177), lone one-pole triple-crossing C_4v-s, FIRST >400-pair (402) bipyramid D_67h, FIRST 408-pair / <0.082 ell_E / Omega_E<-0.934 C_68v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(69, 0), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        69, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27), target_energy=2064.534, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     d3_len = [float(d) for d in pair_distances_array(best_pts)]

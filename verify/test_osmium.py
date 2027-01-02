@@ -54,9 +54,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -260,8 +259,8 @@ def test_os76_short_distance_sub070pm_bohr_200ev_tw_85kev_dirac_65kev_lya1_and_b
 
 def test_seventy_six_charge_polyhedra_chiral_c2_heteromorphic_triples_and_532pair_d76h() -> None:
     """Asymmetric arithmetic release (76=2^2*19, 75=3*5^2, 74=2*37): zero-pole weakly polar chiral C2 (FIRST p>210 at p=212, +20.06%), three heteromorphic triple-crossing rivals (chiral D4, 1-pole C5v_s, achiral D4h_s), 518p D74h, 525p C75v, and FIRST >530p D76h (p=532, Omega_E=-0.959826)."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(76, 1), max_iter=5000, tol=1e-12
+    best_e, best_pts = thomson_search(
+        76, (1, 2, 3, 4, 5, 6, 7, 8, 9), target_energy=2522.6754, max_iter=5000, tol=1e-12
     )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]

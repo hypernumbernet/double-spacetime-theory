@@ -57,9 +57,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -243,8 +242,8 @@ def test_yb70_short_distance_first_380kev_btot_300ev_lamb_10m_2p_sub0p023nm_lya1
 
 def test_seventy_charge_polyhedra_first_cn30_p180_vpp158_d2d_four_triple_crossings_and_414pair_c69v() -> None:
     """All-composite sphenic-semiprime-composite 70,69,68: two-pole achiral nonpolar D_2d (FIRST C_N/N>30 [30.38716], FIRST global p=180, FIRST V''>158 [158.680]), four triple-crossing families (D_7d, D_5d, D_4d, D_7h), 408-pair D_68h, and FIRST 414-pair / Omega_E<-0.937 C_69v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(70, 1), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        70, (1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19), target_energy=2127.1014, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     d2d_len = [float(d) for d in pair_distances_array(best_pts)]

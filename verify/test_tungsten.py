@@ -48,9 +48,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -196,8 +195,8 @@ def test_w74_short_distance_first_80kev_dirac_dual_60kev_lya_m21kev_tw_and_390ev
 
 def test_seventy_four_charge_polyhedra_mirror_twin_zero_pole_c2_six_2p_triples_and_504pair_d72h() -> None:
     """Mirror twin (74=2*37, 73 prime, 72=2^3*3^2): zero-pole chiral C2 (p=200), six 100%-2-pole triples, FIRST >500p/C/N>50 2-pole D72h, 511p C73v, and 518p D74h."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(74, 0), max_iter=3800, tol=1e-12
+    best_e, best_pts = thomson_search(
+        74, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14), target_energy=2387.0735, max_iter=3800, tol=1e-12
     )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]

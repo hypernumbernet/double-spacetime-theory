@@ -56,9 +56,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -209,8 +208,8 @@ def test_gd64_short_distance_300kev_btot_59kev_dirac_pw030_tw_7m_2p_45kev_lya1_a
 
 def test_sixty_four_charge_polyhedra_chiral_d2_quintet_crossings_d62h_and_378pair_c63v() -> None:
     """Pure binary 64=2^6 & odd-composite 64-1=63: chiral D_2 (150 pairs, >13%, Omega_E<-0.08, V''>133), mixed-pole quintet crossings, 372-pair D_62h, 378-pair C_63v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(64, 2), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        64, (2, 0, 1, 3, 4, 5, 6, 7, 8, 9), target_energy=1765.8031, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     d2_len = [float(d) for d in pair_distances_array(best_pts)]

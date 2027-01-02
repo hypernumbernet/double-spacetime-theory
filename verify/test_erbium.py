@@ -57,9 +57,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -247,8 +246,8 @@ def test_er68_short_distance_350kev_btot_67kev_dirac_m11kev_tw_9m_2p_and_both_50
 
 def test_sixty_eight_charge_polyhedra_first_c2000_d2_quartet_crossings_d66h_and_402pair_c67v() -> None:
     """Composite-prime-sphenic 68,67,66: zero-pole chiral D_2 (FIRST C_68>2000, FIRST global Omega_E<-0.09, p=162), quartet triple-crossings, 396-pair D_66h, FIRST >400-pair (402) / Omega_E<-0.930 C_67v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(68, 1), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        68, (1, 0, 2, 3, 4, 5), target_energy=2002.8752, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     d2_len = [float(d) for d in pair_distances_array(best_pts)]

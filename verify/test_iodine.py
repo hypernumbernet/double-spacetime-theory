@@ -60,9 +60,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_null_radius, channel_omega
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -198,8 +197,8 @@ def test_i53_short_distance_sub_pm_bohr_and_seven_firsts() -> None:
 
 def test_fifty_three_charge_polyhedra_c2v_gt5pct_d51h_and_c52v_gt80pct() -> None:
     """Achiral polar C_2v (FIRST >5% pen & |Omega|>0.03), C_4v triple crossings, D_51h >45% softening, C_52v FIRST >80% pen & |Omega|>0.85."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(53, 0), max_iter=2000, tol=1e-12
+    best_e, best_pts = thomson_search(
+        53, (1, 0, 2, 3, 4, 5), target_energy=1191.9228, max_iter=2000, tol=1e-12
     )
     assert best_pts is not None
     c2v_len = [float(d) for d in pair_distances_array(best_pts)]

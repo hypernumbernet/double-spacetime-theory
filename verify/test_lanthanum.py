@@ -55,9 +55,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -202,8 +201,8 @@ def test_la57_short_distance_btot_gt230kev_tw_below_minus2kev_dirac_gt46kev_lya1
 
 def test_fifty_seven_charge_polyhedra_d3_90pairs_vpp_gt105_quadruple_triple_crossings_c28v_and_280pair_c56v() -> None:
     """Chiral nonpolar D_3 (9x6+3, FIRST 90 global pairs & FIRST V''>105: 105.945), quadruple triple-crossings, C_28v >60%, D_55h 275 pairs, FIRST 280-pair C_56v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(57, 0), max_iter=3000, tol=1e-12
+    best_e, best_pts = thomson_search(
+        57, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11), target_energy=1387.3837, max_iter=3000, tol=1e-12
     )
     assert best_pts is not None
     d3_len = [float(d) for d in pair_distances_array(best_pts)]

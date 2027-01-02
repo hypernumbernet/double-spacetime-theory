@@ -53,9 +53,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -206,8 +205,8 @@ def test_tb65_short_distance_61kev_dirac_m7500ev_tw_7p5m_2p_46p5kev_lya1_and_m11
 
 def test_sixty_five_charge_polyhedra_chiral_c2_octet_crossings_d63h_and_384pair_c64v() -> None:
     """Tri-class 65=5*13, 64=2^6, 63=3^2*7: chiral polar C_2 (159 pairs, >14%, V''>137), octet triple-crossings, 378-pair D_63h, 384-pair C_64v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(65, 0), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        65, (0, 1, 2, 3, 4, 5, 6, 7), target_energy=1823.6685, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]

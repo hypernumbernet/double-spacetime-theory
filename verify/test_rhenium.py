@@ -49,9 +49,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -204,8 +203,8 @@ def test_re75_short_distance_first_400ev_lamb_dual_sub002nm_lya_m23kev_tw_and_be
 
 def test_seventy_five_charge_polyhedra_double_obstruction_chiral_d3_d5_triples_and_511pair_d73h() -> None:
     """Double obstruction (75=3*5^2 odd, 74=2*37, 73 prime): zero-pole chiral D3 (p=195, +20.57%), chiral D5 & D5h_stag triple crossings, prime 511p D73h, 518p C74v, and 525p D75h."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(75, 1), max_iter=5000, tol=1e-12
+    best_e, best_pts = thomson_search(
+        75, (1, 2, 3, 4, 5, 6, 7, 8, 9), target_energy=2454.3702, max_iter=5000, tol=1e-12
     )
     assert best_pts is not None
     d3_len = [float(d) for d in pair_distances_array(best_pts)]

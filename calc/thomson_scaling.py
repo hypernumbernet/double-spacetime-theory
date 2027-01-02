@@ -13,10 +13,10 @@ and signed time factor ``Ω(r) = cos β(r)`` (never ``|cos β|``).
 
 from __future__ import annotations
 
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 import math
-from typing import Callable
 
 import numpy as np
 
@@ -615,6 +615,38 @@ def fibonacci_sphere(n: int, seed: int = 0) -> np.ndarray:
         rng = np.random.default_rng(seed)
         X = X + 0.15 * rng.standard_normal(X.shape)
     return _normalize_rows(X)
+
+
+def thomson_search(
+    n: int,
+    seeds: Sequence[int],
+    *,
+    target_energy: float | None = None,
+    max_iter: int = 3500,
+    tol: float = 1e-12,
+) -> tuple[float, np.ndarray]:
+    """Run :func:`thomson_optimize` across deterministic ``fibonacci_sphere`` seeds.
+
+    Evaluates ``seeds`` in order and returns early once a seed reaches
+    ``energy <= target_energy`` (typically on the first seed), while falling back
+    through remaining seeds if BLAS/CPU floating-point order steers an earlier
+    seed into a higher local minimum.
+    """
+    best_e = math.inf
+    best_pts: np.ndarray | None = None
+    seen: set[int] = set()
+    for seed in seeds:
+        if seed in seen:
+            continue
+        seen.add(seed)
+        c_e, pts = thomson_optimize(fibonacci_sphere(n, seed), max_iter=max_iter, tol=tol)
+        if c_e < best_e:
+            best_e, best_pts = c_e, pts
+            if target_energy is not None and best_e <= target_energy:
+                break
+    if best_pts is None:
+        raise ValueError("thomson_search requires at least one seed")
+    return best_e, best_pts
 
 
 def bipyramid_chord_groups(m: int) -> list[tuple[int, float]]:

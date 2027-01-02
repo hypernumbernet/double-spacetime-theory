@@ -58,9 +58,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -203,8 +202,8 @@ def test_ho67_short_distance_65kev_dirac_100ev_res_m10kev_tw_sub0p025nm_lya1_and
 
 def test_sixty_seven_charge_polyhedra_magic_d5_trio_crossings_d65h_and_396pair_c66v() -> None:
     """Prime 67, sphenic 66=2*3*11, semiprime 65=5*13: magic two-pole chiral nonpolar D_5 (155=31x5 pairs, V''>145), mixed-pole trio triple-crossings, 390-pair D_65h, 396-pair / Omega_E<-0.927 C_66v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(67, 0), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        67, (0, 1, 2, 3, 4, 5), target_energy=1942.1232, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     d5_len = [float(d) for d in pair_distances_array(best_pts)]

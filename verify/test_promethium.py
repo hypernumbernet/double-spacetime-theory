@@ -50,9 +50,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -187,8 +186,8 @@ def test_pm61_short_distance_sub9_50kev_nr1s_700ev_2p_40kev_lya1_and_hs() -> Non
 
 def test_sixty_one_charge_polyhedra_twin_prime_c1_quadruplet_crossings_d59h_and_300pair_c60v() -> None:
     """Twin-prime (59,61) chiral polar C_1 (FIRST V''>121), quadruplet C_nv triple-crossings, 295-pair D_59h, FIRST 300-pair / <-0.90 Omega_E C_60v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(61, 1), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        61, (1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15), target_energy=1597.9423, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     c1_len = [float(d) for d in pair_distances_array(best_pts)]

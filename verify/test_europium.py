@@ -54,9 +54,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -194,8 +193,8 @@ def test_eu63_short_distance_z3_250k_57kev_dirac_m6kev_tw_800ev_2p_43p5kev_lya1_
 
 def test_sixty_three_charge_polyhedra_chiral_d3_quartet_crossings_d61h_and_372pair_c62v() -> None:
     """Prime two-pole lock 63-2=61 & zero-pole release 63=3^2*7: chiral D_3 (FIRST V''>129), quartet triple-crossings, FIRST Omega_E<-0.90 D_61h, FIRST Omega_E<-0.91 C_62v."""
-    best_e, best_pts = thomson_optimize(
-        fibonacci_sphere(63, 0), max_iter=3500, tol=1e-12
+    best_e, best_pts = thomson_search(
+        63, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9), target_energy=1708.8802, max_iter=3500, tol=1e-12
     )
     assert best_pts is not None
     d3_len = [float(d) for d in pair_distances_array(best_pts)]

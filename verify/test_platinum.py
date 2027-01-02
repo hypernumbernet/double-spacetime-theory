@@ -50,9 +50,8 @@ from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from calc.radiative_qed import hydrogenic_lamb_shift
 from calc.thomson_scaling import (
-    fibonacci_sphere,
     pair_distances_array,
-    thomson_optimize,
+    thomson_search,
 )
 from verify.signed_channel import (
     bare_nucleus,
@@ -238,7 +237,9 @@ def test_pt78_short_distance_halfmev_90kev_dirac_2kev_2p_sub018nm_lya1_and_m22me
 
 def test_seventy_eight_charge_polyhedra_pyritohedral_th_quadruple_triples_and_d78h() -> None:
     """Even composite 78=2*3*13 (77=7*11, 76=2^2*19): exact centrosymmetric pyritohedral T_h spherical-top global minimum (|T_h|=24, FIRST p=228, +18.20%), quadruple all-three-pole-class triple crossings (C7v_s, D6h_s, D4h_s, D19d), 532p D76h, 539p C77v, and 546p D78h (Omega_E=-0.964160)."""
-    th_e, th_pts = thomson_optimize(fibonacci_sphere(78, 20), max_iter=5000, tol=1e-12)
+    th_e, th_pts = thomson_search(
+        78, (20, 55, *range(60)), target_energy=2662.0470, max_iter=5000, tol=1e-12
+    )
     th_len = [float(d) for d in pair_distances_array(th_pts)]
     assert len(th_len) == 3003  # C(78, 2) = 3003
     assert_abs_close(th_e, 2662.04647457, abs_tol=5e-4)
