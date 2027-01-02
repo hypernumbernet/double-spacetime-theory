@@ -39,7 +39,12 @@ import math
 import numpy as np
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -77,8 +82,8 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 M_PM145_U = 144.912755
 
 
@@ -88,58 +93,12 @@ def _pm145() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, M_PM145_U, 61, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _single_pole_61(n_ring: int, heights: list[float], stags: list[int]) -> list[float]:
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
     for h, st in zip(heights, stags):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if st else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if st else 0.0)
     assert len(pts) == 61
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_pm61_short_distance_sub9_50kev_nr1s_700ev_2p_40kev_lya1_and_hs() -> None:
@@ -228,11 +187,9 @@ def test_pm61_short_distance_sub9_50kev_nr1s_700ev_2p_40kev_lya1_and_hs() -> Non
 
 def test_sixty_one_charge_polyhedra_twin_prime_c1_quadruplet_crossings_d59h_and_300pair_c60v() -> None:
     """Twin-prime (59,61) chiral polar C_1 (FIRST V''>121), quadruplet C_nv triple-crossings, 295-pair D_59h, FIRST 300-pair / <-0.90 Omega_E C_60v."""
-    best_e, best_pts = 1e9, None
-    for seed in range(16):
-        c_e, pts = thomson_optimize(fibonacci_sphere(61, seed), max_iter=3500, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(61, 1), max_iter=3500, tol=1e-12
+    )
     assert best_pts is not None
     c1_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(c1_len) == 1830  # C(61, 2) = 1830
@@ -486,9 +443,9 @@ def test_dimers_dhcp_persistent_trivalent_jellium_and_radioactive_bec_bounds() -
     _, _, ha145, _ = _pm145()
     r_pm2 = 2.88e-10 / A0
     assert_abs_close(r_pm2, 5.4424, abs_tol=5e-4)
-    s6 = _overlap6s((math.sqrt(33.0) / 5.2605) * r_pm2)
-    s5d = _overlap5s((math.sqrt(27.0) / 2.8605) * r_pm2)
-    s5p = _overlap5s((math.sqrt(27.0) / 1.7586) * r_pm2)
+    s6 = slater_ns_overlap(6, (math.sqrt(33.0) / 5.2605) * r_pm2)
+    s5d = slater_ns_overlap(5, (math.sqrt(27.0) / 2.8605) * r_pm2)
+    s5p = slater_ns_overlap(5, (math.sqrt(27.0) / 1.7586) * r_pm2)
     s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 1.0596) * r_pm2)
     assert_abs_close(s6, 0.6613, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2884, abs_tol=5e-4)

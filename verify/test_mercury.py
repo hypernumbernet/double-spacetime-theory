@@ -45,7 +45,12 @@ import math
 
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -85,9 +90,8 @@ NIST = load_nist()
 MADELUNG_BCC = 1.79185851
 MADELUNG_FCC = 1.79174723
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
-
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 MASS_202 = 201.970643
 MASS_199 = 198.968281
 MASS_201 = 200.970303
@@ -99,34 +103,22 @@ def _hg_bare(mass_u: float = MASS_202) -> tuple[float, float, float, float]:
     return bare_nucleus(CD, mass_u, 80, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _zero_pole_sym_80(
     n_ring: int, half_heights: list[float], staggered: bool = True, eq: bool = False
 ) -> list[float]:
     pts: list[tuple[float, float, float]] = []
     if eq:
-        pts += _ring(0.0, n_ring, 0.0)
+        pts += ring_points(0.0, n_ring, 0.0)
     for idx, h in enumerate(half_heights):
         if eq:
             ph = (math.pi / n_ring) if (staggered and idx % 2 == 0) else 0.0
-            pts += _ring(h, n_ring, ph)
-            pts += _ring(-h, n_ring, ph)
+            pts += ring_points(h, n_ring, ph)
+            pts += ring_points(-h, n_ring, ph)
         else:
             ph_up = (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0
             ph_dn = (ph_up + math.pi / n_ring) if staggered else ph_up
-            pts += _ring(h, n_ring, ph_up)
-            pts += _ring(-h, n_ring, ph_dn)
+            pts += ring_points(h, n_ring, ph_up)
+            pts += ring_points(-h, n_ring, ph_dn)
     assert len(pts) == 80
     return pair_lengths(pts)
 
@@ -136,59 +128,25 @@ def _two_pole_sym_80(
 ) -> list[float]:
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
     if eq:
-        pts += _ring(0.0, n_ring, 0.0)
+        pts += ring_points(0.0, n_ring, 0.0)
     for idx, h in enumerate(half_heights):
         if eq:
             ph = (math.pi / n_ring) if (staggered and idx % 2 == 0) else 0.0
-            pts += _ring(h, n_ring, ph)
-            pts += _ring(-h, n_ring, ph)
+            pts += ring_points(h, n_ring, ph)
+            pts += ring_points(-h, n_ring, ph)
         else:
             ph_up = (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0
             ph_dn = (ph_up + math.pi / n_ring) if staggered else ph_up
-            pts += _ring(h, n_ring, ph_up)
-            pts += _ring(-h, n_ring, ph_dn)
+            pts += ring_points(h, n_ring, ph_up)
+            pts += ring_points(-h, n_ring, ph_dn)
     assert len(pts) == 80
     return pair_lengths(pts)
 
 
 def _one_pole_80(height: float) -> list[float]:
-    pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)] + _ring(height, 79, 0.0)
+    pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)] + ring_points(height, 79, 0.0)
     assert len(pts) == 80
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_hg80_short_distance_z3_512k_96kev_dirac_dual70kev_ly_and_m24mev_hs() -> None:
@@ -311,7 +269,7 @@ def test_eighty_charge_polyhedra_d4d_rebound_quadruple_crossings_and_560p_d80h()
     d26h_s = _two_pole_sym_80(26, [0.607077], True, True)
     d39d_s = _two_pole_sym_80(39, [0.416911], True, False)
     c79v = _one_pole_80(-0.006198)
-    d80h = pair_lengths(_ring(0.0, 80, 0.0))
+    d80h = pair_lengths(ring_points(0.0, 80, 0.0))
     d78_grp = bipyramid_chords(78)
     assert sum(mult for mult, _ in d78_grp) == 3160
 
@@ -587,23 +545,23 @@ def test_hg2_diatomics_alpha_hg_ten_trillionfold_isolation_jellium_and_bec() -> 
     assert_abs_close(r_liq, 5.8015, abs_tol=5e-4)
 
     r6s, r5d, r5p, r4f = 3.577559, 1.552376, 1.044715, 0.513189
-    s6_vdw = _overlap6s((math.sqrt(33.0) / r6s) * r_hg2)
-    s5d_vdw = _overlap5s((math.sqrt(27.0) / r5d) * r_hg2)
+    s6_vdw = slater_ns_overlap(6, (math.sqrt(33.0) / r6s) * r_hg2)
+    s5d_vdw = slater_ns_overlap(5, (math.sqrt(27.0) / r5d) * r_hg2)
     s4f_vdw = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_hg2)
     assert_abs_close(s6_vdw, 0.2999, abs_tol=5e-4)
     assert_abs_close(s5d_vdw, 0.00064, abs_tol=5e-5)
     assert_abs_close(s6_vdw / s4f_vdw, 1.245e17, abs_tol=2e15)
 
-    s6_cal = _overlap6s((math.sqrt(33.0) / r6s) * r_cal)
-    s5d_cal = _overlap5s((math.sqrt(27.0) / r5d) * r_cal)
+    s6_cal = slater_ns_overlap(6, (math.sqrt(33.0) / r6s) * r_cal)
+    s5d_cal = slater_ns_overlap(5, (math.sqrt(27.0) / r5d) * r_cal)
     s4f_cal = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_cal)
     assert_abs_close(s6_cal, 0.5381, abs_tol=5e-4)
     assert_abs_close(s5d_cal, 0.03255, abs_tol=5e-4)
     assert_abs_close(s6_cal / s4f_cal, 1.265e10, abs_tol=2e8)
 
-    s6_a = _overlap6s((math.sqrt(33.0) / r6s) * r_alpha)
-    s5d_a = _overlap5s((math.sqrt(27.0) / r5d) * r_alpha)
-    s5p_a = _overlap5s((math.sqrt(27.0) / r5p) * r_alpha)
+    s6_a = slater_ns_overlap(6, (math.sqrt(33.0) / r6s) * r_alpha)
+    s5d_a = slater_ns_overlap(5, (math.sqrt(27.0) / r5d) * r_alpha)
+    s5p_a = slater_ns_overlap(5, (math.sqrt(27.0) / r5p) * r_alpha)
     s4f_a = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_alpha)
     assert s6_a / s4f_a > 8.0e12  # FIRST trillion-fold (>10^12x) metallic 6s/4f isolation!
     assert_abs_close(s6_a, 0.4379, abs_tol=5e-4)
@@ -612,7 +570,7 @@ def test_hg2_diatomics_alpha_hg_ten_trillionfold_isolation_jellium_and_bec() -> 
     assert_abs_close(s6_a / s4f_a, 8.647e12, abs_tol=5e10)
     assert_abs_close(s5d_a / s4f_a, 1.458e11, abs_tol=2e9)
 
-    s6_l = _overlap6s((math.sqrt(33.0) / r6s) * r_liq)
+    s6_l = slater_ns_overlap(6, (math.sqrt(33.0) / r6s) * r_liq)
     s4f_l = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_liq)
     assert_abs_close(s6_l / s4f_l, 2.124e13, abs_tol=2e11)
 

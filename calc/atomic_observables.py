@@ -1061,6 +1061,12 @@ def ring_points(height: float, n: int, phase: float = 0.0) -> list[tuple[float, 
 
 
 def _all_pair_lengths(points: list[tuple[float, float, float]]) -> list[float]:
+    n = len(points)
+    if n >= 16:
+        arr = np.asarray(points, dtype=float)
+        sq = np.einsum("ij,ij->i", arr, arr)
+        dist2 = np.maximum(0.0, sq[:, None] + sq[None, :] - 2.0 * (arr @ arr.T))
+        return np.sqrt(dist2[np.triu_indices(n, 1)]).tolist()
     return [
         math.dist(pi, pj)
         for i, pi in enumerate(points)
@@ -1068,14 +1074,13 @@ def _all_pair_lengths(points: list[tuple[float, float, float]]) -> list[float]:
     ]
 
 
-def zero_pole_lengths(
+def _symmetric_ring_points(
     n_ring: int,
     half_heights: list[float],
     *,
     staggered: bool = True,
     equatorial: bool = False,
-) -> list[float]:
-    """Pairwise chord lengths for a zero-pole symmetric multi-ring polyhedron on ``S²``."""
+) -> list[tuple[float, float, float]]:
     pts: list[tuple[float, float, float]] = []
     if equatorial:
         pts.extend(ring_points(0.0, n_ring, 0.0))
@@ -1089,7 +1094,20 @@ def zero_pole_lengths(
             ph_bot = (math.pi / n_ring) if (staggered and idx % 2 == 0) else 0.0
             pts.extend(ring_points(h, n_ring, ph_top))
             pts.extend(ring_points(-h, n_ring, ph_bot))
-    return _all_pair_lengths(pts)
+    return pts
+
+
+def zero_pole_lengths(
+    n_ring: int,
+    half_heights: list[float],
+    *,
+    staggered: bool = True,
+    equatorial: bool = False,
+) -> list[float]:
+    """Pairwise chord lengths for a zero-pole symmetric multi-ring polyhedron on ``S²``."""
+    return _all_pair_lengths(
+        _symmetric_ring_points(n_ring, half_heights, staggered=staggered, equatorial=equatorial)
+    )
 
 
 def one_pole_lengths(
@@ -1115,16 +1133,5 @@ def two_pole_lengths(
 ) -> list[float]:
     """Pairwise chord lengths for a two-pole (north & south poles + rings) polyhedron on ``S²``."""
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-    if equatorial:
-        pts.extend(ring_points(0.0, n_ring, 0.0))
-        for idx, h in enumerate(half_heights):
-            ph = (math.pi / n_ring) if (staggered and idx % 2 == 0) else 0.0
-            pts.extend(ring_points(h, n_ring, ph))
-            pts.extend(ring_points(-h, n_ring, ph))
-    else:
-        for idx, h in enumerate(half_heights):
-            ph_top = (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0
-            ph_bot = (math.pi / n_ring) if (staggered and idx % 2 == 0) else 0.0
-            pts.extend(ring_points(h, n_ring, ph_top))
-            pts.extend(ring_points(-h, n_ring, ph_bot))
+    pts.extend(_symmetric_ring_points(n_ring, half_heights, staggered=staggered, equatorial=equatorial))
     return _all_pair_lengths(pts)

@@ -47,6 +47,7 @@ from calc.finite_layer_torsion_star import (
     point_layer_radius,
     point_layer_thickness,
     run_cold_dst_collapse,
+    run_cold_dst_collapse_batch,
     static_saturation_table,
     turbulence_mixing_table,
     uniform_center_potential,
@@ -187,8 +188,13 @@ def test_section3_cold_collapse_both_branches_table2() -> None:
         ("plummer", -2.0, 2.15, 2, 2.01, 2, 5300),
         ("plummer", -5.0, 2.17, 2, 1.98, 2, 6188),
     ]
-    for prof, p0, exp_pk, exp_pkl, exp_end, exp_endl, exp_cr in cases_short:
-        res = run_cold_dst_collapse(profile=prof, p0=p0, t_max=40.0, dt=0.002, branch="sigma_E")
+    short_results = run_cold_dst_collapse_batch(
+        [(prof, p0) for prof, p0, *_ in cases_short],
+        t_max=40.0,
+        dt=0.002,
+        branch="sigma_E",
+    )
+    for res, (_, _, exp_pk, exp_pkl, exp_end, exp_endl, exp_cr) in zip(short_results, cases_short):
         assert_abs_close(res.peak_u, exp_pk, abs_tol=0.02)
         assert res.peak_layer == exp_pkl
         assert_abs_close(res.end_u, exp_end, abs_tol=0.02)
@@ -196,20 +202,24 @@ def test_section3_cold_collapse_both_branches_table2() -> None:
         assert res.cross_steps == exp_cr
         assert res.peak_u < U_BOUNDARY_2
 
-    # Long-time (t_max = 150, dt = 0.005) verification on BOTH branches:
+    # Long-time (t_max = 150, dt = 0.005) verification on BOTH branches in one combined batch:
     # sigma_E: even the uniform sphere finishes molasses-braked infall into Layer 2,
     # and ALL five profiles stay strictly in Layer 2 with >20,000 shell crossings.
-    for prof, p0 in [("uniform", 0.0), ("plummer", 0.0), ("isothermal", 0.0), ("plummer", -2.0), ("plummer", -5.0)]:
-        res_e = run_cold_dst_collapse(profile=prof, p0=p0, t_max=150.0, dt=0.005, branch="sigma_E")
+    # sigma_H: bulk 10% mass potential stays strictly in Layer 2 (U_10% < U_2 = 20.76),
+    # late-time state settles in Layer 2 (U_end ~ 1.87--2.21), and thousands of shell crossings emerge.
+    long_profiles = [("uniform", 0.0), ("plummer", 0.0), ("isothermal", 0.0), ("plummer", -2.0), ("plummer", -5.0)]
+    long_results = run_cold_dst_collapse_batch(
+        [(prof, p0, "sigma_E") for prof, p0 in long_profiles]
+        + [(prof, p0, "sigma_H") for prof, p0 in long_profiles],
+        t_max=150.0,
+        dt=0.005,
+    )
+    for res_e in long_results[: len(long_profiles)]:
         assert res_e.peak_layer == 2
         assert res_e.peak_u < 2.3
         assert res_e.cross_steps > 20000
 
-    # sigma_H (conserved coordinate-energy branch, allowing deep Layer-2 penetration):
-    # bulk 10% mass potential stays strictly in Layer 2 (U_10% < U_2 = 20.76),
-    # late-time state settles in Layer 2 (U_end ~ 1.87--2.21), and thousands of shell crossings emerge.
-    for prof, p0 in [("uniform", 0.0), ("plummer", 0.0), ("isothermal", 0.0), ("plummer", -2.0), ("plummer", -5.0)]:
-        res_h = run_cold_dst_collapse(profile=prof, p0=p0, t_max=150.0, dt=0.005, branch="sigma_H")
+    for res_h in long_results[len(long_profiles) :]:
         assert res_h.peak_layer_10pct == 2
         assert res_h.peak_u_10pct < U_BOUNDARY_2
         assert res_h.end_layer == 2

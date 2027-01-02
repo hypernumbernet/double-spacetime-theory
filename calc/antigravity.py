@@ -1952,20 +1952,48 @@ def many_body_domain_wall_ac_depinning(
     dz_bk_dc = abs(float(np.sum((v_bk_dc[:, 0] ** 2) * z_diag)) - z0_bk)
 
     # Full 2^N unitary Strang-split evolution under resonant AC drive g_P sin(2 Δ_vac t).
-    # Since X_j on distinct sites commute, exp(-i dt amp Σ_j X_j) = ⊗_j (cos(θ) I - i sin(θ) X_j)
-    # acts in O(N 2^N) without forming or multiplying 2^N × 2^N matrices.
-    psi = np.zeros((dim, 2), dtype=complex)
-    psi[idx0_dw, 0] = 1.0
-    psi[idx0_bk, 1] = 1.0
+    # Factor exp(-i θ Σ_j X_j) = U_hi(θ) ⊗ U_lo(θ) into two half-system symmetric matrices
+    # (d_hi = 2^{⌊N/2⌋}, d_lo = 2^{⌈N/2⌉}) acting on psi reshaped as (2, d_hi, d_lo) via
+    # U_hi @ psi @ U_lo in two small BLAS GEMMs per step (exact to machine precision).
+    n_hi = n_sites // 2
+    n_lo = n_sites - n_hi
+    d_hi = 1 << n_hi
+    d_lo = 1 << n_lo
+    ham_hi = np.array(
+        [[(a ^ b).bit_count() for b in range(d_hi)] for a in range(d_hi)],
+        dtype=np.intp,
+    )
+    ham_lo = (
+        ham_hi
+        if n_hi == n_lo
+        else np.array(
+            [[(a ^ b).bit_count() for b in range(d_lo)] for a in range(d_lo)],
+            dtype=np.intp,
+        )
+    )
+
+    psi = np.zeros((2, d_hi, d_lo), dtype=complex)
+    psi[0, idx0_dw >> n_lo, idx0_dw & (d_lo - 1)] = 1.0
+    psi[1, idx0_bk >> n_lo, idx0_bk & (d_lo - 1)] = 1.0
+    tmp = np.empty_like(psi)
 
     wd = 2.0 * delta_vac
     t_max = 1.6 * (n_sites - 1) / g_p
     n_steps = int(round(t_max / dt))
-    half_diag = np.column_stack([np.exp(-0.5j * dt * d0_dw), np.exp(-0.5j * dt * d0_bk)])
+    half_diag = np.stack(
+        [np.exp(-0.5j * dt * d0_dw), np.exp(-0.5j * dt * d0_bk)], axis=0
+    ).reshape(2, d_hi, d_lo)
     full_diag = half_diag * half_diag
-    shapes = [(1 << j, 2, (1 << (n_sites - 1 - j)) * 2) for j in range(n_sites)]
+
+    pows_hi = np.empty(n_hi + 1, dtype=complex)
+    pows_lo = pows_hi if n_hi == n_lo else np.empty(n_lo + 1, dtype=complex)
+    u_hi = np.empty((d_hi, d_hi), dtype=complex)
+    u_lo = u_hi if n_hi == n_lo else np.empty((d_lo, d_lo), dtype=complex)
     sin_fn = math.sin
     cos_fn = math.cos
+    matmul = np.matmul
+    take = np.take
+
     # Merge consecutive half-steps: exp(-i dt/2 D) ... exp(-i dt D) ... exp(-i dt/2 D)
     psi *= half_diag
     max_dz_dw = 0.0
@@ -1976,17 +2004,34 @@ def many_body_domain_wall_ac_depinning(
         c_th = cos_fn(theta)
         ms_th = -1j * sin_fn(theta)
 
-        for sh in shapes:
-            v = psi.reshape(sh)
-            v0 = v[:, 0, :].copy()
-            v1 = v[:, 1, :]
-            v[:, 0, :] = c_th * v0 + ms_th * v1
-            v[:, 1, :] = ms_th * v0 + c_th * v1
+        c_p = 1.0
+        for k in range(n_hi, -1, -1):
+            pows_hi[k] = c_p
+            c_p *= c_th
+        s_p = 1.0 + 0.0j
+        for k in range(n_hi + 1):
+            pows_hi[k] *= s_p
+            s_p *= ms_th
+        take(pows_hi, ham_hi, out=u_hi)
+        if n_lo != n_hi:
+            c_p = 1.0
+            for k in range(n_lo, -1, -1):
+                pows_lo[k] = c_p
+                c_p *= c_th
+            s_p = 1.0 + 0.0j
+            for k in range(n_lo + 1):
+                pows_lo[k] *= s_p
+                s_p *= ms_th
+            take(pows_lo, ham_lo, out=u_lo)
+
+        matmul(u_hi, psi, out=tmp)
+        matmul(tmp, u_lo, out=psi)
 
         if step % 20 == 0:
-            # Measure at step end (after completing second half-step; |psi|^2 is invariant under diagonal phase!)
-            probs = psi.real * psi.real + psi.imag * psi.imag
-            z_exp = z_diag @ probs
+            # Measure at step end (|psi|^2 is invariant under diagonal phase!)
+            pf = psi.reshape(2, dim)
+            probs = pf.real * pf.real + pf.imag * pf.imag
+            z_exp = probs @ z_diag
             dz_d = abs(float(z_exp[0]) - z0_dw)
             dz_b = abs(float(z_exp[1]) - z0_bk)
             if dz_d > max_dz_dw:
@@ -1998,7 +2043,7 @@ def many_body_domain_wall_ac_depinning(
             psi *= full_diag
     psi *= half_diag
 
-    unitarity_err = abs(float(np.vdot(psi[:, 0], psi[:, 0]).real) - 1.0)
+    unitarity_err = abs(float(np.vdot(psi[0], psi[0]).real) - 1.0)
 
     # Exact analytic RWA ballistic (N-1)-site tight-binding comparison (t_eff = g_P / 2)
     n_kink = n_sites - 1

@@ -31,6 +31,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -68,18 +72,6 @@ def _zn64() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for the bare ``⁶⁴Zn`` nucleus."""
     binding = sum(NIST[f"Zn_I{stage}"].value for stage in range(1, 31))
     return bare_nucleus(CD, 63.92914178, 30, binding)
-
-
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
 
 
 def _d2_thomson_30() -> list[float]:
@@ -125,8 +117,8 @@ def _d14d_30() -> list[float]:
     h = 0.44795978
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h, 14, 0.0)
-        + _ring(-h, 14, math.pi / 14.0)
+        + ring_points(h, 14, 0.0)
+        + ring_points(-h, 14, math.pi / 14.0)
     )
     assert len(pts) == 30
     return pair_lengths(pts)
@@ -135,23 +127,9 @@ def _d14d_30() -> list[float]:
 def _d15d_30() -> list[float]:
     """Uncapped pentadecagonal antiprism D_15d (15 + 15 = 30)."""
     h = 0.46881178
-    pts = _ring(h, 15, 0.0) + _ring(-h, 15, math.pi / 15.0)
+    pts = ring_points(h, 15, 0.0) + ring_points(-h, 15, math.pi / 15.0)
     assert len(pts) == 30
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_zn64_mass_scale_bounds_20kev_breakdown_and_900kev_hs() -> None:
@@ -443,7 +421,7 @@ def test_dimers_rotors_and_complete_hcp_empty_core_restoration() -> None:
     _, _, ha64, _ = _zn64()
     r_zn2 = 4.19e-10 / A0
     assert_abs_close(r_zn2, 7.9180, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.5080 * r_zn2), 0.0755, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.5080 * r_zn2), 0.0755, abs_tol=5e-4)
 
     m64 = 63.92914178 * CD.u_amu
     m1h = 1.007825032 * CD.u_amu

@@ -26,6 +26,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -65,18 +69,6 @@ def _fe56() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 55.93493633, 26, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _c2_thomson_26() -> list[float]:
     """Global chiral C_2 Coulomb Thomson minimizer (N = 26: 13 twofold pairs)."""
     pair_xyz = (
@@ -108,9 +100,9 @@ def _d8h_26() -> list[float]:
     h = 0.63278645
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h, 8, 0.0)
-        + _ring(0.0, 8, math.pi / 8.0)
-        + _ring(-h, 8, 0.0)
+        + ring_points(h, 8, 0.0)
+        + ring_points(0.0, 8, math.pi / 8.0)
+        + ring_points(-h, 8, 0.0)
     )
     assert len(pts) == 26
     return pair_lengths(pts)
@@ -119,7 +111,7 @@ def _d8h_26() -> list[float]:
 def _d12d_26() -> list[float]:
     """Bicapped dodecagonal antiprism D_12d (1+12+12+1 = 26)."""
     h = 0.45164775
-    pts = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)] + _ring(h, 12, 0.0) + _ring(-h, 12, math.pi / 12.0)
+    pts = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)] + ring_points(h, 12, 0.0) + ring_points(-h, 12, math.pi / 12.0)
     assert len(pts) == 26
     return pair_lengths(pts)
 
@@ -127,23 +119,9 @@ def _d12d_26() -> list[float]:
 def _d13d_26() -> list[float]:
     """Tridecagonal antiprism D_13d (13+13 = 26)."""
     h = 0.47701239
-    pts = _ring(h, 13, 0.0) + _ring(-h, 13, math.pi / 13.0)
+    pts = ring_points(h, 13, 0.0) + ring_points(-h, 13, math.pi / 13.0)
     assert len(pts) == 26
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_fe56_mass_scale_bounds_150pct_breakdown_and_dirac() -> None:
@@ -400,7 +378,7 @@ def test_dimers_rotors_and_empty_core_d_band_surplus() -> None:
     _, _, ha56, _ = _fe56()
     r_fe2 = 2.02e-10 / A0
     assert_abs_close(r_fe2, 3.8172, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.3424 * r_fe2), 0.6138, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.3424 * r_fe2), 0.6138, abs_tol=5e-4)
 
     m56 = 55.93493633 * CD.u_amu
     m16 = 15.994914619 * CD.u_amu

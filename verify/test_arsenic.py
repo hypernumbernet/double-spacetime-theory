@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import ring_points
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -76,27 +77,15 @@ def _as75() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 74.921594562, 33, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _c4v_33() -> list[float]:
     """Monocapped 4-8-8-8-4 stack C_4v (1 + 4 + 8 + 8 + 8 + 4 = 33)."""
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(0.84376874, 4, 0.0)
-        + _ring(0.46216254, 8, math.pi / 8.0)
-        + _ring(-0.03102708, 8, 0.0)
-        + _ring(-0.52675304, 8, math.pi / 8.0)
-        + _ring(-0.90610215, 4, 0.0)
+        + ring_points(0.84376874, 4, 0.0)
+        + ring_points(0.46216254, 8, math.pi / 8.0)
+        + ring_points(-0.03102708, 8, 0.0)
+        + ring_points(-0.52675304, 8, math.pi / 8.0)
+        + ring_points(-0.90610215, 4, 0.0)
     )
     assert len(pts) == 33
     return pair_lengths(pts)
@@ -105,11 +94,11 @@ def _c4v_33() -> list[float]:
 def _d3h_33() -> list[float]:
     """Tri-capped triple enneagon D_3h (3 + 9 + 9 + 9 + 3 = 33)."""
     pts = (
-        _ring(0.0, 9, 0.0)
-        + _ring(0.55811234, 9, math.pi / 9.0)
-        + _ring(-0.55811234, 9, math.pi / 9.0)
-        + _ring(0.93591094, 3, 0.0)
-        + _ring(-0.93591094, 3, 0.0)
+        ring_points(0.0, 9, 0.0)
+        + ring_points(0.55811234, 9, math.pi / 9.0)
+        + ring_points(-0.55811234, 9, math.pi / 9.0)
+        + ring_points(0.93591094, 3, 0.0)
+        + ring_points(-0.93591094, 3, 0.0)
     )
     assert len(pts) == 33
     return pair_lengths(pts)
@@ -119,10 +108,10 @@ def _c8v_33() -> list[float]:
     """Monocapped four-octagon stack C_8v (1 + 8 + 8 + 8 + 8 = 33)."""
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(0.71350436, 8, 0.0)
-        + _ring(0.21473303, 8, math.pi / 8.0)
-        + _ring(-0.27537675, 8, 0.0)
-        + _ring(-0.77098088, 8, math.pi / 8.0)
+        + ring_points(0.71350436, 8, 0.0)
+        + ring_points(0.21473303, 8, math.pi / 8.0)
+        + ring_points(-0.27537675, 8, 0.0)
+        + ring_points(-0.77098088, 8, math.pi / 8.0)
     )
     assert len(pts) == 33
     return pair_lengths(pts)
@@ -131,9 +120,9 @@ def _c8v_33() -> list[float]:
 def _d11h_33() -> list[float]:
     """Triple hendecagon stack D_11h (11 + 11 + 11 = 33)."""
     pts = (
-        _ring(0.66245599, 11, 0.0)
-        + _ring(0.0, 11, math.pi / 11.0)
-        + _ring(-0.66245599, 11, 0.0)
+        ring_points(0.66245599, 11, 0.0)
+        + ring_points(0.0, 11, math.pi / 11.0)
+        + ring_points(-0.66245599, 11, 0.0)
     )
     assert len(pts) == 33
     return pair_lengths(pts)
@@ -143,8 +132,8 @@ def _c16v_33() -> list[float]:
     """Monocapped hexadecagonal antiprism C_16v (1 + 16 + 16 = 33)."""
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(0.42916635, 16, 0.0)
-        + _ring(-0.47989906, 16, math.pi / 16.0)
+        + ring_points(0.42916635, 16, 0.0)
+        + ring_points(-0.47989906, 16, math.pi / 16.0)
     )
     assert len(pts) == 33
     return pair_lengths(pts)

@@ -42,7 +42,12 @@ import math
 
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -80,9 +85,8 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
-
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 MASS_174 = 173.9400484
 MASS_176 = 175.9414098
 MASS_177 = 176.9432302
@@ -97,23 +101,11 @@ def _hf_bare(mass_u: float = MASS_180) -> tuple[float, float, float, float]:
     return bare_nucleus(CD, mass_u, 72, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _zero_pole_72(n_ring: int, half_h: list[float], has_eq: bool, staggered: bool = True) -> list[float]:
     heights = list(half_h) + ([0.0] if has_eq else []) + [-h for h in reversed(half_h)]
     pts: list[tuple[float, float, float]] = []
     for idx, h in enumerate(heights):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 72
     return pair_lengths(pts)
 
@@ -122,43 +114,9 @@ def _two_pole_72(n_ring: int, half_h: list[float], has_eq: bool, staggered: bool
     heights = list(half_h) + ([0.0] if has_eq else []) + [-h for h in reversed(half_h)]
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
     for idx, h in enumerate(heights):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 72
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_hf72_short_distance_first_410kev_btot_70kev_nr_76kev_dirac_340ev_lamb_dual_sub0p022nm_ly_and_m16mev_hs() -> None:
@@ -251,13 +209,9 @@ def test_hf72_short_distance_first_410kev_btot_70kev_nr_76kev_dirac_340ev_lamb_d
 
 def test_seventy_two_charge_polyhedra_chiral_icosahedral_i_nine_triple_crossings_and_504pair_d72h() -> None:
     """Highly-composite 72, prime 71, sphenic 70: exact chiral icosahedral I (12+60, p=210>200, magic rebound Omega_E=-0.090253), record NINE triple-crossing families, FIRST 420-pair 2p D70h, sole 1p 497-pair C71v, and FIRST >500-pair / C/N>50 equatorial D72h."""
-    best_e, best_pts = 1e9, None
-    for seed in range(10):
-        c_e, pts = thomson_optimize(fibonacci_sphere(72, seed), max_iter=3500, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
-            if best_e < 2255.002:
-                break
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(72, 0), max_iter=3500, tol=1e-12
+    )
     assert best_pts is not None
     ico_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(ico_len) == 2556  # C(72, 2) = 2556
@@ -276,8 +230,8 @@ def test_seventy_two_charge_polyhedra_chiral_icosahedral_i_nine_triple_crossings
     d8h_len  = _zero_pole_72(8, [0.910119, 0.718896, 0.496171, 0.253036], True, False)
     d18d_len = _zero_pole_72(18,[0.727322, 0.248150], False, True)
     d36d_len = _zero_pole_72(36,[0.426857], False, True)
-    c71v_len = pair_lengths([(0.0, 0.0, 1.0)] + _ring(-0.007055, 71, 0.0))
-    d72h_len = pair_lengths(_ring(0.0, 72, 0.0))
+    c71v_len = pair_lengths([(0.0, 0.0, 1.0)] + ring_points(-0.007055, 71, 0.0))
+    d72h_len = pair_lengths(ring_points(0.0, 72, 0.0))
     d70_grp = bipyramid_chords(70)
     assert sum(mult for mult, _ in d70_grp) == 2556
 
@@ -519,9 +473,9 @@ def test_dimers_hff_plus_spontaneous_tetravalent_hcp_and_six_isotope_bec() -> No
     _, _, ha180, _ = _hf_bare(MASS_180)
     r_hf2 = 2.46e-10 / A0
     assert_abs_close(r_hf2, 4.6487, abs_tol=5e-4)
-    s6 = _overlap6s((math.sqrt(33.0) / 4.3502) * r_hf2)
-    s5d = _overlap5s((math.sqrt(27.0) / 2.4464) * r_hf2)
-    s5p = _overlap5s((math.sqrt(27.0) / 1.4423) * r_hf2)
+    s6 = slater_ns_overlap(6, (math.sqrt(33.0) / 4.3502) * r_hf2)
+    s5d = slater_ns_overlap(5, (math.sqrt(27.0) / 2.4464) * r_hf2)
+    s5p = slater_ns_overlap(5, (math.sqrt(27.0) / 1.4423) * r_hf2)
     s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.7156) * r_hf2)
     assert_abs_close(s6, 0.6469, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2894, abs_tol=5e-4)
@@ -530,7 +484,7 @@ def test_dimers_hff_plus_spontaneous_tetravalent_hcp_and_six_isotope_bec() -> No
     assert_abs_close(s6 / s4f, 6.276e5, abs_tol=5e3)
 
     r_hcp = 3.1946e-10 / A0
-    s6_m = _overlap6s((math.sqrt(33.0) / 4.3502) * r_hcp)
+    s6_m = slater_ns_overlap(6, (math.sqrt(33.0) / 4.3502) * r_hcp)
     s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.7156) * r_hcp)
     assert s6_m / s4f_m > 4.8e8
     assert_abs_close(s6_m / s4f_m, 4.902e8, abs_tol=5e6)

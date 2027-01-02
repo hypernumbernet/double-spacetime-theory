@@ -32,6 +32,10 @@ import math
 
 import pytest
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    ring_points,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -64,41 +68,27 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_BCC = 1.79185851
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-
-
+CM_TO_EV = cm_to_ev(CD)
 def _nb93() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for bare monoisotopic 93Nb41+."""
     binding = sum(NIST[f"Nb_I{stage}"].value for stage in range(1, 42))
     return bare_nucleus(CD, 92.9063781, 41, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _d3h_global_41() -> list[float]:
     """Global seven-orbit D_3h Thomson minimizer (2+3+6+6+6+6+12 = 41)."""
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
     for sgn in (1.0, -1.0):
-        pts += _ring(sgn * 0.8523863, 3, 0.0)
-        pts += _ring(sgn * 0.7889333, 3, math.pi / 3.0)
-        pts += _ring(sgn * 0.3453086, 3, math.pi / 3.0)
+        pts += ring_points(sgn * 0.8523863, 3, 0.0)
+        pts += ring_points(sgn * 0.7889333, 3, math.pi / 3.0)
+        pts += ring_points(sgn * 0.3453086, 3, math.pi / 3.0)
         a_mid = math.radians(20.6703)
-        pts += _ring(sgn * 0.4921991, 3, a_mid)
-        pts += _ring(sgn * 0.4921991, 3, -a_mid)
-    pts += _ring(0.0, 3, 0.0)
+        pts += ring_points(sgn * 0.4921991, 3, a_mid)
+        pts += ring_points(sgn * 0.4921991, 3, -a_mid)
+    pts += ring_points(0.0, 3, 0.0)
     a_eq = math.radians(34.0807)
-    pts += _ring(0.0, 3, a_eq)
-    pts += _ring(0.0, 3, -a_eq)
+    pts += ring_points(0.0, 3, a_eq)
+    pts += ring_points(0.0, 3, -a_eq)
     assert len(pts) == 41
     return pair_lengths(pts)
 
@@ -107,11 +97,11 @@ def _c5v_41() -> list[float]:
     h1, h2, h3, h4, h5 = 0.8498100, 0.4716676, -0.0251809, -0.5221587, -0.8978160
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(h1, 5, 0.0)
-        + _ring(h2, 10, math.pi / 10.0)
-        + _ring(h3, 10, 0.0)
-        + _ring(h4, 10, math.pi / 10.0)
-        + _ring(h5, 5, 0.0)
+        + ring_points(h1, 5, 0.0)
+        + ring_points(h2, 10, math.pi / 10.0)
+        + ring_points(h3, 10, 0.0)
+        + ring_points(h4, 10, math.pi / 10.0)
+        + ring_points(h5, 5, 0.0)
     )
     assert len(pts) == 41
     return pair_lengths(pts)
@@ -121,12 +111,12 @@ def _c4v_41() -> list[float]:
     h1, h2, h3, h4, h5, h6 = 0.8748600, 0.5668030, 0.1669267, -0.2162141, -0.6187070, -0.9257789
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(h1, 4, 0.0)
-        + _ring(h2, 8, math.pi / 8.0)
-        + _ring(h3, 8, 0.0)
-        + _ring(h4, 8, math.pi / 8.0)
-        + _ring(h5, 8, 0.0)
-        + _ring(h6, 4, math.pi / 4.0)
+        + ring_points(h1, 4, 0.0)
+        + ring_points(h2, 8, math.pi / 8.0)
+        + ring_points(h3, 8, 0.0)
+        + ring_points(h4, 8, math.pi / 8.0)
+        + ring_points(h5, 8, 0.0)
+        + ring_points(h6, 4, math.pi / 4.0)
     )
     assert len(pts) == 41
     return pair_lengths(pts)
@@ -136,11 +126,11 @@ def _c8v_41() -> list[float]:
     h1, h2, h3, h4, h5 = 0.7702850, 0.3650293, -0.0233237, -0.4144514, -0.8165638
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(h1, 8, 0.0)
-        + _ring(h2, 8, math.pi / 8.0)
-        + _ring(h3, 8, 0.0)
-        + _ring(h4, 8, math.pi / 8.0)
-        + _ring(h5, 8, 0.0)
+        + ring_points(h1, 8, 0.0)
+        + ring_points(h2, 8, math.pi / 8.0)
+        + ring_points(h3, 8, 0.0)
+        + ring_points(h4, 8, math.pi / 8.0)
+        + ring_points(h5, 8, 0.0)
     )
     assert len(pts) == 41
     return pair_lengths(pts)
@@ -150,10 +140,10 @@ def _c10v_41() -> list[float]:
     h1, h2, h3, h4 = 0.7160591, 0.2246845, -0.2728511, -0.7601818
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(h1, 10, 0.0)
-        + _ring(h2, 10, math.pi / 10.0)
-        + _ring(h3, 10, 0.0)
-        + _ring(h4, 10, math.pi / 10.0)
+        + ring_points(h1, 10, 0.0)
+        + ring_points(h2, 10, math.pi / 10.0)
+        + ring_points(h3, 10, 0.0)
+        + ring_points(h4, 10, math.pi / 10.0)
     )
     assert len(pts) == 41
     return pair_lengths(pts)
@@ -163,9 +153,9 @@ def _d13h_41() -> list[float]:
     h = 0.6270689
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(h, 13, 0.0)
-        + _ring(0.0, 13, math.pi / 13.0)
-        + _ring(-h, 13, 0.0)
+        + ring_points(h, 13, 0.0)
+        + ring_points(0.0, 13, math.pi / 13.0)
+        + ring_points(-h, 13, 0.0)
         + [(0.0, 0.0, -1.0)]
     )
     assert len(pts) == 41
@@ -174,7 +164,7 @@ def _d13h_41() -> list[float]:
 
 def _c20v_41() -> list[float]:
     h1, h2 = 0.4260813, -0.4651211
-    pts = [(0.0, 0.0, 1.0)] + _ring(h1, 20, 0.0) + _ring(h2, 20, math.pi / 20.0)
+    pts = [(0.0, 0.0, 1.0)] + ring_points(h1, 20, 0.0) + ring_points(h2, 20, math.pi / 20.0)
     assert len(pts) == 41
     return pair_lengths(pts)
 

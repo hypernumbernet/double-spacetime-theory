@@ -36,6 +36,10 @@ import math
 
 import pytest
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    ring_points,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -68,25 +72,11 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-
-
+CM_TO_EV = cm_to_ev(CD)
 def _tc99() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for bare reference 99Tc43+."""
     binding = sum(NIST[f"Tc_I{stage}"].value for stage in range(1, 44))
     return bare_nucleus(CD, 98.906255, 43, binding)
-
-
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
 
 
 def _c2v_global_43() -> tuple[list[tuple[float, float, float]], list[float]]:
@@ -129,7 +119,7 @@ def _cnv_43(n: int, heights: list[float], alternating: bool = True) -> list[floa
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
     for idx, h in enumerate(heights):
         ph = 0.0 if (not alternating or idx % 2 == 0) else math.pi / n
-        pts += _ring(h, n, ph)
+        pts += ring_points(h, n, ph)
     assert len(pts) == 43
     return pair_lengths(pts)
 

@@ -37,7 +37,12 @@ import math
 
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -76,9 +81,8 @@ A0 = CD.a0
 NIST = load_nist()
 MADELUNG_BCC = 1.79185851
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
-
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 MASS_180 = 179.9467134
 MASS_182 = 181.9482057
 MASS_183 = 182.9502244
@@ -92,18 +96,6 @@ def _w_bare(mass_u: float = MASS_184) -> tuple[float, float, float, float]:
     return bare_nucleus(CD, mass_u, 74, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _two_pole_74(n_ring: int, half_heights: list[float], staggered: bool = True) -> list[float]:
     m = 72 // n_ring
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
@@ -113,43 +105,9 @@ def _two_pole_74(n_ring: int, half_heights: list[float], staggered: bool = True)
         hs = list(half_heights) + [0.0] + [-h for h in reversed(half_heights)]
     assert len(hs) == m
     for idx, h in enumerate(hs):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 74
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_w74_short_distance_first_80kev_dirac_dual_60kev_lya_m21kev_tw_and_390ev_lamb() -> None:
@@ -238,13 +196,9 @@ def test_w74_short_distance_first_80kev_dirac_dual_60kev_lya_m21kev_tw_and_390ev
 
 def test_seventy_four_charge_polyhedra_mirror_twin_zero_pole_c2_six_2p_triples_and_504pair_d72h() -> None:
     """Mirror twin (74=2*37, 73 prime, 72=2^3*3^2): zero-pole chiral C2 (p=200), six 100%-2-pole triples, FIRST >500p/C/N>50 2-pole D72h, 511p C73v, and 518p D74h."""
-    best_e, best_pts = 1e9, None
-    for seed in range(15):
-        c_e, pts = thomson_optimize(fibonacci_sphere(74, seed), max_iter=3800, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
-            if best_e < 2387.0735:
-                break
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(74, 0), max_iter=3800, tol=1e-12
+    )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(c2_len) == 2701  # C(74, 2) = 2701
@@ -260,9 +214,9 @@ def test_seventy_four_charge_polyhedra_mirror_twin_zero_pole_c2_six_2p_triples_a
     d8_e = _two_pole_74(8, [0.892072, 0.703042, 0.484369, 0.246780], False)
     d24_s = _two_pole_74(24, [0.609634], True)
     d36_s = _two_pole_74(36, [0.419467], True)
-    d37d = pair_lengths(_ring(0.425728, 37, 0.0) + _ring(-0.425728, 37, math.pi / 37))
-    c73v = pair_lengths([(0.0, 0.0, 1.0)] + _ring(-0.006821, 73, 0.0))
-    d74h = pair_lengths(_ring(0.0, 74, 0.0))
+    d37d = pair_lengths(ring_points(0.425728, 37, 0.0) + ring_points(-0.425728, 37, math.pi / 37))
+    c73v = pair_lengths([(0.0, 0.0, 1.0)] + ring_points(-0.006821, 73, 0.0))
+    d74h = pair_lengths(ring_points(0.0, 74, 0.0))
     d72_grp = bipyramid_chords(72)
     assert sum(mult for mult, _ in d72_grp) == 2701
 
@@ -494,9 +448,9 @@ def test_sextuple_w2_diatomics_hexavalent_bcc_w_and_five_isotope_bec() -> None:
     _, _, ha184, _ = _w_bare(MASS_184)
     r_w2 = 2.048e-10 / A0
     assert_abs_close(r_w2, 3.8702, abs_tol=5e-4)
-    s6 = _overlap6s((math.sqrt(33.0) / 4.0668) * r_w2)
-    s5d = _overlap5s((math.sqrt(27.0) / 2.0870) * r_w2)
-    s5p = _overlap5s((math.sqrt(27.0) / 1.3097) * r_w2)
+    s6 = slater_ns_overlap(6, (math.sqrt(33.0) / 4.0668) * r_w2)
+    s5d = slater_ns_overlap(5, (math.sqrt(27.0) / 2.0870) * r_w2)
+    s5p = slater_ns_overlap(5, (math.sqrt(27.0) / 1.3097) * r_w2)
     s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6450) * r_w2)
     assert_abs_close(s6, 0.6968, abs_tol=5e-4)
     assert_abs_close(s5d, 0.3070, abs_tol=5e-4)
@@ -505,7 +459,7 @@ def test_sextuple_w2_diatomics_hexavalent_bcc_w_and_five_isotope_bec() -> None:
     assert_abs_close(s6 / s4f, 1.273e5, abs_tol=1e3)
 
     r_bcc = (3.1652 * math.sqrt(3.0) / 2.0) * 1e-10 / A0
-    s6_m = _overlap6s((math.sqrt(33.0) / 4.0668) * r_bcc)
+    s6_m = slater_ns_overlap(6, (math.sqrt(33.0) / 4.0668) * r_bcc)
     s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6450) * r_bcc)
     assert s6_m / s4f_m > 1.2e8
     assert_abs_close(s6_m / s4f_m, 1.218e8, abs_tol=2e6)

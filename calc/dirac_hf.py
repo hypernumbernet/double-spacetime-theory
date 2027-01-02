@@ -205,7 +205,9 @@ class RadialGrid:
     _lower_weight_cache: dict[int, tuple[np.ndarray, np.ndarray]] = field(default_factory=dict)
     _l_op: np.ndarray | None = field(default=None, repr=False)
     _nz_idx: np.ndarray | None = field(default=None, repr=False)
+    _nz_idx_T: np.ndarray | None = field(default=None, repr=False)
     _k_low_nz_cache: dict[int, np.ndarray] = field(default_factory=dict, repr=False)
+    _k_sub_cache: dict[tuple[int, ...], np.ndarray] = field(default_factory=dict, repr=False)
 
     @classmethod
     def create(
@@ -215,31 +217,7 @@ class RadialGrid:
         n_panels: int = 44,
         order: int = 8,
     ) -> RadialGrid:
-        nodes, weights, L_mat, U_mat = _panel_integration_matrices(order)
-        alpha = math.log(1.0 + r_max / r0)
-        t_edges = np.linspace(0.0, 1.0, n_panels + 1)
-        mids = 0.5 * (t_edges[:-1] + t_edges[1:])
-        halfs = 0.5 * (t_edges[1:] - t_edges[:-1])
-        t_pts = mids[:, None] + halfs[:, None] * nodes[None, :]
-        exp_at = np.exp(alpha * t_pts)
-        r_pts = r0 * (exp_at - 1.0)
-        dr_dt = r0 * alpha * exp_at
-        jac_half_dt = dr_dt * halfs[:, None]
-        r = np.ascontiguousarray(r_pts.ravel())
-        w = np.ascontiguousarray((jac_half_dt * weights[None, :]).ravel())
-        return cls(
-            n_panels=n_panels,
-            order=order,
-            r0=r0,
-            r_max=r_max,
-            r=r,
-            w=w,
-            t_edges=t_edges,
-            panel_w=weights.copy(),
-            L_mat_T=np.ascontiguousarray(L_mat.T),
-            U_mat_T=np.ascontiguousarray(U_mat.T),
-            jac_half_dt=np.ascontiguousarray(jac_half_dt),
-        )
+        return _cached_radial_grid(float(r_max), float(r0), int(n_panels), int(order))
 
     def cum_lower(self, f: np.ndarray) -> np.ndarray:
         """Compute ``F(r_i) = ∫_0^{r_i} f(r') dr'`` for 1D ``(N_g,)`` or 2D ``(B, N_g)``."""
@@ -330,17 +308,71 @@ class RadialGrid:
             n_g = len(self.r)
             l_op = np.ascontiguousarray(self.cum_lower(np.eye(n_g, dtype=float)).T)
             nz_idx = np.flatnonzero(l_op != 0.0)
+            r_nz, c_nz = np.divmod(nz_idx, n_g)
+            nz_idx_T = np.ascontiguousarray(c_nz * n_g + r_nz)
+            nz_idx.setflags(write=False)
+            nz_idx_T.setflags(write=False)
             self._l_op = l_op
             self._nz_idx = nz_idx
+            self._nz_idx_T = nz_idx_T
         nz_idx = self._nz_idx
         l_op = self._l_op
         for k in range(k_max + 1):
             if k not in self._k_low_nz_cache:
                 rk, inv_rkp1 = self._r_pows(k)
                 kl = ((self.w * inv_rkp1)[:, None] * l_op) * rk[None, :]
-                self._k_low_nz_cache[k] = np.ascontiguousarray(kl.ravel()[nz_idx])
+                arr = np.ascontiguousarray(kl.ravel()[nz_idx])
+                arr.setflags(write=False)
+                self._k_low_nz_cache[k] = arr
         k_stack = np.stack([self._k_low_nz_cache[k] for k in range(k_max + 1)], axis=0)
         return nz_idx, k_stack
+
+    def lower_kernel_sub(self, ks: tuple[int, ...]) -> np.ndarray:
+        """Return cached contiguous ``K_low_nz[ks]`` without per-iteration fancy-index copying."""
+        arr = self._k_sub_cache.get(ks)
+        if arr is None:
+            k_max = max(ks)
+            if self._nz_idx is None or k_max not in self._k_low_nz_cache:
+                self.lower_kernel_nz(k_max)
+            arr = np.ascontiguousarray(np.stack([self._k_low_nz_cache[k] for k in ks], axis=0))
+            arr.setflags(write=False)
+            self._k_sub_cache[ks] = arr
+        return arr
+
+
+@lru_cache(maxsize=32)
+def _cached_radial_grid(r_max: float, r0: float, n_panels: int, order: int) -> RadialGrid:
+    nodes, weights, L_mat, U_mat = _panel_integration_matrices(order)
+    alpha = math.log(1.0 + r_max / r0)
+    t_edges = np.linspace(0.0, 1.0, n_panels + 1)
+    mids = 0.5 * (t_edges[:-1] + t_edges[1:])
+    halfs = 0.5 * (t_edges[1:] - t_edges[:-1])
+    t_pts = mids[:, None] + halfs[:, None] * nodes[None, :]
+    exp_at = np.exp(alpha * t_pts)
+    r_pts = r0 * (exp_at - 1.0)
+    dr_dt = r0 * alpha * exp_at
+    jac_half_dt = dr_dt * halfs[:, None]
+    r = np.ascontiguousarray(r_pts.ravel())
+    w = np.ascontiguousarray((jac_half_dt * weights[None, :]).ravel())
+    panel_w = weights.copy()
+    l_mat_t = np.ascontiguousarray(L_mat.T)
+    u_mat_t = np.ascontiguousarray(U_mat.T)
+    jac_c = np.ascontiguousarray(jac_half_dt)
+    for arr in (r, w, t_edges, panel_w, l_mat_t, u_mat_t, jac_c):
+        arr.setflags(write=False)
+    return RadialGrid(
+        n_panels=n_panels,
+        order=order,
+        r0=r0,
+        r_max=r_max,
+        r=r,
+        w=w,
+        t_edges=t_edges,
+        panel_w=panel_w,
+        L_mat_T=l_mat_t,
+        U_mat_T=u_mat_t,
+        jac_half_dt=jac_c,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -1067,7 +1099,7 @@ def _grid_kernel_couplings(
     kappas: tuple[int, ...],
     include_breit: bool,
     include_gauge: bool,
-) -> tuple[int, dict[int, tuple[tuple[np.ndarray, np.ndarray], ...]]]:
+) -> tuple[int, dict[int, tuple[tuple[tuple[int, ...], np.ndarray | None, slice | np.ndarray | None], ...]]]:
     """Precompute static multipole coupling matrices for block-lower grid-kernel Fock assembly."""
     n_kb = len(kappas)
     k_max_all = max(int(round(2 * (abs(k) - 0.5))) for k in kappas) + (1 if include_breit else 0)
@@ -1098,11 +1130,22 @@ def _grid_kernel_couplings(
 
         packed = []
         for mat in (c_ll, c_ss, c_ls, c_sl):
-            ks = np.flatnonzero(np.any(mat != 0.0, axis=1))
-            sub = np.ascontiguousarray(mat[ks])
-            ks.setflags(write=False)
+            ks_arr = np.flatnonzero(np.any(mat != 0.0, axis=1))
+            ks_tup = tuple(int(x) for x in ks_arr)
+            if not ks_tup:
+                packed.append((ks_tup, None, None))
+                continue
+            sub_full = mat[ks_arr]
+            nz_cols = np.flatnonzero(np.any(sub_full != 0.0, axis=0))
+            if nz_cols[-1] - nz_cols[0] + 1 == len(nz_cols):
+                col_sel: slice | np.ndarray = slice(int(nz_cols[0]), int(nz_cols[-1]) + 1)
+                sub = np.ascontiguousarray(sub_full[:, col_sel])
+            else:
+                col_sel = nz_cols
+                col_sel.setflags(write=False)
+                sub = np.ascontiguousarray(sub_full[:, nz_cols])
             sub.setflags(write=False)
-            packed.append((ks, sub))
+            packed.append((ks_tup, sub, col_sel))
         out[ka] = tuple(packed)
     return k_max_all, out
 
@@ -1207,7 +1250,9 @@ def _build_fock_and_energy(
         k_max_all, static_ops = _grid_kernel_couplings(
             kappas_sorted, include_breit_fock, include_gauge_fock
         )
-        nz_idx, k_low_nz = grid.lower_kernel_nz(k_max_all)
+        nz_idx, _ = grid.lower_kernel_nz(k_max_all)
+        nz_idx_T = grid._nz_idx_T
+        assert nz_idx_T is not None
         n_nz = len(nz_idx)
         n_kb = len(kappas_sorted)
         by_kb: dict[int, list[tuple[SubshellSpec, DiracOrbital]]] = {kb: [] for kb in kappas_sorted}
@@ -1223,11 +1268,11 @@ def _build_fock_and_energy(
             ps = np.array([orb.P for _, orb in lst])
             qs = np.array([orb.Q for _, orb in lst])
             ws = np.array([sp.occ for sp, _ in lst])
-            d_diag[j] = ((ps.T * ws) @ ps).ravel()[nz_idx]
-            d_diag[n_kb + j] = ((qs.T * ws) @ qs).ravel()[nz_idx]
-            dls = (ps.T * ws) @ qs
-            d_off[j] = dls.ravel()[nz_idx]
-            d_off[n_kb + j] = dls.T.ravel()[nz_idx]
+            np.take(((ps.T * ws) @ ps).ravel(), nz_idx, out=d_diag[j])
+            np.take(((qs.T * ws) @ qs).ravel(), nz_idx, out=d_diag[n_kb + j])
+            dls_r = ((ps.T * ws) @ qs).ravel()
+            np.take(dls_r, nz_idx, out=d_off[j])
+            np.take(dls_r, nz_idx_T, out=d_off[n_kb + j])
 
         c_buf = np.zeros(n_g * n_g, dtype=float)
         c_buf2 = np.zeros(n_g * n_g, dtype=float)
@@ -1243,24 +1288,24 @@ def _build_fock_and_energy(
             F[:n_L, :n_L] += (P_a * wv[None, :]) @ P_a.T
             F[n_L:, n_L:] += (Q_a * wv[None, :]) @ Q_a.T
 
-            (ks_ll, c_ll), (ks_ss, c_ss), (ks_ls, c_ls), (ks_sl, c_sl) = static_ops[kappa]
-            if len(ks_ll):
+            (ks_ll, c_ll, s_ll), (ks_ss, c_ss, s_ss), (ks_ls, c_ls, s_ls), (ks_sl, c_sl, s_sl) = static_ops[kappa]
+            if ks_ll:
                 c_buf.fill(0.0)
-                c_buf[nz_idx] = np.einsum("kn,kn->n", k_low_nz[ks_ll], c_ll @ d_diag)
+                c_buf[nz_idx] = np.einsum("kn,kn->n", grid.lower_kernel_sub(ks_ll), c_ll @ d_diag[s_ll])
                 f_ll = (P_a @ c_mat) @ P_a.T
                 F[:n_L, :n_L] += f_ll + f_ll.T
-            if len(ks_ss):
+            if ks_ss:
                 c_buf.fill(0.0)
-                c_buf[nz_idx] = np.einsum("kn,kn->n", k_low_nz[ks_ss], c_ss @ d_diag)
+                c_buf[nz_idx] = np.einsum("kn,kn->n", grid.lower_kernel_sub(ks_ss), c_ss @ d_diag[s_ss])
                 f_ss = (Q_a @ c_mat) @ Q_a.T
                 F[n_L:, n_L:] += f_ss + f_ss.T
-            if len(ks_ls) or len(ks_sl):
+            if ks_ls or ks_sl:
                 c_buf.fill(0.0)
-                if len(ks_ls):
-                    c_buf[nz_idx] = np.einsum("kn,kn->n", k_low_nz[ks_ls], c_ls @ d_off)
-                if len(ks_sl):
+                if ks_ls:
+                    c_buf[nz_idx] = np.einsum("kn,kn->n", grid.lower_kernel_sub(ks_ls), c_ls @ d_off[s_ls])
+                if ks_sl:
                     c_buf2.fill(0.0)
-                    c_buf2[nz_idx] = np.einsum("kn,kn->n", k_low_nz[ks_sl], c_sl @ d_off)
+                    c_buf2[nz_idx] = np.einsum("kn,kn->n", grid.lower_kernel_sub(ks_sl), c_sl @ d_off[s_sl])
                     f_ls = (P_a @ (c_mat + c_mat2.T)) @ Q_a.T
                 else:
                     f_ls = (P_a @ c_mat) @ Q_a.T

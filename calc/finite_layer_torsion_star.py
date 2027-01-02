@@ -179,6 +179,269 @@ class ColdCollapseResult:
     v_rms: float
 
 
+def _init_shell_radii(n_shells: int, r0: float, profile: str) -> np.ndarray:
+    """Construct sorted initial shell radii for ``profile``."""
+    idx = np.arange(1, n_shells + 1)
+    if profile == "uniform":
+        r = r0 * ((idx - 0.5) / n_shells) ** (1.0 / 3.0)
+    elif profile == "plummer":
+        a = r0 * 0.25
+        m_frac = (idx - 0.5) / n_shells
+        m23 = m_frac ** (2.0 / 3.0)
+        r = a * np.sqrt(m23 / (1.0 - m23 * 0.98))
+    elif profile == "isothermal":
+        r = r0 * ((idx - 0.5) / n_shells)
+    else:
+        raise ValueError(f"Unknown profile: {profile}")
+    return np.sort(r)
+
+
+def run_cold_dst_collapse_batch(
+    cases: Sequence[tuple[str, float] | tuple[str, float, str]],
+    *,
+    n_shells: int = 100,
+    r0: float = 6.0,
+    floor: float = 0.05,
+    t_max: float = 40.0,
+    dt: float = 0.002,
+    branch: str = "sigma_E",
+    r_min: float = 1e-3,
+) -> list[ColdCollapseResult]:
+    """Run multiple 1D pressureless DST spherical-shell collapse cases in one vectorized batch.
+
+    Each entry in ``cases`` is either ``(profile, p0)`` (using ``branch``) or
+    ``(profile, p0, case_branch)``. Produces exact per-shell trajectories identical
+    to calling :func:`run_cold_dst_collapse` on each case individually while amortizing
+    Python/NumPy per-step dispatch across all cases.
+    """
+    if not cases:
+        return []
+    norm_cases: list[tuple[str, float, str]] = []
+    for entry in cases:
+        if len(entry) == 2:
+            prof, p0_val = entry
+            br = branch
+        else:
+            prof, p0_val, br = entry
+        if br not in ("sigma_E", "sigma_H"):
+            raise ValueError(f"Unknown branch: {br}")
+        norm_cases.append((prof, float(p0_val), br))
+
+    # Reorder internally so sigma_E cases come first and sigma_H second (contiguous slices).
+    e_indices = [i for i, (_, _, br) in enumerate(norm_cases) if br == "sigma_E"]
+    h_indices = [i for i, (_, _, br) in enumerate(norm_cases) if br == "sigma_H"]
+    perm = e_indices + h_indices
+    n_e = len(e_indices)
+    n_h = len(h_indices)
+    n_batch = len(norm_cases)
+
+    dm = 1.0 / n_shells
+    r = np.empty((n_batch, n_shells), dtype=float)
+    p = np.empty((n_batch, n_shells), dtype=float)
+    for row_i, orig_i in enumerate(perm):
+        prof, p0_val, _ = norm_cases[orig_i]
+        r[row_i] = _init_shell_radii(n_shells, r0, prof)
+        p[row_i] = p0_val
+
+    max_u_ever = np.zeros(n_batch, dtype=float)
+    max_u_10pct = np.zeros(n_batch, dtype=float)
+    t_peak = np.zeros(n_batch, dtype=float)
+    cross_steps = [0] * n_batch
+    idx_10pct = max(0, int(0.1 * n_shells) - 1)
+    m_enc = (np.arange(n_shells, dtype=float) + 0.5) * dm
+    dt_m_enc_inv_s2 = (dt / SQRT2) * m_enc
+    floor2 = floor * floor
+    sqrt2 = SQRT2
+    steps = int(round(t_max / dt))
+
+    # Pre-allocate scratch buffers to avoid allocations inside the 20k-30k step loop.
+    inv_r = np.empty((n_batch, n_shells), dtype=float)
+    c_inv = np.empty((n_batch, n_shells), dtype=float)
+    u_s = np.empty((n_batch, n_shells), dtype=float)
+    sqrt_u = np.empty((n_batch, n_shells), dtype=float)
+    beta_s = np.empty((n_batch, n_shells), dtype=float)
+    omega_s = np.empty((n_batch, n_shells), dtype=float)
+    om2 = np.empty((n_batch, n_shells), dtype=float)
+    om_abs2 = np.empty((n_batch, n_shells), dtype=float)
+    om_abs = np.empty((n_batch, n_shells), dtype=float)
+    p2 = np.empty((n_batch, n_shells), dtype=float)
+    op2 = np.empty((n_batch, n_shells), dtype=float)
+    tmp = np.empty((n_batch, n_shells), dtype=float)
+    dp_dt_s = np.empty((n_batch, n_shells), dtype=float)
+    cmp_buf = np.empty((n_batch, n_shells - 1), dtype=bool)
+    row_ok = np.empty(n_batch, dtype=bool)
+    gt_buf = np.empty(n_batch, dtype=bool)
+
+    reciprocal = np.reciprocal
+    subtract = np.subtract
+    multiply = np.multiply
+    add = np.add
+    divide = np.divide
+    sqrt = np.sqrt
+    arcsinh = np.arcsinh
+    cos = np.cos
+    sin = np.sin
+    copysign = np.copysign
+    maximum = np.maximum
+    less_equal = np.less_equal
+    greater = np.greater
+    min_reduce = np.minimum.reduce
+    all_reduce = np.logical_and.reduce
+    any_reduce = np.logical_or.reduce
+
+    r_flat = r.ravel()
+    r_left = r[:, :-1]
+    r_right = r[:, 1:]
+    c_last = c_inv[:, -1:]
+    u0_col = u_s[:, 0]
+    u10_col = u_s[:, idx_10pct]
+
+    # Contiguous views for sigma_E and sigma_H sub-batches
+    r_e, p_e = r[:n_e], p[:n_e]
+    om_e, om2_e, oma2_e, oma_e = omega_s[:n_e], om2[:n_e], om_abs2[:n_e], om_abs[:n_e]
+    p2_e, op2_e, tmp_e, dp_e = p2[:n_e], op2[:n_e], tmp[:n_e], dp_dt_s[:n_e]
+
+    r_h, p_h = r[n_e:], p[n_e:]
+    om_h, oma2_h, oma_h = omega_s[n_e:], om_abs2[n_e:], om_abs[n_e:]
+    p2_h, op2_h, tmp_h, dp_h = p2[n_e:], op2[n_e:], tmp[n_e:], dp_dt_s[n_e:]
+
+    for step in range(steps):
+        if min_reduce(r_flat) < r_min:
+            neg = r < 0.0
+            if neg.any():
+                r[neg] = -r[neg]
+                p[neg] = -p[neg]
+            maximum(r, r_min, out=r)
+
+        if step > 0:
+            less_equal(r_left, r_right, out=cmp_buf)
+            all_reduce(cmp_buf, axis=1, out=row_ok)
+            if not all_reduce(row_ok):
+                for k in range(n_batch):
+                    if not row_ok[k]:
+                        cross_steps[k] += 1
+                        rk = r[k]
+                        order = rk.argsort(kind="mergesort")
+                        r[k] = rk[order]
+                        p[k] = p[k][order]
+
+        reciprocal(r, out=inv_r)
+        inv_r.cumsum(axis=1, out=c_inv)
+        subtract(c_last, c_inv, out=u_s)
+        u_s *= dm
+        multiply(inv_r, m_enc, out=tmp)
+        u_s += tmp
+
+        sqrt(u_s, out=sqrt_u)
+        arcsinh(sqrt_u, out=beta_s)
+        beta_s *= sqrt2
+        cos(beta_s, out=omega_s)
+
+        # Exact algebraic identity: sinh(sqrt(2) * beta) = 2 * sqrt(u * (1 + u))
+        # so sqrt(2) * sin(beta) / sinh(sqrt(2) * beta) = sin(beta) / (sqrt(2) * sqrt(u) * sqrt(1 + u)).
+        sin(beta_s, out=tmp)
+        add(u_s, 1.0, out=dp_dt_s)
+        sqrt(dp_dt_s, out=dp_dt_s)
+        dp_dt_s *= sqrt_u
+        divide(tmp, dp_dt_s, out=tmp)
+        tmp *= dt_m_enc_inv_s2
+        tmp *= inv_r
+        tmp *= inv_r
+
+        multiply(omega_s, omega_s, out=om2)
+        multiply(p, p, out=p2)
+        add(om2, floor2, out=om_abs2)
+        sqrt(om_abs2, out=om_abs)
+
+        if n_e:
+            multiply(om2_e, p2_e, out=op2_e)
+            add(op2_e, 1.0, out=dp_e)
+            sqrt(dp_e, out=dp_e)
+            op2_e *= 2.0
+            op2_e += 1.0
+            divide(op2_e, dp_e, out=dp_e)
+            dp_e *= tmp_e
+            p_e -= dp_e
+
+            multiply(p_e, p_e, out=p2_e)
+            multiply(oma2_e, p2_e, out=op2_e)
+            op2_e += 1.0
+            sqrt(op2_e, out=op2_e)
+            copysign(oma_e, om_e, out=dp_e)
+            dp_e *= oma2_e
+            dp_e *= p_e
+            dp_e *= dt
+            dp_e /= op2_e
+            r_e += dp_e
+
+        if n_h:
+            multiply(oma2_h, p2_h, out=op2_h)
+            add(op2_h, 1.0, out=dp_h)
+            sqrt(dp_h, out=dp_h)
+            op2_h *= 2.0
+            op2_h += 1.0
+            divide(op2_h, dp_h, out=dp_h)
+            dp_h *= om_h
+            dp_h /= oma_h
+            dp_h *= tmp_h
+            p_h -= dp_h
+
+            multiply(p_h, p_h, out=p2_h)
+            multiply(oma2_h, p2_h, out=op2_h)
+            op2_h += 1.0
+            sqrt(op2_h, out=op2_h)
+            multiply(oma2_h, oma_h, out=dp_h)
+            dp_h *= p_h
+            dp_h *= dt
+            dp_h /= op2_h
+            r_h += dp_h
+
+        greater(u0_col, max_u_ever, out=gt_buf)
+        if any_reduce(gt_buf):
+            max_u_ever[gt_buf] = u0_col[gt_buf]
+            t_peak[gt_buf] = step * dt
+        maximum(max_u_10pct, u10_col, out=max_u_10pct)
+
+    out_ordered: list[ColdCollapseResult | None] = [None] * n_batch
+    for row_i, orig_i in enumerate(perm):
+        prof, p0_val, br = norm_cases[orig_i]
+        order = r[row_i].argsort()
+        r_s = r[row_i][order]
+        p_s = p[row_i][order]
+        inv_rk = 1.0 / r_s
+        c_invk = np.cumsum(inv_rk)
+        u_sk = m_enc * inv_rk + (c_invk[-1] - c_invk) * dm
+        om_sk = np.cos(sqrt2 * np.arcsinh(np.sqrt(u_sk)))
+        om_a2 = om_sk * om_sk + floor2
+        om_a = np.sqrt(om_a2)
+        if br == "sigma_E":
+            omega_eff = np.where(om_sk >= 0.0, om_a, -om_a)
+            v_s = (om_a2 * omega_eff) * p_s / np.sqrt(om_a2 * (p_s * p_s) + 1.0)
+        else:
+            v_s = (om_a2 * om_a) * p_s / np.sqrt(om_a2 * (p_s * p_s) + 1.0)
+        end_u = float(u_sk[0])
+        pk_u = float(max_u_ever[row_i])
+        pk_u10 = float(max_u_10pct[row_i])
+        out_ordered[orig_i] = ColdCollapseResult(
+            branch=br,
+            profile=prof,
+            p0=p0_val,
+            peak_u=pk_u,
+            peak_u_10pct=pk_u10,
+            peak_layer=layer_of_u(pk_u),
+            peak_layer_10pct=layer_of_u(pk_u10),
+            t_peak=float(t_peak[row_i]),
+            end_u=end_u,
+            end_layer=layer_of_u(end_u),
+            cross_steps=cross_steps[row_i],
+            n_in=int(np.sum(v_s < -1e-3)),
+            n_out=int(np.sum(v_s > 1e-3)),
+            r_med=float(np.median(r_s)),
+            v_rms=float(np.sqrt(np.mean(v_s**2))),
+        )
+    return [res for res in out_ordered if res is not None]
+
+
 def run_cold_dst_collapse(
     n_shells: int = 100,
     r0: float = 6.0,
@@ -201,181 +464,16 @@ def run_cold_dst_collapse(
       ``Omega_abs = sqrt(Omega^2 + floor^2)``), allowing shells to penetrate smoothly into Layer 2
       and rebound against the negative-time repulsive force.
     """
-    if branch not in ("sigma_E", "sigma_H"):
-        raise ValueError(f"Unknown branch: {branch}")
-
-    dm = 1.0 / n_shells
-    idx = np.arange(1, n_shells + 1)
-    if profile == "uniform":
-        r = r0 * ((idx - 0.5) / n_shells) ** (1.0 / 3.0)
-    elif profile == "plummer":
-        a = r0 * 0.25
-        m_frac = (idx - 0.5) / n_shells
-        m23 = m_frac ** (2.0 / 3.0)
-        r = a * np.sqrt(m23 / (1.0 - m23 * 0.98))
-    elif profile == "isothermal":
-        r = r0 * ((idx - 0.5) / n_shells)
-    else:
-        raise ValueError(f"Unknown profile: {profile}")
-
-    p = np.full(n_shells, p0, dtype=float)
-    # Keep (r, p) sorted in radius order across steps; track shell crossings via non-monotonicity.
-    init_order = np.argsort(r)
-    r = r[init_order].copy()
-    p = p[init_order].copy()
-    max_u_ever = 0.0
-    max_u_10pct = 0.0
-    t_peak = 0.0
-    cross_steps = 0
-    idx_10pct = max(0, int(0.1 * n_shells) - 1)
-    m_enc = (np.arange(n_shells, dtype=float) + 0.5) * dm
-    dt_m_enc = dt * m_enc
-    floor2 = floor * floor
-    sqrt2 = SQRT2
-    inv_sqrt2 = 1.0 / SQRT2
-
-    steps = int(round(t_max / dt))
-    is_sigma_e = branch == "sigma_E"
-    # Pre-allocate scratch arrays to minimize per-step allocations inside the 20k-30k loop.
-    inv_r = np.empty(n_shells, dtype=float)
-    c_inv = np.empty(n_shells, dtype=float)
-    u_s = np.empty(n_shells, dtype=float)
-    sqrt_u = np.empty(n_shells, dtype=float)
-    beta_s = np.empty(n_shells, dtype=float)
-    omega_s = np.empty(n_shells, dtype=float)
-    om2 = np.empty(n_shells, dtype=float)
-    om_abs2 = np.empty(n_shells, dtype=float)
-    om_abs = np.empty(n_shells, dtype=float)
-    p2 = np.empty(n_shells, dtype=float)
-    op2 = np.empty(n_shells, dtype=float)
-    tmp = np.empty(n_shells, dtype=float)
-    dp_dt_s = np.empty(n_shells, dtype=float)
-
-    for step in range(steps):
-        if r.min() < r_min:
-            neg = r < 0.0
-            if np.any(neg):
-                r[neg] = -r[neg]
-                p[neg] = -p[neg]
-            np.maximum(r, r_min, out=r)
-
-        if step > 0 and not np.all(r[:-1] <= r[1:]):
-            cross_steps += 1
-            order = np.argsort(r, kind="mergesort")
-            r = r[order]
-            p = p[order]
-
-        np.reciprocal(r, out=inv_r)
-        np.cumsum(inv_r, out=c_inv)
-        np.subtract(c_inv[-1], c_inv, out=u_s)
-        u_s *= dm
-        u_s += m_enc * inv_r
-
-        np.sqrt(u_s, out=sqrt_u)
-        np.arcsinh(sqrt_u, out=beta_s)
-        beta_s *= sqrt2
-        np.cos(beta_s, out=omega_s)
-
-        # Exact algebraic identity: sinh(sqrt(2) * beta) = sinh(2 * arcsinh(sqrt(u))) = 2 * sqrt(u * (1 + u))
-        # so sqrt(2) * sin(beta) / sinh(sqrt(2) * beta) = sin(beta) / (sqrt(2) * sqrt(u) * sqrt(1 + u)).
-        np.sin(beta_s, out=tmp)
-        np.add(u_s, 1.0, out=dp_dt_s)
-        np.sqrt(dp_dt_s, out=dp_dt_s)
-        dp_dt_s *= sqrt_u
-        dp_dt_s *= sqrt2
-        np.divide(tmp, dp_dt_s, out=tmp)
-        tmp *= dt_m_enc
-        tmp *= inv_r
-        tmp *= inv_r  # tmp = dt * d_omega_dr_s
-
-        np.multiply(omega_s, omega_s, out=om2)
-        np.multiply(p, p, out=p2)
-        np.add(om2, floor2, out=om_abs2)
-        np.sqrt(om_abs2, out=om_abs)
-
-        if is_sigma_e:
-            np.multiply(om2, p2, out=op2)
-            np.add(op2, 1.0, out=dp_dt_s)
-            np.sqrt(dp_dt_s, out=dp_dt_s)
-            op2 *= 2.0
-            op2 += 1.0
-            np.divide(op2, dp_dt_s, out=dp_dt_s)
-            dp_dt_s *= tmp
-            p -= dp_dt_s
-
-            np.multiply(p, p, out=p2)
-            np.multiply(om_abs2, p2, out=op2)
-            op2 += 1.0
-            np.sqrt(op2, out=op2)
-            np.copysign(om_abs, omega_s, out=dp_dt_s)
-            dp_dt_s *= om_abs2
-            dp_dt_s *= p
-            dp_dt_s *= dt
-            dp_dt_s /= op2
-            r += dp_dt_s
-        else:
-            np.multiply(om_abs2, p2, out=op2)
-            np.add(op2, 1.0, out=dp_dt_s)
-            np.sqrt(dp_dt_s, out=dp_dt_s)
-            op2 *= 2.0
-            op2 += 1.0
-            np.divide(op2, dp_dt_s, out=dp_dt_s)
-            dp_dt_s *= omega_s
-            dp_dt_s /= om_abs
-            dp_dt_s *= tmp
-            p -= dp_dt_s
-
-            np.multiply(p, p, out=p2)
-            np.multiply(om_abs2, p2, out=op2)
-            op2 += 1.0
-            np.sqrt(op2, out=op2)
-            np.multiply(om_abs2, om_abs, out=dp_dt_s)
-            dp_dt_s *= p
-            dp_dt_s *= dt
-            dp_dt_s /= op2
-            r += dp_dt_s
-
-        u_now = float(u_s[0])
-        if u_now > max_u_ever:
-            max_u_ever = u_now
-            t_peak = step * dt
-        u_10 = float(u_s[idx_10pct])
-        if u_10 > max_u_10pct:
-            max_u_10pct = u_10
-
-    order = np.argsort(r)
-    r_s = r[order]
-    p_s = p[order]
-    inv_r = 1.0 / r_s
-    c_inv = np.cumsum(inv_r)
-    u_s = m_enc * inv_r + (c_inv[-1] - c_inv) * dm
-    omega_s = np.cos(sqrt2 * np.arcsinh(np.sqrt(u_s)))
-    om_abs2 = omega_s * omega_s + floor2
-    om_abs = np.sqrt(om_abs2)
-    if is_sigma_e:
-        omega_eff = np.where(omega_s >= 0.0, om_abs, -om_abs)
-        v_s = (om_abs2 * omega_eff) * p_s / np.sqrt(om_abs2 * (p_s * p_s) + 1.0)
-    else:
-        v_s = (om_abs2 * om_abs) * p_s / np.sqrt(om_abs2 * (p_s * p_s) + 1.0)
-
-    end_u = float(u_s[0])
-    return ColdCollapseResult(
+    return run_cold_dst_collapse_batch(
+        [(profile, p0, branch)],
+        n_shells=n_shells,
+        r0=r0,
+        floor=floor,
+        t_max=t_max,
+        dt=dt,
         branch=branch,
-        profile=profile,
-        p0=p0,
-        peak_u=max_u_ever,
-        peak_u_10pct=max_u_10pct,
-        peak_layer=layer_of_u(max_u_ever),
-        peak_layer_10pct=layer_of_u(max_u_10pct),
-        t_peak=t_peak,
-        end_u=end_u,
-        end_layer=layer_of_u(end_u),
-        cross_steps=cross_steps,
-        n_in=int(np.sum(v_s < -1e-3)),
-        n_out=int(np.sum(v_s > 1e-3)),
-        r_med=float(np.median(r_s)),
-        v_rms=float(np.sqrt(np.mean(v_s**2))),
-    )
+        r_min=r_min,
+    )[0]
 
 
 def uniform_center_potential(mass_solar: float, rho_kg_m3: float = RHO_NUC_SAT) -> float:

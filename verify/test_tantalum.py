@@ -37,7 +37,12 @@ import math
 
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -76,9 +81,8 @@ A0 = CD.a0
 NIST = load_nist()
 MADELUNG_BCC = 1.79185851
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
-
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 MASS_181 = 180.9479958
 MASS_180M = 179.9474648 + 77200.0 * CD.e_charge / (CD.c_light**2 * CD.u_amu)
 
@@ -89,58 +93,12 @@ def _ta_bare(mass_u: float = MASS_181) -> tuple[float, float, float, float]:
     return bare_nucleus(CD, mass_u, 73, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _one_pole_73(n_ring: int, heights: list[float], staggered: bool = True) -> list[float]:
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
     for idx, h in enumerate(heights):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 73
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_ta73_short_distance_first_60kev_lya1_m19kev_tw_and_360ev_lamb() -> None:
@@ -227,13 +185,9 @@ def test_ta73_short_distance_first_60kev_lya1_m19kev_tw_and_360ev_lamb() -> None
 
 def test_seventy_three_charge_polyhedra_twin_prime_polar_c2_five_polar_triples_and_511pair_d73h() -> None:
     """Twin-prime sandwich (73 prime, 72=2^3*3^2, 71 prime): polar chiral C2 (FIRST >+20% penetration, Omega_E<-0.13), 5 all-polar triples, 426p D71h, FIRST >500p 1p C72v, and FIRST >510p/<-0.95 D73h."""
-    best_e, best_pts = 1e9, None
-    for seed in range(6):
-        c_e, pts = thomson_optimize(fibonacci_sphere(73, seed), max_iter=3500, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
-            if best_e < 2320.635:
-                break
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(73, 0), max_iter=3500, tol=1e-12
+    )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(c2_len) == 2628  # C(73, 2) = 2628
@@ -250,7 +204,7 @@ def test_seventy_three_charge_polyhedra_twin_prime_polar_c2_five_polar_triples_a
     c24v_s = _one_pole_73(24, [0.604856, -0.011861, -0.626569], True)
     c36v_s = _one_pole_73(36, [0.413312, -0.432929], True)
     c72v = _one_pole_73(72, [-0.006936], False)
-    d73h = pair_lengths(_ring(0.0, 73, 0.0))
+    d73h = pair_lengths(ring_points(0.0, 73, 0.0))
     d71_grp = bipyramid_chords(71)
     assert sum(mult for mult, _ in d71_grp) == 2628
 
@@ -480,9 +434,9 @@ def test_dimers_tan_tao_plus_spontaneous_pentavalent_bcc_and_isomer_bec() -> Non
     _, _, ha181, _ = _ta_bare(MASS_181)
     r_ta2 = 2.433e-10 / A0
     assert_abs_close(r_ta2, 4.5977, abs_tol=5e-4)
-    s6 = _overlap6s((math.sqrt(33.0) / 4.1946) * r_ta2)
-    s5d = _overlap5s((math.sqrt(27.0) / 2.2425) * r_ta2)
-    s5p = _overlap5s((math.sqrt(27.0) / 1.3719) * r_ta2)
+    s6 = slater_ns_overlap(6, (math.sqrt(33.0) / 4.1946) * r_ta2)
+    s5d = slater_ns_overlap(5, (math.sqrt(27.0) / 2.2425) * r_ta2)
+    s5p = slater_ns_overlap(5, (math.sqrt(27.0) / 1.3719) * r_ta2)
     s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6774) * r_ta2)
     assert_abs_close(s6, 0.6353, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2349, abs_tol=5e-4)
@@ -491,7 +445,7 @@ def test_dimers_tan_tao_plus_spontaneous_pentavalent_bcc_and_isomer_bec() -> Non
     assert_abs_close(s6 / s4f, 1.675e6, abs_tol=1e4)
 
     r_bcc = (3.3013 * math.sqrt(3.0) / 2.0) * 1e-10 / A0
-    s6_m = _overlap6s((math.sqrt(33.0) / 4.1946) * r_bcc)
+    s6_m = slater_ns_overlap(6, (math.sqrt(33.0) / 4.1946) * r_bcc)
     s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6774) * r_bcc)
     assert s6_m / s4f_m > 9.8e7
     assert_abs_close(s6_m / s4f_m, 9.869e7, abs_tol=1e6)

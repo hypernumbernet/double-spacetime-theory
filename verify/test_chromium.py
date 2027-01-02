@@ -22,6 +22,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -61,18 +65,6 @@ def _cr52() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 51.94050623, 24, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _snub_cube_24() -> list[float]:
     """Global chiral snub cube O Coulomb Thomson minimizer (N = 24)."""
     x, y, z = 0.25027190, 0.44156800, 0.86161574
@@ -95,10 +87,10 @@ def _d6d_24() -> list[float]:
     """Quadruple hexagon D_6d (6+6+6+6 = 24)."""
     h1, h2 = 0.2420569, 0.7736983
     pts = (
-        _ring(h2, 6, 0.0)
-        + _ring(h1, 6, math.pi / 6.0)
-        + _ring(-h1, 6, 0.0)
-        + _ring(-h2, 6, math.pi / 6.0)
+        ring_points(h2, 6, 0.0)
+        + ring_points(h1, 6, math.pi / 6.0)
+        + ring_points(-h1, 6, 0.0)
+        + ring_points(-h2, 6, math.pi / 6.0)
     )
     assert len(pts) == 24
     return pair_lengths(pts)
@@ -107,7 +99,7 @@ def _d6d_24() -> list[float]:
 def _d8h_24() -> list[float]:
     """Triple octagon D_8h (8+8+8 = 24)."""
     h = 0.6807539
-    pts = _ring(h, 8, 0.0) + _ring(0.0, 8, math.pi / 8.0) + _ring(-h, 8, 0.0)
+    pts = ring_points(h, 8, 0.0) + ring_points(0.0, 8, math.pi / 8.0) + ring_points(-h, 8, 0.0)
     assert len(pts) == 24
     return pair_lengths(pts)
 
@@ -115,23 +107,9 @@ def _d8h_24() -> list[float]:
 def _d12d_24() -> list[float]:
     """Dodecagonal antiprism D_12d (12+12 = 24)."""
     h = 0.4818044
-    pts = _ring(h, 12, 0.0) + _ring(-h, 12, math.pi / 12.0)
+    pts = ring_points(h, 12, 0.0) + ring_points(-h, 12, math.pi / 12.0)
     assert len(pts) == 24
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_cr52_mass_scale_bounds_140pct_breakdown_and_dirac() -> None:
@@ -377,7 +355,7 @@ def test_dimers_rotors_and_bcc_empty_core_d_band_surplus() -> None:
     _, _, ha52, _ = _cr52()
     r_cr2 = 1.6788e-10 / A0
     assert_abs_close(r_cr2, 3.1725, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.1967 * r_cr2), 0.7510, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.1967 * r_cr2), 0.7510, abs_tol=5e-4)
 
     m52 = 51.94050623 * CD.u_amu
     m16 = 15.994914619 * CD.u_amu

@@ -23,6 +23,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -62,18 +66,6 @@ def _mn55() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 54.93804304, 25, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _cs_thomson_25() -> list[float]:
     """Global mirror-symmetric C_s Coulomb Thomson minimizer (N = 25: 5 fixed + 10 pairs)."""
     fixed_xz = (
@@ -111,11 +103,11 @@ def _d5h_25() -> list[float]:
     """Five-layer pentagonal stack D_5h (5+5+5+5+5 = 25)."""
     h1, h2 = 0.3831506, 0.8230645
     pts = (
-        _ring(h2, 5, 0.0)
-        + _ring(h1, 5, math.pi / 5.0)
-        + _ring(0.0, 5, 0.0)
-        + _ring(-h1, 5, math.pi / 5.0)
-        + _ring(-h2, 5, 0.0)
+        ring_points(h2, 5, 0.0)
+        + ring_points(h1, 5, math.pi / 5.0)
+        + ring_points(0.0, 5, 0.0)
+        + ring_points(-h1, 5, math.pi / 5.0)
+        + ring_points(-h2, 5, 0.0)
     )
     assert len(pts) == 25
     return pair_lengths(pts)
@@ -124,7 +116,7 @@ def _d5h_25() -> list[float]:
 def _c8v_25() -> list[float]:
     """Capped triple octagon C_8v (1+8+8+8 = 25)."""
     h1, h2, h3 = 0.61767965, -0.04041584, -0.69395261
-    pts = [(0.0, 0.0, 1.0)] + _ring(h1, 8, 0.0) + _ring(h2, 8, math.pi / 8.0) + _ring(h3, 8, 0.0)
+    pts = [(0.0, 0.0, 1.0)] + ring_points(h1, 8, 0.0) + ring_points(h2, 8, math.pi / 8.0) + ring_points(h3, 8, 0.0)
     assert len(pts) == 25
     return pair_lengths(pts)
 
@@ -132,23 +124,9 @@ def _c8v_25() -> list[float]:
 def _c12v_25() -> list[float]:
     """Capped dodecagonal antiprism C_12v (1+12+12 = 25)."""
     h1, h2 = 0.4305782, -0.5016685
-    pts = [(0.0, 0.0, 1.0)] + _ring(h1, 12, 0.0) + _ring(h2, 12, math.pi / 12.0)
+    pts = [(0.0, 0.0, 1.0)] + ring_points(h1, 12, 0.0) + ring_points(h2, 12, math.pi / 12.0)
     assert len(pts) == 25
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_mn55_mass_scale_bounds_145pct_breakdown_and_dirac() -> None:
@@ -397,7 +375,7 @@ def test_dimers_rotors_and_empty_core_d_band_surplus() -> None:
     _, _, ha55, _ = _mn55()
     r_mn2 = 3.40e-10 / A0
     assert_abs_close(r_mn2, 6.4251, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.2968 * r_mn2), 0.2902, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.2968 * r_mn2), 0.2902, abs_tol=5e-4)
 
     m55 = 54.93804304 * CD.u_amu
     m16 = 15.994914619 * CD.u_amu

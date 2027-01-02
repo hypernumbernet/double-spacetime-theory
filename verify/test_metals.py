@@ -93,11 +93,12 @@ def test_symbolic_constitutive_force_and_weak_field_series() -> None:
     assert float(kappa_paper.subs(b, 2.2)) < 0.0
     assert abs(float(kappa_paper.subs(b, sp.pi / 2))) < 1e-15
 
-    # Weak-field series in U = ell/r through O(U^3)
-    u = sp.symbols("u", positive=True, real=True)
-    b_of_u = sp.sqrt(2) * sp.asinh(sp.sqrt(u))
-    v_ratio_series = sp.series((1 - sp.cos(b_of_u) ** 4) / (4 * u), u, 0, 4).removeO()
-    kappa_series = sp.series(kappa_paper.subs(b, b_of_u), u, 0, 4).removeO()
+    # Weak-field series in U = ell/r through O(U^3) via analytic variable t = sqrt(U)
+    t = sp.symbols("t", positive=True, real=True)
+    u = t**2
+    b_of_t = sp.sqrt(2) * sp.asinh(t)
+    v_ratio_series = sp.series((1 - sp.cos(b_of_t) ** 4) / (4 * u), t, 0, 8).removeO()
+    kappa_series = sp.series(kappa_paper.subs(b, b_of_t), t, 0, 8).removeO()
     assert sp.simplify(v_ratio_series - (1 - 2 * u + sp.Rational(14, 5) * u**2 - sp.Rational(113, 35) * u**3)) == 0
     assert sp.simplify(kappa_series - (1 - 4 * u + sp.Rational(42, 5) * u**2 - sp.Rational(452, 35) * u**3)) == 0
 

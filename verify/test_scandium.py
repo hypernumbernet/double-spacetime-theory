@@ -17,6 +17,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -56,18 +60,6 @@ def _sc45() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 44.955907051, 21, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _c2v_21() -> list[float]:
     """Global C2v Coulomb Thomson minimizer (N = 21) from the printed coordinates."""
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
@@ -88,10 +80,10 @@ def _c2v_21() -> list[float]:
 def _d3h_21() -> list[float]:
     """Four-tier threefold D3h (3+6+6+6 = 21) from the printed coordinates."""
     z1, z2, z3 = 0.3278979, 0.6030332, 0.8809506
-    pts = _ring(0.0, 3, 0.0)
-    pts += _ring(z1, 3, math.pi / 3.0) + _ring(-z1, 3, math.pi / 3.0)
-    pts += _ring(z2, 3, 0.0) + _ring(-z2, 3, 0.0)
-    pts += _ring(z3, 3, math.pi / 3.0) + _ring(-z3, 3, math.pi / 3.0)
+    pts = ring_points(0.0, 3, 0.0)
+    pts += ring_points(z1, 3, math.pi / 3.0) + ring_points(-z1, 3, math.pi / 3.0)
+    pts += ring_points(z2, 3, 0.0) + ring_points(-z2, 3, 0.0)
+    pts += ring_points(z3, 3, math.pi / 3.0) + ring_points(-z3, 3, math.pi / 3.0)
     assert len(pts) == 21
     return pair_lengths(pts)
 
@@ -99,30 +91,16 @@ def _d3h_21() -> list[float]:
 def _d7h_21() -> list[float]:
     """Staggered triple heptagon D7h (7+7+7 = 21)."""
     h = 0.6881237
-    pts = _ring(0.0, 7, 0.0) + _ring(h, 7, math.pi / 7.0) + _ring(-h, 7, math.pi / 7.0)
+    pts = ring_points(0.0, 7, 0.0) + ring_points(h, 7, math.pi / 7.0) + ring_points(-h, 7, math.pi / 7.0)
     assert len(pts) == 21
     return pair_lengths(pts)
 
 
 def _c10v_21() -> list[float]:
     """Capped decagonal antiprism C10v (1+10+10 = 21)."""
-    pts = [(0.0, 0.0, 1.0)] + _ring(0.4293442, 10, 0.0) + _ring(-0.5173136, 10, math.pi / 10.0)
+    pts = [(0.0, 0.0, 1.0)] + ring_points(0.4293442, 10, 0.0) + ring_points(-0.5173136, 10, math.pi / 10.0)
     assert len(pts) == 21
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_sc45_mass_scale_bounds_123pct_breakdown_and_dirac() -> None:
@@ -349,7 +327,7 @@ def test_dimers_rotors_and_hcp_empty_core_d_band_threshold() -> None:
     _, _, ha45, _ = _sc45()
     r_sc2 = 2.71e-10 / A0
     assert_abs_close(r_sc2, 5.1212, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.1153 * r_sc2), 0.5515, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.1153 * r_sc2), 0.5515, abs_tol=5e-4)
 
     m45 = 44.955907051 * CD.u_amu
     m16 = 15.994914619 * CD.u_amu

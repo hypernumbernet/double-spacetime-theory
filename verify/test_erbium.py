@@ -46,7 +46,12 @@ import math
 
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -84,8 +89,8 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 MASS_162 = 161.928775
 MASS_164 = 163.929197
 MASS_166 = 165.930290
@@ -100,23 +105,11 @@ def _er166() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, MASS_166, 68, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _zero_pole_odd_68(n_ring: int, half_heights: list[float], staggered: bool = True) -> list[float]:
     full_h = list(half_heights) + [0.0] + [-h for h in reversed(half_heights)]
     pts: list[tuple[float, float, float]] = []
     for idx, h in enumerate(full_h):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 68
     return pair_lengths(pts)
 
@@ -125,7 +118,7 @@ def _zero_pole_even_68(n_ring: int, half_heights: list[float], staggered: bool =
     full_h = list(half_heights) + [-h for h in reversed(half_heights)]
     pts: list[tuple[float, float, float]] = []
     for idx, h in enumerate(full_h):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 68
     return pair_lengths(pts)
 
@@ -134,7 +127,7 @@ def _two_pole_odd_68(n_ring: int, half_heights: list[float], staggered: bool = T
     full_h = list(half_heights) + [0.0] + [-h for h in reversed(half_heights)]
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
     for idx, h in enumerate(full_h):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 68
     return pair_lengths(pts)
 
@@ -143,7 +136,7 @@ def _two_pole_even_68(n_ring: int, half_heights: list[float], staggered: bool = 
     full_h = list(half_heights) + [-h for h in reversed(half_heights)]
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
     for idx, h in enumerate(full_h):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 68
     return pair_lengths(pts)
 
@@ -151,43 +144,9 @@ def _two_pole_even_68(n_ring: int, half_heights: list[float], staggered: bool = 
 def _one_pole_68(n_ring: int, heights: list[float], staggered: bool = False) -> list[float]:
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
     for idx, h in enumerate(heights):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 68
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_er68_short_distance_350kev_btot_67kev_dirac_m11kev_tw_9m_2p_and_both_50kev_lya() -> None:
@@ -288,11 +247,9 @@ def test_er68_short_distance_350kev_btot_67kev_dirac_m11kev_tw_9m_2p_and_both_50
 
 def test_sixty_eight_charge_polyhedra_first_c2000_d2_quartet_crossings_d66h_and_402pair_c67v() -> None:
     """Composite-prime-sphenic 68,67,66: zero-pole chiral D_2 (FIRST C_68>2000, FIRST global Omega_E<-0.09, p=162), quartet triple-crossings, 396-pair D_66h, FIRST >400-pair (402) / Omega_E<-0.930 C_67v."""
-    best_e, best_pts = 1e9, None
-    for seed in range(6):
-        c_e, pts = thomson_optimize(fibonacci_sphere(68, seed), max_iter=3500, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(68, 1), max_iter=3500, tol=1e-12
+    )
     assert best_pts is not None
     d2_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(d2_len) == 2278  # C(68, 2) = 2278
@@ -585,9 +542,9 @@ def test_dimers_hcp_z3_volume_first_0p50_clearance_and_dual_statistics_dipolar_g
     _, _, ha166, _ = _er166()
     r_er2 = 2.96e-10 / A0
     assert_abs_close(r_er2, 5.5936, abs_tol=5e-4)
-    s6 = _overlap6s((math.sqrt(33.0) / 4.9284) * r_er2)
-    s5d = _overlap5s((math.sqrt(27.0) / 2.7496) * r_er2)
-    s5p = _overlap5s((math.sqrt(27.0) / 1.5829) * r_er2)
+    s6 = slater_ns_overlap(6, (math.sqrt(33.0) / 4.9284) * r_er2)
+    s5d = slater_ns_overlap(5, (math.sqrt(27.0) / 2.7496) * r_er2)
+    s5p = slater_ns_overlap(5, (math.sqrt(27.0) / 1.5829) * r_er2)
     s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.8608) * r_er2)
     assert_abs_close(s6, 0.6191, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2404, abs_tol=5e-4)

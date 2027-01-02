@@ -13,6 +13,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.constants import load_codata, load_nist
 from calc.core import channel_null_radius
 from verify.signed_channel import (
@@ -53,13 +54,6 @@ def _na23() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for the bare ``²³Na`` nucleus."""
     binding = sum(NIST[f"Na_I{stage}"].value for stage in range(1, 12))
     return bare_nucleus(CD, 22.9897692820, Z, binding)
-
-
-def _overlap3s(x: float) -> float:
-    return (
-        1 + x + (7 / 15) * x**2 + (2 / 15) * x**3 + (2 / 75) * x**4
-        + (1 / 225) * x**5 + (1 / 1575) * x**6
-    ) * math.exp(-x)
 
 
 def _c2v_lengths() -> list[float]:
@@ -292,11 +286,11 @@ def test_polarizability_dispersion_and_diamagnetism() -> None:
 def test_dimer_overlaps_rotors_and_metal() -> None:
     r_bohr = 3.0789e-10 / A0
     assert_abs_close(r_bohr, 5.8183, abs_tol=5e-5)
-    assert_abs_close(_overlap3s(0.87 * r_bohr), 0.4957, abs_tol=5e-5)
+    assert_abs_close(slater_ns_overlap(3, 0.87 * r_bohr), 0.4957, abs_tol=5e-5)
     w = (171 / 16) * r_bohr
     assert_abs_close((1 + w + w**2 / 3) * math.exp(-w), 1.33e-24, abs_tol=0.01e-24)
     cation = 3.598e-10 / A0
-    assert_abs_close(_overlap3s(0.87 * cation), 0.3855, abs_tol=5e-5)
+    assert_abs_close(slater_ns_overlap(3, 0.87 * cation), 0.3855, abs_tol=5e-5)
     reduced = 22.9897692820 * CD.u_amu / 2
     assert_abs_close(rotor_cm(CD, reduced * (3.0789e-10) ** 2), 0.15470, abs_tol=5e-6)
     assert_abs_close(rotor_cm(CD, reduced * (3.598e-10) ** 2), 0.11328, abs_tol=5e-6)

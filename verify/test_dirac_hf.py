@@ -204,10 +204,21 @@ def test_closed_shell_he_be_ne_ar_kr_dhf_breit_and_x2c() -> None:
         (18, -528.6844, -528.68377, 0.1323, False),
         (36, -2788.883, -2788.8606, 1.425, False),
     ]
+    r_ne = None
     for z, dc_pt_ref, dc_g_ref, breit_ref, gauge_zero in benchmarks:
         r_pert = solve_dhf(z, breit_mode="perturbative", compute_x2c=False)
-        r_scf = solve_dhf(z, breit_mode="scf", compute_x2c=True)
-        r_gauss = solve_dhf(z, breit_mode="none", nuclear_model="gaussian", compute_x2c=False)
+        r_scf = solve_dhf(
+            z, breit_mode="scf", compute_x2c=True, initial_fock=r_pert.fock_matrices
+        )
+        r_gauss = solve_dhf(
+            z,
+            breit_mode="none",
+            nuclear_model="gaussian",
+            compute_x2c=False,
+            initial_fock=r_pert.fock_matrices,
+        )
+        if z == 10:
+            r_ne = r_pert
 
         assert r_pert.converged and r_scf.converged and r_gauss.converged
         assert_rel_close(r_pert.e_dc, dc_pt_ref, rel_tol=2e-6)
@@ -241,9 +252,9 @@ def test_closed_shell_he_be_ne_ar_kr_dhf_breit_and_x2c() -> None:
                     idx = sp_orb.spec.rad_index
                     assert abs(x2c.evals_x2c[idx] - x2c.evals_4c[idx]) < 5e-9
 
-    # Compare 1e-X2C (untransformed 2e Coulomb) against full 4c DC on Ne
+    # Compare 1e-X2C (untransformed 2e Coulomb) against full 4c DC on Ne (reusing z=10 DC SCF)
     e_1e_x2c, _, x2c_1e_map = solve_x2c_1e_hf(10)
-    r_ne = solve_dhf(10, breit_mode="none", compute_x2c=False)
+    assert r_ne is not None
     for x2c in x2c_1e_map.values():
         assert x2c.unitarity_error < 1e-12
         assert x2c.max_eigenvalue_diff < 2e-8

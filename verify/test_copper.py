@@ -25,6 +25,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -64,18 +68,6 @@ def _cu63() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 62.92959772, 29, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _d3_thomson_29() -> list[float]:
     """Global chiral dihedral D_3 Coulomb Thomson minimizer (2+3+6+6+6+6 = 29)."""
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
@@ -104,9 +96,9 @@ def _d9h_29() -> list[float]:
     h = 0.63284452
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h, 9, 0.0)
-        + _ring(0.0, 9, math.pi / 9.0)
-        + _ring(-h, 9, 0.0)
+        + ring_points(h, 9, 0.0)
+        + ring_points(0.0, 9, math.pi / 9.0)
+        + ring_points(-h, 9, 0.0)
     )
     assert len(pts) == 29
     return pair_lengths(pts)
@@ -118,11 +110,11 @@ def _d3h_29() -> list[float]:
     h2 = 0.54137678
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h1, 3, 0.0)
-        + _ring(h2, 6, math.pi / 6.0)
-        + _ring(0.0, 9, 0.0)
-        + _ring(-h2, 6, math.pi / 6.0)
-        + _ring(-h1, 3, 0.0)
+        + ring_points(h1, 3, 0.0)
+        + ring_points(h2, 6, math.pi / 6.0)
+        + ring_points(0.0, 9, 0.0)
+        + ring_points(-h2, 6, math.pi / 6.0)
+        + ring_points(-h1, 3, 0.0)
     )
     assert len(pts) == 29
     return pair_lengths(pts)
@@ -132,23 +124,9 @@ def _c14v_29() -> list[float]:
     """Monocapped tetradecagonal antiprism C_14v (1+14+14 = 29)."""
     h1 = 0.43024957
     h2 = -0.48958967
-    pts = [(0.0, 0.0, 1.0)] + _ring(h1, 14, 0.0) + _ring(h2, 14, math.pi / 14.0)
+    pts = [(0.0, 0.0, 1.0)] + ring_points(h1, 14, 0.0) + ring_points(h2, 14, math.pi / 14.0)
     assert len(pts) == 29
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_cu63_mass_scale_bounds_sub19_ceiling_and_800kev_hs() -> None:
@@ -422,7 +400,7 @@ def test_dimers_rotors_and_dual_empty_core_crossover() -> None:
     _, _, ha63, _ = _cu63()
     r_cu2 = 2.2197e-10 / A0
     assert_abs_close(r_cu2, 4.1946, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.3101 * r_cu2), 0.5745, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.3101 * r_cu2), 0.5745, abs_tol=5e-4)
 
     m63 = 62.92959772 * CD.u_amu
     m1h = 1.007825032 * CD.u_amu

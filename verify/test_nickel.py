@@ -27,6 +27,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -66,18 +70,6 @@ def _ni58() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 57.9353428, 28, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _t_orbit(v: tuple[float, float, float]) -> list[tuple[float, float, float]]:
     x, y, z = v
     norm = math.sqrt(x * x + y * y + z * z)
@@ -103,10 +95,10 @@ def _d7d_28() -> list[float]:
     h1 = 0.76878139
     h2 = 0.24986096
     pts = (
-        _ring(h1, 7, 0.0)
-        + _ring(h2, 7, math.pi / 7.0)
-        + _ring(-h2, 7, 0.0)
-        + _ring(-h1, 7, math.pi / 7.0)
+        ring_points(h1, 7, 0.0)
+        + ring_points(h2, 7, math.pi / 7.0)
+        + ring_points(-h2, 7, 0.0)
+        + ring_points(-h1, 7, math.pi / 7.0)
     )
     assert len(pts) == 28
     return pair_lengths(pts)
@@ -117,8 +109,8 @@ def _d13d_28() -> list[float]:
     h = 0.44979626
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h, 13, 0.0)
-        + _ring(-h, 13, math.pi / 13.0)
+        + ring_points(h, 13, 0.0)
+        + ring_points(-h, 13, math.pi / 13.0)
     )
     assert len(pts) == 28
     return pair_lengths(pts)
@@ -127,23 +119,9 @@ def _d13d_28() -> list[float]:
 def _d14d_28() -> list[float]:
     """Tetradecagonal antiprism D_14d (14+14 = 28)."""
     h = 0.47270866
-    pts = _ring(h, 14, 0.0) + _ring(-h, 14, math.pi / 14.0)
+    pts = ring_points(h, 14, 0.0) + ring_points(-h, 14, math.pi / 14.0)
     assert len(pts) == 28
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_ni58_mass_scale_bounds_10ev_tw_rcl_and_sub20_ceiling() -> None:
@@ -440,7 +418,7 @@ def test_dimers_rotors_and_empty_core_d_band_surplus() -> None:
     _, _, ha58, _ = _ni58()
     r_ni2 = 2.1545e-10 / A0
     assert_abs_close(r_ni2, 4.0714, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.4334 * r_ni2), 0.5383, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.4334 * r_ni2), 0.5383, abs_tol=5e-4)
 
     m58 = 57.9353428 * CD.u_amu
     m16 = 15.994914619 * CD.u_amu

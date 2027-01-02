@@ -241,18 +241,15 @@ def test_weyl_algebra_isomorphism_and_crt() -> None:
         mn = m * n
         u_mod = pow(n, -1, m)
         v_mod = pow(m, -1, n)
+        j_idx = np.arange(mn)
+        j_m, j_n = j_idx % m, j_idx % n
         for r in range(mn):
             for s in range(mn):
                 w_mn = _weyl_matrix(mn, r, s)
                 w_m = _weyl_matrix(m, (u_mod * r) % m, s % m)
                 w_n = _weyl_matrix(n, (v_mod * r) % n, s % n)
-                for j in range(mn):
-                    for k in range(mn):
-                        assert_abs_close(
-                            abs(w_mn[j, k] - w_m[j % m, k % m] * w_n[j % n, k % n]),
-                            0.0,
-                            abs_tol=1e-12,
-                        )
+                expected = w_m[np.ix_(j_m, j_m)] * w_n[np.ix_(j_n, j_n)]
+                assert_abs_close(float(np.max(np.abs(w_mn - expected))), 0.0, abs_tol=1e-12)
 
 
 def test_dirichlet_picket_fence_chebotarev_and_tao() -> None:

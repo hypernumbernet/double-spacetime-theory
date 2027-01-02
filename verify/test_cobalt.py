@@ -25,6 +25,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -64,29 +68,17 @@ def _co59() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 58.93319429, 27, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _d5h_thomson_27() -> list[float]:
     """Global high-symmetry D_5h Coulomb Thomson minimizer (1+5+5+5+5+5+1 = 27)."""
     h1 = 0.75385645
     h2 = 0.35892428
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h1, 5, 0.0)
-        + _ring(h2, 5, math.pi / 5.0)
-        + _ring(0.0, 5, 0.0)
-        + _ring(-h2, 5, math.pi / 5.0)
-        + _ring(-h1, 5, 0.0)
+        + ring_points(h1, 5, 0.0)
+        + ring_points(h2, 5, math.pi / 5.0)
+        + ring_points(0.0, 5, 0.0)
+        + ring_points(-h2, 5, math.pi / 5.0)
+        + ring_points(-h1, 5, 0.0)
     )
     assert len(pts) == 27
     return pair_lengths(pts)
@@ -97,11 +89,11 @@ def _d3h_27() -> list[float]:
     h1 = 0.92364512
     h2 = 0.57970246
     pts = (
-        _ring(h1, 3, 0.0)
-        + _ring(h2, 6, math.pi / 6.0)
-        + _ring(0.0, 9, 0.0)
-        + _ring(-h2, 6, math.pi / 6.0)
-        + _ring(-h1, 3, 0.0)
+        ring_points(h1, 3, 0.0)
+        + ring_points(h2, 6, math.pi / 6.0)
+        + ring_points(0.0, 9, 0.0)
+        + ring_points(-h2, 6, math.pi / 6.0)
+        + ring_points(-h1, 3, 0.0)
     )
     assert len(pts) == 27
     return pair_lengths(pts)
@@ -110,7 +102,7 @@ def _d3h_27() -> list[float]:
 def _d9h_27() -> list[float]:
     """Triple nonagon D_9h (9+9+9 = 27)."""
     h = 0.67400645
-    pts = _ring(h, 9, 0.0) + _ring(0.0, 9, math.pi / 9.0) + _ring(-h, 9, 0.0)
+    pts = ring_points(h, 9, 0.0) + ring_points(0.0, 9, math.pi / 9.0) + ring_points(-h, 9, 0.0)
     assert len(pts) == 27
     return pair_lengths(pts)
 
@@ -119,23 +111,9 @@ def _c13v_27() -> list[float]:
     """Capped tridecagonal antiprism C_13v (1+13+13 = 27)."""
     h1 = 0.43054416
     h2 = -0.49527157
-    pts = [(0.0, 0.0, 1.0)] + _ring(h1, 13, 0.0) + _ring(h2, 13, math.pi / 13.0)
+    pts = [(0.0, 0.0, 1.0)] + ring_points(h1, 13, 0.0) + ring_points(h2, 13, math.pi / 13.0)
     assert len(pts) == 27
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_co59_mass_scale_bounds_10kev_dirac_and_700ev_comparison() -> None:
@@ -416,7 +394,7 @@ def test_dimers_rotors_and_empty_core_d_band_surplus() -> None:
     _, _, ha59, _ = _co59()
     r_co2 = 2.00e-10 / A0
     assert_abs_close(r_co2, 3.7795, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.3886 * r_co2), 0.6007, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.3886 * r_co2), 0.6007, abs_tol=5e-4)
 
     m59 = 58.93319429 * CD.u_amu
     m16 = 15.994914619 * CD.u_amu

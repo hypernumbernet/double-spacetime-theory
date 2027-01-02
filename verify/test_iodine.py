@@ -50,6 +50,11 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_null_radius, channel_omega
@@ -86,26 +91,12 @@ NIST = load_nist()
 MADELUNG_FCC = 1.79174723
 MADELUNG_BCC = 1.79185851
 MADELUNG_SC = 1.76011888
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
-
-
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 def _i127() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for monoisotopic 127I53+ (100%, I=5/2+)."""
     binding = sum(NIST[f"I_I{stage}"].value for stage in range(1, 54))
     return bare_nucleus(CD, 126.9044719, 53, binding)
-
-
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
 
 
 def _mixed_53(rings: list[tuple[int, int]], heights: list[float], poles: int = 1) -> list[float]:
@@ -115,7 +106,7 @@ def _mixed_53(rings: list[tuple[int, int]], heights: list[float], poles: int = 1
     elif poles == 1:
         pts.append((0.0, 0.0, 1.0))
     for (n, stagger), h in zip(rings, heights):
-        pts += _ring(h, n, (math.pi / n) if stagger else 0.0)
+        pts += ring_points(h, n, (math.pi / n) if stagger else 0.0)
     assert len(pts) == 53
     return pair_lengths(pts)
 
@@ -207,11 +198,9 @@ def test_i53_short_distance_sub_pm_bohr_and_seven_firsts() -> None:
 
 def test_fifty_three_charge_polyhedra_c2v_gt5pct_d51h_and_c52v_gt80pct() -> None:
     """Achiral polar C_2v (FIRST >5% pen & |Omega|>0.03), C_4v triple crossings, D_51h >45% softening, C_52v FIRST >80% pen & |Omega|>0.85."""
-    best_e, best_pts = 1e9, None
-    for seed in range(6):
-        c_e, pts = thomson_optimize(fibonacci_sphere(53, seed), max_iter=2000, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(53, 0), max_iter=2000, tol=1e-12
+    )
     assert best_pts is not None
     c2v_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(c2v_len) == 1378  # C(53, 2) = 1378

@@ -13,6 +13,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.constants import load_codata, load_nist
 from calc.core import channel_null_radius
 from verify.signed_channel import (
@@ -53,13 +54,6 @@ def _binding() -> float:
 
 def _mg(mass_u: float) -> tuple[float, float, float, float]:
     return bare_nucleus(CD, mass_u, Z, _binding())
-
-
-def _overlap3s(x: float) -> float:
-    return (
-        1 + x + (7 / 15) * x**2 + (2 / 15) * x**3 + (2 / 75) * x**4
-        + (1 / 225) * x**5 + (1 / 1575) * x**6
-    ) * math.exp(-x)
 
 
 def _icosahedron() -> list[tuple[int, float]]:
@@ -241,13 +235,13 @@ def test_polarizability_dispersion_and_diamagnetism() -> None:
 def test_dimer_overlaps_rotors_and_metal() -> None:
     r_bohr = 3.890e-10 / A0
     assert_abs_close(r_bohr, 7.3510, abs_tol=5e-5)
-    overlap = _overlap3s(0.9515 * r_bohr)
+    overlap = slater_ns_overlap(3, 0.9515 * r_bohr)
     assert_abs_close(overlap, 0.2650, abs_tol=5e-5)
     assert_abs_close((1 + overlap) / (1 - overlap), 1.721, abs_tol=0.001)
     w = (187 / 16) * r_bohr
     assert_abs_close((1 + w + w**2 / 3) * math.exp(-w), 1.24e-34, abs_tol=0.01e-34)
     cation = 3.015e-10 / A0
-    assert_abs_close(_overlap3s(0.9515 * cation), 0.4481, abs_tol=5e-5)
+    assert_abs_close(slater_ns_overlap(3, 0.9515 * cation), 0.4481, abs_tol=5e-5)
     reduced = MASS_24 * CD.u_amu / 2
     assert_abs_close(rotor_cm(CD, reduced * (3.890e-10) ** 2), 0.09289, abs_tol=5e-6)
     assert_abs_close(rotor_cm(CD, reduced * (3.015e-10) ** 2), 0.15464, abs_tol=5e-6)

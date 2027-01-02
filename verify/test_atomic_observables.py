@@ -88,10 +88,17 @@ NIST = load_nist()
 def test_symbolic_slater_ns_overlap_matches_prolate_spheroidal_integral() -> None:
     """Exact rational coefficients of ``S_{ns}(x)`` match SymPy for ``n = 1..6``."""
     xi, eta, x = sp.symbols("xi eta x", real=True, positive=True)
+    xi_ints: dict[int, sp.Expr] = {}
     for n in range(1, 7):
-        inner = sp.integrate((xi**2 - eta**2) ** n, (eta, -1, 1))
-        outer = sp.integrate(sp.exp(-x * xi) * inner, (xi, 1, sp.oo))
-        poly = sp.Poly(sp.expand(sp.simplify(x ** (2 * n + 1) / (2 * sp.factorial(2 * n)) * outer * sp.exp(x))), x)
+        inner = sp.integrate(sp.expand((xi**2 - eta**2) ** n), (eta, -1, 1))
+        outer = sp.Integer(0)
+        for (p,), coeff in sp.Poly(inner, xi).terms():
+            if p not in xi_ints:
+                anti = sp.integrate(sp.exp(-x * xi) * xi**p, xi)
+                assert sp.limit(anti, xi, sp.oo) == 0
+                xi_ints[p] = -anti.subs(xi, 1)
+            outer += coeff * xi_ints[p]
+        poly = sp.Poly(sp.expand(x ** (2 * n + 1) / (2 * sp.factorial(2 * n)) * outer * sp.exp(x)), x)
         sympy_coeffs = [Fraction(int(c.p), int(c.q)) for c in reversed(poly.all_coeffs())]
         assert list(slater_ns_overlap_coeffs(n)) == sympy_coeffs
         assert_abs_close(slater_ns_overlap(n, 0.0), 1.0, abs_tol=1e-14)
@@ -325,6 +332,7 @@ def test_uncoupled_vn_pauli_stark_polarizability_po_3p_sequence() -> None:
         5: (0.0040, +0.0001),
         6: (0.0036, 0.0),
     }
+    prev_fock = None
     for n_p, (a0_exp, a2_exp) in expected.items():
         occ12 = min(2, n_p)
         occ32 = max(0, n_p - 2)
@@ -333,7 +341,10 @@ def test_uncoupled_vn_pauli_stark_polarizability_po_3p_sequence() -> None:
             + ([SubshellSpec(3, +1, float(occ12))] if occ12 else [])
             + ([SubshellSpec(3, -2, float(occ32))] if occ32 else [])
         )
-        res = solve_dhf(84, cfg, c_light=1e4, breit_mode="none", compute_x2c=False)
+        res = solve_dhf(
+            84, cfg, c_light=1e4, breit_mode="none", compute_x2c=False, initial_fock=prev_fock
+        )
+        prev_fock = res.fock_matrices
         pol = uncoupled_vn_polarizability(res, 3, n_p)
         assert_abs_close(pol.alpha_0, a0_exp, abs_tol=0.0003)
         assert_abs_close(pol.alpha_2, a2_exp, abs_tol=0.0001)

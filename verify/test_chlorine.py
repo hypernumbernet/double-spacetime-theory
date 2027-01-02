@@ -14,6 +14,10 @@ import math
 
 import pytest
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -53,24 +57,12 @@ def _cl35() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 34.96885268, 17, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _d5h_17(h: float) -> list[float]:
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(0.0, 5, 0.0)
-        + _ring(h, 5, math.pi / 5)
-        + _ring(-h, 5, math.pi / 5)
+        + ring_points(0.0, 5, 0.0)
+        + ring_points(h, 5, math.pi / 5)
+        + ring_points(-h, 5, math.pi / 5)
     )
     return pair_lengths(pts)
 
@@ -78,25 +70,18 @@ def _d5h_17(h: float) -> list[float]:
 def _d3h_17(h1: float, h2: float) -> list[float]:
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(0.0, 3, 0.0)
-        + _ring(h1, 3, math.pi / 3)
-        + _ring(-h1, 3, math.pi / 3)
-        + _ring(h2, 3, 0.0)
-        + _ring(-h2, 3, 0.0)
+        + ring_points(0.0, 3, 0.0)
+        + ring_points(h1, 3, math.pi / 3)
+        + ring_points(-h1, 3, math.pi / 3)
+        + ring_points(h2, 3, 0.0)
+        + ring_points(-h2, 3, 0.0)
     )
     return pair_lengths(pts)
 
 
 def _c8v_17(h1: float, h2: float, twist: float) -> list[float]:
-    pts = [(0.0, 0.0, 1.0)] + _ring(h1, 8, 0.0) + _ring(h2, 8, twist)
+    pts = [(0.0, 0.0, 1.0)] + ring_points(h1, 8, 0.0) + ring_points(h2, 8, twist)
     return pair_lengths(pts)
-
-
-def _overlap3s(x: float) -> float:
-    return (
-        1 + x + (7 / 15) * x**2 + (2 / 15) * x**3 + (2 / 75) * x**4
-        + (1 / 225) * x**5 + (1 / 1575) * x**6
-    ) * math.exp(-x)
 
 
 def _overlap3p_pi(x: float) -> float:

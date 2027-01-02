@@ -44,6 +44,10 @@ import math
 
 import pytest
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    ring_points,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_null_radius, channel_omega
@@ -77,9 +81,7 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_HCP = 1.791676
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-
-
+CM_TO_EV = cm_to_ev(CD)
 def _cd114() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for dominant even-even 114Cd48+ (28.754%)."""
     binding = sum(NIST[f"Cd_I{stage}"].value for stage in range(1, 49))
@@ -110,18 +112,6 @@ def _oh_orbit_48(v: tuple[float, float, float]) -> list[float]:
     return pair_lengths(pts)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _axial_48(n: int, heights: list[float], poles: int, stagger: bool = True) -> list[float]:
     pts: list[tuple[float, float, float]] = []
     if poles == 2:
@@ -130,7 +120,7 @@ def _axial_48(n: int, heights: list[float], poles: int, stagger: bool = True) ->
         pts.append((0.0, 0.0, 1.0))
     for idx, h in enumerate(heights):
         ph = (math.pi / n) if (stagger and idx % 2 == 1) else 0.0
-        pts += _ring(h, n, ph)
+        pts += ring_points(h, n, ph)
     assert len(pts) == 48
     return pair_lengths(pts)
 

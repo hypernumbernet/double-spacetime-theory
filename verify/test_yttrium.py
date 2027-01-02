@@ -31,6 +31,10 @@ import math
 
 import pytest
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    ring_points,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -63,25 +67,11 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-
-
+CM_TO_EV = cm_to_ev(CD)
 def _y89() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for bare monoisotopic 89Y39+."""
     binding = sum(NIST[f"Y_I{stage}"].value for stage in range(1, 40))
     return bare_nucleus(CD, 88.9058382, 39, binding)
-
-
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
 
 
 def _d3h_global_39() -> list[float]:
@@ -91,11 +81,11 @@ def _d3h_global_39() -> list[float]:
     a0 = math.radians(32.0529)
     pts: list[tuple[float, float, float]] = []
     for sgn in (+1.0, -1.0):
-        pts += _ring(sgn * z1, 3, 0.0)
-        pts += _ring(sgn * z2, 3, math.pi / 3.0)
-        pts += _ring(sgn * z3, 3, +a3) + _ring(sgn * z3, 3, -a3)
-        pts += _ring(sgn * z4, 3, math.pi / 3.0)
-    pts += _ring(0.0, 3, 0.0) + _ring(0.0, 3, +a0) + _ring(0.0, 3, -a0)
+        pts += ring_points(sgn * z1, 3, 0.0)
+        pts += ring_points(sgn * z2, 3, math.pi / 3.0)
+        pts += ring_points(sgn * z3, 3, +a3) + ring_points(sgn * z3, 3, -a3)
+        pts += ring_points(sgn * z4, 3, math.pi / 3.0)
+    pts += ring_points(0.0, 3, 0.0) + ring_points(0.0, 3, +a0) + ring_points(0.0, 3, -a0)
     assert len(pts) == 39
     return pair_lengths(pts)
 
@@ -103,11 +93,11 @@ def _d3h_global_39() -> list[float]:
 def _d3h_69996_39() -> list[float]:
     h1, h2 = 0.4699984, 0.8660342
     pts = (
-        _ring(0.0, 9, 0.0)
-        + _ring(h1, 9, math.pi / 9.0)
-        + _ring(-h1, 9, math.pi / 9.0)
-        + _ring(h2, 6, 0.0)
-        + _ring(-h2, 6, 0.0)
+        ring_points(0.0, 9, 0.0)
+        + ring_points(h1, 9, math.pi / 9.0)
+        + ring_points(-h1, 9, math.pi / 9.0)
+        + ring_points(h2, 6, 0.0)
+        + ring_points(-h2, 6, 0.0)
     )
     assert len(pts) == 39
     return pair_lengths(pts)
@@ -115,21 +105,21 @@ def _d3h_69996_39() -> list[float]:
 
 def _d3h_121512_39() -> list[float]:
     h1 = 0.6804188
-    pts = _ring(0.0, 15, 0.0) + _ring(h1, 12, math.pi / 12.0) + _ring(-h1, 12, math.pi / 12.0)
+    pts = ring_points(0.0, 15, 0.0) + ring_points(h1, 12, math.pi / 12.0) + ring_points(-h1, 12, math.pi / 12.0)
     assert len(pts) == 39
     return pair_lengths(pts)
 
 
 def _d13h_39() -> list[float]:
     h1 = 0.6530867
-    pts = _ring(h1, 13, 0.0) + _ring(0.0, 13, math.pi / 13.0) + _ring(-h1, 13, 0.0)
+    pts = ring_points(h1, 13, 0.0) + ring_points(0.0, 13, math.pi / 13.0) + ring_points(-h1, 13, 0.0)
     assert len(pts) == 39
     return pair_lengths(pts)
 
 
 def _c19v_39() -> list[float]:
     hp, hm = 0.4269101, -0.4683729
-    pts = [(0.0, 0.0, 1.0)] + _ring(hp, 19, 0.0) + _ring(hm, 19, math.pi / 19.0)
+    pts = [(0.0, 0.0, 1.0)] + ring_points(hp, 19, 0.0) + ring_points(hm, 19, math.pi / 19.0)
     assert len(pts) == 39
     return pair_lengths(pts)
 

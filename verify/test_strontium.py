@@ -32,6 +32,11 @@ import math
 
 import pytest
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -64,7 +69,7 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_FCC = 1.79174723
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
+CM_TO_EV = cm_to_ev(CD)
 EPS0 = 1.0 / (CD.mu_0 * CD.c_light**2)
 
 
@@ -90,29 +95,17 @@ def _sr84() -> tuple[float, float, float, float]:
     return _sr_iso(83.913419118)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _d6d_38() -> list[float]:
     """Global D_6d sixfold magic Thomson minimizer (1 + 6x6 + 1 = 38)."""
     h1, h2, h3 = 0.8031706, 0.4581934, 0.1698721
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h1, 6, 0.0)
-        + _ring(-h1, 6, math.pi / 6.0)
-        + _ring(h2, 6, math.pi / 6.0)
-        + _ring(-h2, 6, 0.0)
-        + _ring(h3, 6, 0.0)
-        + _ring(-h3, 6, math.pi / 6.0)
+        + ring_points(h1, 6, 0.0)
+        + ring_points(-h1, 6, math.pi / 6.0)
+        + ring_points(h2, 6, math.pi / 6.0)
+        + ring_points(-h2, 6, 0.0)
+        + ring_points(h3, 6, 0.0)
+        + ring_points(-h3, 6, math.pi / 6.0)
     )
     assert len(pts) == 38
     return pair_lengths(pts)
@@ -122,10 +115,10 @@ def _d9d_38() -> list[float]:
     h1, h2 = 0.7230274, 0.2407815
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h1, 9, 0.0)
-        + _ring(-h1, 9, math.pi / 9.0)
-        + _ring(h2, 9, math.pi / 9.0)
-        + _ring(-h2, 9, 0.0)
+        + ring_points(h1, 9, 0.0)
+        + ring_points(-h1, 9, math.pi / 9.0)
+        + ring_points(h2, 9, math.pi / 9.0)
+        + ring_points(-h2, 9, 0.0)
     )
     assert len(pts) == 38
     return pair_lengths(pts)
@@ -135,9 +128,9 @@ def _d12h_38() -> list[float]:
     h1 = 0.6288269
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(h1, 12, 0.0)
-        + _ring(0.0, 12, math.pi / 12.0)
-        + _ring(-h1, 12, 0.0)
+        + ring_points(h1, 12, 0.0)
+        + ring_points(0.0, 12, math.pi / 12.0)
+        + ring_points(-h1, 12, 0.0)
     )
     assert len(pts) == 38
     return pair_lengths(pts)
@@ -145,32 +138,16 @@ def _d12h_38() -> list[float]:
 
 def _d18d_38() -> list[float]:
     h1 = 0.4410626
-    pts = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)] + _ring(h1, 18, 0.0) + _ring(-h1, 18, math.pi / 18.0)
+    pts = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)] + ring_points(h1, 18, 0.0) + ring_points(-h1, 18, math.pi / 18.0)
     assert len(pts) == 38
     return pair_lengths(pts)
 
 
 def _d19_38(twist: float) -> list[float]:
     h1 = 0.4562010
-    pts = _ring(h1, 19, 0.0) + _ring(-h1, 19, twist)
+    pts = ring_points(h1, 19, 0.0) + ring_points(-h1, 19, twist)
     assert len(pts) == 38
     return pair_lengths(pts)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_sr38_mass_scale_bounds_first_20kev_1s_and_15kev_lyman() -> None:
@@ -468,8 +445,8 @@ def test_dimers_fcc_metal_ns_crossover_bec_bounds_and_87sr_clock_redshift() -> N
     r_sr2 = 4.672e-10 / A0
     r_sr2p = 4.194e-10 / A0
     assert_abs_close(r_sr2, 8.8288, abs_tol=5e-4)
-    assert_abs_close(_overlap5s(1.1605 * r_sr2), 0.2627, abs_tol=5e-4)
-    assert_abs_close(_overlap5s(1.1605 * r_sr2p), 0.3407, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(5, 1.1605 * r_sr2), 0.2627, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(5, 1.1605 * r_sr2p), 0.3407, abs_tol=5e-4)
 
     m88 = 87.905612257 * CD.u_amu
     m87 = 86.908877497 * CD.u_amu

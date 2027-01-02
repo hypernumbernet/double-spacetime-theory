@@ -19,6 +19,10 @@ import math
 
 import pytest
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -58,24 +62,12 @@ def _ca40() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 39.962590850, 20, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _d3h_20() -> list[float]:
     """Global D3h Coulomb Thomson minimizer (2+6+6+6 = 20) from the printed coordinates."""
     z1, z2, alpha = 0.6934861, 0.5422220, 0.4364794
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-    pts += _ring(z1, 3, 0.0) + _ring(-z1, 3, 0.0)
-    pts += _ring(z2, 3, math.pi / 3.0) + _ring(-z2, 3, math.pi / 3.0)
+    pts += ring_points(z1, 3, 0.0) + ring_points(-z1, 3, 0.0)
+    pts += ring_points(z2, 3, math.pi / 3.0) + ring_points(-z2, 3, math.pi / 3.0)
     for k in range(3):
         base = 2 * math.pi * k / 3.0
         for sgn in (-1, 1):
@@ -99,27 +91,13 @@ def _dodeca_20_chords() -> list[tuple[int, float]]:
 
 
 def _d9d_20(h: float) -> list[float]:
-    pts = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)] + _ring(h, 9, 0.0) + _ring(-h, 9, math.pi / 9.0)
+    pts = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)] + ring_points(h, 9, 0.0) + ring_points(-h, 9, math.pi / 9.0)
     return pair_lengths(pts)
 
 
 def _d10_20(h: float, twist: float) -> list[float]:
-    pts = _ring(h, 10, 0.0) + _ring(-h, 10, twist)
+    pts = ring_points(h, 10, 0.0) + ring_points(-h, 10, twist)
     return pair_lengths(pts)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1
-        + x
-        + (10 / 21) * x**2
-        + (1 / 7) * x**3
-        + (16 / 525) * x**4
-        + (8 / 1575) * x**5
-        + (8 / 11025) * x**6
-        + (1 / 11025) * x**7
-        + (1 / 99225) * x**8
-    ) * math.exp(-x)
 
 
 def test_ca40_mass_scale_bounds_117pct_breakdown_and_dirac() -> None:
@@ -337,8 +315,8 @@ def test_dimers_rotors_and_fcc_metal() -> None:
     r_ca2 = 4.277e-10 / A0
     r_ca2p = 3.814e-10 / A0
     assert_abs_close(r_ca2, 8.0824, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.0486 * r_ca2), 0.2779, abs_tol=5e-4)
-    assert_abs_close(_overlap4s(1.0486 * r_ca2p), 0.3615, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.0486 * r_ca2), 0.2779, abs_tol=5e-4)
+    assert_abs_close(slater_ns_overlap(4, 1.0486 * r_ca2p), 0.3615, abs_tol=5e-4)
 
     m40 = 39.962590850 * CD.u_amu
     assert_abs_close(rotor_cm(CD, (m40 / 2) * (4.277e-10) ** 2), 0.04612, abs_tol=5e-5)

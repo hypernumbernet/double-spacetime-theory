@@ -49,7 +49,12 @@ import math
 import numpy as np
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -90,9 +95,8 @@ NIST = load_nist()
 MADELUNG_BCC = 1.79185851
 MADELUNG_FCC = 1.79174723
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
-
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 MASS_208 = 207.9766521
 MASS_207 = 206.9758969
 MASS_206 = 205.9744440
@@ -105,32 +109,20 @@ def _pb_bare(mass_u: float = MASS_208) -> tuple[float, float, float, float]:
     return bare_nucleus(CD, mass_u, 82, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _two_pole_82(n_ring: int, half_h: list[float], staggered: bool = True, eq: bool = False) -> list[float]:
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
     if eq:
-        pts += _ring(0.0, n_ring, 0.0)
+        pts += ring_points(0.0, n_ring, 0.0)
         for idx, h in enumerate(half_h):
             ph = (math.pi / n_ring) if (staggered and idx % 2 == 0) else 0.0
-            pts += _ring(h, n_ring, ph)
-            pts += _ring(-h, n_ring, ph)
+            pts += ring_points(h, n_ring, ph)
+            pts += ring_points(-h, n_ring, ph)
     else:
         for idx, h in enumerate(half_h):
             ph_top = (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0
             ph_bot = (math.pi / n_ring) if (staggered and idx % 2 == 0) else 0.0
-            pts += _ring(h, n_ring, ph_top)
-            pts += _ring(-h, n_ring, ph_bot)
+            pts += ring_points(h, n_ring, ph_top)
+            pts += ring_points(-h, n_ring, ph_bot)
     assert len(pts) == 82
     return pair_lengths(pts)
 
@@ -139,7 +131,7 @@ def _one_pole_82(n_ring: int, heights: list[float], staggered: bool = True) -> l
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
     for idx, h in enumerate(heights):
         ph = (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0
-        pts += _ring(h, n_ring, ph)
+        pts += ring_points(h, n_ring, ph)
     assert len(pts) == 82
     return pair_lengths(pts)
 
@@ -149,44 +141,10 @@ def _zero_pole_82(n_ring: int, half_h: list[float], staggered: bool = True) -> l
     for idx, h in enumerate(half_h):
         ph_top = (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0
         ph_bot = (math.pi / n_ring) if (staggered and idx % 2 == 0) else 0.0
-        pts += _ring(h, n_ring, ph_top)
-        pts += _ring(-h, n_ring, ph_bot)
+        pts += ring_points(h, n_ring, ph_top)
+        pts += ring_points(-h, n_ring, ph_bot)
     assert len(pts) == 82
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_pb82_short_distance_first_100kev_1s_all75kev_lya_m43kev_tw_and_m27mev_hs() -> None:
@@ -299,7 +257,7 @@ def test_eightytwo_charge_polyhedra_d2_rebound_quadruple_crossings_and_656p_d82h
     d40d = _two_pole_82(40, [0.416104], True, False)
     d41d = _zero_pole_82(41, [0.421583], True)
     c81v = _one_pole_82(81, [-0.006013], False)
-    d82h = pair_lengths(_ring(0.0, 82, 0.0))
+    d82h = pair_lengths(ring_points(0.0, 82, 0.0))
     d80_grp = bipyramid_chords(80)
     assert sum(mult for mult, _ in d80_grp) == 3321
 
@@ -603,10 +561,10 @@ def test_pb2_diatomics_fcc_pb_hundredquadrillionfold_isolation_jellium_and_bec()
     assert_abs_close(r_fcc, 6.6154, abs_tol=5e-4)
 
     r6p, r6s, r5d, r5p, r4f = 3.663899, 2.908241, 1.361643, 0.981994, 0.482396
-    s6p_f = _overlap6s((math.sqrt(33.0) / r6p) * r_fcc)
-    s6s_f = _overlap6s((math.sqrt(33.0) / r6s) * r_fcc)
-    s5d_f = _overlap5s((math.sqrt(27.0) / r5d) * r_fcc)
-    s5p_f = _overlap5s((math.sqrt(27.0) / r5p) * r_fcc)
+    s6p_f = slater_ns_overlap(6, (math.sqrt(33.0) / r6p) * r_fcc)
+    s6s_f = slater_ns_overlap(6, (math.sqrt(33.0) / r6s) * r_fcc)
+    s5d_f = slater_ns_overlap(5, (math.sqrt(27.0) / r5d) * r_fcc)
+    s5p_f = slater_ns_overlap(5, (math.sqrt(27.0) / r5p) * r_fcc)
     s4f_f = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_fcc)
     assert s6p_f / s4f_f > 2.0e17  # FIRST hundred-quadrillion-fold (>10^17x) metallic 6p/4f isolation!
     assert_abs_close(s6p_f, 0.3534, abs_tol=5e-4)
@@ -616,7 +574,7 @@ def test_pb2_diatomics_fcc_pb_hundredquadrillionfold_isolation_jellium_and_bec()
     assert_abs_close(s6p_f / s4f_f, 2.431e17, abs_tol=3e15)
     assert_abs_close(s6s_f / s4f_f, 1.317e17, abs_tol=2e15)
 
-    s6p_2 = _overlap6s((math.sqrt(33.0) / r6p) * r_pb2)
+    s6p_2 = slater_ns_overlap(6, (math.sqrt(33.0) / r6p) * r_pb2)
     s4f_2 = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_pb2)
     assert_abs_close(s6p_2 / s4f_2, 4.598e13, abs_tol=1e12)
 

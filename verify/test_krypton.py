@@ -39,6 +39,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    ring_points,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -72,7 +76,7 @@ NIST = load_nist()
 MADELUNG_FCC = 1.79174723
 MADELUNG_BCC = 1.79185851
 MADELUNG_SC = 1.76011888
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
+CM_TO_EV = cm_to_ev(CD)
 EPS0 = 1.0 / (CD.mu_0 * CD.c_light**2)
 
 
@@ -94,27 +98,15 @@ def _kr83() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 82.9141265, 36, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _d6d_36() -> list[float]:
     """Six-tier hexagonal antiprism stack D_6d (6 x 6 = 36)."""
     pts = (
-        _ring(0.84981768, 6, 0.0)
-        + _ring(0.48591218, 6, math.pi / 6.0)
-        + _ring(0.17371186, 6, 0.0)
-        + _ring(-0.17371186, 6, math.pi / 6.0)
-        + _ring(-0.48591218, 6, 0.0)
-        + _ring(-0.84981768, 6, math.pi / 6.0)
+        ring_points(0.84981768, 6, 0.0)
+        + ring_points(0.48591218, 6, math.pi / 6.0)
+        + ring_points(0.17371186, 6, 0.0)
+        + ring_points(-0.17371186, 6, math.pi / 6.0)
+        + ring_points(-0.48591218, 6, 0.0)
+        + ring_points(-0.84981768, 6, math.pi / 6.0)
     )
     assert len(pts) == 36
     return pair_lengths(pts)
@@ -123,10 +115,10 @@ def _d6d_36() -> list[float]:
 def _d9d_36() -> list[float]:
     """Four-tier nonagonal antiprism stack D_9d (4 x 9 = 36)."""
     pts = (
-        _ring(0.75880596, 9, 0.0)
-        + _ring(0.25477881, 9, math.pi / 9.0)
-        + _ring(-0.25477881, 9, 0.0)
-        + _ring(-0.75880596, 9, math.pi / 9.0)
+        ring_points(0.75880596, 9, 0.0)
+        + ring_points(0.25477881, 9, math.pi / 9.0)
+        + ring_points(-0.25477881, 9, 0.0)
+        + ring_points(-0.75880596, 9, math.pi / 9.0)
     )
     assert len(pts) == 36
     return pair_lengths(pts)
@@ -135,9 +127,9 @@ def _d9d_36() -> list[float]:
 def _d12h_36() -> list[float]:
     """Three-tier dodecagonal stack D_12h (3 x 12 = 36)."""
     pts = (
-        _ring(0.65753526, 12, 0.0)
-        + _ring(0.0, 12, math.pi / 12.0)
-        + _ring(-0.65753526, 12, 0.0)
+        ring_points(0.65753526, 12, 0.0)
+        + ring_points(0.0, 12, math.pi / 12.0)
+        + ring_points(-0.65753526, 12, 0.0)
     )
     assert len(pts) == 36
     return pair_lengths(pts)
@@ -145,7 +137,7 @@ def _d12h_36() -> list[float]:
 
 def _d18d_36() -> list[float]:
     """Octadecagonal antiprism D_18d (18 + 18 = 36)."""
-    pts = _ring(0.45898949, 18, 0.0) + _ring(-0.45898949, 18, math.pi / 18.0)
+    pts = ring_points(0.45898949, 18, 0.0) + ring_points(-0.45898949, 18, math.pi / 18.0)
     assert len(pts) == 36
     return pair_lengths(pts)
 

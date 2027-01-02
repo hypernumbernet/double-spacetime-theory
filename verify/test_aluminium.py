@@ -15,6 +15,10 @@ import math
 
 import pytest
 
+from calc.atomic_observables import (
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_null_radius
 from verify.signed_channel import (
@@ -61,13 +65,6 @@ def _al(mass_u: float) -> tuple[float, float, float, float]:
     return bare_nucleus(CD, mass_u, Z, _binding())
 
 
-def _overlap3s(x: float) -> float:
-    return (
-        1 + x + (7 / 15) * x**2 + (2 / 15) * x**3 + (2 / 75) * x**4
-        + (1 / 225) * x**5 + (1 / 1575) * x**6
-    ) * math.exp(-x)
-
-
 def _overlap3p_pi(x: float) -> float:
     return (
         1 + x + (34 / 75) * x**2 + (3 / 25) * x**3 + (31 / 1575) * x**4 + (1 / 525) * x**5
@@ -81,29 +78,17 @@ def _overlap3p_sig(x: float) -> float:
     ) * math.exp(-x)
 
 
-def _ring(height: float, n_side: int, twist: float) -> list[tuple[float, float, float]]:
-    radius = math.sqrt(1.0 - height * height)
-    return [
-        (
-            radius * math.cos(twist + k * 2 * math.pi / n_side),
-            radius * math.sin(twist + k * 2 * math.pi / n_side),
-            height,
-        )
-        for k in range(n_side)
-    ]
-
-
 def _c4v_lengths() -> list[float]:
     """Capped staggered squares at the printed heights, twists ``0, π/4, π/2``."""
     heights = (0.5429435, -0.0619618, -0.7306043)
     points = [(0.0, 0.0, 1.0)]
     for index, height in enumerate(heights):
-        points.extend(_ring(height, 4, index * math.pi / 4))
+        points.extend(ring_points(height, 4, index * math.pi / 4))
     return pair_lengths(points)
 
 
 def _c6v_lengths(h1: float, h2: float) -> list[float]:
-    points = [(0.0, 0.0, 1.0), *_ring(h1, 6, 0.0), *_ring(-h2, 6, math.pi / 6)]
+    points = [(0.0, 0.0, 1.0), *ring_points(h1, 6, 0.0), *ring_points(-h2, 6, math.pi / 6)]
     return pair_lengths(points)
 
 
@@ -285,7 +270,7 @@ def test_overlaps_rotors_and_metal() -> None:
         (2.466e-10, 1.1937, 0.8562, 0.4298, 0.1681, 0.4948),
     ):
         bond = bond_m / A0
-        assert_abs_close(_overlap3s(zeta_s * bond), s_s, abs_tol=5e-5)
+        assert_abs_close(slater_ns_overlap(3, zeta_s * bond), s_s, abs_tol=5e-5)
         assert_abs_close(_overlap3p_sig(zeta_p * bond), s_sig, abs_tol=5e-5)
         assert_abs_close(_overlap3p_pi(zeta_p * bond), s_pi, abs_tol=5e-5)
     w = (203 / 16) * (2.701e-10 / A0)

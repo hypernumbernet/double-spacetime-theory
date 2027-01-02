@@ -12,6 +12,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.constants import load_codata
 from calc.core import channel_null_radius
 from verify.tolerances import assert_abs_close
@@ -183,13 +184,6 @@ def _metal_prime(rs: float, rc: float) -> float:
     kin = 0.3 * (9 * math.pi / 4) ** (2 / 3)
     ex = (3 / (4 * math.pi)) * (9 * math.pi / 4) ** (1 / 3) + 1.79175 * (4 ** (2 / 3)) / 2
     return -2 * kin / rs**3 + ex / rs**2 - 4.5 * rc**2 / rs**4 + 0.44 / (rs + 7.8) ** 2
-
-
-def _overlap3s(x: float) -> float:
-    return (
-        1 + x + (7 / 15) * x**2 + (2 / 15) * x**3 + (2 / 75) * x**4
-        + (1 / 225) * x**5 + (1 / 1575) * x**6
-    ) * math.exp(-x)
 
 
 def _overlap3p_pi(x: float) -> float:
@@ -424,10 +418,10 @@ def test_empty_core_metal_minimum_and_diamond() -> None:
 def test_si2_slater_overlaps_and_silane_rotor() -> None:
     r_x = 2.246e-10 / A0
     r_d = 2.155e-10 / A0
-    assert_abs_close(_overlap3s(1.5695 * r_x), 0.2994, abs_tol=5e-5)
+    assert_abs_close(slater_ns_overlap(3, 1.5695 * r_x), 0.2994, abs_tol=5e-5)
     assert_abs_close(_overlap3p_sig(1.2474 * r_x), 0.3660, abs_tol=5e-5)
     assert_abs_close(_overlap3p_pi(1.2474 * r_x), 0.3022, abs_tol=5e-5)
-    assert_abs_close(_overlap3s(1.5695 * r_d), 0.3292, abs_tol=5e-5)
+    assert_abs_close(slater_ns_overlap(3, 1.5695 * r_d), 0.3292, abs_tol=5e-5)
     assert_abs_close(_overlap3p_sig(1.2474 * r_d), 0.3494, abs_tol=5e-5)
     assert_abs_close(_overlap3p_pi(1.2474 * r_d), 0.3301, abs_tol=5e-5)
     assert_abs_close(_overlap3p_sig(1.408 * r_x), 0.3851, abs_tol=5e-5)

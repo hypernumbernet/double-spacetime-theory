@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import ring_points
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -71,18 +72,6 @@ def _ge74() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 73.921177761, 32, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _ih_pentakis_32() -> list[float]:
     """Exact icosahedral I_h pentakis dodecahedron (12 + 20 = 32), global Thomson minimizer."""
     phi = (1.0 + math.sqrt(5.0)) / 2.0
@@ -114,10 +103,10 @@ def _d4d_32() -> list[float]:
     """Four-octagon staggered stack D_4d (8 + 8 + 8 + 8 = 32)."""
     z1, z2 = 0.76373666, 0.25341800
     pts = (
-        _ring(z1, 8, 0.0)
-        + _ring(z2, 8, math.pi / 8.0)
-        + _ring(-z2, 8, 0.0)
-        + _ring(-z1, 8, math.pi / 8.0)
+        ring_points(z1, 8, 0.0)
+        + ring_points(z2, 8, math.pi / 8.0)
+        + ring_points(-z2, 8, 0.0)
+        + ring_points(-z1, 8, math.pi / 8.0)
     )
     assert len(pts) == 32
     return pair_lengths(pts)
@@ -127,9 +116,9 @@ def _d10h_32() -> list[float]:
     """Bicapped triple decagon D_10h (2 + 10 + 10 + 10 = 32)."""
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(0.63191044, 10, 0.0)
-        + _ring(0.0, 10, math.pi / 10.0)
-        + _ring(-0.63191044, 10, 0.0)
+        + ring_points(0.63191044, 10, 0.0)
+        + ring_points(0.0, 10, math.pi / 10.0)
+        + ring_points(-0.63191044, 10, 0.0)
     )
     assert len(pts) == 32
     return pair_lengths(pts)
@@ -139,8 +128,8 @@ def _d15d_32() -> list[float]:
     """Bicapped pentadecagonal antiprism D_15d (2 + 15 + 15 = 32)."""
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(0.44615922, 15, 0.0)
-        + _ring(-0.44615922, 15, math.pi / 15.0)
+        + ring_points(0.44615922, 15, 0.0)
+        + ring_points(-0.44615922, 15, math.pi / 15.0)
     )
     assert len(pts) == 32
     return pair_lengths(pts)
@@ -148,7 +137,7 @@ def _d15d_32() -> list[float]:
 
 def _d16d_32() -> list[float]:
     """Uncapped hexadecagonal antiprism D_16d (16 + 16 = 32)."""
-    pts = _ring(0.46525820, 16, 0.0) + _ring(-0.46525820, 16, math.pi / 16.0)
+    pts = ring_points(0.46525820, 16, 0.0) + ring_points(-0.46525820, 16, math.pi / 16.0)
     assert len(pts) == 32
     return pair_lengths(pts)
 

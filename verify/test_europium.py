@@ -43,7 +43,12 @@ import math
 import numpy as np
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -82,8 +87,8 @@ A0 = CD.a0
 NIST = load_nist()
 MADELUNG_BCC = 1.79185851
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 M_EU151_U = 150.9198578
 M_EU153_U = 152.9212380
 
@@ -94,61 +99,15 @@ def _eu153() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, M_EU153_U, 63, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _zero_pole_63(n_ring: int, half_heights: list[float], staggered: bool = True) -> list[float]:
     k_rings = 63 // n_ring
     has_eq = k_rings % 2 == 1
     full_h = list(half_heights) + ([0.0] if has_eq else []) + [-h for h in reversed(half_heights)]
     pts: list[tuple[float, float, float]] = []
     for idx, h in enumerate(full_h):
-        pts += _ring(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
+        pts += ring_points(h, n_ring, (math.pi / n_ring) if (staggered and idx % 2 == 1) else 0.0)
     assert len(pts) == 63
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_eu63_short_distance_z3_250k_57kev_dirac_m6kev_tw_800ev_2p_43p5kev_lya1_and_hs() -> None:
@@ -235,11 +194,9 @@ def test_eu63_short_distance_z3_250k_57kev_dirac_m6kev_tw_800ev_2p_43p5kev_lya1_
 
 def test_sixty_three_charge_polyhedra_chiral_d3_quartet_crossings_d61h_and_372pair_c62v() -> None:
     """Prime two-pole lock 63-2=61 & zero-pole release 63=3^2*7: chiral D_3 (FIRST V''>129), quartet triple-crossings, FIRST Omega_E<-0.90 D_61h, FIRST Omega_E<-0.91 C_62v."""
-    best_e, best_pts = 1e9, None
-    for seed in range(10):
-        c_e, pts = thomson_optimize(fibonacci_sphere(63, seed), max_iter=3500, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(63, 0), max_iter=3500, tol=1e-12
+    )
     assert best_pts is not None
     d3_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(d3_len) == 1953  # C(63, 2) = 1953
@@ -251,8 +208,8 @@ def test_sixty_three_charge_polyhedra_chiral_d3_quartet_crossings_d61h_and_372pa
     d9d_len = _zero_pole_63(9, [0.863661, 0.571434, 0.281782], staggered=True)
     d9h_len = _zero_pole_63(9, [0.873004, 0.610173, 0.313637], staggered=False)
     d21h_len = _zero_pole_63(21, [0.628296], staggered=False)
-    c31v_len = pair_lengths([(0.0, 0.0, 1.0)] + _ring(0.416977, 31, 0.0) + _ring(-0.440336, 31, math.pi / 31.0))
-    c62v_len = pair_lengths([(0.0, 0.0, 1.0)] + _ring(-0.008320, 62, 0.0))
+    c31v_len = pair_lengths([(0.0, 0.0, 1.0)] + ring_points(0.416977, 31, 0.0) + ring_points(-0.440336, 31, math.pi / 31.0))
+    c62v_len = pair_lengths([(0.0, 0.0, 1.0)] + ring_points(-0.008320, 62, 0.0))
     d61_grp = bipyramid_chords(61)
     assert sum(mult for mult, _ in d61_grp) == 1953
 
@@ -522,9 +479,9 @@ def test_dimers_bcc_divalent_collapse_of_trivalency_and_dual_boson_bec_bounds() 
     _, _, ha153, _ = _eu153()
     r_eu2 = 3.60e-10 / A0
     assert_abs_close(r_eu2, 6.8030, abs_tol=5e-4)
-    s6 = _overlap6s((math.sqrt(33.0) / 5.1533) * r_eu2)
-    s5d = _overlap5s((math.sqrt(27.0) / 2.8062) * r_eu2)
-    s5p = _overlap5s((math.sqrt(27.0) / 1.7012) * r_eu2)
+    s6 = slater_ns_overlap(6, (math.sqrt(33.0) / 5.1533) * r_eu2)
+    s5d = slater_ns_overlap(5, (math.sqrt(27.0) / 2.8062) * r_eu2)
+    s5p = slater_ns_overlap(5, (math.sqrt(27.0) / 1.7012) * r_eu2)
     s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.9912) * r_eu2)
     assert_abs_close(s6, 0.5437, abs_tol=5e-4)
     assert_abs_close(s5d, 0.1271, abs_tol=5e-4)

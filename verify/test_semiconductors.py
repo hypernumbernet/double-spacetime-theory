@@ -141,11 +141,14 @@ def test_classical_skeleton_radial_stiffness_and_zincblende() -> None:
             assert_abs_close(math.degrees(math.acos(cos_th)), 109.4712206, abs_tol=1e-5)
 
     # Symbolic radial stiffness S(r) = (1/r^2) dkappa/dr = 4 ell/r^4 - (84/5) ell^2/r^5 + O(ell^3/r^6)
-    u = sp.symbols("u", positive=True, real=True)
-    b = sp.sqrt(2) * sp.asinh(sp.sqrt(u))
-    kappa_u = sp.cos(b) ** 2 * sp.sin(2 * b) / (sp.sqrt(2) * sp.sinh(sp.sqrt(2) * b))
-    # Since u = ell/r, d/dr = (-u^2/ell) d/du and 1/r^2 = u^2/ell^2, so ell^3 * S(r) = -u^4 dkappa/du
-    s_lead = sp.series(-(u**4) * sp.diff(kappa_u, u), u, 0, 6).removeO()
+    # Substitute u = t^2 (t = sqrt(u) > 0) so the expansion is analytic at t = 0:
+    # dkappa/du = (1 / (2 t)) dkappa/dt => ell^3 S(r) = -u^4 dkappa/du = -(t^7 / 2) dkappa/dt.
+    t = sp.symbols("t", positive=True, real=True)
+    u = t**2
+    b = sp.sqrt(2) * sp.asinh(t)
+    kappa_t = sp.cos(b) ** 2 * sp.sin(2 * b) / (sp.sqrt(2) * sp.sinh(sp.sqrt(2) * b))
+    dk_dt = sp.diff(sp.series(kappa_t, t, 0, 6).removeO(), t)
+    s_lead = sp.expand(-(t**7) * dk_dt / 2)
     assert sp.simplify(s_lead - (4 * u**4 - sp.Rational(84, 5) * u**5)) == 0
 
     # Zincblende two-shell restoration: N1 = 4 (k1 = 3, opposite charge), N2 = 12 (k2 = 8, like charge)

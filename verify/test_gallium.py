@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import ring_points
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -69,25 +70,13 @@ def _ga69() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 68.925573528, 31, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _c3v_thomson_31() -> list[float]:
     """Global C_3v Coulomb Thomson minimizer for prime N=31 (1 + 6x3 + 2x6 = 31)."""
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
     for z in (0.73507666, 0.13800428, -0.90833949):
-        pts.extend(_ring(z, 3, 0.0))
+        pts.extend(ring_points(z, 3, 0.0))
     for z in (0.78709982, -0.16779882, -0.72878023):
-        pts.extend(_ring(z, 3, math.pi / 3.0))
+        pts.extend(ring_points(z, 3, math.pi / 3.0))
     for z, dp in ((0.31790168, 0.63769673), (-0.41166533, 0.36650089)):
         r = math.sqrt(1.0 - z * z)
         for k in range(3):
@@ -103,7 +92,7 @@ def _c5v_31() -> list[float]:
     zs = (0.78788443, 0.42860836, 0.16037686, -0.22715313, -0.48915706, -0.85854862)
     pts: list[tuple[float, float, float]] = [(0.0, 0.0, 1.0)]
     for k, z in enumerate(zs):
-        pts.extend(_ring(z, 5, (k % 2) * math.pi / 5.0))
+        pts.extend(ring_points(z, 5, (k % 2) * math.pi / 5.0))
     assert len(pts) == 31
     return pair_lengths(pts)
 
@@ -112,9 +101,9 @@ def _c10v_31() -> list[float]:
     """Monocapped triple decagon C_10v (1 + 10 + 10 + 10 = 31)."""
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(0.61988130, 10, 0.0)
-        + _ring(-0.03186953, 10, math.pi / 10.0)
-        + _ring(-0.67877511, 10, 0.0)
+        + ring_points(0.61988130, 10, 0.0)
+        + ring_points(-0.03186953, 10, math.pi / 10.0)
+        + ring_points(-0.67877511, 10, 0.0)
     )
     assert len(pts) == 31
     return pair_lengths(pts)
@@ -124,8 +113,8 @@ def _c15v_31() -> list[float]:
     """Monocapped pentadecagonal antiprism C_15v (1 + 15 + 15 = 31)."""
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(0.42977228, 15, 0.0)
-        + _ring(-0.48449778, 15, math.pi / 15.0)
+        + ring_points(0.42977228, 15, 0.0)
+        + ring_points(-0.48449778, 15, math.pi / 15.0)
     )
     assert len(pts) == 31
     return pair_lengths(pts)

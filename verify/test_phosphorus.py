@@ -12,6 +12,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.tolerances import assert_abs_close
@@ -216,13 +217,6 @@ def _metal_second(rs: float, rc: float, madelung: float = 1.79175) -> float:
     kin = 0.3 * (9 * math.pi / 4) ** (2 / 3)
     ex = (3 / (4 * math.pi)) * (9 * math.pi / 4) ** (1 / 3) + madelung * (5 ** (2 / 3)) / 2
     return 6 * kin / rs**4 - 2 * ex / rs**3 + 18 * rc**2 / rs**5 - 0.88 / (rs + 7.8) ** 3
-
-
-def _overlap3s(x: float) -> float:
-    return (
-        1 + x + (7 / 15) * x**2 + (2 / 15) * x**3 + (2 / 75) * x**4
-        + (1 / 225) * x**5 + (1 / 1575) * x**6
-    ) * math.exp(-x)
 
 
 def _overlap3p_pi(x: float) -> float:
@@ -561,7 +555,7 @@ def test_overlaps_rotors_and_energy_order() -> None:
     def arg(zeta: float, angstrom: float) -> float:
         return zeta * (angstrom * 1e-10 / A0)
 
-    assert_abs_close(_overlap3s(arg(1.7937, 1.8934)), 0.3263, abs_tol=1e-4)
+    assert_abs_close(slater_ns_overlap(3, arg(1.7937, 1.8934)), 0.3263, abs_tol=1e-4)
     assert_abs_close(_overlap3p_sig(arg(1.4797, 1.8934)), 0.3659, abs_tol=2e-4)
     assert_abs_close(_overlap3p_pi(arg(1.4797, 1.8934)), 0.3023, abs_tol=2e-4)
     assert_abs_close(_overlap3p_sig(arg(1.6367, 1.8934)), 0.3850, abs_tol=5e-5)

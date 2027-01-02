@@ -39,6 +39,10 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    ring_points,
+)
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -72,7 +76,7 @@ NIST = load_nist()
 MADELUNG_FCC = 1.79174723
 MADELUNG_BCC = 1.79185851
 MADELUNG_SC = 1.76011888
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
+CM_TO_EV = cm_to_ev(CD)
 EPS0 = 1.0 / (CD.mu_0 * CD.c_light**2)
 
 
@@ -88,28 +92,16 @@ def _br81() -> tuple[float, float, float, float]:
     return bare_nucleus(CD, 80.9162906, 35, binding)
 
 
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2 * math.pi * k / n),
-            rho * math.sin(phase + 2 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
-
-
 def _d5h_35() -> list[float]:
     """Uncapped seven-pentagon stack D_5h (7 x 5 = 35)."""
     pts = (
-        _ring(0.87487386, 5, 0.0)
-        + _ring(-0.87487386, 5, 0.0)
-        + _ring(0.55787803, 5, math.pi / 5.0)
-        + _ring(-0.55787803, 5, math.pi / 5.0)
-        + _ring(0.30430844, 5, 0.0)
-        + _ring(-0.30430844, 5, 0.0)
-        + _ring(0.0, 5, math.pi / 5.0)
+        ring_points(0.87487386, 5, 0.0)
+        + ring_points(-0.87487386, 5, 0.0)
+        + ring_points(0.55787803, 5, math.pi / 5.0)
+        + ring_points(-0.55787803, 5, math.pi / 5.0)
+        + ring_points(0.30430844, 5, 0.0)
+        + ring_points(-0.30430844, 5, 0.0)
+        + ring_points(0.0, 5, math.pi / 5.0)
     )
     assert len(pts) == 35
     return pair_lengths(pts)
@@ -118,11 +110,11 @@ def _d5h_35() -> list[float]:
 def _d7h_35() -> list[float]:
     """Uncapped five-heptagon stack D_7h (5 x 7 = 35)."""
     pts = (
-        _ring(0.81570672, 7, 0.0)
-        + _ring(-0.81570672, 7, 0.0)
-        + _ring(0.39540305, 7, math.pi / 7.0)
-        + _ring(-0.39540305, 7, math.pi / 7.0)
-        + _ring(0.0, 7, 0.0)
+        ring_points(0.81570672, 7, 0.0)
+        + ring_points(-0.81570672, 7, 0.0)
+        + ring_points(0.39540305, 7, math.pi / 7.0)
+        + ring_points(-0.39540305, 7, math.pi / 7.0)
+        + ring_points(0.0, 7, 0.0)
     )
     assert len(pts) == 35
     return pair_lengths(pts)
@@ -132,9 +124,9 @@ def _d11h_35() -> list[float]:
     """Bicapped triple hendecagon D_11h (1 + 3 x 11 + 1 = 35)."""
     pts = (
         [(0.0, 0.0, 1.0), (0.0, 0.0, -1.0)]
-        + _ring(0.63048571, 11, 0.0)
-        + _ring(-0.63048571, 11, 0.0)
-        + _ring(0.0, 11, math.pi / 11.0)
+        + ring_points(0.63048571, 11, 0.0)
+        + ring_points(-0.63048571, 11, 0.0)
+        + ring_points(0.0, 11, math.pi / 11.0)
     )
     assert len(pts) == 35
     return pair_lengths(pts)
@@ -144,8 +136,8 @@ def _c17v_35() -> list[float]:
     """Monocapped heptadecagonal antiprism C_17v (1 + 17 + 17 = 35)."""
     pts = (
         [(0.0, 0.0, 1.0)]
-        + _ring(0.42847011, 17, 0.0)
-        + _ring(-0.47571728, 17, math.pi / 17.0)
+        + ring_points(0.42847011, 17, 0.0)
+        + ring_points(-0.47571728, 17, math.pi / 17.0)
     )
     assert len(pts) == 35
     return pair_lengths(pts)

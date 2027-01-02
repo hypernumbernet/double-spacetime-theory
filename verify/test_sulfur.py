@@ -14,6 +14,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
 from verify.signed_channel import (
@@ -93,13 +94,6 @@ def _octagonal(height: float, twist: float) -> list[float]:
         pts.append((rho * math.cos(angle), rho * math.sin(angle), height))
         pts.append((rho * math.cos(twist + angle), rho * math.sin(twist + angle), -height))
     return pair_lengths(pts)
-
-
-def _overlap3s(x: float) -> float:
-    return (
-        1 + x + (7 / 15) * x**2 + (2 / 15) * x**3 + (2 / 75) * x**4
-        + (1 / 225) * x**5 + (1 / 1575) * x**6
-    ) * math.exp(-x)
 
 
 def _overlap3p_pi(x: float) -> float:

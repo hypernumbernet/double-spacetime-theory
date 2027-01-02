@@ -16,6 +16,7 @@ import numpy as np
 from calc.constants import Codata2018
 from calc.core import SQRT2
 from calc.numerics import brent_root, golden_minimize
+from calc.thomson_scaling import bipyramid_chord_groups as bipyramid_chords
 
 Number = float
 
@@ -94,23 +95,6 @@ def pair_lengths(points: list[tuple[float, float, float]]) -> list[float]:
         for pj in points[i + 1 :]:
             lengths.append(math.dist(pi, pj))
     return lengths
-
-
-def bipyramid_chords(n_eq: int) -> list[tuple[int, float]]:
-    """Closed chords of an ``n_eq``-gonal bipyramid on the unit sphere.
-
-    Equatorial steps run through ``j = 1, …, floor((n-1)/2)``. An even polygon
-    replaces the final step by ``n/2`` diameters of length 2.
-    """
-    chords = [(1, 2.0), (2 * n_eq, SQRT2)]
-    last = n_eq // 2
-    for step in range(1, last):
-        chords.append((n_eq, 2 * math.sin(step * math.pi / n_eq)))
-    if n_eq % 2 == 0:
-        chords.append((n_eq // 2, 2.0))
-    else:
-        chords.append((n_eq, 2 * math.sin(last * math.pi / n_eq)))
-    return chords
 
 
 def energy_groups(x: float, chords: list[tuple[int, float]], z: int) -> float:

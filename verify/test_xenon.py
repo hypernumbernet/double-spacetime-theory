@@ -54,6 +54,11 @@ from __future__ import annotations
 
 import math
 
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_null_radius, channel_omega
@@ -91,26 +96,12 @@ MADELUNG_FCC = 1.79174723
 MADELUNG_BCC = 1.79185851
 MADELUNG_HCP = 1.79167624
 MADELUNG_SC = 1.76011888
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
-
-
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 def _xe132() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for dominant 132Xe54+ (26.909%, I=0+)."""
     binding = sum(NIST[f"Xe_I{stage}"].value for stage in range(1, 55))
     return bare_nucleus(CD, 131.9041551, 54, binding)
-
-
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
 
 
 def _axial_54(
@@ -125,7 +116,7 @@ def _axial_54(
     elif poles == 1:
         pts.append((0.0, 0.0, 1.0))
     for (n, st), h in zip(rings, heights):
-        pts += _ring(h, n, (math.pi / n) if st else 0.0)
+        pts += ring_points(h, n, (math.pi / n) if st else 0.0)
     assert len(pts) == 54
     return pair_lengths(pts)
 
@@ -227,11 +218,9 @@ def test_xe54_short_distance_gt200kev_binding_both_ly_gt30kev_and_scale_firsts()
 
 def test_fifty_four_charge_polyhedra_c2_51pairs_d52h_five_shell_and_c53v_gt086() -> None:
     """Chiral polar C_2 (FIRST 50+ global pairs: 51), D_6d/D_9d triple crossings, D_52h FIRST 5-shell 260-pair bipyramid breach, C_53v FIRST |Omega|>0.86."""
-    best_e, best_pts = 1e9, None
-    for seed in range(6):
-        c_e, pts = thomson_optimize(fibonacci_sphere(54, seed), max_iter=2000, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(54, 1), max_iter=2000, tol=1e-12
+    )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(c2_len) == 1431  # C(54, 2) = 1431

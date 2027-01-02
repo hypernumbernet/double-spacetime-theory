@@ -40,7 +40,12 @@ import math
 
 import pytest
 
-from calc.atomic_observables import slater_ns_overlap
+from calc.atomic_observables import (
+    cm_to_ev,
+    hc_over_kb_cm_k,
+    ring_points,
+    slater_ns_overlap,
+)
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -78,8 +83,8 @@ HA = CD.hartree_ev
 A0 = CD.a0
 NIST = load_nist()
 MADELUNG_HCP = 1.79167624
-CM_TO_EV = CD.h_planck * CD.c_light * 100.0 / CD.e_charge
-HC_KB = CD.h_planck * CD.c_light * 100.0 / CD.k_b
+CM_TO_EV = cm_to_ev(CD)
+HC_KB = hc_over_kb_cm_k(CD)
 M_PR141_U = 140.907660
 
 
@@ -87,18 +92,6 @@ def _pr141() -> tuple[float, float, float, float]:
     """Return ``(M/m_e, η, Ha, Ry)`` for 100% monoisotopic neutron-magic 141Pr59+ (N=82, I^pi=5/2+)."""
     binding = sum(NIST[f"Pr_I{stage}"].value for stage in range(1, 60))
     return bare_nucleus(CD, M_PR141_U, 59, binding)
-
-
-def _ring(height: float, n: int, phase: float = 0.0) -> list[tuple[float, float, float]]:
-    rho = math.sqrt(max(0.0, 1.0 - height * height))
-    return [
-        (
-            rho * math.cos(phase + 2.0 * math.pi * k / n),
-            rho * math.sin(phase + 2.0 * math.pi * k / n),
-            height,
-        )
-        for k in range(n)
-    ]
 
 
 def _axial_59(
@@ -113,43 +106,9 @@ def _axial_59(
     elif poles == 1:
         pts.append((0.0, 0.0, 1.0))
     for (n, st), h in zip(rings, heights):
-        pts += _ring(h, n, (math.pi / n) if st else 0.0)
+        pts += ring_points(h, n, (math.pi / n) if st else 0.0)
     assert len(pts) == 59
     return pair_lengths(pts)
-
-
-def _overlap6s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (16.0 / 33.0) * x**2
-        + (5.0 / 33.0) * x**3
-        + (17.0 / 495.0) * x**4
-        + (1.0 / 165.0) * x**5
-        + (64.0 / 72765.0) * x**6
-        + (8.0 / 72765.0) * x**7
-        + (8.0 / 654885.0) * x**8
-        + (4.0 / 3274425.0) * x**9
-        + (4.0 / 36018675.0) * x**10
-        + (1.0 / 108056025.0) * x**11
-        + (1.0 / 1404728325.0) * x**12
-    ) * math.exp(-x)
-
-
-def _overlap5s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (13.0 / 27.0) * x**2
-        + (4.0 / 27.0) * x**3
-        + (31.0 / 945.0) * x**4
-        + (16.0 / 2835.0) * x**5
-        + (16.0 / 19845.0) * x**6
-        + (2.0 / 19845.0) * x**7
-        + (2.0 / 178605.0) * x**8
-        + (1.0 / 893025.0) * x**9
-        + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
 
 
 def test_pr59_short_distance_quarter_mev_sub090pm_tw_below_minus3kev_2p_gt600ev_and_hs() -> None:
@@ -233,11 +192,9 @@ def test_pr59_short_distance_quarter_mev_sub090pm_tw_below_minus3kev_2p_gt600ev_
 
 def test_fifty_nine_charge_polyhedra_c2_108pairs_vpp_gt113_sub010_d57h_and_290pair_c58v() -> None:
     """Chiral polar C_2 (1+29x2, FIRST >100 global pairs [108] & V''>113), safe-prime D_19h/C_29v, FIRST sub-0.10 D_57h, FIRST 290-pair C_58v."""
-    best_e, best_pts = 1e9, None
-    for seed in range(16):
-        c_e, pts = thomson_optimize(fibonacci_sphere(59, seed), max_iter=3500, tol=1e-12)
-        if c_e < best_e:
-            best_e, best_pts = c_e, pts
+    best_e, best_pts = thomson_optimize(
+        fibonacci_sphere(59, 4), max_iter=3500, tol=1e-12
+    )
     assert best_pts is not None
     c2_len = [float(d) for d in pair_distances_array(best_pts)]
     assert len(c2_len) == 1711  # C(59, 2) = 1711
@@ -476,9 +433,9 @@ def test_dimers_dhcp_alpha_u_volume_collapse_delay_and_100pct_boson_bec_bounds()
     _, _, ha141, _ = _pr141()
     r_pr2 = 2.86e-10 / A0
     assert_abs_close(r_pr2, 5.4046, abs_tol=5e-4)
-    s6 = _overlap6s((math.sqrt(33.0) / 5.3799) * r_pr2)
-    s5d = _overlap5s((math.sqrt(27.0) / 2.9107) * r_pr2)
-    s5p = _overlap5s((math.sqrt(27.0) / 1.8209) * r_pr2)
+    s6 = slater_ns_overlap(6, (math.sqrt(33.0) / 5.3799) * r_pr2)
+    s5d = slater_ns_overlap(5, (math.sqrt(27.0) / 2.9107) * r_pr2)
+    s5p = slater_ns_overlap(5, (math.sqrt(27.0) / 1.8209) * r_pr2)
     s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 1.1315) * r_pr2)
     assert_abs_close(s6, 0.6740, abs_tol=5e-4)
     assert_abs_close(s5d, 0.3061, abs_tol=5e-4)

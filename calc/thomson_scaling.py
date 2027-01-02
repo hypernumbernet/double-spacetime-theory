@@ -452,29 +452,35 @@ def caspar_klug_vertices(h: int, k: int) -> np.ndarray:
     return arr
 
 
+def _thomson_energy_and_inv_d(X: np.ndarray) -> tuple[float, np.ndarray]:
+    """Fast Coulomb energy and off-diagonal ``1/d`` matrix on ``S²``."""
+    dist2 = 2.0 - 2.0 * (X @ X.T)
+    np.fill_diagonal(dist2, 1.0)
+    np.maximum(dist2, 1e-30, out=dist2)
+    inv_d = 1.0 / np.sqrt(dist2)
+    np.fill_diagonal(inv_d, 0.0)
+    return 0.5 * float(inv_d.sum()), inv_d
+
+
 def _thomson_energy_only(X: np.ndarray) -> float:
     """Fast Coulomb energy on ``S²`` using ``||x_i - x_j||² = 2 - 2 x_i·x_j``."""
-    dist2 = 2.0 - 2.0 * (X @ X.T)
-    np.fill_diagonal(dist2, 1.0)
-    np.maximum(dist2, 1e-30, out=dist2)
-    inv_d = 1.0 / np.sqrt(dist2)
-    np.fill_diagonal(inv_d, 0.0)
-    return 0.5 * float(inv_d.sum())
+    energy, _ = _thomson_energy_and_inv_d(X)
+    return energy
 
 
-def thomson_energy_and_grad(X: np.ndarray) -> tuple[float, np.ndarray]:
-    """Coulomb energy and tangent-plane gradient on ``S²``."""
-    dist2 = 2.0 - 2.0 * (X @ X.T)
-    np.fill_diagonal(dist2, 1.0)
-    np.maximum(dist2, 1e-30, out=dist2)
-    inv_d = 1.0 / np.sqrt(dist2)
-    np.fill_diagonal(inv_d, 0.0)
-    energy = 0.5 * float(inv_d.sum())
+def _thomson_grad_from_inv_d(X: np.ndarray, inv_d: np.ndarray) -> np.ndarray:
+    """Tangent-plane gradient on ``S²`` from precomputed off-diagonal ``1/d``."""
     inv_d3 = inv_d * inv_d * inv_d
     # Since -(sum_j inv_d3_ij) X_i is purely radial, tangent projection depends only on inv_d3 @ X.
     grad = inv_d3 @ X
     grad -= np.einsum("ij,ij->i", grad, X)[:, None] * X
-    return energy, grad
+    return grad
+
+
+def thomson_energy_and_grad(X: np.ndarray) -> tuple[float, np.ndarray]:
+    """Coulomb energy and tangent-plane gradient on ``S²``."""
+    energy, inv_d = _thomson_energy_and_inv_d(X)
+    return energy, _thomson_grad_from_inv_d(X, inv_d)
 
 
 def _tangent_frame(X: np.ndarray) -> np.ndarray:
@@ -583,14 +589,14 @@ def thomson_optimize(X0: np.ndarray, max_iter: int = 800, tol: float = 1e-11) ->
 
         s = min(step, 0.25 / (gnorm + 1e-12))
         X_new = _normalize_rows(X - s * g)
-        e_new = _thomson_energy_only(X_new)
+        e_new, inv_d_new = _thomson_energy_and_inv_d(X_new)
         bt = 0
         while e_new > e and bt < 12:
             s *= 0.5
             X_new = _normalize_rows(X - s * g)
-            e_new = _thomson_energy_only(X_new)
+            e_new, inv_d_new = _thomson_energy_and_inv_d(X_new)
             bt += 1
-        e_new, g_new = thomson_energy_and_grad(X_new)
+        g_new = _thomson_grad_from_inv_d(X_new, inv_d_new)
         dX = X_new - X
         dG = g_new - g
         denom = float(np.sum(dX * dG))
