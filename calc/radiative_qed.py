@@ -543,14 +543,17 @@ def evaluate_dhf_radiative_qed(
     a_e_order: int = 1,
 ) -> RadiativeDHFReport:
     """Evaluate 4c Uehling VP and self-interaction-free 4c Schwinger AMM on any :class:`DHFResult`."""
-    r0 = min(1e-7, 1e-6 / max(1, res.z))
-    grid = RadialGrid.create(r_max=r_max, r0=r0, n_panels=n_panels, order=8)
     first_orb = next(iter(res.orbitals.values()))
-    if len(first_orb.P) != len(grid.r):
-        raise ValueError(
-            f"Grid length mismatch ({len(grid.r)} vs orbital {len(first_orb.P)}); "
-            "pass the same n_panels and r_max used in solve_dhf."
-        )
+    if res.grid is not None and len(res.grid.r) == len(first_orb.P):
+        grid = res.grid
+    else:
+        r0 = min(1e-7, 1e-6 / max(1, res.z))
+        grid = RadialGrid.create(r_max=r_max, r0=r0, n_panels=n_panels, order=8)
+        if len(first_orb.P) != len(grid.r):
+            raise ValueError(
+                f"Grid length mismatch ({len(grid.r)} vs orbital {len(first_orb.P)}); "
+                "pass the same n_panels and r_max used in solve_dhf."
+            )
     r, w = grid.r, grid.w
     v_u = uehling_potential(r, res.z, res.c_light)
     a_e = schwinger_a_e(1.0 / res.c_light, order=a_e_order)
@@ -622,6 +625,7 @@ def fine_structure_doublet_qed_cm(
         n_panels=n_panels,
         r_max=r_max,
         compute_x2c=False,
+        initial_fock=r_lo.fock_matrices,
     )
     q_lo = evaluate_dhf_radiative_qed(r_lo, n_panels=n_panels, r_max=r_max, a_e_order=a_e_order)
     q_hi = evaluate_dhf_radiative_qed(r_hi, n_panels=n_panels, r_max=r_max, a_e_order=a_e_order)

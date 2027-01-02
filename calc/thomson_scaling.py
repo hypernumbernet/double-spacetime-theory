@@ -14,6 +14,7 @@ and signed time factor ``Ω(r) = cos β(r)`` (never ``|cos β|``).
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 import math
 from typing import Callable
 
@@ -27,6 +28,7 @@ from calc.core import (
     channel_omega,
     kappa,
 )
+from calc.numerics import brent_root, golden_minimize
 
 R0_NULL: float = channel_null_radius(1.0, 0)
 R0_EQ: float = channel_eq_radius(1.0, 0)
@@ -159,21 +161,8 @@ def pair_vpp(r: float) -> float:
 
 
 def bisect_root(func: Callable[[float], float], lo: float, hi: float, tol: float = 1e-13) -> float:
-    """Bisection root finder on a sign-changing bracket ``[lo, hi]``."""
-    flo = func(lo)
-    fhi = func(hi)
-    if flo * fhi > 0.0:
-        raise ValueError(f"No sign change on [{lo}, {hi}]: f(lo)={flo}, f(hi)={fhi}")
-    for _ in range(100):
-        mid = 0.5 * (lo + hi)
-        if hi - lo < tol:
-            return mid
-        fmid = func(mid)
-        if flo * fmid <= 0.0:
-            hi = mid
-        else:
-            lo, flo = mid, fmid
-    return 0.5 * (lo + hi)
+    """Root finder on a sign-changing bracket ``[lo, hi]`` (Brent's method)."""
+    return brent_root(func, lo, hi, tol=tol)
 
 
 def golden_extremum(
@@ -184,25 +173,11 @@ def golden_extremum(
     maximize: bool = False,
     tol: float = 1e-11,
 ) -> tuple[float, float]:
-    """Golden-section minimizer (or maximizer) on a unimodal interval ``[lo, hi]``."""
-    phi = (math.sqrt(5.0) - 1.0) / 2.0
-    sgn = -1.0 if maximize else 1.0
-    c = hi - phi * (hi - lo)
-    d = lo + phi * (hi - lo)
-    fc, fd = sgn * func(c), sgn * func(d)
-    for _ in range(90):
-        if hi - lo < tol:
-            break
-        if fc < fd:
-            hi, d, fd = d, c, fc
-            c = hi - phi * (hi - lo)
-            fc = sgn * func(c)
-        else:
-            lo, c, fc = c, d, fd
-            d = lo + phi * (hi - lo)
-            fd = sgn * func(d)
-    mid = 0.5 * (lo + hi)
-    return mid, func(mid)
+    """Bounded extremizer on a unimodal interval ``[lo, hi]`` (Brent parabolic-golden search)."""
+    if maximize:
+        xm, neg_val = golden_minimize(lambda x: -func(x), lo, hi, tol=tol)
+        return xm, -neg_val
+    return golden_minimize(func, lo, hi, tol=tol)
 
 
 def kernel_landmarks() -> KernelLandmarks:
@@ -291,22 +266,27 @@ def continuum_2d_equilibrium(gamma: float = 1.0, lo: float = 0.70, hi: float = 4
     )
 
 
-def continuum_1d_integral_kappa(x: float, n_lin: int = 80000, n_log: int = 20000) -> float:
-    """``I_{1D}(x) = (1 / (2 π)) ∫_0^π [κ(β(2 x sin(θ/2))) / (2 sin(θ/2))] dθ``."""
+@lru_cache(maxsize=16)
+def _ring_theta_grid(n_lin: int, n_log: int) -> tuple[np.ndarray, np.ndarray]:
     t1 = np.geomspace(1e-10, 0.05, n_log)
     t2 = np.linspace(0.05, math.pi, n_lin)
     t = np.concatenate([t1, t2[1:]])
     s = 2.0 * np.sin(0.5 * t)
+    t.setflags(write=False)
+    s.setflags(write=False)
+    return t, s
+
+
+def continuum_1d_integral_kappa(x: float, n_lin: int = 80000, n_log: int = 20000) -> float:
+    """``I_{1D}(x) = (1 / (2 π)) ∫_0^π [κ(β(2 x sin(θ/2))) / (2 sin(θ/2))] dθ``."""
+    t, s = _ring_theta_grid(n_lin, n_log)
     return float(np.trapezoid(_vec_kappa_from_r(s * x) / s, t) / (2.0 * math.pi))
 
 
 def continuum_1d_energy(x: float, gamma: float = 1.0, n_lin: int = 80000, n_log: int = 20000) -> float:
     """``U_{1D}(x; γ) = -γ v(x) + (1 / (2 π)) ∫_0^π v(2 x sin(θ/2)) dθ``."""
-    t1 = np.geomspace(1e-10, 0.05, n_log)
-    t2 = np.linspace(0.05, math.pi, n_lin)
-    t = np.concatenate([t1, t2[1:]])
-    r = 2.0 * x * np.sin(0.5 * t)
-    return -gamma * pair_v(x) + float(np.trapezoid(_vec_v_from_r(r), t) / (2.0 * math.pi))
+    t, s = _ring_theta_grid(n_lin, n_log)
+    return -gamma * pair_v(x) + float(np.trapezoid(_vec_v_from_r(s * x), t) / (2.0 * math.pi))
 
 
 def continuum_1d_equilibrium(gamma: float = 1.0) -> Continuum1DResult:
@@ -378,9 +358,9 @@ def _normalize_rows(X: np.ndarray) -> np.ndarray:
 
 def pair_distances_array(X: np.ndarray) -> np.ndarray:
     """All ``N(N-1)/2`` pairwise Euclidean chord lengths for points ``X`` on ``S²``."""
-    diff = X[:, None, :] - X[None, :, :]
-    dist = np.sqrt(np.einsum("ijk,ijk->ij", diff, diff))
-    return dist[np.triu_indices(X.shape[0], 1)]
+    sq = np.einsum("ij,ij->i", X, X)
+    dist2 = np.maximum(0.0, sq[:, None] + sq[None, :] - 2.0 * (X @ X.T))
+    return np.sqrt(dist2[np.triu_indices(X.shape[0], 1)])
 
 
 def platonic_vertices(n: int) -> np.ndarray:
@@ -472,38 +452,145 @@ def caspar_klug_vertices(h: int, k: int) -> np.ndarray:
     return arr
 
 
-def thomson_energy_and_grad(X: np.ndarray) -> tuple[float, np.ndarray]:
-    """Coulomb energy and tangent-plane gradient on ``S²``."""
-    diff = X[:, None, :] - X[None, :, :]
-    dist2 = np.einsum("ijk,ijk->ij", diff, diff)
+def _thomson_energy_only(X: np.ndarray) -> float:
+    """Fast Coulomb energy on ``S²`` using ``||x_i - x_j||² = 2 - 2 x_i·x_j``."""
+    dist2 = 2.0 - 2.0 * (X @ X.T)
     np.fill_diagonal(dist2, 1.0)
+    np.maximum(dist2, 1e-30, out=dist2)
     inv_d = 1.0 / np.sqrt(dist2)
     np.fill_diagonal(inv_d, 0.0)
-    energy = 0.5 * float(np.sum(inv_d))
+    return 0.5 * float(inv_d.sum())
+
+
+def thomson_energy_and_grad(X: np.ndarray) -> tuple[float, np.ndarray]:
+    """Coulomb energy and tangent-plane gradient on ``S²``."""
+    dist2 = 2.0 - 2.0 * (X @ X.T)
+    np.fill_diagonal(dist2, 1.0)
+    np.maximum(dist2, 1e-30, out=dist2)
+    inv_d = 1.0 / np.sqrt(dist2)
+    np.fill_diagonal(inv_d, 0.0)
+    energy = 0.5 * float(inv_d.sum())
     inv_d3 = inv_d * inv_d * inv_d
-    grad = -np.einsum("ijk,ij->ik", diff, inv_d3)
+    # Since -(sum_j inv_d3_ij) X_i is purely radial, tangent projection depends only on inv_d3 @ X.
+    grad = inv_d3 @ X
     grad -= np.einsum("ij,ij->i", grad, X)[:, None] * X
     return energy, grad
 
 
+def _tangent_frame(X: np.ndarray) -> np.ndarray:
+    """Orthonormal tangent frame ``T`` of shape ``(N, 3, 2)`` at unit vectors ``X``."""
+    ref = np.zeros_like(X)
+    mask = np.abs(X[:, 0]) < 0.9
+    ref[mask, 0] = 1.0
+    ref[~mask, 1] = 1.0
+    u = ref - np.einsum("ij,ij->i", ref, X)[:, None] * X
+    u /= np.linalg.norm(u, axis=1, keepdims=True)
+    v = np.cross(X, u)
+    return np.stack([u, v], axis=2)
+
+
+def _thomson_riem_hess_and_grad(
+    X: np.ndarray,
+) -> tuple[float, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Exact Riemannian energy, tangent gradient, and ``2N × 2N`` Hessian on ``(S²)^N``."""
+    n = X.shape[0]
+    dist2 = 2.0 - 2.0 * (X @ X.T)
+    np.fill_diagonal(dist2, 1.0)
+    np.maximum(dist2, 1e-30, out=dist2)
+    inv_d = 1.0 / np.sqrt(dist2)
+    np.fill_diagonal(inv_d, 0.0)
+    energy = 0.5 * float(inv_d.sum())
+    inv_d3 = inv_d * inv_d * inv_d
+    inv_d5 = inv_d3 * inv_d * inv_d
+    wx = inv_d3 @ X
+    wx_dot_x = np.einsum("ij,ij->i", wx, X)
+    g_tan = wx - wx_dot_x[:, None] * X
+
+    T = _tangent_frame(X)  # (N, 3, 2)
+    g2 = np.einsum("nia,ni->na", T, g_tan).reshape(2 * n)
+    xt = (X @ T.transpose(1, 0, 2).reshape(3, 2 * n)).reshape(n, n, 2)
+    t_flat = T.transpose(0, 2, 1).reshape(2 * n, 3)
+    tt = (t_flat @ t_flat.T).reshape(n, 2, n, 2)
+
+    h4 = (
+        inv_d3[:, None, :, None] * tt
+        + (3.0 * inv_d5)[:, None, :, None]
+        * (xt.transpose(1, 2, 0)[:, :, :, None] * xt[:, None, :, :])
+    )
+    idx = np.arange(n)
+    h4[idx, :, idx, :] = 3.0 * np.einsum("ij,jia,jib->iab", inv_d5, xt, xt)
+    h4[idx, 0, idx, 0] -= wx_dot_x
+    h4[idx, 1, idx, 1] -= wx_dot_x
+    h_mat = h4.reshape(2 * n, 2 * n)
+    return energy, g_tan, g2, h_mat, T
+
+
 def thomson_optimize(X0: np.ndarray, max_iter: int = 800, tol: float = 1e-11) -> tuple[float, np.ndarray]:
-    """Deterministic Barzilai--Borwein tangent-plane Coulomb minimizer on ``S²``."""
+    """Deterministic Barzilai--Borwein + Riemannian Newton Coulomb minimizer on ``S²``."""
     X = _normalize_rows(np.array(X0, dtype=float))
+    n = X.shape[0]
     e, g = thomson_energy_and_grad(X)
-    step = 0.05 / (float(np.max(np.linalg.norm(g, axis=1))) + 1e-12)
-    for _ in range(max_iter):
-        gnorm = float(np.max(np.linalg.norm(g, axis=1)))
-        if gnorm < tol:
-            break
+    tol2 = tol * tol
+    gnorm2 = float(np.max(np.einsum("ij,ij->i", g, g)))
+    step = 0.05 / (math.sqrt(gnorm2) + 1e-12)
+    use_newton = n <= 150 and max_iter > 30
+    newton_gate = 2e-3
+    next_hess_check = 0
+
+    for it in range(max_iter):
+        gnorm2 = float(np.max(np.einsum("ij,ij->i", g, g)))
+        if gnorm2 < tol2:
+            return e, X
+        gnorm = math.sqrt(gnorm2)
+
+        # Enter quadratic Riemannian Newton polish only once inside a strictly convex basin
+        # (non-rotational Hessian eigenvalues > 0), guaranteeing the exact same basin as pure BB.
+        if use_newton and gnorm < newton_gate and it >= next_hess_check:
+            e_h, g_tan, g2, h_mat, T = _thomson_riem_hess_and_grad(X)
+            evals, evecs = np.linalg.eigh(0.5 * (h_mat + h_mat.T))
+            # Smallest 3 eigenvalues are the SO(3) global-rotation zero modes.
+            if n <= 2 or evals[3] > 1e-5:
+                for _ in range(min(25, max_iter - it)):
+                    proj = evecs.T @ g2
+                    inv_ev = np.where(evals > 1e-7, 1.0 / np.maximum(evals, 1e-7), 0.0)
+                    delta = -(evecs @ (inv_ev * proj))
+                    dX = np.einsum("nia,na->ni", T, delta.reshape(n, 2))
+                    d_max = math.sqrt(float(np.max(np.einsum("ij,ij->i", dX, dX))))
+                    alpha = min(1.0, 0.25 / (d_max + 1e-12))
+                    X_new = _normalize_rows(X + alpha * dX)
+                    e_new = _thomson_energy_only(X_new)
+                    bt = 0
+                    while e_new > e_h + 1e-14 and bt < 16:
+                        alpha *= 0.5
+                        X_new = _normalize_rows(X + alpha * dX)
+                        e_new = _thomson_energy_only(X_new)
+                        bt += 1
+                    X = X_new
+                    e_h, g_tan, g2, h_mat, T = _thomson_riem_hess_and_grad(X)
+                    gnorm2 = float(np.max(np.einsum("ij,ij->i", g_tan, g_tan)))
+                    if gnorm2 < tol2:
+                        return e_h, X
+                    evals, evecs = np.linalg.eigh(0.5 * (h_mat + h_mat.T))
+                    if n > 2 and evals[3] <= 1e-5:
+                        break
+                e, g = e_h, g_tan
+                gnorm = math.sqrt(gnorm2)
+                step = 0.05 / (gnorm + 1e-12)
+                next_hess_check = it + 40
+            else:
+                # Still near a saddle: continue pure BB before checking again.
+                next_hess_check = it + 40
+
         s = min(step, 0.25 / (gnorm + 1e-12))
         X_new = _normalize_rows(X - s * g)
-        e_new, g_new = thomson_energy_and_grad(X_new)
+        e_new = _thomson_energy_only(X_new)
         bt = 0
         while e_new > e and bt < 12:
             s *= 0.5
             X_new = _normalize_rows(X - s * g)
-            e_new, g_new = thomson_energy_and_grad(X_new)
+            e_new = _thomson_energy_only(X_new)
             bt += 1
+        e_new, g_new = thomson_energy_and_grad(X_new)
         dX = X_new - X
         dG = g_new - g
         denom = float(np.sum(dX * dG))

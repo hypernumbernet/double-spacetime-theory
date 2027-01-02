@@ -11,20 +11,25 @@ from __future__ import annotations
 import math
 from collections.abc import Callable
 
+import numpy as np
+
 from calc.constants import Codata2018
+from calc.core import SQRT2
+from calc.numerics import brent_root, golden_minimize
 
 Number = float
 
 
 def beta(u: Number) -> Number:
     """Field angle from ``sinh^2(β/√2) = u``."""
-    return math.sqrt(2.0) * math.asinh(math.sqrt(u))
+    return SQRT2 * math.asinh(math.sqrt(u))
 
 
 def pair_potential(x: Number) -> Number:
     """Dimensionless kernel ``v(x) = ℓ_E V_1(ℓ_E x)``."""
     omega = math.cos(beta(1.0 / x))
-    return (1.0 - omega**4) / 4.0
+    om2 = omega * omega
+    return (1.0 - om2 * om2) * 0.25
 
 
 def pair_potential_prime(x: Number) -> Number:
@@ -32,45 +37,36 @@ def pair_potential_prime(x: Number) -> Number:
     u = 1.0 / x
     angle = beta(u)
     omega = math.cos(angle)
-    dv_du = (omega**3) * math.sin(angle) / (math.sqrt(2.0) * math.sqrt(u * (1.0 + u)))
-    return dv_du * (-1.0 / x**2)
+    dv_du = (omega * omega * omega) * math.sin(angle) / (SQRT2 * math.sqrt(u * (1.0 + u)))
+    return dv_du * (-u * u)
+
+
+def _vec_pair_potential(x: np.ndarray) -> np.ndarray:
+    ang = SQRT2 * np.arcsinh(np.sqrt(1.0 / x))
+    om2 = np.cos(ang) ** 2
+    return (1.0 - om2 * om2) * 0.25
+
+
+def _vec_pair_potential_prime(x: np.ndarray) -> np.ndarray:
+    u = 1.0 / x
+    ang = SQRT2 * np.arcsinh(np.sqrt(u))
+    om = np.cos(ang)
+    dv_du = (om * om * om) * np.sin(ang) / (SQRT2 * np.sqrt(u * (1.0 + u)))
+    return -dv_du * (u * u)
 
 
 def brent(func: Callable[[float], float], left: float, right: float) -> float:
     """Root of a sign-changing continuous function on ``[left, right]``."""
-    fa, fb = func(left), func(right)
-    if fa * fb > 0:
-        raise AssertionError(f"no root on [{left}, {right}]")
-    for _ in range(80):
-        mid = 0.5 * (left + right)
-        fm = func(mid)
-        if abs(right - left) < 1e-12:
-            return mid
-        if fa * fm <= 0:
-            right, fb = mid, fm
-        else:
-            left, fa = mid, fm
-    return 0.5 * (left + right)
+    try:
+        return brent_root(func, left, right, tol=1e-12)
+    except ValueError as exc:
+        raise AssertionError(f"no root on [{left}, {right}]") from exc
 
 
 def golden_min(func: Callable[[float], float], left: float, right: float) -> float:
     """Minimize a unimodal function on ``[left, right]``."""
-    ratio = (math.sqrt(5.0) - 1.0) / 2.0
-    c = right - ratio * (right - left)
-    d = left + ratio * (right - left)
-    fc, fd = func(c), func(d)
-    for _ in range(80):
-        if abs(right - left) < 1e-12:
-            return 0.5 * (left + right)
-        if fc < fd:
-            right, d, fd = d, c, fc
-            c = right - ratio * (right - left)
-            fc = func(c)
-        else:
-            left, c, fc = c, d, fd
-            d = left + ratio * (right - left)
-            fd = func(d)
-    return 0.5 * (left + right)
+    xm, _ = golden_minimize(func, left, right, tol=1e-12)
+    return xm
 
 
 def coulomb_groups(chords: list[tuple[int, float]]) -> float:
@@ -80,11 +76,19 @@ def coulomb_groups(chords: list[tuple[int, float]]) -> float:
 
 def coulomb_lengths(lengths: list[float]) -> float:
     """Far-field pair sum of individual chord lengths."""
+    if len(lengths) > 32:
+        return float(np.sum(1.0 / np.asarray(lengths, dtype=float)))
     return sum(1.0 / length for length in lengths)
 
 
 def pair_lengths(points: list[tuple[float, float, float]]) -> list[float]:
     """All unordered pairwise distances of a point set."""
+    n = len(points)
+    if n >= 16:
+        arr = np.asarray(points, dtype=float)
+        sq = np.einsum("ij,ij->i", arr, arr)
+        dist2 = np.maximum(0.0, sq[:, None] + sq[None, :] - 2.0 * (arr @ arr.T))
+        return np.sqrt(dist2[np.triu_indices(n, 1)]).tolist()
     lengths: list[float] = []
     for i, pi in enumerate(points):
         for pj in points[i + 1 :]:
@@ -98,7 +102,7 @@ def bipyramid_chords(n_eq: int) -> list[tuple[int, float]]:
     Equatorial steps run through ``j = 1, …, floor((n-1)/2)``. An even polygon
     replaces the final step by ``n/2`` diameters of length 2.
     """
-    chords = [(1, 2.0), (2 * n_eq, math.sqrt(2.0))]
+    chords = [(1, 2.0), (2 * n_eq, SQRT2)]
     last = n_eq // 2
     for step in range(1, last):
         chords.append((n_eq, 2 * math.sin(step * math.pi / n_eq)))
@@ -124,10 +128,16 @@ def balance_groups(x: float, chords: list[tuple[int, float]], z: int) -> float:
 
 
 def energy_lengths(x: float, lengths: list[float], z: int) -> float:
+    if len(lengths) > 32:
+        arr = np.asarray(lengths, dtype=float)
+        return -(z**2) * pair_potential(x) + float(np.sum(_vec_pair_potential(arr * x)))
     return -(z**2) * pair_potential(x) + sum(pair_potential(length * x) for length in lengths)
 
 
 def balance_lengths(x: float, lengths: list[float], z: int) -> float:
+    if len(lengths) > 32:
+        arr = np.asarray(lengths, dtype=float)
+        return -(z**2) * pair_potential_prime(x) + float(np.sum(arr * _vec_pair_potential_prime(arr * x)))
     return -(z**2) * pair_potential_prime(x) + sum(
         length * pair_potential_prime(length * x) for length in lengths
     )
@@ -142,6 +152,22 @@ def breathing_groups(
     step: float = 1e-5,
 ) -> tuple[float, float, float, float]:
     """Return ``(x_*, energy, curvature, shortest chord)`` of the outer well."""
+    if len(chords) > 16:
+        mults = np.array([m for m, _ in chords], dtype=float)
+        lens = np.array([d for _, d in chords], dtype=float)
+        z2 = float(z * z)
+
+        def _bal(x: float) -> float:
+            return -z2 * pair_potential_prime(x) + float(np.sum(mults * lens * _vec_pair_potential_prime(lens * x)))
+
+        def _eng(x: float) -> float:
+            return -z2 * pair_potential(x) + float(np.sum(mults * _vec_pair_potential(lens * x)))
+
+        root = brent(_bal, left, right)
+        energy = _eng(root)
+        curv = (_eng(root + step) - 2.0 * energy + _eng(root - step)) / (step * step)
+        shortest = float(np.min(lens)) * root
+        return root, energy, curv, shortest
     root = brent(lambda x: balance_groups(x, chords, z), left, right)
     energy = energy_groups(root, chords, z)
     curv = (
@@ -205,14 +231,19 @@ def breathing_lengths(
     right: float = 1.25,
     step: float = 1e-5,
 ) -> tuple[float, float, float, float]:
-    root = brent(lambda x: balance_lengths(x, lengths, z), left, right)
-    energy = energy_lengths(root, lengths, z)
-    curv = (
-        energy_lengths(root + step, lengths, z)
-        - 2 * energy
-        + energy_lengths(root - step, lengths, z)
-    ) / step**2
-    shortest = min(lengths) * root
+    arr = np.asarray(lengths, dtype=float)
+    z2 = float(z * z)
+
+    def _bal(x: float) -> float:
+        return -z2 * pair_potential_prime(x) + float(np.sum(arr * _vec_pair_potential_prime(arr * x)))
+
+    def _eng(x: float) -> float:
+        return -z2 * pair_potential(x) + float(np.sum(_vec_pair_potential(arr * x)))
+
+    root = brent(_bal, left, right)
+    energy = _eng(root)
+    curv = (_eng(root + step) - 2.0 * energy + _eng(root - step)) / (step * step)
+    shortest = float(np.min(arr)) * root
     return root, energy, curv, shortest
 
 

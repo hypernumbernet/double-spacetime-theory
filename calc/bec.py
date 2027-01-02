@@ -234,7 +234,7 @@ def solve_radial_dst_kg_ground_state(
         (u_center / 3.0) * (3.0 - (r_grid / r_star) ** 2),
         (2.0 * u_center / 3.0) * (r_star / r_grid),
     )
-    beta_grid = np.array([float(field_angle(float(u))) for u in u_grid])
+    beta_grid = np.asarray(field_angle(u_grid), dtype=float)
     raw_omega = np.cos(beta_grid)
     omega_grid = np.where(
         np.abs(raw_omega) < omega_min,

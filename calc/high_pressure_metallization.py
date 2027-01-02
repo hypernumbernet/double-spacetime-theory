@@ -21,6 +21,7 @@ import math
 from dataclasses import dataclass
 
 from calc.constants import Codata2018, load_codata, load_nist
+from calc.numerics import brent_root
 
 MADELUNG_FCC = 1.79174723
 MADELUNG_BCC = 1.79185851
@@ -135,49 +136,7 @@ def empty_core_second(rs: float, rc: float, valence: int, madelung: float) -> fl
 
 
 def _brent(func, lo: float, hi: float, tol: float = 1e-13) -> float:
-    fa, fb = func(lo), func(hi)
-    if fa * fb > 0.0:
-        raise ValueError(f"Root not bracketed on [{lo}, {hi}]: f(lo)={fa}, f(hi)={fb}")
-    a, b = lo, hi
-    c, fc = a, fa
-    d = e = b - a
-    for _ in range(200):
-        if fb * fc > 0.0:
-            c, fc = a, fa
-            d = e = b - a
-        if abs(fc) < abs(fb):
-            a, b, c = b, c, b
-            fa, fb, fc = fb, fc, fb
-        tol1 = 2e-15 * abs(b) + 0.5 * tol
-        xm = 0.5 * (c - b)
-        if abs(xm) <= tol1 or fb == 0.0:
-            return b
-        if abs(e) >= tol1 and abs(fa) > abs(fb):
-            s = fb / fa
-            if a == c:
-                p = 2.0 * xm * s
-                q = 1.0 - s
-            else:
-                q = fa / fc
-                r = fb / fc
-                p = s * (2.0 * xm * q * (q - r) - (b - a) * (r - 1.0))
-                q = (q - 1.0) * (r - 1.0) * (s - 1.0)
-            if p > 0.0:
-                q = -q
-            p = abs(p)
-            if 2.0 * p < min(3.0 * xm * q - abs(tol1 * q), abs(e * q)):
-                e = d
-                d = p / q
-            else:
-                d = xm
-                e = d
-        else:
-            d = xm
-            e = d
-        a, fa = b, fb
-        b += d if abs(d) > tol1 else math.copysign(tol1, xm)
-        fb = func(b)
-    return b
+    return brent_root(func, lo, hi, tol=tol)
 
 
 def vol_a3_from_rs(rs: float, valence: int, cd: Codata2018 | None = None) -> float:

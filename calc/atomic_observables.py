@@ -45,6 +45,7 @@ from typing import Literal
 import numpy as np
 
 from calc.constants import Codata2018, load_codata
+from calc.numerics import brent_root
 from calc.dirac_hf import (
     BreitMode,
     DHFResult,
@@ -184,6 +185,7 @@ def breit_rosenthal_analysis(
         n_basis=n_basis,
         n_panels=n_panels,
         compute_x2c=False,
+        initial_fock=res_pt.fock_matrices,
     )
     assert res_pt.grid is not None and res_fn.grid is not None
     f_pt = dhf_hfs_f_rel(res_pt.orbitals[target], res_pt.grid, res_pt.c_light)
@@ -200,6 +202,7 @@ def breit_rosenthal_analysis(
             n_basis=n_basis,
             n_panels=n_panels,
             compute_x2c=False,
+            initial_fock=res_pt.fock_matrices,
         )
         assert res_dst.grid is not None
         f_dst = dhf_hfs_f_rel(res_dst.orbitals[target], res_dst.grid, res_dst.c_light)
@@ -240,22 +243,29 @@ def optical_field_shift_ghz_per_fm2(
     if r_lo <= 0.0:
         raise ValueError("rms_radius_fm - delta_r_fm must stay positive")
 
-    e_low_lo = solve_dhf(
+    res_low_lo = solve_dhf(
         z, cfg_lower, nuclear_model="gaussian", rms_radius_fm=r_lo,
         breit_mode=breit_mode, n_basis=n_basis, n_panels=n_panels, compute_x2c=False,
-    ).e_total
-    e_low_hi = solve_dhf(
+    )
+    res_low_hi = solve_dhf(
         z, cfg_lower, nuclear_model="gaussian", rms_radius_fm=r_hi,
         breit_mode=breit_mode, n_basis=n_basis, n_panels=n_panels, compute_x2c=False,
-    ).e_total
-    e_up_lo = solve_dhf(
+        initial_fock=res_low_lo.fock_matrices,
+    )
+    res_up_lo = solve_dhf(
         z, cfg_upper, nuclear_model="gaussian", rms_radius_fm=r_lo,
         breit_mode=breit_mode, n_basis=n_basis, n_panels=n_panels, compute_x2c=False,
-    ).e_total
-    e_up_hi = solve_dhf(
+        initial_fock=res_low_lo.fock_matrices,
+    )
+    res_up_hi = solve_dhf(
         z, cfg_upper, nuclear_model="gaussian", rms_radius_fm=r_hi,
         breit_mode=breit_mode, n_basis=n_basis, n_panels=n_panels, compute_x2c=False,
-    ).e_total
+        initial_fock=res_up_lo.fock_matrices,
+    )
+    e_low_lo = res_low_lo.e_total
+    e_low_hi = res_low_hi.e_total
+    e_up_lo = res_up_lo.e_total
+    e_up_hi = res_up_hi.e_total
 
     d_nu_ghz = ((e_up_hi - e_low_hi) - (e_up_lo - e_low_lo)) * ha_to_ghz
     d_r2 = r_hi**2 - r_lo**2
@@ -616,18 +626,7 @@ def van_vleck_p5_peak_x() -> float:
         d_den = -2.0 * ex
         return (d_num * den - num * d_den) / (den * den)
 
-    lo, hi = 1.0, 10.0
-    flo = deriv(lo)
-    for _ in range(90):
-        mid = 0.5 * (lo + hi)
-        if abs(hi - lo) < 1e-14:
-            return mid
-        fmid = deriv(mid)
-        if flo * fmid <= 0.0:
-            hi = mid
-        else:
-            lo, flo = mid, fmid
-    return 0.5 * (lo + hi)
+    return brent_root(deriv, 1.0, 10.0, tol=1e-14)
 
 
 def van_vleck_p5_peak_temp_k(
@@ -781,6 +780,7 @@ def uncoupled_vn_polarizability(
         n_L = b.n_L
         fock[:n_L, :n_L] += (b.P_orth * (w * v_dir)[None, :]) @ b.P_orth.T
         ja = abs(k) - 0.5
+        c_ex = np.zeros((n_L, n_L), dtype=float)
         for orb in res.orbitals.values():
             jb = orb.spec.j
             kb = orb.spec.kappa
@@ -789,9 +789,8 @@ def uncoupled_vn_polarizability(
                 ck = grant_c_sq(k, kb, multipole)
                 if ck == 0.0:
                     continue
-                fock[:n_L, :n_L] -= (orb.spec.occ * ck) * (
-                    (rows * w_row) @ grid.slater_potential(rows, multipole).T
-                )
+                c_ex -= (orb.spec.occ * ck) * grid.slater_lower_matrix(rows, multipole)
+        fock[:n_L, :n_L] += c_ex + c_ex.T
         fock = 0.5 * (fock + fock.T)
         ev, ec = np.linalg.eigh(fock)
         n_S = b.n_S
@@ -811,19 +810,20 @@ def uncoupled_vn_polarizability(
     idx_ns = n_valence - 1
     idx_np = n_valence - 2
 
+    wr = w * r
+
     def _sos_channel(l_from: int, i_from: int, l_to: int, blocked_to: set[int]) -> float:
         e_i = eig_l[l_from][i_from]
         p_i = P_l[l_from][i_from]
-        acc = 0.0
-        for j in range(len(eig_l[l_to])):
-            if j in blocked_to:
-                continue
-            de = eig_l[l_to][j] - e_i
-            if de <= 1e-12:
-                continue
-            dip = float(np.dot(w, p_i * P_l[l_to][j] * r))
-            acc += (dip * dip) / de
-        return acc
+        de = eig_l[l_to] - e_i
+        mask = de > 1e-12
+        for j in blocked_to:
+            if 0 <= j < len(mask):
+                mask[j] = False
+        if not np.any(mask):
+            return 0.0
+        dips = P_l[l_to][mask] @ (p_i * wr)
+        return float(np.sum((dips * dips) / de[mask]))
 
     # Core isotropic contribution
     alpha_core = 0.0
@@ -980,18 +980,7 @@ def solve_ashcroft_jellium(
     def second(rs: float) -> float:
         return 6.0 * kin / rs**4 - 2.0 * exc / rs**3 + 18.0 * rc_a0**2 / rs**5 - 0.88 / (rs + 7.8) ** 3
 
-    lo, hi = r_left, r_right
-    flo = prime(lo)
-    for _ in range(90):
-        mid = 0.5 * (lo + hi)
-        if abs(hi - lo) < 1e-13:
-            break
-        fmid = prime(mid)
-        if flo * fmid <= 0.0:
-            hi = mid
-        else:
-            lo, flo = mid, fmid
-    rs = 0.5 * (lo + hi)
+    rs = brent_root(prime, r_left, r_right, tol=1e-13)
     ecoh = -i_sum_ev - valence * energy(rs) * ha
     v_at = (4.0 * math.pi / 3.0) * valence * ((rs * cd.a0 * 1e10) ** 3)
     hartree_per_a03 = cd.hartree_j / (cd.a0**3)
@@ -1018,18 +1007,7 @@ def jellium_critical_rc(
             - target_ecoh_ev
         )
 
-    lo, hi = rc_left, rc_right
-    flo = residual(lo)
-    for _ in range(80):
-        mid = 0.5 * (lo + hi)
-        if abs(hi - lo) < 1e-12:
-            return mid
-        fmid = residual(mid)
-        if flo * fmid <= 0.0:
-            hi = mid
-        else:
-            lo, flo = mid, fmid
-    return 0.5 * (lo + hi)
+    return brent_root(residual, rc_left, rc_right, tol=1e-12)
 
 
 def diatomic_rotor_cm(

@@ -274,6 +274,20 @@ class DeuteronResult:
     r_rms_matter: float
 
 
+def _sturm_count_neg(diag_list: list[float], c2: float, energy: float) -> int:
+    cnt = 0
+    d = diag_list[0] - energy
+    if d < 0.0:
+        cnt = 1
+    for val in diag_list[1:]:
+        if -1e-30 < d < 1e-30:
+            d = 1e-30
+        d = (val - energy) - c2 / d
+        if d < 0.0:
+            cnt += 1
+    return cnt
+
+
 def solve_deuteron_radial(
     v0: float,
     ell: float = 1.0,
@@ -287,30 +301,18 @@ def solve_deuteron_radial(
     r = np.linspace(dr, rmax - dr, n_grid)
     v = np.asarray(yukawa_potential(r, v0=v0, ell=ell, lam=lam), dtype=float)
     c = HBAR_C_MEV_FM**2 / (2.0 * mu * dr * dr)
+    c2 = c * c
     diag = 2.0 * c + v
+    diag_list = diag.tolist()
 
-    def count_neg(energy: float) -> int:
-        cnt = 0
-        d = float(diag[0] - energy)
-        if d < 0.0:
-            cnt += 1
-        c2 = c * c
-        for i in range(1, n_grid):
-            if abs(d) < 1e-30:
-                d = 1e-30
-            d = float(diag[i] - energy) - c2 / d
-            if d < 0.0:
-                cnt += 1
-        return cnt
-
-    n_bound = count_neg(0.0)
+    n_bound = _sturm_count_neg(diag_list, c2, 0.0)
     if n_bound == 0:
         return DeuteronResult(v0=v0, n_bound=0, energy=0.0, r_rms_matter=float("nan"))
 
     lo, hi = float(np.min(v)), 0.0
-    for _ in range(70):
+    for _ in range(60):
         mid = 0.5 * (lo + hi)
-        if count_neg(mid) >= 1:
+        if _sturm_count_neg(diag_list, c2, mid) >= 1:
             hi = mid
         else:
             lo = mid
@@ -318,24 +320,31 @@ def solve_deuteron_radial(
 
     # Thomas-algorithm inverse iteration for ground-state wave function u(r) = r psi(r).
     shift = e0 - 1e-7
-    a = diag - shift
-    cp = np.zeros(n_grid - 1)
-    cp[0] = -c / a[0]
+    a_list = (diag - shift).tolist()
+    cp = [0.0] * (n_grid - 1)
+    cp[0] = -c / a_list[0]
     for i in range(1, n_grid - 1):
-        cp[i] = -c / (a[i] + c * cp[i - 1])
-    u = np.exp(-r / 4.0)
-    for _ in range(5):
-        dp = np.zeros(n_grid)
-        dp[0] = u[0] / a[0]
-        for i in range(1, n_grid):
-            dp[i] = (u[i] + c * dp[i - 1]) / (a[i] + c * cp[i - 1])
-        x = np.zeros(n_grid)
-        x[-1] = dp[-1]
-        for i in range(n_grid - 2, -1, -1):
-            x[i] = dp[i] - cp[i] * x[i + 1]
-        u = x / math.sqrt(float(np.sum(x * x)) * dr)
+        cp[i] = -c / (a_list[i] + c * cp[i - 1])
+    inv_denom = [0.0] * n_grid
+    inv_denom[0] = 1.0 / a_list[0]
+    for i in range(1, n_grid):
+        inv_denom[i] = 1.0 / (a_list[i] + c * cp[i - 1])
 
-    r_rel_rms = math.sqrt(float(np.sum((r * r) * (u * u)) * dr))
+    u_list = np.exp(-r / 4.0).tolist()
+    dp = [0.0] * n_grid
+    x_list = [0.0] * n_grid
+    for _ in range(5):
+        dp[0] = u_list[0] * inv_denom[0]
+        for i in range(1, n_grid):
+            dp[i] = (u_list[i] + c * dp[i - 1]) * inv_denom[i]
+        x_list[-1] = dp[-1]
+        for i in range(n_grid - 2, -1, -1):
+            x_list[i] = dp[i] - cp[i] * x_list[i + 1]
+        x_arr = np.array(x_list, dtype=float)
+        u_arr = x_arr / math.sqrt(float(np.dot(x_arr, x_arr)) * dr)
+        u_list = u_arr.tolist()
+
+    r_rel_rms = math.sqrt(float(np.dot(r * r, u_arr * u_arr)) * dr)
     return DeuteronResult(v0=v0, n_bound=n_bound, energy=e0, r_rms_matter=0.5 * r_rel_rms)
 
 
@@ -347,12 +356,21 @@ def fit_deuteron_v0(
     n_grid: int = 3000,
     mu: float = MU_PN_MEV,
 ) -> DeuteronResult:
-    """Bisect ``V₀`` to match the deuteron ground-state energy exactly."""
+    """Bisect ``V₀`` to match the deuteron ground-state energy exactly via direct Sturm sign test."""
+    dr = rmax / (n_grid + 1)
+    r = np.linspace(dr, rmax - dr, n_grid)
+    # Potential is linear in V0: V(r) = V0 * shape(r). Precompute shape once!
+    v_unit = np.asarray(yukawa_potential(r, v0=1.0, ell=ell, lam=lam), dtype=float)
+    c = HBAR_C_MEV_FM**2 / (2.0 * mu * dr * dr)
+    c2 = c * c
+    two_c = 2.0 * c
+
     lo, hi = 130.0, 180.0
     for _ in range(40):
         mid = 0.5 * (lo + hi)
-        res = solve_deuteron_radial(mid, ell=ell, lam=lam, rmax=rmax, n_grid=n_grid, mu=mu)
-        if res.n_bound == 0 or res.energy > target_energy:
+        # E_0(V0) <= target_energy iff Sturm count at target_energy is >= 1!
+        diag_list = (two_c + mid * v_unit).tolist()
+        if _sturm_count_neg(diag_list, c2, target_energy) == 0:
             lo = mid
         else:
             hi = mid
@@ -480,6 +498,22 @@ def woods_saxon_omega(r: np.ndarray, omega0: float, r_nuc: float, a_ws: float = 
     return om, dom
 
 
+def _ho_radial_prob(
+    mass_number: int,
+    l_orb: int,
+    r0: float,
+    hw_coeff: float,
+) -> tuple[np.ndarray, float, np.ndarray]:
+    """Return ``(r, r_nuc, normalized_ho_prob)`` for spin--orbit radial integrals."""
+    r = np.linspace(1e-4, 25.0, 20000)
+    r_nuc = r0 * (mass_number ** (1.0 / 3.0))
+    hw = hw_coeff * (mass_number ** (-1.0 / 3.0))
+    b_ho = math.sqrt(HBAR_C_MEV_FM**2 / (M_NUC_MEV * hw))
+    prob = (r ** (2 * l_orb + 2)) * np.exp(-((r / b_ho) ** 2))
+    prob /= np.trapezoid(prob, r)
+    return r, r_nuc, prob
+
+
 def spin_orbit_splitting_scalar_limit(
     mass_number: int,
     l_orb: int,
@@ -489,12 +523,7 @@ def spin_orbit_splitting_scalar_limit(
     hw_coeff: float = 41.0,
 ) -> float:
     """Spin--orbit splitting ``ΔE_SO = E(l-1/2) - E(l+1/2)`` from the bare scalar nuclear limit."""
-    r = np.linspace(1e-4, 25.0, 20000)
-    r_nuc = r0 * (mass_number ** (1.0 / 3.0))
-    hw = hw_coeff * (mass_number ** (-1.0 / 3.0))
-    b_ho = math.sqrt(HBAR_C_MEV_FM**2 / (M_NUC_MEV * hw))
-    prob = (r ** (2 * l_orb + 2)) * np.exp(-((r / b_ho) ** 2))
-    prob /= np.trapezoid(prob, r)
+    r, r_nuc, prob = _ho_radial_prob(mass_number, l_orb, r0, hw_coeff)
     om, dom = woods_saxon_omega(r, omega0=omega0, r_nuc=r_nuc, a_ws=a_ws)
     v_rad = (HBAR_C_MEV_FM**2 / (2.0 * M_NUC_MEV * (om**2) * r)) * dom
     return 0.5 * (2 * l_orb + 1) * float(np.trapezoid(prob * v_rad, r))
@@ -514,13 +543,7 @@ def spin_orbit_splitting_rmf(
 
     Here ``S₀ = m_N c² (1 - Ω₀)``, ``V_vec = S₀ - U_well`` so ``S + V_vec = -U_well``.
     """
-    r = np.linspace(1e-4, 25.0, 20000)
-    r_nuc = r0 * (mass_number ** (1.0 / 3.0))
-    hw = hw_coeff * (mass_number ** (-1.0 / 3.0))
-    b_ho = math.sqrt(HBAR_C_MEV_FM**2 / (M_NUC_MEV * hw))
-    prob = (r ** (2 * l_orb + 2)) * np.exp(-((r / b_ho) ** 2))
-    prob /= np.trapezoid(prob, r)
-
+    r, r_nuc, prob = _ho_radial_prob(mass_number, l_orb, r0, hw_coeff)
     s0 = M_NUC_MEV * (1.0 - omega0)
     v0_vec = s0 - u_well
     e_exp = np.exp((r - r_nuc) / a_ws)
@@ -540,12 +563,7 @@ def spin_orbit_splitting_grav_omega(
     hw_coeff: float = 41.0,
 ) -> float:
     """Spin--orbit splitting ``E(l-1/2) - E(l+1/2)`` from gravitational ``H_Ω`` (negative = inverted)."""
-    r = np.linspace(1e-4, 25.0, 20000)
-    r_nuc = r0 * (mass_number ** (1.0 / 3.0))
-    hw = hw_coeff * (mass_number ** (-1.0 / 3.0))
-    b_ho = math.sqrt(HBAR_C_MEV_FM**2 / (M_NUC_MEV * hw))
-    prob = (r ** (2 * l_orb + 2)) * np.exp(-((r / b_ho) ** 2))
-    prob /= np.trapezoid(prob, r)
+    r, r_nuc, prob = _ho_radial_prob(mass_number, l_orb, r0, hw_coeff)
     om, dom = woods_saxon_omega(r, omega0=omega0, r_nuc=r_nuc, a_ws=a_ws)
     # Exact gravitational H_Omega spin-orbit coeff at E = m_N c^2 Omega: +3 hbar^2 Om^2 dOm/dr / (2 m_N r)
     v_rad = (1.5 * HBAR_C_MEV_FM**2 * (om**2) / (M_NUC_MEV * r)) * dom

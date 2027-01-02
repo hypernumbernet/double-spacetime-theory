@@ -32,12 +32,14 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Literal
 
 import numpy as np
 
 from calc.constants import load_codata
 from calc.core import channel_potential
+from calc.numerics import leggauss_cached
 
 NuclearModel = Literal["point", "dst", "gaussian"]
 BreitMode = Literal["none", "perturbative", "scf", "gaunt_perturbative", "gaunt_scf"]
@@ -73,6 +75,7 @@ def subshell_label(n: int, kappa: int) -> str:
     return f"{n}{l_char}{two_j}/2"
 
 
+@lru_cache(maxsize=4096)
 def wigner_3j_half_zero(two_ja: int, k: int, two_jb: int) -> float:
     """Exact Wigner 3j symbol ``(j_a, k, j_b; 1/2, 0, -1/2)`` via Racah's formula.
 
@@ -132,6 +135,7 @@ def wigner_3j_half_zero(two_ja: int, k: int, two_jb: int) -> float:
     return phase * pref * total
 
 
+@lru_cache(maxsize=4096)
 def grant_c_sq(ka: int, kb: int, k: int) -> float:
     """Grant's squared angular factor ``C^k(κ_a, κ_b) = (j_a k j_b; 1/2 0 -1/2)²``
     with parity rule ``(l_a + l_b + k)`` even.
@@ -152,6 +156,7 @@ def grant_c_sq(ka: int, kb: int, k: int) -> float:
 # Composite Gauss--Legendre exponential radial grid & O(N_g) Slater operators
 # ---------------------------------------------------------------------------
 
+@lru_cache(maxsize=16)
 def _panel_integration_matrices(order: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Return ``(nodes, weights, L_mat, U_mat)`` on ``[-1, 1]`` for Gauss--Legendre order ``p``.
 
@@ -160,7 +165,7 @@ def _panel_integration_matrices(order: int) -> tuple[np.ndarray, np.ndarray, np.
       * ``(U_mat @ f)[i] ≈ ∫_{x_i}^{+1} f(x) dx``
     exact for all polynomials of degree ``<= p - 1``.
     """
-    nodes, weights = np.polynomial.legendre.leggauss(order)
+    nodes, weights = leggauss_cached(order)
     # Build Legendre-basis interpolation: V_{ij} = P_j(nodes[i])
     V = np.polynomial.legendre.legvander(nodes, order - 1)  # (p, p)
     V_inv = np.linalg.inv(V)
@@ -197,6 +202,10 @@ class RadialGrid:
     U_mat_T: np.ndarray
     jac_half_dt: np.ndarray  # shape (n_panels, order): (dr/dt) * (dt/2)
     _r_pow_cache: dict[int, tuple[np.ndarray, np.ndarray]] = field(default_factory=dict)
+    _lower_weight_cache: dict[int, tuple[np.ndarray, np.ndarray]] = field(default_factory=dict)
+    _l_op: np.ndarray | None = field(default=None, repr=False)
+    _nz_idx: np.ndarray | None = field(default=None, repr=False)
+    _k_low_nz_cache: dict[int, np.ndarray] = field(default_factory=dict, repr=False)
 
     @classmethod
     def create(
@@ -209,23 +218,15 @@ class RadialGrid:
         nodes, weights, L_mat, U_mat = _panel_integration_matrices(order)
         alpha = math.log(1.0 + r_max / r0)
         t_edges = np.linspace(0.0, 1.0, n_panels + 1)
-        r_list = []
-        w_list = []
-        jac_list = []
-        for m in range(n_panels):
-            t_a, t_b = t_edges[m], t_edges[m + 1]
-            mid = 0.5 * (t_a + t_b)
-            half = 0.5 * (t_b - t_a)
-            t_pts = mid + half * nodes
-            exp_at = np.exp(alpha * t_pts)
-            r_pts = r0 * (exp_at - 1.0)
-            dr_dt = r0 * alpha * exp_at
-            r_list.append(r_pts)
-            w_list.append(weights * dr_dt * half)
-            jac_list.append(dr_dt * half)
-        r = np.concatenate(r_list)
-        w = np.concatenate(w_list)
-        jac_half_dt = np.stack(jac_list, axis=0)
+        mids = 0.5 * (t_edges[:-1] + t_edges[1:])
+        halfs = 0.5 * (t_edges[1:] - t_edges[:-1])
+        t_pts = mids[:, None] + halfs[:, None] * nodes[None, :]
+        exp_at = np.exp(alpha * t_pts)
+        r_pts = r0 * (exp_at - 1.0)
+        dr_dt = r0 * alpha * exp_at
+        jac_half_dt = dr_dt * halfs[:, None]
+        r = np.ascontiguousarray(r_pts.ravel())
+        w = np.ascontiguousarray((jac_half_dt * weights[None, :]).ravel())
         return cls(
             n_panels=n_panels,
             order=order,
@@ -237,7 +238,7 @@ class RadialGrid:
             panel_w=weights.copy(),
             L_mat_T=np.ascontiguousarray(L_mat.T),
             U_mat_T=np.ascontiguousarray(U_mat.T),
-            jac_half_dt=jac_half_dt,
+            jac_half_dt=np.ascontiguousarray(jac_half_dt),
         )
 
     def cum_lower(self, f: np.ndarray) -> np.ndarray:
@@ -246,12 +247,13 @@ class RadialGrid:
         arr = f[None, :] if is_1d else f
         B = arr.shape[0]
         M, p = self.n_panels, self.order
-        g = arr.reshape(B, M, p) * self.jac_half_dt[None, :, :]
-        totals = g @ self.panel_w
-        prefix = np.zeros_like(totals)
-        prefix[:, 1:] = np.cumsum(totals[:, :-1], axis=1)
-        intra = g @ self.L_mat_T
-        out = (prefix[:, :, None] + intra).reshape(B, M * p)
+        gm = (arr.reshape(B, M, p) * self.jac_half_dt[None, :, :]).reshape(B * M, p)
+        totals = (gm @ self.panel_w).reshape(B, M)
+        prefix = np.cumsum(totals, axis=1)
+        prefix -= totals
+        intra = (gm @ self.L_mat_T).reshape(B, M, p)
+        intra += prefix[:, :, None]
+        out = intra.reshape(B, M * p)
         return out[0] if is_1d else out
 
     def cum_upper(self, f: np.ndarray) -> np.ndarray:
@@ -260,13 +262,23 @@ class RadialGrid:
         arr = f[None, :] if is_1d else f
         B = arr.shape[0]
         M, p = self.n_panels, self.order
-        g = arr.reshape(B, M, p) * self.jac_half_dt[None, :, :]
-        totals = g @ self.panel_w
-        suffix = np.zeros_like(totals)
-        suffix[:, :-1] = np.cumsum(totals[:, :0:-1], axis=1)[:, ::-1]
-        intra = g @ self.U_mat_T
-        out = (suffix[:, :, None] + intra).reshape(B, M * p)
+        gm = (arr.reshape(B, M, p) * self.jac_half_dt[None, :, :]).reshape(B * M, p)
+        totals = (gm @ self.panel_w).reshape(B, M)
+        suffix = np.cumsum(totals[:, ::-1], axis=1)[:, ::-1]
+        suffix -= totals
+        intra = (gm @ self.U_mat_T).reshape(B, M, p)
+        intra += suffix[:, :, None]
+        out = intra.reshape(B, M * p)
         return out[0] if is_1d else out
+
+    def _r_pows(self, k: int) -> tuple[np.ndarray, np.ndarray]:
+        pair = self._r_pow_cache.get(k)
+        if pair is None:
+            rk = self.r ** k
+            inv_rkp1 = 1.0 / (rk * self.r)
+            pair = (rk, inv_rkp1)
+            self._r_pow_cache[k] = pair
+        return pair
 
     def slater_low_high(self, f: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray]:
         """Return ``(I_low^k[f], I_high^k[f])`` where:
@@ -276,13 +288,7 @@ class RadialGrid:
 
         so ``I_low^k[f](r) + I_high^k[f](r) = ∫_0^∞ (r_<^k / r_>^{k+1}) f(r') dr'``.
         """
-        pair = self._r_pow_cache.get(k)
-        if pair is None:
-            rk = self.r ** k
-            inv_rkp1 = 1.0 / (rk * self.r)
-            pair = (rk, inv_rkp1)
-            self._r_pow_cache[k] = pair
-        rk, inv_rkp1 = pair
+        rk, inv_rkp1 = self._r_pows(k)
         low = self.cum_lower(f * rk) * inv_rkp1
         high = rk * self.cum_upper(f * inv_rkp1)
         return low, high
@@ -291,6 +297,50 @@ class RadialGrid:
         """Return ``V^k[f](r) = ∫_0^∞ (r_<^k / r_>^{k+1}) f(r') dr'``."""
         low, high = self.slater_low_high(f, k)
         return low + high
+
+    def slater_lower_matrix(self, rows: np.ndarray, k: int) -> np.ndarray:
+        """Return ``A_k[i, j] = ∫ w(r) rows[i, r] I_low^k[rows[j]](r) dr`` in ``O(B N_g + B² N_g)``.
+
+        By exact panel-quadrature symmetry ``(W L = (W U)^T)``, the full symmetric Slater
+        matrix ``(rows * w) @ V^k[rows].T`` equals ``A_k + A_k.T`` to machine precision.
+        """
+        pair = self._lower_weight_cache.get(k)
+        if pair is None:
+            rk, inv_rkp1 = self._r_pows(k)
+            rk_jac = np.ascontiguousarray(
+                (rk.reshape(self.n_panels, self.order) * self.jac_half_dt).ravel()
+            )
+            w_inv = np.ascontiguousarray(self.w * inv_rkp1)
+            pair = (rk_jac, w_inv)
+            self._lower_weight_cache[k] = pair
+        rk_jac, w_inv = pair
+        B = rows.shape[0]
+        M, p = self.n_panels, self.order
+        gm = (rows * rk_jac).reshape(B * M, p)
+        intra = (gm @ self.L_mat_T).reshape(B, M, p)
+        totals = (gm @ self.panel_w).reshape(B, M)
+        prefix = np.cumsum(totals, axis=1)
+        prefix -= totals
+        intra += prefix[:, :, None]
+        return (rows * w_inv) @ intra.reshape(B, M * p).T
+
+    def lower_kernel_nz(self, k_max: int) -> tuple[np.ndarray, np.ndarray]:
+        """Return ``(nz_idx, K_low_nz)`` for block-lower compressed Slater kernels ``0..k_max``."""
+        if self._l_op is None or self._nz_idx is None:
+            n_g = len(self.r)
+            l_op = np.ascontiguousarray(self.cum_lower(np.eye(n_g, dtype=float)).T)
+            nz_idx = np.flatnonzero(l_op != 0.0)
+            self._l_op = l_op
+            self._nz_idx = nz_idx
+        nz_idx = self._nz_idx
+        l_op = self._l_op
+        for k in range(k_max + 1):
+            if k not in self._k_low_nz_cache:
+                rk, inv_rkp1 = self._r_pows(k)
+                kl = ((self.w * inv_rkp1)[:, None] * l_op) * rk[None, :]
+                self._k_low_nz_cache[k] = np.ascontiguousarray(kl.ravel()[nz_idx])
+        k_stack = np.stack([self._k_low_nz_cache[k] for k in range(k_max + 1)], axis=0)
+        return nz_idx, k_stack
 
 
 # ---------------------------------------------------------------------------
@@ -347,7 +397,9 @@ def nuclear_potential(
         r_rms_a0 = (rms_radius_fm * 1e-15) / cd.a0
         eta = 1.5 / (r_rms_a0**2)
         sqrt_eta_r = np.sqrt(eta) * r
-        erf_vals = np.vectorize(math.erf)(sqrt_eta_r)
+        erf_vals = np.fromiter(
+            (math.erf(float(x)) for x in sqrt_eta_r), dtype=float, count=len(sqrt_eta_r)
+        )
         return -float(z) * erf_vals / r
     raise ValueError(f"Unknown nuclear model: {model}")
 
@@ -412,30 +464,25 @@ def build_kappa_basis(
     #   = N_mu * [ (l + 1 + kappa) r^l - 2 zeta_mu r^{l+2} ] exp(-zeta_mu * r^2)
     # Note: for kappa < 0, l + 1 + kappa = 0 identically (single Gaussian).
     #       for kappa > 0, l + 1 + kappa = 2*kappa + 1 = 2*l + 1.
-    P_raw = np.empty((n_raw, len(r)), dtype=float)
-    Q_raw = np.empty((n_raw, len(r)), dtype=float)
-    coef_inner = l + 1 + kappa
+    exps = np.asarray(exponents, dtype=float)
+    r2 = r * r
+    log_r = np.log(r)
+    log_norm_sq = math.lgamma(l + 1.5) - math.log(2.0) - (l + 1.5) * np.log(2.0 * exps)
+    log_N = -0.5 * log_norm_sq[:, None]
+    log_env = -exps[:, None] * r2[None, :]
 
-    for idx, zeta in enumerate(exponents):
-        # Compute in log-space for stability at extreme exponents
-        log_env = -zeta * (r * r)
-        # Analytic L2 norm of r^{l+1} exp(-zeta r^2) on (0, inf):
-        # ∫_0^∞ r^{2l+2} e^{-2 zeta r^2} dr = 1/2 * Gamma(l + 3/2) / (2 zeta)^{l + 3/2}
-        log_norm_sq = math.lgamma(l + 1.5) - math.log(2.0) - (l + 1.5) * math.log(2.0 * zeta)
-        log_N = -0.5 * log_norm_sq
-        log_r = np.log(r)
-        p_val = np.exp(np.clip(log_N + (l + 1) * log_r + log_env, -700.0, 700.0))
-        # Exact Pi P = (d/dr + kappa/r) P
-        term2 = -2.0 * zeta * np.exp(np.clip(log_N + (l + 2) * log_r + log_env, -700.0, 700.0))
-        if coef_inner != 0:
-            term1 = coef_inner * np.exp(np.clip(log_N + l * log_r + log_env, -700.0, 700.0))
-            q_val = term1 + term2
-        else:
-            q_val = term2
-        # Normalize Q_raw individually for conditioning (kinetic balance subspace is preserved!)
-        q_norm = math.sqrt(float(np.dot(w, q_val * q_val)))
-        P_raw[idx] = p_val
-        Q_raw[idx] = q_val / q_norm
+    P_raw = np.exp(np.clip(log_N + (l + 1) * log_r[None, :] + log_env, -700.0, 700.0))
+    Pi_P_raw = (-2.0 * exps[:, None]) * np.exp(
+        np.clip(log_N + (l + 2) * log_r[None, :] + log_env, -700.0, 700.0)
+    )
+    coef_inner = l + 1 + kappa
+    if coef_inner != 0:
+        Pi_P_raw += coef_inner * np.exp(
+            np.clip(log_N + l * log_r[None, :] + log_env, -700.0, 700.0)
+        )
+    # Normalize Q_raw individually for conditioning (kinetic balance subspace is preserved).
+    q_norms = np.sqrt((Pi_P_raw * Pi_P_raw) @ w)
+    Q_raw = Pi_P_raw / q_norms[:, None]
 
     S_LL = (P_raw * w[None, :]) @ P_raw.T
     S_SS = (Q_raw * w[None, :]) @ Q_raw.T
@@ -445,23 +492,8 @@ def build_kappa_basis(
     P_orth = X_L.T @ P_raw  # (n_L, N_g)
     Q_orth = X_S.T @ Q_raw  # (n_S, N_g)
 
-    # Exact analytic Pi P_raw: recall Q_raw[idx] = (Pi P_raw[idx]) / q_norm[idx]
-    # So <Q_raw[a] | Pi | P_raw[b]> = q_norm[b] * <Q_raw[a] | Q_raw[b]> = S_SS[a, b] * q_norm[b]!
-    # Recompute Pi_P_raw directly to avoid any ambiguity:
-    Pi_P_raw = np.empty_like(P_raw)
-    for idx, zeta in enumerate(exponents):
-        log_env = -zeta * (r * r)
-        log_norm_sq = math.lgamma(l + 1.5) - math.log(2.0) - (l + 1.5) * math.log(2.0 * zeta)
-        log_N = -0.5 * log_norm_sq
-        log_r = np.log(r)
-        term2 = -2.0 * zeta * np.exp(np.clip(log_N + (l + 2) * log_r + log_env, -700.0, 700.0))
-        if coef_inner != 0:
-            term1 = coef_inner * np.exp(np.clip(log_N + l * log_r + log_env, -700.0, 700.0))
-            Pi_P_raw[idx] = term1 + term2
-        else:
-            Pi_P_raw[idx] = term2
-
-    Pi_SL_raw = (Q_raw * w[None, :]) @ Pi_P_raw.T  # (n_raw, n_raw)
+    # Since Pi_P_raw[b] = q_norms[b] * Q_raw[b], <Q_raw[a] | Pi | P_raw[b]> = S_SS[a, b] * q_norms[b].
+    Pi_SL_raw = S_SS * q_norms[None, :]
     Pi_SL = X_S.T @ Pi_SL_raw @ X_L                # (n_S, n_L)
 
     V_LL = (P_orth * (w * v_nuc)[None, :]) @ P_orth.T
@@ -792,6 +824,70 @@ def f_hole_configs(n_valence: int, core: list[SubshellSpec]) -> tuple[list[Subsh
 # Fokker Direct-Action Breit (Gaunt + Gauge/Retardation) energies and Fock matrices
 # ---------------------------------------------------------------------------
 
+@lru_cache(maxsize=1024)
+def _breit_block_weights(
+    ka: int,
+    kb: int,
+    include_gauge: bool,
+) -> tuple[tuple[int, float, float, float, float], ...]:
+    """Static Breit Fock block weights ``(k, wLL, wLS, wSL, wSS)`` per unit ``occ_b`` on ``A_k``.
+
+    Every magnetic, electric, and asymmetric gauge cross term contracts into the exact form
+    ``C_k + C_k.T`` where ``C_k`` scales the 4 quadrants of ``A_k = (XY * w) @ I_low^k[XY]^T``
+    with ``XY = [P_a * Q_b ; Q_a * P_b]``.
+    """
+    ja = abs(ka) - 0.5
+    jb = abs(kb) - 0.5
+    k_max = int(round(ja + jb))
+    wbk: dict[int, list[float]] = {}
+
+    def add_w(k: int, rx: float, ry: float, cx: float, cy: float, fac: float) -> None:
+        arr = wbk.get(k)
+        if arr is None:
+            arr = [0.0, 0.0, 0.0, 0.0]
+            wbk[k] = arr
+        arr[0] += fac * rx * cx
+        arr[1] += fac * rx * cy
+        arr[2] += fac * ry * cx
+        arr[3] += fac * ry * cy
+
+    for L in range(1, k_max + 1):
+        c_mag = grant_c_sq(ka, -kb, L)
+        if c_mag != 0.0:
+            add_w(L, 1.0, 1.0, 1.0, 1.0, c_mag * ((ka + kb) ** 2) / (L * (L + 1)))
+
+    for J in range(0, k_max + 1):
+        c_el = grant_c_sq(ka, kb, J)
+        if c_el == 0.0:
+            continue
+        ep_x = float(ka - kb + J + 1)
+        ep_y = float(ka - kb - J - 1)
+        c_pp = 1.0 / ((J + 1) * (2 * J + 3))
+        if include_gauge:
+            c_pp -= 1.0 / ((2 * J + 1) * (2 * J + 3))
+        if c_pp != 0.0:
+            add_w(J + 1, ep_x, ep_y, ep_x, ep_y, c_el * c_pp)
+
+        if J >= 1:
+            em_x = float(ka - kb - J)
+            em_y = float(ka - kb + J)
+            c_mm = 1.0 / (J * (2 * J - 1))
+            if include_gauge:
+                c_mm -= 1.0 / ((2 * J - 1) * (2 * J + 1))
+            if c_mm != 0.0:
+                add_w(J - 1, em_x, em_y, em_x, em_y, c_el * c_mm)
+            if include_gauge:
+                c_cross = c_el * (0.5 / (2 * J + 1))
+                add_w(J + 1, ep_x, ep_y, em_x, em_y, c_cross)
+                add_w(J - 1, ep_x, ep_y, em_x, em_y, -c_cross)
+
+    return tuple(
+        (k, v[0], v[1], v[2], v[3])
+        for k, v in sorted(wbk.items())
+        if v[0] != 0.0 or v[1] != 0.0 or v[2] != 0.0 or v[3] != 0.0
+    )
+
+
 def breit_pair_exchange(
     grid: RadialGrid,
     ka: int,
@@ -819,9 +915,36 @@ def breit_pair_exchange(
 
     X1 = Pa * Qb
     Y1 = Qa * Pb
-    # Coordinate 2 swaps a <-> b: X2 = Pb * Qa = Y1, Y2 = Qb * Pa = X1
-    X2 = Y1
-    Y2 = X1
+    # Cache 2x2 lower integral A_k = [[<X|low_k(X)>, <X|low_k(Y)>], [<Y|low_k(X)>, <Y|low_k(Y)>]]
+    # using the exact algebraic identities ep2 = -ep1, em2 = -em1 and W L = (W U)^T.
+    xy = np.vstack([X1, Y1])
+    ak_cache: dict[int, np.ndarray] = {}
+
+    def _get_ak(k: int) -> np.ndarray:
+        mat = ak_cache.get(k)
+        if mat is None:
+            mat = grid.slater_lower_matrix(xy, k)
+            ak_cache[k] = mat
+        return mat
+
+    def _sym_quad(k: int, cx: float, cy: float) -> float:
+        a = _get_ak(k)
+        # (cx*X + cy*Y) @ (A + A^T) @ (cx*X + cy*Y)
+        return 2.0 * (
+            cx * cx * float(a[0, 0])
+            + cx * cy * float(a[0, 1] + a[1, 0])
+            + cy * cy * float(a[1, 1])
+        )
+
+    def _cross_quad(k: int, rx: float, ry: float, cx: float, cy: float) -> float:
+        a = _get_ak(k)
+        # 2 * [rx, ry] @ A_k @ [cx, cy]^T (symmetric sum of r1<r2 and r1>r2 terms)
+        return 2.0 * (
+            rx * cx * float(a[0, 0])
+            + rx * cy * float(a[0, 1])
+            + ry * cx * float(a[1, 0])
+            + ry * cy * float(a[1, 1])
+        )
 
     S_gaunt = 0.0
     S_gauge = 0.0
@@ -832,42 +955,34 @@ def breit_pair_exchange(
         if c_mag == 0.0:
             continue
         fac = ga * gb * c_mag * ((ka + kb) ** 2) / (L * (L + 1))
-        m1 = X1 + Y1
-        # m2 = X2 + Y2 = m1
-        pot = grid.slater_potential(m1, L)
-        S_gaunt += -fac * float(np.dot(w, m1 * pot))
+        S_gaunt += -fac * _sym_quad(L, 1.0, 1.0)
 
     # 2) Electric multipoles (J >= 0, l_a + l_b + J even): Gaunt + Fokker Gauge/Retardation
+    # Note: ep2 = -ep1 and em2 = -em1 identically, supplying the leading minus sign on all terms.
     for J in range(0, k_max + 1):
         c_el = grant_c_sq(ka, kb, J)
         if c_el == 0.0:
             continue
         pref = ga * gb * c_el
 
-        # L = J + 1 radial densities
-        ep1 = (ka - kb + J + 1) * X1 + (ka - kb - J - 1) * Y1
-        ep2 = (kb - ka + J + 1) * X2 + (kb - ka - J - 1) * Y2
-        low_Jp1, high_Jp1 = grid.slater_low_high(ep2, J + 1)
-        int_pp = float(np.dot(w, ep1 * (low_Jp1 + high_Jp1)))
+        ep_x = float(ka - kb + J + 1)
+        ep_y = float(ka - kb - J - 1)
+        int_pp = -_sym_quad(J + 1, ep_x, ep_y)
         S_gaunt += pref / ((J + 1) * (2 * J + 3)) * int_pp
         S_gauge += -pref / ((2 * J + 1) * (2 * J + 3)) * int_pp
 
         if J >= 1:
-            em1 = (ka - kb - J) * X1 + (ka - kb + J) * Y1
-            em2 = (kb - ka - J) * X2 + (kb - ka + J) * Y2
-            low_Jm1, high_Jm1 = grid.slater_low_high(em2, J - 1)
-            int_mm = float(np.dot(w, em1 * (low_Jm1 + high_Jm1)))
+            em_x = float(ka - kb - J)
+            em_y = float(ka - kb + J)
+            int_mm = -_sym_quad(J - 1, em_x, em_y)
             S_gaunt += pref / (J * (2 * J - 1)) * int_mm
             S_gauge += -pref / ((2 * J - 1) * (2 * J + 1)) * int_mm
 
-            # Asymmetric cross term:
-            # r1 < r2: em1(r1) * (U_{J+1} - U_{J-1}) * ep2(r2) -> em1 * (high_{J+1}[ep2] - high_{J-1}[ep2])
-            # r1 > r2: ep1(r1) * (U_{J+1} - U_{J-1}) * em2(r2) -> ep1 * (low_{J+1}[em2] - low_{J-1}[em2])
-            _, high_Jm1_ep2 = grid.slater_low_high(ep2, J - 1)
-            low_Jp1_em2, _ = grid.slater_low_high(em2, J + 1)
-            cross1 = float(np.dot(w, em1 * (high_Jp1 - high_Jm1_ep2)))
-            cross2 = float(np.dot(w, ep1 * (low_Jp1_em2 - low_Jm1)))
-            S_gauge += pref * (0.5 / (2 * J + 1)) * (cross1 + cross2)
+            cross_sum = -(
+                _cross_quad(J + 1, ep_x, ep_y, em_x, em_y)
+                - _cross_quad(J - 1, ep_x, ep_y, em_x, em_y)
+            )
+            S_gauge += pref * (0.5 / (2 * J + 1)) * cross_sum
 
     return S_gaunt, S_gauge
 
@@ -889,127 +1004,29 @@ def _add_breit_fock_from_orb(
     """
     ka = basis_a.kappa
     kb = orb_b.spec.kappa
-    ga = subshell_capacity(ka)
+    bw = _breit_block_weights(ka, kb, include_gauge)
+    if not bw:
+        return
+
     gb = subshell_capacity(kb)
-    ja = abs(ka) - 0.5
-    jb = abs(kb) - 0.5
-    k_max = int(round(ja + jb))
+    eff_w = weight_occ_b * gb
+    P_a = basis_a.P_orth
+    Q_a = basis_a.Q_orth
+    n_L = P_a.shape[0]
+    xy_rows = np.vstack([P_a * orb_b.Q[None, :], Q_a * orb_b.P[None, :]])
 
-    P_a = basis_a.P_orth  # (n_L, N_g)
-    Q_a = basis_a.Q_orth  # (n_S, N_g)
-    n_L, n_S = P_a.shape[0], Q_a.shape[0]
-    Pb = orb_b.P          # (N_g,)
-    Qb = orb_b.Q          # (N_g,)
-    w = grid.w
-
-    # Basis-orbital current densities for (mu in L -> X_mu = P_mu Qb) and (nu in S -> Y_nu = Q_nu Pb)
-    # Note: in S_B(a, b) we had:
-    #   X1 = Pa Qb,  Y1 = Qa Pb
-    #   X2 = Pb Qa = Y1,  Y2 = Qb Pa = X1
-    # For a single basis function u = (P_mu, 0) [L-component] or (0, Q_nu) [S-component],
-    # define the stacked basis current rows:
-    #   For each linear form f1 = cX1 * X1 + cY1 * Y1  and  f2 = cX2 * X2 + cY2 * Y2 = cY2 * X1 + cX2 * Y1:
-    #   Evaluating on basis rows (L stacked above S):
-    #     row_f1 = [ cX1 * (P_a * Qb) ;  cY1 * (Q_a * Pb) ]   shape (n_tot, N_g)
-    #     row_f2 = [ cY2 * (P_a * Qb) ;  cX2 * (Q_a * Pb) ]   shape (n_tot, N_g)
-    #   Then <u | K_term | v> = ∫ dr1 dr2 row_f1[u](r1) Kernel(r1, r2) row_f2[v](r2) !
-    #   Wait: recall that for a Hermitian operator from E = -(weight/ga) * S_B(a, b)
-    #   (dividing by g_a because S_B already contains g_a * g_b, and one orbital in a has weight 1/g_a!):
-    #   Check: Σ_{m_a} <a m_a | F_B | a m_a> = g_a <a | F_B | a>, so the matrix element for one orbital
-    #   in subshell a due to subshell b is ``- (weight_occ_b / g_a) * (variation of S_B)``!
-    #   WAIT: Check weight_occ_b!
-    #     For closed shells (q_b = g_b): E_{ab} = - S_B(a, b) = - g_a * (S_B / g_a).
-    #     For partial shell q_b: E_{ab} = - (q_a q_b / (g_a g_b)) S_B(a, b)
-    #       => δE / δ(q_a ψ_a*) = - (q_b / (g_a g_b)) * δS_B / δψ_a*!
-    #     Since S_B has prefactor ``g_a * g_b * C^k``, multiplying by ``- q_b / (g_a g_b)``
-    #     cancels ``g_a * g_b`` completely and leaves ``- q_b * C^k`` (Wait: for intra-shell
-    #     a = b, ``(q_a - 1) / (g_a - 1) * g_a`` -> ``weight_eff = weight_occ_b * gb``)!
-    #   Let's keep the exact multiplier: ``scale = - weight_occ_b * gb`` (since ``pref_no_ga = gb * C``).
-    #   Double check for closed shell b (weight_occ_b = 1.0):
-    #     scale_times_c = -1.0 * gb * C^k = -(g_a g_b C^k) / g_a! EXACT!
-    #   Double check for intra-shell closed a=b (weight_occ_b = (g_a - 1)/(g_a - 1) = 1.0):
-    #     E_aa = -(1/2) S_B(a,a) -> (1/2) * g_a * <a|F_B(a)|a> = -(1/2) S_B(a,a) -> <a|F_B(a)|a> = -S_B(a,a)/g_a! EXACT!
-    #   Double check for single hole a=b (q_a = g_a - 1):
-    #     E_aa = -(1/2) ((g_a-1)(g_a-2) / (g_a(g_a-1))) S_B = -(1/2) (q_a / g_a) * ((g_a-2)/(g_a-1)) S_B
-    #     => weight_occ_b = (q_a - 1) / (g_a - 1) = (g_a - 2) / (g_a - 1)! EXACT!
-
-    X_rows = P_a * Qb[None, :]  # (n_L, N_g)
-    Y_rows = Q_a * Pb[None, :]  # (n_S, N_g)
-    w_row = w[None, :]
-
-    def stack_rows(cX: float, cY: float) -> np.ndarray:
-        return np.vstack([cX * X_rows, cY * Y_rows])
-
-    scale = -weight_occ_b * gb
-
-    # 1) Magnetic multipoles (L >= 1, l_a + l_b + L odd): pure Gaunt
-    for L in range(1, k_max + 1):
-        c_mag = grant_c_sq(ka, -kb, L)
-        if c_mag == 0.0:
-            continue
-        # In S_gaunt: - (ga * gb * c_mag) * ((ka+kb)^2 / (L(L+1))) * (X1 + Y1)(X2 + Y2)
-        coeff = scale * (-c_mag * ((ka + kb) ** 2) / (L * (L + 1)))
-        M_rows = stack_rows(1.0, 1.0)
-        V_M = grid.slater_potential(M_rows, L)
-        F_target += coeff * ((M_rows * w_row) @ V_M.T)
-
-    # 2) Electric multipoles (J >= 0, l_a + l_b + J even)
-    for J in range(0, k_max + 1):
-        c_el = grant_c_sq(ka, kb, J)
-        if c_el == 0.0:
-            continue
-        pref = scale * c_el
-
-        # Notice! Look at ep1 and ep2:
-        #   ep1 = (ka - kb + J + 1) X1 + (ka - kb - J - 1) Y1
-        #   ep2 = (kb - ka + J + 1) X2 + (kb - ka - J - 1) Y2
-        #       = (kb - ka - J - 1) X1 + (kb - ka + J + 1) Y1
-        #       = - [ (ka - kb + J + 1) X1 + (ka - kb - J - 1) Y1 ] = - ep1 !!
-        # WHOA!! CHECK THAT ALGEBRAIC IDENTITY!!
-        #   (kb - ka - J - 1) = -(ka - kb + J + 1)
-        #   (kb - ka + J + 1) = -(ka - kb - J - 1)
-        # SO ep2 = -ep1 AND em2 = -em1 IDENTICALLY FOR EVERY (ka, kb, J)!!
-        # Let's double check em2!
-        #   em1 = (ka - kb - J) X1 + (ka - kb + J) Y1
-        #   em2 = (kb - ka - J) X2 + (kb - ka + J) Y2
-        #       = (kb - ka + J) X1 + (kb - ka - J) Y1 = - em1 !!
-        # THAT MEANS EVERY SINGLE ELECTRIC TERM IS AUTOMATICALLY SYMMETRIC!!
-        #   ep1 * ep2 = - ep1 * ep1
-        #   em1 * em2 = - em1 * em1
-        #   em1 * ep2 (r1 < r2) + ep1 * em2 (r1 > r2) = - [ em1(1) ep1(2) (r1 < r2) + ep1(1) em1(2) (r1 > r2) ] !!
-        ep_rows = stack_rows(ka - kb + J + 1, ka - kb - J - 1)
-        low_Jp1, high_Jp1 = grid.slater_low_high(ep_rows, J + 1)
-        V_pp = low_Jp1 + high_Jp1
-        c_pp = 1.0 / ((J + 1) * (2 * J + 3))
-        if include_gauge:
-            c_pp -= 1.0 / ((2 * J + 1) * (2 * J + 3))
-        if c_pp != 0.0:
-            # Minus sign from ep2 = -ep1
-            F_target += (-pref * c_pp) * ((ep_rows * w_row) @ V_pp.T)
-
-        if J >= 1:
-            em_rows = stack_rows(ka - kb - J, ka - kb + J)
-            low_Jm1, high_Jm1 = grid.slater_low_high(em_rows, J - 1)
-            V_mm = low_Jm1 + high_Jm1
-            c_mm = 1.0 / (J * (2 * J - 1))
-            if include_gauge:
-                c_mm -= 1.0 / ((2 * J - 1) * (2 * J + 1))
-            if c_mm != 0.0:
-                F_target += (-pref * c_mm) * ((em_rows * w_row) @ V_mm.T)
-
-            if include_gauge:
-                # Cross term in S_gauge:
-                #   + pref_S * 0.5/(2J+1) * [ ∫ em1(r1) (high_{J+1}[ep2] - high_{J-1}[ep2]) + ∫ ep1(r1) (low_{J+1}[em2] - low_{J-1}[em2]) ]
-                # Since ep2 = -ep1 and em2 = -em1, this equals:
-                #   - pref_S * 0.5/(2J+1) * [ em_rows @ (high_{J+1}[ep] - high_{J-1}[ep])^T + ep_rows @ (low_{J+1}[em] - low_{J-1}[em])^T ]
-                _, high_Jm1_ep = grid.slater_low_high(ep_rows, J - 1)
-                low_Jp1_em, _ = grid.slater_low_high(em_rows, J + 1)
-                c_cross = -pref * (0.5 / (2 * J + 1))
-                M_cross = (
-                    (em_rows * w_row) @ (high_Jp1 - high_Jm1_ep).T
-                    + (ep_rows * w_row) @ (low_Jp1_em - low_Jm1).T
-                )
-                F_target += c_cross * M_cross
+    C_acc = np.zeros_like(F_target)
+    for k, wLL, wLS, wSL, wSS in bw:
+        A_k = grid.slater_lower_matrix(xy_rows, k)
+        if wLL != 0.0:
+            C_acc[:n_L, :n_L] += (eff_w * wLL) * A_k[:n_L, :n_L]
+        if wLS != 0.0:
+            C_acc[:n_L, n_L:] += (eff_w * wLS) * A_k[:n_L, n_L:]
+        if wSL != 0.0:
+            C_acc[n_L:, :n_L] += (eff_w * wSL) * A_k[n_L:, :n_L]
+        if wSS != 0.0:
+            C_acc[n_L:, n_L:] += (eff_w * wSS) * A_k[n_L:, n_L:]
+    F_target += C_acc + C_acc.T
 
 
 # ---------------------------------------------------------------------------
@@ -1045,223 +1062,83 @@ class DHFResult:
         return self.orbitals[(n, kappa)]
 
 
-def _build_fock_and_energy(
+@lru_cache(maxsize=64)
+def _grid_kernel_couplings(
+    kappas: tuple[int, ...],
+    include_breit: bool,
+    include_gauge: bool,
+) -> tuple[int, dict[int, tuple[tuple[np.ndarray, np.ndarray], ...]]]:
+    """Precompute static multipole coupling matrices for block-lower grid-kernel Fock assembly."""
+    n_kb = len(kappas)
+    k_max_all = max(int(round(2 * (abs(k) - 0.5))) for k in kappas) + (1 if include_breit else 0)
+    n_k = k_max_all + 1
+    out: dict[int, tuple[tuple[np.ndarray, np.ndarray], ...]] = {}
+    for ka in kappas:
+        ja = abs(ka) - 0.5
+        c_ll = np.zeros((n_k, 2 * n_kb), dtype=float)
+        c_ss = np.zeros((n_k, 2 * n_kb), dtype=float)
+        c_ls = np.zeros((n_k, 2 * n_kb), dtype=float)
+        c_sl = np.zeros((n_k, 2 * n_kb), dtype=float)
+        for j, kb in enumerate(kappas):
+            jb = abs(kb) - 0.5
+            k_max = int(round(ja + jb))
+            for k in range(0, k_max + 1):
+                ck = grant_c_sq(ka, kb, k)
+                if ck != 0.0:
+                    c_ll[k, j] -= ck
+                    c_ss[k, n_kb + j] -= ck
+                    c_ls[k, j] -= ck
+                    c_sl[k, n_kb + j] -= ck
+            if include_breit:
+                for k, wLL, wLS, wSL, wSS in _breit_block_weights(ka, kb, include_gauge):
+                    c_ll[k, n_kb + j] += wLL
+                    c_ls[k, n_kb + j] += wLS
+                    c_sl[k, j] += wSL
+                    c_ss[k, j] += wSS
+
+        packed = []
+        for mat in (c_ll, c_ss, c_ls, c_sl):
+            ks = np.flatnonzero(np.any(mat != 0.0, axis=1))
+            sub = np.ascontiguousarray(mat[ks])
+            ks.setflags(write=False)
+            sub.setflags(write=False)
+            packed.append((ks, sub))
+        out[ka] = tuple(packed)
+    return k_max_all, out
+
+
+def _compute_energy_breakdown(
     grid: RadialGrid,
     bases: dict[int, KappaBlockBasis],
     orbitals: dict[tuple[int, int], DiracOrbital],
     specs: list[SubshellSpec],
     *,
-    include_breit_fock: bool = False,
-    include_gauge_fock: bool = True,
     eval_breit_energy: bool = True,
-) -> tuple[dict[int, np.ndarray], float, float, float, float]:
-    """Assemble 4c Fock matrices for all ``κ`` blocks and compute ``(E_1e, E_coul, E_gaunt, E_gauge)``."""
+) -> tuple[float, float, float, float]:
+    """Compute exact AoC ``(E_1e, E_coul, E_gaunt, E_gauge)`` directly from orbitals."""
     w = grid.w
-    w_row = w[None, :]
-
-    # 1) Total spherical electron density for direct Coulomb potential
-    rho_tot = np.zeros_like(grid.r)
-    for sp in specs:
-        orb = orbitals[(sp.n, sp.kappa)]
-        rho_tot += sp.occ * (orb.P * orb.P + orb.Q * orb.Q)
-    V_dir_tot = grid.slater_potential(rho_tot, 0)  # ∫ ρ(r') / r_> dr'
-
-    # Initialize Fock matrices for each symmetry kappa
-    # NOTE: In open-shell AoC (q_a < g_a), two orbitals in the same kappa block (e.g. closed 2p3/2
-    # and open 3p3/2) technically see slightly different self-interaction weights if we used a
-    # single Fock matrix per kappa; we handle this cleanly by building the closed-shell + AoC
-    # effective Fock operator (exact for all closed shells and single-electron/single-hole outer
-    # shells where only the highest occupied radial index is open, using the exact outer-shell
-    # coupling projection when needed).
-    # First build common closed-shell Fock matrix per kappa:
-    fock: dict[int, np.ndarray] = {}
-    for kappa, basis in bases.items():
-        F = basis.H1.copy()
-        n_L = basis.n_L
-        P_a = basis.P_orth
-        Q_a = basis.Q_orth
-        # Direct Coulomb: + V_dir_tot on both L and S blocks
-        wv = w * V_dir_tot
-        F[:n_L, :n_L] += (P_a * wv[None, :]) @ P_a.T
-        F[n_L:, n_L:] += (Q_a * wv[None, :]) @ Q_a.T
-
-        ga = subshell_capacity(kappa)
-        ja = abs(kappa) - 0.5
-
-        # Exchange Coulomb (and optional Fokker Breit) from every occupied subshell b
-        for sp_b in specs:
-            orb_b = orbitals[(sp_b.n, sp_b.kappa)]
-            kb = sp_b.kappa
-            gb = sp_b.capacity
-            jb = sp_b.j
-            k_max = int(round(ja + jb))
-
-            # Effective occupation weight for exchange (standard AoC):
-            # If b is closed (occ == gb), weight = 1.0.
-            # If b is open and kappa != kb: weight = occ_b / gb (exact for single-e / single-hole!).
-            # If b is open and kappa == kb:
-            #   For closed core orbitals a != b in the same kappa, exact weight is occ_b / gb;
-            #   For b itself, intra-shell weight is (occ_b - 1) / (gb - 1), and self-direct
-            #   cancellation is exact! We apply exact projection for open shell b below!
-            weight_ex = sp_b.occ / gb
-
-            Pb = orb_b.P
-            Qb = orb_b.Q
-            rho_L_rows = P_a * Pb[None, :]  # (n_L, N_g)
-            rho_S_rows = Q_a * Qb[None, :]  # (n_S, N_g)
-            rho_rows = np.vstack([rho_L_rows, rho_S_rows])
-
-            for k in range(0, k_max + 1):
-                ck = grant_c_sq(kappa, kb, k)
-                if ck == 0.0:
-                    continue
-                V_k = grid.slater_potential(rho_rows, k)
-                F -= (weight_ex * gb * ck) * ((rho_rows * w_row) @ V_k.T)
-
-            if include_breit_fock:
-                _add_breit_fock_from_orb(
-                    F, grid, basis, orb_b, weight_ex, include_gauge=include_gauge_fock
-                )
-
-        # Open-shell AoC self-interaction correction inside kappa block:
-        # For any open subshell b in this kappa block (0 < occ_b < gb):
-        # Above, b received:
-        #   direct:   + occ_b * J_b
-        #   exchange: - (occ_b / gb) * gb * Σ_k C^k K_b^k = - occ_b * Σ_k C^k K_b^k
-        # Wait! For k = 0, C^0(kb, kb) = 1/gb, so above gave:
-        #   + occ_b * (1 - 1/gb) J_b - occ_b * Σ_{k>0} C^k K_b^k
-        # Whereas exact AoC energy for subshell b is:
-        #   E_bb = (1/2) occ_b (occ_b - 1) [ F^0 - (gb/(gb-1)) Σ_{k>0} C^k F^k ]
-        # Its exact orbital Fock contribution acting on orbital b is:
-        #   (occ_b - 1) [ J_b - (gb/(gb-1)) Σ_{k>0} C^k K_b^k ]!
-        # The difference ΔF_b acting ONLY on the open-shell vector |b> (via symmetric projection
-        # P_b ΔF_b P_b + (I - P_b) 0 (I - P_b), or Roothaan open-shell coupling operator
-        # ΔF_eff = |b><b| ΔV + ΔV |b><b| - |b><b| ΔV |b><b|):
-        # Notice:
-        #   coeff_J_diff = (occ_b - 1) - occ_b * (1 - 1/gb) = (occ_b / gb) - 1 = - (gb - occ_b) / gb
-        #   coeff_Kk_diff = -(occ_b - 1) * (gb / (gb - 1)) - (-occ_b) = (gb - occ_b) / (gb - 1)
-        # Check for single electron (occ_b = 1):
-        #   Exact F_bb = 0!
-        #   Above gave: +(1 - 1/gb) J_b - Σ_{k>0} C^k K_b^k.
-        #   Correction: -(1 - 1/gb) J_b + Σ_{k>0} C^k K_b^k -> cancels to EXACTLY 0!
-        # Check for single hole (occ_b = gb - 1):
-        #   Exact F_bb = (gb - 2) J_b - gb (gb - 2)/(gb - 1) Σ_{k>0} C^k K_b^k.
-        #   Above gave: (gb - 1)(1 - 1/gb) J_b - (gb - 1) Σ_{k>0} C^k K_b^k.
-        #   diff_J = (gb - 2) - (gb - 1)^2/gb = -1/gb.
-        #   diff_Kk = (1)/(gb - 1).
-        #   EXACT!!
-        open_in_k = [sp for sp in specs if sp.kappa == kappa and 0.0 < sp.occ < sp.capacity]
-        if len(open_in_k) == 1:
-            sp_o = open_in_k[0]
-            orb_o = orbitals[(sp_o.n, sp_o.kappa)]
-            gb = sp_o.capacity
-            q_o = sp_o.occ
-            Po, Qo = orb_o.P, orb_o.Q
-            rho_o = Po * Po + Qo * Qo
-            V_Jo = grid.slater_potential(rho_o, 0)
-
-            dF = np.zeros_like(F)
-            diff_J = -(gb - q_o) / gb
-            wv_o = w * V_Jo
-            dF[:n_L, :n_L] += diff_J * ((P_a * wv_o[None, :]) @ P_a.T)
-            dF[n_L:, n_L:] += diff_J * ((Q_a * wv_o[None, :]) @ Q_a.T)
-
-            # Note: k=0 exchange was already accounted in diff_J via J_o = K_o^0 on |o>,
-            # while for general basis vectors, K_o^0 = |o><o| J_o? No: K_o^0 has matrix
-            # <mu | K_o^0 | nu> = ∫ (P_mu P_o + Q_mu Q_o) U^0 (P_nu P_o + Q_nu Q_o)!
-            # So we must separately adjust J_o by (-1) * (gb - q_o)/gb? Let's be exact!
-            # Above gave: + q_o J_o - q_o * C^0 * K_o^0 - q_o * Σ_{k>0} C^k K_o^k.
-            # Exact AoC on |o> needs: + (q_o - 1) J_o - (q_o - 1)*(gb/(gb-1)) Σ_{k>0} C^k K_o^k (with NO K_o^0!).
-            # Difference:
-            #   on J_o:  (q_o - 1) - q_o = -1.0
-            #   on K_o^0: 0 - (-q_o / gb) = + q_o / gb
-            #   on K_o^k (k>0): -(q_o - 1) gb/(gb - 1) - (-q_o) = + (gb - q_o) / (gb - 1)  (times C^k)
-            dF.fill(0.0)
-            dF[:n_L, :n_L] += -1.0 * ((P_a * wv_o[None, :]) @ P_a.T)
-            dF[n_L:, n_L:] += -1.0 * ((Q_a * wv_o[None, :]) @ Q_a.T)
-
-            rho_o_rows = np.vstack([P_a * Po[None, :], Q_a * Qo[None, :]])
-            # k = 0 exchange undo (+ q_o / gb * gb * C^0 = + q_o / gb)
-            V_k0 = grid.slater_potential(rho_o_rows, 0)
-            dF += (q_o / gb) * ((rho_o_rows * w_row) @ V_k0.T)
-
-            if gb > 1:
-                diff_k = (gb - q_o) / (gb - 1)
-                for k in range(2, int(round(2 * sp_o.j)) + 1, 2):
-                    ck = grant_c_sq(kappa, kappa, k)
-                    if ck == 0.0:
-                        continue
-                    V_k = grid.slater_potential(rho_o_rows, k)
-                    dF += (diff_k * ck) * ((rho_o_rows * w_row) @ V_k.T)
-
-            if include_breit_fock and gb > 1:
-                # Above gave weight_ex = q_o / gb; exact intra-shell Breit weight is (q_o - 1) / (gb - 1).
-                # Difference = (q_o - 1)/(gb - 1) - q_o/gb = -(gb - q_o) / (gb * (gb - 1)).
-                d_w_breit = (q_o - 1.0) / (gb - 1.0) - q_o / gb
-                _add_breit_fock_from_orb(
-                    dF, grid, basis, orb_o, d_w_breit, include_gauge=include_gauge_fock
-                )
-
-            # Roothaan coupling operator for one open shell inside a symmetry block:
-            # Closed orbitals c != o stay orthogonal to o and see unmodified F (exact!);
-            # Open orbital o sees F + dF (exact variational stationarity with respect to
-            # virtual mixing!), and closed-open off-diagonal mixing is exact (Roothaan 1960)!
-            # Let P_c = Σ_{c closed in kappa} |c><c|, P_o = |o><o|, P_v = I - P_c - P_o:
-            # In the Roothaan open-shell Fock operator:
-            #   F_eff = F + (I - P_c) dF (I - P_c)  +  [ (q_o/gb - 1)? ]
-            # Wait: check the variational stationarity condition between closed c and open o!
-            #   δE / δθ_{co} = 0  <=>  q_c <c | F_c | o> - q_o <c | F_o | o> = 0
-            # where F_c = F and F_o = F + dF!
-            # So <c | (q_c F - q_o (F + dF)) | o> = 0  <=>  <c | F - (q_o / (q_c - q_o)) dF | o> = 0!
-            # With q_c = gb (closed shell in the same kappa!):
-            #   F_co = F - (q_o / (gb - q_o)) dF  (between closed c and open o)!
-            #   F_ov = F + dF  (between open o and virtual v)!
-            #   F_cv = F  (between closed c and virtual v)!
-            # Check! That is Roothaan's (1960) EXACT single-open-shell coupling operator!
-            closed_in_k = [sp for sp in specs if sp.kappa == kappa and sp.occ == sp.capacity]
-            n_tot = F.shape[0]
-            P_c = np.zeros((n_tot, n_tot), dtype=float)
-            for sp_c in closed_in_k:
-                vc = orbitals[(sp_c.n, sp_c.kappa)].coeff
-                P_c += np.outer(vc, vc)
-            vo = orb_o.coeff
-            P_o = np.outer(vo, vo)
-            P_v = np.eye(n_tot) - P_c - P_o
-            # Assemble exact Roothaan-projected dF:
-            # - (o, o), (o, v), (v, o): + dF
-            # - (c, o), (o, c): - (q_o / (gb - q_o)) * dF
-            # - (c, c), (c, v), (v, c), (v, v): 0
-            alpha_co = -q_o / (gb - q_o)
-            F_corr = (
-                P_o @ dF @ P_o
-                + P_o @ dF @ P_v
-                + P_v @ dF @ P_o
-                + alpha_co * (P_c @ dF @ P_o + P_o @ dF @ P_c)
-            )
-            F = F + F_corr
-
-        fock[kappa] = 0.5 * (F + F.T)
-
-    # 2) Compute exact total energies directly from the orbital densities (AoC exact!)
     e_1e = 0.0
     for sp in specs:
         orb = orbitals[(sp.n, sp.kappa)]
         basis = bases[sp.kappa]
         e_1e += sp.occ * float(orb.coeff @ basis.H1 @ orb.coeff)
 
+    n_sp = len(specs)
+    rhos = [orbitals[(sp.n, sp.kappa)].P ** 2 + orbitals[(sp.n, sp.kappa)].Q ** 2 for sp in specs]
+    v0s = [grid.slater_potential(rho, 0) for rho in rhos]
+
     e_coul = 0.0
     e_gaunt = 0.0
     e_gauge = 0.0
-    n_sp = len(specs)
     for i in range(n_sp):
         si = specs[i]
         oi = orbitals[(si.n, si.kappa)]
-        rho_i = oi.P * oi.P + oi.Q * oi.Q
+        rho_i = rhos[i]
         gi = si.capacity
         # Intra-shell (i == i)
         if si.occ > 1.0:
             pair_fac = 0.5 * si.occ * (si.occ - 1.0)
-            f0 = float(np.dot(w, rho_i * grid.slater_potential(rho_i, 0)))
+            f0 = float(np.dot(w, rho_i * v0s[i]))
             ex_sum = 0.0
             for k in range(2, int(round(2 * si.j)) + 1, 2):
                 ck = grant_c_sq(si.kappa, si.kappa, k)
@@ -1279,9 +1156,8 @@ def _build_fock_and_energy(
         for j in range(i + 1, n_sp):
             sj = specs[j]
             oj = orbitals[(sj.n, sj.kappa)]
-            rho_j = oj.P * oj.P + oj.Q * oj.Q
             gj = sj.capacity
-            f0_ij = float(np.dot(w, rho_i * grid.slater_potential(rho_j, 0)))
+            f0_ij = float(np.dot(w, rho_i * v0s[j]))
             rho_ij = oi.P * oj.P + oi.Q * oj.Q
             ex_ij = 0.0
             for k in range(0, int(round(si.j + sj.j)) + 1):
@@ -1297,6 +1173,216 @@ def _build_fock_and_energy(
                 e_gaunt += b_fac * s_gn
                 e_gauge += b_fac * s_gg
 
+    return e_1e, e_coul, e_gaunt, e_gauge
+
+
+def _build_fock_and_energy(
+    grid: RadialGrid,
+    bases: dict[int, KappaBlockBasis],
+    orbitals: dict[tuple[int, int], DiracOrbital],
+    specs: list[SubshellSpec],
+    *,
+    include_breit_fock: bool = False,
+    include_gauge_fock: bool = True,
+    eval_breit_energy: bool = True,
+    eval_energy_breakdown: bool = True,
+) -> tuple[dict[int, np.ndarray], float, float, float, float]:
+    """Assemble 4c Fock matrices for all ``κ`` blocks and compute ``(E_1e, E_coul, E_gaunt, E_gauge)``."""
+    w = grid.w
+    n_g = len(grid.r)
+
+    # 1) Total spherical electron density for direct Coulomb potential
+    rho_tot = np.zeros(n_g, dtype=float)
+    for sp in specs:
+        orb = orbitals[(sp.n, sp.kappa)]
+        rho_tot += sp.occ * (orb.P * orb.P + orb.Q * orb.Q)
+    V_dir_tot = grid.slater_potential(rho_tot, 0)  # ∫ ρ(r') / r_> dr'
+    wv = w * V_dir_tot
+
+    kappas_sorted = tuple(sorted(bases.keys()))
+    use_grid_kernel = len(specs) > 6 and n_g <= 600
+
+    fock: dict[int, np.ndarray] = {}
+    if use_grid_kernel:
+        k_max_all, static_ops = _grid_kernel_couplings(
+            kappas_sorted, include_breit_fock, include_gauge_fock
+        )
+        nz_idx, k_low_nz = grid.lower_kernel_nz(k_max_all)
+        n_nz = len(nz_idx)
+        n_kb = len(kappas_sorted)
+        by_kb: dict[int, list[tuple[SubshellSpec, DiracOrbital]]] = {kb: [] for kb in kappas_sorted}
+        for sp in specs:
+            by_kb[sp.kappa].append((sp, orbitals[(sp.n, sp.kappa)]))
+
+        d_diag = np.zeros((2 * n_kb, n_nz), dtype=float)
+        d_off = np.zeros((2 * n_kb, n_nz), dtype=float)
+        for j, kb in enumerate(kappas_sorted):
+            lst = by_kb[kb]
+            if not lst:
+                continue
+            ps = np.array([orb.P for _, orb in lst])
+            qs = np.array([orb.Q for _, orb in lst])
+            ws = np.array([sp.occ for sp, _ in lst])
+            d_diag[j] = ((ps.T * ws) @ ps).ravel()[nz_idx]
+            d_diag[n_kb + j] = ((qs.T * ws) @ qs).ravel()[nz_idx]
+            dls = (ps.T * ws) @ qs
+            d_off[j] = dls.ravel()[nz_idx]
+            d_off[n_kb + j] = dls.T.ravel()[nz_idx]
+
+        c_buf = np.zeros(n_g * n_g, dtype=float)
+        c_buf2 = np.zeros(n_g * n_g, dtype=float)
+        c_mat = c_buf.reshape(n_g, n_g)
+        c_mat2 = c_buf2.reshape(n_g, n_g)
+
+        for kappa in kappas_sorted:
+            basis = bases[kappa]
+            F = basis.H1.copy()
+            n_L = basis.n_L
+            P_a = basis.P_orth
+            Q_a = basis.Q_orth
+            F[:n_L, :n_L] += (P_a * wv[None, :]) @ P_a.T
+            F[n_L:, n_L:] += (Q_a * wv[None, :]) @ Q_a.T
+
+            (ks_ll, c_ll), (ks_ss, c_ss), (ks_ls, c_ls), (ks_sl, c_sl) = static_ops[kappa]
+            if len(ks_ll):
+                c_buf.fill(0.0)
+                c_buf[nz_idx] = np.einsum("kn,kn->n", k_low_nz[ks_ll], c_ll @ d_diag)
+                f_ll = (P_a @ c_mat) @ P_a.T
+                F[:n_L, :n_L] += f_ll + f_ll.T
+            if len(ks_ss):
+                c_buf.fill(0.0)
+                c_buf[nz_idx] = np.einsum("kn,kn->n", k_low_nz[ks_ss], c_ss @ d_diag)
+                f_ss = (Q_a @ c_mat) @ Q_a.T
+                F[n_L:, n_L:] += f_ss + f_ss.T
+            if len(ks_ls) or len(ks_sl):
+                c_buf.fill(0.0)
+                if len(ks_ls):
+                    c_buf[nz_idx] = np.einsum("kn,kn->n", k_low_nz[ks_ls], c_ls @ d_off)
+                if len(ks_sl):
+                    c_buf2.fill(0.0)
+                    c_buf2[nz_idx] = np.einsum("kn,kn->n", k_low_nz[ks_sl], c_sl @ d_off)
+                    f_ls = (P_a @ (c_mat + c_mat2.T)) @ Q_a.T
+                else:
+                    f_ls = (P_a @ c_mat) @ Q_a.T
+                F[:n_L, n_L:] += f_ls
+                F[n_L:, :n_L] += f_ls.T
+            fock[kappa] = F
+    else:
+        for kappa, basis in bases.items():
+            F = basis.H1.copy()
+            n_L = basis.n_L
+            P_a = basis.P_orth
+            Q_a = basis.Q_orth
+            F[:n_L, :n_L] += (P_a * wv[None, :]) @ P_a.T
+            F[n_L:, n_L:] += (Q_a * wv[None, :]) @ Q_a.T
+
+            ja = abs(kappa) - 0.5
+            C_acc = np.zeros_like(F)
+            for sp_b in specs:
+                orb_b = orbitals[(sp_b.n, sp_b.kappa)]
+                kb = sp_b.kappa
+                jb = sp_b.j
+                occ_b = sp_b.occ
+                k_max = int(round(ja + jb))
+
+                rho_rows = np.vstack([P_a * orb_b.P[None, :], Q_a * orb_b.Q[None, :]])
+                for k in range(0, k_max + 1):
+                    ck = grant_c_sq(kappa, kb, k)
+                    if ck == 0.0:
+                        continue
+                    C_acc -= (occ_b * ck) * grid.slater_lower_matrix(rho_rows, k)
+
+                if include_breit_fock:
+                    bw = _breit_block_weights(kappa, kb, include_gauge_fock)
+                    if bw:
+                        xy_rows = np.vstack([P_a * orb_b.Q[None, :], Q_a * orb_b.P[None, :]])
+                        for k, wLL, wLS, wSL, wSS in bw:
+                            A_k = grid.slater_lower_matrix(xy_rows, k)
+                            if wLL != 0.0:
+                                C_acc[:n_L, :n_L] += (occ_b * wLL) * A_k[:n_L, :n_L]
+                            if wLS != 0.0:
+                                C_acc[:n_L, n_L:] += (occ_b * wLS) * A_k[:n_L, n_L:]
+                            if wSL != 0.0:
+                                C_acc[n_L:, :n_L] += (occ_b * wSL) * A_k[n_L:, :n_L]
+                            if wSS != 0.0:
+                                C_acc[n_L:, n_L:] += (occ_b * wSS) * A_k[n_L:, n_L:]
+            F += C_acc + C_acc.T
+            fock[kappa] = F
+
+    # Open-shell AoC self-interaction correction via Roothaan's exact single-open-shell coupling
+    multi_open = False
+    for kappa, basis in bases.items():
+        F = fock[kappa]
+        n_L = basis.n_L
+        P_a = basis.P_orth
+        Q_a = basis.Q_orth
+        open_in_k = [sp for sp in specs if sp.kappa == kappa and 0.0 < sp.occ < sp.capacity]
+        if len(open_in_k) > 1:
+            multi_open = True
+        elif len(open_in_k) == 1:
+            sp_o = open_in_k[0]
+            orb_o = orbitals[(sp_o.n, sp_o.kappa)]
+            gb = sp_o.capacity
+            q_o = sp_o.occ
+            Po, Qo = orb_o.P, orb_o.Q
+            rho_o = Po * Po + Qo * Qo
+            V_Jo = grid.slater_potential(rho_o, 0)
+            wv_o = w * V_Jo
+
+            dF = np.zeros_like(F)
+            dF[:n_L, :n_L] -= (P_a * wv_o[None, :]) @ P_a.T
+            dF[n_L:, n_L:] -= (Q_a * wv_o[None, :]) @ Q_a.T
+
+            rho_o_rows = np.vstack([P_a * Po[None, :], Q_a * Qo[None, :]])
+            c_open = (q_o / gb) * grid.slater_lower_matrix(rho_o_rows, 0)
+            if gb > 1:
+                diff_k = (gb - q_o) / (gb - 1)
+                for k in range(2, int(round(2 * sp_o.j)) + 1, 2):
+                    ck = grant_c_sq(kappa, kappa, k)
+                    if ck == 0.0:
+                        continue
+                    c_open += (diff_k * ck) * grid.slater_lower_matrix(rho_o_rows, k)
+            dF += c_open + c_open.T
+
+            if include_breit_fock and gb > 1:
+                d_w_breit = (q_o - 1.0) / (gb - 1.0) - q_o / gb
+                _add_breit_fock_from_orb(
+                    dF, grid, basis, orb_o, d_w_breit, include_gauge=include_gauge_fock
+                )
+
+            closed_in_k = [sp for sp in specs if sp.kappa == kappa and sp.occ == sp.capacity]
+            n_tot = F.shape[0]
+            P_c = np.zeros((n_tot, n_tot), dtype=float)
+            for sp_c in closed_in_k:
+                vc = orbitals[(sp_c.n, sp_c.kappa)].coeff
+                P_c += np.outer(vc, vc)
+            vo = orb_o.coeff
+            P_o = np.outer(vo, vo)
+            P_v = np.eye(n_tot) - P_c - P_o
+            alpha_co = -q_o / (gb - q_o)
+            F = F + (
+                P_o @ dF @ P_o
+                + P_o @ dF @ P_v
+                + P_v @ dF @ P_o
+                + alpha_co * (P_c @ dF @ P_o + P_o @ dF @ P_c)
+            )
+        fock[kappa] = 0.5 * (F + F.T)
+
+    # 2) Energy evaluation: exact Fock contraction during SCF, full component breakdown when requested.
+    if not eval_energy_breakdown and not multi_open:
+        e_1e = 0.0
+        e_2e = 0.0
+        for sp in specs:
+            orb = orbitals[(sp.n, sp.kappa)]
+            h1_val = float(orb.coeff @ bases[sp.kappa].H1 @ orb.coeff)
+            f_val = float(orb.coeff @ fock[sp.kappa] @ orb.coeff)
+            e_1e += sp.occ * h1_val
+            e_2e += 0.5 * sp.occ * (f_val - h1_val)
+        return fock, e_1e, e_2e, 0.0, 0.0
+
+    e_1e, e_coul, e_gaunt, e_gauge = _compute_energy_breakdown(
+        grid, bases, orbitals, specs, eval_breit_energy=eval_breit_energy
+    )
     return fock, e_1e, e_coul, e_gaunt, e_gauge
 
 
@@ -1405,6 +1491,7 @@ def solve_dhf(
     tol: float = 1e-10,
     damping: float = 0.35,
     compute_x2c: bool = True,
+    initial_fock: dict[int, np.ndarray] | None = None,
 ) -> DHFResult:
     """Solve the 4-component Dirac--Hartree--Fock (+ Fokker Breit) equations for an atom or ion.
 
@@ -1482,18 +1569,23 @@ def solve_dhf(
             grid=grid,
         )
 
-    # Smooth Latter-screened initial guess for fast SCF convergence across all Z
+    # Smooth Latter-screened initial guess (or warm start from compatible initial_fock)
     q_net = max(0.0, z - n_elec + 1.0)
     v_guess = -(q_net + (z - q_net) * np.exp(-0.9 * (z ** (1.0 / 3.0)) * grid.r)) / grid.r
     fock_init: dict[int, np.ndarray] = {}
+    used_warm_start = False
     for k, b in bases.items():
-        F0 = b.H1.copy()
-        dv = v_guess - v_nuc
-        n_L = b.n_L
-        wdv = grid.w * dv
-        F0[:n_L, :n_L] += (b.P_orth * wdv[None, :]) @ b.P_orth.T
-        F0[n_L:, n_L:] += (b.Q_orth * wdv[None, :]) @ b.Q_orth.T
-        fock_init[k] = 0.5 * (F0 + F0.T)
+        if initial_fock is not None and k in initial_fock and initial_fock[k].shape == b.H1.shape:
+            fock_init[k] = initial_fock[k].copy()
+            used_warm_start = True
+        else:
+            F0 = b.H1.copy()
+            dv = v_guess - v_nuc
+            n_L = b.n_L
+            wdv = grid.w * dv
+            F0[:n_L, :n_L] += (b.P_orth * wdv[None, :]) @ b.P_orth.T
+            F0[n_L:, n_L:] += (b.Q_orth * wdv[None, :]) @ b.Q_orth.T
+            fock_init[k] = 0.5 * (F0 + F0.T)
     orbitals = _extract_orbitals(grid, bases, fock_init, config)
 
     include_breit_scf = breit_mode in ("scf", "gaunt_scf")
@@ -1506,10 +1598,11 @@ def solve_dhf(
     iters = 0
     e_1e = e_coul = e_gaunt = e_gauge = 0.0
     fock = fock_init
+    occ_by_kappa = {k: [sp for sp in config if sp.kappa == k] for k in kappas}
 
     for it in range(1, max_iter + 1):
         iters = it
-        fock_new, e_1e, e_coul, e_gaunt, e_gauge = _build_fock_and_energy(
+        fock_new, e_1e, e_2e, e_gn_it, e_gg_it = _build_fock_and_energy(
             grid,
             bases,
             orbitals,
@@ -1517,21 +1610,21 @@ def solve_dhf(
             include_breit_fock=include_breit_scf,
             include_gauge_fock=include_gauge_scf,
             eval_breit_energy=include_breit_scf,
+            eval_energy_breakdown=False,
         )
         if breit_mode == "scf":
-            e_cur = e_1e + e_coul + e_gaunt + e_gauge
+            e_cur = e_1e + e_2e + e_gn_it + e_gg_it
         elif breit_mode == "gaunt_scf":
-            e_cur = e_1e + e_coul + e_gaunt
+            e_cur = e_1e + e_2e + e_gn_it
         else:
-            e_cur = e_1e + e_coul
+            e_cur = e_1e + e_2e
 
         # Compute commutator error vector F D - D F over occupied space
         err_parts = []
         for k in kappas:
-            occ_k = [sp for sp in config if sp.kappa == k]
             n_tot = fock_new[k].shape[0]
             D_k = np.zeros((n_tot, n_tot), dtype=float)
-            for sp in occ_k:
+            for sp in occ_by_kappa[k]:
                 vc = orbitals[(sp.n, sp.kappa)].coeff
                 D_k += np.outer(vc, vc)
             comm = fock_new[k] @ D_k - D_k @ fock_new[k]
@@ -1539,12 +1632,16 @@ def solve_dhf(
         err_vec = np.concatenate(err_parts)
         err_norm = float(np.linalg.norm(err_vec))
 
-        if it > 2 and abs(e_cur - prev_energy) < tol and err_norm < max(1e-7, 100.0 * tol):
+        min_it_check = 2 if used_warm_start else 3
+        # Scale commutator tolerance for large nonrelativistic-limit c_light (where H_SS ~ -2 c^2)
+        c_scale = max(1.0, (c_light / 137.036) ** 2)
+        err_tol = max(1e-7, 100.0 * tol) * c_scale
+        if it >= min_it_check and abs(e_cur - prev_energy) < tol and err_norm < err_tol:
             fock = fock_new
             converged = True
             break
 
-        if it <= 3 and prev_fock is not None:
+        if not used_warm_start and it <= 3 and prev_fock is not None:
             fock_mix = {
                 k: (1.0 - damping) * fock_new[k] + damping * prev_fock[k] for k in kappas
             }
@@ -1556,15 +1653,22 @@ def solve_dhf(
         orbitals = _extract_orbitals(grid, bases, fock_mix, config)
         fock = fock_new
 
-    # Final exact energy evaluation on converged orbitals
-    fock, e_1e, e_coul, e_gaunt, e_gauge = _build_fock_and_energy(
-        grid,
-        bases,
-        orbitals,
-        config,
-        include_breit_fock=include_breit_scf,
-        include_gauge_fock=include_gauge_scf,
-    )
+    # Final exact energy component breakdown (reuse converged Fock without rebuilding!)
+    if converged:
+        e_1e, e_coul, e_gaunt, e_gauge = _compute_energy_breakdown(
+            grid, bases, orbitals, config, eval_breit_energy=True
+        )
+    else:
+        fock, e_1e, e_coul, e_gaunt, e_gauge = _build_fock_and_energy(
+            grid,
+            bases,
+            orbitals,
+            config,
+            include_breit_fock=include_breit_scf,
+            include_gauge_fock=include_gauge_scf,
+            eval_breit_energy=True,
+            eval_energy_breakdown=True,
+        )
     e_dc = e_1e + e_coul
     e_breit = e_gaunt + e_gauge
 
@@ -1702,11 +1806,13 @@ def solve_x2c_1e_hf(
                 Pb = P_map[(sp_b.n, kb)]
                 rows = P_a * Pb[None, :]
                 w_ex = sp_b.occ / gb
+                c_acc = np.zeros_like(F)
                 for L in range(0, int(round(ja + jb)) + 1):
                     ck = grant_c_sq(k, kb, L)
                     if ck == 0.0:
                         continue
-                    F -= (w_ex * gb * ck) * ((rows * w_row) @ grid.slater_potential(rows, L).T)
+                    c_acc -= (w_ex * gb * ck) * grid.slater_lower_matrix(rows, L)
+                F += c_acc + c_acc.T
             F = 0.5 * (F + F.T)
             fock_2c[k] = F
             D_k = np.zeros_like(F)
@@ -1787,6 +1893,7 @@ def fine_structure_doublet_cm(
     res_hi = solve_dhf(
         z, cfg_high, breit_mode=breit_mode, nuclear_model=nuclear_model,
         n_basis=n_basis, n_panels=n_panels, compute_x2c=False,
+        initial_fock=res_lo.fock_matrices,
     )
     d_dc = (res_hi.e_dc - res_lo.e_dc) * ha_to_cm
     d_gaunt = (res_hi.e_gaunt - res_lo.e_gaunt) * ha_to_cm

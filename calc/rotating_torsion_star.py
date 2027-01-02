@@ -19,6 +19,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from calc.core import SQRT2, field_angle, field_omega, field_potential
+from calc.numerics import brent_root, golden_minimize
 
 U_NULL: float = float(field_potential(math.pi / 2.0))
 X_NULL_0: float = 1.0 / U_NULL
@@ -32,21 +33,8 @@ def bisect_root(
     tol: float = 1e-14,
     maxiter: int = 200,
 ) -> float:
-    """Find a root of ``fn`` on ``[a, b]`` via bisection."""
-    fa = fn(a)
-    fb = fn(b)
-    if fa * fb > 0.0:
-        raise ValueError(f"Root not bracketed: f({a})={fa}, f({b})={fb}")
-    for _ in range(maxiter):
-        mid = 0.5 * (a + b)
-        fmid = fn(mid)
-        if abs(b - a) < tol or fmid == 0.0:
-            return mid
-        if fa * fmid <= 0.0:
-            b, fb = mid, fmid
-        else:
-            a, fa = mid, fmid
-    return 0.5 * (a + b)
+    """Find a root of ``fn`` on ``[a, b]`` via Brent's method."""
+    return brent_root(fn, a, b, tol=tol, max_iter=maxiter)
 
 
 def minimize_bounded(
@@ -56,25 +44,8 @@ def minimize_bounded(
     tol: float = 1e-13,
     maxiter: int = 200,
 ) -> tuple[float, float]:
-    """Golden-section search for a unimodal minimum on ``[a, b]``."""
-    gr = (math.sqrt(5.0) - 1.0) / 2.0
-    c = b - gr * (b - a)
-    d = a + gr * (b - a)
-    fc = fn(c)
-    fd = fn(d)
-    for _ in range(maxiter):
-        if abs(b - a) < tol:
-            break
-        if fc < fd:
-            b, d, fd = d, c, fc
-            c = b - gr * (b - a)
-            fc = fn(c)
-        else:
-            a, c, fc = c, d, fd
-            d = a + gr * (b - a)
-            fd = fn(d)
-    xm = 0.5 * (a + b)
-    return xm, fn(xm)
+    """Brent parabolic-golden search for a unimodal minimum on ``[a, b]``."""
+    return golden_minimize(fn, a, b, tol=tol, max_iter=maxiter)
 
 
 def oblate_potential_3d(rho: float, z: float, chi: float) -> float:
@@ -181,6 +152,11 @@ def first_order_shadow_slope(k: int) -> float:
     return 2.0 * (s.omega0 ** (k - 4)) / s.x0
 
 
+def _vec_equatorial_omega(xs: np.ndarray, chi: float) -> np.ndarray:
+    u = np.where(xs > chi, 1.0 / np.sqrt(np.maximum(xs * xs - chi * chi, 1e-300)), 0.0)
+    return np.cos(SQRT2 * np.arcsinh(np.sqrt(u)))
+
+
 def equatorial_ergoradius(chi: float, k: int) -> float | None:
     """Exterior positive-time equatorial ergoradius ``x_ergo > x_null(χ)``, or ``None``."""
     if chi <= 0.0:
@@ -196,12 +172,13 @@ def equatorial_ergoradius(chi: float, k: int) -> float | None:
         om = equatorial_omega(x, chi)
         return (2.0 * chi / x**2) - (om ** (2 - k))
 
-    xs = np.geomspace(x_null + 1e-9, max(50.0, 20.0 * chi + 10.0), 30000)
-    vals = [f_ergo(float(xv)) for xv in xs]
-    pos_idx = [i for i, v in enumerate(vals) if v > 0.0]
-    if not pos_idx:
+    xs = np.geomspace(x_null + 1e-9, max(50.0, 20.0 * chi + 10.0), 12000)
+    om = _vec_equatorial_omega(xs, chi)
+    vals = (2.0 * chi / (xs * xs)) - (om ** (2 - k))
+    pos_idx = np.flatnonzero(vals > 0.0)
+    if len(pos_idx) == 0:
         return None
-    i0 = pos_idx[-1]
+    i0 = int(pos_idx[-1])
     return bisect_root(f_ergo, float(xs[i0]), float(xs[i0 + 1]))
 
 
@@ -213,11 +190,9 @@ def k_ge_3_max_ergoregion_indicator(chi: float, k: int = 3) -> float:
         return 0.0
     x_null = rotating_null_radius(chi)
     x_hi = max(25.0, 12.0 * chi + 5.0)
-    xs = np.geomspace(x_null + 1e-9, x_hi, 12000)
-    vals = [
-        (2.0 * chi / float(xv) ** 2) * (equatorial_omega(float(xv), chi) ** (k - 2))
-        for xv in xs
-    ]
+    xs = np.geomspace(x_null + 1e-9, x_hi, 6000)
+    om = _vec_equatorial_omega(xs, chi)
+    vals = (2.0 * chi / (xs * xs)) * (om ** (k - 2))
     i_max = int(np.argmax(vals))
     a_br = float(xs[max(0, i_max - 2)])
     b_br = float(xs[min(len(xs) - 1, i_max + 2)])
@@ -278,16 +253,16 @@ def solve_equatorial_shadow(chi: float, k: int) -> EquatorialShadowResult:
 
     def _find_min(sign: int, x_lo: float) -> tuple[float, float, bool]:
         x_hi = max(50.0, 20.0 * chi + 20.0)
-        xs = np.geomspace(x_lo, x_hi, 12000)
-        bs = [impact_parameter_profile(float(xv), chi, k, sign) for xv in xs]
+        xs = np.geomspace(x_lo, x_hi, 6000)
+        om = _vec_equatorial_omega(xs, chi)
+        denom = om * om + sign * (2.0 * chi / (xs * xs)) * (om ** k)
+        bs = np.where(denom > 0.0, xs / np.where(denom > 0.0, denom, 1.0), np.inf)
         # Locate outermost interior local minimum (exterior unstable photon sphere).
-        local_mins = [
-            i for i in range(1, len(bs) - 1) if bs[i] < bs[i - 1] and bs[i] < bs[i + 1]
-        ]
-        if not local_mins:
+        local_mins = np.flatnonzero((bs[1:-1] < bs[:-2]) & (bs[1:-1] < bs[2:])) + 1
+        if len(local_mins) == 0:
             # No exterior circular photon orbit exists; falls back to barrier x_lo.
-            return x_lo, bs[0], True
-        idx = local_mins[-1]
+            return x_lo, float(bs[0]), True
+        idx = int(local_mins[-1])
         a_br = float(xs[max(0, idx - 2)])
         b_br = float(xs[min(len(xs) - 1, idx + 2)])
         xm, bm = minimize_bounded(

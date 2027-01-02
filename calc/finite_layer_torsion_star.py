@@ -16,6 +16,7 @@ import numpy as np
 from calc.constants import load_codata
 from calc.core import SQRT2, field_angle, field_potential, kappa
 from calc.mhd_pulsar import GM_SUN, R0_OVER_LG, U0_BARRIER, reference_star
+from calc.numerics import golden_minimize
 from calc.supernova import RHO_NUC_SAT
 
 POTENTIAL_LAYER_RATIO_ASYMP: float = math.exp(math.pi / SQRT2)
@@ -29,22 +30,8 @@ U_BOUNDARY_2: float = float(field_potential(math.pi))
 
 
 def _minimize_golden(f, a: float, b: float, tol: float = 1e-13, max_iter: int = 200) -> float:
-    gr = (math.sqrt(5.0) - 1.0) / 2.0
-    c_pt = b - gr * (b - a)
-    d_pt = a + gr * (b - a)
-    fc, fd = f(c_pt), f(d_pt)
-    for _ in range(max_iter):
-        if abs(b - a) < tol:
-            break
-        if fc < fd:
-            b, d_pt, fd = d_pt, c_pt, fc
-            c_pt = b - gr * (b - a)
-            fc = f(c_pt)
-        else:
-            a, c_pt, fc = c_pt, d_pt, fd
-            d_pt = a + gr * (b - a)
-            fd = f(d_pt)
-    return 0.5 * (a + b)
+    xm, _ = golden_minimize(f, a, b, tol=tol, max_iter=max_iter)
+    return xm
 
 
 def layer_boundary_u(k: int) -> float:
@@ -232,69 +219,121 @@ def run_cold_dst_collapse(
         raise ValueError(f"Unknown profile: {profile}")
 
     p = np.full(n_shells, p0, dtype=float)
+    # Keep (r, p) sorted in radius order across steps; track shell crossings via non-monotonicity.
+    init_order = np.argsort(r)
+    r = r[init_order].copy()
+    p = p[init_order].copy()
     max_u_ever = 0.0
     max_u_10pct = 0.0
     t_peak = 0.0
     cross_steps = 0
-    prev_order = np.argsort(r)
     idx_10pct = max(0, int(0.1 * n_shells) - 1)
-    m_enc = (np.arange(n_shells) + 0.5) * dm
+    m_enc = (np.arange(n_shells, dtype=float) + 0.5) * dm
+    dt_m_enc = dt * m_enc
+    floor2 = floor * floor
+    sqrt2 = SQRT2
+    inv_sqrt2 = 1.0 / SQRT2
 
     steps = int(round(t_max / dt))
+    is_sigma_e = branch == "sigma_E"
+    # Pre-allocate scratch arrays to minimize per-step allocations inside the 20k-30k loop.
+    inv_r = np.empty(n_shells, dtype=float)
+    c_inv = np.empty(n_shells, dtype=float)
+    u_s = np.empty(n_shells, dtype=float)
+    sqrt_u = np.empty(n_shells, dtype=float)
+    beta_s = np.empty(n_shells, dtype=float)
+    omega_s = np.empty(n_shells, dtype=float)
+    om2 = np.empty(n_shells, dtype=float)
+    om_abs2 = np.empty(n_shells, dtype=float)
+    om_abs = np.empty(n_shells, dtype=float)
+    p2 = np.empty(n_shells, dtype=float)
+    op2 = np.empty(n_shells, dtype=float)
+    tmp = np.empty(n_shells, dtype=float)
+    dp_dt_s = np.empty(n_shells, dtype=float)
+
     for step in range(steps):
-        neg = r < 0.0
-        if np.any(neg):
-            r[neg] = -r[neg]
-            p[neg] = -p[neg]
-        r = np.maximum(r, r_min)
+        if r.min() < r_min:
+            neg = r < 0.0
+            if np.any(neg):
+                r[neg] = -r[neg]
+                p[neg] = -p[neg]
+            np.maximum(r, r_min, out=r)
 
-        order = np.argsort(r)
-        if step > 0 and not np.array_equal(order, prev_order):
+        if step > 0 and not np.all(r[:-1] <= r[1:]):
             cross_steps += 1
-        prev_order = order
+            order = np.argsort(r, kind="mergesort")
+            r = r[order]
+            p = p[order]
 
-        r_s = r[order]
-        p_s = p[order]
+        np.reciprocal(r, out=inv_r)
+        np.cumsum(inv_r, out=c_inv)
+        np.subtract(c_inv[-1], c_inv, out=u_s)
+        u_s *= dm
+        u_s += m_enc * inv_r
 
-        inv_r = 1.0 / r_s
-        outer_pot = np.cumsum((dm * inv_r)[::-1])[::-1] - dm * inv_r
-        u_s = m_enc * inv_r + outer_pot
+        np.sqrt(u_s, out=sqrt_u)
+        np.arcsinh(sqrt_u, out=beta_s)
+        beta_s *= sqrt2
+        np.cos(beta_s, out=omega_s)
 
-        beta_s = np.asarray(field_angle(u_s), dtype=float)
-        omega_s = np.cos(beta_s)
+        # Exact algebraic identity: sinh(sqrt(2) * beta) = sinh(2 * arcsinh(sqrt(u))) = 2 * sqrt(u * (1 + u))
+        # so sqrt(2) * sin(beta) / sinh(sqrt(2) * beta) = sin(beta) / (sqrt(2) * sqrt(u) * sqrt(1 + u)).
+        np.sin(beta_s, out=tmp)
+        np.add(u_s, 1.0, out=dp_dt_s)
+        np.sqrt(dp_dt_s, out=dp_dt_s)
+        dp_dt_s *= sqrt_u
+        dp_dt_s *= sqrt2
+        np.divide(tmp, dp_dt_s, out=tmp)
+        tmp *= dt_m_enc
+        tmp *= inv_r
+        tmp *= inv_r  # tmp = dt * d_omega_dr_s
 
-        ratio = np.ones_like(beta_s)
-        m_b = beta_s > 1e-6
-        b = beta_s[m_b]
-        ratio[m_b] = np.sin(b) / (np.sinh(SQRT2 * b) / SQRT2)
-        d_omega_dr_s = ratio * (m_enc / (r_s**2))
+        np.multiply(omega_s, omega_s, out=om2)
+        np.multiply(p, p, out=p2)
+        np.add(om2, floor2, out=om_abs2)
+        np.sqrt(om_abs2, out=om_abs)
 
-        if branch == "sigma_E":
-            omega_eff = np.where(
-                omega_s >= 0.0,
-                np.sqrt(omega_s**2 + floor**2),
-                -np.sqrt(omega_s**2 + floor**2),
-            )
-            sq = np.sqrt((omega_s**2) * (p_s**2) + 1.0)
-            dp_dt_s = -((2.0 * (omega_s**2) * (p_s**2) + 1.0) / sq) * d_omega_dr_s
-            p_s_new = p_s + dp_dt_s * dt
-            sq_new = np.sqrt((omega_eff**2) * (p_s_new**2) + 1.0)
-            dr_dt_s = (omega_eff**3) * p_s_new / sq_new
+        if is_sigma_e:
+            np.multiply(om2, p2, out=op2)
+            np.add(op2, 1.0, out=dp_dt_s)
+            np.sqrt(dp_dt_s, out=dp_dt_s)
+            op2 *= 2.0
+            op2 += 1.0
+            np.divide(op2, dp_dt_s, out=dp_dt_s)
+            dp_dt_s *= tmp
+            p -= dp_dt_s
+
+            np.multiply(p, p, out=p2)
+            np.multiply(om_abs2, p2, out=op2)
+            op2 += 1.0
+            np.sqrt(op2, out=op2)
+            np.copysign(om_abs, omega_s, out=dp_dt_s)
+            dp_dt_s *= om_abs2
+            dp_dt_s *= p
+            dp_dt_s *= dt
+            dp_dt_s /= op2
+            r += dp_dt_s
         else:
-            omega_abs = np.sqrt(omega_s**2 + floor**2)
-            sq_h = np.sqrt((omega_abs**2) * (p_s**2) + 1.0)
-            dp_dt_s = (
-                -(omega_s / omega_abs)
-                * ((2.0 * (omega_abs**2) * (p_s**2) + 1.0) / sq_h)
-                * d_omega_dr_s
-            )
-            p_s_new = p_s + dp_dt_s * dt
-            sq_new = np.sqrt((omega_abs**2) * (p_s_new**2) + 1.0)
-            dr_dt_s = (omega_abs**3) * p_s_new / sq_new
+            np.multiply(om_abs2, p2, out=op2)
+            np.add(op2, 1.0, out=dp_dt_s)
+            np.sqrt(dp_dt_s, out=dp_dt_s)
+            op2 *= 2.0
+            op2 += 1.0
+            np.divide(op2, dp_dt_s, out=dp_dt_s)
+            dp_dt_s *= omega_s
+            dp_dt_s /= om_abs
+            dp_dt_s *= tmp
+            p -= dp_dt_s
 
-        r_s_new = r_s + dr_dt_s * dt
-        p[order] = p_s_new
-        r[order] = r_s_new
+            np.multiply(p, p, out=p2)
+            np.multiply(om_abs2, p2, out=op2)
+            op2 += 1.0
+            np.sqrt(op2, out=op2)
+            np.multiply(om_abs2, om_abs, out=dp_dt_s)
+            dp_dt_s *= p
+            dp_dt_s *= dt
+            dp_dt_s /= op2
+            r += dp_dt_s
 
         u_now = float(u_s[0])
         if u_now > max_u_ever:
@@ -308,19 +347,16 @@ def run_cold_dst_collapse(
     r_s = r[order]
     p_s = p[order]
     inv_r = 1.0 / r_s
-    outer_pot = np.cumsum((dm * inv_r)[::-1])[::-1] - dm * inv_r
-    u_s = m_enc * inv_r + outer_pot
-    omega_s = np.cos(np.asarray(field_angle(u_s), dtype=float))
-    if branch == "sigma_E":
-        omega_eff = np.where(
-            omega_s >= 0.0,
-            np.sqrt(omega_s**2 + floor**2),
-            -np.sqrt(omega_s**2 + floor**2),
-        )
-        v_s = (omega_eff**3) * p_s / np.sqrt((omega_eff**2) * (p_s**2) + 1.0)
+    c_inv = np.cumsum(inv_r)
+    u_s = m_enc * inv_r + (c_inv[-1] - c_inv) * dm
+    omega_s = np.cos(sqrt2 * np.arcsinh(np.sqrt(u_s)))
+    om_abs2 = omega_s * omega_s + floor2
+    om_abs = np.sqrt(om_abs2)
+    if is_sigma_e:
+        omega_eff = np.where(omega_s >= 0.0, om_abs, -om_abs)
+        v_s = (om_abs2 * omega_eff) * p_s / np.sqrt(om_abs2 * (p_s * p_s) + 1.0)
     else:
-        omega_abs = np.sqrt(omega_s**2 + floor**2)
-        v_s = (omega_abs**3) * p_s / np.sqrt((omega_abs**2) * (p_s**2) + 1.0)
+        v_s = (om_abs2 * om_abs) * p_s / np.sqrt(om_abs2 * (p_s * p_s) + 1.0)
 
     end_u = float(u_s[0])
     return ColdCollapseResult(

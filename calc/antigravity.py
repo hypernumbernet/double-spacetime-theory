@@ -1125,34 +1125,59 @@ def solve_non_rwa_lindblad_steady_state(
     sat_s = (g_p ** 2) / (gamma1 * gamma2)
     w_rwa = 1.0 / (1.0 + sat_s)
 
-    sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=complex)
-    sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=complex)
-    l1 = math.sqrt(gamma1) * np.array([[0.0, 1.0], [0.0, 0.0]], dtype=complex)
-    l1_dag = l1.conj().T
-    l1_dag_l1 = l1_dag @ l1
-    lp = math.sqrt(0.5 * gamma_phi) * sz
-    lp_sq = lp @ lp
-
-    def rhs(t: float, rho: np.ndarray) -> np.ndarray:
-        h = delta_vac * sz + g_p * math.sin(wd * t) * sx
-        drho = -1j * (h @ rho - rho @ h)
-        drho += l1 @ rho @ l1_dag - 0.5 * (l1_dag_l1 @ rho + rho @ l1_dag_l1)
-        drho += lp @ rho @ lp - 0.5 * (lp_sq @ rho + rho @ lp_sq)
-        return drho
-
-    rho = np.array([[1.0, 0.0], [0.0, 0.0]], dtype=complex)
+    # Exact optical Bloch equations for rho = (I + u*sx + v*sy + w*sz) / 2:
+    #   du/dt = -2*delta_vac*v - gamma2*u
+    #   dv/dt =  2*delta_vac*u - 2*g_p*sin(wd*t)*w - gamma2*v
+    #   dw/dt =  2*g_p*sin(wd*t)*v + gamma1*(1 - w)
+    u = 0.0
+    v = 0.0
+    w = 1.0
+    two_dv = 2.0 * delta_vac
+    two_gp = 2.0 * g_p
     t_end = t_relax_mult / gamma1
     dt = t_end / n_steps
-    t = 0.0
-    for _ in range(n_steps):
-        k1 = rhs(t, rho)
-        k2 = rhs(t + 0.5 * dt, rho + 0.5 * dt * k1)
-        k3 = rhs(t + 0.5 * dt, rho + 0.5 * dt * k2)
-        k4 = rhs(t + dt, rho + dt * k3)
-        rho = rho + (dt / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
-        t += dt
-    w_num = float(np.real(np.trace(rho @ sz)))
-    return w_num, w_rwa
+    half_dt = 0.5 * dt
+    sixth_dt = dt / 6.0
+    sin_fn = math.sin
+
+    for step in range(n_steps):
+        t0 = step * dt
+        t_mid = t0 + half_dt
+        t1 = t0 + dt
+        om0 = two_gp * sin_fn(wd * t0)
+        om_m = two_gp * sin_fn(wd * t_mid)
+        om1 = two_gp * sin_fn(wd * t1)
+
+        k1u = -two_dv * v - gamma2 * u
+        k1v = two_dv * u - om0 * w - gamma2 * v
+        k1w = om0 * v + gamma1 * (1.0 - w)
+
+        u2 = u + half_dt * k1u
+        v2 = v + half_dt * k1v
+        w2 = w + half_dt * k1w
+        k2u = -two_dv * v2 - gamma2 * u2
+        k2v = two_dv * u2 - om_m * w2 - gamma2 * v2
+        k2w = om_m * v2 + gamma1 * (1.0 - w2)
+
+        u3 = u + half_dt * k2u
+        v3 = v + half_dt * k2v
+        w3 = w + half_dt * k2w
+        k3u = -two_dv * v3 - gamma2 * u3
+        k3v = two_dv * u3 - om_m * w3 - gamma2 * v3
+        k3w = om_m * v3 + gamma1 * (1.0 - w3)
+
+        u4 = u + dt * k3u
+        v4 = v + dt * k3v
+        w4 = w + dt * k3w
+        k4u = -two_dv * v4 - gamma2 * u4
+        k4v = two_dv * u4 - om1 * w4 - gamma2 * v4
+        k4w = om1 * v4 + gamma1 * (1.0 - w4)
+
+        u += sixth_dt * (k1u + 2.0 * (k2u + k3u) + k4u)
+        v += sixth_dt * (k1v + 2.0 * (k2v + k3v) + k4v)
+        w += sixth_dt * (k1w + 2.0 * (k2w + k3w) + k4w)
+
+    return w, w_rwa
 
 
 # ==============================================================================
@@ -1370,10 +1395,9 @@ def ab_initio_dhf_chiral_ion_series(
     g5_hgp = 0.0
     de_sp_hgp_ev = 0.0
 
+    res_hgp_fock = None
     for sym, z_val, a_val, n_val in ion_specs:
         rms_fm = nuclear_rms_radius_fm(a_val)
-        r0 = min(1.0e-7, 1.0e-6 / z_val)
-        grid = RadialGrid.create(r_max=60.0, r0=r0, n_panels=n_panels, order=8)
         cfg0 = closed_shell_config(z_val)
         cfgp = [
             SubshellSpec(s.n, s.kappa, 1.0 if (s.n == n_val and s.kappa == -1) else s.occ)
@@ -1384,6 +1408,8 @@ def ab_initio_dhf_chiral_ion_series(
             breit_mode="perturbative", n_basis=n_basis, n_panels=n_panels,
             r_max=60.0, compute_x2c=False,
         )
+        assert res.grid is not None
+        grid = res.grid
         orb_s = res.orbital(n_val, -1)
         e_p, p_p, q_p = _extract_dhf_orbital(res, grid, +1, n_val - 2)
         rho_nuc = _gaussian_nuclear_density(grid.r, rms_fm)
@@ -1407,19 +1433,21 @@ def ab_initio_dhf_chiral_ion_series(
             )
         )
         if sym == "Hg+":
+            res_hgp_fock = res.fock_matrices
             int_pq = float(np.sum(grid.w * orb_s.P * orb_s.Q / (grid.r ** 2)))
             a_hf_hgp_ghz = abs(pref_si * (G_I_HG199 * mu_n_si) * (-8.0 / 3.0) * int_pq / cd.h_planck) / 1.0e9
             g5_hgp = g5_gl
             de_sp_hgp_ev = de_sp_ev
 
-    # Neutral closed-shell 199Hg (6s^2 ^1S_0)
+    # Neutral closed-shell 199Hg (6s^2 ^1S_0), warm-started from Hg+ Fock matrices
     rms_hg = nuclear_rms_radius_fm(199)
-    grid_hg = RadialGrid.create(r_max=60.0, r0=min(1.0e-7, 1.0e-6 / 80), n_panels=n_panels, order=8)
     res_hg0 = solve_dhf(
         80, closed_shell_config(80), nuclear_model="gaussian", rms_radius_fm=rms_hg,
         breit_mode="perturbative", n_basis=n_basis, n_panels=n_panels,
-        r_max=60.0, compute_x2c=False,
+        r_max=60.0, compute_x2c=False, initial_fock=res_hgp_fock,
     )
+    assert res_hg0.grid is not None
+    grid_hg = res_hg0.grid
     orb_6s0 = res_hg0.orbital(6, -1)
     e_6p0, p_6p0, q_6p0 = _extract_dhf_orbital(res_hg0, grid_hg, +1, 4)
     g5_hg0 = abs(float(np.sum(grid_hg.w * (orb_6s0.P * q_6p0 - orb_6s0.Q * p_6p0))))
@@ -1830,29 +1858,33 @@ def floquet_bloch_siegert_resonance(
     wd_bs = 2.0 * delta_vac * (1.0 + (g_p ** 2) / (16.0 * (delta_vac ** 2)))
     span = max(0.05 * delta_vac, 0.25 * (g_p ** 2) / delta_vac)
     wds = np.linspace(2.0 * delta_vac, 2.0 * delta_vac + span, n_grid)
-    best_wd = 2.0 * delta_vac
-    best_gap = float("inf")
-    for w_val in wds:
-        wd = float(w_val)
-        period = 2.0 * math.pi / wd
-        dt = period / n_steps
-        u_mon = np.eye(2, dtype=complex)
-        for k in range(n_steps):
-            amp = g_p * math.sin(wd * (k + 0.5) * dt)
-            norm = math.hypot(delta_vac, amp)
-            c = math.cos(norm * dt)
-            s = math.sin(norm * dt) / norm
-            step_u = np.array(
-                [[c - 1j * s * delta_vac, -1j * s * amp],
-                 [-1j * s * amp, c + 1j * s * delta_vac]],
-                dtype=complex,
-            )
-            u_mon = step_u @ u_mon
-        th = math.acos(max(-1.0, min(1.0, float(u_mon[0, 0].real))))
-        gap = abs(math.pi - th) * 2.0 / period
-        if gap < best_gap:
-            best_gap = gap
-            best_wd = wd
+    periods = (2.0 * math.pi) / wds
+    dts = periods / n_steps
+
+    # Vectorized 2x2 SU(2) monodromy propagation across all n_grid frequencies simultaneously.
+    u00 = np.ones(n_grid, dtype=complex)
+    u01 = np.zeros(n_grid, dtype=complex)
+    u10 = np.zeros(n_grid, dtype=complex)
+    u11 = np.ones(n_grid, dtype=complex)
+    dv2 = delta_vac * delta_vac
+    for k in range(n_steps):
+        amp = g_p * math.sin(2.0 * math.pi * (k + 0.5) / n_steps)
+        norm = math.sqrt(dv2 + amp * amp)
+        ang = norm * dts
+        c = np.cos(ang)
+        s = np.sin(ang) / norm
+        s00 = c - 1j * (s * delta_vac)
+        s01 = -1j * (s * amp)
+        s11 = c + 1j * (s * delta_vac)
+        n00 = s00 * u00 + s01 * u10
+        n01 = s00 * u01 + s01 * u11
+        n10 = s01 * u00 + s11 * u10
+        n11 = s01 * u01 + s11 * u11
+        u00, u01, u10, u11 = n00, n01, n10, n11
+
+    th = np.arccos(np.clip(u00.real, -1.0, 1.0))
+    gaps = np.abs(math.pi - th) * (2.0 / periods)
+    best_wd = float(wds[int(np.argmin(gaps))])
     return best_wd, wd_bs
 
 
@@ -1890,19 +1922,16 @@ def many_body_domain_wall_ac_depinning(
     ``2 Δ_vac k`` identically, converting the localized static kink into a ballistic
     1D tight-binding mode (``t_eff = g_P / 2``) sweeping across all ``N - 2`` interior sites.
     """
-    sz = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=float)
-    sx = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=float)
-    z_ops = [_spin_op_on_site(sz, j, n_sites) for j in range(n_sites)]
-    x_ops = [_spin_op_on_site(sx, j, n_sites) for j in range(n_sites)]
-
-    h_ising = -j_lock * sum(z_ops[j] @ z_ops[j + 1] for j in range(n_sites - 1))
-    h_vac = -delta_vac * sum(z_ops)
-    h_drv_op = sum(x_ops)
-    z_diag = np.diag(sum(z_ops)).copy()
-
-    d0_dw = np.diag(h_ising + (-h_pin * z_ops[0] + h_pin * z_ops[-1]) + h_vac).copy()
-    d0_bk = np.diag(h_ising + (-h_pin * z_ops[0] - h_pin * z_ops[-1]) + h_vac).copy()
-    ev_x, u_x = np.linalg.eigh(h_drv_op)
+    dim = 1 << n_sites
+    basis = np.arange(dim, dtype=np.int64)
+    # Site j has bit (n_sites - 1 - j): +1 for |0>, -1 for |1>
+    shifts = np.arange(n_sites - 1, -1, -1, dtype=np.int64)
+    spins = 1.0 - 2.0 * ((basis[:, None] >> shifts[None, :]) & 1)
+    z_diag = np.sum(spins, axis=1)
+    ising_diag = -j_lock * np.sum(spins[:, :-1] * spins[:, 1:], axis=1)
+    vac_diag = -delta_vac * z_diag
+    d0_dw = ising_diag + (-h_pin * spins[:, 0] + h_pin * spins[:, -1]) + vac_diag
+    d0_bk = ising_diag + (-h_pin * spins[:, 0] - h_pin * spins[:, -1]) + vac_diag
 
     sorted_kinks = np.sort(d0_dw)[: n_sites - 1]
     ws_spacing = float(np.mean(np.diff(sorted_kinks)))
@@ -1913,47 +1942,63 @@ def many_body_domain_wall_ac_depinning(
     z0_bk = float(z_diag[idx0_bk])
 
     # Static DC ground-state response (Wannier-Stark localized for DW)
+    h_drv_op = np.zeros((dim, dim), dtype=float)
+    for j in range(n_sites):
+        bit = 1 << (n_sites - 1 - j)
+        h_drv_op[basis, basis ^ bit] = 1.0
     _, v_dw_dc = np.linalg.eigh(np.diag(d0_dw) + g_p * h_drv_op)
     _, v_bk_dc = np.linalg.eigh(np.diag(d0_bk) + g_p * h_drv_op)
     dz_dw_dc = abs(float(np.sum((v_dw_dc[:, 0] ** 2) * z_diag)) - z0_dw)
     dz_bk_dc = abs(float(np.sum((v_bk_dc[:, 0] ** 2) * z_diag)) - z0_bk)
 
-    # Full 2^N unitary Strang-split evolution under resonant AC drive g_P sin(2 Δ_vac t)
-    psi_dw = np.zeros(2 ** n_sites, dtype=complex)
-    psi_dw[idx0_dw] = 1.0
-    psi_bk = np.zeros(2 ** n_sites, dtype=complex)
-    psi_bk[idx0_bk] = 1.0
+    # Full 2^N unitary Strang-split evolution under resonant AC drive g_P sin(2 Δ_vac t).
+    # Since X_j on distinct sites commute, exp(-i dt amp Σ_j X_j) = ⊗_j (cos(θ) I - i sin(θ) X_j)
+    # acts in O(N 2^N) without forming or multiplying 2^N × 2^N matrices.
+    psi = np.zeros((dim, 2), dtype=complex)
+    psi[idx0_dw, 0] = 1.0
+    psi[idx0_bk, 1] = 1.0
 
     wd = 2.0 * delta_vac
     t_max = 1.6 * (n_sites - 1) / g_p
     n_steps = int(round(t_max / dt))
-    half_dw = np.exp(-0.5j * dt * d0_dw)
-    half_bk = np.exp(-0.5j * dt * d0_bk)
-
+    half_diag = np.column_stack([np.exp(-0.5j * dt * d0_dw), np.exp(-0.5j * dt * d0_bk)])
+    full_diag = half_diag * half_diag
+    shapes = [(1 << j, 2, (1 << (n_sites - 1 - j)) * 2) for j in range(n_sites)]
+    sin_fn = math.sin
+    cos_fn = math.cos
+    # Merge consecutive half-steps: exp(-i dt/2 D) ... exp(-i dt D) ... exp(-i dt/2 D)
+    psi *= half_diag
     max_dz_dw = 0.0
     max_dz_bk = 0.0
     for step in range(n_steps):
         t_mid = (step + 0.5) * dt
-        amp = g_p * math.sin(wd * t_mid)
-        phase_x = np.exp(-1j * dt * amp * ev_x)
+        theta = dt * g_p * sin_fn(wd * t_mid)
+        c_th = cos_fn(theta)
+        ms_th = -1j * sin_fn(theta)
 
-        psi_dw = half_dw * psi_dw
-        psi_dw = u_x @ (phase_x * (u_x.T @ psi_dw))
-        psi_dw = half_dw * psi_dw
-
-        psi_bk = half_bk * psi_bk
-        psi_bk = u_x @ (phase_x * (u_x.T @ psi_bk))
-        psi_bk = half_bk * psi_bk
+        for sh in shapes:
+            v = psi.reshape(sh)
+            v0 = v[:, 0, :].copy()
+            v1 = v[:, 1, :]
+            v[:, 0, :] = c_th * v0 + ms_th * v1
+            v[:, 1, :] = ms_th * v0 + c_th * v1
 
         if step % 20 == 0:
-            dz_d = abs(float(np.sum((np.abs(psi_dw) ** 2) * z_diag)) - z0_dw)
-            dz_b = abs(float(np.sum((np.abs(psi_bk) ** 2) * z_diag)) - z0_bk)
+            # Measure at step end (after completing second half-step; |psi|^2 is invariant under diagonal phase!)
+            probs = psi.real * psi.real + psi.imag * psi.imag
+            z_exp = z_diag @ probs
+            dz_d = abs(float(z_exp[0]) - z0_dw)
+            dz_b = abs(float(z_exp[1]) - z0_bk)
             if dz_d > max_dz_dw:
                 max_dz_dw = dz_d
             if dz_b > max_dz_bk:
                 max_dz_bk = dz_b
 
-    unitarity_err = abs(float(np.vdot(psi_dw, psi_dw).real) - 1.0)
+        if step < n_steps - 1:
+            psi *= full_diag
+    psi *= half_diag
+
+    unitarity_err = abs(float(np.vdot(psi[:, 0], psi[:, 0]).real) - 1.0)
 
     # Exact analytic RWA ballistic (N-1)-site tight-binding comparison (t_eff = g_P / 2)
     n_kink = n_sites - 1

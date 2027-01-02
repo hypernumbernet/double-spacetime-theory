@@ -14,6 +14,7 @@ import numpy as np
 from calc.constants import gpc_m, load_codata, load_cosmology
 from calc.core import SQRT2, field_angle, field_potential, kappa
 from calc.mhd_pulsar import ALPHA0_BARRIER, GM_SUN, R0_OVER_LG, R_SUN, U0_BARRIER, delta_n, reference_star
+from calc.numerics import brent_root, golden_minimize, leggauss_cached
 
 U_CRIT: float = U0_BARRIER
 U_1_EQ: float = float(field_potential(math.pi))
@@ -29,45 +30,31 @@ RHO_NUC_SAT: float = 2.7e17
 
 
 def _minimize_golden(f, a: float, b: float, tol: float = 1e-13, max_iter: int = 200) -> float:
-    gr = (math.sqrt(5.0) - 1.0) / 2.0
-    c_pt = b - gr * (b - a)
-    d_pt = a + gr * (b - a)
-    fc, fd = f(c_pt), f(d_pt)
-    for _ in range(max_iter):
-        if abs(b - a) < tol:
-            break
-        if fc < fd:
-            b, d_pt, fd = d_pt, c_pt, fc
-            c_pt = b - gr * (b - a)
-            fc = f(c_pt)
-        else:
-            a, c_pt, fc = c_pt, d_pt, fd
-            d_pt = a + gr * (b - a)
-            fd = f(d_pt)
-    return 0.5 * (a + b)
+    xm, _ = golden_minimize(f, a, b, tol=tol, max_iter=max_iter)
+    return xm
 
 
 def _bisect_root(f, a: float, b: float, tol: float = 1e-13) -> float:
-    fa = f(a)
-    for _ in range(100):
-        mid = 0.5 * (a + b)
-        fm = f(mid)
-        if abs(b - a) < tol or fm == 0.0:
-            return mid
-        if fa * fm <= 0.0:
-            b = mid
-        else:
-            a, fa = mid, fm
-    return 0.5 * (a + b)
+    return brent_root(f, a, b, tol=tol)
 
 
 def _quad_gl(f, a: float, b: float, n: int = 64) -> float:
-    x, w = np.polynomial.legendre.leggauss(n)
+    x, w = leggauss_cached(n)
     mid = 0.5 * (a + b)
     half = 0.5 * (b - a)
     pts = mid + half * x
     vals = np.array([f(float(t)) for t in pts])
     return float(half * np.sum(w * vals))
+
+
+def _quad_log_split_vec(f_vec, a: float, b: float, n_panels: int = 20, n_gl: int = 48) -> float:
+    x, w = leggauss_cached(n_gl)
+    edges = np.geomspace(a, b, n_panels + 1)
+    mids = 0.5 * (edges[:-1] + edges[1:])
+    halfs = 0.5 * (edges[1:] - edges[:-1])
+    pts = mids[:, None] + halfs[:, None] * x[None, :]
+    vals = f_vec(pts)
+    return float(np.sum((vals @ w) * halfs))
 
 
 def _quad_log_split(f, a: float, b: float, n_panels: int = 20, n_gl: int = 48) -> float:
@@ -209,6 +196,15 @@ class PlummerRepulsionRow:
     u_at_peak: float
 
 
+def _vec_plummer_accel(rs: np.ndarray, a_over_lg: float) -> np.ndarray:
+    denom = np.sqrt(rs * rs + a_over_lg * a_over_lg)
+    u = 1.0 / denom
+    b = SQRT2 * np.arcsinh(np.sqrt(u))
+    cb = np.cos(b)
+    kap = (cb * cb * np.sin(2.0 * b)) / (SQRT2 * np.sinh(SQRT2 * b))
+    return -kap * (rs / (denom * denom * denom))
+
+
 def plummer_repulsion_profile(a_over_lg: float) -> PlummerRepulsionRow:
     """Compute the barrier radius, peak repulsion, exterior peak attraction, and peak location."""
     if a_over_lg <= 0.0 or a_over_lg >= R0_OVER_LG:
@@ -216,8 +212,8 @@ def plummer_repulsion_profile(a_over_lg: float) -> PlummerRepulsionRow:
     u0 = 1.0 / a_over_lg
     r0 = math.sqrt(R0_OVER_LG**2 - a_over_lg**2)
 
-    rs_in = np.linspace(1e-6, r0, 12000)
-    vals_in = np.array([plummer_radial_acceleration(float(r), a_over_lg) for r in rs_in])
+    rs_in = np.linspace(1e-6, r0, 4000)
+    vals_in = _vec_plummer_accel(rs_in, a_over_lg)
     idx_rep = int(np.argmax(vals_in))
     r_lo = max(1e-8, float(rs_in[max(0, idx_rep - 2)]))
     r_hi = float(rs_in[min(len(rs_in) - 1, idx_rep + 2)])
@@ -225,8 +221,8 @@ def plummer_repulsion_profile(a_over_lg: float) -> PlummerRepulsionRow:
     a_rep = plummer_radial_acceleration(r_pk, a_over_lg)
     u_pk = 1.0 / math.sqrt(r_pk**2 + a_over_lg**2)
 
-    rs_out = np.linspace(r0 + 1e-5, 5.0, 4000)
-    vals_out = np.array([plummer_radial_acceleration(float(r), a_over_lg) for r in rs_out])
+    rs_out = np.linspace(r0 + 1e-5, 5.0, 2000)
+    vals_out = _vec_plummer_accel(rs_out, a_over_lg)
     idx_att = int(np.argmin(vals_out))
     ro_lo = float(rs_out[max(0, idx_att - 2)])
     ro_hi = float(rs_out[min(len(rs_out) - 1, idx_att + 2)])
@@ -356,16 +352,21 @@ def barrier_echo_row(mass_solar: float, n_lattice: int, use_odd_approx: bool = F
     eps_out_max = math.pi / 2.0 - b_ph
     eps_in_max = math.pi / 2.0
 
-    def reg_out(eps: float) -> float:
-        return radial_measure(math.pi / 2.0 - eps) / (math.sin(eps) ** 2) - 1.0 / (ALPHA0_BARRIER * eps**2)
+    def _vec_radial_measure(beta_arr: np.ndarray) -> np.ndarray:
+        s = np.sinh(beta_arr / SQRT2)
+        u = s * s
+        return np.sinh(SQRT2 * beta_arr) / (SQRT2 * u * u)
 
-    def reg_in(eps: float) -> float:
-        return radial_measure(math.pi / 2.0 + eps) / (math.sin(eps) ** 2) - 1.0 / (ALPHA0_BARRIER * eps**2)
+    def reg_out_vec(eps: np.ndarray) -> np.ndarray:
+        return _vec_radial_measure(0.5 * math.pi - eps) / (np.sin(eps) ** 2) - 1.0 / (ALPHA0_BARRIER * eps * eps)
+
+    def reg_in_vec(eps: np.ndarray) -> np.ndarray:
+        return _vec_radial_measure(0.5 * math.pi + eps) / (np.sin(eps) ** 2) - 1.0 / (ALPHA0_BARRIER * eps * eps)
 
     sing_out = (1.0 / ALPHA0_BARRIER) * (1.0 / delta - 1.0 / eps_out_max)
     sing_in = (1.0 / ALPHA0_BARRIER) * (1.0 / delta - 1.0 / eps_in_max)
-    t_ex_out = star.tau_0 * (sing_out + _quad_log_split(reg_out, delta, eps_out_max))
-    t_ex_in = star.tau_0 * (sing_in + _quad_log_split(reg_in, delta, eps_in_max))
+    t_ex_out = star.tau_0 * (sing_out + _quad_log_split_vec(reg_out_vec, delta, eps_out_max))
+    t_ex_in = star.tau_0 * (sing_in + _quad_log_split_vec(reg_in_vec, delta, eps_in_max))
     dt_ex = 2.0 * (t_ex_out + t_ex_in)
     return BarrierEchoRow(
         n_lattice=n_lattice,
