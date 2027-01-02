@@ -1,0 +1,767 @@
+# Polonium (Z = 84) reference ionization energies and electron affinity.
+# Single source of truth for Lean, TeX, and Python.
+
+[[quantity]]
+id = "Po_I1"
+ion = "Po I"
+quantity = "I1"
+value = "8.418070"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I2"
+ion = "Po II"
+quantity = "I2"
+value = "19.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I3"
+ion = "Po III"
+quantity = "I3"
+value = "27.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I4"
+ion = "Po IV"
+quantity = "I4"
+value = "36.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I5"
+ion = "Po V"
+quantity = "I5"
+value = "57.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I6"
+ion = "Po VI"
+quantity = "I6"
+value = "69.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I7"
+ion = "Po VII"
+quantity = "I7"
+value = "108.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I8"
+ion = "Po VIII"
+quantity = "I8"
+value = "125.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I9"
+ion = "Po IX"
+quantity = "I9"
+value = "146.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I10"
+ion = "Po X"
+quantity = "I10"
+value = "166.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I11"
+ion = "Po XI"
+quantity = "I11"
+value = "186.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I12"
+ion = "Po XII"
+quantity = "I12"
+value = "209.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I13"
+ion = "Po XIII"
+quantity = "I13"
+value = "235"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I14"
+ion = "Po XIV"
+quantity = "I14"
+value = "257"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I15"
+ion = "Po XV"
+quantity = "I15"
+value = "281"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I16"
+ion = "Po XVI"
+quantity = "I16"
+value = "304"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I17"
+ion = "Po XVII"
+quantity = "I17"
+value = "416"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I18"
+ion = "Po XVIII"
+quantity = "I18"
+value = "444"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I19"
+ion = "Po XIX"
+quantity = "I19"
+value = "473"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I20"
+ion = "Po XX"
+quantity = "I20"
+value = "502"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I21"
+ion = "Po XXI"
+quantity = "I21"
+value = "560"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I22"
+ion = "Po XXII"
+quantity = "I22"
+value = "590"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I23"
+ion = "Po XXIII"
+quantity = "I23"
+value = "670"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I24"
+ion = "Po XXIV"
+quantity = "I24"
+value = "700"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I25"
+ion = "Po XXV"
+quantity = "I25"
+value = "740"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I26"
+ion = "Po XXVI"
+quantity = "I26"
+value = "800"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I27"
+ion = "Po XXVII"
+quantity = "I27"
+value = "870"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I28"
+ion = "Po XXVIII"
+quantity = "I28"
+value = "930"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I29"
+ion = "Po XXIX"
+quantity = "I29"
+value = "990"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I30"
+ion = "Po XXX"
+quantity = "I30"
+value = "1060"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I31"
+ion = "Po XXXI"
+quantity = "I31"
+value = "1120"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I32"
+ion = "Po XXXII"
+quantity = "I32"
+value = "1180"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I33"
+ion = "Po XXXIII"
+quantity = "I33"
+value = "1250"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I34"
+ion = "Po XXXIV"
+quantity = "I34"
+value = "1320"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I35"
+ion = "Po XXXV"
+quantity = "I35"
+value = "1380"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I36"
+ion = "Po XXXVI"
+quantity = "I36"
+value = "1440"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I37"
+ion = "Po XXXVII"
+quantity = "I37"
+value = "1510"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I38"
+ion = "Po XXXVIII"
+quantity = "I38"
+value = "1570"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I39"
+ion = "Po XXXIX"
+quantity = "I39"
+value = "1865"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I40"
+ion = "Po XL"
+quantity = "I40"
+value = "1923"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I41"
+ion = "Po XLI"
+quantity = "I41"
+value = "1986"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I42"
+ion = "Po XLII"
+quantity = "I42"
+value = "2052"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I43"
+ion = "Po XLIII"
+quantity = "I43"
+value = "2115"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I44"
+ion = "Po XLIV"
+quantity = "I44"
+value = "2177"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I45"
+ion = "Po XLV"
+quantity = "I45"
+value = "2281"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I46"
+ion = "Po XLVI"
+quantity = "I46"
+value = "2345"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I47"
+ion = "Po XLVII"
+quantity = "I47"
+value = "2414"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I48"
+ion = "Po XLVIII"
+quantity = "I48"
+value = "2480"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I49"
+ion = "Po XLIX"
+quantity = "I49"
+value = "2740"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I50"
+ion = "Po L"
+quantity = "I50"
+value = "2803"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I51"
+ion = "Po LI"
+quantity = "I51"
+value = "2873"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I52"
+ion = "Po LII"
+quantity = "I52"
+value = "2938"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I53"
+ion = "Po LIII"
+quantity = "I53"
+value = "3194"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I54"
+ion = "Po LIV"
+quantity = "I54"
+value = "3268"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I55"
+ion = "Po LV"
+quantity = "I55"
+value = "3450"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I56"
+ion = "Po LVI"
+quantity = "I56"
+value = "3524.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I57"
+ion = "Po LVII"
+quantity = "I57"
+value = "5785"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I58"
+ion = "Po LVIII"
+quantity = "I58"
+value = "5930"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I59"
+ion = "Po LIX"
+quantity = "I59"
+value = "6084"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I60"
+ion = "Po LX"
+quantity = "I60"
+value = "6248"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I61"
+ion = "Po LXI"
+quantity = "I61"
+value = "6405"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I62"
+ion = "Po LXII"
+quantity = "I62"
+value = "6557"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I63"
+ion = "Po LXIII"
+quantity = "I63"
+value = "6856"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I64"
+ion = "Po LXIV"
+quantity = "I64"
+value = "7015"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I65"
+ion = "Po LXV"
+quantity = "I65"
+value = "7191"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I66"
+ion = "Po LXVI"
+quantity = "I66"
+value = "7350"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I67"
+ion = "Po LXVII"
+quantity = "I67"
+value = "7810"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I68"
+ion = "Po LXVIII"
+quantity = "I68"
+value = "7950"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I69"
+ion = "Po LXIX"
+quantity = "I69"
+value = "8100"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I70"
+ion = "Po LXX"
+quantity = "I70"
+value = "8240"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I71"
+ion = "Po LXXI"
+quantity = "I71"
+value = "9050"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I72"
+ion = "Po LXXII"
+quantity = "I72"
+value = "9220"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I73"
+ion = "Po LXXIII"
+quantity = "I73"
+value = "9550"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I74"
+ion = "Po LXXIV"
+quantity = "I74"
+value = "9710"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I75"
+ion = "Po LXXV"
+quantity = "I75"
+value = "20670"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I76"
+ion = "Po LXXVI"
+quantity = "I76"
+value = "21050"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I77"
+ion = "Po LXXVII"
+quantity = "I77"
+value = "21470"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I78"
+ion = "Po LXXVIII"
+quantity = "I78"
+value = "21860"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I79"
+ion = "Po LXXIX"
+quantity = "I79"
+value = "24860"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I80"
+ion = "Po LXXX"
+quantity = "I80"
+value = "25360"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I81"
+ion = "Po LXXXI"
+quantity = "I81"
+value = "25990"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I82"
+ion = "Po LXXXII"
+quantity = "I82"
+value = "26390.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I83"
+ion = "Po LXXXIII"
+quantity = "I83"
+value = "105064.3"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_I84"
+ion = "Po LXXXIV"
+quantity = "I84"
+value = "106983.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Po_EA"
+ion = "Po-"
+quantity = "EA"
+value = "1.40"
+unit = "eV"
+kind = "literature"
+cite = "borschevsky2015"

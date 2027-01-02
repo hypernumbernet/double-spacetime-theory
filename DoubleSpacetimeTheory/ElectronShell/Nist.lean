@@ -6439,6 +6439,261 @@ noncomputable abbrev nist_Pm_I8 : ℝ := 116.0
 /-- Pm IX I9: 138.0 eV (NIST, nist-asd). -/
 noncomputable abbrev nist_Pm_I9 : ℝ := 138.0
 
+/-- Po- EA: 1.40 eV (literature, borschevsky2015). -/
+noncomputable abbrev nist_Po_EA : ℝ := 1.40
+
+/-- Po I I1: 8.418070 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I1 : ℝ := 8.418070
+
+/-- Po X I10: 166.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I10 : ℝ := 166.0
+
+/-- Po XI I11: 186.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I11 : ℝ := 186.0
+
+/-- Po XII I12: 209.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I12 : ℝ := 209.0
+
+/-- Po XIII I13: 235 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I13 : ℝ := 235
+
+/-- Po XIV I14: 257 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I14 : ℝ := 257
+
+/-- Po XV I15: 281 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I15 : ℝ := 281
+
+/-- Po XVI I16: 304 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I16 : ℝ := 304
+
+/-- Po XVII I17: 416 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I17 : ℝ := 416
+
+/-- Po XVIII I18: 444 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I18 : ℝ := 444
+
+/-- Po XIX I19: 473 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I19 : ℝ := 473
+
+/-- Po II I2: 19.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I2 : ℝ := 19.3
+
+/-- Po XX I20: 502 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I20 : ℝ := 502
+
+/-- Po XXI I21: 560 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I21 : ℝ := 560
+
+/-- Po XXII I22: 590 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I22 : ℝ := 590
+
+/-- Po XXIII I23: 670 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I23 : ℝ := 670
+
+/-- Po XXIV I24: 700 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I24 : ℝ := 700
+
+/-- Po XXV I25: 740 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I25 : ℝ := 740
+
+/-- Po XXVI I26: 800 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I26 : ℝ := 800
+
+/-- Po XXVII I27: 870 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I27 : ℝ := 870
+
+/-- Po XXVIII I28: 930 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I28 : ℝ := 930
+
+/-- Po XXIX I29: 990 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I29 : ℝ := 990
+
+/-- Po III I3: 27.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I3 : ℝ := 27.3
+
+/-- Po XXX I30: 1060 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I30 : ℝ := 1060
+
+/-- Po XXXI I31: 1120 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I31 : ℝ := 1120
+
+/-- Po XXXII I32: 1180 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I32 : ℝ := 1180
+
+/-- Po XXXIII I33: 1250 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I33 : ℝ := 1250
+
+/-- Po XXXIV I34: 1320 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I34 : ℝ := 1320
+
+/-- Po XXXV I35: 1380 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I35 : ℝ := 1380
+
+/-- Po XXXVI I36: 1440 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I36 : ℝ := 1440
+
+/-- Po XXXVII I37: 1510 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I37 : ℝ := 1510
+
+/-- Po XXXVIII I38: 1570 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I38 : ℝ := 1570
+
+/-- Po XXXIX I39: 1865 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I39 : ℝ := 1865
+
+/-- Po IV I4: 36.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I4 : ℝ := 36.0
+
+/-- Po XL I40: 1923 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I40 : ℝ := 1923
+
+/-- Po XLI I41: 1986 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I41 : ℝ := 1986
+
+/-- Po XLII I42: 2052 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I42 : ℝ := 2052
+
+/-- Po XLIII I43: 2115 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I43 : ℝ := 2115
+
+/-- Po XLIV I44: 2177 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I44 : ℝ := 2177
+
+/-- Po XLV I45: 2281 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I45 : ℝ := 2281
+
+/-- Po XLVI I46: 2345 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I46 : ℝ := 2345
+
+/-- Po XLVII I47: 2414 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I47 : ℝ := 2414
+
+/-- Po XLVIII I48: 2480 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I48 : ℝ := 2480
+
+/-- Po XLIX I49: 2740 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I49 : ℝ := 2740
+
+/-- Po V I5: 57.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I5 : ℝ := 57.0
+
+/-- Po L I50: 2803 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I50 : ℝ := 2803
+
+/-- Po LI I51: 2873 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I51 : ℝ := 2873
+
+/-- Po LII I52: 2938 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I52 : ℝ := 2938
+
+/-- Po LIII I53: 3194 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I53 : ℝ := 3194
+
+/-- Po LIV I54: 3268 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I54 : ℝ := 3268
+
+/-- Po LV I55: 3450 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I55 : ℝ := 3450
+
+/-- Po LVI I56: 3524.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I56 : ℝ := 3524.2
+
+/-- Po LVII I57: 5785 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I57 : ℝ := 5785
+
+/-- Po LVIII I58: 5930 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I58 : ℝ := 5930
+
+/-- Po LIX I59: 6084 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I59 : ℝ := 6084
+
+/-- Po VI I6: 69.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I6 : ℝ := 69.1
+
+/-- Po LX I60: 6248 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I60 : ℝ := 6248
+
+/-- Po LXI I61: 6405 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I61 : ℝ := 6405
+
+/-- Po LXII I62: 6557 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I62 : ℝ := 6557
+
+/-- Po LXIII I63: 6856 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I63 : ℝ := 6856
+
+/-- Po LXIV I64: 7015 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I64 : ℝ := 7015
+
+/-- Po LXV I65: 7191 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I65 : ℝ := 7191
+
+/-- Po LXVI I66: 7350 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I66 : ℝ := 7350
+
+/-- Po LXVII I67: 7810 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I67 : ℝ := 7810
+
+/-- Po LXVIII I68: 7950 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I68 : ℝ := 7950
+
+/-- Po LXIX I69: 8100 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I69 : ℝ := 8100
+
+/-- Po VII I7: 108.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I7 : ℝ := 108.0
+
+/-- Po LXX I70: 8240 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I70 : ℝ := 8240
+
+/-- Po LXXI I71: 9050 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I71 : ℝ := 9050
+
+/-- Po LXXII I72: 9220 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I72 : ℝ := 9220
+
+/-- Po LXXIII I73: 9550 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I73 : ℝ := 9550
+
+/-- Po LXXIV I74: 9710 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I74 : ℝ := 9710
+
+/-- Po LXXV I75: 20670 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I75 : ℝ := 20670
+
+/-- Po LXXVI I76: 21050 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I76 : ℝ := 21050
+
+/-- Po LXXVII I77: 21470 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I77 : ℝ := 21470
+
+/-- Po LXXVIII I78: 21860 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I78 : ℝ := 21860
+
+/-- Po LXXIX I79: 24860 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I79 : ℝ := 24860
+
+/-- Po VIII I8: 125.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I8 : ℝ := 125.0
+
+/-- Po LXXX I80: 25360 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I80 : ℝ := 25360
+
+/-- Po LXXXI I81: 25990 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I81 : ℝ := 25990
+
+/-- Po LXXXII I82: 26390.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I82 : ℝ := 26390.4
+
+/-- Po LXXXIII I83: 105064.3 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I83 : ℝ := 105064.3
+
+/-- Po LXXXIV I84: 106983.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I84 : ℝ := 106983.4
+
+/-- Po IX I9: 146.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Po_I9 : ℝ := 146.1
+
 /-- Pr- EA: 0.10923 eV (literature, fu2020pr). -/
 noncomputable abbrev nist_Pr_EA : ℝ := 0.10923
 
