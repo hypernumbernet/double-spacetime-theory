@@ -702,18 +702,33 @@ def closed_shell_config(n_electrons: int) -> list[SubshellSpec]:
 
 
 def closed_core_config(core_name: str) -> list[SubshellSpec]:
-    """Return exact closed-shell core configurations, including d-closed Ni/Pd-like cores.
+    """Return exact closed-shell core configurations, including d- and f-closed cores.
 
     Supported core names: ``"He"`` (2), ``"Be"`` (4), ``"Ne"`` (10), ``"Mg"`` (12),
     ``"Ar"`` (18), ``"Ni"`` (28 = ``[Ar] 3d¹⁰``), ``"Zn"`` (30 = ``[Ar] 3d¹⁰ 4s²``),
     ``"Kr"`` (36), ``"Pd"`` (46 = ``[Kr] 4d¹⁰``), ``"Cd"`` (48 = ``[Kr] 4d¹⁰ 5s²``),
-    ``"Xe"`` (54).
+    ``"Xe"`` (54), ``"Ba"`` (56 = ``[Xe] 6s²``), ``"Yb"`` (70 = ``[Xe] 4f¹⁴ 6s²``),
+    ``"Hg"`` (80 = ``[Xe] 4f¹⁴ 5d¹⁰ 6s²``), ``"Rn"`` (86).
     """
     if core_name == "Ni":
         return closed_shell_config(18) + [SubshellSpec(3, +2, 4.0), SubshellSpec(3, -3, 6.0)]
     if core_name == "Pd":
         return closed_shell_config(36) + [SubshellSpec(4, +2, 4.0), SubshellSpec(4, -3, 6.0)]
-    counts = {"He": 2, "Be": 4, "Ne": 10, "Mg": 12, "Ar": 18, "Zn": 30, "Kr": 36, "Cd": 48, "Xe": 54}
+    counts = {
+        "He": 2,
+        "Be": 4,
+        "Ne": 10,
+        "Mg": 12,
+        "Ar": 18,
+        "Zn": 30,
+        "Kr": 36,
+        "Cd": 48,
+        "Xe": 54,
+        "Ba": 56,
+        "Yb": 70,
+        "Hg": 80,
+        "Rn": 86,
+    }
     if core_name not in counts:
         raise ValueError(f"Unknown closed core: {core_name!r}")
     return closed_shell_config(counts[core_name])
@@ -743,6 +758,34 @@ def p_electron_configs(n_valence: int, core_electrons: int) -> tuple[list[Subshe
     cfg_12 = core + [SubshellSpec(n_valence, +1, 1.0)]
     cfg_32 = core + [SubshellSpec(n_valence, -2, 1.0)]
     return cfg_12, cfg_32
+
+
+def d_electron_configs(n_valence: int, core: list[SubshellSpec]) -> tuple[list[SubshellSpec], list[SubshellSpec]]:
+    """Return ``(cfg_J32, cfg_J52)`` for an ``nd^1`` single-electron doublet (``d3/2`` vs ``d5/2``)."""
+    cfg_32 = list(core) + [SubshellSpec(n_valence, +2, 1.0)]
+    cfg_52 = list(core) + [SubshellSpec(n_valence, -3, 1.0)]
+    return cfg_32, cfg_52
+
+
+def d_hole_configs(n_valence: int, core: list[SubshellSpec]) -> tuple[list[SubshellSpec], list[SubshellSpec]]:
+    """Return ``(cfg_J52, cfg_J32)`` for an ``nd^9`` single-hole doublet."""
+    cfg_52 = list(core) + [SubshellSpec(n_valence, +2, 4.0), SubshellSpec(n_valence, -3, 5.0)]
+    cfg_32 = list(core) + [SubshellSpec(n_valence, +2, 3.0), SubshellSpec(n_valence, -3, 6.0)]
+    return cfg_52, cfg_32
+
+
+def f_electron_configs(n_valence: int, core: list[SubshellSpec]) -> tuple[list[SubshellSpec], list[SubshellSpec]]:
+    """Return ``(cfg_J52, cfg_J72)`` for an ``nf^1`` single-electron doublet (``f5/2`` vs ``f7/2``)."""
+    cfg_52 = list(core) + [SubshellSpec(n_valence, +3, 1.0)]
+    cfg_72 = list(core) + [SubshellSpec(n_valence, -4, 1.0)]
+    return cfg_52, cfg_72
+
+
+def f_hole_configs(n_valence: int, core: list[SubshellSpec]) -> tuple[list[SubshellSpec], list[SubshellSpec]]:
+    """Return ``(cfg_J72, cfg_J52)`` for an ``nf^{13}`` single-hole doublet."""
+    cfg_72 = list(core) + [SubshellSpec(n_valence, +3, 6.0), SubshellSpec(n_valence, -4, 7.0)]
+    cfg_52 = list(core) + [SubshellSpec(n_valence, +3, 5.0), SubshellSpec(n_valence, -4, 8.0)]
+    return cfg_72, cfg_52
 
 
 # ---------------------------------------------------------------------------
@@ -996,6 +1039,7 @@ class DHFResult:
     fock_matrices: dict[int, np.ndarray]
     bases: dict[int, KappaBlockBasis]
     x2c_fock: dict[int, X2CResult] = field(default_factory=dict)
+    grid: RadialGrid | None = None
 
     def orbital(self, n: int, kappa: int) -> DiracOrbital:
         return self.orbitals[(n, kappa)]
@@ -1435,6 +1479,7 @@ def solve_dhf(
             fock_matrices=fock,
             bases=bases,
             x2c_fock=x2c_map,
+            grid=grid,
         )
 
     # Smooth Latter-screened initial guess for fast SCF convergence across all Z
@@ -1570,6 +1615,7 @@ def solve_dhf(
         fock_matrices=fock,
         bases=bases,
         x2c_fock=x2c_map,
+        grid=grid,
     )
 
 
