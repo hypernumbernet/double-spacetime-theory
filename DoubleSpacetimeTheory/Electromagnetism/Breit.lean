@@ -36,10 +36,7 @@ namespace DoubleSpacetimeTheory
 /-- `(-i γ⁰) γ^k = -i α^k` for each spatial index. -/
 lemma adjoint_gamma_spatial (k : Fin 3) :
     diracAdjointMat * weylGamma (spatialIdx k) = (-Complex.I) • diracAlpha k := by
-  fin_cases k <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAdjointMat, weylGamma, diracAlpha, spatialIdx, Matrix.mul_apply,
-        Fin.sum_univ_four])
+  fin_cases k <;> (simp only [spatialIdx]; dirac_grav_gmat_decide)
 
 lemma diracEuclidInner_smul_right (Ψ Φ : Fin 4 → ℂ) (c : ℂ) :
     diracEuclidInner Ψ (c • Φ) = c * diracEuclidInner Ψ Φ := by

@@ -389,11 +389,10 @@ theorem pauli_commutator_and_born_prob (a₁ a₂ a₃ b₁ b₂ b₃ s : ℝ) (
           = (1 / 4 : ℂ) • (1 + (2 * (↑s : ℂ)) • pauliDot a₁ a₂ a₃ +
               ((↑s : ℂ) ^ 2) • (pauliDot a₁ a₂ a₃ * pauliDot a₁ a₂ a₃)) := by
             rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
-            congr 1
-            · norm_num
-            · rw [add_mul, mul_add, mul_add, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul,
+            refine congrArg₂ HSMul.hSMul (by norm_num) ?_
+            rw [add_mul, mul_add, mul_add, one_mul, mul_one, Matrix.smul_mul, Matrix.mul_smul,
                 Matrix.mul_smul, Matrix.one_mul, smul_smul, ← sq, two_mul, add_smul]
-              abel
+            abel
         _ = (1 / 2 : ℂ) • (1 + (↑s : ℂ) • pauliDot a₁ a₂ a₃) := by
             rw [hsC, hpauli_sq, one_smul]
             ext i j; fin_cases i <;> fin_cases j <;> simp <;> ring

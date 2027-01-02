@@ -61,38 +61,61 @@ def diracSigma : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ
             0, 0, 1, 0;
             0, 0, 0, -1]
 
+/-- Gaussian-integer lifts of `diracAlpha` and `diracSigma` for fast kernel `decide`. -/
+def diracAlphaG : Fin 3 → Mat4G
+  | 0 => Matrix.of fun i j => match i, j with
+      | 0, 1 => 1 | 1, 0 => 1 | 2, 3 => -1 | 3, 2 => -1 | _, _ => 0
+  | 1 => Matrix.of fun i j => match i, j with
+      | 0, 1 => -GInt.I | 1, 0 => GInt.I | 2, 3 => GInt.I | 3, 2 => -GInt.I | _, _ => 0
+  | 2 => Matrix.of fun i j => match i, j with
+      | 0, 0 => 1 | 1, 1 => -1 | 2, 2 => -1 | 3, 3 => 1 | _, _ => 0
+
+def diracSigmaG : Fin 3 → Mat4G
+  | 0 => Matrix.of fun i j => match i, j with
+      | 0, 1 => 1 | 1, 0 => 1 | 2, 3 => 1 | 3, 2 => 1 | _, _ => 0
+  | 1 => Matrix.of fun i j => match i, j with
+      | 0, 1 => -GInt.I | 1, 0 => GInt.I | 2, 3 => -GInt.I | 3, 2 => GInt.I | _, _ => 0
+  | 2 => Matrix.of fun i j => match i, j with
+      | 0, 0 => 1 | 1, 1 => -1 | 2, 2 => 1 | 3, 3 => -1 | _, _ => 0
+
+lemma diracAlpha_eq_castG4 (k : Fin 3) : diracAlpha k = castG4 (diracAlphaG k) := by
+  fin_cases k <;> gmat4_lift
+
+lemma diracSigma_eq_castG4 (k : Fin 3) : diracSigma k = castG4 (diracSigmaG k) := by
+  fin_cases k <;> gmat4_lift
+
+/-- Fast `Finset`-free kernel `rfl` tactic for constant 4×4 Dirac/Pauli/Weyl matrix identities. -/
+macro "dirac_grav_gmat_decide" : tactic =>
+  `(tactic| (
+    simp only [diracAlpha_eq_castG4, diracSigma_eq_castG4,
+      weylGamma_eq_castG4, weylGamma5_eq_castG4, diracAdjointMat_eq_castG4,
+      weylOmega_eq_castG4,
+      zero_eq_castG4, one_eq_castG4, castG4_neg, castG4_add, castG4_sub, castG4_mul,
+      castG4_conjTranspose, castG4_smul_I, castG4_smul_neg_I, castG4_smul_neg_one,
+      castG4_smul_one, castG4_smul_two, castG4_smul_zero]
+    exact castG4_eq_of_eq4G rfl))
+
 /-- Spatial coordinate index `k : Fin 3 ↦ (k + 1) : Fin 4`. -/
 def spatialIdx (k : Fin 3) : Fin 4 := k.succ
 
 lemma diracAlpha_eq_gamma (k : Fin 3) :
     diracAlpha k = weylGamma 0 * weylGamma (spatialIdx k) := by
-  fin_cases k <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAlpha, weylGamma, spatialIdx, Matrix.mul_apply, Fin.sum_univ_four])
+  fin_cases k <;> (simp only [spatialIdx]; dirac_grav_gmat_decide)
 
 lemma diracAlpha_hermitian (k : Fin 3) : (diracAlpha k)ᴴ = diracAlpha k := by
-  fin_cases k <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAlpha, Matrix.conjTranspose_apply])
+  fin_cases k <;> dirac_grav_gmat_decide
 
 lemma diracBeta_hermitian_sq :
-    diracAdjointMatᴴ = diracAdjointMat ∧ diracAdjointMat * diracAdjointMat = 1 := by
-  constructor
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [diracAdjointMat, Matrix.conjTranspose_apply]
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAdjointMat, Matrix.mul_apply, Fin.sum_univ_four]
+    diracAdjointMatᴴ = diracAdjointMat ∧ diracAdjointMat * diracAdjointMat = 1 :=
+  ⟨by dirac_grav_gmat_decide, by dirac_grav_gmat_decide⟩
 
 private lemma diracAlpha_sq (k : Fin 3) :
     diracAlpha k * diracAlpha k = (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
-  fin_cases k <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAlpha, Matrix.mul_apply, Fin.sum_univ_four])
+  fin_cases k <;> dirac_grav_gmat_decide
 
 private lemma diracAlpha_anticomm_lt {j k : Fin 3} (h : j < k) :
     diracAlpha j * diracAlpha k + diracAlpha k * diracAlpha j = 0 := by
-  fin_cases j <;> fin_cases k <;> simp at h <;>
-    (ext i j'; fin_cases i <;> fin_cases j' <;>
-      simp [diracAlpha, Matrix.mul_apply, Fin.sum_univ_four])
+  fin_cases j <;> fin_cases k <;> simp at h <;> dirac_grav_gmat_decide
 
 lemma diracAlpha_anticomm (j k : Fin 3) :
     diracAlpha j * diracAlpha k + diracAlpha k * diracAlpha j =
@@ -104,33 +127,22 @@ lemma diracAlpha_anticomm (j k : Fin 3) :
 
 lemma diracAlpha_beta_anticomm (k : Fin 3) :
     diracAlpha k * diracAdjointMat + diracAdjointMat * diracAlpha k = 0 := by
-  fin_cases k <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAlpha, diracAdjointMat, Matrix.mul_apply, Fin.sum_univ_four])
+  fin_cases k <;> dirac_grav_gmat_decide
 
 lemma diracAlpha_beta_eq_neg_gamma (k : Fin 3) :
     (-Complex.I) • (diracAlpha k * diracAdjointMat) = -weylGamma (spatialIdx k) := by
-  fin_cases k <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAlpha, diracAdjointMat, weylGamma, spatialIdx, Matrix.mul_apply, Fin.sum_univ_four])
+  fin_cases k <;> (simp only [spatialIdx]; dirac_grav_gmat_decide)
 
 lemma diracAlpha_mul_sigma :
     diracAlpha 0 * diracAlpha 1 = Complex.I • diracSigma 2 ∧
     diracAlpha 1 * diracAlpha 2 = Complex.I • diracSigma 0 ∧
-    diracAlpha 2 * diracAlpha 0 = Complex.I • diracSigma 1 := by
-  refine ⟨?_, ?_, ?_⟩ <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAlpha, diracSigma, Matrix.mul_apply, Fin.sum_univ_four])
+    diracAlpha 2 * diracAlpha 0 = Complex.I • diracSigma 1 :=
+  ⟨by dirac_grav_gmat_decide, by dirac_grav_gmat_decide, by dirac_grav_gmat_decide⟩
 
 lemma weylOmega_diracAlpha_beta :
     (∀ k : Fin 3, weylOmega * diracAlpha k = diracAlpha k * weylOmega) ∧
-    weylOmega * diracAdjointMat = -(diracAdjointMat * weylOmega) := by
-  refine ⟨?_, ?_⟩
-  · intro k; fin_cases k <;>
-      (ext i j; fin_cases i <;> fin_cases j <;>
-        simp [weylOmega, diracAlpha, Matrix.mul_apply, Fin.sum_univ_four])
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [weylOmega, diracAdjointMat, Matrix.mul_apply, Fin.sum_univ_four]
+    weylOmega * diracAdjointMat = -(diracAdjointMat * weylOmega) :=
+  ⟨fun k => by fin_cases k <;> dirac_grav_gmat_decide, by dirac_grav_gmat_decide⟩
 
 /-- Combined algebraic identities for `α^k = γ⁰ γ^k`, `β_D = -i γ⁰`, `Σ_l`, and `ω = i γ⁵`. -/
 theorem diracAlpha_beta_algebra :
@@ -363,9 +375,9 @@ theorem signedDiracHam_chargeConj_and_antiparticle (m : ℝ) (Ω : (Fin 4 → �
         (x (spatialIdx k)) := fun k =>
     (hasDerivAt_chargeConjVec _ _ (x (spatialIdx k)) (hΦ k).hasDerivAt).differentiableAt
   rw [hC1, Matrix.mulVec_neg]
-  congr 1
-  exact signedDiracHam_dual_intertwining m 0 Ω (fun _ _ => 0)
-    (fun y => diracChargeConjVec (Φ y)) x hΩ hCΦd
+  exact congrArg Neg.neg
+    (signedDiracHam_dual_intertwining m 0 Ω (fun _ _ => 0)
+      (fun y => diracChargeConjVec (Φ y)) x hΩ hCΦd)
 
 /-- **Exact Flat-Chart Born Current Conservation** for the signed-time Dirac equation
 `(-i ∂_t) Φ = H_{Ω, A} Φ` with arbitrary (possibly time-dependent) `Ω(t, x)` and real EM

@@ -12,6 +12,7 @@ import DoubleSpacetimeTheory.Algebra.NullRotor
 import DoubleSpacetimeTheory.Algebra.PoincareMoment
 import DoubleSpacetimeTheory.Algebra.WeakAlgebra
 import DoubleSpacetimeTheory.Algebra.ChiralMod2Coupling
+import DoubleSpacetimeTheory.Algebra.GaussianMatrix
 
 -- Kinematics
 import DoubleSpacetimeTheory.Kinematics.Rotors
@@ -75,9 +76,8 @@ import DoubleSpacetimeTheory.Quantum.Bec
 import DoubleSpacetimeTheory.Quantum.NuclearManyBody
 import DoubleSpacetimeTheory.Quantum.PaperVerification
 
--- ElectronShell structure (+ B-retained Codata/Nist deps of A)
+-- ElectronShell structure (+ Codata dep)
 import DoubleSpacetimeTheory.ElectronShell.Codata
-import DoubleSpacetimeTheory.ElectronShell.Nist
 import DoubleSpacetimeTheory.ElectronShell.ShellCalculus
 import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
 import DoubleSpacetimeTheory.ElectronShell.GrooveExclusion

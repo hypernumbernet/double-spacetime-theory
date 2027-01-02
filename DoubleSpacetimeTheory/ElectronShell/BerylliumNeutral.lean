@@ -492,10 +492,33 @@ theorem beryllium_anion_orthogonalized_strictly_unbound_all_b {b : ℝ} (hb : 0 
         b ^ 2 * qpolyEval beAnionP23 b /
           (((beAnionA : ℝ) + b) ^ 7 * ((beAnionBs : ℝ) + b) ^ 9 * ((beAnionS : ℝ) + 2 * b) ^ 7) := by
     unfold beAnionOrthDeltaE beAnionP23
-    simp only [qpolyEval_add, qpolyEval_scale, qpolyEval_mul, qpolyEval_pow, qpolyEval,
-      Rat.cast_mul, Rat.cast_add, Rat.cast_sub, Rat.cast_div, Rat.cast_pow, Rat.cast_neg,
-      Rat.cast_ofNat, Rat.cast_one, Rat.cast_zero]
-    field_simp [hv_pos.ne', hu_pos.ne', hw_pos.ne', hs_pos.ne']
+    dsimp only
+    have hpV : qpolyEval [beAnionA, 1] b = (beAnionA : ℝ) + b := by
+      simp only [qpolyEval, Rat.cast_one, mul_zero, add_zero, mul_one]
+    have hpU : qpolyEval [beAnionBs, 1] b = (beAnionBs : ℝ) + b := by
+      simp only [qpolyEval, Rat.cast_one, mul_zero, add_zero, mul_one]
+    have hpW : qpolyEval [beAnionS, 2] b = (beAnionS : ℝ) + 2 * b := by
+      simp only [qpolyEval, Rat.cast_ofNat, mul_zero, add_zero]; ring
+    have hpB3 : qpolyEval [0, 0, 0, 1] b = b ^ 3 := by
+      simp only [qpolyEval, Rat.cast_zero, Rat.cast_one]; ring
+    simp only [qpolyEval_add, qpolyEval_scale, qpolyEval_mul, qpolyEval_pow,
+      hpV, hpU, hpW, hpB3]
+    simp only [qpolyEval, Rat.cast_mul, Rat.cast_add, Rat.cast_sub, Rat.cast_div,
+      Rat.cast_pow, Rat.cast_neg, Rat.cast_ofNat, Rat.cast_one, Rat.cast_zero]
+    have hV_ne : (beAnionA : ℝ) + b ≠ 0 := hv_pos.ne'
+    have hU_ne : (beAnionBs : ℝ) + b ≠ 0 := hu_pos.ne'
+    have hW_ne : (beAnionS : ℝ) + 2 * b ≠ 0 := hw_pos.ne'
+    have hs_ne : (beAnionS : ℝ) ≠ 0 := hs_pos.ne'
+    generalize (beAnionA : ℝ) + b = V at hV_ne ⊢
+    generalize (beAnionBs : ℝ) + b = U at hU_ne ⊢
+    generalize (beAnionS : ℝ) + 2 * b = W at hW_ne ⊢
+    generalize (beAnionA : ℝ) = a
+    generalize (beAnionBs : ℝ) = bs
+    generalize (beAnionS : ℝ) = s at hs_ne ⊢
+    generalize (beAnionW1 : ℝ) = w1
+    generalize (beAnionW2 : ℝ) = w2
+    generalize (beAnionWc : ℝ) = wc
+    field_simp [hV_ne, hU_ne, hW_ne, hs_ne]
     ring
   rw [hfact]
   have hne : beAnionP23 ≠ [] := by

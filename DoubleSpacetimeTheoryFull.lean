@@ -7,6 +7,7 @@
 import DoubleSpacetimeTheory
 
 -- Element modules. Typechecked via this root.
+import DoubleSpacetimeTheory.ElectronShell.Nist
 import DoubleSpacetimeTheory.ElectronShell.HylleraasCoeffs
 import DoubleSpacetimeTheory.ElectronShell.Hydrogen
 import DoubleSpacetimeTheory.ElectronShell.Helium

@@ -1,4 +1,5 @@
 import DoubleSpacetimeTheory.Quantum.QuantumGravity
+import DoubleSpacetimeTheory.Algebra.GaussianMatrix
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Comp
@@ -67,11 +68,61 @@ private def currentMat : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ
   | 2 => !![0, -1, 0, 0; 1, 0, 0, 0; 0, 0, 0, 1; 0, 0, -1, 0]
   | 3 => !![-Complex.I, 0, 0, 0; 0, Complex.I, 0, 0; 0, 0, Complex.I, 0; 0, 0, 0, -Complex.I]
 
+/-- Gaussian-integer lifts of the Weyl/Dirac constant matrices for fast kernel `decide`. -/
+def weylGammaG : Fin 4 → Mat4G
+  | 0 => Matrix.of fun i j => match i, j with
+      | 0, 2 => 1 | 1, 3 => 1 | 2, 0 => -1 | 3, 1 => -1 | _, _ => 0
+  | 1 => Matrix.of fun i j => match i, j with
+      | 0, 3 => 1 | 1, 2 => 1 | 2, 1 => 1 | 3, 0 => 1 | _, _ => 0
+  | 2 => Matrix.of fun i j => match i, j with
+      | 0, 3 => -GInt.I | 1, 2 => GInt.I | 2, 1 => -GInt.I | 3, 0 => GInt.I | _, _ => 0
+  | 3 => Matrix.of fun i j => match i, j with
+      | 0, 2 => 1 | 1, 3 => -1 | 2, 0 => 1 | 3, 1 => -1 | _, _ => 0
+
+def weylGamma5G : Mat4G := Matrix.of fun i j => match i, j with
+  | 0, 0 => 1 | 1, 1 => 1 | 2, 2 => -1 | 3, 3 => -1 | _, _ => 0
+
+def diracAdjointMatG : Mat4G := Matrix.of fun i j => match i, j with
+  | 0, 2 => -GInt.I | 1, 3 => -GInt.I | 2, 0 => GInt.I | 3, 1 => GInt.I | _, _ => 0
+
+def weylOmegaG : Mat4G := Matrix.of fun i j => match i, j with
+  | 0, 0 => GInt.I | 1, 1 => GInt.I | 2, 2 => -GInt.I | 3, 3 => -GInt.I | _, _ => 0
+
+private def currentMatG : Fin 4 → Mat4G
+  | 0 => Matrix.of fun i j => match i, j with
+      | 0, 0 => GInt.I | 1, 1 => GInt.I | 2, 2 => GInt.I | 3, 3 => GInt.I | _, _ => 0
+  | 1 => Matrix.of fun i j => match i, j with
+      | 0, 1 => -GInt.I | 1, 0 => -GInt.I | 2, 3 => GInt.I | 3, 2 => GInt.I | _, _ => 0
+  | 2 => Matrix.of fun i j => match i, j with
+      | 0, 1 => -1 | 1, 0 => 1 | 2, 3 => 1 | 3, 2 => -1 | _, _ => 0
+  | 3 => Matrix.of fun i j => match i, j with
+      | 0, 0 => -GInt.I | 1, 1 => GInt.I | 2, 2 => GInt.I | 3, 3 => -GInt.I | _, _ => 0
+
+lemma weylGamma_eq_castG4 (μ : Fin 4) : weylGamma μ = castG4 (weylGammaG μ) := by
+  fin_cases μ <;> gmat4_lift
+
+lemma weylGamma5_eq_castG4 : weylGamma5 = castG4 weylGamma5G := by gmat4_lift
+
+lemma diracAdjointMat_eq_castG4 : diracAdjointMat = castG4 diracAdjointMatG := by gmat4_lift
+
+lemma weylOmega_eq_castG4 : weylOmega = castG4 weylOmegaG := by gmat4_lift
+
+private lemma currentMat_eq_castG4 (μ : Fin 4) : currentMat μ = castG4 (currentMatG μ) := by
+  fin_cases μ <;> gmat4_lift
+
+/-- Fast `Finset`-free kernel `rfl` tactic for constant 4×4 Weyl/Dirac matrix identities. -/
+local macro "dirac_gmat_decide" : tactic =>
+  `(tactic| (
+    simp only [weylGamma_eq_castG4, weylGamma5_eq_castG4, diracAdjointMat_eq_castG4,
+      currentMat_eq_castG4, weylOmega_eq_castG4,
+      zero_eq_castG4, one_eq_castG4, castG4_neg, castG4_add, castG4_sub, castG4_mul,
+      castG4_conjTranspose, castG4_smul_I, castG4_smul_neg_I, castG4_smul_neg_one,
+      castG4_smul_one, castG4_smul_two, castG4_smul_zero]
+    exact castG4_eq_of_eq4G rfl))
+
 private lemma diracAdjointMat_mul_weylGamma_eq (μ : Fin 4) :
     diracAdjointMat * weylGamma μ = currentMat μ := by
-  fin_cases μ <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [diracAdjointMat, weylGamma, currentMat, Matrix.mul_apply, Fin.sum_univ_four])
+  fin_cases μ <;> dirac_gmat_decide
 
 /-- `γ(p) = p₀ γ⁰ + p₁ γ¹ + p₂ γ² + p₃ γ³`. -/
 lemma weylSlash_eq_sum_gamma' (p₀ p₁ p₂ p₃ : ℝ) :
@@ -89,15 +140,15 @@ lemma weylSlash_eq_sum_gamma (p : Fin 4 → ℝ) :
 
 private lemma weylGamma_sq (μ : Fin 4) :
     weylGamma μ * weylGamma μ = ((minkEta μ μ : ℝ) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
-  fin_cases μ <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [weylGamma, minkEta, Matrix.mul_apply, Fin.sum_univ_four])
+  match μ with
+  | 0 => simp only [minkEta, Complex.ofReal_neg, Complex.ofReal_one]; dirac_gmat_decide
+  | 1 => simp only [minkEta, Complex.ofReal_one]; dirac_gmat_decide
+  | 2 => simp only [minkEta, Complex.ofReal_one]; dirac_gmat_decide
+  | 3 => simp only [minkEta, Complex.ofReal_one]; dirac_gmat_decide
 
 private lemma weylGamma_anticomm_lt {μ ν : Fin 4} (h : μ < ν) :
     weylGamma μ * weylGamma ν + weylGamma ν * weylGamma μ = 0 := by
-  fin_cases μ <;> fin_cases ν <;> simp at h <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [weylGamma, Matrix.mul_apply, Fin.sum_univ_four])
+  fin_cases μ <;> fin_cases ν <;> simp at h <;> dirac_gmat_decide
 
 /-- Exact Clifford anticommutator `{γ^μ, γ^ν} = 2 η^{μν} I₄` in signature `(-,+,+,+)`. -/
 theorem weylGamma_clifford (μ ν : Fin 4) :
@@ -119,9 +170,7 @@ theorem weylGamma5_properties (p₀ p₁ p₂ p₃ m : ℝ) (Ψ : Fin 4 → ℂ)
     weylGamma5 * weylSlash p₀ p₁ p₂ p₃ = -(weylSlash p₀ p₁ p₂ p₃ * weylGamma5) ∧
     (weylSlash p₀ p₁ p₂ p₃ *ᵥ Ψ = (Complex.I * ↑m) • Ψ →
       weylSlash p₀ p₁ p₂ p₃ *ᵥ (weylGamma5 *ᵥ Ψ) = (Complex.I * ↑(-m)) • (weylGamma5 *ᵥ Ψ)) := by
-  have hsq : weylGamma5 * weylGamma5 = 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [weylGamma5, Matrix.mul_apply, Fin.sum_univ_four]
+  have hsq : weylGamma5 * weylGamma5 = 1 := by dirac_gmat_decide
   have hanti : weylGamma5 * weylSlash p₀ p₁ p₂ p₃ = -(weylSlash p₀ p₁ p₂ p₃ * weylGamma5) := by
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [weylGamma5, weylSlash, Matrix.mul_apply, Fin.sum_univ_four]
@@ -787,9 +836,7 @@ theorem thomas_wigner_perpendicular_boosts {α₁ α₂ : ℝ} (h1 : α₁ ≠ 0
 
 private lemma diracAdjointMat_mul_weylGamma_anti (μ : Fin 4) :
     (diracAdjointMat * weylGamma μ)ᴴ = -(diracAdjointMat * weylGamma μ) := by
-  rw [diracAdjointMat_mul_weylGamma_eq μ]
-  fin_cases μ <;>
-    (ext i j; fin_cases i <;> fin_cases j <;> simp [currentMat, Matrix.conjTranspose_apply])
+  fin_cases μ <;> dirac_gmat_decide
 
 private lemma diracEuclidInner_mulVec (u v : Fin 4 → ℂ) (M : Matrix (Fin 4) (Fin 4) ℂ) :
     diracEuclidInner u (M *ᵥ v) = diracEuclidInner (Mᴴ *ᵥ u) v := by
@@ -811,8 +858,7 @@ theorem dirac_gordon_identity (p₀ p₁ p₂ p₃ m : ℝ) (Ψ Φ : Fin 4 → �
       (↑p₂ : ℂ) * diracFourCurrent Ψ Φ 2 + (↑p₃ : ℂ) * diracFourCurrent Ψ Φ 3 =
       Complex.I * ↑m * diracMassBilinear Ψ Φ := by
   have hanti := diracAdjointMat_mul_weylGamma_anti
-  have hA_herm : diracAdjointMatᴴ = diracAdjointMat := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [diracAdjointMat, Matrix.conjTranspose_apply]
+  have hA_herm : diracAdjointMatᴴ = diracAdjointMat := by dirac_gmat_decide
   have hslash_anti : (diracAdjointMat * weylSlash p₀ p₁ p₂ p₃)ᴴ =
       -(diracAdjointMat * weylSlash p₀ p₁ p₂ p₃) := by
     rw [weylSlash_eq_sum_gamma' p₀ p₁ p₂ p₃]
@@ -1057,9 +1103,37 @@ private lemma weylGamma_prod_blocks :
     weylGamma 1 * weylGamma 0 = !![0, -1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 1; 0, 0, 1, 0] ∧
     weylGamma 2 * weylGamma 0 = !![0, Complex.I, 0, 0; -Complex.I, 0, 0, 0; 0, 0, 0, -Complex.I; 0, 0, Complex.I, 0] ∧
     weylGamma 3 * weylGamma 0 = !![-1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, -1] := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-    (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [weylGamma, Matrix.mul_apply, Fin.sum_univ_four])
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [show !![0, Complex.I, 0, 0; Complex.I, 0, 0, 0; 0, 0, 0, Complex.I; 0, 0, Complex.I, 0] =
+        castG4 (Matrix.of fun i j => match i, j with
+          | 0, 1 => GInt.I | 1, 0 => GInt.I | 2, 3 => GInt.I | 3, 2 => GInt.I | _, _ => 0)
+        by gmat4_lift]
+    dirac_gmat_decide
+  · rw [show (!![0, 1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 1; 0, 0, -1, 0] : Matrix (Fin 4) (Fin 4) ℂ) =
+        castG4 (Matrix.of fun i j => match i, j with
+          | 0, 1 => 1 | 1, 0 => -1 | 2, 3 => 1 | 3, 2 => -1 | _, _ => 0)
+        by gmat4_lift]
+    dirac_gmat_decide
+  · rw [show !![Complex.I, 0, 0, 0; 0, -Complex.I, 0, 0; 0, 0, Complex.I, 0; 0, 0, 0, -Complex.I] =
+        castG4 (Matrix.of fun i j => match i, j with
+          | 0, 0 => GInt.I | 1, 1 => -GInt.I | 2, 2 => GInt.I | 3, 3 => -GInt.I | _, _ => 0)
+        by gmat4_lift]
+    dirac_gmat_decide
+  · rw [show (!![0, -1, 0, 0; -1, 0, 0, 0; 0, 0, 0, 1; 0, 0, 1, 0] : Matrix (Fin 4) (Fin 4) ℂ) =
+        castG4 (Matrix.of fun i j => match i, j with
+          | 0, 1 => -1 | 1, 0 => -1 | 2, 3 => 1 | 3, 2 => 1 | _, _ => 0)
+        by gmat4_lift]
+    dirac_gmat_decide
+  · rw [show !![0, Complex.I, 0, 0; -Complex.I, 0, 0, 0; 0, 0, 0, -Complex.I; 0, 0, Complex.I, 0] =
+        castG4 (Matrix.of fun i j => match i, j with
+          | 0, 1 => GInt.I | 1, 0 => -GInt.I | 2, 3 => -GInt.I | 3, 2 => GInt.I | _, _ => 0)
+        by gmat4_lift]
+    dirac_gmat_decide
+  · rw [show (!![-1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, -1] : Matrix (Fin 4) (Fin 4) ℂ) =
+        castG4 (Matrix.of fun i j => match i, j with
+          | 0, 0 => -1 | 1, 1 => 1 | 2, 2 => 1 | 3, 3 => -1 | _, _ => 0)
+        by gmat4_lift]
+    dirac_gmat_decide
 
 /-- Exact Weyl block-diagonal field-strength matrix:
 `-(i e / 2) ∑_{μ,ν} F_{μν} γ^μ γ^ν = diag(e σ·(B + i E), e σ·(B - i E))`
@@ -1163,11 +1237,8 @@ theorem weylOmega_full_properties (M : Matrix (Fin 2) (Fin 2) ℂ) (uL uR : Dual
     diracMassBilinear (weylOmega *ᵥ mkDirac uL uR) (weylOmega *ᵥ mkDirac uL uR) =
       -diracMassBilinear (mkDirac uL uR) (mkDirac uL uR) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · have h01 : weylGamma 0 * weylGamma 1 = !![0, 1, 0, 0; 1, 0, 0, 0; 0, 0, 0, -1; 0, 0, -1, 0] := by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [weylGamma, Matrix.mul_apply, Fin.sum_univ_four]
-    rw [Matrix.mul_assoc (weylGamma 0 * weylGamma 1), h01, weylGamma_prod_blocks.1]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [weylOmega, Matrix.mul_apply, Fin.sum_univ_four]
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [weylGamma5, weylOmega]
+  · dirac_gmat_decide
+  · dirac_gmat_decide
   · ext i j; fin_cases i <;> fin_cases j <;>
       simp [weylOmega, spinorRep, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
   · simp [diracEuclidInner, weylOmega, mkDirac, Matrix.mulVec, dotProduct,
@@ -1508,8 +1579,7 @@ theorem dirac_current_conservation (m e : ℝ) (A : Fin 4 → (Fin 4 → ℝ) �
         (partialDeriv μ Φ x - (Complex.I * ↑(e * A μ x)) • Φ x) = (-(↑m : ℂ)) • Φ x) :
     ∑ μ : Fin 4, partialDeriv μ (fun y => diracFourCurrent (Ψ y) (Φ y) μ) x = 0 := by
   have hanti := diracAdjointMat_mul_weylGamma_anti
-  have hA_herm : diracAdjointMatᴴ = diracAdjointMat := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [diracAdjointMat, Matrix.conjTranspose_apply]
+  have hA_herm : diracAdjointMatᴴ = diracAdjointMat := by dirac_gmat_decide
   have hterm : ∀ μ : Fin 4,
       partialDeriv μ (fun y => diracFourCurrent (Ψ y) (Φ y) μ) x =
         diracEuclidInner (partialDeriv μ Ψ x) ((diracAdjointMat * weylGamma μ) *ᵥ Φ x) +
@@ -1738,17 +1808,17 @@ private lemma lorentzAction_add (M : Matrix (Fin 2) (Fin 2) ℂ) (p q : Fin 4 �
   match μ with
   | 0 =>
     change (((A + B) 0 0 + (A + B) 1 1) / 2).re = ((A 0 0 + A 1 1) / 2).re + ((B 0 0 + B 1 1) / 2).re
-    rw [← Complex.add_re]; congr 1; simp only [Matrix.add_apply]; ring
+    rw [← Complex.add_re]; apply congrArg Complex.re; simp only [Matrix.add_apply]; ring
   | 1 =>
     change (((A + B) 0 1 + (A + B) 1 0) / 2).re = ((A 0 1 + A 1 0) / 2).re + ((B 0 1 + B 1 0) / 2).re
-    rw [← Complex.add_re]; congr 1; simp only [Matrix.add_apply]; ring
+    rw [← Complex.add_re]; apply congrArg Complex.re; simp only [Matrix.add_apply]; ring
   | 2 =>
     change (((A + B) 1 0 - (A + B) 0 1) / (2 * Complex.I)).re =
       ((A 1 0 - A 0 1) / (2 * Complex.I)).re + ((B 1 0 - B 0 1) / (2 * Complex.I)).re
-    rw [← Complex.add_re]; congr 1; simp only [Matrix.add_apply]; ring
+    rw [← Complex.add_re]; apply congrArg Complex.re; simp only [Matrix.add_apply]; ring
   | 3 =>
     change (((A + B) 0 0 - (A + B) 1 1) / 2).re = ((A 0 0 - A 1 1) / 2).re + ((B 0 0 - B 1 1) / 2).re
-    rw [← Complex.add_re]; congr 1; simp only [Matrix.add_apply]; ring
+    rw [← Complex.add_re]; apply congrArg Complex.re; simp only [Matrix.add_apply]; ring
 
 private lemma lorentzAction_smul (M : Matrix (Fin 2) (Fin 2) ℂ) (c : ℝ) (p : Fin 4 → ℝ) :
     lorentzAction M (c • p) = c • lorentzAction M p := by
@@ -1766,17 +1836,17 @@ private lemma lorentzAction_smul (M : Matrix (Fin 2) (Fin 2) ℂ) (c : ℝ) (p :
   match μ with
   | 0 =>
     change ((((↑c : ℂ) • A) 0 0 + ((↑c : ℂ) • A) 1 1) / 2).re = c * ((A 0 0 + A 1 1) / 2).re
-    rw [← hre]; congr 1; simp only [Matrix.smul_apply, smul_eq_mul]; ring
+    rw [← hre]; apply congrArg Complex.re; simp only [Matrix.smul_apply, smul_eq_mul]; ring
   | 1 =>
     change ((((↑c : ℂ) • A) 0 1 + ((↑c : ℂ) • A) 1 0) / 2).re = c * ((A 0 1 + A 1 0) / 2).re
-    rw [← hre]; congr 1; simp only [Matrix.smul_apply, smul_eq_mul]; ring
+    rw [← hre]; apply congrArg Complex.re; simp only [Matrix.smul_apply, smul_eq_mul]; ring
   | 2 =>
     change ((((↑c : ℂ) • A) 1 0 - ((↑c : ℂ) • A) 0 1) / (2 * Complex.I)).re =
       c * ((A 1 0 - A 0 1) / (2 * Complex.I)).re
-    rw [← hre]; congr 1; simp only [Matrix.smul_apply, smul_eq_mul]; ring
+    rw [← hre]; apply congrArg Complex.re; simp only [Matrix.smul_apply, smul_eq_mul]; ring
   | 3 =>
     change ((((↑c : ℂ) • A) 0 0 - ((↑c : ℂ) • A) 1 1) / 2).re = c * ((A 0 0 - A 1 1) / 2).re
-    rw [← hre]; congr 1; simp only [Matrix.smul_apply, smul_eq_mul]; ring
+    rw [← hre]; apply congrArg Complex.re; simp only [Matrix.smul_apply, smul_eq_mul]; ring
 
 /-- Linearity of `lorentzAction M`: `lorentzAction M p = lorentzMatrix M *ᵥ p`. -/
 lemma lorentzAction_eq_mulVec (M : Matrix (Fin 2) (Fin 2) ℂ) (p : Fin 4 → ℝ) :

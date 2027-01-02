@@ -101,66 +101,188 @@ def U_T_inv : Cl31 := -(e1 * e2 * e3)
 def U_C : Cl31 := e1
 def U_C_inv : Cl31 := e1
 
--- Integer lift `castZ : Matrix (Fin 4) (Fin 4) ℤ →+* Cl31` for instant `decide` proofs.
+-- Fast integer lift `castZ : Matrix (Fin 4) (Fin 4) ℤ →+* Cl31` with `Finset`-free
+-- direct 4×4 arithmetic so `simp only` never recurses into `Cl31Z` and kernel `rfl` closes goals.
 
-private abbrev Cl31Z := Matrix (Fin 4) (Fin 4) ℤ
+abbrev Cl31Z := Matrix (Fin 4) (Fin 4) ℤ
 
-private def castZ : Cl31Z →+* Cl31 :=
+def castZ : Cl31Z →+* Cl31 :=
   RingHom.mapMatrix (Int.castRingHom ℝ)
 
-private def zeroZ : Cl31Z := 0
-private def oneZ : Cl31Z := 1
+def zero4Z : Cl31Z := Matrix.of fun _ _ => 0
+def one4Z : Cl31Z := Matrix.of fun i j => if i = j then 1 else 0
+def neg4Z (A : Cl31Z) : Cl31Z := Matrix.of fun i j => -A i j
+def add4Z (A B : Cl31Z) : Cl31Z := Matrix.of fun i j => A i j + B i j
+def sub4Z (A B : Cl31Z) : Cl31Z := Matrix.of fun i j => A i j - B i j
+def mul4Z (A B : Cl31Z) : Cl31Z := Matrix.of fun i j =>
+  A i 0 * B 0 j + A i 1 * B 1 j + A i 2 * B 2 j + A i 3 * B 3 j
+def trans4Z (A : Cl31Z) : Cl31Z := Matrix.of fun i j => A j i
+def smul4Z (k : ℤ) (A : Cl31Z) : Cl31Z := Matrix.of fun i j => k * A i j
 
-private def e0Z : Cl31Z := Matrix.of fun i j =>
+def eq4Z (A B : Cl31Z) : Bool :=
+  A 0 0 == B 0 0 && A 0 1 == B 0 1 && A 0 2 == B 0 2 && A 0 3 == B 0 3 &&
+  A 1 0 == B 1 0 && A 1 1 == B 1 1 && A 1 2 == B 1 2 && A 1 3 == B 1 3 &&
+  A 2 0 == B 2 0 && A 2 1 == B 2 1 && A 2 2 == B 2 2 && A 2 3 == B 2 3 &&
+  A 3 0 == B 3 0 && A 3 1 == B 3 1 && A 3 2 == B 3 2 && A 3 3 == B 3 3
+
+private lemma fin4_ext_lemma {α : Type*} {A B : Matrix (Fin 4) (Fin 4) α}
+    (h00 : A 0 0 = B 0 0) (h01 : A 0 1 = B 0 1) (h02 : A 0 2 = B 0 2) (h03 : A 0 3 = B 0 3)
+    (h10 : A 1 0 = B 1 0) (h11 : A 1 1 = B 1 1) (h12 : A 1 2 = B 1 2) (h13 : A 1 3 = B 1 3)
+    (h20 : A 2 0 = B 2 0) (h21 : A 2 1 = B 2 1) (h22 : A 2 2 = B 2 2) (h23 : A 2 3 = B 2 3)
+    (h30 : A 3 0 = B 3 0) (h31 : A 3 1 = B 3 1) (h32 : A 3 2 = B 3 2) (h33 : A 3 3 = B 3 3) :
+    A = B := by
+  ext i j
+  match i, j with
+  | 0, 0 => exact h00 | 0, 1 => exact h01 | 0, 2 => exact h02 | 0, 3 => exact h03
+  | 1, 0 => exact h10 | 1, 1 => exact h11 | 1, 2 => exact h12 | 1, 3 => exact h13
+  | 2, 0 => exact h20 | 2, 1 => exact h21 | 2, 2 => exact h22 | 2, 3 => exact h23
+  | 3, 0 => exact h30 | 3, 1 => exact h31 | 3, 2 => exact h32 | 3, 3 => exact h33
+
+private lemma fin2_ext_lemma {α : Type*} {A B : Matrix (Fin 2) (Fin 2) α}
+    (h00 : A 0 0 = B 0 0) (h01 : A 0 1 = B 0 1)
+    (h10 : A 1 0 = B 1 0) (h11 : A 1 1 = B 1 1) :
+    A = B := by
+  ext i j
+  match i, j with
+  | 0, 0 => exact h00 | 0, 1 => exact h01
+  | 1, 0 => exact h10 | 1, 1 => exact h11
+
+local macro "fin4_ext" : tactic => `(tactic| apply fin4_ext_lemma)
+local macro "fin2_ext" : tactic => `(tactic| apply fin2_ext_lemma)
+
+lemma eq_of_eq4Z {A B : Cl31Z} (h : eq4Z A B = true) : A = B := by
+  simp only [eq4Z, Bool.and_eq_true, beq_iff_eq] at h
+  rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h00, h01⟩, h02⟩, h03⟩, h10⟩, h11⟩, h12⟩, h13⟩,
+    h20⟩, h21⟩, h22⟩, h23⟩, h30⟩, h31⟩, h32⟩, h33⟩
+  exact fin4_ext_lemma h00 h01 h02 h03 h10 h11 h12 h13 h20 h21 h22 h23 h30 h31 h32 h33
+
+lemma castZ_eq_of_eq4Z {A B : Cl31Z} (h : eq4Z A B = true) : castZ A = castZ B :=
+  congrArg castZ (eq_of_eq4Z h)
+
+def e0Z : Cl31Z := Matrix.of fun i j =>
   match i, j with
   | 0, 2 => -1 | 1, 3 => -1
   | 2, 0 =>  1 | 3, 1 =>  1
   | _, _ =>  0
 
-private def e1Z : Cl31Z := Matrix.of fun i j =>
+def e1Z : Cl31Z := Matrix.of fun i j =>
   match i, j with
   | 0, 2 =>  1 | 1, 3 =>  1
   | 2, 0 =>  1 | 3, 1 =>  1
   | _, _ =>  0
 
-private def e2Z : Cl31Z := Matrix.of fun i j =>
+def e2Z : Cl31Z := Matrix.of fun i j =>
   match i, j with
   | 0, 1 =>  1 | 1, 0 =>  1
   | 2, 3 => -1 | 3, 2 => -1
   | _, _ =>  0
 
-private def e3Z : Cl31Z := Matrix.of fun i j =>
+def e3Z : Cl31Z := Matrix.of fun i j =>
   match i, j with
   | 0, 0 =>  1 | 1, 1 => -1
   | 2, 2 => -1 | 3, 3 =>  1
   | _, _ =>  0
 
-private lemma zero_eq_castZ : (0 : Cl31) = castZ zeroZ := (map_zero castZ).symm
-private lemma one_eq_castZ : (1 : Cl31) = castZ oneZ := (map_one castZ).symm
-private lemma castZ_neg (A : Cl31Z) : -castZ A = castZ (-A) := (map_neg castZ A).symm
-private lemma castZ_add (A B : Cl31Z) : castZ A + castZ B = castZ (A + B) := (map_add castZ A B).symm
-private lemma castZ_sub (A B : Cl31Z) : castZ A - castZ B = castZ (A - B) := (map_sub castZ A B).symm
-private lemma castZ_mul (A B : Cl31Z) : castZ A * castZ B = castZ (A * B) := (map_mul castZ A B).symm
-private lemma castZ_smul_two (A : Cl31Z) : (2 : ℝ) • castZ A = castZ ((2 : ℤ) • A) := by
+def I_volZ : Cl31Z := Matrix.of fun i j =>
+  match i, j with
+  | 0, 1 =>  1 | 1, 0 => -1
+  | 2, 3 => -1 | 3, 2 =>  1
+  | _, _ =>  0
+
+def B_dualZ : Cl31Z := Matrix.of fun i j =>
+  match i, j with
+  | 0, 3 => -1 | 1, 2 => -1
+  | 2, 1 =>  1 | 3, 0 =>  1
+  | _, _ =>  0
+
+def T1Z : Cl31Z := Matrix.of fun i j =>
+  match i, j with
+  | 0, 3 => -1 | 1, 2 =>  1
+  | 2, 1 => -1 | 3, 0 =>  1
+  | _, _ =>  0
+
+def T2Z : Cl31Z := neg4Z I_volZ
+
+lemma zero_eq_castZ : (0 : Cl31) = castZ zero4Z := by
+  ext i j; simp [zero4Z, castZ, RingHom.mapMatrix_apply]
+
+lemma one_eq_castZ : (1 : Cl31) = castZ one4Z := by
+  ext i j; by_cases h : i = j <;> simp [one4Z, castZ, RingHom.mapMatrix_apply, Matrix.one_apply, h]
+
+lemma castZ_neg (A : Cl31Z) : -castZ A = castZ (neg4Z A) := by
+  ext i j; simp [neg4Z, castZ, RingHom.mapMatrix_apply]
+
+lemma castZ_add (A B : Cl31Z) : castZ A + castZ B = castZ (add4Z A B) := by
+  ext i j; simp [add4Z, castZ, RingHom.mapMatrix_apply]
+
+lemma castZ_sub (A B : Cl31Z) : castZ A - castZ B = castZ (sub4Z A B) := by
+  ext i j; simp [sub4Z, castZ, RingHom.mapMatrix_apply]
+
+lemma castZ_mul (A B : Cl31Z) : castZ A * castZ B = castZ (mul4Z A B) := by
   ext i j
-  simp only [castZ, RingHom.mapMatrix_apply, Matrix.smul_apply, Matrix.map_apply,
-             eq_intCast, smul_eq_mul, Int.cast_mul, Int.cast_ofNat]
-private lemma castZ_smul_four (A : Cl31Z) : (4 : ℝ) • castZ A = castZ ((4 : ℤ) • A) := by
+  simp only [mul4Z, castZ, RingHom.mapMatrix_apply, Matrix.mul_apply, Matrix.map_apply,
+    Matrix.of_apply, Fin.sum_univ_four, eq_intCast, Int.cast_add, Int.cast_mul]
+
+lemma castZ_transpose (A : Cl31Z) : (castZ A)ᵀ = castZ (trans4Z A) := by
+  ext i j; rfl
+
+lemma castZ_smul_two (A : Cl31Z) : (2 : ℝ) • castZ A = castZ (smul4Z 2 A) := by
   ext i j
-  simp only [castZ, RingHom.mapMatrix_apply, Matrix.smul_apply, Matrix.map_apply,
-             eq_intCast, smul_eq_mul, Int.cast_mul, Int.cast_ofNat]
+  simp only [smul4Z, castZ, RingHom.mapMatrix_apply, Matrix.smul_apply, Matrix.map_apply,
+    Matrix.of_apply, eq_intCast, smul_eq_mul, Int.cast_mul, Int.cast_ofNat]
 
-private lemma e0_eq_castZ : e0 = castZ e0Z := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e0, e0Z, castZ, RingHom.mapMatrix_apply]
+lemma castZ_smul_four (A : Cl31Z) : (4 : ℝ) • castZ A = castZ (smul4Z 4 A) := by
+  ext i j
+  simp only [smul4Z, castZ, RingHom.mapMatrix_apply, Matrix.smul_apply, Matrix.map_apply,
+    Matrix.of_apply, eq_intCast, smul_eq_mul, Int.cast_mul, Int.cast_ofNat]
 
-private lemma e1_eq_castZ : e1 = castZ e1Z := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e1, e1Z, castZ, RingHom.mapMatrix_apply]
+lemma e0_eq_castZ : e0 = castZ e0Z := by
+  fin4_ext <;>
+    simp only [e0, e0Z, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+               eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
 
-private lemma e2_eq_castZ : e2 = castZ e2Z := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e2, e2Z, castZ, RingHom.mapMatrix_apply]
+lemma e1_eq_castZ : e1 = castZ e1Z := by
+  fin4_ext <;>
+    simp only [e1, e1Z, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+               eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
 
-private lemma e3_eq_castZ : e3 = castZ e3Z := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e3, e3Z, castZ, RingHom.mapMatrix_apply]
+lemma e2_eq_castZ : e2 = castZ e2Z := by
+  fin4_ext <;>
+    simp only [e2, e2Z, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+               eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
+
+lemma e3_eq_castZ : e3 = castZ e3Z := by
+  fin4_ext <;>
+    simp only [e3, e3Z, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+               eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
+
+lemma I_vol_eq_castZ : I_vol = castZ I_volZ := by
+  simp only [I_vol, e0_eq_castZ, e1_eq_castZ, e2_eq_castZ, e3_eq_castZ, castZ_mul]
+  exact castZ_eq_of_eq4Z rfl
+
+lemma B_dual_eq_castZ : B_dual = castZ B_dualZ := by
+  simp only [B_dual, e1_eq_castZ, e2_eq_castZ, castZ_mul]
+  exact castZ_eq_of_eq4Z rfl
+
+lemma T0_eq_castZ : T0 = castZ B_dualZ := B_dual_eq_castZ
+
+lemma T1_eq_castZ : T1 = castZ T1Z := by
+  simp only [T1, e1_eq_castZ, e2_eq_castZ, e3_eq_castZ, castZ_mul]
+  exact castZ_eq_of_eq4Z rfl
+
+lemma T2_eq_castZ : T2 = castZ T2Z := by
+  simp only [T2, e0_eq_castZ, e1_eq_castZ, e2_eq_castZ, e3_eq_castZ, castZ_mul]
+  exact castZ_eq_of_eq4Z rfl
+
+lemma T3_eq_castZ : T3 = castZ e0Z := e0_eq_castZ
+lemma U_P_eq_castZ : U_P = castZ e0Z := e0_eq_castZ
+lemma U_P_inv_eq_castZ : U_P_inv = castZ (neg4Z e0Z) := by
+  simp only [U_P_inv, e0_eq_castZ, castZ_neg]
+lemma U_T_eq_castZ : U_T = castZ T1Z := T1_eq_castZ
+lemma U_T_inv_eq_castZ : U_T_inv = castZ (neg4Z T1Z) := by
+  change -T1 = _; rw [T1_eq_castZ, castZ_neg]
+lemma U_C_eq_castZ : U_C = castZ e1Z := e1_eq_castZ
+lemma U_C_inv_eq_castZ : U_C_inv = castZ e1Z := e1_eq_castZ
 
 -- Explicit reduced matrix forms used in symbolic proofs (Sections 2, 7, 8).
 
@@ -194,37 +316,55 @@ private def m_T1 : Cl31 := Matrix.of fun i j =>
   | 2, 1 => -1 | 3, 0 =>  1
   | _, _ =>  0
 
-/-- Fast decision tactic for explicit 4×4 identities in `Cl(3,1)` via `ℤ`-matrix `decide`. -/
+/-- Fast decision tactic for explicit 4×4 identities in `Cl(3,1)` via `Finset`-free kernel `rfl`. -/
 macro "cl31_decide" : tactic =>
   `(tactic| (
-    simp only [I_vol, B_dual, T0, T1, T2, T3, U_P, U_P_inv, U_T, U_T_inv, U_C, U_C_inv,
+    simp only [I_vol_eq_castZ, B_dual_eq_castZ, T0_eq_castZ, T1_eq_castZ, T2_eq_castZ, T3_eq_castZ,
+               U_P_eq_castZ, U_P_inv_eq_castZ, U_T_eq_castZ, U_T_inv_eq_castZ,
+               U_C_eq_castZ, U_C_inv_eq_castZ,
                e0_eq_castZ, e1_eq_castZ, e2_eq_castZ, e3_eq_castZ,
                zero_eq_castZ, one_eq_castZ, castZ_neg, castZ_add, castZ_sub, castZ_mul,
-               castZ_smul_two, castZ_smul_four]
-    try exact congrArg castZ (by decide)))
+               castZ_transpose, castZ_smul_two, castZ_smul_four]
+    try exact castZ_eq_of_eq4Z rfl))
+
+/-- Fast componentwise ring closure for `Cl(3,1)` matrix linear combinations (avoids full `simp`). -/
+macro "cl31_ring" : tactic =>
+  `(tactic| (
+    ext _i _j
+    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.neg_apply, Matrix.smul_apply,
+               Matrix.zero_apply, Matrix.one_apply, smul_eq_mul]
+    ring))
 
 private lemma e0_mul_e1_eq : e0 * e1 = m_e01 := by
   have hm : m_e01 = castZ (Matrix.of fun i j => match i, j with
       | 0, 0 => -1 | 1, 1 => -1 | 2, 2 => 1 | 3, 3 => 1 | _, _ => 0) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [m_e01, castZ, RingHom.mapMatrix_apply]
+    fin4_ext <;>
+      simp only [m_e01, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+                 eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
   rw [hm]; cl31_decide
 
 private lemma B_dual_eq_m : B_dual = m_B := by
   have hm : m_B = castZ (Matrix.of fun i j => match i, j with
       | 0, 3 => -1 | 1, 2 => -1 | 2, 1 => 1 | 3, 0 => 1 | _, _ => 0) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [m_B, castZ, RingHom.mapMatrix_apply]
+    fin4_ext <;>
+      simp only [m_B, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+                 eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
   rw [hm]; cl31_decide
 
 private lemma e012_eq_m : e0 * e1 * e2 = m_e012 := by
   have hm : m_e012 = castZ (Matrix.of fun i j => match i, j with
       | 0, 1 => -1 | 1, 0 => -1 | 2, 3 => -1 | 3, 2 => -1 | _, _ => 0) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [m_e012, castZ, RingHom.mapMatrix_apply]
+    fin4_ext <;>
+      simp only [m_e012, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+                 eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
   rw [hm]; cl31_decide
 
 private lemma I_vol_eq_m : I_vol = m_I := by
   have hm : m_I = castZ (Matrix.of fun i j => match i, j with
       | 0, 1 => 1 | 1, 0 => -1 | 2, 3 => -1 | 3, 2 => 1 | _, _ => 0) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [m_I, castZ, RingHom.mapMatrix_apply]
+    fin4_ext <;>
+      simp only [m_I, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+                 eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
   rw [hm]; cl31_decide
 
 private lemma T0_eq_m : T0 = m_B := B_dual_eq_m
@@ -232,7 +372,9 @@ private lemma T0_eq_m : T0 = m_B := B_dual_eq_m
 private lemma T1_eq_m : T1 = m_T1 := by
   have hm : m_T1 = castZ (Matrix.of fun i j => match i, j with
       | 0, 3 => -1 | 1, 2 => 1 | 2, 1 => -1 | 3, 0 => 1 | _, _ => 0) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [m_T1, castZ, RingHom.mapMatrix_apply]
+    fin4_ext <;>
+      simp only [m_T1, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+                 eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
   rw [hm]; cl31_decide
 
 /-! ### Metric, anticommutation relations, and `I_vol`, `B_dual` identities -/
@@ -291,52 +433,67 @@ theorem lorentz_centralizer_eq_span_one_I (X : Cl31)
   -- Off-diagonal 2×2 blocks vanish (commutation with e0 * e1)
   have x02 : X 0 2 = 0 := by
     have h := c01 0 2
-    simp [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x03 : X 0 3 = 0 := by
     have h := c01 0 3
-    simp [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x12 : X 1 2 = 0 := by
     have h := c01 1 2
-    simp [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x13 : X 1 3 = 0 := by
     have h := c01 1 3
-    simp [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x20 : X 2 0 = 0 := by
     have h := c01 2 0
-    simp [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x21 : X 2 1 = 0 := by
     have h := c01 2 1
-    simp [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x30 : X 3 0 = 0 := by
     have h := c01 3 0
-    simp [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x31 : X 3 1 = 0 := by
     have h := c01 3 1
-    simp [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_e01, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   -- Complex-structure constraint inside diagonal 2×2 blocks (commutation with e2 * e3)
   have x10 : X 1 0 = -X 0 1 := by
     have h := c23 0 0
-    simp [e2, e3, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [e2, e3, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x11 : X 1 1 = X 0 0 := by
     have h := c23 0 1
-    simp [e2, e3, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [e2, e3, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x23' : X 2 3 = -X 3 2 := by
     have h := c23 2 2
-    simp [e2, e3, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [e2, e3, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x22 : X 2 2 = X 3 3 := by
     have h := c23 2 3
-    simp [e2, e3, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [e2, e3, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   -- Locking upper and lower 2×2 blocks (commutation with e1 * e2)
   have x32 : X 3 2 = X 0 1 := by
     have h := c12 0 2
-    simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   have x33 : X 3 3 = X 0 0 := by
     have h := c12 0 3
-    simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+    simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+      mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
   rw [I_vol_eq_m]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [m_I, Matrix.of_apply, Matrix.one_apply, Matrix.add_apply, Matrix.smul_apply] <;>
+  fin4_ext <;>
+    simp only [m_I, Matrix.of_apply, Matrix.one_apply, Matrix.add_apply, Matrix.smul_apply,
+      smul_eq_mul, Fin.isValue, Fin.reduceEq, ↓reduceIte, mul_zero, mul_one, mul_neg,
+      add_zero, zero_add] <;>
     linarith
 
 /-- `{1, I_vol}` is `ℝ`-linearly independent, so `dim_ℝ Z_{Cl(3,1)}(so(3,1)) = 2`. -/
@@ -402,26 +559,26 @@ theorem Gamma5_invol (X : Cl31) : Gamma5 (Gamma5 X) = X := by
 theorem P_L_idem (X : Cl31) : P_L (P_L X) = P_L X := by
   unfold P_L
   rw [Gamma5_smul, Gamma5_sub, Gamma5_invol]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem P_R_idem (X : Cl31) : P_R (P_R X) = P_R X := by
   unfold P_R
   rw [Gamma5_smul, Gamma5_add, Gamma5_invol]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem P_L_P_R (X : Cl31) : P_L (P_R X) = 0 := by
   unfold P_L P_R
   rw [Gamma5_smul, Gamma5_add, Gamma5_invol]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem P_R_P_L (X : Cl31) : P_R (P_L X) = 0 := by
   unfold P_L P_R
   rw [Gamma5_smul, Gamma5_sub, Gamma5_invol]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem P_L_add_P_R (X : Cl31) : P_L X + P_R X = X := by
   unfold P_L P_R
-  ext i j; simp; ring
+  cl31_ring
 
 /-- `Γ₅` commutes with every left Lorentz bivector `bv`. -/
 theorem Gamma5_comm_L_bivector (bv X : Cl31) (h : I_vol * bv = bv * I_vol) :
@@ -494,7 +651,7 @@ theorem r1_r2_comm (X : Cl31) : r1 (r2 X) - r2 (r1 X) = r3 X := by
            (1 / 2 : ℝ) • (((1 / 2 : ℝ) • (X * T1)) * T2) =
            (1 / 4 : ℝ) • (X * (T2 * T1 - T1 * T2)) := by
     simp only [Matrix.smul_mul, smul_smul, Matrix.mul_sub, Matrix.mul_assoc]
-    ext i j; simp; ring
+    cl31_ring
   rw [h, T1_T2_bracket, Matrix.mul_smul, smul_smul]
   norm_num
 
@@ -504,7 +661,7 @@ theorem r2_r3_comm (X : Cl31) : r2 (r3 X) - r3 (r2 X) = r1 X := by
            (1 / 2 : ℝ) • (((1 / 2 : ℝ) • (X * T2)) * T3) =
            (1 / 4 : ℝ) • (X * (T3 * T2 - T2 * T3)) := by
     simp only [Matrix.smul_mul, smul_smul, Matrix.mul_sub, Matrix.mul_assoc]
-    ext i j; simp; ring
+    cl31_ring
   rw [h, T2_T3_bracket, Matrix.mul_smul, smul_smul]
   norm_num
 
@@ -514,7 +671,7 @@ theorem r3_r1_comm (X : Cl31) : r3 (r1 X) - r1 (r3 X) = r2 X := by
            (1 / 2 : ℝ) • (((1 / 2 : ℝ) • (X * T3)) * T1) =
            (1 / 4 : ℝ) • (X * (T1 * T3 - T3 * T1)) := by
     simp only [Matrix.smul_mul, smul_smul, Matrix.mul_sub, Matrix.mul_assoc]
-    ext i j; simp; ring
+    cl31_ring
   rw [h, T3_T1_bracket, Matrix.mul_smul, smul_smul]
   norm_num
 
@@ -601,14 +758,14 @@ theorem J_plus_eq (X : Cl31) : J_plus X = -(1 / 2 : ℝ) • R (e3 - I_vol) X :=
   rw [J1_eq, J2_eq]
   unfold i_eff R
   rw [Matrix.smul_mul, Matrix.mul_assoc, T2_mul_B_sq, Matrix.mul_sub]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem J_minus_eq (X : Cl31) : J_minus X = -(1 / 2 : ℝ) • R (e3 + I_vol) X := by
   unfold J_minus
   rw [J1_eq, J2_eq]
   unfold i_eff R
   rw [Matrix.smul_mul, Matrix.mul_assoc, T2_mul_B_sq, Matrix.mul_add]
-  ext i j; simp; ring
+  cl31_ring
 
 /-- Nilpotence: `J_+² = 0` and `J_-² = 0`. -/
 theorem J_plus_sq (X : Cl31) : J_plus (J_plus X) = 0 := by
@@ -869,55 +1026,52 @@ def psiCl31 (X : Cl31) : Matrix (Fin 2) (Fin 2) ℂ :=
     | 1, 1 => ⟨X 1 1, -X 1 2⟩
 
 theorem phiM2C_one : phiM2C (1 : Matrix (Fin 2) (Fin 2) ℂ) = (1 : Cl31) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, Matrix.of_apply, Matrix.one_apply]
+  fin4_ext <;>
+    simp only [phiM2C, Matrix.of_apply, Matrix.one_apply, Fin.isValue, Fin.reduceEq, ↓reduceIte,
+      Complex.one_re, Complex.one_im, Complex.zero_re, Complex.zero_im, neg_zero]
 
 theorem phiM2C_add (M N : Matrix (Fin 2) (Fin 2) ℂ) :
     phiM2C (M + N) = phiM2C M + phiM2C N := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, Matrix.of_apply, Matrix.add_apply, Complex.add_re, Complex.add_im] <;>
+  fin4_ext <;>
+    simp only [phiM2C, Matrix.of_apply, Matrix.add_apply, Complex.add_re, Complex.add_im] <;>
     ring
 
 theorem phiM2C_smul_real (c : ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ) :
     phiM2C ((c : ℂ) • M) = c • phiM2C M := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, Matrix.of_apply, Matrix.smul_apply, Complex.mul_re, Complex.mul_im]
+  fin4_ext <;>
+    simp only [phiM2C, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul,
+      Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+      zero_mul, sub_zero, add_zero, mul_neg]
 
 /-- Multiplicative homomorphism: `Φ(M N) = Φ(M) Φ(N)`. -/
 theorem phiM2C_mul (M N : Matrix (Fin 2) (Fin 2) ℂ) :
     phiM2C (M * N) = phiM2C M * phiM2C N := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, Matrix.of_apply, Matrix.mul_apply,
-          Fin.sum_univ_four, Fin.sum_univ_two,
-          Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im] <;>
+  fin4_ext <;>
+    simp only [phiM2C, Matrix.of_apply, Matrix.mul_apply,
+      Fin.sum_univ_four, Fin.sum_univ_two,
+      Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im] <;>
     ring
 
 /-- `*-`structure preservation: `Φ(Mᴴ) = (Φ(M))ᵀ`. -/
 theorem phiM2C_conjTranspose (M : Matrix (Fin 2) (Fin 2) ℂ) :
     phiM2C Mᴴ = (phiM2C M)ᵀ := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, Matrix.of_apply, Matrix.conjTranspose_apply, Matrix.transpose_apply,
-          Complex.star_def]
+  fin4_ext <;>
+    simp only [phiM2C, Matrix.of_apply, Matrix.conjTranspose_apply, Matrix.transpose_apply,
+      Complex.star_def, Complex.conj_re, Complex.conj_im, neg_neg]
 
 /-- The image of `Φ` commutes with `B_dual = e1 e2`, i.e., lands inside `Z_{Cl(3,1)}(B)`. -/
 theorem phiM2C_comm_B (M : Matrix (Fin 2) (Fin 2) ℂ) :
     phiM2C M * B_dual = B_dual * phiM2C M := by
   rw [B_dual_eq_m]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four]
+  fin4_ext <;>
+    simp only [phiM2C, m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] <;>
+    ring
 
 theorem psiCl31_phiM2C (M : Matrix (Fin 2) (Fin 2) ℂ) :
     psiCl31 (phiM2C M) = M := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
+  fin2_ext <;>
     apply Complex.ext <;>
-    simp [psiCl31, phiM2C, Matrix.of_apply]
+    simp only [psiCl31, phiM2C, Matrix.of_apply, neg_neg]
 
 theorem phiM2C_injective : Function.Injective phiM2C := by
   intro M N h
@@ -933,24 +1087,39 @@ theorem comm_B_iff_eq_phiM2C_psiCl31 (X : Cl31) :
     have c : ∀ i j : Fin 4, (X * m_B) i j = (m_B * X) i j :=
       fun i j => congr_fun (congr_fun hB i) j
     have h30 : X 3 0 = -X 0 3 := by
-      have h := c 0 0; simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+      have h := c 0 0
+      simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
     have h31 : X 3 1 = -X 0 2 := by
-      have h := c 0 1; simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+      have h := c 0 1
+      simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
     have h32 : X 3 2 = X 0 1 := by
-      have h := c 0 2; simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+      have h := c 0 2
+      simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
     have h33 : X 3 3 = X 0 0 := by
-      have h := c 0 3; simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+      have h := c 0 3
+      simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
     have h20 : X 2 0 = -X 1 3 := by
-      have h := c 1 0; simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+      have h := c 1 0
+      simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
     have h21 : X 2 1 = -X 1 2 := by
-      have h := c 1 1; simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+      have h := c 1 1
+      simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
     have h22 : X 2 2 = X 1 1 := by
-      have h := c 1 2; simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
+      have h := c 1 2
+      simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
     have h23 : X 2 3 = X 1 0 := by
-      have h := c 1 3; simp [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four] at h; linarith
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [phiM2C, psiCl31, Matrix.of_apply] <;>
+      have h := c 1 3
+      simp only [m_B, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        mul_zero, zero_mul, mul_one, one_mul, mul_neg, neg_mul, add_zero, zero_add] at h; linarith
+    fin4_ext <;>
+      simp only [phiM2C, psiCl31, Matrix.of_apply] <;>
       linarith
   · intro hX
     rw [hX]
@@ -1013,45 +1182,64 @@ private lemma H1_eq_m : H1 = -m_e012 := by
   unfold H1; rw [e012_eq_m]
 
 private lemma H2_eq_m : H2 = m_H2 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [H2, e0, e3, m_H2, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four]
+  have hm : m_H2 = castZ (Matrix.of fun i j => match i, j with
+      | 0, 2 => 1 | 1, 3 => -1 | 2, 0 => 1 | 3, 1 => -1 | _, _ => 0) := by
+    fin4_ext <;>
+      simp only [m_H2, castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+        eq_intCast, Int.cast_neg, Int.cast_one, Int.cast_zero]
+  unfold H2; rw [hm]; cl31_decide
 
 theorem phiM2C_pauli0 : phiM2C pauli0 = H0 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, pauli0, H0, Matrix.of_apply, Matrix.one_apply]
+  fin4_ext <;>
+    simp only [phiM2C, pauli0, H0, Matrix.of_apply, Matrix.one_apply,
+      Fin.isValue, Fin.reduceEq, ↓reduceIte,
+      Complex.one_re, Complex.one_im, Complex.zero_re, Complex.zero_im, neg_zero]
 
 theorem phiM2C_pauli1 : phiM2C pauli1 = H1 := by
   rw [H1_eq_m]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, pauli1, m_e012, Matrix.of_apply, Matrix.neg_apply]
+  fin4_ext <;>
+    simp only [phiM2C, pauli1, m_e012, Matrix.of_apply, Matrix.neg_apply,
+      Complex.one_re, Complex.one_im, Complex.zero_re, Complex.zero_im, neg_zero, neg_neg]
 
 theorem phiM2C_pauli2 : phiM2C pauli2 = H2 := by
   rw [H2_eq_m]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, pauli2, m_H2, Matrix.of_apply]
+  fin4_ext <;>
+    simp only [phiM2C, pauli2, m_H2, Matrix.of_apply,
+      Complex.neg_re, Complex.neg_im, Complex.I_re, Complex.I_im,
+      Complex.zero_re, Complex.zero_im, neg_zero, neg_neg]
 
 theorem phiM2C_pauli3 : phiM2C pauli3 = H3 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, pauli3, H3, e3, Matrix.of_apply]
+  fin4_ext <;>
+    simp only [phiM2C, pauli3, H3, e3, Matrix.of_apply,
+      Complex.neg_re, Complex.neg_im, Complex.one_re, Complex.one_im,
+      Complex.zero_re, Complex.zero_im, neg_zero]
 
 theorem phiM2C_I_pauli0 : phiM2C (Complex.I • pauli0) = T0 := by
   rw [T0_eq_m]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, pauli0, m_B, Matrix.of_apply, Matrix.smul_apply]
+  fin4_ext <;>
+    simp only [phiM2C, pauli0, m_B, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul,
+      mul_one, mul_zero, Complex.I_re, Complex.I_im, Complex.zero_re, Complex.zero_im, neg_zero]
 
 theorem phiM2C_I_pauli1 : phiM2C (Complex.I • pauli1) = T3 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, pauli1, T3, e0, Matrix.of_apply, Matrix.smul_apply]
+  fin4_ext <;>
+    simp only [phiM2C, pauli1, T3, e0, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul,
+      mul_one, mul_zero, Complex.I_re, Complex.I_im, Complex.zero_re, Complex.zero_im, neg_zero]
 
 theorem phiM2C_I_pauli2 : phiM2C (Complex.I • pauli2) = I_vol := by
   rw [I_vol_eq_m]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, pauli2, m_I, Matrix.of_apply, Matrix.smul_apply]
+  fin4_ext <;>
+    simp only [phiM2C, pauli2, m_I, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul,
+      mul_neg, mul_zero, Complex.I_mul_I, neg_neg,
+      Complex.neg_re, Complex.neg_im, Complex.one_re, Complex.one_im,
+      Complex.zero_re, Complex.zero_im, neg_zero]
 
 theorem phiM2C_I_pauli3 : phiM2C (Complex.I • pauli3) = T1 := by
   rw [T1_eq_m]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, pauli3, m_T1, Matrix.of_apply, Matrix.smul_apply]
+  fin4_ext <;>
+    simp only [phiM2C, pauli3, m_T1, Matrix.of_apply, Matrix.smul_apply, smul_eq_mul,
+      mul_neg, mul_one, mul_zero,
+      Complex.neg_re, Complex.neg_im, Complex.I_re, Complex.I_im,
+      Complex.zero_re, Complex.zero_im, neg_zero, neg_neg]
 
 /--
 Every element of `Z_{Cl(3,1)}(B)` expands explicitly as an `ℝ`-linear combination of
@@ -1069,11 +1257,11 @@ theorem centralizer_B_basis_expansion (X : Cl31) (hB : X * B_dual = B_dual * X) 
   have hphi := (comm_B_iff_eq_phiM2C_psiCl31 X).mp hB
   conv_lhs => rw [hphi]
   rw [H1_eq_m, H2_eq_m, T0_eq_m, T1_eq_m, I_vol_eq_m]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [phiM2C, psiCl31, H0, H3, T3, e0, e3, m_e012, m_H2, m_B, m_T1, m_I,
-          Matrix.of_apply, Matrix.one_apply, Matrix.add_apply,
-          Matrix.neg_apply, Matrix.smul_apply] <;>
+  fin4_ext <;>
+    simp only [phiM2C, psiCl31, H0, H3, T3, e0, e3, m_e012, m_H2, m_B, m_T1, m_I,
+      Matrix.of_apply, Matrix.one_apply, Matrix.add_apply,
+      Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul,
+      Fin.isValue, Fin.reduceEq, ↓reduceIte] <;>
     ring
 
 /-- `ℝ`-linear independence of `{H0, H1, H2, H3, T0, T3, I_vol, T1}` (`dim_ℝ Z(B) = 8`). -/
@@ -1092,9 +1280,11 @@ theorem centralizer_B_basis_linear_indep
   have h01 := entry 0 1; have h10 := entry 1 0
   have h02 := entry 0 2; have h13 := entry 1 3
   have h03 := entry 0 3; have h12 := entry 1 2
-  simp [H0, H3, T3, e0, e3, m_e012, m_H2, m_B, m_T1, m_I,
-        Matrix.of_apply, Matrix.one_apply, Matrix.add_apply,
-        Matrix.neg_apply, Matrix.smul_apply]
+  simp only [H0, H3, T3, e0, e3, m_e012, m_H2, m_B, m_T1, m_I,
+    Matrix.of_apply, Matrix.one_apply, Matrix.add_apply,
+    Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul,
+    Fin.isValue, Fin.reduceEq, ↓reduceIte,
+    mul_zero, mul_one, mul_neg, neg_zero, neg_neg, add_zero, zero_add]
     at h00 h11 h01 h10 h02 h13 h03 h12
   refine ⟨by linarith, by linarith, by linarith, by linarith,
           by linarith, by linarith, by linarith, by linarith⟩
@@ -1178,7 +1368,7 @@ theorem J_minus_J_plus_eq_P_dn (X : Cl31) : J_minus (J_plus X) = P_dn X := by
 
 theorem P_up_add_P_dn (X : Cl31) : P_up X + P_dn X = X := by
   unfold P_up P_dn
-  ext i j; simp; ring
+  cl31_ring
 
 theorem P_up_idem (X : Cl31) : P_up (P_up X) = P_up X := by
   rw [← J_plus_J_minus_eq_P_up, ← J_plus_J_minus_eq_P_up]
@@ -1236,14 +1426,14 @@ theorem P_L_comm_J_plus (X : Cl31) : P_L (J_plus X) = J_plus (P_L X) := by
   rw [Gamma5_comm_J_plus, J_plus_eq, J_plus_eq, J_plus_eq]
   unfold R
   rw [Matrix.smul_mul, Matrix.sub_mul]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem P_R_comm_J_plus (X : Cl31) : P_R (J_plus X) = J_plus (P_R X) := by
   unfold P_R
   rw [Gamma5_comm_J_plus, J_plus_eq, J_plus_eq, J_plus_eq]
   unfold R
   rw [Matrix.smul_mul, Matrix.add_mul]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem P_L_comm_P_up (X : Cl31) : P_L (P_up X) = P_up (P_L X) := by
   have hG := (charge_parity_preserving X).2
@@ -1251,7 +1441,7 @@ theorem P_L_comm_P_up (X : Cl31) : P_L (P_up X) = P_up (P_L X) := by
   rw [Gamma5_add, Gamma5_smul, hG, J3_eq, J3_eq, J3_eq]
   unfold R
   rw [Matrix.smul_mul, Matrix.sub_mul]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem P_R_comm_P_up (X : Cl31) : P_R (P_up X) = P_up (P_R X) := by
   have hG := (charge_parity_preserving X).2
@@ -1259,7 +1449,7 @@ theorem P_R_comm_P_up (X : Cl31) : P_R (P_up X) = P_up (P_R X) := by
   rw [Gamma5_add, Gamma5_smul, hG, J3_eq, J3_eq, J3_eq]
   unfold R
   rw [Matrix.smul_mul, Matrix.add_mul]
-  ext i j; simp; ring
+  cl31_ring
 
 /-- Four-sector completeness: `Cl(3,1) = V_{L,↑} ⊕ V_{L,↓} ⊕ V_{R,↑} ⊕ V_{R,↓}`. -/
 theorem four_sector_completeness (X : Cl31) :
@@ -1315,7 +1505,7 @@ theorem J_minus_J3_eq (X : Cl31) : J_minus (J3 X) = (1 / 2 : ℝ) • J_minus X 
 
 /-- `J_+` raises the down component into the up sector and annihilates the up sector. -/
 theorem P_up_J_plus (X : Cl31) : P_up (J_plus X) = J_plus X := by
-  unfold P_up; rw [J3_J_plus_eq]; ext i j; simp; ring
+  unfold P_up; rw [J3_J_plus_eq]; cl31_ring
 
 theorem P_dn_J_plus (X : Cl31) : P_dn (J_plus X) = 0 := by
   unfold P_dn; rw [J3_J_plus_eq]; ext i j; simp
@@ -1360,12 +1550,12 @@ theorem VA_charged_current_target (v X : Cl31) (hv : I_vol * v = -(v * I_vol)) :
       have h := Gamma5_acomm_L_vec v (P_L (J_plus X)) hv
       exact eq_neg_of_add_eq_zero_left h
     have hG_PL : Gamma5 (P_L (J_plus X)) = -P_L (J_plus X) := by
-      unfold P_L; rw [Gamma5_smul, Gamma5_sub, Gamma5_invol]; ext i j; simp; ring
+      unfold P_L; rw [Gamma5_smul, Gamma5_sub, Gamma5_invol]; cl31_ring
     unfold P_R
     rw [hG, hG_PL]
     unfold L
     rw [Matrix.mul_neg, neg_neg]
-    ext i j; simp; ring
+    cl31_ring
   have hPup_Lv : P_up (L v (P_L (J_plus X))) = L v (P_L (J_plus X)) := by
     have hcomm : P_up (L v (P_L (J_plus X))) = L v (P_up (P_L (J_plus X))) := by
       unfold P_up; rw [J3_eq, J3_eq]; unfold L R
@@ -1423,20 +1613,20 @@ theorem Gamma5_comm_J2 (X : Cl31) : Gamma5 (J2 X) = J2 (Gamma5 X) := by
 
 theorem P_L_comm_J1 (X : Cl31) : P_L (J1 X) = J1 (P_L X) := by
   unfold P_L; rw [Gamma5_comm_J1, J1_eq, J1_eq, J1_eq]; unfold R
-  rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+  rw [Matrix.smul_mul, Matrix.sub_mul]; cl31_ring
 
 theorem P_L_comm_J2 (X : Cl31) : P_L (J2 X) = J2 (P_L X) := by
   unfold P_L; rw [Gamma5_comm_J2, J2_eq, J2_eq, J2_eq]; unfold R
-  rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+  rw [Matrix.smul_mul, Matrix.sub_mul]; cl31_ring
 
 theorem P_L_comm_J3 (X : Cl31) : P_L (J3 X) = J3 (P_L X) := by
   have hG := (charge_parity_preserving X).2
   unfold P_L; rw [hG, J3_eq, J3_eq, J3_eq]; unfold R
-  rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+  rw [Matrix.smul_mul, Matrix.sub_mul]; cl31_ring
 
 theorem P_R_comm_J1 (X : Cl31) : P_R (J1 X) = J1 (P_R X) := by
   unfold P_R; rw [Gamma5_comm_J1, J1_eq, J1_eq, J1_eq]; unfold R
-  rw [Matrix.smul_mul, Matrix.add_mul]; ext i j; simp; ring
+  rw [Matrix.smul_mul, Matrix.add_mul]; cl31_ring
 
 theorem P_R_comm_J2 (X : Cl31) : P_R (J2 X) = J2 (P_R X) := by
   unfold P_R; rw [Gamma5_comm_J2, J2_eq, J2_eq, J2_eq]; unfold R
@@ -1495,7 +1685,7 @@ theorem T_L1_T_L2_comm (X : Cl31) :
     have h := hi_G5 Y; unfold i_eff R at h; rw [h]
   unfold T_L1 T_L2 T_L3
   rw [← P_L_comm_J1, ← P_L_comm_J2, P_L_idem, P_L_idem, hi_PL, ← J1_J2_comm]
-  unfold P_L; rw [Gamma5_sub]; ext i j; simp; ring
+  unfold P_L; rw [Gamma5_sub]; cl31_ring
 
 /-- Exact sterility of the right-handed neutrino `V_{R,↑}` in the lepton sector (`y₀ = -1/2`):
 `T_L^a = Y = Q = Q_Z = 0` identically on `P_Ru X`. -/
@@ -1510,7 +1700,7 @@ theorem nu_R_sterile (sw2 : ℝ) (X : Cl31) :
       rw [Matrix.add_mul, Matrix.smul_mul, smul_add]
     unfold P_up
     rw [hadd, J3_sq]
-    ext i j; simp; ring
+    cl31_ring
   have hJ3_Ru : J3 (P_Ru X) = (1 / 2 : ℝ) • P_Ru X := by
     unfold P_Ru; rw [← P_R_comm_J3, hJ3_up]; unfold P_R
     rw [Gamma5_smul, ← smul_add]
@@ -1552,34 +1742,24 @@ theorem cl31_decomp_Z_A (X : Cl31) :
     let A : Cl31 := (1 / 2 : ℝ) • (X + B_dual * X * B_dual)
     X = Z + A ∧ Z * B_dual = B_dual * Z ∧ A * B_dual = -(B_dual * A) := by
   dsimp only
+  have h1 : B_dual * X * B_dual * B_dual = -(B_dual * X) := by
+    calc B_dual * X * B_dual * B_dual
+        = B_dual * X * (B_dual * B_dual) := by simp only [Matrix.mul_assoc]
+      _ = B_dual * X * (-(1 : Cl31)) := by rw [B_dual_sq]
+      _ = -(B_dual * X) := by simp only [Matrix.mul_neg, Matrix.mul_one]
+  have h2 : B_dual * (B_dual * X * B_dual) = -(X * B_dual) := by
+    calc B_dual * (B_dual * X * B_dual)
+        = (B_dual * B_dual) * X * B_dual := by simp only [Matrix.mul_assoc]
+      _ = (-(1 : Cl31)) * X * B_dual := by rw [B_dual_sq]
+      _ = -(X * B_dual) := by simp only [Matrix.neg_mul, Matrix.one_mul]
   refine ⟨?_, ?_, ?_⟩
-  · ext i j; simp; ring
+  · cl31_ring
   · rw [Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul, Matrix.mul_sub]
     refine congrArg ((1 / 2 : ℝ) • ·) ?_
-    have h1 : B_dual * X * B_dual * B_dual = -B_dual * X := by
-      calc B_dual * X * B_dual * B_dual
-          = B_dual * X * (B_dual * B_dual) := by simp only [Matrix.mul_assoc]
-        _ = B_dual * X * (-(1 : Cl31)) := by rw [B_dual_sq]
-        _ = -B_dual * X := by simp
-    have h2 : B_dual * (B_dual * X * B_dual) = -X * B_dual := by
-      calc B_dual * (B_dual * X * B_dual)
-          = (B_dual * B_dual) * X * B_dual := by simp only [Matrix.mul_assoc]
-        _ = (-(1 : Cl31)) * X * B_dual := by rw [B_dual_sq]
-        _ = -X * B_dual := by simp
-    rw [h1, h2]; ext i j; simp; ring
+    rw [h1, h2]; cl31_ring
   · rw [Matrix.smul_mul, Matrix.mul_smul, Matrix.add_mul, Matrix.mul_add, ← smul_neg]
     refine congrArg ((1 / 2 : ℝ) • ·) ?_
-    have h1 : B_dual * X * B_dual * B_dual = -B_dual * X := by
-      calc B_dual * X * B_dual * B_dual
-          = B_dual * X * (B_dual * B_dual) := by simp only [Matrix.mul_assoc]
-        _ = B_dual * X * (-(1 : Cl31)) := by rw [B_dual_sq]
-        _ = -B_dual * X := by simp
-    have h2 : B_dual * (B_dual * X * B_dual) = -X * B_dual := by
-      calc B_dual * (B_dual * X * B_dual)
-          = (B_dual * B_dual) * X * B_dual := by simp only [Matrix.mul_assoc]
-        _ = (-(1 : Cl31)) * X * B_dual := by rw [B_dual_sq]
-        _ = -X * B_dual := by simp
-    rw [h1, h2]; ext i j; simp
+    rw [h1, h2]; cl31_ring
 
 /-- Every `A ∈ A_{Cl(3,1)}(B)` (`A B = -B A`) generates a chirality-flipping Lorentz scalar `R_A`. -/
 theorem anticentralizer_B_chirality_flip_and_scalar (A v X : Cl31)
@@ -1647,11 +1827,11 @@ theorem centralizer_B_no_W3_B_mixing (Z X : Cl31) (hZ : Z * B_dual = B_dual * Z)
   refine ⟨?_, ?_⟩
   · unfold T_L3
     have hPR_sub : ∀ A B : Cl31, P_R (A - B) = P_R A - P_R B := by
-      intro A B; unfold P_R; rw [Gamma5_sub]; ext i j; simp; ring
+      intro A B; unfold P_R; rw [Gamma5_sub]; cl31_ring
     rw [hPR_sub, P_R_P_L, hPR, P_R_P_L]; unfold R; simp
   · unfold Y_R
     have hPL_sub : ∀ A B : Cl31, P_L (A - B) = P_L A - P_L B := by
-      intro A B; unfold P_L; rw [Gamma5_sub]; ext i j; simp; ring
+      intro A B; unfold P_L; rw [Gamma5_sub]; cl31_ring
     rw [hPL_sub, P_L_P_R, hPL, P_L_P_R]; unfold R; simp
 
 /-- Hilbert--Schmidt inner product of two `Cl(3,1)` bimodule operators over the 16D Frobenius basis. -/
@@ -1672,13 +1852,19 @@ private lemma A0_explicit (c1 c2 c3 c4 : ℝ) :
       | 0, 3 =>  1 | 1, 2 =>  1
       | 2, 1 =>  1 | 3, 0 =>  1
       | _, _ =>  0 := by
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [e0, e2, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_four]
+    have hm : (Matrix.of fun i j => match i, j with
+        | 0, 3 => (1 : ℝ) | 1, 2 => 1 | 2, 1 => 1 | 3, 0 => 1 | _, _ => 0) =
+        castZ (Matrix.of fun i j => match i, j with
+        | 0, 3 => 1 | 1, 2 => 1 | 2, 1 => 1 | 3, 0 => 1 | _, _ => 0) := by
+      fin4_ext <;>
+        simp only [castZ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply,
+          eq_intCast, Int.cast_one, Int.cast_zero]
+    rw [hm]; cl31_decide
   unfold A0_elem
   rw [e0_mul_e1_eq, he02]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [e1, e2, m_e01, Matrix.of_apply, Matrix.add_apply, Matrix.smul_apply]
+  fin4_ext <;>
+    simp only [e1, e2, m_e01, Matrix.of_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
+      mul_zero, mul_one, mul_neg, add_zero, zero_add]
 
 private lemma comm_G_A0_formulas (c1 c2 c3 c4 : ℝ) (X : Cl31) :
     let A := A0_elem c1 c2 c3 c4
@@ -1694,13 +1880,13 @@ private lemma comm_G_A0_formulas (c1 c2 c3 c4 : ℝ) (X : Cl31) :
     fun Y => (anticentralizer_B_chirality_flip_and_scalar _ 1 Y hAB).1
   have hPR_R : ∀ Y : Cl31, R (A0_elem c1 c2 c3 c4) (P_L Y) = P_R (R (A0_elem c1 c2 c3 c4) Y) := by
     intro Y; unfold P_L P_R
-    rw [hG5 Y]; unfold R; rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+    rw [hG5 Y]; unfold R; rw [Matrix.smul_mul, Matrix.sub_mul]; cl31_ring
   have hPL_R : ∀ Y : Cl31, R (A0_elem c1 c2 c3 c4) (P_R Y) = P_L (R (A0_elem c1 c2 c3 c4) Y) := by
     intro Y; unfold P_L P_R
     rw [hG5 Y]; unfold R; rw [Matrix.smul_mul, Matrix.add_mul]; ext i j; simp
   refine ⟨rfl, ?_, ?_⟩
-  · unfold T_L3; rw [hPR_R, ← hJ3]; unfold P_L P_R; ext i j; simp; ring
-  · unfold Y_R; rw [hPL_R, ← hJ3]; unfold P_L P_R; ext i j; simp; ring
+  · unfold T_L3; rw [hPR_R, ← hJ3]; unfold P_L P_R; cl31_ring
+  · unfold Y_R; rw [hPL_R, ← hJ3]; unfold P_L P_R; cl31_ring
 
 /-- Key Frobenius-basis factorization: `∑_{a,b} tr((E_{ab} M)ᵀ (L E_{ab} N)) = tr(L) · tr(Mᵀ N)`. -/
 private lemma trace_Eab_bilinear (Lmat M N : Cl31) :
@@ -1748,24 +1934,11 @@ private lemma trace_Eab_bilinear (Lmat M N : Cl31) :
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply]
   rw [Finset.sum_comm]
 
-private lemma I_vol_transpose : I_volᵀ = -I_vol := by
-  rw [I_vol_eq_m]; ext i j; fin_cases i <;> fin_cases j <;>
-    simp [m_I, Matrix.of_apply, Matrix.transpose_apply, Matrix.neg_apply]
-
-private lemma B_dual_transpose : B_dualᵀ = -B_dual := by
-  rw [B_dual_eq_m]; ext i j; fin_cases i <;> fin_cases j <;>
-    simp [m_B, Matrix.of_apply, Matrix.transpose_apply, Matrix.neg_apply]
-
-private lemma e012_transpose : (e0 * e1 * e2)ᵀ = e0 * e1 * e2 := by
-  rw [e012_eq_m]; ext i j; fin_cases i <;> fin_cases j <;>
-    simp [m_e012, Matrix.of_apply, Matrix.transpose_apply]
-
-private lemma e3_transpose : e3ᵀ = e3 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e3, Matrix.of_apply, Matrix.transpose_apply]
-
-private lemma e03_transpose : (e0 * e3)ᵀ = e0 * e3 := by
-  change H2ᵀ = H2; rw [H2_eq_m]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [m_H2, Matrix.of_apply, Matrix.transpose_apply]
+private lemma I_vol_transpose : I_volᵀ = -I_vol := by cl31_decide
+private lemma B_dual_transpose : B_dualᵀ = -B_dual := by cl31_decide
+private lemma e012_transpose : (e0 * e1 * e2)ᵀ = e0 * e1 * e2 := by cl31_decide
+private lemma e3_transpose : e3ᵀ = e3 := by cl31_decide
+private lemma e03_transpose : (e0 * e3)ᵀ = e0 * e3 := by cl31_decide
 
 private lemma e03_sq : (e0 * e3) * (e0 * e3) = 1 := by cl31_decide
 
@@ -1882,7 +2055,7 @@ theorem electroweak_neutral_A0_mass_matrix (c1 c2 c3 c4 g gp : ℝ) :
   have hphot : ∀ X : Cl31,
       gp • (g • (T_L3 (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (T_L3 X))) +
       g • (gp • (Y_R (R (A0_elem c1 c2 c3 c4) X) - R (A0_elem c1 c2 c3 c4) (Y_R X))) = 0 := by
-    intro X; rw [hC3, hC4]; ext i j; simp; ring
+    intro X; rw [hC3, hC4]; cl31_ring
   have hA_tr : Matrix.trace ((A0_elem c1 c2 c3 c4)ᵀ * A0_elem c1 c2 c3 c4) =
       4 * (c1 ^ 2 + c2 ^ 2 + c3 ^ 2 + c4 ^ 2) := by
     rw [A0_explicit]
@@ -1973,7 +2146,7 @@ theorem electroweak_neutral_A0_mass_matrix (c1 c2 c3 c4 g gp : ℝ) :
     intro Y; unfold P_L P_R
     have h1 := (anticentralizer_B_chirality_flip_and_scalar _ 1 Y
       (A0_elem_properties c1 c2 c3 c4 0 Y).1).1
-    rw [h1]; unfold R; rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+    rw [h1]; unfold R; rw [Matrix.smul_mul, Matrix.sub_mul]; cl31_ring
   have hCa : ∀ (S : Cl31) (sgn : ℝ), sgn ^ 2 = 1 → Sᵀ = S → S * S = 1 →
       opInner (fun X => g • (P_L (sgn • ((1 / 2 : ℝ) • R S (R (A0_elem c1 c2 c3 c4) X))) -
                              R (A0_elem c1 c2 c3 c4) (P_L (sgn • ((1 / 2 : ℝ) • R S X)))))
@@ -1993,10 +2166,10 @@ theorem electroweak_neutral_A0_mass_matrix (c1 c2 c3 c4 g gp : ℝ) :
       rw [hPR_A0]
       have hL_eq : P_L (sgn • ((1 / 2 : ℝ) • R S (R A E))) = (sgn / 2) • P_L (R (A * S) E) := by
         unfold P_L R; rw [Gamma5_smul, Gamma5_smul]; simp only [Matrix.mul_assoc]
-        ext i j; simp; ring
+        cl31_ring
       have hR_eq : P_R (R A (sgn • ((1 / 2 : ℝ) • R S E))) = (sgn / 2) • P_R (R (S * A) E) := by
         unfold P_R R; simp only [Matrix.smul_mul, Matrix.mul_assoc, Gamma5_smul]
-        ext i j; simp; ring
+        cl31_ring
       rw [hL_eq, hR_eq]
       set U := P_L (R (A * S) E)
       set V := P_R (R (S * A) E)
@@ -2004,7 +2177,7 @@ theorem electroweak_neutral_A0_mass_matrix (c1 c2 c3 c4 g gp : ℝ) :
       have hVU : Matrix.trace (Vᵀ * U) = 0 := by
         rw [← Matrix.trace_transpose, Matrix.transpose_mul, Matrix.transpose_transpose]; exact hUV
       have hfac : g • ((sgn / 2) • U - (sgn / 2) • V) = (g * sgn / 2) • (U - V) := by
-        ext i j; simp; ring
+        cl31_ring
       rw [hfac, Matrix.transpose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
           Matrix.trace_smul, smul_eq_mul,
           Matrix.transpose_sub, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_sub,
@@ -2215,26 +2388,26 @@ theorem kraus_weak_completeness_and_decoupling (s r Omega : ℝ) (hsr : s ^ 2 + 
     krausK1 r Omega (P_weak (-Omega) X) = 0 := by
   have hPw_sub : ∀ A B : Cl31, P_weak Omega (A - B) = P_weak Omega A - P_weak Omega B := by
     intro A B; by_cases h : 0 ≤ Omega
-    · simp only [P_weak, h, ↓reduceIte]; unfold P_L; rw [Gamma5_sub]; ext i j; simp; ring
-    · simp only [P_weak, h, ↓reduceIte]; unfold P_R; rw [Gamma5_sub]; ext i j; simp; ring
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_L; rw [Gamma5_sub]; cl31_ring
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_R; rw [Gamma5_sub]; cl31_ring
   have hPw_smul : ∀ (c : ℝ) (A : Cl31), P_weak Omega (c • A) = c • P_weak Omega A := by
     intro c A; by_cases h : 0 ≤ Omega
-    · simp only [P_weak, h, ↓reduceIte]; unfold P_L; rw [Gamma5_smul]; ext i j; simp; ring
-    · simp only [P_weak, h, ↓reduceIte]; unfold P_R; rw [Gamma5_smul]; ext i j; simp; ring
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_L; rw [Gamma5_smul]; cl31_ring
+    · simp only [P_weak, h, ↓reduceIte]; unfold P_R; rw [Gamma5_smul]; cl31_ring
   have hPw_comm_Pdn : ∀ Y : Cl31, P_weak Omega (P_dn Y) = P_dn (P_weak Omega Y) := by
     intro Y; by_cases h : 0 ≤ Omega
     · simp only [P_weak, h, ↓reduceIte]; unfold P_dn
-      rw [← P_L_comm_J3]; unfold P_L; rw [Gamma5_sub, Gamma5_smul]; ext i j; simp; ring
+      rw [← P_L_comm_J3]; unfold P_L; rw [Gamma5_sub, Gamma5_smul]; cl31_ring
     · simp only [P_weak, h, ↓reduceIte]; unfold P_dn
-      rw [← P_R_comm_J3]; unfold P_R; rw [Gamma5_sub, Gamma5_smul]; ext i j; simp; ring
+      rw [← P_R_comm_J3]; unfold P_R; rw [Gamma5_sub, Gamma5_smul]; cl31_ring
   have hPw_comm_Jm : ∀ Y : Cl31, P_weak Omega (J_minus Y) = J_minus (P_weak Omega Y) := by
     intro Y; by_cases h : 0 ≤ Omega
     · simp only [P_weak, h, ↓reduceIte]; unfold P_L
       rw [Gamma5_comm_J_minus, J_minus_eq, J_minus_eq, J_minus_eq]; unfold R
-      rw [Matrix.smul_mul, Matrix.sub_mul]; ext i j; simp; ring
+      rw [Matrix.smul_mul, Matrix.sub_mul]; cl31_ring
     · simp only [P_weak, h, ↓reduceIte]; unfold P_R
       rw [Gamma5_comm_J_minus, J_minus_eq, J_minus_eq, J_minus_eq]; unfold R
-      rw [Matrix.smul_mul, Matrix.add_mul]; ext i j; simp; ring
+      rw [Matrix.smul_mul, Matrix.add_mul]; cl31_ring
   have hPw_orth : ∀ Y : Cl31, P_weak Omega (P_weak (-Omega) Y) = 0 := by
     intro Y
     rcases lt_or_gt_of_ne hOm with hneg | hpos
@@ -2244,12 +2417,12 @@ theorem kraus_weak_completeness_and_decoupling (s r Omega : ℝ) (hsr : s ^ 2 + 
   · unfold krausK0 krausK1 krausK1Dag
     have hPdn_sub : ∀ A B : Cl31, P_dn (A - B) = P_dn A - P_dn B := by
       intro A B; unfold P_dn; rw [J3_eq, J3_eq, J3_eq]; unfold R
-      rw [Matrix.sub_mul]; ext i j; simp; ring
+      rw [Matrix.sub_mul]; cl31_ring
     have hPdn_smul : ∀ (c : ℝ) (A : Cl31), P_dn (c • A) = c • P_dn A := by
       intro c A; unfold P_dn; rw [J3_eq, J3_eq]; unfold R
-      rw [Matrix.smul_mul]; ext i j; simp; ring
+      rw [Matrix.smul_mul]; cl31_ring
     have hJm_smul : ∀ (c : ℝ) (A : Cl31), J_minus (c • A) = c • J_minus A := by
-      intro c A; rw [J_minus_eq, J_minus_eq]; unfold R; rw [Matrix.smul_mul]; ext i j; simp; ring
+      intro c A; rw [J_minus_eq, J_minus_eq]; unfold R; rw [Matrix.smul_mul]; cl31_ring
     have hterm1 : P_weak Omega (P_dn (P_weak Omega (P_dn X))) = P_weak Omega (P_dn X) := by
       rw [hPw_comm_Pdn, P_weak_idem, ← hPw_comm_Pdn, P_dn_idem]
     have hterm2 : P_weak Omega (J_minus (P_weak Omega (J_plus X))) = P_weak Omega (P_dn X) := by
@@ -2292,7 +2465,7 @@ theorem A0_complex_yukawa_decomp (ryu iyu ryd iyd : ℝ) (X : Cl31) :
   have hup : P_up (R e1 X) = (1 / 2 : ℝ) • R (e1 - e0 * e2) X := by
     unfold P_up; rw [J3_eq]; unfold R
     rw [Matrix.mul_sub, smul_sub, Matrix.mul_assoc, e1_mul_e012, Matrix.mul_neg, smul_neg]
-    ext i j; simp; ring
+    cl31_ring
   have hdn : P_dn (R e1 X) = (1 / 2 : ℝ) • R (e1 + e0 * e2) X := by
     unfold P_dn; rw [J3_eq]; unfold R
     rw [Matrix.mul_add, smul_add, Matrix.mul_assoc, e1_mul_e012, Matrix.mul_neg, smul_neg]
@@ -2328,7 +2501,7 @@ theorem seesaw_singlet_comm_electroweak (O : Cl31 → Cl31) (hO0 : O 0 = 0)
     unfold P_Ru T_L3; rw [← P_L_comm_P_up, P_R_P_L]
   have hPRu_J3 : P_Ru (J3 X) = (1 / 2 : ℝ) • P_Ru X := by
     have h1 : P_up (J3 X) = (1 / 2 : ℝ) • P_up X := by
-      unfold P_up; rw [J3_sq]; ext i j; simp; ring
+      unfold P_up; rw [J3_sq]; cl31_ring
     unfold P_Ru; rw [h1]; unfold P_R; rw [Gamma5_smul, ← smul_add]
   have hPRu_Q : P_Ru (Q_op (-(1 / 2 : ℝ)) X) = 0 := by
     have hadd : ∀ A B : Cl31, P_Ru (A + B) = P_Ru A + P_Ru B := by
@@ -2338,7 +2511,7 @@ theorem seesaw_singlet_comm_electroweak (O : Cl31 → Cl31) (hO0 : O 0 = 0)
       have hre : (1 / 2 : ℝ) • (A + B) + J3 (A + B) =
                  ((1 / 2 : ℝ) • A + J3 A) + ((1 / 2 : ℝ) • B + J3 B) := by
         rw [hJ3_add, smul_add]; abel
-      rw [hre, Gamma5_add]; ext i j; simp; ring
+      rw [hre, Gamma5_add]; cl31_ring
     have hsmul : ∀ (c : ℝ) (A : Cl31), P_Ru (c • A) = c • P_Ru A := by
       intro c A; unfold P_Ru P_R P_up
       have hJ3_smul : J3 (c • A) = c • J3 A := by
@@ -2354,7 +2527,7 @@ theorem seesaw_singlet_comm_electroweak (O : Cl31 → Cl31) (hO0 : O 0 = 0)
     have hre : (1 / 2 : ℝ) • (A - B) + J3 (A - B) =
                ((1 / 2 : ℝ) • A + J3 A) - ((1 / 2 : ℝ) • B + J3 B) := by
       rw [hJ3_sub, smul_sub]; abel
-    rw [hre, Gamma5_sub]; ext i j; simp; ring
+    rw [hre, Gamma5_sub]; cl31_ring
   have hPRu_smul : ∀ (c : ℝ) (A : Cl31), P_Ru (c • A) = c • P_Ru A := by
     intro c A; unfold P_Ru P_R P_up
     have hJ3_smul : J3 (c • A) = c • J3 A := by
@@ -2424,20 +2597,11 @@ private theorem I_vol_acomm_e0_neg : I_vol * e0 = -(e0 * I_vol) := by cl31_decid
 private theorem e0_sq_neg_one : e0 * e0 = -1 := by cl31_decide
 private theorem B_dual_sq_neg_one : B_dual * B_dual = -1 := by cl31_decide
 private theorem I_vol_sq_neg_one : I_vol * I_vol = -1 := by cl31_decide
-private theorem e0_skew : e0ᵀ = -e0 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e0, Matrix.of_apply, Matrix.transpose_apply]
-private theorem e1_sym : e1ᵀ = e1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e1, Matrix.of_apply, Matrix.transpose_apply]
-private theorem e2_sym : e2ᵀ = e2 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e2, Matrix.of_apply, Matrix.transpose_apply]
-private theorem e0e1_sym : (e0 * e1)ᵀ = e0 * e1 := by
-  rw [Matrix.transpose_mul, e0_skew, e1_sym, Matrix.mul_neg]
-  have h : -(e1 * e0) = e0 * e1 := by cl31_decide
-  exact h
-private theorem e0e2_sym : (e0 * e2)ᵀ = e0 * e2 := by
-  rw [Matrix.transpose_mul, e0_skew, e2_sym, Matrix.mul_neg]
-  have h : -(e2 * e0) = e0 * e2 := by cl31_decide
-  exact h
+private theorem e0_skew : e0ᵀ = -e0 := by cl31_decide
+private theorem e1_sym : e1ᵀ = e1 := by cl31_decide
+private theorem e2_sym : e2ᵀ = e2 := by cl31_decide
+private theorem e0e1_sym : (e0 * e1)ᵀ = e0 * e1 := by cl31_decide
+private theorem e0e2_sym : (e0 * e2)ᵀ = e0 * e2 := by cl31_decide
 private theorem e0e3_sym : (e0 * e3)ᵀ = e0 * e3 := e03_transpose
 
 /-- **Real 16D `Cl(3,1)` Bimodule Realization of `H_Ω`**:
@@ -2572,7 +2736,7 @@ theorem bimodule_dirac_H_omega_algebra (mu md y0 : ℝ) (X : Cl31) :
     have hPup_smul : ∀ (c : ℝ) (A : Cl31), P_up (c • A) = c • P_up A := by
       intro c A; unfold P_up; rw [hJ3_smul, smul_comm (1 / 2 : ℝ) c, ← smul_add]
     have hPdn_add : ∀ A B : Cl31, P_dn (A + B) = P_dn A + P_dn B := by
-      intro A B; unfold P_dn; rw [hJ3_add, smul_add]; ext i j; simp; ring
+      intro A B; unfold P_dn; rw [hJ3_add, smul_add]; cl31_ring
     have hPdn_smul : ∀ (c : ℝ) (A : Cl31), P_dn (c • A) = c • P_dn A := by
       intro c A; unfold P_dn; rw [hJ3_smul, smul_comm (1 / 2 : ℝ) c, ← smul_sub]
     rw [hPup_add, hPup_smul, hPdn_add, hPdn_smul, hPup_J3, hPdn_J3,
@@ -2616,7 +2780,7 @@ theorem omega_bim_intertwines_H_omega_and_comm_ew (mu md sw2 y0 : ℝ) (X : Cl31
     intro A B; rw [hom_eq, hom_eq, hom_eq]; unfold L; rw [Matrix.mul_add, neg_add]
   have hom_sub : ∀ A B : Cl31, omegaBim (A - B) = omegaBim A - omegaBim B := by
     intro A B; rw [hom_eq, hom_eq, hom_eq]; unfold L; rw [Matrix.mul_sub, neg_sub]
-    ext i j; simp; ring
+    cl31_ring
   have hom_smul : ∀ (c : ℝ) (A : Cl31), omegaBim (c • A) = c • omegaBim A := by
     intro c A; rw [hom_eq, hom_eq]; unfold L; rw [Matrix.mul_smul, smul_neg]
   have hom_g5 : ∀ Y : Cl31, omegaBim (Gamma5 Y) = Gamma5 (omegaBim Y) := by

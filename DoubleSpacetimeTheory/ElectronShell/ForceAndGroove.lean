@@ -1,5 +1,4 @@
 import DoubleSpacetimeTheory.ElectronShell.ShellCalculus
-import DoubleSpacetimeTheory.ElectronShell.Nist
 import DoubleSpacetimeTheory.Gravity.Channels
 import DoubleSpacetimeTheory.Quantum.Entanglement
 

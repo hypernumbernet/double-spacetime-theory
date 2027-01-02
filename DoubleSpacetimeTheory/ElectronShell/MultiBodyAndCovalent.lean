@@ -235,7 +235,7 @@ theorem platonic_geometric_coefficients :
     rw [div_pow, mul_pow, sq_sqrt (by norm_num), div_pow, mul_pow, hs6]; norm_num
   · rw [lt_sqrt (by norm_num)]; norm_num
   · simp only [polyhedronCfar, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-    field_simp [h2.ne']; nlinarith [hs2]
+    field_simp [h2.ne']; ring_nf; rw [hs2]; ring
   · rw [one_lt_div h3, sqrt_lt' (by norm_num)]; norm_num
   · have : (1 / 2 : ℝ) < √(2 / 3) := by rw [lt_sqrt (by norm_num)]; norm_num
     linarith
@@ -260,7 +260,7 @@ theorem platonic_geometric_coefficients :
     have hc1_sq : c1 ^ 2 = 2 * (1 - 1 / √5) := sq_sqrt hc1_inner.le
     have hc2_sq : c2 ^ 2 = 2 * (1 + 1 / √5) := sq_sqrt hc2_inner.le
     have hprod_sq : (c1 * c2) ^ 2 = 16 / 5 := by
-      rw [mul_pow, hc1_sq, hc2_sq]; field_simp [h5.ne']; nlinarith [hs5]
+      rw [mul_pow, hc1_sq, hc2_sq]; field_simp [h5.ne']; ring_nf; rw [hs5]; ring
     have hprod : c1 * c2 = 4 / √5 :=
       eq_of_sq_eq_of_pos (mul_pos hc1_pos hc2_pos) (by positivity)
         (by rw [hprod_sq, div_pow, hs5]; norm_num)
@@ -273,7 +273,7 @@ theorem platonic_geometric_coefficients :
       rw [h1, hrhs, div_pow, mul_pow, mul_pow,
         show (c1 + c2) ^ 2 = c1 ^ 2 + c2 ^ 2 + 2 * (c1 * c2) by ring,
         hc1_sq, hc2_sq, hprod_sq, hprod]
-      field_simp [h5.ne']; nlinarith [hs5]
+      field_simp [h5.ne']; ring_nf; rw [hs5]; ring
     linarith
   · rw [sqrt_lt' (by norm_num)]; linarith
 
@@ -586,8 +586,8 @@ theorem covalent_square_3d_hessian_spectral (A_a A_R g : ℝ) (dp1 dp2 de1 de2 :
       0 < 2 * (A_R - A_a) ∧ 0 < 2 * (A_R + g)) := by
   have hs2 : (1 / √2 : ℝ) ^ 2 = 1 / 2 := by rw [div_pow, one_pow, sqrt_two_sq]
   refine ⟨?_, ?_, fun hg h1 h2 => ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩⟩
-  · field_simp [sqrt_two_ne_zero]
-    nlinarith [sqrt_two_sq]
+  · rw [div_pow (dp1 1 - dp2 1), div_pow (de1 1 - de2 1), sqrt_two_sq]
+    ring
   · unfold squareHessianQuad12 pairQuad
     simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]

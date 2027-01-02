@@ -1,5 +1,6 @@
 import DoubleSpacetimeTheory.ElectronShell.Hydrogen
 import DoubleSpacetimeTheory.ElectronShell.MultiBodyAndCovalent
+import DoubleSpacetimeTheory.ElectronShell.Nist
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 

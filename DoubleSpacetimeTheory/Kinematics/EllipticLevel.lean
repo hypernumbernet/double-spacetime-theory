@@ -1137,34 +1137,48 @@ def egCount (n : ℕ) [NeZero n] (g : ZMod n) : ℕ :=
   egAffineCount n g + 1
 
 lemma egCount_p7 : ∀ g : ZMod 7, g ≠ 0 → g ≠ 1 → g ≠ -1 → egCount 7 g = 8 := by
-  decide
+  decide +kernel
 
 lemma egCount_image_p11 :
     (Finset.univ.filter fun g : ZMod 11 => g ≠ 0 ∧ g ≠ 1 ∧ g ≠ -1).image (egCount 11) =
       ({8, 16} : Finset ℕ) := by
-  decide
+  decide +kernel
 
 lemma egCount_image_p19 :
     (Finset.univ.filter fun g : ZMod 19 => g ≠ 0 ∧ g ≠ 1 ∧ g ≠ -1).image (egCount 19) =
       ({16, 24} : Finset ℕ) := by
-  decide
+  decide +kernel
 
 lemma egCount_image_p23 :
     (Finset.univ.filter fun g : ZMod 23 => g ≠ 0 ∧ g ≠ 1 ∧ g ≠ -1).image (egCount 23) =
       ({16, 24, 32} : Finset ℕ) := by
-  decide
+  decide +kernel
 
 lemma egCount_four_p7 : ∀ g : ZMod 7, g ≠ 0 → g ≠ 1 → g ≠ -1 → 4 ∣ egCount 7 g := by
+  intro g h0 h1 hm
+  rw [egCount_p7 g h0 h1 hm]
   decide
 
 lemma egCount_four_p11 : ∀ g : ZMod 11, g ≠ 0 → g ≠ 1 → g ≠ -1 → 4 ∣ egCount 11 g := by
-  decide
+  intro g h0 h1 hm
+  have hmem : egCount 11 g ∈ ({8, 16} : Finset ℕ) := by
+    rw [← egCount_image_p11]
+    exact Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h0, h1, hm⟩)
+  rcases by simpa using hmem with h | h <;> rw [h] <;> decide
 
 lemma egCount_four_p19 : ∀ g : ZMod 19, g ≠ 0 → g ≠ 1 → g ≠ -1 → 4 ∣ egCount 19 g := by
-  decide
+  intro g h0 h1 hm
+  have hmem : egCount 19 g ∈ ({16, 24} : Finset ℕ) := by
+    rw [← egCount_image_p19]
+    exact Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h0, h1, hm⟩)
+  rcases by simpa using hmem with h | h <;> rw [h] <;> decide
 
 lemma egCount_four_p23 : ∀ g : ZMod 23, g ≠ 0 → g ≠ 1 → g ≠ -1 → 4 ∣ egCount 23 g := by
-  decide
+  intro g h0 h1 hm
+  have hmem : egCount 23 g ∈ ({16, 24, 32} : Finset ℕ) := by
+    rw [← egCount_image_p23]
+    exact Finset.mem_image_of_mem _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h0, h1, hm⟩)
+  rcases by simpa using hmem with h | h | h <;> rw [h] <;> decide
 
 lemma sqrt_neg_one_iff (p : ℕ) [Fact p.Prime] :
     IsSquare (-1 : ZMod p) ↔ p % 4 ≠ 3 :=

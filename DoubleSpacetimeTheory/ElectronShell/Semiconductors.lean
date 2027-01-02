@@ -1,8 +1,8 @@
 import DoubleSpacetimeTheory.ElectronShell.Metals
 import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
-import DoubleSpacetimeTheory.Discrete.Refinement
-import DoubleSpacetimeTheory.Quantum.ArithmeticContextuality
-import DoubleSpacetimeTheory.Quantum.WeylChannel
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # Semiconductors in Double Spacetime Theory: formal algebraic, spectral, and device bounds

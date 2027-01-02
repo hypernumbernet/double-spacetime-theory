@@ -1,11 +1,4 @@
-import DoubleSpacetimeTheory.ElectronShell.ForceAndGroove
 import DoubleSpacetimeTheory.ElectronShell.GrooveExclusion
-import DoubleSpacetimeTheory.ElectronShell.AnglesAndCrystals
-import DoubleSpacetimeTheory.ElectronShell.VibrationsAndThermal
-import DoubleSpacetimeTheory.Quantum.DiracGravity
-import DoubleSpacetimeTheory.Quantum.CollapseGravity
-import DoubleSpacetimeTheory.Quantum.ArithmeticContextuality
-import DoubleSpacetimeTheory.Quantum.WeylChannel
 
 /-!
 # Metallic matter in Double Spacetime Theory: formal algebraic and spectral bounds

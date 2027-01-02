@@ -1,5 +1,5 @@
 import DoubleSpacetimeTheory.Gravity.Channels
-import DoubleSpacetimeTheory.Quantum.DiracGravity
+import DoubleSpacetimeTheory.Quantum.Entanglement
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 

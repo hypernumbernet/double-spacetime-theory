@@ -225,8 +225,8 @@ theorem x2c_block_diagonalization
     simpa [Matrix.mul_assoc] using h
   have hUdag := x2cUnitary_conjTranspose X R R_tilde hR hRt
   rw [hUdag, diracBlockHam, x2cUnitary,
-    Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply]
-  congr 1
+    Matrix.fromBlocks_multiply, Matrix.fromBlocks_multiply, Matrix.fromBlocks_inj]
+  refine ⟨?_, ?_, ?_, ?_⟩
   · -- (1,1) block = x2cHPlus
     unfold x2cHPlus
     noncomm_ring

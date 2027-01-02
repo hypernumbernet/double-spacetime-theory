@@ -1,9 +1,16 @@
-import DoubleSpacetimeTheory.Quantum.DiracGravity
-import DoubleSpacetimeTheory.Quantum.CollapseGravity
-import DoubleSpacetimeTheory.Gravity.MhdPulsar
+import DoubleSpacetimeTheory.Discrete.Lattice
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Bose–Einstein Condensation in Double Spacetime Theory

@@ -34,66 +34,9 @@ namespace DoubleSpacetimeTheory.ChiralMod2Coupling
 open Matrix
 open DoubleSpacetimeTheory.WeakAlgebra
 
--- Fast integer lift for concrete 4×4 matrix identities in `Cl(3,1)`.
+-- Reuse `WeakAlgebra.cl31_decide` for explicit 4×4 identities in `Cl(3,1)`.
 
-private abbrev Cl31Z := Matrix (Fin 4) (Fin 4) ℤ
-
-private def castZ : Cl31Z →+* Cl31 :=
-  RingHom.mapMatrix (Int.castRingHom ℝ)
-
-private def zeroZ : Cl31Z := 0
-private def oneZ : Cl31Z := 1
-
-private def e0Z : Cl31Z := Matrix.of fun i j =>
-  match i, j with
-  | 0, 2 => -1 | 1, 3 => -1
-  | 2, 0 =>  1 | 3, 1 =>  1
-  | _, _ =>  0
-
-private def e1Z : Cl31Z := Matrix.of fun i j =>
-  match i, j with
-  | 0, 2 =>  1 | 1, 3 =>  1
-  | 2, 0 =>  1 | 3, 1 =>  1
-  | _, _ =>  0
-
-private def e2Z : Cl31Z := Matrix.of fun i j =>
-  match i, j with
-  | 0, 1 =>  1 | 1, 0 =>  1
-  | 2, 3 => -1 | 3, 2 => -1
-  | _, _ =>  0
-
-private def e3Z : Cl31Z := Matrix.of fun i j =>
-  match i, j with
-  | 0, 0 =>  1 | 1, 1 => -1
-  | 2, 2 => -1 | 3, 3 =>  1
-  | _, _ =>  0
-
-private lemma zero_eq_castZ : (0 : Cl31) = castZ zeroZ := (map_zero castZ).symm
-private lemma one_eq_castZ : (1 : Cl31) = castZ oneZ := (map_one castZ).symm
-private lemma castZ_neg (A : Cl31Z) : -castZ A = castZ (-A) := (map_neg castZ A).symm
-private lemma castZ_add (A B : Cl31Z) : castZ A + castZ B = castZ (A + B) := (map_add castZ A B).symm
-private lemma castZ_sub (A B : Cl31Z) : castZ A - castZ B = castZ (A - B) := (map_sub castZ A B).symm
-private lemma castZ_mul (A B : Cl31Z) : castZ A * castZ B = castZ (A * B) := (map_mul castZ A B).symm
-
-private lemma e0_eq_castZ : e0 = castZ e0Z := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e0, e0Z, castZ, RingHom.mapMatrix_apply]
-
-private lemma e1_eq_castZ : e1 = castZ e1Z := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e1, e1Z, castZ, RingHom.mapMatrix_apply]
-
-private lemma e2_eq_castZ : e2 = castZ e2Z := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e2, e2Z, castZ, RingHom.mapMatrix_apply]
-
-private lemma e3_eq_castZ : e3 = castZ e3Z := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e3, e3Z, castZ, RingHom.mapMatrix_apply]
-
-/-- Fast decision tactic for explicit 4×4 identities in `Cl(3,1)` via `ℤ`-matrix `decide`. -/
-local macro "cm2_decide" : tactic =>
-  `(tactic| (
-    simp only [I_vol, B_dual, T0, T1, T2, T3,
-               e0_eq_castZ, e1_eq_castZ, e2_eq_castZ, e3_eq_castZ,
-               zero_eq_castZ, one_eq_castZ, castZ_neg, castZ_add, castZ_sub, castZ_mul]
-    exact congrArg castZ (by decide)))
+local macro "cm2_decide" : tactic => `(tactic| cl31_decide)
 
 -- ============================================================================
 -- 1. Faraday bivector square identity and standing circularly polarized rotor
@@ -128,10 +71,10 @@ private lemma cl_complex_mul (a b c d : ℝ) :
           (b * d) • (I_vol * I_vol) := by
             simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.smul_mul, Matrix.mul_smul,
                        Matrix.one_mul, Matrix.mul_one, smul_smul]
-            ext i j; simp; ring
+            cl31_ring
     _ = (a * c - b * d) • (1 : Cl31) - (a * d + b * c) • I_vol := by
             rw [hsq]
-            ext i j; simp; ring
+            cl31_ring
 
 private lemma cl_complex_comm (a b : ℝ) (M : Cl31) (hM : I_vol * M = M * I_vol) :
     (a • (1 : Cl31) - b • I_vol) * M = M * (a • (1 : Cl31) - b • I_vol) := by
@@ -151,7 +94,7 @@ theorem faraday_sq (Ex Ey Ez Bx By Bz : ℝ) :
   set b3 : Cl31 := e3 * e0
   have hF : faraday Ex Ey Ez Bx By Bz = z1 * b1 + z2 * b2 + z3 * b3 := by
     simp only [faraday, z1, z2, z3, b1, b2, b3, Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul]
-    ext i j; simp; ring
+    cl31_ring
   have hc11 : z1 * b1 = b1 * z1 := cl_complex_comm Ex Bx b1 I_comm_a1_mat
   have hc12 : z1 * b2 = b2 * z1 := cl_complex_comm Ex Bx b2 I_comm_a2_mat
   have hc13 : z1 * b3 = b3 * z1 := cl_complex_comm Ex Bx b3 I_comm_a3_mat
@@ -162,11 +105,11 @@ theorem faraday_sq (Ex Ey Ez Bx By Bz : ℝ) :
   have hc32 : z3 * b2 = b2 * z3 := cl_complex_comm Ez Bz b2 I_comm_a2_mat
   have hc33 : z3 * b3 = b3 * z3 := cl_complex_comm Ez Bz b3 I_comm_a3_mat
   have hz12 : z1 * z2 = z2 * z1 := by
-    simp only [z1, z2, cl_complex_mul]; ext i j; simp; ring
+    simp only [z1, z2, cl_complex_mul]; cl31_ring
   have hz13 : z1 * z3 = z3 * z1 := by
-    simp only [z1, z3, cl_complex_mul]; ext i j; simp; ring
+    simp only [z1, z3, cl_complex_mul]; cl31_ring
   have hz23 : z2 * z3 = z3 * z2 := by
-    simp only [z2, z3, cl_complex_mul]; ext i j; simp; ring
+    simp only [z2, z3, cl_complex_mul]; cl31_ring
   have hdiag1 : (z1 * b1) * (z1 * b1) = z1 * z1 := by
     calc (z1 * b1) * (z1 * b1) = z1 * (b1 * z1) * b1 := by simp [Matrix.mul_assoc]
       _ = z1 * (z1 * b1) * b1 := by rw [← hc11]
@@ -217,7 +160,7 @@ theorem faraday_sq (Ex Ey Ez Bx By Bz : ℝ) :
   rw [hF, hexp, hdiag1, hdiag2, hdiag3, hcross12, hcross13, hcross23,
       add_zero, add_zero, add_zero]
   simp only [z1, z2, z3, cl_complex_mul]
-  ext i j; simp; ring
+  cl31_ring
 
 /-- No-Go: a single traveling circularly polarized plane wave (`sgn² = 1`) is null (`F² = 0`). -/
 theorem faraday_traveling_cp_sq_zero (E0 phase sgn : ℝ) (_hsgn : sgn ^ 2 = 1) :
@@ -408,12 +351,12 @@ theorem betaD_comm_J3 (X : Cl31) : betaD (J3 X) = J3 (betaD X) := by
   rw [J3_eq, J3_eq]
   unfold betaD L R
   simp only [Matrix.smul_mul, Matrix.mul_smul]
-  congr 1
+  refine congrArg ((1 / 2 : ℝ) • ·) ?_
   calc
     e0 * (X * (e0 * e1 * e2) * B_dual)
-        = e0 * X * ((e0 * e1 * e2) * B_dual) := by simp [Matrix.mul_assoc]
+        = e0 * X * ((e0 * e1 * e2) * B_dual) := by simp only [Matrix.mul_assoc]
     _ = e0 * X * (B_dual * (e0 * e1 * e2)) := by rw [e012_comm_B']
-    _ = e0 * (X * B_dual) * (e0 * e1 * e2) := by simp [Matrix.mul_assoc]
+    _ = e0 * (X * B_dual) * (e0 * e1 * e2) := by simp only [Matrix.mul_assoc]
 
 -- ============================================================================
 -- 3. Kinetic term H_kin and coupled Cl(3,1) ⊗ ℓ²(ℤ/2ℤ) Hamiltonian H0
@@ -431,7 +374,7 @@ theorem H_kin_add (cOm2 p1 p2 p3 : ℝ) (X Y : Cl31) :
 theorem H_kin_smul (cOm2 p1 p2 p3 a : ℝ) (X : Cl31) :
     H_kin cOm2 p1 p2 p3 (a • X) = a • H_kin cOm2 p1 p2 p3 X := by
   simp only [H_kin, alpha1, alpha2, alpha3, L, Matrix.mul_smul]
-  ext i j; simp; ring
+  cl31_ring
 
 theorem H_kin_sq (cOm2 p1 p2 p3 : ℝ) (X : Cl31) :
     H_kin cOm2 p1 p2 p3 (H_kin cOm2 p1 p2 p3 X) =
@@ -451,11 +394,11 @@ theorem H_kin_sq (cOm2 p1 p2 p3 : ℝ) (X : Cl31) :
             (p2 * p3) • ((e2 * e0) * (e3 * e0) + (e3 * e0) * (e2 * e0)) := by
               simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul,
                          smul_smul, smul_add]
-              ext i j; simp; ring
+              cl31_ring
       _ = (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) • (1 : Cl31) := by
               rw [a1_mat_sq, a2_mat_sq, a3_mat_sq,
                   a1_a2_mat_acomm, a1_a3_mat_acomm, a2_a3_mat_acomm]
-              ext i j; simp; ring
+              cl31_ring
   have hrew : ∀ Y : Cl31,
       H_kin cOm2 p1 p2 p3 Y =
       cOm2 • ((p1 • (e1 * e0) + p2 • (e2 * e0) + p3 • (e3 * e0)) * Y) := by
@@ -481,7 +424,7 @@ theorem H_kin_acomm_betaD (cOm2 p1 p2 p3 : ℝ) (X : Cl31) :
         = cOm2 • (p1 • (alpha1 (betaD X) + betaD (alpha1 X)) +
                   p2 • (alpha2 (betaD X) + betaD (alpha2 X)) +
                   p3 • (alpha3 (betaD X) + betaD (alpha3 X))) := by
-            ext i j; simp; ring
+            cl31_ring
     _ = 0 := by rw [h1', h2', h3']; simp
 
 theorem Gamma5_comm_H_kin (cOm2 p1 p2 p3 : ℝ) (X : Cl31) :
@@ -535,7 +478,7 @@ theorem H0_sq (cOm2 p1 p2 p3 Δ0 : ℝ) (v : Cl31Mod2) :
       Δ0 • (betaD (H_kin cOm2 p1 p2 p3 v.1) + Δ0 • v.1)
           = (cOm2 ^ 2 * (p1 ^ 2 + p2 ^ 2 + p3 ^ 2)) • v.1 + (Δ0 ^ 2) • v.1 +
             (Δ0 • H_kin cOm2 p1 p2 p3 (betaD v.1) + Δ0 • betaD (H_kin cOm2 p1 p2 p3 v.1)) := by
-              ext i j; simp; ring
+              cl31_ring
       _ = (cOm2 ^ 2 * (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) + Δ0 ^ 2) • v.1 := by
               rw [hsum, add_zero, ← add_smul]
   have h2 :
@@ -545,7 +488,7 @@ theorem H0_sq (cOm2 p1 p2 p3 Δ0 : ℝ) (v : Cl31Mod2) :
     have hsub :
         H_kin cOm2 p1 p2 p3 v.2 - Δ0 • betaD v.2 =
         H_kin cOm2 p1 p2 p3 v.2 + (-Δ0) • betaD v.2 := by
-      ext i j; simp; ring
+      cl31_ring
     rw [hsub, H_kin_add, H_kin_smul, H_kin_sq, betaD_add, betaD_smul, betaD_sq]
     have hsum :
         Δ0 • H_kin cOm2 p1 p2 p3 (betaD v.2) + Δ0 • betaD (H_kin cOm2 p1 p2 p3 v.2) = 0 := by
@@ -555,7 +498,7 @@ theorem H0_sq (cOm2 p1 p2 p3 Δ0 : ℝ) (v : Cl31Mod2) :
       Δ0 • (betaD (H_kin cOm2 p1 p2 p3 v.2) + (-Δ0) • v.2)
           = (cOm2 ^ 2 * (p1 ^ 2 + p2 ^ 2 + p3 ^ 2)) • v.2 + (Δ0 ^ 2) • v.2 -
             (Δ0 • H_kin cOm2 p1 p2 p3 (betaD v.2) + Δ0 • betaD (H_kin cOm2 p1 p2 p3 v.2)) := by
-              ext i j; simp; ring
+              cl31_ring
       _ = (cOm2 ^ 2 * (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) + Δ0 ^ 2) • v.2 := by
               rw [hsum, sub_zero, ← add_smul]
   exact Prod.ext h1 h2
@@ -571,8 +514,8 @@ theorem H_mass_acomm_H_int_I (Δ0 gS : ℝ) (v : Cl31Mod2) :
     (a.1 + b.1, a.2 + b.2) = (0, 0) := by
   simp only [H_mass, H_int_I, betaD_neg, betaD_smul, betaD_sq]
   apply Prod.ext
-  · ext i j; simp; ring
-  · ext i j; simp; ring
+  · cl31_ring
+  · cl31_ring
 
 /-- Rest-frame Channel I Hamiltonian `H_I = H_mass + H_int_I`. -/
 def H_I (Δ0 gS : ℝ) (v : Cl31Mod2) : Cl31Mod2 :=
@@ -585,7 +528,7 @@ theorem H_I_sq (Δ0 gS : ℝ) (v : Cl31Mod2) :
     ((Δ0 ^ 2 + gS ^ 2) • v.1, (Δ0 ^ 2 + gS ^ 2) • v.2) := by
   unfold H_I
   simp only [betaD_add, betaD_sub, betaD_smul, betaD_sq]
-  apply Prod.ext <;> (ext i j; simp; ring)
+  apply Prod.ext <;> (cl31_ring)
 
 /-- Fractional unitary rotation `U(θ) = 1_D ⊗ exp(-i (θ/2) Y2)` on the `mod 2` qubit. -/
 def rotMod2 (θ : ℝ) (v : Cl31Mod2) : Cl31Mod2 :=
@@ -650,10 +593,10 @@ theorem H0_comm_H_int_II (cOm2 p1 p2 p3 Δ0 gP : ℝ) (v : Cl31Mod2) :
   apply Prod.ext
   · simp only [H_kin_smul, betaD_smul, Gamma5_sub, Gamma5_smul,
                ← Gamma5_comm_H_kin, betaD_Gamma5_eq_neg]
-    ext i j; simp; ring
+    cl31_ring
   · simp only [H_kin_smul, betaD_smul, Gamma5_add, Gamma5_smul,
                ← Gamma5_comm_H_kin, betaD_Gamma5_eq_neg]
-    ext i j; simp; ring
+    cl31_ring
 
 /-- Channel II commutes strictly with the electric charge backbone `J3 ⊗ 1`. -/
 theorem J3_comm_H_int_II (gP : ℝ) (v : Cl31Mod2) :
@@ -704,14 +647,14 @@ theorem H_II_on_Vplus (cOm2 p1 p2 p3 Δ0 Δvac gP Ep a b : ℝ) (u : Cl31)
         b • Gamma5 (H_kin cOm2 p1 p2 p3 u) - Δ0 • (b • -Gamma5 (betaD u)) =
         b • Gamma5 (H_kin cOm2 p1 p2 p3 u + Δ0 • betaD u) := by
       rw [Gamma5_add, Gamma5_smul]
-      ext i j; simp; ring
+      cl31_ring
     rw [hstep, hu, Gamma5_smul, smul_smul, mul_comm]
   apply Prod.ext
   · rw [h1, Gamma5_smul, Gamma5_invol]
-    ext i j; simp; ring
+    cl31_ring
   · rw [h2]
     simp only [Gamma5_smul]
-    ext i j; simp; ring
+    cl31_ring
 
 /--
 Complete `2mc²` gap bypass theorem:
@@ -929,7 +872,7 @@ private lemma H_II_add (cOm2 p1 p2 p3 Δ0 Δvac gP : ℝ) (v w : Cl31Mod2) :
      (H_II cOm2 p1 p2 p3 Δ0 Δvac gP v).2 + (H_II cOm2 p1 p2 p3 Δ0 Δvac gP w).2) := by
   unfold H_II H0 H_vac H_int_II
   simp only [H_kin_add, betaD_add, Gamma5_add, smul_add]
-  apply Prod.ext <;> (ext i j; simp; ring)
+  apply Prod.ext <;> (cl31_ring)
 
 private lemma H_int_I_add (gS : ℝ) (v w : Cl31Mod2) :
     H_int_I gS (v.1 + w.1, v.2 + w.2) =
@@ -965,10 +908,10 @@ theorem H_II_acomm_H_int_I (cOm2 p1 p2 p3 Δ0 Δvac gS gP : ℝ) (v : Cl31Mod2) 
   apply Prod.ext
   · simp only [H_kin_smul, betaD_add, betaD_sub, betaD_neg, betaD_smul, betaD_sq,
                Gamma5_smul, hk2', hgb1]
-    ext i j; simp; ring
+    cl31_ring
   · simp only [H_kin_smul, betaD_add, betaD_sub, betaD_neg, betaD_smul, betaD_sq,
                Gamma5_smul, hk1', hgb2]
-    ext i j; simp; ring
+    cl31_ring
 
 /--
 Exact full-3D Hybrid Channel I + II square law:
@@ -1029,13 +972,13 @@ theorem H_hyb_sq_on_Vplus_eigenstate (cOm2 p1 p2 p3 Δ0 Δvac gS gP Ep θ : ℝ)
     intro a v
     unfold H_II H0 H_vac H_int_II
     simp only [H_kin_smul, betaD_smul, Gamma5_smul]
-    apply Prod.ext <;> (ext i j; simp; ring)
+    apply Prod.ext <;> (cl31_ring)
   have h2 : H_II cOm2 p1 p2 p3 Δ0 Δvac gP (H_II cOm2 p1 p2 p3 Δ0 Δvac gP w) =
       ((lam ^ 2) • w.1, (lam ^ 2) • w.2) := by
     rw [h1, h_smul, h1]
-    apply Prod.ext <;> (ext i j; simp; ring)
+    apply Prod.ext <;> (cl31_ring)
   rw [H_hyb_sq, h2]
-  apply Prod.ext <;> (ext i j; simp; ring)
+  apply Prod.ext <;> (cl31_ring)
 
 /--
 Ehrenfest No-Free-Lunch separation for pure Channel II (`gS = 0`):
