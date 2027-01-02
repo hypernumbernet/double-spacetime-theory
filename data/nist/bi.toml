@@ -1,0 +1,758 @@
+# Bismuth (Z = 83) reference ionization energies and electron affinity.
+# Single source of truth for Lean, TeX, and Python.
+
+[[quantity]]
+id = "Bi_I1"
+ion = "Bi I"
+quantity = "I1"
+value = "7.285516"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I2"
+ion = "Bi II"
+quantity = "I2"
+value = "16.703"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I3"
+ion = "Bi III"
+quantity = "I3"
+value = "25.57075"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I4"
+ion = "Bi IV"
+quantity = "I4"
+value = "45.37"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I5"
+ion = "Bi V"
+quantity = "I5"
+value = "54.856"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I6"
+ion = "Bi VI"
+quantity = "I6"
+value = "88.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I7"
+ion = "Bi VII"
+quantity = "I7"
+value = "103.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I8"
+ion = "Bi VIII"
+quantity = "I8"
+value = "122.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I9"
+ion = "Bi IX"
+quantity = "I9"
+value = "143.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I10"
+ion = "Bi X"
+quantity = "I10"
+value = "161.1"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I11"
+ion = "Bi XI"
+quantity = "I11"
+value = "183.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I12"
+ion = "Bi XII"
+quantity = "I12"
+value = "208.0"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I13"
+ion = "Bi XIII"
+quantity = "I13"
+value = "229"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I14"
+ion = "Bi XIV"
+quantity = "I14"
+value = "252"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I15"
+ion = "Bi XV"
+quantity = "I15"
+value = "272.6"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I16"
+ion = "Bi XVI"
+quantity = "I16"
+value = "370.2"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I17"
+ion = "Bi XVII"
+quantity = "I17"
+value = "409"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I18"
+ion = "Bi XVIII"
+quantity = "I18"
+value = "436"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I19"
+ion = "Bi XIX"
+quantity = "I19"
+value = "464"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I20"
+ion = "Bi XX"
+quantity = "I20"
+value = "520"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I21"
+ion = "Bi XXI"
+quantity = "I21"
+value = "550"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I22"
+ion = "Bi XXII"
+quantity = "I22"
+value = "620"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I23"
+ion = "Bi XXIII"
+quantity = "I23"
+value = "660"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I24"
+ion = "Bi XXIV"
+quantity = "I24"
+value = "690"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I25"
+ion = "Bi XXV"
+quantity = "I25"
+value = "750"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I26"
+ion = "Bi XXVI"
+quantity = "I26"
+value = "810"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I27"
+ion = "Bi XXVII"
+quantity = "I27"
+value = "870"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I28"
+ion = "Bi XXVIII"
+quantity = "I28"
+value = "930"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I29"
+ion = "Bi XXIX"
+quantity = "I29"
+value = "990"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I30"
+ion = "Bi XXX"
+quantity = "I30"
+value = "1060"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I31"
+ion = "Bi XXXI"
+quantity = "I31"
+value = "1120"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I32"
+ion = "Bi XXXII"
+quantity = "I32"
+value = "1180"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I33"
+ion = "Bi XXXIII"
+quantity = "I33"
+value = "1250"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I34"
+ion = "Bi XXXIV"
+quantity = "I34"
+value = "1310"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I35"
+ion = "Bi XXXV"
+quantity = "I35"
+value = "1380"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I36"
+ion = "Bi XXXVI"
+quantity = "I36"
+value = "1440"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I37"
+ion = "Bi XXXVII"
+quantity = "I37"
+value = "1500"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I38"
+ion = "Bi XXXVIII"
+quantity = "I38"
+value = "1784"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I39"
+ion = "Bi XXXIX"
+quantity = "I39"
+value = "1840"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I40"
+ion = "Bi XL"
+quantity = "I40"
+value = "1902"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I41"
+ion = "Bi XLI"
+quantity = "I41"
+value = "1967"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I42"
+ion = "Bi XLII"
+quantity = "I42"
+value = "2029"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I43"
+ion = "Bi XLIII"
+quantity = "I43"
+value = "2090"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I44"
+ion = "Bi XLIV"
+quantity = "I44"
+value = "2190"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I45"
+ion = "Bi XLV"
+quantity = "I45"
+value = "2253"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I46"
+ion = "Bi XLVI"
+quantity = "I46"
+value = "2321"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I47"
+ion = "Bi XLVII"
+quantity = "I47"
+value = "2385"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I48"
+ion = "Bi XLVIII"
+quantity = "I48"
+value = "2641"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I49"
+ion = "Bi XLIX"
+quantity = "I49"
+value = "2703"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I50"
+ion = "Bi L"
+quantity = "I50"
+value = "2771"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I51"
+ion = "Bi LI"
+quantity = "I51"
+value = "2835"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I52"
+ion = "Bi LII"
+quantity = "I52"
+value = "3078"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I53"
+ion = "Bi LIII"
+quantity = "I53"
+value = "3151"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I54"
+ion = "Bi LIV"
+quantity = "I54"
+value = "3329"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I55"
+ion = "Bi LV"
+quantity = "I55"
+value = "3401.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I56"
+ion = "Bi LVI"
+quantity = "I56"
+value = "5599"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I57"
+ion = "Bi LVII"
+quantity = "I57"
+value = "5740"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I58"
+ion = "Bi LVIII"
+quantity = "I58"
+value = "5892"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I59"
+ion = "Bi LIX"
+quantity = "I59"
+value = "6054"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I60"
+ion = "Bi LX"
+quantity = "I60"
+value = "6208"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I61"
+ion = "Bi LXI"
+quantity = "I61"
+value = "6358"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I62"
+ion = "Bi LXII"
+quantity = "I62"
+value = "6648"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I63"
+ion = "Bi LXIII"
+quantity = "I63"
+value = "6804"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I64"
+ion = "Bi LXIV"
+quantity = "I64"
+value = "6977"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I65"
+ion = "Bi LXV"
+quantity = "I65"
+value = "7137"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I66"
+ion = "Bi LXVI"
+quantity = "I66"
+value = "7580"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I67"
+ion = "Bi LXVII"
+quantity = "I67"
+value = "7720"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I68"
+ion = "Bi LXVIII"
+quantity = "I68"
+value = "7870"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I69"
+ion = "Bi LXIX"
+quantity = "I69"
+value = "8010"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I70"
+ion = "Bi LXX"
+quantity = "I70"
+value = "8780"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I71"
+ion = "Bi LXXI"
+quantity = "I71"
+value = "8950"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I72"
+ion = "Bi LXXII"
+quantity = "I72"
+value = "9270"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I73"
+ion = "Bi LXXIII"
+quantity = "I73"
+value = "9430"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I74"
+ion = "Bi LXXIV"
+quantity = "I74"
+value = "20130"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I75"
+ion = "Bi LXXV"
+quantity = "I75"
+value = "20500"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I76"
+ion = "Bi LXXVI"
+quantity = "I76"
+value = "20920"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I77"
+ion = "Bi LXXVII"
+quantity = "I77"
+value = "21300"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I78"
+ion = "Bi LXXVIII"
+quantity = "I78"
+value = "24150"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I79"
+ion = "Bi LXXIX"
+quantity = "I79"
+value = "24640"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I80"
+ion = "Bi LXXX"
+quantity = "I80"
+value = "25260"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I81"
+ion = "Bi LXXXI"
+quantity = "I81"
+value = "25656.9"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I82"
+ion = "Bi LXXXII"
+quantity = "I82"
+value = "102251.8"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_I83"
+ion = "Bi LXXXIII"
+quantity = "I83"
+value = "104133.4"
+unit = "eV"
+kind = "NIST"
+cite = "nist-asd"
+
+[[quantity]]
+id = "Bi_EA"
+ion = "Bi-"
+quantity = "EA"
+value = "0.942362"
+unit = "eV"
+kind = "literature"
+cite = "bilodeau2001"

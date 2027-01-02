@@ -49961,3 +49961,1343 @@ dst = "101581.077"
 method = "Dirac $1s_{1/2}$"
 ref = "Pb_I82"
 summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi-"
+quantity = "EA"
+dst = "-0.007"
+method = "diffuse RHF ($24s+20p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p^4\\;{}^3P_2$)"
+ref = "Bi_EA"
+summary = true
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi-"
+quantity = "EA"
+dst = "+0.262"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p_{1/2}^2 6p_{3/2}^2\\;J=2$)"
+ref = "Bi_EA"
+summary = true
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi-"
+quantity = "EA"
+dst = "+0.040"
+method = "4c DHF + $jj$-IC ($6p^4\\;{}^3P_2 / 6p^3\\;{}^4S_{3/2}^\\circ$)"
+ref = "Bi_EA"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi I"
+quantity = "I1"
+dst = "8.332"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p^3$)"
+ref = "Bi_I1"
+summary = true
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi I"
+quantity = "I1"
+dst = "6.469"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p_{1/2}^2 6p_{3/2}$)"
+ref = "Bi_I1"
+summary = true
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi I"
+quantity = "I1"
+dst = "6.746"
+method = "4c DHF + $3\\times 3$ $J=3/2$ IC + $2/9$ ${}^2P^\\circ$ CI"
+ref = "Bi_I1"
+summary = true
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi II"
+quantity = "I2"
+dst = "15.155"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p^2$)"
+ref = "Bi_I2"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi II"
+quantity = "I2"
+dst = "15.652"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p_{1/2}^2$)"
+ref = "Bi_I2"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi II"
+quantity = "I2"
+dst = "15.957"
+method = "4c DHF + $2\\times 2$ $\\{6p_{1/2}^2,6p_{3/2}^2\\}\\;J=0$ IC"
+ref = "Bi_I2"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi III"
+quantity = "I3"
+dst = "22.586"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p$)"
+ref = "Bi_I3"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi III"
+quantity = "I3"
+dst = "24.808"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2 6p_{1/2}$)"
+ref = "Bi_I3"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi IV"
+quantity = "I4"
+dst = "37.782"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2$)"
+ref = "Bi_I4"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi IV"
+quantity = "I4"
+dst = "42.627"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s^2$)"
+ref = "Bi_I4"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi IV"
+quantity = "I4"
+dst = "43.558"
+method = "4c DHF + $2\\times 2$ $4f^{14} 5d^{10}\\{6s^2,6p^2\\}$ CI"
+ref = "Bi_I4"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi V"
+quantity = "I5"
+dst = "48.417"
+method = "near-limit RHF ($22s+18p+14d+10f$, $[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s$)"
+ref = "Bi_I5"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi V"
+quantity = "I5"
+dst = "54.260"
+method = "4c DHF + Fokker Breit ($[\\mathrm{Xe}]\\,4f^{14} 5d^{10} 6s$)"
+ref = "Bi_I5"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi VI"
+quantity = "I6"
+dst = "90.097"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{10}$)"
+ref = "Bi_I6"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi VI"
+quantity = "I6"
+dst = "86.787"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d^{10}$)"
+ref = "Bi_I6"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi VII"
+quantity = "I7"
+dst = "106.760"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{9}$)"
+ref = "Bi_I7"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi VII"
+quantity = "I7"
+dst = "104.562"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{4} 5d_{5/2}^{5}$)"
+ref = "Bi_I7"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi VIII"
+quantity = "I8"
+dst = "125.332"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{8}$)"
+ref = "Bi_I8"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi VIII"
+quantity = "I8"
+dst = "122.995"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{4} 5d_{5/2}^{4}$)"
+ref = "Bi_I8"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi IX"
+quantity = "I9"
+dst = "144.499"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{7}$)"
+ref = "Bi_I9"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi IX"
+quantity = "I9"
+dst = "142.046"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{4} 5d_{5/2}^{3}$)"
+ref = "Bi_I9"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi X"
+quantity = "I10"
+dst = "162.817"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{6}$)"
+ref = "Bi_I10"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi X"
+quantity = "I10"
+dst = "161.682"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{4} 5d_{5/2}^{2}$)"
+ref = "Bi_I10"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XI"
+quantity = "I11"
+dst = "189.930"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{5}$)"
+ref = "Bi_I11"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XI"
+quantity = "I11"
+dst = "181.877"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{4} 5d_{5/2}^{1}$)"
+ref = "Bi_I11"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XII"
+quantity = "I12"
+dst = "209.461"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{4}$)"
+ref = "Bi_I12"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XII"
+quantity = "I12"
+dst = "207.702"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{4}$)"
+ref = "Bi_I12"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XIII"
+quantity = "I13"
+dst = "230.896"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{3}$)"
+ref = "Bi_I13"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XIII"
+quantity = "I13"
+dst = "229.234"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{3}$)"
+ref = "Bi_I13"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XIV"
+quantity = "I14"
+dst = "252.808"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{2}$)"
+ref = "Bi_I14"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XIV"
+quantity = "I14"
+dst = "251.262"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{2}$)"
+ref = "Bi_I14"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XV"
+quantity = "I15"
+dst = "273.672"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14} 5d^{1}$)"
+ref = "Bi_I15"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XV"
+quantity = "I15"
+dst = "273.771"
+method = "4c DHF + Fokker Breit ($4f^{14} 5d_{3/2}^{1}$)"
+ref = "Bi_I15"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XVI"
+quantity = "I16"
+dst = "486.830"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{14}$)"
+ref = "Bi_I16"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XVI"
+quantity = "I16"
+dst = "369.096"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{6}\\to 4f^{14} 5p^{5}$)"
+ref = "Bi_I16"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XVII"
+quantity = "I17"
+dst = "532.446"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{13}$)"
+ref = "Bi_I17"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XVII"
+quantity = "I17"
+dst = "394.527"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{5}\\to 4f^{14} 5p^{4}$)"
+ref = "Bi_I17"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XVIII"
+quantity = "I18"
+dst = "579.294"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{12}$)"
+ref = "Bi_I18"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XVIII"
+quantity = "I18"
+dst = "420.328"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{4}\\to 4f^{14} 5p^{3}$)"
+ref = "Bi_I18"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XIX"
+quantity = "I19"
+dst = "627.350"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{11}$)"
+ref = "Bi_I19"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XIX"
+quantity = "I19"
+dst = "446.490"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p^{3}\\to 4f^{14} 5p_{1/2}^2$)"
+ref = "Bi_I19"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XX"
+quantity = "I20"
+dst = "676.596"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{10}$)"
+ref = "Bi_I20"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XX"
+quantity = "I20"
+dst = "504.243"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p_{1/2}^2\\to 4f^{14} 5p_{1/2}$)"
+ref = "Bi_I20"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXI"
+quantity = "I21"
+dst = "727.010"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{9}$)"
+ref = "Bi_I21"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXI"
+quantity = "I21"
+dst = "533.829"
+method = "4c DHF + Fokker Breit ($4f^{14} 5p_{1/2}\\to 4f^{14} 5s^2$)"
+ref = "Bi_I21"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXII"
+quantity = "I22"
+dst = "778.576"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{8}$)"
+ref = "Bi_I22"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXII"
+quantity = "I22"
+dst = "607.121"
+method = "4c DHF + Fokker Breit ($4f^{14} 5s^2\\to 4f^{14} 5s$)"
+ref = "Bi_I22"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXIII"
+quantity = "I23"
+dst = "831.278"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{7}$)"
+ref = "Bi_I23"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXIII"
+quantity = "I23"
+dst = "638.339"
+method = "4c DHF + Fokker Breit ($4f^{14} 5s\\to 4d^{10} 4f^{14}$)"
+ref = "Bi_I23"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXIV"
+quantity = "I24"
+dst = "885.102"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{6}$)"
+ref = "Bi_I24"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXIV"
+quantity = "I24"
+dst = "726.990"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{14}\\to 4d^{10} 4f^{13}$)"
+ref = "Bi_I24"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXV"
+quantity = "I25"
+dst = "940.032"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{5}$)"
+ref = "Bi_I25"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXV"
+quantity = "I25"
+dst = "776.901"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{13}\\to 4d^{10} 4f^{12}$)"
+ref = "Bi_I25"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXVI"
+quantity = "I26"
+dst = "996.058"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{4}$)"
+ref = "Bi_I26"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXVI"
+quantity = "I26"
+dst = "827.962"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{12}\\to 4d^{10} 4f^{11}$)"
+ref = "Bi_I26"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXVII"
+quantity = "I27"
+dst = "1053.168"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{3}$)"
+ref = "Bi_I27"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXVII"
+quantity = "I27"
+dst = "880.157"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{11}\\to 4d^{10} 4f^{10}$)"
+ref = "Bi_I27"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXVIII"
+quantity = "I28"
+dst = "1111.352"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{2}$)"
+ref = "Bi_I28"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXVIII"
+quantity = "I28"
+dst = "933.473"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{10}\\to 4d^{10} 4f^{9}$)"
+ref = "Bi_I28"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXIX"
+quantity = "I29"
+dst = "1170.602"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4f^{1}$)"
+ref = "Bi_I29"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXIX"
+quantity = "I29"
+dst = "987.895"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{9}\\to 4d^{10} 4f^{8}$)"
+ref = "Bi_I29"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXX"
+quantity = "I30"
+dst = "845.207"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{6}$)"
+ref = "Bi_I30"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXX"
+quantity = "I30"
+dst = "1043.412"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{8}\\to 4d^{10} 4f^{7}$)"
+ref = "Bi_I30"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXX"
+quantity = "I30"
+dst = "845.208"
+method = "$5p^2\\to 6d^2$ ($3:2$) pair CI"
+ref = "Bi_I30"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXI"
+quantity = "I31"
+dst = "874.428"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{5}$)"
+ref = "Bi_I31"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXI"
+quantity = "I31"
+dst = "1100.011"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{7}\\to 4d^{10} 4f^{6}$)"
+ref = "Bi_I31"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXII"
+quantity = "I32"
+dst = "903.903"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{4}$)"
+ref = "Bi_I32"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXII"
+quantity = "I32"
+dst = "1171.161"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{6}\\to 4d^{10} 4f^{5}$)"
+ref = "Bi_I32"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXIII"
+quantity = "I33"
+dst = "944.732"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{3}$)"
+ref = "Bi_I33"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXIII"
+quantity = "I33"
+dst = "1230.167"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{5}\\to 4d^{10} 4f^{4}$)"
+ref = "Bi_I33"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXIV"
+quantity = "I34"
+dst = "974.838"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{2}$)"
+ref = "Bi_I34"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXIV"
+quantity = "I34"
+dst = "1290.225"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{4}\\to 4d^{10} 4f^{3}$)"
+ref = "Bi_I34"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXV"
+quantity = "I35"
+dst = "1005.200"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5p^{1}$)"
+ref = "Bi_I35"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXV"
+quantity = "I35"
+dst = "1351.330"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{3}\\to 4d^{10} 4f^{2}$)"
+ref = "Bi_I35"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXVI"
+quantity = "I36"
+dst = "1081.939"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^{2}$)"
+ref = "Bi_I36"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXVI"
+quantity = "I36"
+dst = "1413.474"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f^{2}\\to 4d^{10} 4f_{5/2}$)"
+ref = "Bi_I36"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXVI"
+quantity = "I36"
+dst = "1083.865"
+method = "$2\\times 2$ $\\{5s^2,5p^2\\}$ CI"
+ref = "Bi_I36"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXVII"
+quantity = "I37"
+dst = "1116.930"
+method = "near-limit RHF ($22s+18p+14d+10f$, $5s^{1}$)"
+ref = "Bi_I37"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXVII"
+quantity = "I37"
+dst = "1476.652"
+method = "4c DHF + Fokker Breit ($4d^{10} 4f_{5/2}\\to 4d^{10}$)"
+ref = "Bi_I37"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXVIII"
+quantity = "I38"
+dst = "1795.094"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{10}$)"
+ref = "Bi_I38"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XXXIX"
+quantity = "I39"
+dst = "1851.048"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{9}$)"
+ref = "Bi_I39"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XL"
+quantity = "I40"
+dst = "1911.399"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{8}$)"
+ref = "Bi_I40"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLI"
+quantity = "I41"
+dst = "1972.346"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{7}$)"
+ref = "Bi_I41"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLII"
+quantity = "I42"
+dst = "2029.969"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{6}$)"
+ref = "Bi_I42"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLIII"
+quantity = "I43"
+dst = "2110.875"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{5}$)"
+ref = "Bi_I43"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLIV"
+quantity = "I44"
+dst = "2169.831"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{4}$)"
+ref = "Bi_I44"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLV"
+quantity = "I45"
+dst = "2233.301"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{3}$)"
+ref = "Bi_I45"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLVI"
+quantity = "I46"
+dst = "2297.364"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{2}$)"
+ref = "Bi_I46"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLVII"
+quantity = "I47"
+dst = "2357.992"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4d^{1}$)"
+ref = "Bi_I47"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLVIII"
+quantity = "I48"
+dst = "2602.134"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{6}$)"
+ref = "Bi_I48"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLVIII"
+quantity = "I48"
+dst = "2602.135"
+method = "$4p^2\\to 5d^2$ ($3:2$) pair CI"
+ref = "Bi_I48"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi XLIX"
+quantity = "I49"
+dst = "2660.604"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{5}$)"
+ref = "Bi_I49"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi L"
+quantity = "I50"
+dst = "2719.452"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{4}$)"
+ref = "Bi_I50"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LI"
+quantity = "I51"
+dst = "2799.898"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{3}$)"
+ref = "Bi_I51"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LII"
+quantity = "I52"
+dst = "2859.680"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{2}$)"
+ref = "Bi_I52"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LIII"
+quantity = "I53"
+dst = "2919.848"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4p^{1}$)"
+ref = "Bi_I53"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LIV"
+quantity = "I54"
+dst = "3073.617"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^{2}$)"
+ref = "Bi_I54"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LIV"
+quantity = "I54"
+dst = "3076.986"
+method = "$2\\times 2$ $\\{4s^2,4p^2\\}$ CI"
+ref = "Bi_I54"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LV"
+quantity = "I55"
+dst = "3140.673"
+method = "near-limit RHF ($22s+18p+14d+10f$, $4s^{1}$)"
+ref = "Bi_I55"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LVI"
+quantity = "I56"
+dst = "5626.908"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{10}$)"
+ref = "Bi_I56"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LVII"
+quantity = "I57"
+dst = "5764.711"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{9}$)"
+ref = "Bi_I57"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LVIII"
+quantity = "I58"
+dst = "5913.666"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{8}$)"
+ref = "Bi_I58"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LIX"
+quantity = "I59"
+dst = "6064.085"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{7}$)"
+ref = "Bi_I59"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LX"
+quantity = "I60"
+dst = "6205.904"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{6}$)"
+ref = "Bi_I60"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXI"
+quantity = "I61"
+dst = "6404.795"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{5}$)"
+ref = "Bi_I61"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXII"
+quantity = "I62"
+dst = "6549.944"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{4}$)"
+ref = "Bi_I62"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXIII"
+quantity = "I63"
+dst = "6706.608"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{3}$)"
+ref = "Bi_I63"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXIV"
+quantity = "I64"
+dst = "6864.723"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{2}$)"
+ref = "Bi_I64"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXV"
+quantity = "I65"
+dst = "7013.889"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3d^{1}$)"
+ref = "Bi_I65"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXVI"
+quantity = "I66"
+dst = "7435.101"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{6}$)"
+ref = "Bi_I66"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXVI"
+quantity = "I66"
+dst = "7435.102"
+method = "$3p^2\\to 4d^2$ ($3:2$) pair CI"
+ref = "Bi_I66"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXVII"
+quantity = "I67"
+dst = "7563.458"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{5}$)"
+ref = "Bi_I67"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXVIII"
+quantity = "I68"
+dst = "7692.555"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{4}$)"
+ref = "Bi_I68"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXIX"
+quantity = "I69"
+dst = "7866.781"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{3}$)"
+ref = "Bi_I69"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXX"
+quantity = "I70"
+dst = "7997.711"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{2}$)"
+ref = "Bi_I70"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXI"
+quantity = "I71"
+dst = "8129.393"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3p^{1}$)"
+ref = "Bi_I71"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXII"
+quantity = "I72"
+dst = "8395.368"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^{2}$)"
+ref = "Bi_I72"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXII"
+quantity = "I72"
+dst = "8404.068"
+method = "$2\\times 2$ $\\{3s^2,3p^2\\}$ CI"
+ref = "Bi_I72"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXIII"
+quantity = "I73"
+dst = "8534.305"
+method = "near-limit RHF ($22s+18p+14d+10f$, $3s^{1}$)"
+ref = "Bi_I73"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXIV"
+quantity = "I74"
+dst = "19854.669"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{6}$)"
+ref = "Bi_I74"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXIV"
+quantity = "I74"
+dst = "19854.683"
+method = "$2p^2\\to 3d^2$ ($3:2$) pair CI"
+ref = "Bi_I74"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXV"
+quantity = "I75"
+dst = "20201.982"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{5}$)"
+ref = "Bi_I75"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXVI"
+quantity = "I76"
+dst = "20551.672"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{4}$)"
+ref = "Bi_I76"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXVII"
+quantity = "I77"
+dst = "21018.790"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{3}$)"
+ref = "Bi_I77"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXVIII"
+quantity = "I78"
+dst = "21374.567"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{2}$)"
+ref = "Bi_I78"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXIX"
+quantity = "I79"
+dst = "21732.754"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2p^{1}$)"
+ref = "Bi_I79"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXX"
+quantity = "I80"
+dst = "22206.580"
+method = "single determinant"
+ref = "Bi_I80"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXX"
+quantity = "I80"
+dst = "22239.014"
+method = "$2\\times 2$ $\\{2s^2,2p^2\\}$ CI"
+ref = "Bi_I80"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXXI"
+quantity = "I81"
+dst = "22540.584"
+method = "near-limit RHF ($22s+18p+14d+10f$, $2s^{1}$)"
+ref = "Bi_I81"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXXII"
+quantity = "I82"
+dst = "92321.645"
+method = "6-term Hylleraas + recoil"
+ref = "Bi_I82"
+summary = false
+
+[[row]]
+z = 83
+element = "Bi"
+ion = "Bi LXXXIII"
+quantity = "I83"
+dst = "104392.660"
+method = "Dirac $1s_{1/2}$"
+ref = "Bi_I83"
+summary = false

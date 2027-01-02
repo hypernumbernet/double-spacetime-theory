@@ -775,6 +775,258 @@ noncomputable abbrev nist_Be_I1 : ℝ := 9.323
 /-- Be IV I4: 217.719 eV (NIST, nist-be). -/
 noncomputable abbrev nist_Be_I4 : ℝ := 217.719
 
+/-- Bi- EA: 0.942362 eV (literature, bilodeau2001). -/
+noncomputable abbrev nist_Bi_EA : ℝ := 0.942362
+
+/-- Bi I I1: 7.285516 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I1 : ℝ := 7.285516
+
+/-- Bi X I10: 161.1 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I10 : ℝ := 161.1
+
+/-- Bi XI I11: 183.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I11 : ℝ := 183.0
+
+/-- Bi XII I12: 208.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I12 : ℝ := 208.0
+
+/-- Bi XIII I13: 229 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I13 : ℝ := 229
+
+/-- Bi XIV I14: 252 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I14 : ℝ := 252
+
+/-- Bi XV I15: 272.6 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I15 : ℝ := 272.6
+
+/-- Bi XVI I16: 370.2 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I16 : ℝ := 370.2
+
+/-- Bi XVII I17: 409 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I17 : ℝ := 409
+
+/-- Bi XVIII I18: 436 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I18 : ℝ := 436
+
+/-- Bi XIX I19: 464 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I19 : ℝ := 464
+
+/-- Bi II I2: 16.703 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I2 : ℝ := 16.703
+
+/-- Bi XX I20: 520 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I20 : ℝ := 520
+
+/-- Bi XXI I21: 550 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I21 : ℝ := 550
+
+/-- Bi XXII I22: 620 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I22 : ℝ := 620
+
+/-- Bi XXIII I23: 660 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I23 : ℝ := 660
+
+/-- Bi XXIV I24: 690 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I24 : ℝ := 690
+
+/-- Bi XXV I25: 750 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I25 : ℝ := 750
+
+/-- Bi XXVI I26: 810 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I26 : ℝ := 810
+
+/-- Bi XXVII I27: 870 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I27 : ℝ := 870
+
+/-- Bi XXVIII I28: 930 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I28 : ℝ := 930
+
+/-- Bi XXIX I29: 990 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I29 : ℝ := 990
+
+/-- Bi III I3: 25.57075 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I3 : ℝ := 25.57075
+
+/-- Bi XXX I30: 1060 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I30 : ℝ := 1060
+
+/-- Bi XXXI I31: 1120 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I31 : ℝ := 1120
+
+/-- Bi XXXII I32: 1180 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I32 : ℝ := 1180
+
+/-- Bi XXXIII I33: 1250 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I33 : ℝ := 1250
+
+/-- Bi XXXIV I34: 1310 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I34 : ℝ := 1310
+
+/-- Bi XXXV I35: 1380 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I35 : ℝ := 1380
+
+/-- Bi XXXVI I36: 1440 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I36 : ℝ := 1440
+
+/-- Bi XXXVII I37: 1500 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I37 : ℝ := 1500
+
+/-- Bi XXXVIII I38: 1784 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I38 : ℝ := 1784
+
+/-- Bi XXXIX I39: 1840 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I39 : ℝ := 1840
+
+/-- Bi IV I4: 45.37 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I4 : ℝ := 45.37
+
+/-- Bi XL I40: 1902 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I40 : ℝ := 1902
+
+/-- Bi XLI I41: 1967 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I41 : ℝ := 1967
+
+/-- Bi XLII I42: 2029 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I42 : ℝ := 2029
+
+/-- Bi XLIII I43: 2090 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I43 : ℝ := 2090
+
+/-- Bi XLIV I44: 2190 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I44 : ℝ := 2190
+
+/-- Bi XLV I45: 2253 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I45 : ℝ := 2253
+
+/-- Bi XLVI I46: 2321 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I46 : ℝ := 2321
+
+/-- Bi XLVII I47: 2385 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I47 : ℝ := 2385
+
+/-- Bi XLVIII I48: 2641 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I48 : ℝ := 2641
+
+/-- Bi XLIX I49: 2703 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I49 : ℝ := 2703
+
+/-- Bi V I5: 54.856 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I5 : ℝ := 54.856
+
+/-- Bi L I50: 2771 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I50 : ℝ := 2771
+
+/-- Bi LI I51: 2835 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I51 : ℝ := 2835
+
+/-- Bi LII I52: 3078 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I52 : ℝ := 3078
+
+/-- Bi LIII I53: 3151 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I53 : ℝ := 3151
+
+/-- Bi LIV I54: 3329 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I54 : ℝ := 3329
+
+/-- Bi LV I55: 3401.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I55 : ℝ := 3401.8
+
+/-- Bi LVI I56: 5599 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I56 : ℝ := 5599
+
+/-- Bi LVII I57: 5740 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I57 : ℝ := 5740
+
+/-- Bi LVIII I58: 5892 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I58 : ℝ := 5892
+
+/-- Bi LIX I59: 6054 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I59 : ℝ := 6054
+
+/-- Bi VI I6: 88.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I6 : ℝ := 88.4
+
+/-- Bi LX I60: 6208 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I60 : ℝ := 6208
+
+/-- Bi LXI I61: 6358 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I61 : ℝ := 6358
+
+/-- Bi LXII I62: 6648 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I62 : ℝ := 6648
+
+/-- Bi LXIII I63: 6804 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I63 : ℝ := 6804
+
+/-- Bi LXIV I64: 6977 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I64 : ℝ := 6977
+
+/-- Bi LXV I65: 7137 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I65 : ℝ := 7137
+
+/-- Bi LXVI I66: 7580 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I66 : ℝ := 7580
+
+/-- Bi LXVII I67: 7720 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I67 : ℝ := 7720
+
+/-- Bi LXVIII I68: 7870 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I68 : ℝ := 7870
+
+/-- Bi LXIX I69: 8010 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I69 : ℝ := 8010
+
+/-- Bi VII I7: 103.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I7 : ℝ := 103.0
+
+/-- Bi LXX I70: 8780 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I70 : ℝ := 8780
+
+/-- Bi LXXI I71: 8950 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I71 : ℝ := 8950
+
+/-- Bi LXXII I72: 9270 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I72 : ℝ := 9270
+
+/-- Bi LXXIII I73: 9430 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I73 : ℝ := 9430
+
+/-- Bi LXXIV I74: 20130 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I74 : ℝ := 20130
+
+/-- Bi LXXV I75: 20500 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I75 : ℝ := 20500
+
+/-- Bi LXXVI I76: 20920 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I76 : ℝ := 20920
+
+/-- Bi LXXVII I77: 21300 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I77 : ℝ := 21300
+
+/-- Bi LXXVIII I78: 24150 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I78 : ℝ := 24150
+
+/-- Bi LXXIX I79: 24640 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I79 : ℝ := 24640
+
+/-- Bi VIII I8: 122.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I8 : ℝ := 122.0
+
+/-- Bi LXXX I80: 25260 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I80 : ℝ := 25260
+
+/-- Bi LXXXI I81: 25656.9 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I81 : ℝ := 25656.9
+
+/-- Bi LXXXII I82: 102251.8 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I82 : ℝ := 102251.8
+
+/-- Bi LXXXIII I83: 104133.4 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I83 : ℝ := 104133.4
+
+/-- Bi IX I9: 143.0 eV (NIST, nist-asd). -/
+noncomputable abbrev nist_Bi_I9 : ℝ := 143.0
+
 /-- Br- EA: 3.363588 eV (literature, blondel1989). -/
 noncomputable abbrev nist_Br_EA : ℝ := 3.363588
 
