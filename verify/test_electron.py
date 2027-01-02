@@ -116,3 +116,37 @@ def test_eq_radius_lies_inside_null_radius() -> None:
     ell = 1.0
     assert channel_eq_radius(ell, 0) < channel_null_radius(ell, 0)
     assert channel_eq_radius(ell, 1) < channel_null_radius(ell, 1)
+
+
+def test_pointwise_coulomb_domination_and_barrier_equality() -> None:
+    """``0 <= V_1(r) <= min(1/r, 1/(4 ell_E))`` with ``V_1(r) < 1/r`` and equality at barriers."""
+    ell = 1.0
+    for r in (1e-4, 0.01, 0.05, 0.1, 0.3, 0.54577, 1.0, 2.0, 10.0, 100.0):
+        v1 = channel_potential(1.0, ell, r)
+        assert 0.0 <= v1 <= min(1.0 / r, 1.0 / (4.0 * ell)) + 1e-15
+        assert v1 < 1.0 / r
+    for n in (0, 1, 2):
+        r_null = channel_null_radius(ell, n)
+        v1_null = channel_potential(1.0, ell, r_null)
+        assert_abs_close(v1_null, 1.0 / (4.0 * ell), abs_tol=1e-15)
+        assert v1_null < 1.0 / r_null
+
+
+def test_herbst_salpeter_electron_count_and_ion_consistency(observational_codata) -> None:
+    """Section 3.2 Herbst--Salpeter floors: distinguish N=1 (Tl^80+) from N=81 (neutral Tl)."""
+    c = observational_codata
+    mc2_ev = c.me * c.c_light**2 / c.e_charge
+
+    def hs_bound_ev(z: int, n_elec: int) -> float:
+        eta = math.pi * z * c.alpha / 2.0
+        assert eta < 1.0
+        return -n_elec * mc2_ev * (1.0 - math.sqrt(1.0 - eta**2))
+
+    # H (Z=1, N=1): -33.57 eV
+    assert_abs_close(hs_bound_ev(1, 1), -33.574, abs_tol=0.01)
+    # He+ (Z=2, N=1): -134.30 eV; neutral He (Z=2, N=2): -268.60 eV
+    assert_abs_close(hs_bound_ev(2, 1), -134.301, abs_tol=0.01)
+    assert_abs_close(hs_bound_ev(2, 2), -268.603, abs_tol=0.01)
+    # Tl^80+ (Z=81, N=1): -321.22 keV; neutral Tl (Z=81, N=81): -26.02 MeV
+    assert_abs_close(hs_bound_ev(81, 1) / 1e3, -321.217, abs_tol=0.01)
+    assert_abs_close(hs_bound_ev(81, 81) / 1e6, -26.0185, abs_tol=0.001)
