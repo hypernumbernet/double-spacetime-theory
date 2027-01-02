@@ -32,7 +32,7 @@ FIRST <100 ns Br-like 84.73 ns, FIRST <5 us I-like 4.192 us, FIRST <90 nm & <40 
 [-7.0985%/-7.1066%], K-band 25.48 GHz & mm-wave 173.36 GHz lines, 9.2505x 6p boost,
 FIRST >+6800 T UHF [+6890.43 T], 83.80% neutral 5s/6s cancellation [-52.76 T]),
 973k/264k/71.9k/34.6k K p^5 Van Vleck peaks, hardness 3.6803 eV & London C6,
-Os2 & FIRST >1e9x metallic hcp 6s/4f isolation (1.702e9x), 56.6% closure of Ru's octavalent
+Os2 & 7.895e8x metallic hcp 6s/4f isolation, 56.6% closure of Ru's octavalent
 hcp Ashcroft deficit (-36.737 eV, r_c^crit=0.9766 a0, expanding +0.4164 a0 5p^6 clearance),
 and 7-isotope BEC bounds clearing 4.0e-7 s^-1 in 190,192Os.
 """
@@ -43,6 +43,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -199,20 +200,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -621,27 +608,27 @@ def test_cliffs_pauli_ladders_113mk_ic_m1_hfs_van_vleck_and_hardness() -> None:
 
 
 def test_os2_diatomics_octavalent_hcp_os_1e9_isolation_and_seven_isotope_bec() -> None:
-    """Os2 1.95e7x & FIRST >1e9x metallic hcp 6s/4f isolation (1.702e9x), 192Os diatomics, 56.6% closure of Ru's octavalent hcp Ashcroft deficit (-36.737 eV, r_c^crit=0.9766 a0), expanding >+0.40 a0 5p^6 clearance (+0.4164 a0), and 7-isotope BEC bounds clearing 4.0e-7 s^-1 in 190,192Os."""
+    """Os2 9.48e6x & 7.895e8x metallic hcp 6s/4f isolation, 192Os diatomics, 56.6% closure of Ru's octavalent hcp Ashcroft deficit (-36.737 eV, r_c^crit=0.9766 a0), expanding >+0.40 a0 5p^6 clearance (+0.4164 a0), and 7-isotope BEC bounds clearing 4.0e-7 s^-1 in 190,192Os."""
     _, _, ha192, _ = _os_bare(MASS_192)
     r_os2 = 2.28e-10 / A0
     assert_abs_close(r_os2, 4.3086, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 3.7791) * r_os2)
     s5d = _overlap5s((math.sqrt(27.0) / 1.9352) * r_os2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.2042) * r_os2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.5909) * r_os2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.5909) * r_os2)
     assert_abs_close(s6, 0.6170, abs_tol=5e-4)
     assert_abs_close(s5d, 0.1789, abs_tol=5e-4)
     assert_abs_close(s5p, 0.00917, abs_tol=5e-5)
-    assert_abs_close(s4f, 3.1641e-8, abs_tol=5e-10)
-    assert_abs_close(s6 / s4f, 1.950e7, abs_tol=1e5)
+    assert_abs_close(s4f, 6.5110e-8, abs_tol=5e-10)
+    assert_abs_close(s6 / s4f, 9.477e6, abs_tol=5e4)
 
     a_hcp, c_hcp = 2.7353, 4.3188
     d_nn = math.sqrt(a_hcp**2 / 3.0 + c_hcp**2 / 4.0)
     r_hcp = d_nn * 1e-10 / A0
     s6_m = _overlap6s((math.sqrt(33.0) / 3.7791) * r_hcp)
-    s4f_m = _overlap4s((math.sqrt(21.0) / 0.5909) * r_hcp)
-    assert s6_m / s4f_m > 1.0e9  # FIRST >1 billion-fold metallic 6s/4f core isolation!
-    assert_abs_close(s6_m / s4f_m, 1.702e9, abs_tol=5e6)
+    s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.5909) * r_hcp)
+    assert s6_m / s4f_m > 7.8e8
+    assert_abs_close(s6_m / s4f_m, 7.895e8, abs_tol=5e6)
 
     m192 = MASS_192 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

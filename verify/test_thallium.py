@@ -29,7 +29,7 @@ Ho-like 6.989 us, Tm-like 3.94 ms, neutral 6p 7598.3 vs 7792.7 cm^-1 [97.51%], T
 F_rel>3700, BR -9.35%..-9.42%, FIRST >+9900 T UHF [+9915.04 T], 205Tl2+ 6s +163.10 GHz
 [93.0%], neutral 205Tl 6p1/2 +19.056 GHz [89.42% of 21.311 GHz] & negative 6s^2 core pol.
 -43.17 T), Van Vleck peaks & neutral T_fs, hardness 2.8941 eV & London C6, Langevin
-diamagnetism, Tl2 & HCP alpha-Tl 3.620e16x 6p/4f isolation, +1.5599 a0 5p^6 clearance,
+diamagnetism, Tl2 & HCP alpha-Tl 1.526e16x 6p/4f isolation, +1.5599 a0 5p^6 clearance,
 restored z=1 positive Ashcroft binding (+0.443/+1.048 eV) & 99.39% z=3 V_at, and 100%
 split-statistics bosonic 205,203Tl BEC bounds.
 """
@@ -40,6 +40,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -154,20 +155,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -563,14 +550,14 @@ def test_cliffs_pauli_ladders_ic_m1_terahertz_205_203tl_hfs_van_vleck_and_hardne
 
 
 def test_tl2_diatomics_alpha_tl_quadrillionfold_isolation_jellium_and_bec() -> None:
-    """Tl2 & HCP alpha-Tl / BCC beta-Tl overlaps (FIRST >3e16x 6p/4f isolation), 205Tl diatomics, restored z=1 positive Ashcroft binding (+0.443 / +1.048 eV) & 99.39% z=3 V_at, FIRST >+1.55 a0 5p^6 clearance (+1.5599 / +1.5876 a0), and 100% split-statistics bosonic 205,203Tl BEC bounds."""
+    """Tl2 & HCP alpha-Tl / BCC beta-Tl overlaps (FIRST >1e16x 6p/4f isolation), 205Tl diatomics, restored z=1 positive Ashcroft binding (+0.443 / +1.048 eV) & 99.39% z=3 V_at, FIRST >+1.55 a0 5p^6 clearance (+1.5599 / +1.5876 a0), and 100% split-statistics bosonic 205,203Tl BEC bounds."""
     _, _, ha205, _ = _tl_bare(MASS_205)
     r_tl2 = 3.00e-10 / A0
-    r_out = 3.4076e-10 / A0
+    r_out = math.sqrt(3.4566**2 / 3.0 + 5.5248**2 / 4.0) * 1e-10 / A0
     r_in = 3.4566e-10 / A0
     r_bcc = 3.3619e-10 / A0
     assert_abs_close(r_tl2, 5.6692, abs_tol=5e-4)
-    assert_abs_close(r_out, 6.4394, abs_tol=1e-3)
+    assert_abs_close(r_out, 6.4399, abs_tol=5e-4)
     assert_abs_close(r_in, 6.5320, abs_tol=5e-4)
     assert_abs_close(r_bcc, 6.3531, abs_tol=5e-4)
 
@@ -579,18 +566,18 @@ def test_tl2_diatomics_alpha_tl_quadrillionfold_isolation_jellium_and_bec() -> N
     s6s_a = _overlap6s((math.sqrt(33.0) / r6s) * r_out)
     s5d_a = _overlap5s((math.sqrt(27.0) / r5d) * r_out)
     s5p_a = _overlap5s((math.sqrt(27.0) / r5p) * r_out)
-    s4f_a = _overlap4s((math.sqrt(21.0) / r4f) * r_out)
-    assert s6p_a / s4f_a > 3.0e16  # FIRST ten-quadrillion-fold metallic 6p/4f isolation!
+    s4f_a = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_out)
+    assert s6p_a / s4f_a > 1.0e16  # FIRST ten-quadrillion-fold metallic 6p/4f isolation!
     assert_abs_close(s6p_a, 0.4631, abs_tol=5e-4)
     assert_abs_close(s6s_a, 0.2712, abs_tol=5e-4)
     assert_abs_close(s5d_a, 0.00072, abs_tol=5e-5)
     assert_abs_close(s5p_a, 1.024e-6, abs_tol=5e-8)
-    assert_abs_close(s6p_a / s4f_a, 3.620e16, abs_tol=3e14)
-    assert_abs_close(s6s_a / s4f_a, 2.120e16, abs_tol=2e14)
+    assert_abs_close(s6p_a / s4f_a, 1.526e16, abs_tol=2e14)
+    assert_abs_close(s6s_a / s4f_a, 8.936e15, abs_tol=1e14)
 
     s6p_b = _overlap6s((math.sqrt(33.0) / r6p) * r_bcc)
-    s4f_b = _overlap4s((math.sqrt(21.0) / r4f) * r_bcc)
-    assert_abs_close(s6p_b / s4f_b, 1.835e16, abs_tol=2e14)
+    s4f_b = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_bcc)
+    assert_abs_close(s6p_b / s4f_b, 7.753e15, abs_tol=1e14)
 
     m205 = MASS_205 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

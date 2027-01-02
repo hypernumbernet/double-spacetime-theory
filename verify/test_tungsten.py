@@ -26,7 +26,7 @@ F-like 39.52 ps, FIRST >3M cm^-1 Na-like 3p, FIRST <2.5 ns Cl-like 2.484 ns, FIR
 <10 us Ag-like 9.98 us), pure-dipole 183W HFS (FIRST >+100% Cs-like Dirac doubling
 +104.05%, -6.3635% BR, 38.09 GHz F=1-0, 8.82x 6p boost, FIRST >+5800 T UHF +5845.92 T,
 88.4% 5s/6s neutral cancellation), 855k/228k/59.9k K p^5 Van Vleck peaks, hardness
-3.5239 eV & London C6, sextuple W2 & 2.587e8-fold bcc 6s/4f isolation, 82% closure of
+3.5239 eV & London C6, sextuple W2 & 1.218e8-fold bcc 6s/4f isolation, 82% closure of
 Mo's hexavalent bcc Ashcroft deficit (-4.693 eV, 0.03% volume lock at 8.90 eV,
 tightest +0.3256 a0 5p^6 clearance), and 5-isotope BEC bounds.
 """
@@ -37,6 +37,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -148,20 +149,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -503,25 +490,25 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_hardness() -> None:
 
 
 def test_sextuple_w2_diatomics_hexavalent_bcc_w_and_five_isotope_bec() -> None:
-    """Sextuple W2 2.457e5x & bcc 2.587e8x 6s/4f isolation, 184W diatomics, 82% closure of Mo's hexavalent bcc Ashcroft deficit (-4.693 eV, 0.03% volume lock at 8.90 eV), +0.3256 a0 5p^6 clearance, and 4-boson/1-fermion BEC bounds."""
+    """Sextuple W2 1.273e5x & bcc 1.218e8x 6s/4f isolation, 184W diatomics, 82% closure of Mo's hexavalent bcc Ashcroft deficit (-4.693 eV, 0.03% volume lock at 8.90 eV), +0.3256 a0 5p^6 clearance, and 4-boson/1-fermion BEC bounds."""
     _, _, ha184, _ = _w_bare(MASS_184)
     r_w2 = 2.048e-10 / A0
     assert_abs_close(r_w2, 3.8702, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.0668) * r_w2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.0870) * r_w2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.3097) * r_w2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.6450) * r_w2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6450) * r_w2)
     assert_abs_close(s6, 0.6968, abs_tol=5e-4)
     assert_abs_close(s5d, 0.3070, abs_tol=5e-4)
     assert_abs_close(s5p, 0.04293, abs_tol=5e-5)
-    assert_abs_close(s4f, 2.8357e-6, abs_tol=5e-8)
-    assert_abs_close(s6 / s4f, 2.457e5, abs_tol=1e3)
+    assert_abs_close(s4f, 5.4738e-6, abs_tol=5e-8)
+    assert_abs_close(s6 / s4f, 1.273e5, abs_tol=1e3)
 
     r_bcc = (3.1652 * math.sqrt(3.0) / 2.0) * 1e-10 / A0
     s6_m = _overlap6s((math.sqrt(33.0) / 4.0668) * r_bcc)
-    s4f_m = _overlap4s((math.sqrt(21.0) / 0.6450) * r_bcc)
-    assert s6_m / s4f_m > 2.5e8
-    assert_abs_close(s6_m / s4f_m, 2.587e8, abs_tol=2e6)
+    s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6450) * r_bcc)
+    assert s6_m / s4f_m > 1.2e8
+    assert_abs_close(s6_m / s4f_m, 1.218e8, abs_tol=2e6)
 
     m184 = MASS_184 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

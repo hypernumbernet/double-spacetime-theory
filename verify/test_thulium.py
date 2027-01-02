@@ -34,7 +34,7 @@ FIRST >8x 6p1/2 boost 8.10x, 1.01% zero-parameter neutral A(2F7/2)=-377.91 vs
 -374.13766 MHz, FIRST >+3600 T UHF contact field +3656.67 T), largest
 paramagnetic-neutral upward magnetic jump (4.00 -> 7.00 mu_B, 16 sublevels),
 610k/155k/36k K p^5 Van Vleck peaks, FIRST >3.0 eV lanthanide hardness
-(3.0762 eV) & London C6 (1725.4), 1.78e6-fold 6s/4f overlap separation in Tm2,
+(3.0762 eV) & London C6 (1725.4), 8.88e5-fold 6s/4f overlap separation in Tm2,
 zero-parameter hcp z=2/3/4/5 Ashcroft jellium capturing ambient volume (29.12
 vs 30.10 A^3), automatic Er->Tm cohesion plunge (+4.338 -> +3.833 eV), deeply
 unbound z=4 4f-core (-4.024 eV), record +0.5223 a0 trivalent 5p^6 clearance,
@@ -47,6 +47,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -155,20 +156,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -576,20 +563,20 @@ def test_cliffs_pauli_ladders_ic_clock_m1_hfs_van_vleck_and_hardness() -> None:
 
 
 def test_dimers_hcp_cohesion_plunge_0p5223_clearance_and_bosonic_169tm_bec() -> None:
-    """Tm2 1.78e6-fold 6s/4f separation, rotors, hcp Ashcroft jellium (29.12 vs 30.10 A^3, automatic Er->Tm cohesion plunge +4.338->+3.833 eV, -4.024 eV z=4 4f-core), record +0.5223 a0 trivalent 5p^6 clearance, and bosonic 169Tm BEC bounds."""
+    """Tm2 8.88e5-fold 6s/4f separation, rotors, hcp Ashcroft jellium (29.12 vs 30.10 A^3, automatic Er->Tm cohesion plunge +4.338->+3.833 eV, -4.024 eV z=4 4f-core), record +0.5223 a0 trivalent 5p^6 clearance, and bosonic 169Tm BEC bounds."""
     _, _, ha169, _ = _tm169()
     r_tm2 = 2.94e-10 / A0
     assert_abs_close(r_tm2, 5.5558, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.8879) * r_tm2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.7455) * r_tm2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.5621) * r_tm2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.8404) * r_tm2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.8404) * r_tm2)
     assert_abs_close(s6, 0.6185, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2442, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0097, abs_tol=5e-4)
-    assert_abs_close(s4f, 3.4835e-7, abs_tol=2e-8)
-    assert s6 / s4f > 1.75e6 and s5d / s4f > 7.0e5
-    assert_abs_close(s6 / s4f, 1775390.0, abs_tol=2500.0)
+    assert_abs_close(s4f, 6.9645e-7, abs_tol=2e-8)
+    assert s6 / s4f > 8.8e5 and s5d / s4f > 3.5e5
+    assert_abs_close(s6 / s4f, 888014.0, abs_tol=1500.0)
 
     m169 = MASS_169 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

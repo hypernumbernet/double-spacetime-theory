@@ -25,7 +25,7 @@ M1 lifetimes (FIRST dual >10M cm^-1/<1 nm B- & F-like, FIRST <50 ps F-like 47.71
 FIRST <10 us I-like 9.63 us), 181Ta HFS (+99.35% Dirac, FIRST <-6.0% BR -6.0315%,
 FIRST sub-mm 395.91 GHz [0.7572 mm] Cs-like 6s line, 8.64x 6p boost, FIRST >+5300 T
 UHF +5359.64 T, 90.5% 5s/6s neutral cancellation), 800k/210k/54k K p^5 Van Vleck
-peaks, hardness 3.6104 eV & London C6, 2.087e8-fold bcc 6s/4f isolation & P,T-odd
+peaks, hardness 3.6104 eV & London C6, 9.869e7-fold bcc 6s/4f isolation & P,T-odd
 TaN/TaO+ rotors, zero-parameter bcc Ashcroft jellium spontaneous z=4->5 pentavalent
 transition (E_coh^all(z=5)=+7.352 > +4.940 eV, 90.8% of Kittel 8.10 eV, +0.3279 a0
 5p^6 clearance), and bosonic 181Ta / isomeric fermionic 180mTa BEC bounds.
@@ -37,6 +37,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -139,20 +140,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -489,25 +476,25 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_hardness() -> None:
 
 
 def test_dimers_tan_tao_plus_spontaneous_pentavalent_bcc_and_isomer_bec() -> None:
-    """Ta2 3.369e6x & bcc 2.087e8x 6s/4f isolation, P,T-odd TaN/TaO+ rotors, zero-parameter bcc Ashcroft jellium spontaneous z=4->5 pentavalent transition (E_coh^all(z=5)=+7.352 > +4.940 eV, 90.8% of Kittel 8.10 eV), +0.3279 a0 5p^6 clearance, and bosonic 181Ta / isomeric fermionic 180mTa BEC bounds."""
+    """Ta2 1.675e6x & bcc 9.869e7x 6s/4f isolation, P,T-odd TaN/TaO+ rotors, zero-parameter bcc Ashcroft jellium spontaneous z=4->5 pentavalent transition (E_coh^all(z=5)=+7.352 > +4.940 eV, 90.8% of Kittel 8.10 eV), +0.3279 a0 5p^6 clearance, and bosonic 181Ta / isomeric fermionic 180mTa BEC bounds."""
     _, _, ha181, _ = _ta_bare(MASS_181)
     r_ta2 = 2.433e-10 / A0
     assert_abs_close(r_ta2, 4.5977, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.1946) * r_ta2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.2425) * r_ta2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.3719) * r_ta2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.6774) * r_ta2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6774) * r_ta2)
     assert_abs_close(s6, 0.6353, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2349, abs_tol=5e-4)
     assert_abs_close(s5p, 0.01656, abs_tol=5e-5)
-    assert_abs_close(s4f, 1.8857e-7, abs_tol=5e-9)
-    assert_abs_close(s6 / s4f, 3.369e6, abs_tol=1e4)
+    assert_abs_close(s4f, 3.7940e-7, abs_tol=5e-9)
+    assert_abs_close(s6 / s4f, 1.675e6, abs_tol=1e4)
 
     r_bcc = (3.3013 * math.sqrt(3.0) / 2.0) * 1e-10 / A0
     s6_m = _overlap6s((math.sqrt(33.0) / 4.1946) * r_bcc)
-    s4f_m = _overlap4s((math.sqrt(21.0) / 0.6774) * r_bcc)
-    assert s6_m / s4f_m > 2.0e8
-    assert_abs_close(s6_m / s4f_m, 2.087e8, abs_tol=2e6)
+    s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6774) * r_bcc)
+    assert s6_m / s4f_m > 9.8e7
+    assert_abs_close(s6_m / s4f_m, 9.869e7, abs_tol=1e6)
 
     m181 = MASS_181 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

@@ -34,7 +34,7 @@ monoisotopic 165Ho HFS (+78.35% Dirac boost, FIRST <-4.3% Breit-Rosenthal
 >+2900 T UHF contact field (+2931.64 T) & positive bare-4f^11 (+0.57 T),
 neutral 9.00 mu_B -> trivalent 10.00 mu_B magnetic inversion, 530k/130k/29k K
 p^5 Van Vleck peaks, hardness (2.8417 eV) & London C6 (2105.1), FIRST >750k-fold
-6s/4f overlap separation in Ho2 (7.96e5), zero-parameter hcp z=2/3/4/5 Ashcroft
+6s/4f overlap separation in Ho2 (4.04e5), zero-parameter hcp z=2/3/4/5 Ashcroft
 jellium achieving 0.14% all-core volume match (31.17 vs 31.13 A^3), trivalent
 hcp Ho cohesion (+3.769 vs 3.14 eV), near-extinct z=4 (+0.446 eV), +0.4785 a0
 5p^6 clearance behind 103 GPa oF16 delay, and monoisotopic 165Ho bosonic
@@ -47,6 +47,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -155,20 +156,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -540,20 +527,20 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_hcp_z3_volume_match_z4_extinction_and_165ho_bosonic_bec_bounds() -> None:
-    """Ho2 FIRST >750k-fold 6s/4f separation (7.96e5), rotors, hcp Ashcroft jellium achieving 0.14% all-core volume match (31.17 vs 31.13 A^3), trivalent cohesion (+3.769 vs 3.14 eV), near-extinct z=4 (+0.446 eV), +0.4785 a0 clearance, and 165Ho bosonic BEC bounds."""
+    """Ho2 FIRST >400k-fold 6s/4f separation (4.04e5), rotors, hcp Ashcroft jellium achieving 0.14% all-core volume match (31.17 vs 31.13 A^3), trivalent cohesion (+3.769 vs 3.14 eV), near-extinct z=4 (+0.446 eV), +0.4785 a0 clearance, and 165Ho bosonic BEC bounds."""
     _, _, ha165, _ = _ho165()
     r_ho2 = 2.98e-10 / A0
     assert_abs_close(r_ho2, 5.6314, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.9701) * r_ho2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.7561) * r_ho2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.6045) * r_ho2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.8828) * r_ho2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.8828) * r_ho2)
     assert_abs_close(s6, 0.6199, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2373, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0110, abs_tol=5e-4)
-    assert_abs_close(s4f, 7.7914e-7, abs_tol=2e-8)
-    assert s6 / s4f > 7.5e5 and s5d / s4f > 3.0e5
-    assert_abs_close(s6 / s4f, 795681.0, abs_tol=1200.0)
+    assert_abs_close(s4f, 1.5357e-6, abs_tol=3e-8)
+    assert s6 / s4f > 4.0e5 and s5d / s4f > 1.5e5
+    assert_abs_close(s6 / s4f, 403694.0, abs_tol=800.0)
 
     m165 = MASS_165 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

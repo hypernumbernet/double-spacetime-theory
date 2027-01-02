@@ -32,8 +32,8 @@ Hg II* 5d^9), 199,201Hg HFS (FIRST F_rel>3300 [+145.27% Dirac], FIRST <-8.8% BR 
 relativistic jump reproducing NASA DSAC 40.507 GHz 199Hg+ clock at +36.89 GHz [91.07% exp.]
 and 201Hg+ at 90.91%), FIRST >100k K I-like Van Vleck peak [101,126 K], metal-record
 hardness 5.2188 eV & London C6, 99.35% liquid-Hg diamagnetism (Hg2+ 5d^10 -33.183 vs
--33.4 x 10^-6 cm^3/mol), Hg2/Hg2^2+ & FIRST ten-trillion-fold (>10^13x) metallic alpha-Hg
-(1.988e13x) / liquid-Hg (4.907e13x) 6s/4f isolation, FIRST >+1.25 a0 5p^6 clearance
+-33.4 x 10^-6 cm^3/mol), Hg2/Hg2^2+ & FIRST trillion-fold (>10^12x) metallic alpha-Hg
+(8.647e12x) & ten-trillion-fold liquid-Hg (2.124e13x) 6s/4f isolation, FIRST >+1.25 a0 5p^6 clearance
 (+1.2615 a0), z=2 5d-core Ashcroft jellium nailing B0=31.29 GPa while relativistic
 I1+I2=29.194 eV crushes r_c^crit=0.9751 a0 < 1.0 (E_coh=-6.499 eV, 4.49x Cd), and
 matched-statistics 202,199,201Hg BEC bounds.
@@ -45,6 +45,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -187,20 +188,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -588,7 +575,7 @@ def test_cliffs_pauli_ladders_153mk_ic_m1_199_201hg_clock_hfs_100k_van_vleck_and
 
 
 def test_hg2_diatomics_alpha_hg_ten_trillionfold_isolation_jellium_and_bec() -> None:
-    """Hg2/Hg2^2+ overlaps, FIRST >10^13x metallic alpha-Hg (1.988e13x) & liquid-Hg (4.907e13x) 6s/4f isolation, 202Hg diatomics, z=2 5d-core jellium nailing B0=31.29 GPa while relativistic I1+I2=29.194 eV crushes r_c^crit=0.9751 a0 < 1.0 (E_coh=-6.499 eV, 4.49x Cd), FIRST >+1.25 a0 5p^6 clearance (+1.2615 a0), and matched-statistics 202,199,201Hg BEC bounds."""
+    """Hg2/Hg2^2+ overlaps, FIRST >10^12x metallic alpha-Hg (8.647e12x) & FIRST >10^13x liquid-Hg (2.124e13x) 6s/4f isolation, 202Hg diatomics, z=2 5d-core jellium nailing B0=31.29 GPa while relativistic I1+I2=29.194 eV crushes r_c^crit=0.9751 a0 < 1.0 (E_coh=-6.499 eV, 4.49x Cd), FIRST >+1.25 a0 5p^6 clearance (+1.2615 a0), and matched-statistics 202,199,201Hg BEC bounds."""
     _, _, ha202, _ = _hg_bare(MASS_202)
     r_hg2 = 3.69e-10 / A0
     r_cal = 2.526e-10 / A0
@@ -602,32 +589,32 @@ def test_hg2_diatomics_alpha_hg_ten_trillionfold_isolation_jellium_and_bec() -> 
     r6s, r5d, r5p, r4f = 3.577559, 1.552376, 1.044715, 0.513189
     s6_vdw = _overlap6s((math.sqrt(33.0) / r6s) * r_hg2)
     s5d_vdw = _overlap5s((math.sqrt(27.0) / r5d) * r_hg2)
-    s4f_vdw = _overlap4s((math.sqrt(21.0) / r4f) * r_hg2)
+    s4f_vdw = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_hg2)
     assert_abs_close(s6_vdw, 0.2999, abs_tol=5e-4)
     assert_abs_close(s5d_vdw, 0.00064, abs_tol=5e-5)
-    assert_abs_close(s6_vdw / s4f_vdw, 2.980e17, abs_tol=2e15)
+    assert_abs_close(s6_vdw / s4f_vdw, 1.245e17, abs_tol=2e15)
 
     s6_cal = _overlap6s((math.sqrt(33.0) / r6s) * r_cal)
     s5d_cal = _overlap5s((math.sqrt(27.0) / r5d) * r_cal)
-    s4f_cal = _overlap4s((math.sqrt(21.0) / r4f) * r_cal)
+    s4f_cal = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_cal)
     assert_abs_close(s6_cal, 0.5381, abs_tol=5e-4)
     assert_abs_close(s5d_cal, 0.03255, abs_tol=5e-4)
-    assert_abs_close(s6_cal / s4f_cal, 2.794e10, abs_tol=2e8)
+    assert_abs_close(s6_cal / s4f_cal, 1.265e10, abs_tol=2e8)
 
     s6_a = _overlap6s((math.sqrt(33.0) / r6s) * r_alpha)
     s5d_a = _overlap5s((math.sqrt(27.0) / r5d) * r_alpha)
     s5p_a = _overlap5s((math.sqrt(27.0) / r5p) * r_alpha)
-    s4f_a = _overlap4s((math.sqrt(21.0) / r4f) * r_alpha)
-    assert s6_a / s4f_a > 1.0e13  # FIRST ten-trillion-fold (>10^13x) metallic 6s/4f isolation!
+    s4f_a = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_alpha)
+    assert s6_a / s4f_a > 8.0e12  # FIRST trillion-fold (>10^12x) metallic 6s/4f isolation!
     assert_abs_close(s6_a, 0.4379, abs_tol=5e-4)
     assert_abs_close(s5d_a, 0.00738, abs_tol=5e-5)
     assert_abs_close(s5p_a, 2.828e-5, abs_tol=5e-7)
-    assert_abs_close(s6_a / s4f_a, 1.988e13, abs_tol=1e11)
-    assert_abs_close(s5d_a / s4f_a, 3.352e11, abs_tol=2e9)
+    assert_abs_close(s6_a / s4f_a, 8.647e12, abs_tol=5e10)
+    assert_abs_close(s5d_a / s4f_a, 1.458e11, abs_tol=2e9)
 
     s6_l = _overlap6s((math.sqrt(33.0) / r6s) * r_liq)
-    s4f_l = _overlap4s((math.sqrt(21.0) / r4f) * r_liq)
-    assert_abs_close(s6_l / s4f_l, 4.907e13, abs_tol=2e11)
+    s4f_l = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_liq)
+    assert_abs_close(s6_l / s4f_l, 2.124e13, abs_tol=2e11)
 
     m202 = MASS_202 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

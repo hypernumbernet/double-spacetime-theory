@@ -29,7 +29,7 @@ FIRST >400k cm^-1 / >750k K Se-like IC inversions, 4c DCB M1 lifetimes
 -5.4509%/-5.4572%, FIRST sub-mm >300 GHz terahertz-band Cs 6s lines
 300.05 GHz / 0.9992 mm & 399.23 GHz / 0.7509 mm, 8.31x 6p boost, FIRST
 >+4400 T UHF contact field +4468.93 T), 700k/180k/44k K p^5 Van Vleck peaks,
-hardness plunge 2.5935 eV (bound Lu- 0.23882 eV) & London C6, 5.680e7-fold
+hardness plunge 2.5935 eV (bound Lu- 0.23882 eV) & London C6, 2.718e7-fold
 6s/4f isolation in Lu2, zero-parameter hcp Ashcroft jellium spontaneous
 trivalent rebound (E_coh^4f(z=3)=+6.531 > +3.142 eV, completing all 14
 lanthanides Ce->Lu, record trivalent +0.5766 a0 5p^6 clearance), and
@@ -42,6 +42,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -151,20 +152,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -517,20 +504,20 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_hardness() -> None:
 
 
 def test_dimers_hcp_trivalent_rebound_0p5766_clearance_and_bosonic_175lu_bec() -> None:
-    """Lu2 5.680e7-fold 6s/4f isolation, rotors, zero-parameter hcp Ashcroft jellium spontaneous trivalent rebound (E_coh^4f(z=3)=+6.531 > +3.142 eV, completing 14-element Ce->Lu unification), record trivalent +0.5766 a0 5p^6 clearance, and 175/176Lu BEC bounds."""
+    """Lu2 2.718e7-fold 6s/4f isolation, rotors, zero-parameter hcp Ashcroft jellium spontaneous trivalent rebound (E_coh^4f(z=3)=+6.531 > +3.142 eV, completing 14-element Ce->Lu unification), record trivalent +0.5766 a0 5p^6 clearance, and 175/176Lu BEC bounds."""
     _, _, ha175, _ = _lu_bare(MASS_175)
     r_lu2 = 3.07e-10 / A0
     assert_abs_close(r_lu2, 5.8015, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.5509) * r_lu2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.7437) * r_lu2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.5228) * r_lu2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.7619) * r_lu2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.7619) * r_lu2)
     assert_abs_close(s6, 0.5620, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2134, abs_tol=5e-4)
     assert_abs_close(s5p, 0.004853, abs_tol=5e-5)
-    assert_abs_close(s4f, 9.8934e-9, abs_tol=2e-10)
-    assert s6 / s4f > 5.6e7 and s5d / s4f > 2.1e7
-    assert_abs_close(s6 / s4f, 5.680e7, abs_tol=2e5)
+    assert_abs_close(s4f, 2.0674e-8, abs_tol=3e-10)
+    assert s6 / s4f > 2.7e7 and s5d / s4f > 1.0e7
+    assert_abs_close(s6 / s4f, 2.718e7, abs_tol=1e5)
 
     m175 = MASS_175 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

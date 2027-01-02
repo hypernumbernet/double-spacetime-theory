@@ -29,7 +29,7 @@ FIRST <300 us I-like, FIRST visible-orange 612.98 nm/<30 ms Cs-like 6p), FIRST
 field (+1711.88 T) + L=0 neutral Eu I (+11.84 T), pure-spin 7 mu_B (sqrt(63)=7.9373
 mu_B) & Eu3+ J=0 Van Vleck paramagnetism (chi_VV(0)=5637.6e-6, mu_eff(300 K)=3.2578
 mu_B), all-three-shell p^5 Van Vleck records (396,784 / 94,110 / 17,775.1 K),
-hardness (2.7772 eV) & London C6 (2517.7), 3.77e6-fold 6s/4f overlap separation
+hardness (2.7772 eV) & London C6 (2517.7), 1.87e6-fold 6s/4f overlap separation
 in van der Waals Eu2, zero-parameter bcc/hcp z=2/3/4/5 Ashcroft jellium proving
 trivalent 4f-core unbinding (-0.446 eV) and all-core inversion to divalent bcc Eu
 (+4.746 vs +4.286 eV, z=2 4f-core +2.166 eV, B0=14.60 GPa, +0.6945 a0 5p^6
@@ -43,6 +43,7 @@ import math
 import numpy as np
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -147,20 +148,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -531,21 +518,21 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_bcc_divalent_collapse_of_trivalency_and_dual_boson_bec_bounds() -> None:
-    """Eu2 3.77e6-fold 6s/4f separation, rotors, bcc Ashcroft jellium proving z=3 4f-core unbinding (-0.446 eV) & all-core z=2 inversion, dual-boson 151,153Eu BEC."""
+    """Eu2 1.87e6-fold 6s/4f separation, rotors, bcc Ashcroft jellium proving z=3 4f-core unbinding (-0.446 eV) & all-core z=2 inversion, dual-boson 151,153Eu BEC."""
     _, _, ha153, _ = _eu153()
     r_eu2 = 3.60e-10 / A0
     assert_abs_close(r_eu2, 6.8030, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 5.1533) * r_eu2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.8062) * r_eu2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.7012) * r_eu2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.9912) * r_eu2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.9912) * r_eu2)
     assert_abs_close(s6, 0.5437, abs_tol=5e-4)
     assert_abs_close(s5d, 0.1271, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0028, abs_tol=5e-4)
-    assert_abs_close(s4f, 1.441e-7, abs_tol=2e-9)
-    assert s6 / s4f > 3.7e6 and s5d / s4f > 8.8e5
-    assert_abs_close(s6 / s4f, 3772227.0, abs_tol=5000.0)
-    assert_abs_close(s5d / s4f, 881859.0, abs_tol=2000.0)
+    assert_abs_close(s4f, 2.915e-7, abs_tol=3e-9)
+    assert s6 / s4f > 1.8e6 and s5d / s4f > 4.3e5
+    assert_abs_close(s6 / s4f, 1865600.0, abs_tol=3000.0)
+    assert_abs_close(s5d / s4f, 436138.0, abs_tol=1500.0)
 
     m153 = M_EU153_U * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

@@ -44,7 +44,7 @@ shift [+924.585], 209Bi HFS (FIRST <-10%..-10.5% BR, GSI ESR 1s/2s 101.93%/
 >+2 kT Au-like UHF [+2055.58 T], Bi+ 3P1 sign flip -1869.79 MHz, and 82.25%
 neutral 209Bi UHF contact constant -367.61 vs -446.937 MHz), hardness reversal
 (3.1716 eV), pyramidal BiH3 (90.48 deg), alpha-Bi A7 FIRST quintillion-fold
-(>10^18x) 6p/4f isolation [3.644e18x] & FIRST >+1.90 a0 5p^6 clearance
+(>10^18x) 6p/4f isolation [1.510e18x] & FIRST >+1.90 a0 5p^6 clearance
 [+1.9408 a0], Ashcroft z=3 A7-unbinding vs BCC Bi-V selection (+2.956 vs SC
 +1.790 eV, z=5 crushed -11.756 eV), and monoisotopic 209Bi BEC bounds.
 """
@@ -56,6 +56,7 @@ import math
 import numpy as np
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -182,20 +183,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -675,7 +662,7 @@ def test_cliffs_pauli_ladders_triple_6p_ic_m1_209bi_hfs_van_vleck_and_hardness()
 
 
 def test_bi2_bih3_alpha_bi_quintillionfold_isolation_jellium_and_bec() -> None:
-    """Bi2, alpha-Bi A7 (FIRST >10^18x [3.644e18x] interlayer 6p/4f isolation!), BCC Bi-V, pyramidal BiH3 (90.48 deg), Ashcroft z=3 A7-unbinding vs BCC Bi-V selection (+2.956 vs SC +1.790 eV, z=5 crushed -11.756 eV), FIRST >+1.90 a0 5p^6 clearance (+1.9408 a0), and monoisotopic 209Bi 100% split-statistics BEC bounds."""
+    """Bi2, alpha-Bi A7 (FIRST >10^18x [1.510e18x] interlayer 6p/4f isolation!), BCC Bi-V, pyramidal BiH3 (90.48 deg), Ashcroft z=3 A7-unbinding vs BCC Bi-V selection (+2.956 vs SC +1.790 eV, z=5 crushed -11.756 eV), FIRST >+1.90 a0 5p^6 clearance (+1.9408 a0), and monoisotopic 209Bi 100% split-statistics BEC bounds."""
     _, _, ha209, _ = _bi_bare(MASS_209)
     r6p, r6s, r5d, r5p, r4f = 3.295309, 2.707401, 1.291685, 0.9539, 0.468580
     r_d1 = 3.071e-10 / A0
@@ -685,22 +672,22 @@ def test_bi2_bih3_alpha_bi_quintillionfold_isolation_jellium_and_bec() -> None:
 
     s6p_d2 = _overlap6s((math.sqrt(33.0) / r6p) * r_d2)
     s6s_d2 = _overlap6s((math.sqrt(33.0) / r6s) * r_d2)
-    s4f_d2 = _overlap4s((math.sqrt(21.0) / r4f) * r_d2)
+    s4f_d2 = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_d2)
     assert s6p_d2 / s4f_d2 > 1.0e18  # FIRST quintillion-fold (>10^18x) 6p/4f isolation!
-    assert_abs_close(s6p_d2 / s4f_d2, 3.644e18, abs_tol=3e16)
-    assert_abs_close(s6s_d2 / s4f_d2, 1.872e18, abs_tol=2e16)
+    assert_abs_close(s6p_d2 / s4f_d2, 1.510e18, abs_tol=2e16)
+    assert_abs_close(s6s_d2 / s4f_d2, 7.759e17, abs_tol=1e16)
 
     s6p_d1 = _overlap6s((math.sqrt(33.0) / r6p) * r_d1)
-    s4f_d1 = _overlap4s((math.sqrt(21.0) / r4f) * r_d1)
-    assert_abs_close(s6p_d1 / s4f_d1, 3.019e15, abs_tol=3e13)
+    s4f_d1 = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_d1)
+    assert_abs_close(s6p_d1 / s4f_d1, 1.283e15, abs_tol=2e13)
 
     s6p_bcc = _overlap6s((math.sqrt(33.0) / r6p) * r_bcc)
-    s4f_bcc = _overlap4s((math.sqrt(21.0) / r4f) * r_bcc)
-    assert_abs_close(s6p_bcc / s4f_bcc, 9.025e16, abs_tol=8e14)
+    s4f_bcc = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_bcc)
+    assert_abs_close(s6p_bcc / s4f_bcc, 3.787e16, abs_tol=5e14)
 
     s6p_2 = _overlap6s((math.sqrt(33.0) / r6p) * r_bi2)
-    s4f_2 = _overlap4s((math.sqrt(21.0) / r4f) * r_bi2)
-    assert_abs_close(s6p_2 / s4f_2, 5.643e12, abs_tol=5e10)
+    s4f_2 = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_bi2)
+    assert_abs_close(s6p_2 / s4f_2, 2.470e12, abs_tol=3e10)
 
     # Exact rigid-rotor constants for 209Bi diatomics and pyramidal BiH3 (90.48 deg)
     m209 = MASS_209 * CD.u_amu

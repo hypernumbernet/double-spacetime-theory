@@ -31,7 +31,7 @@ IC inversion in Se-like Gd XXXI (393,632 K), 155,157Gd HFS (FIRST >+68% Dirac
 boost +68.36%, FIRST <-3.65% Breit--Rosenthal -3.6772%/-3.6882%), UHF contact
 fields (+1988.26 T Gd^9+, negative -11.50 T Gd^3+, cancelled +2.40 T Gd I),
 coupled Gd I ^9D^o_2 vs pure-spin Gd^3+ 7 mu_B magnetism, 420k/100k/20k K p^5
-Van Vleck records, hardness (2.9689 eV) & London C6 (2018.2), 3.03e5-fold 6s/4f
+Van Vleck records, hardness (2.9689 eV) & London C6 (2018.2), 1.56e5-fold 6s/4f
 overlap separation in covalent Gd2, zero-parameter hcp z=2/3/4/5 Ashcroft
 jellium proving the +3.78 eV revival of trivalent hcp Gd (+3.336 eV 4f-core,
 B0=40.02 GPa vs 38.3 GPa, +0.4130 a0 5p^6 clearance), and seven-isotope
@@ -45,6 +45,7 @@ import math
 import numpy as np
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -161,20 +162,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -536,21 +523,21 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_hcp_trivalent_revival_and_seven_isotope_boson_fermion_bec_bounds() -> None:
-    """Gd2 3.03e5-fold 6s/4f separation, rotors, hcp Ashcroft jellium proving z=3 revival (+3.336 eV 4f-core, B0=40.02 GPa), and 7-isotope BEC."""
+    """Gd2 1.56e5-fold 6s/4f separation, rotors, hcp Ashcroft jellium proving z=3 revival (+3.336 eV 4f-core, B0=40.02 GPa), and 7-isotope BEC."""
     _, _, ha158, _ = _gd158()
     r_gd2 = 2.90e-10 / A0
     assert_abs_close(r_gd2, 5.4802, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.8582) * r_gd2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.7893) * r_gd2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.6753) * r_gd2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.8991) * r_gd2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.8991) * r_gd2)
     assert_abs_close(s6, 0.6220, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2653, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0203, abs_tol=5e-4)
-    assert_abs_close(s4f, 2.056e-6, abs_tol=2e-8)
-    assert s6 / s4f > 3.0e5 and s5d / s4f > 1.25e5
-    assert_abs_close(s6 / s4f, 302544.0, abs_tol=500.0)
-    assert_abs_close(s5d / s4f, 129020.0, abs_tol=300.0)
+    assert_abs_close(s4f, 3.990e-6, abs_tol=3e-8)
+    assert s6 / s4f > 1.5e5 and s5d / s4f > 6.6e4
+    assert_abs_close(s6 / s4f, 155894.0, abs_tol=400.0)
+    assert_abs_close(s5d / s4f, 66481.0, abs_tol=250.0)
 
     m158 = MASSES_U[158] * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

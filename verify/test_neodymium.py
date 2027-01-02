@@ -25,8 +25,8 @@ Ag-like [Nd XIV*], FIRST UV-C <280 nm I-like [Nd VIII], FIRST <0.25 s Cs-like 6p
 Nd VI 4f^1/5d^1/6p^1), FIRST >250,000 K quarter-million-kelvin IC inversion in Se-like
 Nd XXVII & FIRST >3.0 eV zeta_5p in Te-like Nd IX, 143,145Nd HFS (FIRST <-2.9% Breit--Rosenthal
 -2.902%/-2.917%/-2.961%) & neutral UHF contact-field reversal (-18.76 to +3.26 T), all-three-shell
-Van Vleck records (5p^5 >11,000 K: 11,441.6 K), hardness (2.7136 eV) & London C6, 7410-fold 6s/4f
-& 3220-fold 5d/4f overlap separation in Nd2, zero-parameter hcp/dhcp z=3/z=4/z=5 Ashcroft
+Van Vleck records (5p^5 >11,000 K: 11,441.6 K), hardness (2.7136 eV) & London C6, 4146-fold 6s/4f
+& 1802-fold 5d/4f overlap separation in Nd2, zero-parameter hcp/dhcp z=3/z=4/z=5 Ashcroft
 jellium explaining continuous 113 GPa alpha-U metallization without volume collapse (z=4 deep
 unbinding -1.492 eV, 2.25x wider 5p^6 margin +0.2278 a0, z=3 4f cohesion +0.250 eV), and
 7-isotope boson--fermion Nd BEC bounds.
@@ -39,6 +39,7 @@ import math
 import numpy as np
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -173,20 +174,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -520,19 +507,19 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_dhcp_continuous_113gpa_alpha_u_and_7isotope_bec_bounds() -> None:
-    """Nd2 7410x 6s/4f & 3220x 5d/4f overlap separation, rotors, z=3/z=4/z=5 hcp jellium explaining continuous 113 GPa alpha-U, 7-isotope BEC."""
+    """Nd2 4146x 6s/4f & 1802x 5d/4f overlap separation, rotors, z=3/z=4/z=5 hcp jellium explaining continuous 113 GPa alpha-U, 7-isotope BEC."""
     _, _, ha142, _ = _nd142()
     r_nd2 = 2.90e-10 / A0
     assert_abs_close(r_nd2, 5.4802, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 5.3137) * r_nd2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.8784) * r_nd2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.7883) * r_nd2)
-    s4f = _overlap4s((math.sqrt(21.0) / 1.1077) * r_nd2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 1.1077) * r_nd2)
     assert_abs_close(s6, 0.6626, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2880, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0334, abs_tol=5e-4)
-    assert_abs_close(s4f, 0.000089, abs_tol=5e-6)
-    assert s6 / s4f > 7400.0 and s5d / s4f > 3200.0
+    assert_abs_close(s4f, 0.000160, abs_tol=5e-6)
+    assert s6 / s4f > 4100.0 and s5d / s4f > 1800.0
 
     m142 = M_ND142_U * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

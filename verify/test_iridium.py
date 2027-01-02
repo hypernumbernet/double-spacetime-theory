@@ -29,7 +29,7 @@ Br-like, <40 nm I-like, <80 nm/<30 us Ho-like 26.10 us, >15k cm^-1/<650 nm/<25 m
 5d^1), twin-boson 191,193Ir HFS (FIRST F_rel>2400 [+122.42% Dirac], FIRST <-7.5% BR
 [-7.5249%/-7.5310%], Q-band 43.70/47.47 GHz lines, 9.4736x 6p boost, FIRST >+7400 T UHF
 [+7421.03 T], 85.69% neutral 5s/6s cancellation [-35.93 T]), FIRST >1 MK Cl-like Van Vleck
-p^5 peak [1,036,894 K], hardness 3.7015 eV & London C6 391.6, Ir2 & 9.383e9x metallic fcc
+p^5 peak [1,036,894 K], hardness 3.7015 eV & London C6 391.6, Ir2 & FIRST >1e9x (4.286e9x) metallic fcc
 6s/4f isolation, 49.65% closure of Rh's z=9 fcc Ashcroft deficit (-66.998 eV,
 r_c^crit=0.8915 a0, FIRST >+0.50 a0 5p^6 clearance +0.5175 a0), and 100%-bosonic 191,193Ir
 BEC bounds both clearing 4.0e-7 s^-1.
@@ -41,6 +41,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -171,20 +172,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -571,29 +558,29 @@ def test_cliffs_pauli_ladders_122mk_ic_m1_hfs_1mk_van_vleck_and_hardness() -> No
 
 
 def test_ir2_diatomics_nonavalent_fcc_ir_9e9_isolation_and_twin_boson_bec() -> None:
-    """Ir2 4.76e7x & 9.383e9x metallic fcc 6s/4f isolation, 193Ir diatomics, 49.65% closure of Rh's z=9 fcc Ashcroft deficit (-66.998 eV, r_c^crit=0.8915 a0), FIRST >+0.50 a0 5p^6 clearance (+0.5175 a0), and 100%-bosonic 191,193Ir BEC bounds both clearing 4.0e-7 s^-1."""
+    """Ir2 2.29e7x & FIRST >1e9x (4.286e9x) metallic fcc 6s/4f isolation, 193Ir diatomics, 49.65% closure of Rh's z=9 fcc Ashcroft deficit (-66.998 eV, r_c^crit=0.8915 a0), FIRST >+0.50 a0 5p^6 clearance (+0.5175 a0), and 100%-bosonic 191,193Ir BEC bounds both clearing 4.0e-7 s^-1."""
     _, _, ha193, _ = _ir_bare(MASS_193)
     r_ir2 = 2.27e-10 / A0
     assert_abs_close(r_ir2, 4.2897, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 3.7804) * r_ir2)
     s5d = _overlap5s((math.sqrt(27.0) / 1.7649) * r_ir2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.1589) * r_ir2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.5690) * r_ir2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.5690) * r_ir2)
     assert_abs_close(s6, 0.6193, abs_tol=5e-4)
     assert_abs_close(s5d, 0.1257, abs_tol=5e-4)
     assert_abs_close(s5p, 0.00656, abs_tol=5e-5)
-    assert_abs_close(s4f, 1.300e-8, abs_tol=5e-10)
-    assert_abs_close(s6 / s4f, 4.763e7, abs_tol=2e5)
+    assert_abs_close(s4f, 2.7066e-8, abs_tol=5e-10)
+    assert_abs_close(s6 / s4f, 2.288e7, abs_tol=1e5)
 
     a_fcc = 3.8394
     d_nn = a_fcc / math.sqrt(2.0)
     r_fcc = d_nn * 1e-10 / A0
     s6_m = _overlap6s((math.sqrt(33.0) / 3.7804) * r_fcc)
     s5d_m = _overlap5s((math.sqrt(27.0) / 1.7649) * r_fcc)
-    s4f_m = _overlap4s((math.sqrt(21.0) / 0.5690) * r_fcc)
-    assert s6_m / s4f_m > 9.0e9
-    assert_abs_close(s6_m / s4f_m, 9.383e9, abs_tol=2e7)
-    assert_abs_close(s5d_m / s4f_m, 8.479e8, abs_tol=2e6)
+    s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.5690) * r_fcc)
+    assert s6_m / s4f_m > 4.0e9  # FIRST >1 billion-fold metallic 6s/4f core isolation!
+    assert_abs_close(s6_m / s4f_m, 4.286e9, abs_tol=2e7)
+    assert_abs_close(s5d_m / s4f_m, 3.874e8, abs_tol=2e6)
 
     m193 = MASS_193 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

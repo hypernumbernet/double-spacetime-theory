@@ -29,7 +29,7 @@ FIRST >30 eV zeta_4p / >430k K IC inversion in Se-like Tb XXXII (435,424 K),
 (+2282.37 T) & neutral sign flip (+4.47 T vs -6.20 T across 285.5 cm^-1),
 FIRST 10.00 mu_B neutral ground state + 28.40% 300 K thermal 4f^8 5d 6s^2
 mixing + 9.00 mu_B Tb^3+, 460k/110k/23k K p^5 Van Vleck records, hardness
-(2.8662 eV) & London C6 (2336.7), 2.90e5-fold 6s/4f overlap separation in Tb2,
+(2.8662 eV) & London C6 (2336.7), 1.49e5-fold 6s/4f overlap separation in Tb2,
 zero-parameter hcp z=2/3/4/5 Ashcroft jellium proving BOTH trivalent hcp Tb
 (+3.688 eV 4f-core, B0=43.34 GPa, +0.4195 a0 5p^6 clearance) AND reborn positive
 z=4 all-core cohesion (+3.340 eV, first since Ce!), and 100% bosonic 159Tb BEC.
@@ -42,6 +42,7 @@ import math
 import numpy as np
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -159,20 +160,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -536,20 +523,20 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_hcp_reborn_z4_stability_and_monoisotopic_bosonic_bec_bounds() -> None:
-    """Tb2 2.90e5-fold 6s/4f separation, rotors, hcp Ashcroft jellium proving z=3 hcp (+3.688 eV) & reborn z=4 (+3.340 eV), and 159Tb bosonic BEC."""
+    """Tb2 1.49e5-fold 6s/4f separation, rotors, hcp Ashcroft jellium proving z=3 hcp (+3.688 eV) & reborn z=4 (+3.340 eV), and 159Tb bosonic BEC."""
     _, _, ha159, _ = _tb159()
     r_tb2 = 3.00e-10 / A0
     assert_abs_close(r_tb2, 5.6692, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 5.0581) * r_tb2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.7758) * r_tb2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.6506) * r_tb2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.9323) * r_tb2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.9323) * r_tb2)
     assert_abs_close(s6, 0.6250, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2376, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0134, abs_tol=5e-4)
-    assert_abs_close(s4f, 2.157e-6, abs_tol=2e-8)
-    assert s6 / s4f > 2.85e5
-    assert_abs_close(s6 / s4f, 289808.0, abs_tol=500.0)
+    assert_abs_close(s4f, 4.186e-6, abs_tol=3e-8)
+    assert s6 / s4f > 1.45e5
+    assert_abs_close(s6 / s4f, 149316.0, abs_tol=400.0)
 
     m159 = MASS_159 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

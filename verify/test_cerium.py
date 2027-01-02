@@ -30,7 +30,7 @@ milestones (sub-2.7 nm F-like [Ce L], FIRST <100 ns Cl-like [Ce XLII], FIRST <30
 Ce XXV & FIRST >2.0 eV zeta_5p in Te-like Ce VII, radioactive 141/139Ce HFS (FIRST
 <-2.6% Breit--Rosenthal -2.600% & 99.6%-cancelled neutral 4f5d6s^2 UHF +0.15 T) +
 spinless 142Ce-140Ce FNS shifts, FIRST >8000 K 5p^5 Van Vleck peak, hardness (2.4692 eV)
-& London C6, 1268-fold 5d/4f overlap separation in Ce2, zero-parameter fcc z=3/z=4
+& London C6, 735-fold 5d/4f overlap separation in Ce2, zero-parameter fcc z=3/z=4
 Ashcroft jellium bracketing of the 0.8 GPa gamma-alpha volume collapse, and 100%
 composite-boson BEC bounds across 136/138/140/142Ce.
 """
@@ -41,6 +41,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -152,20 +153,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -500,19 +487,19 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_fcc_gamma_alpha_volume_collapse_bracketing_and_100pct_boson_bec_bounds() -> None:
-    """Ce2 1268x 5d/4f overlap separation, CeO/CeH/CeF/CeCl rotors, fcc z=3/z=4 jellium & gamma-alpha bracketing, 100% boson BEC."""
+    """Ce2 735x 5d/4f overlap separation, CeO/CeH/CeF/CeCl rotors, fcc z=3/z=4 jellium & gamma-alpha bracketing, 100% boson BEC."""
     _, _, ha140, _ = _ce140()
     r_ce2 = 2.67e-10 / A0
     assert_abs_close(r_ce2, 5.0456, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 5.1847) * r_ce2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.9455) * r_ce2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.85515) * r_ce2)
-    s4f = _overlap4s((math.sqrt(21.0) / 1.1034) * r_ce2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 1.1034) * r_ce2)
     assert_abs_close(s6, 0.6875, abs_tol=5e-4)
     assert_abs_close(s5d, 0.3642, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0715, abs_tol=5e-4)
-    assert_abs_close(s4f, 0.00029, abs_tol=2e-5)
-    assert s5d / s4f > 1200.0
+    assert_abs_close(s4f, 0.000496, abs_tol=5e-6)
+    assert s5d / s4f > 730.0
 
     m140 = M_CE140_U * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

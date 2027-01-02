@@ -30,7 +30,7 @@ armor (+63.3419 eV), FIRST >100k cm^-1/>13 eV/>180k K Te-like & FIRST >50 eV/
 (FIRST >+95% Dirac +95.30%, FIRST <-5.7% BR -5.7045%/-5.7171%, F/W-band
 119.32/93.39 GHz lines, 8.47x 6p boost, FIRST >+4900 T UHF +4907.18 T, 93.0%
 5s/6s neutral cancellation), 750k/195k/49k K p^5 Van Vleck peaks, hardness
-rebound 3.3235 eV (bound Hf- 0.1780 eV) & London C6, 1.054e9-fold hcp 6s/4f
+rebound 3.3235 eV (bound Hf- 0.1780 eV) & London C6, 4.902e8-fold hcp 6s/4f
 isolation & HfF+ eEDM rotor, zero-parameter hcp Ashcroft jellium spontaneous
 z=3->4 tetravalent transition (E_coh^4f(z=4)=+6.219 > +4.965 eV, 96.6% of
 Kittel 6.44 eV, +0.4161 a0 5p^6 clearance), and 6-isotope Bose-Fermi BEC bounds.
@@ -42,6 +42,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -157,20 +158,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -528,25 +515,25 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_hardness() -> None:
 
 
 def test_dimers_hff_plus_spontaneous_tetravalent_hcp_and_six_isotope_bec() -> None:
-    """Hf2 1.245e6x & hcp 1.054e9x 6s/4f isolation, eEDM HfF+ rotor, zero-parameter hcp Ashcroft jellium spontaneous z=3->4 tetravalent transition (E_coh^4f(z=4)=+6.219 > +4.965 eV, 96.6% of Kittel 6.44 eV), +0.4161 a0 5p^6 clearance, and 6-isotope Bose-Fermi BEC bounds."""
+    """Hf2 6.276e5x & hcp 4.902e8x 6s/4f isolation, eEDM HfF+ rotor, zero-parameter hcp Ashcroft jellium spontaneous z=3->4 tetravalent transition (E_coh^4f(z=4)=+6.219 > +4.965 eV, 96.6% of Kittel 6.44 eV), +0.4161 a0 5p^6 clearance, and 6-isotope Bose-Fermi BEC bounds."""
     _, _, ha180, _ = _hf_bare(MASS_180)
     r_hf2 = 2.46e-10 / A0
     assert_abs_close(r_hf2, 4.6487, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.3502) * r_hf2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.4464) * r_hf2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.4423) * r_hf2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.7156) * r_hf2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.7156) * r_hf2)
     assert_abs_close(s6, 0.6469, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2894, abs_tol=5e-4)
     assert_abs_close(s5p, 0.02280, abs_tol=5e-5)
-    assert_abs_close(s4f, 5.1956e-7, abs_tol=5e-9)
-    assert_abs_close(s6 / s4f, 1.245e6, abs_tol=1e4)
+    assert_abs_close(s4f, 1.0307e-6, abs_tol=5e-9)
+    assert_abs_close(s6 / s4f, 6.276e5, abs_tol=5e3)
 
     r_hcp = 3.1946e-10 / A0
     s6_m = _overlap6s((math.sqrt(33.0) / 4.3502) * r_hcp)
-    s4f_m = _overlap4s((math.sqrt(21.0) / 0.7156) * r_hcp)
-    assert s6_m / s4f_m > 1.0e9
-    assert_abs_close(s6_m / s4f_m, 1.054e9, abs_tol=1e7)
+    s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.7156) * r_hcp)
+    assert s6_m / s4f_m > 4.8e8
+    assert_abs_close(s6_m / s4f_m, 4.902e8, abs_tol=5e6)
 
     m180 = MASS_180 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

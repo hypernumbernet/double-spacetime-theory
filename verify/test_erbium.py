@@ -33,7 +33,7 @@ Dirac boost +81.86%, FIRST <-4.5% Breit-Rosenthal -4.5975%, inverted V-band
 FIRST >+3200 T UHF contact field (+3289.26 T), largest upward neutral-to-trivalent
 magnetic jump (7.00 -> 9.00 mu_B, 104 167Er sublevels), 570k/140k/32k K p^5 Van
 Vleck peaks, hardness (2.8979 eV) & London C6 (2021.5), FIRST >1,000,000-fold
-6s/4f overlap separation in Er2 (1.20e6), zero-parameter hcp z=2/3/4/5 Ashcroft
+6s/4f overlap separation in Er2 (6.05e5), zero-parameter hcp z=2/3/4/5 Ashcroft
 jellium achieving 1.7% all-core volume match (30.12 vs 30.64 A^3), trivalent hcp
 Er cohesion rise (+4.338 vs 3.29 eV), deeply unbound z=4 4f-core (-4.003 eV),
 FIRST >+0.50 a0 trivalent 5p^6 clearance (+0.5027 a0), and dual-statistics
@@ -46,6 +46,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -186,20 +187,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -594,20 +581,20 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_hcp_z3_volume_first_0p50_clearance_and_dual_statistics_dipolar_gases() -> None:
-    """Er2 FIRST >1,000,000-fold 6s/4f separation (1.20e6), rotors, hcp Ashcroft jellium (30.12 vs 30.64 A^3, +4.338 eV 4f-core, -4.003 eV z=4 4f-core), FIRST >+0.50 a0 trivalent 5p^6 clearance (+0.5027 a0), and bosonic/fermionic 166-170Er collapse-gravity bounds."""
+    """Er2 FIRST >600k-fold 6s/4f separation (6.05e5), rotors, hcp Ashcroft jellium (30.12 vs 30.64 A^3, +4.338 eV 4f-core, -4.003 eV z=4 4f-core), FIRST >+0.50 a0 trivalent 5p^6 clearance (+0.5027 a0), and bosonic/fermionic 166-170Er collapse-gravity bounds."""
     _, _, ha166, _ = _er166()
     r_er2 = 2.96e-10 / A0
     assert_abs_close(r_er2, 5.5936, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.9284) * r_er2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.7496) * r_er2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.5829) * r_er2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.8608) * r_er2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.8608) * r_er2)
     assert_abs_close(s6, 0.6191, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2404, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0103, abs_tol=5e-4)
-    assert_abs_close(s4f, 5.1645e-7, abs_tol=2e-8)
-    assert s6 / s4f > 1.0e6 and s5d / s4f > 4.5e5
-    assert_abs_close(s6 / s4f, 1198846.0, abs_tol=2000.0)
+    assert_abs_close(s4f, 1.0242e-6, abs_tol=3e-8)
+    assert s6 / s4f > 6.0e5 and s5d / s4f > 2.3e5
+    assert_abs_close(s6 / s4f, 604529.0, abs_tol=1200.0)
 
     m166 = MASS_166 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

@@ -34,8 +34,8 @@ mirror -35.238/+49.372 GHz, FIRST >+90 GHz/fm^2 field shift +94.374 GHz/fm^2
 plus +11.171 GHz/fm^2 across State A-B), FIRST >+2500 T UHF contact field
 (+2594.88 T) & FIRST positive bare-4f^n contact field (+0.76 T in Dy^2+ 4f^10),
 unique dual-10.00 mu_B neutral + trivalent magnetism, 490k/120k/25k K p^5 Van
-Vleck peaks, hardness (2.9620 eV) & London C6 (2155.7), FIRST >500k-fold 6s/4f
-overlap separation in Dy2 (5.19e5), zero-parameter hcp z=2/3/4/5 Ashcroft
+Vleck peaks, hardness (2.9620 eV) & London C6 (2155.7), FIRST >250k-fold 6s/4f
+overlap separation in Dy2 (2.65e5), zero-parameter hcp z=2/3/4/5 Ashcroft
 jellium proving 4%-accurate trivalent hcp Dy cohesion (+3.161 vs 3.04 eV,
 +0.4499 a0 5p^6 clearance) alongside z=4 all-core recession (+1.011 eV), and
 dual-statistics 164,162Dy bosonic / 161,163Dy fermionic collapse-gravity bounds.
@@ -47,6 +47,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -179,20 +180,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -597,20 +584,20 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_hcp_z3_match_z4_recession_and_dual_statistics_bec_bounds() -> None:
-    """Dy2 FIRST >500k-fold 6s/4f separation (5.19e5), rotors, hcp Ashcroft jellium proving 4%-accurate z=3 (+3.161 vs 3.04 eV) & z=4 recession (+1.011 eV), and dual-statistics 164,162,161,163Dy BEC/Fermi bounds."""
+    """Dy2 FIRST >250k-fold 6s/4f separation (2.65e5), rotors, hcp Ashcroft jellium proving 4%-accurate z=3 (+3.161 vs 3.04 eV) & z=4 recession (+1.011 eV), and dual-statistics 164,162,161,163Dy BEC/Fermi bounds."""
     _, _, ha164, _ = _dy164()
     r_dy2 = 3.00e-10 / A0
     assert_abs_close(r_dy2, 5.6692, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 5.0132) * r_dy2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.7648) * r_dy2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.6271) * r_dy2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.9065) * r_dy2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.9065) * r_dy2)
     assert_abs_close(s6, 0.6209, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2348, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0118, abs_tol=5e-4)
-    assert_abs_close(s4f, 1.1965e-6, abs_tol=2e-8)
-    assert s6 / s4f > 5.0e5
-    assert_abs_close(s6 / s4f, 518876.0, abs_tol=800.0)
+    assert_abs_close(s4f, 2.3435e-6, abs_tol=3e-8)
+    assert s6 / s4f > 2.5e5
+    assert_abs_close(s6 / s4f, 264931.0, abs_tol=500.0)
 
     m164 = MASS_164 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

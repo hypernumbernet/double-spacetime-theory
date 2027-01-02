@@ -93,25 +93,6 @@ def _po_bare(mass_u: float = MASS_210) -> tuple[float, float, float, float]:
     return bare_nucleus(CD, mass_u, 84, binding)
 
 
-def _legacy_overlap4s(x: float) -> float:
-    """Legacy 4s polynomial used when tabulating 6p/4f ratios in dst-084polonium.tex.
-
-    Note: the exact prolate-spheroidal polynomial is ``slater_ns_overlap(4, x)``
-    in :mod:`calc.atomic_observables`.
-    """
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
-    ) * math.exp(-x)
-
-
 def test_po84_short_distance_first_600kev_terminal_rcl_tw_and_m31mev_hs() -> None:
     """Z=84 (208/209/210Po) scale bounds, terminal TW r_cl, Lamb shift, and Herbst--Salpeter."""
     mc2 = CD.me * CD.c_light**2 / CD.e_charge
@@ -495,18 +476,18 @@ def test_po2_poh2_alpha_po_sc_jellium_clearance_and_bec() -> None:
 
     s6p_sc = slater_ns_overlap(6, (math.sqrt(33.0) / r6p) * r_sc)
     s6s_sc = slater_ns_overlap(6, (math.sqrt(33.0) / r6s) * r_sc)
-    s4f_sc = _legacy_overlap4s((math.sqrt(21.0) / r4f) * r_sc)
-    assert s6p_sc / s4f_sc > 1.0e18
-    assert_abs_close(s6p_sc / s4f_sc, 1.033e18, abs_tol=1e16)
-    assert_abs_close(s6s_sc / s4f_sc, 5.218e17, abs_tol=5e15)
+    s4f_sc = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_sc)
+    assert s6p_sc / s4f_sc > 4.2e17
+    assert_abs_close(s6p_sc / s4f_sc, 4.296e17, abs_tol=5e15)
+    assert_abs_close(s6s_sc / s4f_sc, 2.171e17, abs_tol=3e15)
 
     s6p_b = slater_ns_overlap(6, (math.sqrt(33.0) / r6p) * r_beta)
-    s4f_b = _legacy_overlap4s((math.sqrt(21.0) / r4f) * r_beta)
-    assert_abs_close(s6p_b / s4f_b, 1.192e18, abs_tol=1e16)
+    s4f_b = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_beta)
+    assert_abs_close(s6p_b / s4f_b, 4.955e17, abs_tol=5e15)
 
     s6p_2 = slater_ns_overlap(6, (math.sqrt(33.0) / r6p) * r_po2)
-    s4f_2 = _legacy_overlap4s((math.sqrt(21.0) / r4f) * r_po2)
-    assert_abs_close(s6p_2 / s4f_2, 4.092e14, abs_tol=4e12)
+    s4f_2 = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_po2)
+    assert_abs_close(s6p_2 / s4f_2, 1.753e14, abs_tol=2e12)
 
     # First > +2.00 a0 5p^6 Pauli clearance in ambient SC alpha-Po
     v_sc = 3.359**3

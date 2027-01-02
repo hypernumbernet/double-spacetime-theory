@@ -31,8 +31,8 @@ HFS (FIRST <-3.30% Breit--Rosenthal -3.221%..-3.306%) & positive neutral UHF
 contact field (+10.82 T), exact J=0 4f^6 ^7F_0 Van Vleck paramagnetism
 (chi_VV(0)=7129.4e-6, mu_eff(300 K)=3.4687 mu_B; Sm3+ 0.8452 -> 1.5607 mu_B),
 all-three-shell p^5 Van Vleck records (367,640 / 86,389 / 15,512.5 K), hardness
-(2.7409 eV) & London C6 (2887.4), FIRST >20,000-fold 6s/4f & >10,000-fold 5d/4f
-overlap separations in Sm2 (26,021x / 10,939x), zero-parameter close-packed
+(2.7409 eV) & London C6 (2887.4), FIRST >10,000-fold 6s/4f (14,108x) & 5931x 5d/4f
+overlap separations in Sm2, zero-parameter close-packed
 z=2/3/4/5 Ashcroft jellium explaining both the divalent--trivalent razor's edge
 (z=2 4f-core +1.915 eV vs marginal z=3 +0.185 eV) and megabar 4f-delocalization
 delay (z=4 -2.628 eV, +0.3114 a0 5p^6 clearance), and seven-isotope boson--fermion
@@ -46,6 +46,7 @@ import math
 import numpy as np
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -181,20 +182,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -592,14 +579,14 @@ def test_dimers_9r_divalent_trivalent_jellium_and_seven_isotope_bec_bounds() -> 
     s6 = _overlap6s((math.sqrt(33.0) / 5.2040) * r_sm2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.8261) * r_sm2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.7284) * r_sm2)
-    s4f = _overlap4s((math.sqrt(21.0) / 1.0256) * r_sm2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 1.0256) * r_sm2)
     assert_abs_close(s6, 0.6534, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2747, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0259, abs_tol=5e-4)
-    assert_abs_close(s4f, 0.000025, abs_tol=3e-6)
-    assert s6 / s4f > 20000.0 and s5d / s4f > 10000.0
-    assert_abs_close(s6 / s4f, 26021.0, abs_tol=50.0)
-    assert_abs_close(s5d / s4f, 10939.0, abs_tol=30.0)
+    assert_abs_close(s4f, 0.0000463, abs_tol=3e-6)
+    assert s6 / s4f > 14000.0 and s5d / s4f > 5900.0
+    assert_abs_close(s6 / s4f, 14108.0, abs_tol=40.0)
+    assert_abs_close(s5d / s4f, 5931.0, abs_tol=20.0)
 
     m152 = M_SM152_U * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

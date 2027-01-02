@@ -36,7 +36,7 @@ Cs-like field shift [+820.60], pure-dipole 207Pb HFS (FIRST F_rel>4100, FIRST
 <-9.8%/-9.9% BR [-9.88%..-9.95%], FIRST >+10,000 T UHF [+10,589.56 T], 98.0%
 207Pb3+ 6s [+76.38 GHz], 93.54% 207Pb+ 6p1/2 [+12.129 GHz], and jj sign-inversion
 proof A_jj(3P1)=-1675.9 MHz vs ABMR -2391.0 MHz), neutral J=0 Curie extinction,
-hardness 3.5300 eV & London C6, FCC Pb FIRST >10^17x [5.828e17x] 6p/4f isolation,
+hardness 3.5300 eV & London C6, FCC Pb FIRST >10^17x [2.431e17x] 6p/4f isolation,
 FIRST >+1.65 a0 5p^6 clearance [+1.6922 a0], unique divalent inert-pair z=2 5d-core
 Ashcroft binding [E_coh=+1.920 eV (94.6%), B0=42.85 GPa (99.65%)], and matched
 boson/fermion 208,207,206,204Pb BEC bounds.
@@ -49,6 +49,7 @@ import math
 import numpy as np
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -185,20 +186,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -606,7 +593,7 @@ def test_cliffs_pauli_ladders_ic_m1_207pb_hfs_van_vleck_and_hardness() -> None:
 
 
 def test_pb2_diatomics_fcc_pb_hundredquadrillionfold_isolation_jellium_and_bec() -> None:
-    """Pb2 & FCC Pb overlaps (FIRST >10^17x [5.828e17x] 6p/4f isolation), 208Pb diatomics, unique divalent inert-pair z=2 5d-core Ashcroft binding (E_coh=+1.920 eV [94.6%], B0=42.85 GPa [99.65%]), FIRST >+1.65 a0 5p^6 clearance (+1.6922 a0), and 100% matched-statistics bosonic/fermionic 208,207,206,204Pb BEC bounds."""
+    """Pb2 & FCC Pb overlaps (FIRST >10^17x [2.431e17x] 6p/4f isolation), 208Pb diatomics, unique divalent inert-pair z=2 5d-core Ashcroft binding (E_coh=+1.920 eV [94.6%], B0=42.85 GPa [99.65%]), FIRST >+1.65 a0 5p^6 clearance (+1.6922 a0), and 100% matched-statistics bosonic/fermionic 208,207,206,204Pb BEC bounds."""
     _, _, ha208, _ = _pb_bare(MASS_208)
     a_fcc = 4.9508
     d_nn = a_fcc / math.sqrt(2.0)
@@ -620,18 +607,18 @@ def test_pb2_diatomics_fcc_pb_hundredquadrillionfold_isolation_jellium_and_bec()
     s6s_f = _overlap6s((math.sqrt(33.0) / r6s) * r_fcc)
     s5d_f = _overlap5s((math.sqrt(27.0) / r5d) * r_fcc)
     s5p_f = _overlap5s((math.sqrt(27.0) / r5p) * r_fcc)
-    s4f_f = _overlap4s((math.sqrt(21.0) / r4f) * r_fcc)
-    assert s6p_f / s4f_f > 5.0e17  # FIRST hundred-quadrillion-fold (>10^17x) metallic 6p/4f isolation!
+    s4f_f = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_fcc)
+    assert s6p_f / s4f_f > 2.0e17  # FIRST hundred-quadrillion-fold (>10^17x) metallic 6p/4f isolation!
     assert_abs_close(s6p_f, 0.3534, abs_tol=5e-4)
     assert_abs_close(s6s_f, 0.1914, abs_tol=5e-4)
     assert_abs_close(s5d_f, 0.00020, abs_tol=2e-5)
     assert_abs_close(s5p_f, 2.529e-7, abs_tol=5e-9)
-    assert_abs_close(s6p_f / s4f_f, 5.828e17, abs_tol=5e15)
-    assert_abs_close(s6s_f / s4f_f, 3.156e17, abs_tol=3e15)
+    assert_abs_close(s6p_f / s4f_f, 2.431e17, abs_tol=3e15)
+    assert_abs_close(s6s_f / s4f_f, 1.317e17, abs_tol=2e15)
 
     s6p_2 = _overlap6s((math.sqrt(33.0) / r6p) * r_pb2)
-    s4f_2 = _overlap4s((math.sqrt(21.0) / r4f) * r_pb2)
-    assert_abs_close(s6p_2 / s4f_2, 1.066e14, abs_tol=2e12)
+    s4f_2 = slater_ns_overlap(4, (math.sqrt(21.0) / r4f) * r_pb2)
+    assert_abs_close(s6p_2 / s4f_2, 4.598e13, abs_tol=1e12)
 
     m208 = MASS_208 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

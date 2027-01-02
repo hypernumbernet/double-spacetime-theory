@@ -27,8 +27,8 @@ FIRST UV-B <315 nm / <2 ms I-like [Pr VII], FIRST <0.5 s Cs-like 6p, 95.67% Pr V
 92.23% 5d, 92.75% 6p), >226,000 K IC inversion in Se-like Pr XXVI & FIRST >2.5 eV zeta_5p
 in Te-like Pr VIII, 141Pr4+ (6s) HFS (FIRST <-2.7% Breit--Rosenthal -2.744%, 95.1% of
 Kaufman-Sugar optical 2.9 cm^-1) & neutral mirror UHF sign flip (-5.78 vs +5.65 T),
-FIRST >9500 K 5p^5 Van Vleck peak (9694.3 K), hardness (2.6805 eV) & London C6, 4410-fold
-6s/4f & 2003-fold 5d/4f overlap separation in Pr2, zero-parameter hcp/dhcp z=3/z=4/z=5
+FIRST >9500 K 5p^5 Van Vleck peak (9694.3 K), hardness (2.6805 eV) & London C6, 2504-fold
+6s/4f & 1137-fold 5d/4f overlap separation in Pr2, zero-parameter hcp/dhcp z=3/z=4/z=5
 Ashcroft jellium explaining the delayed 20 GPa alpha-U volume collapse (z=4 ambient
 unbinding flip E_coh=-0.048 eV, +74% wider 5p^6 margin, first positive z=3 4f cohesion
 +0.179 eV), and 100% monoisotopic high-spin composite-boson 141Pr BEC bounds.
@@ -40,6 +40,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -148,20 +149,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -485,19 +472,19 @@ def test_cliffs_pauli_ladders_ic_m1_hfs_van_vleck_and_polarizability() -> None:
 
 
 def test_dimers_dhcp_alpha_u_volume_collapse_delay_and_100pct_boson_bec_bounds() -> None:
-    """Pr2 4410x 6s/4f & 2003x 5d/4f overlap separation, rotors, z=3/z=4/z=5 hcp jellium & 20 GPa alpha-U delay, 100% monoisotopic boson 141Pr BEC."""
+    """Pr2 2504x 6s/4f & 1137x 5d/4f overlap separation, rotors, z=3/z=4/z=5 hcp jellium & 20 GPa alpha-U delay, 100% monoisotopic boson 141Pr BEC."""
     _, _, ha141, _ = _pr141()
     r_pr2 = 2.86e-10 / A0
     assert_abs_close(r_pr2, 5.4046, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 5.3799) * r_pr2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.9107) * r_pr2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.8209) * r_pr2)
-    s4f = _overlap4s((math.sqrt(21.0) / 1.1315) * r_pr2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 1.1315) * r_pr2)
     assert_abs_close(s6, 0.6740, abs_tol=5e-4)
     assert_abs_close(s5d, 0.3061, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0417, abs_tol=5e-4)
-    assert_abs_close(s4f, 0.000153, abs_tol=5e-6)
-    assert s6 / s4f > 4400.0 and s5d / s4f > 2000.0
+    assert_abs_close(s4f, 0.000269, abs_tol=5e-6)
+    assert s6 / s4f > 2500.0 and s5d / s4f > 1130.0
 
     m141 = M_PR141_U * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

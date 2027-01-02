@@ -33,7 +33,7 @@ shielding), zero-parameter E3/E2 King-plot ratio (-2.6536), 171/173Yb HFS
 171Yb+ 6s qubit, 1.25% zero-parameter E3 clock HFS +916.31 vs +905.0 MHz, FIRST
 >+4000 T UHF contact field +4051.39 T), diamagnetic 0 -> 4 mu_B ionization
 jump, 655k/168k/40k K p^5 Van Vleck peaks, chemical hardness 3.1271 eV (unbound
-Yb-) & London C6, 1.653e12-fold 6s/4f isolation in Yb2, zero-parameter fcc
+Yb-) & London C6, 7.268e11-fold 6s/4f isolation in Yb2, zero-parameter fcc
 z=2/3/4/5 Ashcroft jellium delivering spontaneous divalent fcc flip
 (E_coh^4f(z=2)=+3.173 > +2.919 eV, V_at=38.85 vs 41.25 A^3, negative z=4
 all-core -1.056 eV, record +0.8196 a0 5p^6 clearance), and bosonic 174Yb &
@@ -46,6 +46,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -183,20 +184,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -612,20 +599,20 @@ def test_cliffs_pauli_ladders_ic_clock_m1_hfs_van_vleck_and_hardness() -> None:
 
 
 def test_dimers_fcc_divalent_flip_0p8196_clearance_and_bosonic_174yb_bec() -> None:
-    """Yb2 1.653e12-fold 6s/4f isolation, rotors, fcc Ashcroft jellium (spontaneous divalent flip E_coh^4f(z=2)=+3.173 > +2.919 eV, V_at=38.85 vs 41.25 A^3, negative z=4 all-core -1.056 eV), record +0.8196 a0 5p^6 clearance, and bosonic 174Yb / fermionic 171/173Yb BEC bounds."""
+    """Yb2 7.268e11-fold 6s/4f isolation, rotors, fcc Ashcroft jellium (spontaneous divalent flip E_coh^4f(z=2)=+3.173 > +2.919 eV, V_at=38.85 vs 41.25 A^3, negative z=4 all-core -1.056 eV), record +0.8196 a0 5p^6 clearance, and bosonic 174Yb / fermionic 171/173Yb BEC bounds."""
     _, _, ha174, _ = _yb_bare(MASS_174)
     r_yb2 = 4.55e-10 / A0
     assert_abs_close(r_yb2, 8.5983, abs_tol=5e-4)
     s6 = _overlap6s((math.sqrt(33.0) / 4.8489) * r_yb2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.7436) * r_yb2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.6154) * r_yb2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.8212) * r_yb2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.8212) * r_yb2)
     assert_abs_close(s6, 0.3657, abs_tol=5e-4)
     assert_abs_close(s5d, 0.0283, abs_tol=5e-4)
     assert_abs_close(s5p, 4.2e-5, abs_tol=2e-6)
-    assert_abs_close(s4f, 2.2125e-13, abs_tol=2e-14)
-    assert s6 / s4f > 1.6e12 and s5d / s4f > 1.2e11
-    assert_abs_close(s6 / s4f, 1.653e12, abs_tol=5e9)
+    assert_abs_close(s4f, 5.0324e-13, abs_tol=3e-14)
+    assert s6 / s4f > 7.2e11 and s5d / s4f > 5.6e10
+    assert_abs_close(s6 / s4f, 7.268e11, abs_tol=3e9)
 
     m174 = MASS_174 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

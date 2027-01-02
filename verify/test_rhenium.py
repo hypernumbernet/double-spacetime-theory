@@ -27,7 +27,7 @@ IC inversions, 4c DCB M1 lifetimes (FIRST <0.80 nm B-like 55.66 ps, FIRST <0.85 
 BR [-6.709%], submillimeter 682.13/689.03 GHz F=3-2, FIRST >9x 6p boost [9.014x],
 FIRST >+6300 T UHF [+6355.48 T], 86.9% neutral 5s/6s cancellation [-47.83 T]),
 913k/246k/65.7k/30.6k K p^5 Van Vleck peaks, hardness 3.8866 eV & London C6,
-quadruple Re2 & 9.766e8x hcp 6s/4f isolation, 67% closure of Tc's heptavalent hcp
+quadruple Re2 & 4.532e8x hcp 6s/4f isolation, 67% closure of Tc's heptavalent hcp
 Ashcroft deficit (-15.820 eV, r_c^crit=1.0748 a0 > 1 a0, rebounding +0.3643 a0 5p^6
 clearance), and 2-isotope all-boson BEC bounds.
 """
@@ -38,6 +38,7 @@ import math
 
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -153,20 +154,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -531,20 +518,20 @@ def test_quadruple_re2_diatomics_heptavalent_hcp_re_and_two_boson_bec() -> None:
     s6 = _overlap6s((math.sqrt(33.0) / 3.9581) * r_re2)
     s5d = _overlap5s((math.sqrt(27.0) / 1.9610) * r_re2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.2542) * r_re2)
-    s4f = _overlap4s((math.sqrt(21.0) / 0.6166) * r_re2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6166) * r_re2)
     assert_abs_close(s6, 0.6465, abs_tol=5e-4)
     assert_abs_close(s5d, 0.1993, abs_tol=5e-4)
     assert_abs_close(s5p, 0.01559, abs_tol=5e-5)
-    assert_abs_close(s4f, 1.4303e-7, abs_tol=5e-9)
-    assert_abs_close(s6 / s4f, 4.520e6, abs_tol=2e4)
+    assert_abs_close(s4f, 2.8982e-7, abs_tol=5e-9)
+    assert_abs_close(s6 / s4f, 2.231e6, abs_tol=1e4)
 
     a_hcp, c_hcp = 2.761, 4.458
     d_nn = math.sqrt(a_hcp**2 / 3.0 + c_hcp**2 / 4.0)
     r_hcp = d_nn * 1e-10 / A0
     s6_m = _overlap6s((math.sqrt(33.0) / 3.9581) * r_hcp)
-    s4f_m = _overlap4s((math.sqrt(21.0) / 0.6166) * r_hcp)
-    assert s6_m / s4f_m > 9.7e8
-    assert_abs_close(s6_m / s4f_m, 9.766e8, abs_tol=5e6)
+    s4f_m = slater_ns_overlap(4, (math.sqrt(21.0) / 0.6166) * r_hcp)
+    assert s6_m / s4f_m > 4.5e8
+    assert_abs_close(s6_m / s4f_m, 4.532e8, abs_tol=3e6)
 
     m187 = MASS_187 * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu

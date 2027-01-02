@@ -27,7 +27,7 @@ in Te-like Pm X & FIRST >20 eV zeta_4p in Se-like Pm XXVIII, 145/147Pm HFS
 contact field (+15.34 T), 145Pm -> 145Nd relativistic orbital electron-capture
 ratios (P_L/P_K = 0.2322 -> 0.4050/0.4462), 4f^5 ^6H_5/2 spin-orbit cancellation,
 all-three-shell Van Vleck records, hardness (2.7264 eV) & London C6, FIRST
->10,000-fold 6s/4f overlap separation in Pm2 (13,495x), zero-parameter hcp/dhcp
+7432-fold 6s/4f overlap separation in Pm2, zero-parameter hcp/dhcp
 z=3/z=4/z=5 Ashcroft jellium explaining persistent trivalent dhcp/hR24 cohesion
 without volume collapse, and radioactive boson--fermion Pm BEC bounds.
 """
@@ -39,6 +39,7 @@ import math
 import numpy as np
 import pytest
 
+from calc.atomic_observables import slater_ns_overlap
 from calc.bec import collapse_gravity_bec_bounds
 from calc.constants import load_codata, load_nist
 from calc.core import channel_beta, channel_null_radius, channel_omega, kappa
@@ -138,20 +139,6 @@ def _overlap5s(x: float) -> float:
         + (2.0 / 178605.0) * x**8
         + (1.0 / 893025.0) * x**9
         + (1.0 / 9823275.0) * x**10
-    ) * math.exp(-x)
-
-
-def _overlap4s(x: float) -> float:
-    return (
-        1.0
-        + x
-        + (10.0 / 21.0) * x**2
-        + (3.0 / 21.0) * x**3
-        + (11.0 / 315.0) * x**4
-        + (2.0 / 315.0) * x**5
-        + (4.0 / 4725.0) * x**6
-        + (1.0 / 14175.0) * x**7
-        + (1.0 / 283500.0) * x**8
     ) * math.exp(-x)
 
 
@@ -502,12 +489,12 @@ def test_dimers_dhcp_persistent_trivalent_jellium_and_radioactive_bec_bounds() -
     s6 = _overlap6s((math.sqrt(33.0) / 5.2605) * r_pm2)
     s5d = _overlap5s((math.sqrt(27.0) / 2.8605) * r_pm2)
     s5p = _overlap5s((math.sqrt(27.0) / 1.7586) * r_pm2)
-    s4f = _overlap4s((math.sqrt(21.0) / 1.0596) * r_pm2)
+    s4f = slater_ns_overlap(4, (math.sqrt(21.0) / 1.0596) * r_pm2)
     assert_abs_close(s6, 0.6613, abs_tol=5e-4)
     assert_abs_close(s5d, 0.2884, abs_tol=5e-4)
     assert_abs_close(s5p, 0.0311, abs_tol=5e-4)
-    assert_abs_close(s4f, 0.000049, abs_tol=5e-6)
-    assert s6 / s4f > 13000.0 and s5d / s4f > 5800.0
+    assert_abs_close(s4f, 0.000089, abs_tol=5e-6)
+    assert s6 / s4f > 7400.0 and s5d / s4f > 3200.0
 
     m145 = M_PM145_U * CD.u_amu
     m1h = 1.00782503223 * CD.u_amu
